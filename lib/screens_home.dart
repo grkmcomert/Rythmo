@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'ads.dart';
 import 'audio.dart';
 import 'cloud.dart';
@@ -308,7 +309,12 @@ class _NavBar extends StatelessWidget {
           child: Row(children: [
             for (var i = 0; i < items.length; i++)
               Expanded(
-                child: GestureDetector(
+                child: _HoldFor(
+                  // Gizli PIN (Pro aç/kapat): profil sekmesine 5 sn basılı tut.
+                  // App Store'a göndermeden önce kaldırılmalı (gizli özellik, kural 2.3.1).
+                  enabled: i == 4,
+                  onHeld: () => askProPin(context),
+                  child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () {
                     if (i != index) Audio.tap();
@@ -330,10 +336,111 @@ class _NavBar extends StatelessWidget {
                     ]),
                   ),
                 ),
+                ),
               ),
           ]),
         ),
       ),
+    );
+  }
+}
+
+/// Parmak [duration] boyunca kalkmadan basılı tutulursa [onHeld] çağrılır.
+class _HoldFor extends StatefulWidget {
+  const _HoldFor({required this.child, required this.onHeld, this.enabled = true});
+  final Widget child;
+  final VoidCallback onHeld;
+  final bool enabled;
+  static const duration = Duration(seconds: 5);
+
+  @override
+  State<_HoldFor> createState() => _HoldForState();
+}
+
+class _HoldForState extends State<_HoldFor> {
+  Timer? _t;
+
+  void _cancel([_]) {
+    _t?.cancel();
+    _t = null;
+  }
+
+  @override
+  void dispose() {
+    _cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!widget.enabled) return widget.child;
+    return Listener(
+      onPointerDown: (_) {
+        _cancel();
+        _t = Timer(_HoldFor.duration, () {
+          _t = null;
+          HapticFeedback.mediumImpact();
+          widget.onHeld();
+        });
+      },
+      onPointerUp: _cancel,
+      onPointerCancel: _cancel,
+      child: widget.child,
+    );
+  }
+}
+
+/// Gizli PIN penceresi: doğru PIN Pro'yu açar, tekrar girilince kapatır.
+Future<void> askProPin(BuildContext context) async {
+  final pin = await showDialog<String>(context: context, builder: (_) => const _PinDialog());
+  if (pin == null || !context.mounted) return;
+  final messenger = ScaffoldMessenger.of(context);
+  if (pin != _proPin) {
+    messenger.showSnackBar(SnackBar(content: Text(t('Hatalı PIN', 'Wrong PIN')), behavior: SnackBarBehavior.floating));
+    return;
+  }
+  final on = await Progress.i.togglePinPro();
+  messenger.showSnackBar(SnackBar(
+    content: Text(on ? t('Pro açıldı', 'Pro unlocked') : t('Pro kapatıldı', 'Pro turned off')),
+    behavior: SnackBarBehavior.floating,
+  ));
+}
+
+const _proPin = '3333';
+
+/// Denetleyici pencereyle birlikte atılır: kapanış animasyonu sırasında hâlâ kullanılıyor.
+class _PinDialog extends StatefulWidget {
+  const _PinDialog();
+  @override
+  State<_PinDialog> createState() => _PinDialogState();
+}
+
+class _PinDialogState extends State<_PinDialog> {
+  final _c = TextEditingController();
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('PIN'),
+      content: TextField(
+        controller: _c,
+        autofocus: true,
+        obscureText: true,
+        keyboardType: TextInputType.number,
+        maxLength: 4,
+        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+        onSubmitted: (v) => Navigator.of(context).pop(v),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(t('Vazgeç', 'Cancel'))),
+        TextButton(onPressed: () => Navigator.of(context).pop(_c.text), child: Text(t('Tamam', 'OK'))),
+      ],
     );
   }
 }

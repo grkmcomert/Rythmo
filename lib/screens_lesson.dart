@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:in_app_review/in_app_review.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'ads.dart';
 import 'audio.dart';
 import 'badges.dart';
@@ -568,6 +570,20 @@ class _ResultScreenState extends State<ResultScreen> {
     super.initState();
     Future.delayed(const Duration(milliseconds: 700), Audio.xp);
     Ads.i.loadRewarded();
+    _askReviewOnce();
+  }
+
+  /// İlk ders bitince bir kez App Store puanlama penceresi (Apple yılda en çok 3 kez gösterir).
+  Future<void> _askReviewOnce() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (prefs.getBool('askedReview') ?? false) return;
+      await prefs.setBool('askedReview', true);
+      await Future<void>.delayed(const Duration(milliseconds: 2200));
+      if (!mounted) return;
+      final review = InAppReview.instance;
+      if (await review.isAvailable()) await review.requestReview();
+    } catch (_) {}
   }
 
   Future<void> _doubleXp() async {
