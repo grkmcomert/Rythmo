@@ -53,12 +53,24 @@ class ProTag extends StatelessWidget {
 
 class PaywallScreen extends StatefulWidget {
   const PaywallScreen({super.key});
+
+  /// Mağaza inceleme görüntüsünde geliştirici düğmesi görünmesin (yalnızca testler).
+  @visibleForTesting
+  static bool hideDebug = false;
   @override
   State<PaywallScreen> createState() => _PaywallScreenState();
 }
 
 class _PaywallScreenState extends State<PaywallScreen> {
   PackageType? _plan;
+
+  /// Faturalama dönemi düğmede açıkça görünsün (App Store 3.1.2).
+  String _per(PackageType t0) => switch (t0) {
+        PackageType.annual => t(' / yıl', ' / year'),
+        PackageType.monthly => t(' / ay', ' / month'),
+        PackageType.weekly => t(' / hafta', ' / week'),
+        _ => '',
+      };
 
   List<(IconData, String, String)> get _features => [
         (Icons.medical_services_rounded, t('Sahada ne yapılır?', 'What to do in the field'), t('Her ritim için ilaç, şok ve pacing yaklaşımı ile vaka soruları', 'Drug, shock and pacing approach for every rhythm, plus case questions')),
@@ -118,33 +130,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
       ),
       Expanded(
         child: ListView(padding: const EdgeInsets.fromLTRB(22, 0, 22, 12), children: [
-          const Center(child: Pulsi(size: 118, mood: PulsiMood.cheer)),
+          const Center(child: Pulsi(size: 92, mood: PulsiMood.cheer)),
           const SizedBox(height: 6),
           Center(child: Text('${Cfg.appName} Pro', style: ts(34, 900, Colors.white, 1.1))),
           const SizedBox(height: 4),
           Center(child: Text(t('EKG’yi gerçekten öğrenmek isteyenler için', 'For those who truly want to master the ECG'), style: ts(15, 700, const Color(0xB3FFFFFF)), textAlign: TextAlign.center)),
-          const SizedBox(height: 20),
-          for (final f in _features)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 14),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: BoxDecoration(color: const Color(0x26FFC53D), borderRadius: BorderRadius.circular(13)),
-                  child: Icon(f.$1, color: _gold, size: 24),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(f.$2, style: ts(16.5, 900, Colors.white, 1.2)),
-                    const SizedBox(height: 1),
-                    Text(f.$3, style: ts(13.5, 700, const Color(0xB3FFFFFF), 1.3)),
-                  ]),
-                ),
-              ]),
-            ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 16),
           if (plans.isEmpty && s.loading)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 20),
@@ -170,6 +161,27 @@ class _PaywallScreenState extends State<PaywallScreen> {
             const SizedBox(height: 4),
             Text(s.message!, style: ts(13.5, 800, const Color(0xFFFF9DB0), 1.35), textAlign: TextAlign.center),
           ],
+          const SizedBox(height: 18),
+          for (final f in _features)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 14),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(color: const Color(0x26FFC53D), borderRadius: BorderRadius.circular(13)),
+                  child: Icon(f.$1, color: _gold, size: 24),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(f.$2, style: ts(16.5, 900, Colors.white, 1.2)),
+                    const SizedBox(height: 1),
+                    Text(f.$3, style: ts(13.5, 700, const Color(0xB3FFFFFF), 1.3)),
+                  ]),
+                ),
+              ]),
+            ),
         ]),
       ),
       Padding(
@@ -181,11 +193,11 @@ class _PaywallScreenState extends State<PaywallScreen> {
             onTap: (pkg == null || s.busy) ? null : () => s.buy(pkg),
             child: s.busy
                 ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 3, color: _goldInk))
-                : Text(pkg == null ? t('PRO’YA GEÇ', 'GO PRO') : '${t('PRO’YA GEÇ', 'GO PRO')} · ${pkg.storeProduct.priceString}', style: Txt.btn.copyWith(color: _goldInk)),
+                : Text(pkg == null ? t('PRO’YA GEÇ', 'GO PRO') : '${t('PRO’YA GEÇ', 'GO PRO')} · ${pkg.storeProduct.priceString}${_per(selected!)}', style: Txt.btn.copyWith(color: _goldInk)),
           ),
           const SizedBox(height: 2),
           TextButton(onPressed: s.busy ? null : s.restore, child: Text(t('Satın alımları geri yükle', 'Restore purchases'), style: ts(14, 800, const Color(0xCCFFFFFF)))),
-          if (kDebugMode)
+          if (kDebugMode && !PaywallScreen.hideDebug)
             TextButton(
               onPressed: () => Progress.i.setPro(true),
               child: Text(t('Geliştirici: Pro’yu aç (yalnızca debug)', 'Developer: unlock Pro (debug only)'), style: ts(12, 800, const Color(0x80FFFFFF))),

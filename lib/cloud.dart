@@ -64,7 +64,13 @@ class Cloud {
   }
 
   /// İlk [limit] kişi. Hata olursa istisna fırlatır (ekran "tekrar dene" gösterir).
+  /// Yalnızca testler (mağaza ekran görüntüleri) için örnek sıralama.
+  @visibleForTesting
+  static List<BoardEntry>? debugRows;
+
   static Future<List<BoardEntry>> top({required bool weekly, int limit = 50}) async {
+    final fake = debugRows;
+    if (fake != null) return fake;
     if (!ready) throw StateError('offline');
     final snap = await _col(weekly).orderBy('xp', descending: true).limit(limit).get();
     return snap.docs.map((d) {
@@ -77,6 +83,8 @@ class Cloud {
   static Future<int?> myRank({required bool weekly}) async {
     final p = Progress.i;
     final mine = weekly ? p.shownWeekXp : p.xp;
+    final fake = debugRows;
+    if (fake != null) return fake.where((e) => e.xp > mine).length + 1;
     if (!ready || mine <= 0) return null;
     final c = await _col(weekly).where('xp', isGreaterThan: mine).count().get();
     return (c.count ?? 0) + 1;
