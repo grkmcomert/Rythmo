@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:app_tracking_transparency/app_tracking_transparency.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -17,9 +18,10 @@ class Ads extends ChangeNotifier {
 
   bool get rewardedReady => _rw != null && !Progress.i.pro;
 
-  /// Önce AB kullanıcıları için onay formu (UMP), sonra reklam SDK'sı.
+  /// Önce AB kullanıcıları için onay formu (UMP), iOS'ta izleme izni (ATT), sonra reklam SDK'sı.
+  /// Pro üye reklam görmediği için hiçbir izin sorulmaz.
   Future<void> init() async {
-    if (kIsWeb || _inited) return;
+    if (kIsWeb || _inited || Progress.i.pro) return;
     try {
       final done = Completer<void>();
       ConsentInformation.instance.requestConsentInfoUpdate(
@@ -35,10 +37,23 @@ class Ads extends ChangeNotifier {
       );
       await done.future.timeout(const Duration(seconds: 12), onTimeout: () {});
     } catch (_) {}
+    await _askTracking();
     try {
       await MobileAds.instance.initialize();
       _inited = true;
       loadRewarded();
+    } catch (_) {}
+  }
+
+  /// iOS izleme izni. App Privacy'de reklam kimliği "tracking" olarak bildirildiği için sorulması zorunlu.
+  /// Uygulama tam aktif olmadan istenirse iOS pencereyi göstermez; açılış ekranı bitene kadar beklenir.
+  Future<void> _askTracking() async {
+    if (!Cfg.isIos) return;
+    try {
+      if (await AppTrackingTransparency.trackingAuthorizationStatus != TrackingStatus.notDetermined) return;
+      await Future<void>.delayed(const Duration(seconds: 3));
+      if (Progress.i.pro) return;
+      await AppTrackingTransparency.requestTrackingAuthorization();
     } catch (_) {}
   }
 

@@ -51,7 +51,8 @@ class _LessonScreenState extends State<LessonScreen> {
   int? _sel;
   bool _checked = false;
   bool _ok = false;
-  bool _revived = false;
+  int _revives = 0;
+  static const _maxRevives = 2;
   int _hearts = 5;
   int _correct = 0;
   int _mistakes = 0;
@@ -131,14 +132,14 @@ class _LessonScreenState extends State<LessonScreen> {
 
   Future<void> _next() async {
     if (_hearts <= 0) {
-      if (!_revived && !Progress.i.pro && Ads.i.rewardedReady) {
+      if (_revives < _maxRevives && !Progress.i.pro && await _adReady()) {
         final watch = await _offerRevive();
         if (watch == true) {
           final earned = await Ads.i.showRewarded();
           if (earned && mounted) {
             setState(() {
               _hearts = 3;
-              _revived = true;
+              _revives++;
             });
             _advance();
             return;
@@ -149,6 +150,66 @@ class _LessonScreenState extends State<LessonScreen> {
       return;
     }
     _advance();
+  }
+
+  /// Ödüllü reklam hazır değilse kısa bir süre yüklenmesini bekler.
+  Future<bool> _adReady() async {
+    if (Ads.i.rewardedReady) return true;
+    Ads.i.loadRewarded();
+    for (var i = 0; i < 25 && !Ads.i.rewardedReady; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+    }
+    return Ads.i.rewardedReady;
+  }
+
+  /// Kalp sayacına dokununca: kısa bir reklamla +1 kalp (en çok 5).
+  Future<void> _bonusHeart() async {
+    if (_unlimited || _hearts >= 5 || _hearts <= 0 || _inIntro) return;
+    Audio.tap();
+    final ready = Ads.i.rewardedReady;
+    if (!ready) Ads.i.loadRewarded();
+    final watch = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => Dialog(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+        child: Padding(
+          padding: const EdgeInsets.all(22),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            const HeartIcon(size: 64),
+            const SizedBox(height: 10),
+            Text(t('Bir kalp daha?', 'One more heart?'), style: Txt.h2),
+            const SizedBox(height: 8),
+            Text(
+              ready
+                  ? t('Kısa bir reklam izle, 1 kalp kazan. Pro’da kalpler sınırsız.', 'Watch a short ad and earn 1 heart. Hearts are unlimited with Pro.')
+                  : t('Reklam şu an hazır değil, birazdan tekrar dene. Pro’da kalpler sınırsız.', 'No ad is ready right now, try again in a moment. Hearts are unlimited with Pro.'),
+              style: Txt.bodySoft,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 18),
+            if (ready) PuffButton(color: C.mint, shadow: C.mintDark, onTap: () => Navigator.of(ctx).pop(true), child: Text(t('REKLAM İZLE (+1 KALP)', 'WATCH AD (+1 HEART)'))),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(t('VAZGEÇ', 'CANCEL'), style: ts(14, 900, C.inkSoft, 1, .8)),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.of(ctx).pop(false);
+                openPaywall(context);
+              },
+              child: Text(t('SINIRSIZ KALP İÇİN PRO', 'GO PRO FOR UNLIMITED HEARTS'), style: ts(13, 900, C.heart, 1, .6)),
+            ),
+          ]),
+        ),
+      ),
+    );
+    if (watch != true) return;
+    final earned = await Ads.i.showRewarded();
+    if (earned && mounted) {
+      setState(() => _hearts = (_hearts + 1).clamp(0, 5).toInt());
+      Audio.correct();
+    }
   }
 
   void _advance() {
@@ -178,7 +239,13 @@ class _LessonScreenState extends State<LessonScreen> {
             const SizedBox(height: 8),
             Text(t('Kalpler bitti!', 'Out of hearts!'), style: Txt.h2),
             const SizedBox(height: 8),
-            Text(t('Kısa bir reklam izle, 3 kalple devam et.', 'Watch a short ad and continue with 3 hearts.'), style: Txt.bodySoft, textAlign: TextAlign.center),
+            Text(
+              _maxRevives - _revives > 1
+                  ? t('Kısa bir reklam izle, 3 kalple kaldığın yerden devam et.', 'Watch a short ad and pick up where you left off with 3 hearts.')
+                  : t('Kısa bir reklam izle, 3 kalple devam et. Bu dersteki son hakkın.', 'Watch a short ad and continue with 3 hearts. This is your last one in this lesson.'),
+              style: Txt.bodySoft,
+              textAlign: TextAlign.center,
+            ),
             const SizedBox(height: 18),
             PuffButton(color: C.mint, shadow: C.mintDark, onTap: () => Navigator.of(ctx).pop(true), child: Text(t('REKLAM İZLE', 'WATCH AD'))),
             const SizedBox(height: 6),
@@ -282,9 +349,16 @@ class _LessonScreenState extends State<LessonScreen> {
                 }),
               ),
               const SizedBox(width: 14),
-              const HeartIcon(size: 28),
-              const SizedBox(width: 4),
-              _unlimited ? const Icon(Icons.all_inclusive_rounded, color: C.heart, size: 24) : Text('$_hearts', style: ts(19, 900, C.heart)),
+              GestureDetector(
+                onTap: _bonusHeart,
+                behavior: HitTestBehavior.opaque,
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  const HeartIcon(size: 28),
+                  const SizedBox(width: 4),
+                  _unlimited ? const Icon(Icons.all_inclusive_rounded, color: C.heart, size: 24) : Text('$_hearts', style: ts(19, 900, C.heart)),
+                  if (!_unlimited && _hearts < 5 && _hearts > 0) const Icon(Icons.add_circle_rounded, color: C.mint, size: 18),
+                ]),
+              ),
             ]),
           ),
           Expanded(child: _inIntro ? _introBody() : _body()),

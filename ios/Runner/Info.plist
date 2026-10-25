@@ -69,7 +69,7 @@
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-7480771330660307~9740016301</string>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>Rythmo, sana daha ilgili reklamlar gösterebilmek için bu kimliği kullanır. İzin vermezsen de uygulama aynen çalışır.</string>
+	<string>Ücretsiz sürümde sana daha ilgili reklamlar göstermek için kullanılır; izin vermesen de uygulama aynen çalışır. / Used to show you more relevant ads in the free version; the app works the same if you decline.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>

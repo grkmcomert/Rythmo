@@ -177,8 +177,9 @@ void iosPlist() {
   s = setString(s, 'CFBundleDisplayName', appName);
   s = setString(s, 'CFBundleName', appName);
   s = setString(s, 'GADApplicationIdentifier', admobIos);
+  // İzin penceresi tek dilli Info.plist'ten okunur; iki dili birlikte veriyoruz.
   s = setString(s, 'NSUserTrackingUsageDescription',
-      'Rythmo, sana daha ilgili reklamlar gösterebilmek için bu kimliği kullanır. İzin vermezsen de uygulama aynen çalışır.');
+      'Ücretsiz sürümde sana daha ilgili reklamlar göstermek için kullanılır; izin vermesen de uygulama aynen çalışır. / Used to show you more relevant ads in the free version; the app works the same if you decline.');
 
   // Yalnızca standart HTTPS kullanılıyor: TestFlight her yüklemede şifreleme sorusu sormasın.
   if (!s.contains('ITSAppUsesNonExemptEncryption')) {
