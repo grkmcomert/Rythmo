@@ -214,8 +214,11 @@ void iosTarget() {
   const pbx = 'ios/Runner.xcodeproj/project.pbxproj';
   final s = _read(pbx);
   if (s != null) {
-    File(pbx).writeAsStringSync(s.replaceAll(RegExp(r'IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;'), 'IPHONEOS_DEPLOYMENT_TARGET = 15.0;'));
-    _ok('project.pbxproj: iOS 15.0');
+    // Yalnızca iPhone: arayüz dikey telefon için; iPad desteği App Store'da ayrı iPad ekran görüntüleri ister.
+    File(pbx).writeAsStringSync(s
+        .replaceAll(RegExp(r'IPHONEOS_DEPLOYMENT_TARGET = [0-9.]+;'), 'IPHONEOS_DEPLOYMENT_TARGET = 15.0;')
+        .replaceAll('TARGETED_DEVICE_FAMILY = "1,2";', 'TARGETED_DEVICE_FAMILY = 1;'));
+    _ok('project.pbxproj: iOS 15.0, yalnızca iPhone');
     if (!s.contains('PRODUCT_BUNDLE_IDENTIFIER = com.grkmcomert.rythmo;')) _warn('Bundle id com.grkmcomert.rythmo görünmüyor. Xcode > Runner > General bölümünden kontrol et.');
   }
 }
