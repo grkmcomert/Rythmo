@@ -1,0 +1,255 @@
+import 'package:flutter/material.dart';
+import 'course.dart';
+import 'l10n.dart';
+import 'strip.dart';
+import 'synth.dart';
+import 'theme.dart';
+
+void _text(Canvas c, String s, Offset at, {Color color = Colors.white, double size = 11.5, bool center = true, int weight = 800}) {
+  final tp = TextPainter(
+    text: TextSpan(text: s, style: ts(size, weight, color, 1)),
+    textDirection: TextDirection.ltr,
+  )..layout();
+  c.drawText(tp, center ? Offset(at.dx - tp.width / 2, at.dy - tp.height / 2) : at);
+}
+
+extension on Canvas {
+  void drawText(TextPainter tp, Offset o) => tp.paint(this, o);
+}
+
+BoxDecoration _monitor() => BoxDecoration(
+      gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [C.monitor2, C.monitor]),
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: const Color(0xFF1F3050), width: 2),
+      boxShadow: const [BoxShadow(color: Color(0xFF060C17), offset: Offset(0, 4))],
+    );
+
+void _grid(Canvas canvas, Size size, double box) {
+  final small = box / 5;
+  final minor = Paint()
+    ..color = const Color(0x1439FFA0)
+    ..strokeWidth = 1;
+  final major = Paint()
+    ..color = const Color(0x3039FFA0)
+    ..strokeWidth = 1.3;
+  for (var x = 0.0; x <= size.width + .5; x += small) {
+    canvas.drawLine(Offset(x, 0), Offset(x, size.height), minor);
+  }
+  for (var y = 0.0; y <= size.height + .5; y += small) {
+    canvas.drawLine(Offset(0, y), Offset(size.width, y), minor);
+  }
+  for (var x = 0.0; x <= size.width + .5; x += box) {
+    canvas.drawLine(Offset(x, 0), Offset(x, size.height), major);
+  }
+  for (var y = 0.0; y <= size.height + .5; y += box) {
+    canvas.drawLine(Offset(0, y), Offset(size.width, y), major);
+  }
+}
+
+/// EKG kağıdı şeması: küçük kare, büyük kare ve zaman ekseni.
+class PaperDiagram extends StatelessWidget {
+  const PaperDiagram({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (_, c) {
+      final h = c.maxWidth / 10 * 4.2;
+      return Container(
+        height: h,
+        decoration: _monitor(),
+        child: ClipRRect(borderRadius: BorderRadius.circular(16), child: CustomPaint(painter: _PaperPainter(), size: Size(c.maxWidth, h))),
+      );
+    });
+  }
+}
+
+class _PaperPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final box = size.width / 10;
+    _grid(canvas, size, box);
+    final small = box / 5;
+    // 1 küçük kare
+    final sx = box * 1.0, sy = box * 0.6;
+    canvas.drawRect(Rect.fromLTWH(sx, sy, small, small), Paint()..color = C.sun);
+    _text(canvas, t('1 küçük kare = 0,04 sn', '1 small square = 0.04 s'), Offset(sx + small + 8, sy + small / 2), color: C.sun, center: false, size: 12);
+    // 1 büyük kare
+    final bx = box * 3.0, by = box * 1.6;
+    canvas.drawRect(
+        Rect.fromLTWH(bx, by, box, box),
+        Paint()
+          ..color = C.mint
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3);
+    canvas.drawRect(Rect.fromLTWH(bx, by, box, box), Paint()..color = const Color(0x2239FFA0));
+    _text(canvas, t('1 büyük kare', '1 large square'), Offset(bx + box + 8, by + box * .35), color: C.mint, center: false, size: 12);
+    _text(canvas, t('= 5 küçük = 0,20 sn', '= 5 small = 0.20 s'), Offset(bx + box + 8, by + box * .7), color: C.mint, center: false, size: 12);
+    // 5 büyük kare = 1 sn
+    final ly = size.height - box * .55;
+    final x0 = box * 1.0, x1 = box * 6.0;
+    final line = Paint()
+      ..color = Colors.white
+      ..strokeWidth = 2.4
+      ..strokeCap = StrokeCap.round;
+    canvas.drawLine(Offset(x0, ly), Offset(x1, ly), line);
+    canvas.drawLine(Offset(x0, ly - 6), Offset(x0, ly + 6), line);
+    canvas.drawLine(Offset(x1, ly - 6), Offset(x1, ly + 6), line);
+    _text(canvas, t('5 büyük kare = 1 saniye', '5 large squares = 1 second'), Offset((x0 + x1) / 2, ly - 14), size: 12);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+/// Bir atımın şeması: P, Q, R, S, T ve PR ile QRS aralıkları.
+class AnatomyDiagram extends StatelessWidget {
+  const AnatomyDiagram({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 220,
+      decoration: _monitor(),
+      child: ClipRRect(borderRadius: BorderRadius.circular(16), child: CustomPaint(painter: _AnatomyPainter(), size: Size.infinite)),
+    );
+  }
+}
+
+class _AnatomyPainter extends CustomPainter {
+  final sig = Synth.cleanBeat();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width, h = size.height;
+    final box = w / 5; // 1 sn penceresi = 5 büyük kare
+    _grid(canvas, size, box);
+    final baseY = h * .56;
+    final pxMv = h * .38;
+    double x(double sec) => sec / 1.0 * w;
+    double y(double mv) => baseY - mv * pxMv;
+
+    final path = Path();
+    for (var i = 0; i < sig.y.length; i++) {
+      final px = i / sig.fs * w, py = y(sig.y[i]);
+      if (i == 0) {
+        path.moveTo(px, py);
+      } else {
+        path.lineTo(px, py);
+      }
+    }
+    canvas.drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 6
+          ..strokeJoin = StrokeJoin.round
+          ..color = C.trace.withValues(alpha: .16));
+    canvas.drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.4
+          ..strokeJoin = StrokeJoin.round
+          ..strokeCap = StrokeCap.round
+          ..color = C.trace);
+
+    void tag(String s, double sec, double yy, Color c) {
+      final p = Offset(x(sec), yy);
+      canvas.drawCircle(p, 12, Paint()..color = c);
+      _text(canvas, s, p, color: const Color(0xFF0A1322), size: 13, weight: 900);
+    }
+
+    tag('P', .34, y(.14) - 20, C.sky);
+    tag('Q', .472, y(-.09) + 22, C.grape);
+    tag('R', .5, y(1.0) - 18, C.heart);
+    tag('S', .532, y(-.2) + 22, C.orange);
+    tag('T', .76, y(.3) - 20, C.sun);
+
+    void bracket(double a, double b, double yy, String label, Color c) {
+      final p = Paint()
+        ..color = c
+        ..strokeWidth = 2.4
+        ..strokeCap = StrokeCap.round;
+      canvas.drawLine(Offset(x(a), yy), Offset(x(b), yy), p);
+      canvas.drawLine(Offset(x(a), yy - 5), Offset(x(a), yy + 5), p);
+      canvas.drawLine(Offset(x(b), yy - 5), Offset(x(b), yy + 5), p);
+      _text(canvas, label, Offset(x((a + b) / 2), yy + 14), color: c, size: 11.5);
+    }
+
+    bracket(.295, .46, h * .80, t('PR  0,12-0,20 sn', 'PR  0.12-0.20 s'), C.grape);
+    bracket(.46, .56, h * .91, t('QRS  < 0,12 sn', 'QRS  < 0.12 s'), C.sun);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter old) => false;
+}
+
+/// Bir öğretim sayfasını (başlık, şema, maddeler, tablo) çizer.
+class TeachView extends StatelessWidget {
+  const TeachView({super.key, required this.page, required this.color});
+  final TeachPage page;
+  final Color color;
+
+  Widget _visual() {
+    switch (page.visual) {
+      case TeachVisual.paper:
+        return const PaperDiagram();
+      case TeachVisual.anatomy:
+        return const AnatomyDiagram();
+      case TeachVisual.regular:
+        return const EcgStrip(rhythmId: 'nsr', seed: 11, height: 150);
+      case TeachVisual.irregular:
+        return const EcgStrip(rhythmId: 'af', seed: 11, height: 150);
+      case TeachVisual.both:
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(t('Düzenli: R-R aralıkları eşit', 'Regular: the R-R intervals are equal'), style: ts(14, 800, C.mintDark)),
+          const SizedBox(height: 6),
+          const EcgStrip(rhythmId: 'nsr', seed: 12, height: 110, label: false),
+          const SizedBox(height: 14),
+          Text(t('Düzensiz düzensiz: aralıklar rastgele', 'Irregularly irregular: the intervals are random'), style: ts(14, 800, C.heartDark)),
+          const SizedBox(height: 6),
+          const EcgStrip(rhythmId: 'af', seed: 12, height: 110, label: false),
+        ]);
+      case TeachVisual.none:
+        return const SizedBox.shrink();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final hasVisual = page.visual != TeachVisual.none;
+    return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
+      Text(page.title, style: Txt.h2),
+      const SizedBox(height: 14),
+      if (hasVisual) ...[_visual(), const SizedBox(height: 16)],
+      for (final p in page.points)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 7, right: 12),
+              child: Container(width: 9, height: 9, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+            ),
+            Expanded(child: Text(p, style: Txt.body)),
+          ]),
+        ),
+      if (page.rows.isNotEmpty) ...[
+        const SizedBox(height: 4),
+        Panel(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+          child: Column(children: [
+            for (var i = 0; i < page.rows.length; i++)
+              Container(
+                padding: const EdgeInsets.symmetric(vertical: 11),
+                decoration: BoxDecoration(border: i == page.rows.length - 1 ? null : const Border(bottom: BorderSide(color: C.line, width: 1.5))),
+                child: Row(children: [
+                  Expanded(child: Text(page.rows[i].split('|').first, style: ts(15.5, 700, C.ink))),
+                  Text(page.rows[i].split('|').last, style: ts(16.5, 900, color)),
+                ]),
+              ),
+          ]),
+        ),
+      ],
+    ]);
+  }
+}

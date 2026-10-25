@@ -1,0 +1,136 @@
+import 'dart:async';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
+import 'config.dart';
+import 'l10n.dart';
+import 'state.dart';
+
+/// RevenueCat aboneliklerinin tek merkezi. Pro durumu buradan [Progress.pro]'ya yazılır.
+/// RevenueCat panelinde: entitlement = "ritmo_pro", current offering içinde
+/// $rc_weekly, $rc_monthly, $rc_annual paketleri. Ürün kimlikleri ve fiyatlar koda yazılmaz.
+class Store extends ChangeNotifier {
+  Store._();
+  static final Store i = Store._();
+
+  Offering? offering;
+  bool available = false;
+  bool loading = true;
+  bool busy = false;
+
+  /// Kullanıcıya gösterilecek son hata (iptalde null kalır).
+  String? message;
+
+  bool get isPro => Progress.i.pro;
+
+  /// Yapılandırma bir kez yapılır; satın almayla ilgili her çağrı önce bunu bekler.
+  Completer<bool>? _ready;
+
+  Package? package(PackageType type) {
+    final o = offering;
+    if (o == null) return null;
+    for (final p in o.availablePackages) {
+      if (p.packageType == type) return p;
+    }
+    return null;
+  }
+
+  Future<bool> _configured() => _ready?.future ?? Future.value(false);
+
+  Future<void> init() async {
+    if (_ready != null) return;
+    final ready = _ready = Completer<bool>();
+    final key = Cfg.isIos ? Cfg.rcApple : Cfg.rcGoogle;
+    if (key.isEmpty || kIsWeb) {
+      ready.complete(false);
+      loading = false;
+      notifyListeners();
+      return;
+    }
+    try {
+      await Purchases.setLogLevel(kDebugMode ? LogLevel.debug : LogLevel.warn);
+      await Purchases.configure(PurchasesConfiguration(key));
+      Purchases.addCustomerInfoUpdateListener(_apply);
+      ready.complete(true);
+    } catch (_) {
+      ready.complete(false);
+      loading = false;
+      notifyListeners();
+      return;
+    }
+    await refresh();
+  }
+
+  /// Abonelik durumunu ve teklifleri yeniler (açılışta ve uygulama öne geldiğinde).
+  Future<void> refresh() async {
+    if (!await _configured()) return;
+    try {
+      _apply(await Purchases.getCustomerInfo());
+    } catch (_) {}
+    try {
+      final offerings = await Purchases.getOfferings();
+      offering = offerings.current;
+    } catch (_) {}
+    available = offering != null && offering!.availablePackages.isNotEmpty;
+    loading = false;
+    notifyListeners();
+  }
+
+  void _apply(CustomerInfo info) {
+    final active = info.entitlements.all[Cfg.entitlement]?.isActive == true;
+    Progress.i.setPro(active);
+  }
+
+  String _errorText(PurchasesErrorCode code) => switch (code) {
+        PurchasesErrorCode.networkError || PurchasesErrorCode.offlineConnectionError =>
+          t('İnternet bağlantısı yok. Bağlanıp tekrar dene.', 'No internet connection. Connect and try again.'),
+        PurchasesErrorCode.purchaseNotAllowedError =>
+          t('Bu cihazda satın alma izni kapalı (Ekran Süresi > İçerik Kısıtlamaları).', 'Purchases are not allowed on this device (Screen Time > Content Restrictions).'),
+        PurchasesErrorCode.paymentPendingError =>
+          t('Ödeme onay bekliyor. Onaylanınca Pro otomatik açılır.', 'The payment is pending. Pro unlocks automatically once it is approved.'),
+        PurchasesErrorCode.productAlreadyPurchasedError =>
+          t('Bu ürün zaten satın alınmış. "Satın alımları geri yükle"ye dokun.', 'You already own this. Tap "Restore purchases".'),
+        PurchasesErrorCode.storeProblemError =>
+          t('App Store şu an yanıt vermiyor. Biraz sonra tekrar dene.', 'The App Store is not responding right now. Please try again shortly.'),
+        _ => t('İşlem tamamlanamadı. Tekrar dene.', 'The purchase could not be completed. Please try again.'),
+      };
+
+  /// true: Pro açıldı. İptal sessizce false döner.
+  Future<bool> buy(Package p) async {
+    if (busy || !await _configured()) return false;
+    busy = true;
+    message = null;
+    notifyListeners();
+    try {
+      final result = await Purchases.purchase(PurchaseParams.package(p));
+      _apply(result.customerInfo);
+    } on PlatformException catch (e) {
+      final code = PurchasesErrorHelper.getErrorCode(e);
+      if (code != PurchasesErrorCode.purchaseCancelledError) message = _errorText(code);
+    } catch (_) {
+      message = _errorText(PurchasesErrorCode.unknownError);
+    }
+    busy = false;
+    notifyListeners();
+    return isPro;
+  }
+
+  /// true: geri yüklenen bir Pro bulundu.
+  Future<bool> restore() async {
+    if (busy || !await _configured()) return false;
+    busy = true;
+    message = null;
+    notifyListeners();
+    try {
+      _apply(await Purchases.restorePurchases());
+      if (!isPro) message = t('Bu Apple hesabında geri yüklenecek bir Pro üyelik bulunamadı.', 'No Pro membership was found to restore on this Apple ID.');
+    } on PlatformException catch (e) {
+      message = _errorText(PurchasesErrorHelper.getErrorCode(e));
+    } catch (_) {
+      message = _errorText(PurchasesErrorCode.unknownError);
+    }
+    busy = false;
+    notifyListeners();
+    return isPro;
+  }
+}

@@ -1,0 +1,129 @@
+# Rythmo iOS: imzalı IPA üretir ve (istenirse) TestFlight'a yükler.
+# İmzalama Codemagic'teki gibi App Store Connect API anahtarıyla otomatik yapılır
+# (codemagic-cli-tools): sertifika ve App Store profili yoksa oluşturulur.
+#
+# Gerekli repository secret'ları (Settings > Secrets and variables > Actions):
+#   APP_STORE_CONNECT_ISSUER_ID       App Store Connect > Users and Access > Integrations > Issuer ID
+#   APP_STORE_CONNECT_KEY_IDENTIFIER  API anahtarının Key ID'si (ör. HWH7MJD3M6)
+#   APP_STORE_CONNECT_PRIVATE_KEY     AuthKey_XXXX.p8 dosyasının tüm içeriği
+#   CERTIFICATE_PRIVATE_KEY           Dağıtım sertifikasının RSA özel anahtarı (PEM, "BEGIN RSA PRIVATE KEY")
+name: iOS IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload_to_testflight:
+        description: "TestFlight'a yükle"
+        type: boolean
+        default: true
+      build_name:
+        description: "Sürüm (boş bırakılırsa pubspec.yaml)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+env:
+  BUNDLE_ID: com.grkmcomert.rythmo
+  APP_STORE_APP_ID: "6826685675"
+
+jobs:
+  ipa:
+    name: Build & sign IPA
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.APP_STORE_CONNECT_KEY_IDENTIFIER }}
+      APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+      CERTIFICATE_PRIVATE_KEY: ${{ secrets.CERTIFICATE_PRIVATE_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check secrets
+        run: |
+          missing=0
+          for v in APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_KEY_IDENTIFIER APP_STORE_CONNECT_PRIVATE_KEY CERTIFICATE_PRIVATE_KEY; do
+            if [ -z "${!v}" ]; then echo "::error::$v secret eksik"; missing=1; fi
+          done
+          exit $missing
+
+      - name: Select latest Xcode
+        run: |
+          XCODE_PATH=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
+          echo "Xcode: $XCODE_PATH"
+          sudo xcode-select -s "$XCODE_PATH/Contents/Developer"
+          xcodebuild -version
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install codemagic-cli-tools
+        run: pip3 install --break-system-packages codemagic-cli-tools || pip3 install codemagic-cli-tools
+
+      - name: Flutter dependencies
+        run: |
+          flutter --version
+          flutter pub get
+
+      - name: Code signing (App Store Connect API)
+        run: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+          keychain add-certificates
+          xcode-project use-profiles
+
+      - name: Build number
+        id: version
+        run: |
+          # Henüz TestFlight derlemesi yoksa komut hata verir: ilk derleme 1 olur.
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APP_ID" 2>/dev/null | tail -1 || echo 0)
+          [[ "$LATEST" =~ ^[0-9]+$ ]] || LATEST=0
+          NEXT=$((LATEST + 1))
+          NAME="${{ inputs.build_name }}"
+          [ -z "$NAME" ] && NAME=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          echo "Sürüm: $NAME ($NEXT), App Store'daki son derleme: $LATEST"
+          echo "build_number=$NEXT" >> "$GITHUB_OUTPUT"
+          echo "build_name=$NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Build IPA
+        run: |
+          flutter build ipa --release \
+            --build-name="${{ steps.version.outputs.build_name }}" \
+            --build-number="${{ steps.version.outputs.build_number }}" \
+            --export-options-plist="$HOME/export_options.plist"
+          ls -la build/ios/ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rythmo-${{ steps.version.outputs.build_name }}-${{ steps.version.outputs.build_number }}-ipa
+          path: build/ios/ipa/*.ipa
+          if-no-files-found: error
+
+      - name: Upload to TestFlight
+        if: ${{ inputs.upload_to_testflight }}
+        run: |
+          app-store-connect publish --path "$(ls build/ios/ipa/*.ipa | head -1)"
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "### Rythmo ${{ steps.version.outputs.build_name }} (${{ steps.version.outputs.build_number }})" >> "$GITHUB_STEP_SUMMARY"
+          echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          xcodebuild -version >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Clean up keychain
+        if: always()
+        run: keychain use-login || true

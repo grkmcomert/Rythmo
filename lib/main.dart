@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'ads.dart';
+import 'audio.dart';
+import 'cloud.dart';
+import 'config.dart';
+import 'l10n.dart';
+import 'reminders.dart';
+import 'screens_home.dart';
+import 'state.dart';
+import 'store.dart';
+import 'theme.dart';
+
+/// Açılış adımı takılsa ya da hata verse bile runApp'e ulaşılır; yoksa ekran beyaz kalır.
+Future<void> _safe(Future<void> Function() f) async {
+  try {
+    await f().timeout(const Duration(seconds: 3));
+  } catch (_) {}
+}
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await _safe(() => SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]));
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.dark,
+    statusBarBrightness: Brightness.light,
+  ));
+  await _safe(Progress.i.load);
+  await _safe(Lang.i.load);
+  runApp(const RythmoApp());
+  // Ses ve ağ servisleri arka planda başlar; hata verirse uygulama yine çalışır.
+  Audio.init();
+  Store.i.init();
+  Cloud.init();
+  Ads.i.init();
+  Reminders.init().then((_) => Reminders.schedule());
+}
+
+class RythmoApp extends StatefulWidget {
+  const RythmoApp({super.key});
+  @override
+  State<RythmoApp> createState() => _RythmoAppState();
+}
+
+class _RythmoAppState extends State<RythmoApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      Audio.resumeMusic();
+      Cloud.sync();
+      Store.i.refresh();
+      Reminders.schedule();
+    } else if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
+      Audio.pauseMusic();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: Cfg.appName,
+      debugShowCheckedModeBanner: false,
+      theme: buildTheme(),
+      home: const SplashScreen(),
+    );
+  }
+}

@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function validName() {
+      return request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 16;
+    }
+
+    // Tüm zamanlar sıralaması
+    match /users/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && validName()
+        && request.resource.data.xp is int
+        && request.resource.data.xp >= 0
+        && request.resource.data.xp <= 2000000
+        && (resource == null || request.resource.data.xp >= resource.data.xp);
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Haftalık sıralama: weeks/{hafta}/users/{uid}
+    match /weeks/{week}/users/{uid} {
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && validName()
+        && request.resource.data.xp is int
+        && request.resource.data.xp >= 0
+        && request.resource.data.xp <= 100000
+        && (resource == null || request.resource.data.xp >= resource.data.xp);
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "425067185571",
+    "project_id": "rythmo-7ea78",
+    "storage_bucket": "rythmo-7ea78.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:425067185571:android:a719fc2df3886f9550c616",
+        "android_client_info": {
+          "package_name": "com.grkmcomert.rythmo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDm8fGTBLkHCz243tVi_iiDpKspUdPM2Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

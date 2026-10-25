@@ -1,0 +1,236 @@
+import 'package:flutter/material.dart';
+import 'audio.dart';
+import 'cloud.dart';
+import 'l10n.dart';
+import 'mascot.dart';
+import 'names.dart';
+import 'state.dart';
+import 'theme.dart';
+
+/// Sıralama: haftalık ve tüm zamanlar.
+class BoardPage extends StatefulWidget {
+  const BoardPage({super.key, required this.active});
+  final bool active;
+
+  @override
+  State<BoardPage> createState() => _BoardPageState();
+}
+
+class _BoardPageState extends State<BoardPage> {
+  bool _weekly = true;
+  bool _loading = false;
+  bool _failed = false;
+  bool _loadedOnce = false;
+  List<BoardEntry> _rows = const [];
+  int? _myRank;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.active) _load();
+  }
+
+  @override
+  void didUpdateWidget(covariant BoardPage old) {
+    super.didUpdateWidget(old);
+    if (widget.active && !old.active) _load();
+  }
+
+  Future<void> _load() async {
+    if (_loading) return;
+    setState(() {
+      _loading = true;
+      _failed = false;
+    });
+    try {
+      await Cloud.sync();
+      final rows = await Cloud.top(weekly: _weekly);
+      int? rank;
+      try {
+        rank = await Cloud.myRank(weekly: _weekly);
+      } catch (_) {}
+      if (!mounted) return;
+      setState(() {
+        _rows = rows;
+        _myRank = rank;
+        _loading = false;
+        _loadedOnce = true;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _failed = true;
+      });
+    }
+  }
+
+  void _pick(bool weekly) {
+    if (_weekly == weekly) return;
+    Audio.tap();
+    setState(() {
+      _weekly = weekly;
+      _rows = const [];
+      _myRank = null;
+    });
+    _load();
+  }
+
+  Widget _tab(String label, bool on, VoidCallback tap) => Expanded(
+        child: GestureDetector(
+          onTap: tap,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
+            padding: const EdgeInsets.symmetric(vertical: 11),
+            decoration: BoxDecoration(color: on ? C.heart : Colors.transparent, borderRadius: BorderRadius.circular(14)),
+            alignment: Alignment.center,
+            child: Text(label, style: ts(15, 900, on ? Colors.white : C.inkSoft)),
+          ),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: Progress.i,
+      builder: (context, _) {
+        final p = Progress.i;
+        final mine = _weekly ? p.shownWeekXp : p.xp;
+        return RefreshIndicator(
+          color: C.heart,
+          onRefresh: _load,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
+            children: [
+              Row(children: [
+                Expanded(child: Text(t('Sıralama', 'Leaderboard'), style: Txt.h1)),
+                IconButton(
+                  onPressed: _loading ? null : _load,
+                  icon: const Icon(Icons.refresh_rounded, color: C.inkSoft, size: 28),
+                ),
+              ]),
+              const SizedBox(height: 6),
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: C.line, width: 2)),
+                child: Row(children: [
+                  _tab(t('Bu hafta', 'This week'), _weekly, () => _pick(true)),
+                  _tab(t('Tüm zamanlar', 'All time'), !_weekly, () => _pick(false)),
+                ]),
+              ),
+              const SizedBox(height: 14),
+              Panel(
+                color: C.heartBg,
+                border: const Color(0xFFFFC3CF),
+                padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+                child: Row(children: [
+                  const Pulsi(size: 54, animate: false, limbs: false),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(p.name.isEmpty ? '-' : p.name, style: ts(17, 900, C.ink), maxLines: 1, overflow: TextOverflow.ellipsis),
+                      Text(
+                        _myRank != null ? t('Sıran: $_myRank', 'Your rank: $_myRank') : (mine <= 0 ? t('Henüz XP kazanmadın', 'No XP yet') : '...'),
+                        style: ts(13.5, 800, C.heartDark),
+                      ),
+                    ]),
+                  ),
+                  Text('$mine XP', style: ts(18, 900, C.heartDark)),
+                  IconButton(
+                    tooltip: t('Adı değiştir', 'Change name'),
+                    onPressed: () async {
+                      if (await changeName(context)) _load();
+                    },
+                    icon: Icon(p.pro ? Icons.edit_rounded : Icons.lock_rounded, color: C.heartDark, size: 22),
+                  ),
+                ]),
+              ),
+              const SizedBox(height: 14),
+              if (_loading && !_loadedOnce)
+                const Padding(padding: EdgeInsets.symmetric(vertical: 50), child: Center(child: CircularProgressIndicator(color: C.heart)))
+              else if (_failed)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 24),
+                  child: Column(children: [
+                    const Pulsi(size: 120, mood: PulsiMood.sad),
+                    const SizedBox(height: 8),
+                    Text(
+                      t('Sıralama yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.', 'The leaderboard could not be loaded. Check your connection and try again.'),
+                      style: Txt.bodySoft,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 14),
+                    PuffButton(expand: false, onTap: _load, child: Text(t('TEKRAR DENE', 'TRY AGAIN'))),
+                  ]),
+                )
+              else if (_rows.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 30),
+                  child: Column(children: [
+                    const Pulsi(size: 120),
+                    const SizedBox(height: 8),
+                    Text(t('Henüz kimse yok. İlk sen ol, bir ders bitir!', 'No one here yet. Finish a lesson and be the first!'), style: Txt.bodySoft, textAlign: TextAlign.center),
+                  ]),
+                )
+              else
+                for (var i = 0; i < _rows.length; i++) _Row(rank: i + 1, e: _rows[i], me: _rows[i].uid == Cloud.uid),
+              if (_weekly) ...[
+                const SizedBox(height: 10),
+                Text(t('Haftalık sıralama her pazartesi sıfırlanır.', 'The weekly board resets every Monday.'), style: Txt.small, textAlign: TextAlign.center),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _Row extends StatelessWidget {
+  const _Row({required this.rank, required this.e, required this.me});
+  final int rank;
+  final BoardEntry e;
+  final bool me;
+
+  @override
+  Widget build(BuildContext context) {
+    final podium = rank <= 3;
+    final c = rank == 1 ? C.sun : (rank == 2 ? const Color(0xFFB8C2D4) : const Color(0xFFE09A5B));
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Panel(
+        color: me ? C.heartBg : Colors.white,
+        border: me ? C.heart : C.line,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Row(children: [
+          SizedBox(
+            width: 38,
+            child: podium
+                ? Container(
+                    width: 34,
+                    height: 34,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+                    child: Text('$rank', style: ts(16, 900, Colors.white, 1)),
+                  )
+                : Text('$rank', style: ts(17, 900, C.inkSoft), textAlign: TextAlign.center),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(e.name, style: ts(16.5, 900, C.ink, 1.15), maxLines: 1, overflow: TextOverflow.ellipsis),
+              if (e.streak > 0)
+                Row(children: [
+                  const Icon(Icons.local_fire_department_rounded, color: C.orange, size: 16),
+                  const SizedBox(width: 2),
+                  Text(t('${e.streak} gün', '${e.streak} days'), style: ts(12.5, 800, C.orangeDark)),
+                ]),
+            ]),
+          ),
+          Text('${e.xp} XP', style: ts(16.5, 900, C.sunDark)),
+        ]),
+      ),
+    );
+  }
+}

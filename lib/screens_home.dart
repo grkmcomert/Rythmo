@@ -1,0 +1,794 @@
+import 'dart:async';
+import 'dart:math';
+import 'package:flutter/material.dart';
+import 'ads.dart';
+import 'audio.dart';
+import 'cloud.dart';
+import 'config.dart';
+import 'course.dart';
+import 'l10n.dart';
+import 'mascot.dart';
+import 'names.dart';
+import 'rhythms.dart';
+import 'screens_atlas.dart';
+import 'screens_board.dart';
+import 'screens_lesson.dart';
+import 'screens_pro.dart';
+import 'screens_profile.dart';
+import 'state.dart';
+import 'synth.dart';
+import 'theme.dart';
+
+Route<T> fadeRoute<T>(Widget page) => PageRouteBuilder<T>(
+      transitionDuration: const Duration(milliseconds: 450),
+      pageBuilder: (_, __, ___) => page,
+      transitionsBuilder: (_, a, __, child) => FadeTransition(opacity: a, child: child),
+    );
+
+// ───────────────────────────── Açılış ─────────────────────────────
+
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 2200))..forward();
+  Timer? _t;
+
+  @override
+  void initState() {
+    super.initState();
+    _t = Timer(const Duration(milliseconds: 2700), _go);
+  }
+
+  void _go() {
+    if (!mounted) return;
+    Audio.startMusic();
+    final ready = Progress.i.welcomed && Progress.i.name.isNotEmpty;
+    Navigator.of(context).pushReplacement(fadeRoute(ready ? const HomeShell() : const WelcomeScreen()));
+  }
+
+  @override
+  void dispose() {
+    _t?.cancel();
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Container(
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFFF7A90), Color(0xFFE02F58)]),
+        ),
+        child: SafeArea(
+          child: AnimatedBuilder(
+            animation: _c,
+            builder: (_, __) {
+              final pop = Curves.elasticOut.transform((_c.value * 1.6).clamp(0.0, 1.0).toDouble());
+              final fade = Curves.easeOut.transform(((_c.value - .35) * 2).clamp(0.0, 1.0).toDouble());
+              return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Transform.scale(scale: pop, child: const Pulsi(size: 230, mood: PulsiMood.cheer)),
+                const SizedBox(height: 18),
+                Opacity(opacity: fade, child: Text(Cfg.appName, style: ts(54, 900, Colors.white, 1, 1))),
+                const SizedBox(height: 4),
+                Opacity(opacity: fade, child: Text(t('Kalbin dilini öğren', 'Learn the language of the heart'), style: ts(17, 800, const Color(0xE6FFFFFF)))),
+                const SizedBox(height: 30),
+                SizedBox(
+                  width: 240,
+                  height: 56,
+                  child: CustomPaint(painter: _LinePainter(Synth.make('nsr', seconds: 4, seed: 3), ((_c.value - .2) * 1.3).clamp(0.0, 1.0).toDouble())),
+                ),
+              ]);
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LinePainter extends CustomPainter {
+  _LinePainter(this.sig, this.progress);
+  final EcgSignal sig;
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final n = (sig.fs * 3.0).floor();
+    final upto = (n * progress).floor();
+    final p = Path();
+    for (var i = 0; i < upto; i++) {
+      final x = i / n * size.width;
+      final y = size.height * .65 - sig.y[i] * size.height * .55;
+      if (i == 0) {
+        p.moveTo(x, y);
+      } else {
+        p.lineTo(x, y);
+      }
+    }
+    canvas.drawPath(
+        p,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round
+          ..strokeWidth = 3.2
+          ..color = Colors.white);
+  }
+
+  @override
+  bool shouldRepaint(covariant _LinePainter old) => old.progress != progress;
+}
+
+/// İlk açılış: karşılama, dil ve ad.
+class WelcomeScreen extends StatefulWidget {
+  const WelcomeScreen({super.key});
+  @override
+  State<WelcomeScreen> createState() => _WelcomeScreenState();
+}
+
+class _WelcomeScreenState extends State<WelcomeScreen> {
+  int _step = 0;
+  final _c = TextEditingController();
+  String? _err;
+  bool _touched = false;
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  Future<void> _lang(String code) async {
+    await Lang.i.set(code);
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _finish() async {
+    final e = nameError(_c.text);
+    if (e != null) {
+      setState(() {
+        _touched = true;
+        _err = e;
+      });
+      return;
+    }
+    await Progress.i.setName(_c.text);
+    await Progress.i.setFlag('welcomed', true);
+    Cloud.sync();
+    if (!mounted) return;
+    Navigator.of(context).pushReplacement(fadeRoute(const HomeShell()));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      resizeToAvoidBottomInset: true,
+      body: SafeArea(
+        child: LayoutBuilder(builder: (context, box) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(24, 12, 24, 20),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: box.maxHeight - 32),
+              child: Column(children: [
+                Align(alignment: Alignment.centerRight, child: _LangToggle(onPick: _lang)),
+                const SizedBox(height: 10),
+                Bubble(
+                  child: Text(
+                    _step == 0
+                        ? t('Selam! Ben Pulsi. Seni EKG ustası yapmaya geldim. Hazırsan başlayalım!', 'Hi! I’m Pulsi. I’m here to turn you into an ECG pro. Ready when you are!')
+                        : t('Önce seni tanıyayım. Adın ne? Sıralamada bu adla görüneceksin.', 'First, let me get to know you. What’s your name? It’s the name you’ll appear under on the leaderboard.'),
+                    style: ts(18, 800, C.ink, 1.35),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Pulsi(size: _step == 0 ? 250 : 190, mood: PulsiMood.cheer),
+                const SizedBox(height: 10),
+                Text(Cfg.appName, style: ts(40, 900, C.heart, 1, .5)),
+                const SizedBox(height: 4),
+                Text(t('EKG ritimlerini oyun gibi öğren', 'Learn ECG rhythms like a game'), style: Txt.bodySoft),
+                const SizedBox(height: 22),
+                if (_step == 1) ...[
+                  NameField(
+                    controller: _c,
+                    autofocus: true,
+                    error: _touched ? _err : null,
+                    onChanged: (v) => setState(() {
+                      _touched = v.isNotEmpty;
+                      _err = nameError(v);
+                    }),
+                  ),
+                  const SizedBox(height: 14),
+                ],
+                PuffButton(
+                  onTap: _step == 0 ? () => setState(() => _step = 1) : (nameError(_c.text) == null ? _finish : null),
+                  child: Text(_step == 0 ? t('HADİ BAŞLAYALIM', 'LET’S GO') : t('DEVAM', 'CONTINUE')),
+                ),
+              ]),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+}
+
+/// TR | EN küçük dil anahtarı.
+class _LangToggle extends StatelessWidget {
+  const _LangToggle({required this.onPick});
+  final ValueChanged<String> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget chip(String code, String label) {
+      final on = Lang.i.code == code;
+      return GestureDetector(
+        onTap: () => onPick(code),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
+          decoration: BoxDecoration(color: on ? C.heart : Colors.transparent, borderRadius: BorderRadius.circular(12)),
+          child: Text(label, style: ts(13.5, 900, on ? Colors.white : C.inkSoft)),
+        ),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(3),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15), border: Border.all(color: C.line, width: 2)),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [chip('tr', 'TR'), chip('en', 'EN')]),
+    );
+  }
+}
+
+// ───────────────────────────── Ana iskelet ─────────────────────────────
+
+class HomeShell extends StatefulWidget {
+  const HomeShell({super.key, this.initialTab = 0});
+  final int initialTab;
+  @override
+  State<HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<HomeShell> {
+  late int _tab = widget.initialTab;
+
+  @override
+  void initState() {
+    super.initState();
+    // Güncellemeyle gelen eski kullanıcıların adı yoksa sor.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && Progress.i.name.isEmpty) askName(context, dismissible: false);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: Column(children: [
+          Expanded(
+            child: IndexedStack(index: _tab, children: [const PathPage(), const AtlasPage(), const PracticePage(), BoardPage(active: _tab == 3), const ProfilePage()]),
+          ),
+          const BannerSlot(),
+        ]),
+      ),
+      bottomNavigationBar: _NavBar(index: _tab, onChanged: (i) => setState(() => _tab = i)),
+    );
+  }
+}
+
+class _NavBar extends StatelessWidget {
+  const _NavBar({required this.index, required this.onChanged});
+  final int index;
+  final ValueChanged<int> onChanged;
+
+  List<(IconData, String)> get _items => [
+        (Icons.school_rounded, t('Öğren', 'Learn')),
+        (Icons.menu_book_rounded, 'Atlas'),
+        (Icons.fitness_center_rounded, t('Alıştır', 'Practice')),
+        (Icons.leaderboard_rounded, t('Sıralama', 'Ranks')),
+        (Icons.person_rounded, t('Profil', 'Profile')),
+      ];
+
+  @override
+  Widget build(BuildContext context) {
+    final items = _items;
+    return Container(
+      decoration: const BoxDecoration(color: Colors.white, border: Border(top: BorderSide(color: C.line, width: 2))),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+          child: Row(children: [
+            for (var i = 0; i < items.length; i++)
+              Expanded(
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    if (i != index) Audio.tap();
+                    onChanged(i);
+                  },
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 180),
+                    margin: const EdgeInsets.symmetric(horizontal: 3),
+                    padding: const EdgeInsets.symmetric(vertical: 7),
+                    decoration: BoxDecoration(
+                      color: i == index ? C.heartBg : Colors.transparent,
+                      borderRadius: BorderRadius.circular(16),
+                      border: Border.all(color: i == index ? C.heart : Colors.transparent, width: 2),
+                    ),
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(items[i].$1, size: 26, color: i == index ? C.heart : C.inkSoft),
+                      const SizedBox(height: 2),
+                      Text(items[i].$2, style: ts(11.5, 800, i == index ? C.heart : C.inkSoft), maxLines: 1),
+                    ]),
+                  ),
+                ),
+              ),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+// ───────────────────────────── Öğrenme yolu ─────────────────────────────
+
+class PathPage extends StatefulWidget {
+  const PathPage({super.key});
+  @override
+  State<PathPage> createState() => _PathPageState();
+}
+
+class _PathPageState extends State<PathPage> {
+  final _sc = ScrollController();
+  static const _zig = [0.0, 46.0, 72.0, 46.0, 0.0, -46.0, -72.0, -46.0];
+  // Biten dersin yıldızları (satırın ~122. pikseline iner) ile sıradaki dersin "BAŞLA" etiketi çakışmasın.
+  static const _rowH = 148.0;
+  static const _headH = 118.0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final cur = currentLesson();
+      if (cur == null || !_sc.hasClients) return;
+      var off = 0.0;
+      for (final u in kUnits) {
+        off += _headH;
+        for (final l in u.lessons) {
+          if (l == cur) {
+            _sc.jumpTo(max(0.0, min(off - 230, _sc.position.maxScrollExtent)));
+            return;
+          }
+          off += _rowH;
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _sc.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: Progress.i,
+      builder: (context, _) {
+        final p = Progress.i;
+        final cur = currentLesson();
+        final items = <Widget>[];
+        for (var ui = 0; ui < kUnits.length; ui++) {
+          final u = kUnits[ui];
+          final done = u.lessons.where((l) => p.isDone(l.id)).length;
+          items.add(_UnitHeader(index: ui, unit: u, done: done));
+          for (var li = 0; li < u.lessons.length; li++) {
+            final l = u.lessons[li];
+            final isDone = p.isDone(l.id);
+            final isCur = l == cur;
+            final proLocked = !isDone && isProLocked(l);
+            final dx = _zig[li % _zig.length];
+            items.add(SizedBox(
+              height: _rowH,
+              child: Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
+                Positioned(
+                  top: 14,
+                  child: Transform.translate(
+                    offset: Offset(dx, 0),
+                    child: _Node(
+                      lesson: l,
+                      unit: u,
+                      state: isDone ? 2 : (proLocked ? 3 : (isCur ? 1 : 0)),
+                      stars: p.starsOf(l.id),
+                      onTap: () => _openSheet(context, l, u),
+                    ),
+                  ),
+                ),
+                if (isCur)
+                  Positioned(
+                    top: 26,
+                    child: Transform.translate(
+                      offset: Offset(dx > 10 ? dx - 112 : dx + 112, 0),
+                      child: const Pulsi(size: 84),
+                    ),
+                  ),
+              ]),
+            ));
+          }
+        }
+        return Column(children: [
+          _TopBar(p: p),
+          Expanded(
+            child: ListView(
+              controller: _sc,
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 40),
+              children: items,
+            ),
+          ),
+        ]);
+      },
+    );
+  }
+
+  void _openSheet(BuildContext context, Lesson l, Unit u) {
+    Audio.tap();
+    final unlocked = isUnlocked(l);
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => _LessonSheet(
+        lesson: l,
+        unit: u,
+        unlocked: unlocked,
+        proLocked: !Progress.i.isDone(l.id) && isProLocked(l),
+        onGoPro: () {
+          Navigator.of(ctx).pop();
+          openPaywall(context);
+        },
+        onStart: () {
+          Navigator.of(ctx).pop();
+          Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => LessonScreen(lesson: l)));
+        },
+      ),
+    );
+  }
+}
+
+class _TopBar extends StatelessWidget {
+  const _TopBar({required this.p});
+  final Progress p;
+
+  @override
+  Widget build(BuildContext context) {
+    final goal = (p.todayXp / Progress.dailyGoal).clamp(0.0, 1.0).toDouble();
+    return Container(
+      padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
+      decoration: const BoxDecoration(color: C.bg),
+      child: Column(children: [
+        Row(children: [
+          const Pulsi(size: 44, animate: false, limbs: false),
+          const SizedBox(width: 8),
+          Text(Cfg.appName, style: ts(26, 900, C.heart, 1, .3)),
+          const Spacer(),
+          StatPill(icon: Icons.local_fire_department_rounded, color: C.orange, text: '${p.shownStreak}'),
+          const SizedBox(width: 16),
+          StatPill(icon: Icons.bolt_rounded, color: C.sunDark, text: '${p.xp}'),
+        ]),
+        const SizedBox(height: 10),
+        Row(children: [
+          Text(t('Günlük hedef', 'Daily goal'), style: Txt.small),
+          const Spacer(),
+          Text('${min(p.todayXp, Progress.dailyGoal)}/${Progress.dailyGoal} XP', style: ts(13, 900, C.sunDark)),
+        ]),
+        const SizedBox(height: 6),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: LinearProgressIndicator(value: goal, minHeight: 10, backgroundColor: C.line, valueColor: const AlwaysStoppedAnimation(C.sun)),
+        ),
+      ]),
+    );
+  }
+}
+
+class _UnitHeader extends StatelessWidget {
+  const _UnitHeader({required this.index, required this.unit, required this.done});
+  final int index, done;
+  final Unit unit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: 14, bottom: 26),
+      padding: const EdgeInsets.fromLTRB(18, 14, 14, 16),
+      decoration: BoxDecoration(
+        color: unit.color,
+        borderRadius: BorderRadius.circular(22),
+        boxShadow: [BoxShadow(color: unit.dark, offset: const Offset(0, 5))],
+      ),
+      child: Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Text(t('Bölüm ${index + 1}', 'Unit ${index + 1}'), style: ts(13.5, 800, const Color(0xCCFFFFFF))),
+              if (index >= kFreeUnits && !Progress.i.pro) ...[const SizedBox(width: 8), const ProTag(small: true)],
+            ]),
+            const SizedBox(height: 2),
+            Text(unit.name, style: ts(22, 900, Colors.white, 1.15)),
+            const SizedBox(height: 2),
+            Text(unit.sub, style: ts(14, 700, const Color(0xE6FFFFFF))),
+          ]),
+        ),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(color: const Color(0x33FFFFFF), borderRadius: BorderRadius.circular(14)),
+          child: Text('$done/${unit.lessons.length}', style: ts(16, 900, Colors.white)),
+        ),
+      ]),
+    );
+  }
+}
+
+class _Node extends StatefulWidget {
+  const _Node({required this.lesson, required this.unit, required this.state, required this.stars, required this.onTap});
+  final Lesson lesson;
+  final Unit unit;
+  final int state; // 0 kilitli, 1 sıradaki, 2 tamam, 3 Pro kilidi
+  final int stars;
+  final VoidCallback onTap;
+
+  @override
+  State<_Node> createState() => _NodeState();
+}
+
+class _NodeState extends State<_Node> with SingleTickerProviderStateMixin {
+  late final AnimationController _p = AnimationController(vsync: this, duration: const Duration(milliseconds: 1300));
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.state == 1) _p.repeat(reverse: true);
+  }
+
+  @override
+  void didUpdateWidget(covariant _Node old) {
+    super.didUpdateWidget(old);
+    if (widget.state == 1 && !_p.isAnimating) _p.repeat(reverse: true);
+    if (widget.state != 1 && _p.isAnimating) _p.stop();
+  }
+
+  @override
+  void dispose() {
+    _p.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final locked = widget.state == 0 || widget.state == 3;
+    final cur = widget.state == 1;
+    final c = locked ? C.lock : widget.unit.color;
+    final d = locked ? C.lockDark : widget.unit.dark;
+    final special = widget.lesson.kind == LessonKind.review || widget.lesson.kind == LessonKind.finalExam;
+    return GestureDetector(
+      onTap: widget.onTap,
+      behavior: HitTestBehavior.opaque,
+      child: SizedBox(
+        width: 100,
+        height: 104,
+        child: AnimatedBuilder(
+          animation: _p,
+          builder: (_, __) {
+            final v = _p.value;
+            return Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
+              if (cur)
+                Positioned(
+                  top: 6 - 9 * v,
+                  child: Container(
+                    width: 82 + 18 * v,
+                    height: 82 + 18 * v,
+                    decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: c.withValues(alpha: .4 * (1 - v)), width: 4)),
+                  ),
+                ),
+              Positioned(
+                top: 6,
+                child: Container(
+                  width: 82,
+                  height: 82,
+                  decoration: BoxDecoration(
+                    color: c,
+                    shape: BoxShape.circle,
+                    border: special && !locked ? Border.all(color: C.sun, width: 4) : null,
+                    boxShadow: [BoxShadow(color: d, offset: const Offset(0, 6))],
+                  ),
+                  child: Icon(locked ? Icons.lock_rounded : widget.lesson.icon, color: Colors.white, size: 38),
+                ),
+              ),
+              if (widget.state == 2)
+                Positioned(
+                  bottom: -4,
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    for (var i = 0; i < 3; i++) Icon(Icons.star_rounded, size: 19, color: i < widget.stars ? C.sun : C.lockDark),
+                  ]),
+                ),
+              if (widget.state == 3) const Positioned(bottom: 0, child: ProTag()),
+              if (cur)
+                Positioned(
+                  top: -30 - 3 * v,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: C.line, width: 2),
+                    ),
+                    child: Text(t('BAŞLA', 'START'), style: ts(14, 900, widget.unit.color, 1, .8)),
+                  ),
+                ),
+            ]);
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _LessonSheet extends StatelessWidget {
+  const _LessonSheet({required this.lesson, required this.unit, required this.unlocked, required this.onStart, required this.proLocked, required this.onGoPro});
+  final Lesson lesson;
+  final Unit unit;
+  final bool unlocked;
+  final VoidCallback onStart, onGoPro;
+  final bool proLocked;
+
+  String get _desc {
+    if (lesson.kind == LessonKind.rhythm) return rhythmById(lesson.rhythmIds.first)?.summary ?? '';
+    return lesson.desc.isNotEmpty ? lesson.desc : t('Bu bölümdeki ritimlerden karışık sorular.', 'Mixed questions from the rhythms in this unit.');
+  }
+
+  int get _qCount {
+    switch (lesson.kind) {
+      case LessonKind.concept:
+        return conceptQuestions(lesson.id).length;
+      case LessonKind.rhythm:
+        return buildQuestions(lesson).length;
+      default:
+        return lesson.count;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final stars = Progress.i.starsOf(lesson.id);
+    return Container(
+      padding: EdgeInsets.fromLTRB(22, 14, 22, 22 + MediaQuery.of(context).padding.bottom),
+      decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Center(child: Container(width: 44, height: 5, decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(3)))),
+        const SizedBox(height: 18),
+        Row(children: [
+          Container(
+            width: 56,
+            height: 56,
+            decoration: BoxDecoration(color: unlocked ? unit.color : C.lock, shape: BoxShape.circle, boxShadow: [BoxShadow(color: unlocked ? unit.dark : C.lockDark, offset: const Offset(0, 4))]),
+            child: Icon(unlocked ? lesson.icon : Icons.lock_rounded, color: Colors.white, size: 28),
+          ),
+          const SizedBox(width: 14),
+          Expanded(child: Text(lesson.name, style: Txt.h2)),
+        ]),
+        const SizedBox(height: 14),
+        Text(
+          proLocked
+              ? t('Bu bölüm ${Cfg.appName} Pro ile açılır: ${unit.name}.', 'This unit unlocks with ${Cfg.appName} Pro: ${unit.name}.')
+              : (unlocked ? _desc : t('Bu dersi açmak için önceki dersi tamamla.', 'Finish the previous lesson to unlock this one.')),
+          style: Txt.bodySoft,
+        ),
+        const SizedBox(height: 14),
+        if (unlocked && !proLocked)
+          Row(children: [
+            const Icon(Icons.quiz_rounded, size: 20, color: C.inkSoft),
+            const SizedBox(width: 6),
+            Text(t('$_qCount soru', '$_qCount questions'), style: Txt.small),
+            const SizedBox(width: 16),
+            for (var i = 0; i < 3; i++) Icon(Icons.star_rounded, size: 22, color: i < stars ? C.sun : C.line),
+          ]),
+        const SizedBox(height: 18),
+        if (proLocked)
+          PuffButton(color: const Color(0xFFFFC53D), shadow: const Color(0xFFE5A100), onTap: onGoPro, child: Text(t('PRO’YA GEÇ', 'GO PRO'), style: Txt.btn.copyWith(color: const Color(0xFF3A2A00))))
+        else
+          PuffButton(
+            color: unit.color,
+            shadow: unit.dark,
+            onTap: unlocked ? onStart : null,
+            child: Text(unlocked ? (stars > 0 ? t('TEKRAR ET', 'REPLAY') : t('BAŞLA', 'START')) : t('KİLİTLİ', 'LOCKED')),
+          ),
+      ]),
+    );
+  }
+}
+
+// ───────────────────────────── Alıştırma ─────────────────────────────
+
+class PracticePage extends StatelessWidget {
+  const PracticePage({super.key});
+
+  static const _cols = [C.heart, C.orange, C.sky, C.teal, C.grape, C.sunDark, C.mint];
+  static const _darks = [C.heartDark, C.orangeDark, C.skyDark, C.tealDark, C.grapeDark, Color(0xFFB07E00), C.mintDark];
+
+  void _open(BuildContext context, int i) {
+    final l = kPractice[i];
+    if (i > 0 && !Progress.i.pro) {
+      openPaywall(context);
+      return;
+    }
+    if (!practiceReady(l)) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(
+          i == 0
+              ? t('Önce birkaç ritim dersi bitir. Alıştırma yalnızca öğrendiğin ritimlerden soru sorar.', 'Finish a few rhythm lessons first. Practice only asks about rhythms you have learned.')
+              : t('Bu turdaki ritimlerden en az ikisini öğrenmen gerekiyor.', 'You need to have learned at least two of the rhythms in this round.'),
+          style: ts(14, 800, Colors.white),
+        ),
+        backgroundColor: C.ink,
+        behavior: SnackBarBehavior.floating,
+      ));
+      return;
+    }
+    Audio.tap();
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => LessonScreen(lesson: l)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: Progress.i,
+      builder: (context, _) => ListView(padding: const EdgeInsets.fromLTRB(20, 18, 20, 30), children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+          const Pulsi(size: 96, mood: PulsiMood.cheer),
+          const SizedBox(width: 6),
+          Expanded(child: Bubble(child: Text(t('Antrenman zamanı! Kasları değil, gözleri çalıştırıyoruz.', 'Training time! We’re working your eyes, not your muscles.'), style: ts(16, 800, C.ink, 1.3)))),
+        ]),
+        const SizedBox(height: 20),
+        const WeakSpotsSection(),
+        const SizedBox(height: 16),
+        for (var i = 0; i < kPractice.length; i++) ...[
+          GestureDetector(
+            onTap: () => _open(context, i),
+            child: Panel(
+              padding: const EdgeInsets.all(14),
+              child: Row(children: [
+                Container(
+                  width: 56,
+                  height: 56,
+                  decoration: BoxDecoration(color: _cols[i % _cols.length], borderRadius: BorderRadius.circular(18), boxShadow: [BoxShadow(color: _darks[i % _darks.length], offset: const Offset(0, 4))]),
+                  child: Icon(kPractice[i].icon, color: Colors.white, size: 30),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Row(children: [
+                      Flexible(child: Text(kPractice[i].name, style: Txt.h3)),
+                      if (i > 0 && !Progress.i.pro) ...[const SizedBox(width: 8), const ProTag(small: true)],
+                    ]),
+                    const SizedBox(height: 2),
+                    Text(kPractice[i].desc, style: Txt.small),
+                  ]),
+                ),
+                const Icon(Icons.chevron_right_rounded, color: C.inkSoft, size: 30),
+              ]),
+            ),
+          ),
+          const SizedBox(height: 14),
+        ],
+      ]),
+    );
+  }
+}
