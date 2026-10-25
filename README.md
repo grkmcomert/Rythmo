@@ -18,9 +18,9 @@ Sonra `flutter run`. Paket adı / bundle id: `com.grkmcomert.rythmo`. Android'de
 ## 2. Yayından önce yapılacaklar (kod yapamaz, sen yapacaksın)
 
 1. **Firebase konsolu**: Authentication > Sign-in method > **Anonymous** aç. Firestore Database oluştur, `firestore.rules` içeriğini Rules sekmesine yapıştırıp Publish et. Kurallar olmadan sıralama çalışmaz (varsayılan kurallar ya her şeyi açar ya her şeyi kapatır).
-2. **RevenueCat**: Entitlement tanımlayıcısı `pro`. Offering `current` olsun ve içinde **Monthly**, **Annual**, **Lifetime** paketleri bulunsun. Android için ayrı bir Google Play uygulaması ekleyip `goog_...` anahtarını `lib/config.dart` > `Cfg.rcGoogle` içine yaz. Boş kalırsa Android'de satın alma kapalıdır.
-3. **Mağaza ürünleri**: App Store Connect ve Play Console'da aylık ve yıllık abonelik ile tek seferlik (lifetime) ürünleri oluştur, RevenueCat paketlerine bağla.
-4. **Gizlilik politikası**: bir sayfa yayınla, adresini `Cfg.privacyUrl` içine yaz, mağaza formlarına da gir. Reklam, Firebase ve satın alma kullandığın için zorunlu.
+2. **RevenueCat**: Entitlement tanımlayıcısı `ritmo_pro`. **Current** offering içinde `$rc_weekly` → `rythmo.weekly`, `$rc_monthly` → `rythmo.monthly`, `$rc_annual` → `rythmo.yearly` paketleri olmalı ve üç ürün de `ritmo_pro` entitlement'ına bağlanmalı. Fiyatlar ve ürün kimlikleri koda yazılmaz, SDK'dan gelir. Android için ayrı bir Google Play uygulaması ekleyip `goog_...` anahtarını `lib/config.dart` > `Cfg.rcGoogle` içine yaz. Boş kalırsa Android'de satın alma kapalıdır.
+3. **Mağaza ürünleri**: App Store Connect'te "Rythmo Pro" abonelik grubu ve üç ürün hazır (adlar ve açıklamalar TR/EN girildi). Kalan: her ürüne fiyat, inceleme ekran görüntüsü ve inceleme notu.
+4. **Gizlilik politikası ve destek**: https://grkmcomert.github.io/rythmo/privacy.html ve https://grkmcomert.github.io/rythmo/ (kaynak: `grkmcomert.github.io` deposu, `rythmo/` klasörü). `Cfg.privacyUrl` ayarlı.
 5. **AdMob**: iOS ve Android uygulamalarını mağazaya yükledikten sonra AdMob'da mağaza listesine bağla. Avrupa için AdMob > Privacy & messaging bölümünden onay (GDPR) mesajını oluştur ve yayınla; yoksa AB'de reklam gelmez. iOS için aynı yerde izleme (ATT) mesajı da açabilirsin.
 6. **iOS**: Apple Developer'da App ID için In-App Purchase yeteneği açık olmalı. Xcode'da takımını seç.
 7. **Android imzalama**: release için keystore üret ve `android/app/build.gradle(.kts)` içine bağla (Flutter belgelerindeki "Build and release an Android app").
@@ -50,11 +50,30 @@ Pro: tüm bölümler ve final, **"Sahada ne yapılır?"** notları ve vaka sorul
 | `lib/teach.dart` | EKG kâğıdı ve kalp iletim diyagramları |
 | `lib/synth.dart`, `strip.dart` | Ritim dalgası üretimi ve monitör şeridi |
 | `lib/ads.dart` | AdMob: banner, ödüllü geçiş, onay formu |
-| `lib/store.dart` | RevenueCat |
+| `lib/store.dart` | RevenueCat: tek merkez, `ritmo_pro`, satın alma ve geri yükleme |
+| `lib/reminders.dart` | Günlük hatırlatma bildirimleri |
 | `lib/cloud.dart` | Firebase: anonim giriş, sıralama |
 | `lib/screens_*.dart` | Ekranlar |
 | `tool/platform_setup.dart` | Android/iOS ayarlarını yazar |
 | `firebase/` | Konsoldan indirdiğin yapılandırma dosyaları (uygulama bunlara ihtiyaç duymaz, anahtarlar `firebase_options.dart` içinde) |
+
+
+## 6. iOS derleme (GitHub Actions)
+
+`.github/workflows/ios-release.yml`: GitHub > Actions > **iOS IPA** > Run workflow. İmzalama Codemagic'teki gibi App Store Connect API anahtarıyla otomatik yapılır (`codemagic-cli-tools`): dağıtım sertifikası ve App Store profili yoksa oluşturulur. Derleme numarası TestFlight'taki son numaranın bir fazlasıdır. IPA, çalıştırmanın **Artifacts** bölümüne konur; "TestFlight'a yükle" açıksa doğrudan App Store Connect'e de yüklenir.
+
+Repository secret'ları (Settings > Secrets and variables > Actions):
+
+| Secret | Değer |
+|---|---|
+| `APP_STORE_CONNECT_ISSUER_ID` | App Store Connect > Users and Access > Integrations > Issuer ID |
+| `APP_STORE_CONNECT_KEY_IDENTIFIER` | API anahtarının Key ID'si (`AuthKey_<KEY_ID>.p8`) |
+| `APP_STORE_CONNECT_PRIVATE_KEY` | `.p8` dosyasının tüm içeriği |
+| `CERTIFICATE_PRIVATE_KEY` | Dağıtım sertifikasının RSA özel anahtarı: `openssl genrsa -traditional 2048` çıktısı. Kaybetme; değişirse yeni sertifika oluşturulur. |
+
+## 7. Günlük hatırlatma
+
+`lib/reminders.dart`: her gün 19:00'da yerel bildirim (TR/EN, cihaz diline göre). O gün ders bitirildiyse o günün bildirimi atlanır. İzin ilk dersten sonra istenir; Profil > Ayarlar'dan kapatılabilir. Android ayarları (izin, alıcılar, desugaring, ikon) `tool/platform_setup.dart` tarafından yazılır.
 
 ## Uyarı
 

@@ -207,7 +207,9 @@ void iosTarget() {
     File('ios/Podfile').writeAsStringSync(out);
     _ok("Podfile: platform :ios, '15.0'");
   } else {
-    stdout.writeln('  [i] ios/Podfile henüz yok (ilk iOS derlemesinde oluşur). Gerekirse elle: platform :ios, \'15.0\'');
+    // Flutter tüm eklentileri Swift Package Manager ile kuruyor; Podfile eklemek CocoaPods ile çakışıp
+    // "sandbox is not in sync with the Podfile.lock" hatasıyla derlemeyi bozar. iOS hedefi pbxproj'dan gelir.
+    stdout.writeln('  [i] Podfile yok: eklentiler Swift Package Manager ile kurulur (Podfile ekleme).');
   }
   const pbx = 'ios/Runner.xcodeproj/project.pbxproj';
   final s = _read(pbx);
