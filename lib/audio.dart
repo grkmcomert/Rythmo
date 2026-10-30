@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
 import 'state.dart';
@@ -15,6 +16,12 @@ class Audio {
   static bool _ducked = false;
   static Timer? _fade;
 
+  /// Parça bitince araya giren sessizlik; uygulama arka plandayken süre dolarsa dönüşte çalar.
+  static Timer? _gap;
+  static bool _paused = false;
+  static bool _replayPending = false;
+  static const _track = 'audio/music.mp3';
+
   /// Efektler ses odağı istemez: istese Android müziği "odak kaybı" sayıp durdurur.
   static final _fxContext = AudioContextConfig(focus: AudioContextConfigFocus.mixWithOthers).build();
 
@@ -30,7 +37,10 @@ class Audio {
       final b = AudioPlayer();
       // Müzik Android'de odağı tutar (başka uygulama müzik açınca susar); iOS oturumu efektlerle ortaktır.
       await b.setAudioContext(AudioContext(android: AudioContextConfig().buildAndroid(), iOS: _fxContext.iOS));
-      await b.setReleaseMode(ReleaseMode.loop);
+      // Döngü yok: ~3 dk'lık parça bitince 1-2 dk sessizlik, sonra yumuşakça yeniden başlar.
+      // Kısa parçanın aralıksız tekrarı bir süre sonra rahatsız ediyordu.
+      await b.setReleaseMode(ReleaseMode.stop);
+      b.onPlayerComplete.listen((_) => _scheduleNext());
       await b.setVolume(0);
       _bgm = b;
     } catch (_) {}
@@ -117,9 +127,29 @@ class Audio {
       final b = _bgm;
       if (b == null || !Progress.i.music) return;
       await b.setVolume(0);
-      await b.play(AssetSource('audio/music.wav'), volume: 0);
+      await b.play(AssetSource(_track), volume: 0);
       _bgmStarted = true;
       _fadeTo(_musicVolume, ms: 2500);
+    } catch (_) {}
+  }
+
+  static void _scheduleNext() {
+    _gap?.cancel();
+    if (!_bgmStarted) return;
+    _gap = Timer(Duration(seconds: 60 + Random().nextInt(61)), _replay);
+  }
+
+  static Future<void> _replay() async {
+    final b = _bgm;
+    if (b == null || !_bgmStarted || !Progress.i.music) return;
+    if (_paused) {
+      _replayPending = true;
+      return;
+    }
+    try {
+      await b.setVolume(0);
+      await b.play(AssetSource(_track), volume: 0);
+      _fadeTo(_musicVolume, ms: 4000);
     } catch (_) {}
   }
 
@@ -132,6 +162,8 @@ class Audio {
 
   static Future<void> stopMusic() async {
     _fade?.cancel();
+    _gap?.cancel();
+    _replayPending = false;
     try {
       await _bgm?.stop();
       _bgmStarted = false;
@@ -139,15 +171,25 @@ class Audio {
   }
 
   static Future<void> pauseMusic() async {
+    _paused = true;
     try {
+      // Sessizlik arasındaysa çalan bir şey yok; durdurulacak bir şey de yok.
+      if (_bgm?.state != PlayerState.playing) return;
       await _bgm?.pause();
     } catch (_) {}
   }
 
   static Future<void> resumeMusic() async {
+    _paused = false;
     if (!Progress.i.music || !_bgmStarted) return;
+    if (_replayPending) {
+      _replayPending = false;
+      await _replay();
+      return;
+    }
     try {
-      await _bgm?.resume();
+      // Yalnızca gerçekten duraklatılmışsa devam et; bitmiş parçayı erken başlatma.
+      if (_bgm?.state == PlayerState.paused) await _bgm?.resume();
     } catch (_) {}
   }
 

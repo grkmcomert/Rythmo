@@ -1,0 +1,105 @@
+/// Atlastaki tıbbi bilginin dayandığı kılavuzlar ve makaleler (App Store 1.4.1 atıf şartı).
+/// Künyeler Crossref'ten doğrulandı; bağlantılar DOI üzerinden yayıncıya gider.
+class Source {
+  const Source(this.title, this.cite, this.doi);
+  final String title, cite, doi;
+
+  String get url => 'https://doi.org/$doi';
+}
+
+const kSources = <String, Source>{
+  'ahaAls': Source(
+    'Part 9: Adult Advanced Life Support. 2025 AHA Guidelines for CPR and ECC',
+    'Wigginton JG, et al. Circulation. 2025;152(Suppl 2).',
+    '10.1161/CIR.0000000000001376',
+  ),
+  'ercAls': Source(
+    'European Resuscitation Council Guidelines 2021: Adult advanced life support',
+    'Soar J, et al. Resuscitation. 2021;161:115-151.',
+    '10.1016/j.resuscitation.2021.02.010',
+  ),
+  'ecgStd': Source(
+    'Recommendations for the Standardization and Interpretation of the Electrocardiogram (AHA/ACC/HRS, Part I)',
+    'Kligfield P, et al. Circulation. 2007;115:1306-1324.',
+    '10.1161/CIRCULATIONAHA.106.180200',
+  ),
+  'ecgIvcd': Source(
+    'AHA/ACCF/HRS Recommendations for the Standardization and Interpretation of the ECG, Part III: Intraventricular Conduction Disturbances',
+    'Surawicz B, et al. Circulation. 2009;119:e235-e240.',
+    '10.1161/CIRCULATIONAHA.108.191095',
+  ),
+  'brady': Source(
+    '2018 ACC/AHA/HRS Guideline on the Evaluation and Management of Patients With Bradycardia and Cardiac Conduction Delay',
+    'Kusumoto FM, et al. Circulation. 2019;140:e382-e482.',
+    '10.1161/CIR.0000000000000628',
+  ),
+  'svt': Source(
+    '2015 ACC/AHA/HRS Guideline for the Management of Adult Patients With Supraventricular Tachycardia',
+    'Page RL, et al. Circulation. 2016;133:e506-e574.',
+    '10.1161/CIR.0000000000000311',
+  ),
+  'svtEsc': Source(
+    '2019 ESC Guidelines for the management of patients with supraventricular tachycardia',
+    'Brugada J, et al. Eur Heart J. 2020;41:655-720.',
+    '10.1093/eurheartj/ehz467',
+  ),
+  'af': Source(
+    '2023 ACC/AHA/ACCP/HRS Guideline for the Diagnosis and Management of Atrial Fibrillation',
+    'Joglar JA, et al. Circulation. 2024;149:e1-e156.',
+    '10.1161/CIR.0000000000001193',
+  ),
+  'afEsc': Source(
+    '2024 ESC Guidelines for the management of atrial fibrillation',
+    'Van Gelder IC, et al. Eur Heart J. 2024;45:3314-3414.',
+    '10.1093/eurheartj/ehae176',
+  ),
+  'va': Source(
+    '2017 AHA/ACC/HRS Guideline for Management of Patients With Ventricular Arrhythmias and the Prevention of Sudden Cardiac Death',
+    'Al-Khatib SM, et al. Circulation. 2018;138:e272-e391.',
+    '10.1161/CIR.0000000000000549',
+  ),
+  'vaEsc': Source(
+    '2022 ESC Guidelines for the management of patients with ventricular arrhythmias and the prevention of sudden cardiac death',
+    'Zeppenfeld K, et al. Eur Heart J. 2022;43:3997-4126.',
+    '10.1093/eurheartj/ehac262',
+  ),
+  'tdp': Source(
+    'Prevention of Torsade de Pointes in Hospital Settings (AHA/ACCF Scientific Statement)',
+    'Drew BJ, et al. Circulation. 2010;121:1047-1060.',
+    '10.1161/CIRCULATIONAHA.109.192704',
+  ),
+  'revert': Source(
+    'Postural modification to the standard Valsalva manoeuvre for emergency treatment of supraventricular tachycardias (REVERT)',
+    'Appelboam A, et al. Lancet. 2015;386:1747-1753.',
+    '10.1016/S0140-6736(15)61485-4',
+  ),
+};
+
+/// Her ritmin kartında gösterilen kaynaklar. ECG ölçütleri her kartta, tedavi kılavuzları ritme göre.
+const kRhythmSources = <String, List<String>>{
+  'nsr': ['ecgStd', 'ahaAls'],
+  'sinBrady': ['ecgStd', 'brady', 'ahaAls'],
+  'sinTachy': ['ecgStd', 'svt', 'ahaAls'],
+  'sinArr': ['ecgStd', 'brady'],
+  'pac': ['ecgStd', 'svtEsc'],
+  'mat': ['ecgStd', 'svt', 'svtEsc'],
+  'af': ['ecgStd', 'af', 'afEsc', 'ahaAls'],
+  'flutter': ['ecgStd', 'af', 'svt', 'ahaAls'],
+  'svt': ['ecgStd', 'svt', 'svtEsc', 'revert', 'ahaAls'],
+  'junctional': ['ecgStd', 'brady', 'ahaAls'],
+  'pvc': ['ecgStd', 'ecgIvcd', 'va', 'vaEsc'],
+  'bigeminy': ['ecgStd', 'ecgIvcd', 'va', 'vaEsc'],
+  'idio': ['ecgStd', 'ecgIvcd', 'vaEsc', 'ahaAls'],
+  'vt': ['ecgStd', 'ecgIvcd', 'ahaAls', 'va', 'vaEsc'],
+  'torsades': ['ecgStd', 'tdp', 'ahaAls', 'va'],
+  'vf': ['ahaAls', 'ercAls', 'va'],
+  'asystole': ['ahaAls', 'ercAls'],
+  'pea': ['ahaAls', 'ercAls'],
+  'av1': ['ecgStd', 'brady'],
+  'mobitz1': ['ecgStd', 'brady', 'ahaAls'],
+  'mobitz2': ['ecgStd', 'brady', 'ahaAls'],
+  'av3': ['ecgStd', 'brady', 'ahaAls'],
+  'paced': ['ecgStd', 'brady', 'ahaAls'],
+};
+
+List<Source> sourcesFor(String rhythmId) => [for (final k in kRhythmSources[rhythmId] ?? const ['ecgStd', 'ahaAls']) kSources[k]!];

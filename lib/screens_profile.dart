@@ -9,6 +9,7 @@ import 'mascot.dart';
 import 'names.dart';
 import 'reminders.dart';
 import 'rhythms.dart';
+import 'screens_atlas.dart';
 import 'screens_home.dart';
 import 'screens_pro.dart';
 import 'state.dart';
@@ -138,6 +139,7 @@ class ProfilePage extends StatelessWidget {
             ]),
           ),
           const SizedBox(height: 16),
+          Center(child: TextButton(onPressed: () => openSources(context), child: Text(t('Kaynaklar ve tıbbi referanslar', 'Sources and medical references'), style: ts(14, 800, C.inkSoft)))),
           if (Cfg.privacyUrl.isNotEmpty)
             Center(child: TextButton(onPressed: () => openLink(Cfg.privacyUrl), child: Text(t('Gizlilik Politikası', 'Privacy Policy'), style: ts(14, 800, C.inkSoft)))),
           Center(

@@ -5,6 +5,7 @@ import 'l10n.dart';
 import 'mascot.dart';
 import 'rhythms.dart';
 import 'screens_pro.dart';
+import 'sources.dart';
 import 'state.dart';
 import 'strip.dart';
 import 'theme.dart';
@@ -44,6 +45,8 @@ class AtlasPage extends StatelessWidget {
       Text(t('Ritim Atlası', 'Rhythm Atlas'), style: Txt.h1),
       const SizedBox(height: 4),
       Text(t('Her ritmin canlı şeridi ve kısa özeti burada. Takıldığında bak, ezberleme.', 'Every rhythm with its live strip and a short summary. Look things up here instead of memorizing.'), style: Txt.bodySoft),
+      const SizedBox(height: 12),
+      const SourcesLink(),
       const SizedBox(height: 18),
     ];
     for (final g in groups) {
@@ -180,7 +183,148 @@ class RhythmCard extends StatelessWidget {
       ),
       const SizedBox(height: 16),
       FieldPanel(r: r),
+      const SizedBox(height: 16),
+      SourcesPanel(sources: sourcesFor(r.id)),
     ]);
+  }
+}
+
+/// Ritmin dayandığı kılavuzlar; her satır DOI bağlantısını açar. Pro kilidinden bağımsız, herkes görür.
+/// Kartta kapalı başlar, başlığa dokununca açılır.
+class SourcesPanel extends StatefulWidget {
+  const SourcesPanel({super.key, required this.sources, this.initiallyOpen = false});
+  final List<Source> sources;
+  final bool initiallyOpen;
+
+  @override
+  State<SourcesPanel> createState() => _SourcesPanelState();
+}
+
+class _SourcesPanelState extends State<SourcesPanel> {
+  late bool _open = widget.initiallyOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final sources = widget.sources;
+    return Panel(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            Audio.tap();
+            setState(() => _open = !_open);
+          },
+          child: Row(children: [
+            const Icon(Icons.menu_book_rounded, color: C.grapeDark, size: 22),
+            const SizedBox(width: 8),
+            Expanded(child: Text('${t('Kaynaklar', 'Sources')} (${sources.length})', style: ts(17, 900, C.grapeDark))),
+            AnimatedRotation(
+              turns: _open ? .5 : 0,
+              duration: const Duration(milliseconds: 200),
+              child: const Icon(Icons.expand_more_rounded, color: C.grapeDark, size: 26),
+            ),
+          ]),
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 220),
+          curve: Curves.easeOut,
+          alignment: Alignment.topCenter,
+          child: !_open
+              ? const SizedBox(width: double.infinity)
+              : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  const SizedBox(height: 4),
+                  Text(t('Bu bilgiler aşağıdaki kılavuzlara dayanır. Açmak için dokun.', 'This information is based on the guidelines below. Tap to open.'), style: Txt.small),
+                  const SizedBox(height: 8),
+                  for (var i = 0; i < sources.length; i++) _SourceRow(s: sources[i], last: i == sources.length - 1),
+                ]),
+        ),
+      ]),
+    );
+  }
+}
+
+class _SourceRow extends StatelessWidget {
+  const _SourceRow({required this.s, this.last = false});
+  final Source s;
+  final bool last;
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: () {
+        Audio.tap();
+        openLink(s.url);
+      },
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 10),
+        decoration: BoxDecoration(border: last ? null : const Border(bottom: BorderSide(color: C.line, width: 1.5))),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(s.title, style: ts(14, 800, C.ink, 1.3)),
+              const SizedBox(height: 3),
+              Text(s.cite, style: ts(12.5, 700, C.inkSoft, 1.3)),
+              const SizedBox(height: 2),
+              Text('doi:${s.doi}', style: ts(12.5, 800, C.skyDark, 1.3)),
+            ]),
+          ),
+          const SizedBox(width: 8),
+          const Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.open_in_new_rounded, color: C.skyDark, size: 18)),
+        ]),
+      ),
+    );
+  }
+}
+
+/// Atlas başında ve profilde: tüm kaynakların listesine götüren bağlantı.
+class SourcesLink extends StatelessWidget {
+  const SourcesLink({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => openSources(context),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
+        const Icon(Icons.menu_book_rounded, color: C.grapeDark, size: 18),
+        const SizedBox(width: 6),
+        Flexible(child: Text(t('Kaynaklar ve tıbbi referanslar', 'Sources and medical references'), style: ts(14, 900, C.grapeDark))),
+        const Icon(Icons.chevron_right_rounded, color: C.grapeDark, size: 20),
+      ]),
+    );
+  }
+}
+
+void openSources(BuildContext context) {
+  Audio.tap();
+  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const SourcesScreen()));
+}
+
+class SourcesScreen extends StatelessWidget {
+  const SourcesScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: C.bg,
+      appBar: AppBar(
+        backgroundColor: C.bg,
+        surfaceTintColor: C.bg,
+        elevation: 0,
+        leading: IconButton(icon: const Icon(Icons.close_rounded, size: 30, color: C.inkSoft), onPressed: () => Navigator.of(context).pop()),
+        title: Text(t('Kaynaklar', 'Sources'), style: ts(20, 900, C.heart)),
+      ),
+      body: ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 36), children: [
+        Text(
+          t('${Cfg.appName}\'daki ritim ölçütleri, ayırt etme ipuçları ve saha yaklaşımları aşağıdaki uluslararası kılavuzlardan ve makalelerden derlenmiştir. Her ritmin kartında o ritme ait kaynaklar ayrıca listelenir.',
+              'The rhythm criteria, recognition tips and field management in ${Cfg.appName} are drawn from the international guidelines and papers below. Each rhythm card also lists its own sources.'),
+          style: Txt.body,
+        ),
+        const SizedBox(height: 16),
+        SourcesPanel(sources: kSources.values.toList(), initiallyOpen: true),
+        const SizedBox(height: 16),
+        Text(kClinicNote, style: ts(12.5, 700, C.inkSoft, 1.4)),
+      ]),
+    );
   }
 }
 

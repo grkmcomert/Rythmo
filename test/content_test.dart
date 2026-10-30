@@ -3,6 +3,7 @@ import 'package:rythmo/course.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/rhythms_en.dart';
+import 'package:rythmo/sources.dart';
 import 'package:rythmo/state.dart';
 import 'package:rythmo/synth.dart';
 
@@ -31,6 +32,16 @@ double bpm(String id, {double threshold = 0.5}) {
 
 void main() {
   group('İçerik', () {
+    test('Her ritmin en az bir tedavi/ölçüt kaynağı var ve anahtarlar geçerli', () {
+      expect(kRhythmSources.keys.toSet(), trRhythms.map((r) => r.id).toSet());
+      for (final e in kRhythmSources.entries) {
+        expect(e.value, isNotEmpty, reason: e.key);
+        for (final k in e.value) {
+          expect(kSources.containsKey(k), isTrue, reason: '${e.key} -> $k');
+        }
+      }
+    });
+
     test('TR ve EN ritim listeleri birebir eşleşir', () {
       expect(enRhythms.length, trRhythms.length);
       for (var i = 0; i < trRhythms.length; i++) {
