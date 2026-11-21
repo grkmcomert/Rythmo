@@ -1,0 +1,63 @@
+# Rythmo iOS: Codemagic'te imzalı IPA üretir ve TestFlight'a yükler; ayrıca App Store mağaza
+# sayfasını (21 dilde metinler + ekran görüntüleri) günceller. İncelemeye göndermez.
+# İmzalama: Codemagic ekip ayarlarındaki dağıtım sertifikası + com.grkmcomert.rythmo App Store profili.
+workflows:
+  rythmo-ios:
+    name: Rythmo - iOS TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: gow
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.grkmcomert.rythmo
+      vars:
+        APP_STORE_APP_ID: "6826685675"
+    scripts:
+      - name: Flutter dependencies
+        script: flutter pub get
+      - name: CocoaPods / SPM
+        script: flutter build ios --config-only --release --no-codesign
+      - name: Code signing
+        script: xcode-project use-profiles
+      - name: Build IPA
+        script: |
+          set -euo pipefail
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APP_ID" 2>/dev/null | tail -1 || echo 0)
+          [[ "$LATEST" =~ ^[0-9]+$ ]] || LATEST=0
+          NEXT=$((LATEST + 1))
+          NAME=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          echo "Sürüm: $NAME ($NEXT), TestFlight'taki son derleme: $LATEST"
+          flutter build ipa --release \
+            --build-name="$NAME" \
+            --build-number="$NEXT" \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
+
+  rythmo-store-listing:
+    name: Rythmo - App Store mağaza sayfası
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    integrations:
+      app_store_connect: gow
+    environment:
+      vars:
+        APP_STORE_APP_ID: "6826685675"
+        # Boş = info text shots. Tek adım için ör. "shots".
+        STEPS: ""
+    scripts:
+      - name: Python paketleri
+        script: python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests || python3 -m pip install --quiet pyjwt cryptography requests
+      - name: Mağaza sayfasını yükle
+        script: python3 tool/asc/asc_store.py $STEPS
