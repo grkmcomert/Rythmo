@@ -73,7 +73,10 @@ class Audio {
     if (_bgmStarted) _fadeTo(_musicVolume, ms: 600);
   }
 
-  static Future<void> _play(String n, double base) async {
+  /// Oynatıcı başına son ayarlanan hız; gereksiz setPlaybackRate çağrısı yapılmasın.
+  static final Map<String, double> _rate = {};
+
+  static Future<void> _play(String n, double base, {double rate = 1.0}) async {
     if (!Progress.i.sfx) return;
     final p = _fx[n];
     if (p == null) return;
@@ -81,6 +84,12 @@ class Audio {
     if (v <= 0.01) return;
     try {
       await p.stop();
+      if ((_rate[n] ?? 1.0) != rate) {
+        try {
+          await p.setPlaybackRate(rate);
+          _rate[n] = rate;
+        } catch (_) {}
+      }
       await p.play(AssetSource('audio/$n.wav'), volume: v);
     } catch (_) {}
   }
@@ -116,6 +125,31 @@ class Audio {
 
   static void beep() => _play('beep', 0.5);
   static void xp() => _play('xp', 0.7);
+
+  /// Kombo: her doğru cevapta ton biraz yükselir; çarpan eşiklerinde (3, 5, 8) titreşim sertleşir.
+  static void combo(int c) {
+    if (c < 2) {
+      correct();
+      return;
+    }
+    _play('correct', 0.8, rate: (1.0 + (c - 1) * 0.06).clamp(1.0, 1.6).toDouble());
+    final milestone = c == 3 || c == 5 || c == 8;
+    _hap(milestone ? HapticFeedback.heavyImpact : HapticFeedback.mediumImpact);
+  }
+
+  /// Sandık açılışı / büyük ödül.
+  static void chest({bool jackpot = false}) {
+    _play('complete', 0.85, rate: jackpot ? 1.2 : 1.0);
+    _hap(HapticFeedback.heavyImpact);
+    Future<void>.delayed(const Duration(milliseconds: 420), () => _play('xp', 0.8, rate: jackpot ? 1.25 : 1.1));
+  }
+
+  /// Seviye atlama, seri kutlaması, lig terfisi.
+  static void celebrate() {
+    _play('complete', 0.9, rate: 1.1);
+    _hap(HapticFeedback.heavyImpact);
+    Future<void>.delayed(const Duration(milliseconds: 300), () => _hap(HapticFeedback.mediumImpact));
+  }
 
   static Future<void> startMusic() async {
     if (!Progress.i.music || _bgmStarted) return;

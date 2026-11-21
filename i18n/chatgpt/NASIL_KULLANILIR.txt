@@ -1,0 +1,39 @@
+RYTHMO: ChatGPT İLE ÇEVİRİ REHBERİ
+
+Bir dil = 12 mesaj kadar iş (10 metin parçası + mağaza metni, İspanyolca ve Fransızca'da 2 mağaza metni).
+Sonra aynı dil için bir de KONTROL turu (10 mesaj). Hepsi kopyala-yapıştır, gerisini araç yapar.
+
+DİL SIRASI (en değerlisi önce)
+Zaten hazır: ja, ko, pt-BR (Gemini incelemesinden geçti), tr, en.
+Sıradaki: fr, es, de, zh-Hans, zh-Hant, it, ru, ar, hi, id, pl, nl, pt-PT, sv, uk, vi, th, he, cs, ro, hu, el, da, fi, nb, ms, sk, hr, ca, sl, bn, ur, ta, te, mr, gu, kn, ml, pa, or.
+Çoğu dilin taslağı zaten var, ama tıbbi içeriği güvenceye almak için ChatGPT çevirisi üstüne yazılır.
+
+HER DİL İÇİN ADIMLAR
+1) PowerShell'i proje klasöründe aç ve çalıştır:
+     powershell -ExecutionPolicy Bypass -File tool\chatgpt_loop.ps1 -Code fr
+   (-Code yerine dilin kodunu yaz: de, es, ja ...)
+2) ChatGPT'de YENİ bir sohbet aç. En güçlü / düşünen modeli seç.
+   i18n\chatgpt\talimat_ceviri.txt dosyasının içeriğini yapıştırıp gönder. (Her dil için bir kez.)
+3) Betikte Enter'a bas. Her parça için:
+     - Parça panoya kopyalanmıştır: ChatGPT'ye Ctrl+V ile yapıştır, gönder.
+     - Yanıt bitince yanıttaki KOPYALA düğmesine bas.
+     - Betik yanıtı doğrular. Doğruysa bip sesi çıkar ve sıradaki parça panoya gelir.
+     - Hata varsa (eksik anahtar, bozuk {0} yer tutucusu, geçersiz JSON...) düzeltme isteği panoya gelir:
+       ChatGPT'ye yapıştır, yeni yanıtı yine KOPYALA ile al.
+4) Bitince betik çeviriyi yerleştirir ve "kontrol turu" ister:
+     powershell -ExecutionPolicy Bypass -File tool\chatgpt_loop.ps1 -Code fr -Mode kontrol
+   ChatGPT'de BAŞKA yeni bir sohbet aç, bu sefer i18n\chatgpt\talimat_kontrol.txt'i yapıştır.
+   (Aynı sohbette kontrol etmesi güvenilir olmaz, bu yüzden yeni sohbet.)
+5) Kontrol bitince dil "incelendi" olur. Bana "fr bitti" yaz, ben uygulamaya ve mağazaya alırım.
+   (Kendin de yapabilirsin: dart tool\i18n_apply.dart)
+
+İPUÇLARI
+- Betik kapanırsa aynı komutu yeniden çalıştır: kabul edilen parçaları atlar, kaldığın yerden devam eder.
+- Parçalar küçük/büyük gelirse: dart tool\chatgpt_kit.dart prepare --size=6000 (varsayılan 9000 karakter).
+  Boyutu değiştirince o dil için kabul edilmiş parçaları sil (i18n\chatgpt\gelen\<kod>).
+- ChatGPT yanıtı kesilirse betik hata verir, "devam et" yazma. Bunun yerine parçayı küçültüp yeniden dene.
+- İlerleme: dart tool\chatgpt_kit.dart durum
+
+"BEN SANA ATARIM, SEN YERLEŞTİRİRSİN" YOLU
+ChatGPT yanıtını bana yapıştırabilirsin, ben kaydederim. Ama her yapıştırma benim kotamdan gider, 31 dil için
+bu çok pahalıdır. Betiği kullanmak daha ucuz ve hata yapmaz. Sadece sorun çıkan parçaları bana at.

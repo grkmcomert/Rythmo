@@ -1,0 +1,273 @@
+"""Rythmo: App Store Connect mağaza sayfasını günceller (App Store Connect API).
+
+fastlane/metadata/<yerel>/*.txt  -> ad, alt başlık, açıklama, anahtar kelimeler, tanıtım metni,
+                                    sürüm notları, destek / pazarlama / gizlilik bağlantıları
+fastlane/screenshots/<yerel>/*.jpg -> 6,7" iPhone ekran görüntüleri (var olanların yerine)
+
+Tekrar çalıştırılabilir: var olanı günceller, eksik dili ekler. İncelemeye GÖNDERMEZ.
+Gizli değerler ortam değişkeninden okunur, ekrana yazılmaz.
+
+Kullanım (GitHub Actions > "App Store mağaza sayfası"):
+  python tool/asc/asc_store.py [adım ...]      adımlar: check info text shots  (boşsa info text shots)
+  python tool/asc/asc_store.py check           yalnızca yerel dosyaları denetler, API'ye dokunmaz
+"""
+
+import hashlib
+import json
+import os
+import re
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+META = ROOT / "fastlane/metadata"
+SHOTS = ROOT / "fastlane/screenshots"
+API = "https://api.appstoreconnect.apple.com"
+APP_ID = os.environ.get("APP_STORE_APP_ID", "6826685675")
+SHOT_TYPE = "APP_IPHONE_67"  # 1290×2796
+LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "promotional_text": 170, "description": 4000, "release_notes": 4000}
+
+_token = {"value": "", "exp": 0}
+
+
+def locales():
+    return sorted(p.name for p in META.iterdir() if p.is_dir())
+
+
+def read(loc, key):
+    f = META / loc / f"{key}.txt"
+    return f.read_text(encoding="utf-8").strip() if f.exists() else ""
+
+
+def pubspec_version():
+    m = re.search(r"^version:\s*([0-9.]+)", (ROOT / "pubspec.yaml").read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else "1.0.0"
+
+
+# ── yerel denetim ──────────────────────────────────────────────
+
+
+def check():
+    print("\n=== Yerel denetim ===", flush=True)
+    bad = 0
+    for loc in locales():
+        for key, mx in LIMITS.items():
+            v = read(loc, key)
+            if not v:
+                print(f"  ! {loc}: {key} boş")
+                bad += 1
+            elif len(v) > mx:
+                print(f"  ! {loc}: {key} {len(v)}/{mx} karakter")
+                bad += 1
+        shots = sorted((SHOTS / loc).glob("*.jpg")) if (SHOTS / loc).exists() else []
+        if not 1 <= len(shots) <= 10:
+            print(f"  ! {loc}: {len(shots)} ekran görüntüsü (1-10 olmalı)")
+            bad += 1
+        print(f"  {loc}: '{read(loc, 'name')}' · {len(shots)} görüntü")
+    if bad:
+        raise SystemExit(f"{bad} sorun var, yükleme yapılmadı.")
+    print("  tamam")
+
+
+# ── API ────────────────────────────────────────────────────────
+
+
+def token() -> str:
+    import jwt
+
+    if time.time() < _token["exp"] - 60:
+        return _token["value"]
+    now = int(time.time())
+    _token["value"] = jwt.encode(
+        {"iss": os.environ["APP_STORE_CONNECT_ISSUER_ID"], "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"},
+        os.environ["APP_STORE_CONNECT_PRIVATE_KEY"],
+        algorithm="ES256",
+        headers={"kid": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"], "typ": "JWT"},
+    )
+    _token["exp"] = now + 1100
+    return _token["value"]
+
+
+class ApiError(Exception):
+    def __init__(self, status, body):
+        super().__init__(f"{status}: {body[:900]}")
+        self.status = status
+        self.body = body
+
+
+def call(method, path, body=None, params=None, ok=(200, 201, 204)):
+    import requests
+
+    url = path if path.startswith("http") else API + path
+    for attempt in range(5):
+        r = requests.request(method, url, params=params, data=json.dumps(body) if body is not None else None,
+                             headers={"Authorization": f"Bearer {token()}", "Content-Type": "application/json"}, timeout=90)
+        if r.status_code == 429 or r.status_code >= 500:
+            time.sleep(3 + attempt * 4)
+            continue
+        if r.status_code not in ok:
+            raise ApiError(r.status_code, r.text)
+        return r.json() if r.text else {}
+    raise ApiError(r.status_code, r.text)
+
+
+def get_all(path, params=None):
+    out, url, p = [], path, dict(params or {})
+    p.setdefault("limit", 200)
+    while url:
+        j = call("GET", url, params=p)
+        out += j.get("data", [])
+        url = j.get("links", {}).get("next")
+        p = None
+    return out
+
+
+def soft(label, fn):
+    try:
+        return fn()
+    except ApiError as e:
+        print(f"  ! {label}: {e}")
+        return None
+
+
+def editable_app_info():
+    infos = get_all(f"/v1/apps/{APP_ID}/appInfos")
+    for i in infos:
+        if i["attributes"].get("appStoreState") not in ("READY_FOR_DISTRIBUTION", "READY_FOR_SALE"):
+            return i
+    return infos[0]
+
+
+EDITABLE = ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY")
+
+
+def editable_version():
+    """Düzenlenebilir sürüm; yoksa pubspec.yaml'daki sürüm numarasıyla yenisi açılır."""
+    vs = get_all(f"/v1/apps/{APP_ID}/appStoreVersions", {"filter[platform]": "IOS"})
+    for v in vs:
+        if v["attributes"]["appStoreState"] in EDITABLE:
+            return v
+    busy = [v for v in vs if v["attributes"]["appStoreState"] in ("WAITING_FOR_REVIEW", "IN_REVIEW", "READY_FOR_REVIEW")]
+    if busy:
+        raise SystemExit(f"Sürüm {busy[0]['attributes']['versionString']} incelemede; metinler şu an değiştirilemez.")
+    ver = pubspec_version()
+    print(f"  düzenlenebilir sürüm yok, {ver} açılıyor")
+    return call("POST", "/v1/appStoreVersions", {"data": {"type": "appStoreVersions",
+                "attributes": {"platform": "IOS", "versionString": ver},
+                "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})["data"]
+
+
+def is_first_release():
+    vs = get_all(f"/v1/apps/{APP_ID}/appStoreVersions", {"filter[platform]": "IOS"})
+    return not any(v["attributes"]["appStoreState"] in ("READY_FOR_SALE", "READY_FOR_DISTRIBUTION", "REMOVED_FROM_SALE",
+                                                        "DEVELOPER_REMOVED_FROM_SALE", "REPLACED_WITH_NEW_VERSION") for v in vs)
+
+
+# ── adımlar ────────────────────────────────────────────────────
+
+
+def setup_info():
+    print("\n=== Ad, alt başlık, gizlilik bağlantısı ===", flush=True)
+    iid = editable_app_info()["id"]
+    have = {l["attributes"]["locale"]: l for l in get_all(f"/v1/appInfos/{iid}/appInfoLocalizations")}
+    for loc in locales():
+        attrs = {"name": read(loc, "name"), "subtitle": read(loc, "subtitle"), "privacyPolicyUrl": read(loc, "privacy_url")}
+        def run(loc=loc, attrs=attrs):
+            if loc in have:
+                call("PATCH", f"/v1/appInfoLocalizations/{have[loc]['id']}",
+                     {"data": {"type": "appInfoLocalizations", "id": have[loc]["id"], "attributes": attrs}})
+            else:
+                call("POST", "/v1/appInfoLocalizations", {"data": {"type": "appInfoLocalizations",
+                     "attributes": {"locale": loc, **attrs},
+                     "relationships": {"appInfo": {"data": {"type": "appInfos", "id": iid}}}}})
+            print(f"  {loc}: {attrs['name']} / {attrs['subtitle']}")
+        soft(loc, run)
+
+
+def setup_text():
+    print("\n=== Açıklama, anahtar kelimeler, tanıtım metni, sürüm notları ===", flush=True)
+    v = editable_version()
+    vid = v["id"]
+    print(f"  sürüm {v['attributes']['versionString']} ({v['attributes']['appStoreState']})")
+    first = is_first_release()
+    have = {l["attributes"]["locale"]: l for l in get_all(f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations")}
+    for loc in locales():
+        attrs = {
+            "description": read(loc, "description"),
+            "keywords": read(loc, "keywords"),
+            "promotionalText": read(loc, "promotional_text"),
+            "supportUrl": read(loc, "support_url"),
+            "marketingUrl": read(loc, "marketing_url"),
+        }
+        # İlk sürümde "Bu sürümde neler var" alanı yoktur; Apple yazılmasına izin vermez.
+        if not first:
+            attrs["whatsNew"] = read(loc, "release_notes")
+        def run(loc=loc, attrs=attrs):
+            if loc in have:
+                call("PATCH", f"/v1/appStoreVersionLocalizations/{have[loc]['id']}",
+                     {"data": {"type": "appStoreVersionLocalizations", "id": have[loc]["id"], "attributes": attrs}})
+            else:
+                have[loc] = call("POST", "/v1/appStoreVersionLocalizations", {"data": {"type": "appStoreVersionLocalizations",
+                                 "attributes": {"locale": loc, **attrs},
+                                 "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})["data"]
+            print(f"  {loc}: açıklama {len(attrs['description'])} kr, anahtar kelime {len(attrs['keywords'])} kr")
+        soft(loc, run)
+
+
+def upload_shot(sid, f: Path):
+    import requests
+
+    data = f.read_bytes()
+    a = call("POST", "/v1/appScreenshots", {"data": {"type": "appScreenshots",
+             "attributes": {"fileName": f.name, "fileSize": len(data)},
+             "relationships": {"appScreenshotSet": {"data": {"type": "appScreenshotSets", "id": sid}}}}})["data"]
+    for op in a["attributes"]["uploadOperations"]:
+        requests.request(op["method"], op["url"], data=data[op["offset"]: op["offset"] + op["length"]],
+                         headers={h["name"]: h["value"] for h in op["requestHeaders"]}, timeout=120).raise_for_status()
+    call("PATCH", f"/v1/appScreenshots/{a['id']}", {"data": {"type": "appScreenshots", "id": a["id"],
+         "attributes": {"uploaded": True, "sourceFileChecksum": hashlib.md5(data).hexdigest()}}})
+
+
+def setup_shots():
+    print("\n=== Ekran görüntüleri (6,7\" iPhone) ===", flush=True)
+    v = editable_version()
+    have = {l["attributes"]["locale"]: l for l in get_all(f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations")}
+    for loc in locales():
+        files = sorted((SHOTS / loc).glob("*.jpg")) if (SHOTS / loc).exists() else []
+        if not files:
+            continue
+        if loc not in have:
+            print(f"  ! {loc}: dil sürümde yok, önce 'text' adımı çalışmalı")
+            continue
+        def run(loc=loc, files=files):
+            lid = have[loc]["id"]
+            sets = {s["attributes"]["screenshotDisplayType"]: s for s in
+                    get_all(f"/v1/appStoreVersionLocalizations/{lid}/appScreenshotSets")}
+            if SHOT_TYPE in sets:
+                sid = sets[SHOT_TYPE]["id"]
+                for old in get_all(f"/v1/appScreenshotSets/{sid}/appScreenshots"):
+                    call("DELETE", f"/v1/appScreenshots/{old['id']}")
+            else:
+                sid = call("POST", "/v1/appScreenshotSets", {"data": {"type": "appScreenshotSets",
+                           "attributes": {"screenshotDisplayType": SHOT_TYPE},
+                           "relationships": {"appStoreVersionLocalization": {"data": {
+                               "type": "appStoreVersionLocalizations", "id": lid}}}}})["data"]["id"]
+            for f in files:
+                upload_shot(sid, f)
+            print(f"  {loc}: {len(files)} görüntü")
+        soft(loc, run)
+
+
+STEPS = {"check": check, "info": setup_info, "text": setup_text, "shots": setup_shots}
+
+if __name__ == "__main__":
+    chosen = sys.argv[1:] or ["info", "text", "shots"]
+    unknown = [s for s in chosen if s not in STEPS]
+    if unknown:
+        raise SystemExit(f"Bilinmeyen adım: {unknown}. Adımlar: {' '.join(STEPS)}")
+    if "check" not in chosen:
+        check()  # yerel dosyalarda sorun varsa hiçbir şey yüklenmez
+    for s in chosen:
+        STEPS[s]()
+    print("\nBitti. İncelemeye göndermek App Store Connect'te senin onayınla yapılır.")

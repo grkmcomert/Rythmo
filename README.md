@@ -30,7 +30,9 @@ Sonra `flutter run`. Paket adı / bundle id: `com.grkmcomert.rythmo`. Android'de
 
 Ücretsiz: Bölüm 1-3, atlas (şerit, özellikler, ayırt etme ipuçları), "Her Şeyden Biraz" alıştırması, ilk 3 rozet, banner reklam (yalnızca ana sekmelerde, ders sırasında asla), kalpler bitince reklam izleyerek devam, ders sonunda reklamla çift XP.
 Pro: tüm bölümler ve final, **"Sahada ne yapılır?"** notları ve vaka soruları (ilaç, şok, pacing), sınırsız kalp, "Şok mu, Değil mi?" turu ve tüm alıştırmalar, zayıf nokta analizi, 15 rozet ve **hiç reklam yok** (banner ve ödüllü reklamlar yüklenmez bile).
-Ücretsiz/Pro sınırı: `course.dart` > `kFreeUnits`; saha notu kilidi `screens_atlas.dart` > `FieldPanel`, vaka soruları `course.dart` > `QuizBuilder.scenario`.
+Ücretsiz/Pro sınırı: `course.dart` > `kFreeUnits` (2: Temeller + Sinüs Ritimleri; Pro ipuçları `proHintsVisible` ile ücretsiz bölümler bitene kadar gizlenir); saha notu kilidi `screens_atlas.dart` > `FieldPanel`, vaka soruları `course.dart` > `QuizBuilder.scenario`.
+
+Oyun döngüsü: kombo, sandık, günlük görevler ve lig kuralları `lib/game.dart`; ekranları (sandık, görev listesi, kutlama, 60 saniye modu, lig kartı) `lib/screens_game.dart`; kalıcı sayaçlar (seri koruma, altın kalp, rekorlar, lig, görev ilerlemesi) `lib/state.dart`.
 
 İçerik testleri: `flutter test` (TR/EN eşleşmesi, her sorunun geçerliliği, sentezlenen şeritlerin anlatılan hızlara uyması).
 
@@ -70,6 +72,12 @@ Repository secret'ları (Settings > Secrets and variables > Actions):
 | `APP_STORE_CONNECT_KEY_IDENTIFIER` | API anahtarının Key ID'si (`AuthKey_<KEY_ID>.p8`) |
 | `APP_STORE_CONNECT_PRIVATE_KEY` | `.p8` dosyasının tüm içeriği |
 | `CERTIFICATE_PRIVATE_KEY` | Dağıtım sertifikasının RSA özel anahtarı: `openssl genrsa -traditional 2048` çıktısı. Kaybetme; değişirse yeni sertifika oluşturulur. |
+
+### Mağaza sayfası (metinler ve ekran görüntüleri)
+
+`.github/workflows/app-store-listing.yml`: GitHub > Actions > **App Store mağaza sayfası** > Run workflow. 21 dilde `fastlane/metadata/<yerel>/*.txt` metinlerini ve `fastlane/screenshots/<yerel>/*.jpg` ekran görüntülerini (6,7" iPhone, 1290×2796) App Store Connect'e yükler, var olan görselleri değiştirir. İncelemeye göndermez. Aynı API anahtarı secret'larını kullanır. Adımlar: `info` (ad, alt başlık), `text` (açıklama, anahtar kelimeler, tanıtım metni, sürüm notları), `shots` (görseller), `check` (yalnızca denetim). Boş bırakılırsa ilk üçü çalışır; önce yerel denetim yapılır, sorun varsa hiçbir şey yüklenmez.
+
+Görselleri yenilemek: `flutter test tool/screenshots_test.dart` (çıktı `build/screenshots/<yerel>/1-5.png`), sonra JPEG'e çevirip `fastlane/screenshots/<yerel>/` altına koy (`ffmpeg -i 1.png -pix_fmt yuvj444p -q:v 3 1.jpg`).
 
 ## 7. Günlük hatırlatma
 

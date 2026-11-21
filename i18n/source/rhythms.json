@@ -1,0 +1,2096 @@
+[
+  {
+    "k": "d26d78eb",
+    "en": "Rythmo is for education only. In real patients, decisions and treatment follow current ACLS and national guidelines and the responsible physician.",
+    "tr": "Rythmo eğitim amaçlıdır. Gerçek hastada karar ve uygulama için güncel ACLS ve ulusal kılavuzlar ile yetkili hekim talimatı esastır.",
+    "ctx": "rhythms.dart:99"
+  },
+  {
+    "k": "cf0d58d0",
+    "en": "Normal Sinus Rhythm",
+    "tr": "Normal Sinüs Ritmi",
+    "ctx": "rhythm nsr: name"
+  },
+  {
+    "k": "9da90d1c",
+    "en": "NSR",
+    "tr": "NSR",
+    "ctx": "rhythm nsr: abbreviation"
+  },
+  {
+    "k": "4bbf0de1",
+    "en": "Sinus",
+    "tr": "Sinüs",
+    "ctx": "rhythm nsr: atlas group heading"
+  },
+  {
+    "k": "e750f2b7",
+    "en": "Regular",
+    "tr": "Düzenli",
+    "ctx": "rhythm nsr: regularity"
+  },
+  {
+    "k": "ccde5fd9",
+    "en": "Present, before every QRS, upright",
+    "tr": "Var, her QRS’den önce, dik",
+    "ctx": "rhythm nsr: P wave"
+  },
+  {
+    "k": "a2c90b9a",
+    "en": "0.12-0.20 s",
+    "tr": "0,12-0,20 sn",
+    "ctx": "rhythm nsr: PR interval"
+  },
+  {
+    "k": "7c3ffcbf",
+    "en": "Narrow (under 0.12 s)",
+    "tr": "Dar (0,12 sn’den kısa)",
+    "ctx": "rhythm nsr: QRS"
+  },
+  {
+    "k": "0f42c0e9",
+    "en": "The heart's normal electrical pattern: the SA node fires and the impulse travels down the normal pathway.",
+    "tr": "Kalbin normal elektrik düzeni: SA nod ateşler, uyarı doğru yoldan iner.",
+    "ctx": "rhythm nsr: summary"
+  },
+  {
+    "k": "185954ae",
+    "en": "Rate 60-100, regular rhythm, a P wave before every QRS, narrow QRS.",
+    "tr": "Hız 60-100, ritim düzenli, her QRS’den önce bir P var, QRS dar.",
+    "ctx": "rhythm nsr: one-sentence clue"
+  },
+  {
+    "k": "cd9815ac",
+    "en": "Every P wave is followed by a QRS, and every QRS by a T wave.",
+    "tr": "Her P dalgasını bir QRS, her QRS’yi bir T izler.",
+    "ctx": "rhythm nsr: recognition tip"
+  },
+  {
+    "k": "c26ecd21",
+    "en": "The R-R intervals are equal.",
+    "tr": "R-R aralıkları eşit.",
+    "ctx": "rhythm nsr: recognition tip"
+  },
+  {
+    "k": "56bdde82",
+    "en": "The P wave points up in lead II.",
+    "tr": "P dalgası DII derivasyonunda yukarı bakar.",
+    "ctx": "rhythm nsr: recognition tip"
+  },
+  {
+    "k": "769f3da4",
+    "en": "You will compare every other rhythm to this one, so learn it well.",
+    "tr": "Diğer tüm ritimleri bununla kıyaslarsın, ezberle.",
+    "ctx": "rhythm nsr: recognition tip"
+  },
+  {
+    "k": "b7d4ee84",
+    "en": "No treatment needed. But a normal rhythm on the monitor does not mean there is a pulse. Remember PEA.",
+    "tr": "Tedavi gerekmez. Ama monitörde normal ritim görmek nabız olduğu anlamına gelmez, PEA’yı unutma.",
+    "ctx": "rhythm nsr: field management (treatment)"
+  },
+  {
+    "k": "773b7089",
+    "en": "In normal sinus rhythm, every QRS is preceded by a P wave.",
+    "tr": "Normal sinüs ritminde her QRS’den önce bir P dalgası bulunur.",
+    "ctx": "rhythm nsr: true/false statement (answer: true)"
+  },
+  {
+    "k": "518fadc3",
+    "en": "In normal sinus rhythm, the heart rate is 100-150 bpm.",
+    "tr": "Normal sinüs ritminde kalp hızı 100-150/dk arasındadır.",
+    "ctx": "rhythm nsr: true/false statement (answer: false)"
+  },
+  {
+    "k": "55028020",
+    "en": "SB",
+    "tr": "SB",
+    "ctx": "rhythm sinBrady: abbreviation"
+  },
+  {
+    "k": "b4098a14",
+    "en": "Under 60 bpm",
+    "tr": "60/dk’nın altı",
+    "ctx": "rhythm sinBrady: rate"
+  },
+  {
+    "k": "c52f3a43",
+    "en": "Present, normal",
+    "tr": "Var, normal",
+    "ctx": "rhythm sinBrady: P wave"
+  },
+  {
+    "k": "7b59d24e",
+    "en": "Normal sinus rhythm, but slow: the rate is below 60.",
+    "tr": "Normal sinüs ritmi ama yavaş: hız 60’ın altında.",
+    "ctx": "rhythm sinBrady: summary"
+  },
+  {
+    "k": "a6e06f77",
+    "en": "Everything looks like normal sinus rhythm, but the rate is under 60 bpm.",
+    "tr": "Her şey normal sinüs gibi ama hız 60/dk’nın altında.",
+    "ctx": "rhythm sinBrady: one-sentence clue"
+  },
+  {
+    "k": "a67757a1",
+    "en": "The only difference is the rate: under 60 bpm.",
+    "tr": "Tek fark hız: 60/dk altı.",
+    "ctx": "rhythm sinBrady: recognition tip"
+  },
+  {
+    "k": "07eacacb",
+    "en": "The P-QRS-T relationship stays intact.",
+    "tr": "P-QRS-T ilişkisi bozulmaz.",
+    "ctx": "rhythm sinBrady: recognition tip"
+  },
+  {
+    "k": "4dc651ee",
+    "en": "It can be normal in athletes and during sleep.",
+    "tr": "Sporcularda ve uykuda normal olabilir.",
+    "ctx": "rhythm sinBrady: recognition tip"
+  },
+  {
+    "k": "2c74714f",
+    "en": "The real problem starts when there are symptoms (dizziness, low blood pressure).",
+    "tr": "Belirti varsa (baş dönmesi, hipotansiyon) asıl mesele başlar.",
+    "ctx": "rhythm sinBrady: recognition tip"
+  },
+  {
+    "k": "a0d2d755",
+    "en": "No treatment is needed without symptoms. In symptomatic (unstable) bradycardia give atropine; if there is no response, use transcutaneous pacing or an infusion.",
+    "tr": "Belirti yoksa genelde tedavi gerekmez. Belirtili (kararsız) bradikardide atropin, yanıt yoksa transkutanöz pacing veya infüzyon desteği.",
+    "ctx": "rhythm sinBrady: field management (treatment)"
+  },
+  {
+    "k": "b3f2c217",
+    "en": "Sinus bradycardia can be seen in athletes at rest.",
+    "tr": "Sporcularda dinlenirken sinüs bradikardisi görülebilir.",
+    "ctx": "rhythm sinBrady: true/false statement (answer: true)"
+  },
+  {
+    "k": "92dc0828",
+    "en": "In sinus bradycardia, the P wave disappears.",
+    "tr": "Sinüs bradikardisinde P dalgası kaybolur.",
+    "ctx": "rhythm sinBrady: true/false statement (answer: false)"
+  },
+  {
+    "k": "820bb47f",
+    "en": "The patient has a pulse of 38, blood pressure 70/40 and is confused. The monitor shows sinus bradycardia. What is your approach?",
+    "tr": "Hastanın nabzı 38/dk, tansiyonu 70/40, bilinci bulanık. Monitörde sinüs bradikardisi var. Yaklaşımın?",
+    "ctx": "rhythm sinBrady: case question"
+  },
+  {
+    "k": "df9d2b4b",
+    "en": "Prepare atropine and get ready for pacing",
+    "tr": "Atropin hazırla, pacing’e hazırlan",
+    "ctx": "rhythm sinBrady: case option (CORRECT)"
+  },
+  {
+    "k": "66498a47",
+    "en": "Just observe",
+    "tr": "Sadece takip et",
+    "ctx": "rhythm sinBrady: case option (wrong)"
+  },
+  {
+    "k": "41e1459c",
+    "en": "Defibrillate immediately",
+    "tr": "Hemen defibrilasyon",
+    "ctx": "rhythm sinBrady: case option (wrong)"
+  },
+  {
+    "k": "029cd9b6",
+    "en": "Give adenosine",
+    "tr": "Adenozin ver",
+    "ctx": "rhythm sinBrady: case option (wrong)"
+  },
+  {
+    "k": "5be81505",
+    "en": "In symptomatic (unstable) bradycardia the first-line drug is atropine. If it does not work, transcutaneous pacing or a dopamine/epinephrine infusion follows.",
+    "tr": "Belirtili (kararsız) bradikardide ilk seçenek atropindir. Yanıt yoksa transkutanöz pacing ya da dopamin/adrenalin infüzyonu gündeme gelir.",
+    "ctx": "rhythm sinBrady: case explanation"
+  },
+  {
+    "k": "6b02a2c2",
+    "en": "ST",
+    "tr": "ST",
+    "ctx": "rhythm sinTachy: abbreviation"
+  },
+  {
+    "k": "15df9282",
+    "en": "100-150 bpm",
+    "tr": "100-150/dk",
+    "ctx": "rhythm sinTachy: rate"
+  },
+  {
+    "k": "11ef1f19",
+    "en": "Present (may sit on top of the T wave)",
+    "tr": "Var (T dalgasının üstüne binebilir)",
+    "ctx": "rhythm sinTachy: P wave"
+  },
+  {
+    "k": "f9ac5459",
+    "en": "Normal or short",
+    "tr": "Normal ya da kısa",
+    "ctx": "rhythm sinTachy: PR interval"
+  },
+  {
+    "k": "8a3906f4",
+    "en": "Normal sinus rhythm, but fast. The cause is usually elsewhere: fever, pain, bleeding, fear.",
+    "tr": "Normal sinüs ritmi ama hızlı. Nedeni çoğunlukla başka yerde: ateş, ağrı, kanama, korku.",
+    "ctx": "rhythm sinTachy: summary"
+  },
+  {
+    "k": "78d5be67",
+    "en": "Rate over 100, P waves visible, regular rhythm, narrow QRS.",
+    "tr": "Hız 100’ün üstünde, P’ler görünüyor, ritim düzenli, QRS dar.",
+    "ctx": "rhythm sinTachy: one-sentence clue"
+  },
+  {
+    "k": "6c8b6389",
+    "en": "In a resting adult the rate usually does not exceed 150.",
+    "tr": "Dinlenen erişkinde hız genellikle 150’yi aşmaz.",
+    "ctx": "rhythm sinTachy: recognition tip"
+  },
+  {
+    "k": "de9ba0c7",
+    "en": "The rate rises and falls gradually, it does not start suddenly.",
+    "tr": "Hız ani değil, yavaş yavaş artıp azalır.",
+    "ctx": "rhythm sinTachy: recognition tip"
+  },
+  {
+    "k": "821b246b",
+    "en": "P waves are present but can land on the T wave at fast rates.",
+    "tr": "P dalgaları var ama kısalan aralıkta T’nin üstüne binebilir.",
+    "ctx": "rhythm sinTachy: recognition tip"
+  },
+  {
+    "k": "9c55374f",
+    "en": "You treat the cause, not the rhythm: fever, pain, hypovolemia, anxiety.",
+    "tr": "Ritmi değil nedeni tedavi edersin: ateş, ağrı, hipovolemi, anksiyete.",
+    "ctx": "rhythm sinTachy: recognition tip"
+  },
+  {
+    "k": "83737a2a",
+    "en": "Treat the cause, not the rhythm: pain, fever, bleeding, hypoxia, hypovolemia, anxiety.",
+    "tr": "Ritmi değil nedeni tedavi et: ağrı, ateş, kanama, hipoksi, hipovolemi, anksiyete.",
+    "ctx": "rhythm sinTachy: field management (treatment)"
+  },
+  {
+    "k": "5c9917f1",
+    "en": "In sinus tachycardia the main goal is to find the underlying cause.",
+    "tr": "Sinüs taşikardisinde asıl hedef altta yatan nedeni bulmaktır.",
+    "ctx": "rhythm sinTachy: true/false statement (answer: true)"
+  },
+  {
+    "k": "5bd335d6",
+    "en": "In sinus tachycardia the P wave is not visible.",
+    "tr": "Sinüs taşikardisinde P dalgası görülmez.",
+    "ctx": "rhythm sinTachy: true/false statement (answer: false)"
+  },
+  {
+    "k": "580284d9",
+    "en": "SA",
+    "tr": "SA",
+    "ctx": "rhythm sinArr: abbreviation"
+  },
+  {
+    "k": "a816cc98",
+    "en": "Slightly irregular (changes with breathing)",
+    "tr": "Hafif düzensiz (nefesle değişir)",
+    "ctx": "rhythm sinArr: regularity"
+  },
+  {
+    "k": "81251905",
+    "en": "Present, always the same shape",
+    "tr": "Var, hep aynı şekilde",
+    "ctx": "rhythm sinArr: P wave"
+  },
+  {
+    "k": "14f85d9d",
+    "en": "The rate speeds up when you breathe in and slows down when you breathe out. Normal in young, healthy people.",
+    "tr": "Nefes alırken hız artar, verirken azalır. Özellikle genç ve sağlıklılarda normaldir.",
+    "ctx": "rhythm sinArr: summary"
+  },
+  {
+    "k": "a1a1f5cc",
+    "en": "Normal P waves, narrow QRS, and the R-R interval lengthens and shortens with breathing.",
+    "tr": "P dalgaları normal, QRS dar, R-R aralığı nefesle birlikte uzayıp kısalıyor.",
+    "ctx": "rhythm sinArr: one-sentence clue"
+  },
+  {
+    "k": "0ec11e8a",
+    "en": "The irregularity is cyclic: slow, fast, slow.",
+    "tr": "Düzensizlik döngüsel: yavaşla, hızlan, yavaşla.",
+    "ctx": "rhythm sinArr: recognition tip"
+  },
+  {
+    "k": "8c6b57af",
+    "en": "The P wave has the same shape and comes before every QRS.",
+    "tr": "P dalgası hep aynı şekilde ve her QRS’nin önünde.",
+    "ctx": "rhythm sinArr: recognition tip"
+  },
+  {
+    "k": "93831872",
+    "en": "It looks irregular, but it is not a disease. It is linked to breathing.",
+    "tr": "Düzensiz görünse de hastalık değil, solunumla ilişkili.",
+    "ctx": "rhythm sinArr: recognition tip"
+  },
+  {
+    "k": "a754c23b",
+    "en": "Difference from AF: P waves are present and the irregularity is not random.",
+    "tr": "AF’den farkı: P dalgaları var ve düzensizlik rastgele değil.",
+    "ctx": "rhythm sinArr: recognition tip"
+  },
+  {
+    "k": "3f7d0344",
+    "en": "No treatment is needed. It is a common normal variant in children and young adults.",
+    "tr": "Tedavi gerekmez. Çocuk ve genç erişkinlerde sık görülen normal bir varyanttır.",
+    "ctx": "rhythm sinArr: field management (treatment)"
+  },
+  {
+    "k": "3bd51a3e",
+    "en": "Sinus arrhythmia is related to breathing.",
+    "tr": "Sinüs aritmisi solunumla ilişkilidir.",
+    "ctx": "rhythm sinArr: true/false statement (answer: true)"
+  },
+  {
+    "k": "bcc5fdff",
+    "en": "In sinus arrhythmia there is no P wave before the QRS.",
+    "tr": "Sinüs aritmisinde QRS’lerin önünde P dalgası bulunmaz.",
+    "ctx": "rhythm sinArr: true/false statement (answer: false)"
+  },
+  {
+    "k": "614c8eeb",
+    "en": "Premature Atrial Contraction",
+    "tr": "Prematüre Atriyal Kontraksiyon",
+    "ctx": "rhythm pac: name"
+  },
+  {
+    "k": "e36c21c0",
+    "en": "Atrial",
+    "tr": "Atriyal",
+    "ctx": "rhythm pac: atlas group heading"
+  },
+  {
+    "k": "8c775dff",
+    "en": "Depends on the underlying rhythm",
+    "tr": "Altta yatan ritme bağlı",
+    "ctx": "rhythm pac: rate"
+  },
+  {
+    "k": "71247b0e",
+    "en": "Irregular (early beat)",
+    "tr": "Düzensiz (erken atım)",
+    "ctx": "rhythm pac: regularity"
+  },
+  {
+    "k": "40d83e4d",
+    "en": "Comes early, different shape (inverted or altered)",
+    "tr": "Erken gelir, şekli farklı (ters ya da değişik)",
+    "ctx": "rhythm pac: P wave"
+  },
+  {
+    "k": "d8e5d5c5",
+    "en": "Usually normal",
+    "tr": "Genelde normal",
+    "ctx": "rhythm pac: PR interval"
+  },
+  {
+    "k": "0d914b1e",
+    "en": "An extra beat that comes early from the atria. Narrow QRS, preceded by an oddly shaped P wave.",
+    "tr": "Atriyumdan erken gelen fazladan bir atım. Dar QRS, öncesinde farklı şekilli bir P.",
+    "ctx": "rhythm pac: summary"
+  },
+  {
+    "k": "02169401",
+    "en": "An early narrow QRS inside a regular rhythm, preceded by a differently shaped P wave.",
+    "tr": "Düzenli bir ritmin içinde erken gelen dar QRS, öncesinde farklı şekilli bir P.",
+    "ctx": "rhythm pac: one-sentence clue"
+  },
+  {
+    "k": "e5e722e6",
+    "en": "The beat comes early, followed by a pause that is usually not fully compensatory (shorter than after a PVC).",
+    "tr": "Atım erken gelir, ardından genellikle tam telafi edici olmayan (PVC’dekinden kısa) bir duraklama olur.",
+    "ctx": "rhythm pac: recognition tip"
+  },
+  {
+    "k": "02d52000",
+    "en": "The QRS is narrow because the impulse travels down the normal pathway.",
+    "tr": "QRS dardır, çünkü uyarı ventriküle normal yoldan iner.",
+    "ctx": "rhythm pac: recognition tip"
+  },
+  {
+    "k": "f7183d10",
+    "en": "The P wave looks different from the others.",
+    "tr": "P dalgası diğerlerinden farklı görünür.",
+    "ctx": "rhythm pac: recognition tip"
+  },
+  {
+    "k": "261c8819",
+    "en": "Caffeine, stress and lack of sleep can increase PACs.",
+    "tr": "Kafein, stres ve uykusuzlukla artabilir.",
+    "ctx": "rhythm pac: recognition tip"
+  },
+  {
+    "k": "03485d19",
+    "en": "Usually harmless. Frequent PACs can be a warning sign for AF or SVT, so look at triggers and symptoms.",
+    "tr": "Genelde zararsızdır. Sık PAC’ler AF ya da SVT habercisi olabilir; tetikleyicilere ve belirtilere bak.",
+    "ctx": "rhythm pac: field management (treatment)"
+  },
+  {
+    "k": "afa24e16",
+    "en": "The early beat in a PAC usually has a narrow QRS.",
+    "tr": "PAC’de erken gelen atımın QRS’si genellikle dardır.",
+    "ctx": "rhythm pac: true/false statement (answer: true)"
+  },
+  {
+    "k": "27895a72",
+    "en": "The early beat in a PAC has a wide, odd-shaped QRS.",
+    "tr": "PAC’de erken atımın QRS’si geniş ve garip şekillidir.",
+    "ctx": "rhythm pac: true/false statement (answer: false)"
+  },
+  {
+    "k": "81452c17",
+    "en": "Multifocal Atrial Tachycardia",
+    "tr": "Multifokal Atriyal Taşikardi",
+    "ctx": "rhythm mat: name"
+  },
+  {
+    "k": "8d5c02af",
+    "en": "100-180 bpm",
+    "tr": "100-180/dk",
+    "ctx": "rhythm mat: rate"
+  },
+  {
+    "k": "b6f698cc",
+    "en": "Irregularly irregular",
+    "tr": "Düzensiz düzensiz",
+    "ctx": "rhythm mat: regularity"
+  },
+  {
+    "k": "691056f0",
+    "en": "At least 3 different P wave shapes",
+    "tr": "En az 3 farklı şekilde P",
+    "ctx": "rhythm mat: P wave"
+  },
+  {
+    "k": "7bf59325",
+    "en": "Variable",
+    "tr": "Değişken",
+    "ctx": "rhythm mat: PR interval"
+  },
+  {
+    "k": "3878a0c6",
+    "en": "Several different spots in the atria take turns firing: the P waves change shape and the rhythm is irregular. Classic in COPD.",
+    "tr": "Atriyumda birden fazla odak sırayla ateşliyor: P’lerin şekli değişiyor, ritim düzensiz. KOAH’lılarda klasiktir.",
+    "ctx": "rhythm mat: summary"
+  },
+  {
+    "k": "b2afe76b",
+    "en": "Irregularly irregular, rate over 100, at least three different P wave shapes.",
+    "tr": "Düzensiz düzensiz, hız 100 üstü, en az üç farklı P şekli.",
+    "ctx": "rhythm mat: one-sentence clue"
+  },
+  {
+    "k": "93cae6a0",
+    "en": "Look for at least 3 different P wave shapes.",
+    "tr": "En az 3 farklı P morfolojisi ara.",
+    "ctx": "rhythm mat: recognition tip"
+  },
+  {
+    "k": "1b961455",
+    "en": "The PR interval changes from beat to beat.",
+    "tr": "PR aralığı atımdan atıma değişir.",
+    "ctx": "rhythm mat: recognition tip"
+  },
+  {
+    "k": "3f1a0420",
+    "en": "Common in COPD and hypoxic patients.",
+    "tr": "KOAH ve hipoksik hastalarda sık görülür.",
+    "ctx": "rhythm mat: recognition tip"
+  },
+  {
+    "k": "5d3a9766",
+    "en": "Difference from AF: P waves exist, each one just looks different.",
+    "tr": "AF’den farkı: P dalgaları var, sadece her biri farklı.",
+    "ctx": "rhythm mat: recognition tip"
+  },
+  {
+    "k": "acfc846a",
+    "en": "Correct the underlying cause (hypoxia, COPD flare, electrolyte problems). Cardioversion does not work.",
+    "tr": "Altta yatan nedeni düzelt (hipoksi, KOAH alevlenmesi, elektrolit bozukluğu). Kardiyoversiyon işe yaramaz.",
+    "ctx": "rhythm mat: field management (treatment)"
+  },
+  {
+    "k": "2bd76941",
+    "en": "In MAT at least three different P wave shapes are seen.",
+    "tr": "MAT’ta en az üç farklı P dalgası şekli görülür.",
+    "ctx": "rhythm mat: true/false statement (answer: true)"
+  },
+  {
+    "k": "da6ba6af",
+    "en": "In MAT no P wave is ever seen.",
+    "tr": "MAT’ta P dalgası hiç görülmez.",
+    "ctx": "rhythm mat: true/false statement (answer: false)"
+  },
+  {
+    "k": "28d51b3e",
+    "en": "AF",
+    "tr": "AF",
+    "ctx": "rhythm af: abbreviation"
+  },
+  {
+    "k": "8d6bb9b4",
+    "en": "Very variable (100-180+ if uncontrolled)",
+    "tr": "Çok değişken (kontrolsüzse 100-180+)",
+    "ctx": "rhythm af: rate"
+  },
+  {
+    "k": "b7720963",
+    "en": "Absent, replaced by a quivering baseline",
+    "tr": "Yok, yerine titreyen taban çizgisi",
+    "ctx": "rhythm af: P wave"
+  },
+  {
+    "k": "456d0781",
+    "en": "The atria quiver instead of contracting in an organized way. The R-R intervals are completely random.",
+    "tr": "Atriyumlar düzenli kasılmak yerine titrer. R-R aralıkları tamamen rastgele.",
+    "ctx": "rhythm af: summary"
+  },
+  {
+    "k": "4a6ac97c",
+    "en": "Irregularly irregular rhythm, no P waves, a quivering baseline, narrow QRS.",
+    "tr": "Ritim düzensiz düzensiz, P dalgası yok, taban çizgisi titrek, QRS dar.",
+    "ctx": "rhythm af: one-sentence clue"
+  },
+  {
+    "k": "8a840090",
+    "en": "The strongest clue is the irregularly irregular rhythm.",
+    "tr": "En güçlü ipucu düzensiz düzensiz ritim.",
+    "ctx": "rhythm af: recognition tip"
+  },
+  {
+    "k": "73a2db1d",
+    "en": "No P waves, only fine fibrillation waves.",
+    "tr": "P yok, yerine ince fibrilasyon dalgaları var.",
+    "ctx": "rhythm af: recognition tip"
+  },
+  {
+    "k": "69b1c8de",
+    "en": "Clots can form in the atria, so the risk of stroke is increased.",
+    "tr": "Atriyumda pıhtı oluşabilir, inme riski artar.",
+    "ctx": "rhythm af: recognition tip"
+  },
+  {
+    "k": "5c77a4fe",
+    "en": "When the rate is uncontrolled it is called AF with rapid ventricular response.",
+    "tr": "Hız kontrolsüzse buna hızlı ventrikül yanıtlı AF denir.",
+    "ctx": "rhythm af: recognition tip"
+  },
+  {
+    "k": "3c6b765b",
+    "en": "If unstable, synchronized cardioversion; if stable, rate control. Anticoagulation is considered because of the clot risk.",
+    "tr": "Kararsızsa senkronize kardiyoversiyon, kararlıysa hız kontrolü. Pıhtı riski nedeniyle antikoagülasyon düşünülür.",
+    "ctx": "rhythm af: field management (treatment)"
+  },
+  {
+    "k": "6080657e",
+    "en": "In AF the R-R intervals are irregularly irregular.",
+    "tr": "AF’de R-R aralıkları düzensiz düzensizdir.",
+    "ctx": "rhythm af: true/false statement (answer: true)"
+  },
+  {
+    "k": "49a3207e",
+    "en": "In AF there is a clear P wave before every QRS.",
+    "tr": "AF’de her QRS’den önce net bir P dalgası bulunur.",
+    "ctx": "rhythm af: true/false statement (answer: false)"
+  },
+  {
+    "k": "71f5e419",
+    "en": "The pulse is 150 and irregular, blood pressure 75/40, with chest pain and confusion. The monitor shows AF. What is your approach?",
+    "tr": "Nabız 150 ve düzensiz, tansiyon 75/40, göğüs ağrısı ve bilinç bulanıklığı var. Monitörde AF görüyorsun. Yaklaşımın?",
+    "ctx": "rhythm af: case question"
+  },
+  {
+    "k": "7f353f3d",
+    "en": "Synchronized cardioversion",
+    "tr": "Senkronize kardiyoversiyon",
+    "ctx": "rhythm af: case option (CORRECT)"
+  },
+  {
+    "k": "99ed73e7",
+    "en": "Oral medication and observation only",
+    "tr": "Sadece oral ilaç ve takip",
+    "ctx": "rhythm af: case option (wrong)"
+  },
+  {
+    "k": "dd5d5d4d",
+    "en": "Asynchronous defibrillation",
+    "tr": "Asenkron defibrilasyon",
+    "ctx": "rhythm af: case option (wrong)"
+  },
+  {
+    "k": "77c8d433",
+    "en": "Epinephrine 1 mg",
+    "tr": "Adrenalin 1 mg",
+    "ctx": "rhythm af: case option (wrong)"
+  },
+  {
+    "k": "ec756d29",
+    "en": "In this case, atrial fibrillation is causing hemodynamic instability. Synchronized cardioversion is the correct answer.",
+    "tr": "Bu vakada atriyal fibrilasyon hemodinamik instabiliteye neden oluyor. Doğru yanıt senkronize kardiyoversiyondur.",
+    "ctx": "rhythm af: case explanation"
+  },
+  {
+    "k": "b97a3476",
+    "en": "AFL",
+    "tr": "AFL",
+    "ctx": "rhythm flutter: abbreviation"
+  },
+  {
+    "k": "72e10f59",
+    "en": "Atria ~300 bpm, ventricles usually 75-150",
+    "tr": "Atriyum ~300/dk, ventrikül genelde 75-150",
+    "ctx": "rhythm flutter: rate"
+  },
+  {
+    "k": "7d03cb54",
+    "en": "Usually regular (fixed conduction ratio)",
+    "tr": "Genelde düzenli (sabit ileti oranı)",
+    "ctx": "rhythm flutter: regularity"
+  },
+  {
+    "k": "c6c3492c",
+    "en": "Sawtooth flutter waves",
+    "tr": "Testere dişi flutter dalgaları",
+    "ctx": "rhythm flutter: P wave"
+  },
+  {
+    "k": "724344ee",
+    "en": "A circuit spins in the atria: the baseline looks like a saw blade.",
+    "tr": "Atriyumda dönen bir devre var: taban çizgisi testere dişi gibi.",
+    "ctx": "rhythm flutter: summary"
+  },
+  {
+    "k": "90fc5b80",
+    "en": "A sawtooth pattern on the baseline, narrow QRS, usually regular.",
+    "tr": "Taban çizgisinde testere dişi görünümü, QRS dar, ritim genelde düzenli.",
+    "ctx": "rhythm flutter: one-sentence clue"
+  },
+  {
+    "k": "d3ae810d",
+    "en": "The sawtooth (F waves) is the one clear clue.",
+    "tr": "Testere dişi (F dalgaları) tek ve net ipucu.",
+    "ctx": "rhythm flutter: recognition tip"
+  },
+  {
+    "k": "162b43aa",
+    "en": "The atria beat about 300 times a minute.",
+    "tr": "Atriyum yaklaşık 300/dk atar.",
+    "ctx": "rhythm flutter: recognition tip"
+  },
+  {
+    "k": "42e7d638",
+    "en": "The ventricles usually respond with 2:1 or 4:1 conduction.",
+    "tr": "Ventrikül genelde 2:1 ya da 4:1 iletimle yanıt verir.",
+    "ctx": "rhythm flutter: recognition tip"
+  },
+  {
+    "k": "06102b39",
+    "en": "With 2:1 conduction the ventricular rate is ~150 and it gets confused with SVT.",
+    "tr": "2:1 iletimde ventrikül hızı ~150 olur ve SVT ile karışır.",
+    "ctx": "rhythm flutter: recognition tip"
+  },
+  {
+    "k": "0a8e4b7c",
+    "en": "If hemodynamically unstable, use synchronized cardioversion. If stable, consider rate control and anticoagulation.",
+    "tr": "Hemodinamik olarak kararsızsa senkronize kardiyoversiyon uygulanır. Kararlıysa hız kontrolü ve antikoagülasyon değerlendirilir.",
+    "ctx": "rhythm flutter: field management (treatment)"
+  },
+  {
+    "k": "9eca02af",
+    "en": "In atrial flutter the baseline has a sawtooth appearance.",
+    "tr": "Atriyal flutterde taban çizgisi testere dişi görünümündedir.",
+    "ctx": "rhythm flutter: true/false statement (answer: true)"
+  },
+  {
+    "k": "b6b99eef",
+    "en": "In atrial flutter the atrial rate is about 60 bpm.",
+    "tr": "Atriyal flutterde atriyum hızı yaklaşık 60/dk’dır.",
+    "ctx": "rhythm flutter: true/false statement (answer: false)"
+  },
+  {
+    "k": "5a33056c",
+    "en": "Supraventricular Tachycardia",
+    "tr": "Supraventriküler Taşikardi",
+    "ctx": "rhythm svt: name"
+  },
+  {
+    "k": "c0b291f7",
+    "en": "Nodal",
+    "tr": "Nodal",
+    "ctx": "rhythm svt: atlas group heading"
+  },
+  {
+    "k": "b4c13cd2",
+    "en": "Very regular (as if drawn with a ruler)",
+    "tr": "Çok düzenli (cetvelle çizilmiş gibi)",
+    "ctx": "rhythm svt: regularity"
+  },
+  {
+    "k": "052f7085",
+    "en": "Usually not visible",
+    "tr": "Genelde görünmez",
+    "ctx": "rhythm svt: P wave"
+  },
+  {
+    "k": "6e51bb18",
+    "en": "A narrow-complex tachycardia that starts suddenly, stops suddenly, and is very fast and very regular.",
+    "tr": "Ani başlayıp ani biten, çok hızlı ve çok düzenli, dar kompleksli taşikardi.",
+    "ctx": "rhythm svt: summary"
+  },
+  {
+    "k": "62e309ab",
+    "en": "Rate 150-250, perfectly regular, no visible P waves, narrow QRS.",
+    "tr": "Hız 150-250, tamamen düzenli, P görünmüyor, QRS dar.",
+    "ctx": "rhythm svt: one-sentence clue"
+  },
+  {
+    "k": "b20cc6e5",
+    "en": "It starts suddenly and stops suddenly.",
+    "tr": "Ani başlar, ani biter.",
+    "ctx": "rhythm svt: recognition tip"
+  },
+  {
+    "k": "8c64be13",
+    "en": "The rhythm is as regular as a metronome.",
+    "tr": "Ritim metronom gibi düzenli.",
+    "ctx": "rhythm svt: recognition tip"
+  },
+  {
+    "k": "d66ea4a2",
+    "en": "The rate is usually above 150.",
+    "tr": "Hız genelde 150’nin üstünde.",
+    "ctx": "rhythm svt: recognition tip"
+  },
+  {
+    "k": "10160fa3",
+    "en": "Difference from sinus tachycardia: sudden onset and a much higher rate.",
+    "tr": "Sinüs taşikardisinden farkı: ani başlangıç ve çok yüksek hız.",
+    "ctx": "rhythm svt: recognition tip"
+  },
+  {
+    "k": "25f8d767",
+    "en": "If stable, vagal maneuvers (e.g. modified Valsalva), then adenosine as a rapid IV bolus followed by a saline flush. If unstable, synchronized cardioversion.",
+    "tr": "Kararlıysa vagal manevra (ör. modifiye Valsalva), olmazsa adenozin hızlı IV bolus ve ardından serum itmesi. Kararsızsa senkronize kardiyoversiyon.",
+    "ctx": "rhythm svt: field management (treatment)"
+  },
+  {
+    "k": "75c7124a",
+    "en": "SVT starts suddenly and ends suddenly.",
+    "tr": "SVT ani başlar ve ani sonlanır.",
+    "ctx": "rhythm svt: true/false statement (answer: true)"
+  },
+  {
+    "k": "490b8f9f",
+    "en": "SVT is clearly irregular.",
+    "tr": "SVT’de ritim belirgin şekilde düzensizdir.",
+    "ctx": "rhythm svt: true/false statement (answer: false)"
+  },
+  {
+    "k": "8801e3e6",
+    "en": "A young patient has sudden palpitations. Pulse 190 and regular, blood pressure 110/70, alert. The monitor shows a narrow-complex tachycardia. Your first step?",
+    "tr": "Genç hasta, ani başlayan çarpıntı. Nabız 190 ve düzenli, tansiyon 110/70, bilinç açık. Monitörde dar QRS’li taşikardi. İlk adımın?",
+    "ctx": "rhythm svt: case question"
+  },
+  {
+    "k": "bc6f20a3",
+    "en": "Vagal maneuver",
+    "tr": "Vagal manevra",
+    "ctx": "rhythm svt: case option (CORRECT)"
+  },
+  {
+    "k": "6f9d94b2",
+    "en": "Atropine 1 mg",
+    "tr": "Atropin 1 mg",
+    "ctx": "rhythm svt: case option (wrong)"
+  },
+  {
+    "k": "9b9f3efd",
+    "en": "Chest compressions",
+    "tr": "Kalp masajı",
+    "ctx": "rhythm svt: case option (wrong)"
+  },
+  {
+    "k": "b78665f2",
+    "en": "In stable SVT the first step is a vagal maneuver, then adenosine (rapid IV bolus) if it fails. If unstable, synchronized cardioversion.",
+    "tr": "Kararlı SVT’de ilk adım vagal manevradır, olmazsa adenozin (hızlı IV bolus). Kararsızsa senkronize kardiyoversiyon.",
+    "ctx": "rhythm svt: case explanation"
+  },
+  {
+    "k": "e3be7981",
+    "en": "Junctional (Nodal) Rhythm",
+    "tr": "Junctional (Nodal) Ritim",
+    "ctx": "rhythm junctional: name"
+  },
+  {
+    "k": "3ef1145d",
+    "en": "JR",
+    "tr": "JR",
+    "ctx": "rhythm junctional: abbreviation"
+  },
+  {
+    "k": "8679e62d",
+    "en": "Absent, inverted, or right behind the QRS",
+    "tr": "Yok, ters ya da QRS’in hemen arkasında",
+    "ctx": "rhythm junctional: P wave"
+  },
+  {
+    "k": "60293069",
+    "en": "Absent or under 0.12 s",
+    "tr": "Yok ya da 0,12 sn’den kısa",
+    "ctx": "rhythm junctional: PR interval"
+  },
+  {
+    "k": "c02f7406",
+    "en": "The AV node or the tissue around it takes over as pacemaker: the P wave is absent or inverted.",
+    "tr": "AV nod ya da çevresi pacemaker görevini devralır: P yok ya da ters.",
+    "ctx": "rhythm junctional: summary"
+  },
+  {
+    "k": "80c17604",
+    "en": "Slow and regular, narrow QRS, P wave absent or inverted.",
+    "tr": "Yavaş ve düzenli, QRS dar, P yok ya da ters.",
+    "ctx": "rhythm junctional: one-sentence clue"
+  },
+  {
+    "k": "8d68e9bd",
+    "en": "When the SA node goes silent, the AV node steps in (escape rhythm).",
+    "tr": "SA nod susunca AV nod devreye girer (kaçış ritmi).",
+    "ctx": "rhythm junctional: recognition tip"
+  },
+  {
+    "k": "dcf913fc",
+    "en": "The P wave is either absent, inverted, or right behind the QRS.",
+    "tr": "P dalgası ya yok, ya ters, ya da QRS’in hemen arkasında.",
+    "ctx": "rhythm junctional: recognition tip"
+  },
+  {
+    "k": "db07afb1",
+    "en": "The rate is 40-60 bpm. At 60-100 it is accelerated junctional, above 100 it is junctional tachycardia.",
+    "tr": "Hız 40-60/dk. 60-100 ise akselere junctional, 100 üstüyse junctional taşikardi.",
+    "ctx": "rhythm junctional: recognition tip"
+  },
+  {
+    "k": "78da3162",
+    "en": "The QRS is narrow because the ventricles are activated normally.",
+    "tr": "QRS dar çünkü ventrikül normal yoldan aktive olur.",
+    "ctx": "rhythm junctional: recognition tip"
+  },
+  {
+    "k": "1fd1d4c6",
+    "en": "If there are no symptoms, look for the cause (digoxin toxicity, ischemia). If symptomatic, follow the bradycardia algorithm.",
+    "tr": "Belirtisizse nedeni araştır (dijital toksisitesi, iskemi). Belirtiliyse bradikardi algoritması uygulanır.",
+    "ctx": "rhythm junctional: field management (treatment)"
+  },
+  {
+    "k": "d2d3085d",
+    "en": "In a junctional rhythm the P wave may be inverted or not visible at all.",
+    "tr": "Junctional ritimde P dalgası ters olabilir ya da hiç görülmeyebilir.",
+    "ctx": "rhythm junctional: true/false statement (answer: true)"
+  },
+  {
+    "k": "41f1a1b2",
+    "en": "The typical rate of a junctional rhythm is 100-150 bpm.",
+    "tr": "Junctional ritmin tipik hızı 100-150/dk’dır.",
+    "ctx": "rhythm junctional: true/false statement (answer: false)"
+  },
+  {
+    "k": "8476548f",
+    "en": "Premature Ventricular Contraction",
+    "tr": "Prematüre Ventriküler Kontraksiyon",
+    "ctx": "rhythm pvc: name"
+  },
+  {
+    "k": "e04f6d7a",
+    "en": "Ventricular",
+    "tr": "Ventriküler",
+    "ctx": "rhythm pvc: atlas group heading"
+  },
+  {
+    "k": "37447485",
+    "en": "Absent before the early beat",
+    "tr": "Erken atımda yok",
+    "ctx": "rhythm pvc: P wave"
+  },
+  {
+    "k": "50c66538",
+    "en": "Absent",
+    "tr": "Yok",
+    "ctx": "rhythm pvc: PR interval"
+  },
+  {
+    "k": "637c257a",
+    "en": "Wide and odd-shaped",
+    "tr": "Geniş ve garip şekilli",
+    "ctx": "rhythm pvc: QRS"
+  },
+  {
+    "k": "6581ffa4",
+    "en": "An extra beat that comes early from the ventricles: a wide, distorted QRS with a T wave pointing the opposite way.",
+    "tr": "Ventrikülden erken gelen fazladan atım: geniş, bozuk görünümlü QRS, ters yönde T dalgası.",
+    "ctx": "rhythm pvc: summary"
+  },
+  {
+    "k": "47a7dd0d",
+    "en": "An early, wide, odd-shaped QRS. No P wave before it, the T wave points the opposite way, then a long pause.",
+    "tr": "Erken gelen, geniş ve garip şekilli QRS. Öncesinde P yok, T ters yönde, ardından uzun bir duraklama.",
+    "ctx": "rhythm pvc: one-sentence clue"
+  },
+  {
+    "k": "afe16c41",
+    "en": "A wide and odd-shaped QRS.",
+    "tr": "Geniş ve garip şekilli QRS.",
+    "ctx": "rhythm pvc: recognition tip"
+  },
+  {
+    "k": "b893ee4f",
+    "en": "There is no P wave before it.",
+    "tr": "Öncesinde P dalgası yok.",
+    "ctx": "rhythm pvc: recognition tip"
+  },
+  {
+    "k": "eccf535d",
+    "en": "The T wave points opposite to the QRS.",
+    "tr": "T dalgası QRS’e ters yönde.",
+    "ctx": "rhythm pvc: recognition tip"
+  },
+  {
+    "k": "c0c2f540",
+    "en": "A full compensatory pause usually follows.",
+    "tr": "Ardından genellikle tam telafi edici duraklama gelir.",
+    "ctx": "rhythm pvc: recognition tip"
+  },
+  {
+    "k": "5d3bb06a",
+    "en": "An occasional PVC is usually harmless. Three or more in a row = VT. In acute MI, frequent PVCs and the \"R on T\" phenomenon carry a risk of VT/VF.",
+    "tr": "Tek tük PVC genelde zararsızdır. Arka arkaya 3 ve üstü PVC = VT. Akut MI’da sık PVC ve “R on T” fenomeni VT/VF riski taşır.",
+    "ctx": "rhythm pvc: field management (treatment)"
+  },
+  {
+    "k": "23165628",
+    "en": "The QRS of a PVC is wide.",
+    "tr": "PVC’nin QRS’si geniştir.",
+    "ctx": "rhythm pvc: true/false statement (answer: true)"
+  },
+  {
+    "k": "5906a488",
+    "en": "A PVC is always preceded by a normal P wave.",
+    "tr": "PVC’nin önünde her zaman normal bir P dalgası bulunur.",
+    "ctx": "rhythm pvc: true/false statement (answer: false)"
+  },
+  {
+    "k": "66fa4db1",
+    "en": "VB",
+    "tr": "VB",
+    "ctx": "rhythm bigeminy: abbreviation"
+  },
+  {
+    "k": "02148450",
+    "en": "Regularly irregular (normal, PVC, normal, PVC)",
+    "tr": "Düzenli düzensiz (normal, PVC, normal, PVC)",
+    "ctx": "rhythm bigeminy: regularity"
+  },
+  {
+    "k": "5a4a4bf0",
+    "en": "Present on the normal beats",
+    "tr": "Normal atımlarda var",
+    "ctx": "rhythm bigeminy: P wave"
+  },
+  {
+    "k": "0eee06ba",
+    "en": "Normal on the normal beats",
+    "tr": "Normal atımlarda normal",
+    "ctx": "rhythm bigeminy: PR interval"
+  },
+  {
+    "k": "e13680f7",
+    "en": "Alternating narrow and wide",
+    "tr": "Dar ve geniş dönüşümlü",
+    "ctx": "rhythm bigeminy: QRS"
+  },
+  {
+    "k": "8846123a",
+    "en": "Every normal beat is followed by a PVC: narrow, wide, narrow, wide.",
+    "tr": "Her normal atımı bir PVC izler: dar, geniş, dar, geniş.",
+    "ctx": "rhythm bigeminy: summary"
+  },
+  {
+    "k": "a7ad37a7",
+    "en": "One narrow and one wide QRS alternate, every normal beat is followed by a PVC.",
+    "tr": "Bir dar bir geniş QRS dönüşümlü gidiyor, her normal atımı bir PVC izliyor.",
+    "ctx": "rhythm bigeminy: one-sentence clue"
+  },
+  {
+    "k": "81bdf7ba",
+    "en": "Every second beat is a PVC.",
+    "tr": "Her ikinci atım bir PVC.",
+    "ctx": "rhythm bigeminy: recognition tip"
+  },
+  {
+    "k": "f2521050",
+    "en": "If every third beat is a PVC, it is called trigeminy.",
+    "tr": "Her üç atımda bir PVC olursa buna trigemini denir.",
+    "ctx": "rhythm bigeminy: recognition tip"
+  },
+  {
+    "k": "9c517493",
+    "en": "Two PVCs in a row are called a couplet.",
+    "tr": "İki PVC arka arkaya gelirse buna couplet denir.",
+    "ctx": "rhythm bigeminy: recognition tip"
+  },
+  {
+    "k": "4ecf3512",
+    "en": "The PVCs may not be felt as a pulse: the palpated rate can be lower than the monitor rate.",
+    "tr": "PVC’ler nabız olarak hissedilmeyebilir: elle sayılan nabız monitördeki hızdan düşük çıkabilir.",
+    "ctx": "rhythm bigeminy: recognition tip"
+  },
+  {
+    "k": "7d026c47",
+    "en": "Look for the cause: digoxin toxicity, electrolyte problems, ischemia. Treatment may be needed if symptomatic.",
+    "tr": "Nedene bak: dijital toksisitesi, elektrolit bozukluğu, iskemi. Belirtiliyse tedavi gerekebilir.",
+    "ctx": "rhythm bigeminy: field management (treatment)"
+  },
+  {
+    "k": "a1d218c8",
+    "en": "In ventricular bigeminy every normal beat is followed by a PVC.",
+    "tr": "Ventriküler bigeminide her normal atımı bir PVC izler.",
+    "ctx": "rhythm bigeminy: true/false statement (answer: true)"
+  },
+  {
+    "k": "86a53be9",
+    "en": "In ventricular bigeminy all QRS complexes are narrow.",
+    "tr": "Ventriküler bigeminide tüm QRS’ler dardır.",
+    "ctx": "rhythm bigeminy: true/false statement (answer: false)"
+  },
+  {
+    "k": "e47b5ae7",
+    "en": "Idioventricular Rhythm",
+    "tr": "İdyoventriküler Ritim",
+    "ctx": "rhythm idio: name"
+  },
+  {
+    "k": "0ad76bec",
+    "en": "IVR",
+    "tr": "IVR",
+    "ctx": "rhythm idio: abbreviation"
+  },
+  {
+    "k": "f789915a",
+    "en": "The ventricle is left on its own and becomes the pacemaker: slow, wide, no P waves. The last safety net.",
+    "tr": "Ventrikül tek başına kalıp pacemaker olur: yavaş, geniş, P yok. Son sigorta gibi.",
+    "ctx": "rhythm idio: summary"
+  },
+  {
+    "k": "fd4600e5",
+    "en": "Very slow (20-40 bpm), regular, no P waves, wide QRS.",
+    "tr": "Çok yavaş (20-40/dk), düzenli, P yok, QRS geniş.",
+    "ctx": "rhythm idio: one-sentence clue"
+  },
+  {
+    "k": "c201070b",
+    "en": "The last rescue (escape) rhythm.",
+    "tr": "Son kurtarma (kaçış) ritmi.",
+    "ctx": "rhythm idio: recognition tip"
+  },
+  {
+    "k": "32ed4155",
+    "en": "Rate 20-40 bpm, wide QRS, no P waves.",
+    "tr": "Hız 20-40/dk, geniş QRS, P yok.",
+    "ctx": "rhythm idio: recognition tip"
+  },
+  {
+    "k": "09ca2821",
+    "en": "At 40-100 bpm it is called accelerated idioventricular rhythm (AIVR).",
+    "tr": "Hız 40-100 olursa akselere idyoventriküler ritim (AIVR) denir.",
+    "ctx": "rhythm idio: recognition tip"
+  },
+  {
+    "k": "92668776",
+    "en": "It is an escape rhythm: do not suppress it with antiarrhythmics (lidocaine, amiodarone), the heart could lose its last pacemaker.",
+    "tr": "Kaçış ritmidir: antiaritmik ilaçla (lidokain, amiodaron) baskılanmaz, kalbin son pacemaker’ı susabilir.",
+    "ctx": "rhythm idio: recognition tip"
+  },
+  {
+    "k": "2be3a727",
+    "en": "Pulse first: if there is no pulse, manage it as PEA (CPR + epinephrine, no shock). With a pulse and symptoms, follow the bradycardia algorithm (atropine, transcutaneous pacing). Do not give antiarrhythmics.",
+    "tr": "Önce nabız: nabız yoksa PEA gibi yönet (CPR + adrenalin, şok yok). Nabız var ve belirtiliyse bradikardi algoritması (atropin, transkutanöz pacing). Antiaritmik verme.",
+    "ctx": "rhythm idio: field management (treatment)"
+  },
+  {
+    "k": "06f90f57",
+    "en": "In idioventricular rhythm there is no P wave and the QRS is wide.",
+    "tr": "İdyoventriküler ritimde P dalgası yoktur ve QRS geniştir.",
+    "ctx": "rhythm idio: true/false statement (answer: true)"
+  },
+  {
+    "k": "6539a3a9",
+    "en": "The rate of idioventricular rhythm is usually 60-100 bpm.",
+    "tr": "İdyoventriküler ritmin hızı genellikle 60-100/dk’dır.",
+    "ctx": "rhythm idio: true/false statement (answer: false)"
+  },
+  {
+    "k": "78fa6a07",
+    "en": "VT",
+    "tr": "VT",
+    "ctx": "rhythm vt: abbreviation"
+  },
+  {
+    "k": "b8675687",
+    "en": "100-250 bpm",
+    "tr": "100-250/dk",
+    "ctx": "rhythm vt: rate"
+  },
+  {
+    "k": "fd770992",
+    "en": "Usually regular",
+    "tr": "Genelde düzenli",
+    "ctx": "rhythm vt: regularity"
+  },
+  {
+    "k": "1fc81ce5",
+    "en": "Usually not visible; if seen, unrelated to the QRS (AV dissociation)",
+    "tr": "Genelde görünmez; görülürse QRS ile ilişkisiz (AV disosiyasyon)",
+    "ctx": "rhythm vt: P wave"
+  },
+  {
+    "k": "11d7a5a5",
+    "en": "A fast, wide and regular rhythm that starts in the ventricles: similar-looking wide QRS complexes follow one another.",
+    "tr": "Ventrikülden kaynaklanan hızlı, geniş ve düzenli ritim: birbirine benzeyen geniş QRS’ler arka arkaya dizilir.",
+    "ctx": "rhythm vt: summary"
+  },
+  {
+    "k": "c77c7d9e",
+    "en": "Very fast, wide QRS, usually regular, no visible P waves.",
+    "tr": "Çok hızlı, geniş QRS, genelde düzenli, P görünmüyor.",
+    "ctx": "rhythm vt: one-sentence clue"
+  },
+  {
+    "k": "30975492",
+    "en": "3 or more PVCs in a row at a rate over 100 = VT.",
+    "tr": "Arka arkaya 3 ya da daha fazla PVC ve hız 100 üstü = VT.",
+    "ctx": "rhythm vt: recognition tip"
+  },
+  {
+    "k": "28ae308b",
+    "en": "Treat a wide-complex tachycardia as VT until proven otherwise.",
+    "tr": "Geniş kompleksli taşikardiyi aksi ispatlanana kadar VT kabul et.",
+    "ctx": "rhythm vt: recognition tip"
+  },
+  {
+    "k": "1f1ddb52",
+    "en": "It can be with or without a pulse.",
+    "tr": "Nabızlı ya da nabızsız olabilir.",
+    "ctx": "rhythm vt: recognition tip"
+  },
+  {
+    "k": "b06909a1",
+    "en": "Pulseless VT is treated like VF: defibrillation.",
+    "tr": "Nabızsız VT, VF gibi tedavi edilir: defibrilasyon.",
+    "ctx": "rhythm vt: recognition tip"
+  },
+  {
+    "k": "025fb4e5",
+    "en": "For monomorphic VT: if pulseless, start CPR and defibrillate. With a pulse and hemodynamic instability, use synchronized cardioversion. If stable, consider medication and seek expert support.",
+    "tr": "Monomorfik VT’de nabız yoksa CPR’a başla ve defibrilasyon uygula. Nabız varsa ve hasta hemodinamik olarak kararsızsa senkronize kardiyoversiyon uygula. Kararlıysa ilaç tedavisini değerlendir ve uzman desteği al.",
+    "ctx": "rhythm vt: field management (treatment)"
+  },
+  {
+    "k": "2d4edc78",
+    "en": "Pulseless VT is treated with asynchronous defibrillation.",
+    "tr": "Nabızsız VT’de asenkron defibrilasyon uygulanır.",
+    "ctx": "rhythm vt: true/false statement (answer: true)"
+  },
+  {
+    "k": "226418ca",
+    "en": "In VT the QRS complexes are narrow.",
+    "tr": "VT’de QRS’ler dardır.",
+    "ctx": "rhythm vt: true/false statement (answer: false)"
+  },
+  {
+    "k": "88e1f110",
+    "en": "The patient is unconscious, not breathing, and has no pulse. The monitor shows a fast, wide, regular rhythm (VT). What do you do first?",
+    "tr": "Hasta bilinçsiz, solunum yok, nabız alınamıyor. Monitörde hızlı, geniş ve düzenli bir ritim (VT) var. İlk yapacağın?",
+    "ctx": "rhythm vt: case question"
+  },
+  {
+    "k": "71739b69",
+    "en": "Start CPR and shock as soon as the defibrillator is ready",
+    "tr": "CPR başlat, defibrilatör hazır olunca şok ver",
+    "ctx": "rhythm vt: case option (CORRECT)"
+  },
+  {
+    "k": "c330fe7d",
+    "en": "Adenosine 6 mg",
+    "tr": "Adenozin 6 mg",
+    "ctx": "rhythm vt: case option (wrong)"
+  },
+  {
+    "k": "e7308f83",
+    "en": "Pulseless VT is managed like VF: high-quality CPR and asynchronous defibrillation.",
+    "tr": "Nabızsız VT, VF ile aynı yönetilir: kaliteli CPR ve asenkron defibrilasyon.",
+    "ctx": "rhythm vt: case explanation"
+  },
+  {
+    "k": "2b8edd6f",
+    "en": "TdP",
+    "tr": "TdP",
+    "ctx": "rhythm torsades: abbreviation"
+  },
+  {
+    "k": "6f04dded",
+    "en": "160-250 bpm",
+    "tr": "160-250/dk",
+    "ctx": "rhythm torsades: rate"
+  },
+  {
+    "k": "68b732d6",
+    "en": "Irregular",
+    "tr": "Düzensiz",
+    "ctx": "rhythm torsades: regularity"
+  },
+  {
+    "k": "bf39637e",
+    "en": "Wide, amplitude rises and falls (spindle-shaped)",
+    "tr": "Geniş, genlik dalgalanır (iğ gibi)",
+    "ctx": "rhythm torsades: QRS"
+  },
+  {
+    "k": "6aa6028f",
+    "en": "\"Twisting of the points\": the QRS amplitude swells and shrinks as if the rhythm were twisting around an axis.",
+    "tr": "“Noktaların dönmesi”: QRS’lerin genliği artıp azalarak bir eksen etrafında dönüyormuş gibi görünür.",
+    "ctx": "rhythm torsades: summary"
+  },
+  {
+    "k": "9f83ccbf",
+    "en": "Wide QRS complexes whose amplitude rises and falls, as if twisting around an axis.",
+    "tr": "Geniş QRS’ler, genlik artıp azalıyor, sanki bir eksen etrafında dönüyor.",
+    "ctx": "rhythm torsades: one-sentence clue"
+  },
+  {
+    "k": "9fc51879",
+    "en": "A spindle (bobbin) look.",
+    "tr": "İplik makarası (iğ) görünümü.",
+    "ctx": "rhythm torsades: recognition tip"
+  },
+  {
+    "k": "72626bc3",
+    "en": "Linked to a prolonged QT.",
+    "tr": "Uzamış QT ile ilişkili.",
+    "ctx": "rhythm torsades: recognition tip"
+  },
+  {
+    "k": "879665ad",
+    "en": "Low magnesium, low potassium and some drugs trigger it.",
+    "tr": "Hipomagnezemi, hipokalemi ve bazı ilaçlar tetikler.",
+    "ctx": "rhythm torsades: recognition tip"
+  },
+  {
+    "k": "2a73cfda",
+    "en": "It can degenerate into VF.",
+    "tr": "VF’ye dönüşebilir.",
+    "ctx": "rhythm torsades: recognition tip"
+  },
+  {
+    "k": "2340b5c9",
+    "en": "Sustained torsades calls for an immediate unsynchronized shock. If there is no pulse, start CPR. For recurrences with long QT, consider IV magnesium sulfate. Stop triggering drugs and correct electrolytes.",
+    "tr": "Devam eden torsades’te hemen asenkron şok uygula. Nabız yoksa CPR’a başla. Uzamış QT ile tekrarlayan ataklarda IV magnezyum sülfatı değerlendir. Tetikleyici ilaçları kes ve elektrolitleri düzelt.",
+    "ctx": "rhythm torsades: field management (treatment)"
+  },
+  {
+    "k": "d725dba9",
+    "en": "Torsades de pointes is associated with a prolonged QT.",
+    "tr": "Torsades de pointes uzamış QT ile ilişkilidir.",
+    "ctx": "rhythm torsades: true/false statement (answer: true)"
+  },
+  {
+    "k": "eba2fc1d",
+    "en": "In torsades de pointes the QRS amplitude always stays constant.",
+    "tr": "Torsades de pointes’te QRS’lerin genliği hep sabit kalır.",
+    "ctx": "rhythm torsades: true/false statement (answer: false)"
+  },
+  {
+    "k": "853d3763",
+    "en": "A patient with a prolonged QT has brief episodes of torsades de pointes that stop on their own. Which drug can help prevent another episode?",
+    "tr": "Uzamış QT’si olan bir hastada kendiliğinden sonlanan kısa torsades de pointes atakları görülüyor. Yeni bir atağı önlemeye hangi ilaç yardımcı olabilir?",
+    "ctx": "rhythm torsades: case question"
+  },
+  {
+    "k": "9cc35ded",
+    "en": "Magnesium sulfate",
+    "tr": "Magnezyum sülfat",
+    "ctx": "rhythm torsades: case option (CORRECT)"
+  },
+  {
+    "k": "e5cff619",
+    "en": "Adenosine",
+    "tr": "Adenozin",
+    "ctx": "rhythm torsades: case option (wrong)"
+  },
+  {
+    "k": "67a0e76d",
+    "en": "Atropine",
+    "tr": "Atropin",
+    "ctx": "rhythm torsades: case option (wrong)"
+  },
+  {
+    "k": "fb03f532",
+    "en": "Amiodarone",
+    "tr": "Amiodaron",
+    "ctx": "rhythm torsades: case option (wrong)"
+  },
+  {
+    "k": "0ed0003b",
+    "en": "IV magnesium sulfate can help prevent recurrent torsades with long QT. Avoid drugs that further prolong the QT, such as amiodarone.",
+    "tr": "IV magnezyum sülfat, uzamış QT ile ilişkili torsades ataklarının tekrarını önlemeye yardımcı olabilir. Amiodaron gibi QT’yi daha da uzatan ilaçlardan kaçınılır.",
+    "ctx": "rhythm torsades: case explanation"
+  },
+  {
+    "k": "6afa53fd",
+    "en": "VF",
+    "tr": "VF",
+    "ctx": "rhythm vf: abbreviation"
+  },
+  {
+    "k": "a52cab2b",
+    "en": "Cardiac arrest",
+    "tr": "Kalp durması",
+    "ctx": "rhythm vf: atlas group heading"
+  },
+  {
+    "k": "ab24aa8b",
+    "en": "Completely irregular (chaos)",
+    "tr": "Tamamen düzensiz (kaos)",
+    "ctx": "rhythm vf: regularity"
+  },
+  {
+    "k": "d256bdf2",
+    "en": "None, chaotic waves",
+    "tr": "Yok, kaotik dalgalanma",
+    "ctx": "rhythm vf: QRS"
+  },
+  {
+    "k": "9ea2238d",
+    "en": "The ventricles quiver instead of contracting: the heart cannot pump blood and there is no pulse.",
+    "tr": "Ventrikül kasılmak yerine titriyor: kalp kan pompalayamaz, nabız yok.",
+    "ctx": "rhythm vf: summary"
+  },
+  {
+    "k": "e90c74c9",
+    "en": "Chaotic, irregular waves. P, QRS and T cannot be told apart.",
+    "tr": "Kaotik, düzensiz dalgalanma; P, QRS ve T ayırt edilemiyor.",
+    "ctx": "rhythm vf: one-sentence clue"
+  },
+  {
+    "k": "9efeed3d",
+    "en": "There is no organized complex at all.",
+    "tr": "Organize hiçbir kompleks yok.",
+    "ctx": "rhythm vf: recognition tip"
+  },
+  {
+    "k": "eda9c9f1",
+    "en": "It can be coarse or fine VF.",
+    "tr": "Kaba (coarse) ve ince (fine) VF olabilir.",
+    "ctx": "rhythm vf: recognition tip"
+  },
+  {
+    "k": "5dd04ed1",
+    "en": "The patient is unconscious and pulseless.",
+    "tr": "Hasta bilinçsiz ve nabızsız.",
+    "ctx": "rhythm vf: recognition tip"
+  },
+  {
+    "k": "d11ea283",
+    "en": "It is a shockable rhythm.",
+    "tr": "Şoklanabilir ritimdir.",
+    "ctx": "rhythm vf: recognition tip"
+  },
+  {
+    "k": "096f7d13",
+    "en": "Immediate CPR + asynchronous defibrillation. After each shock, 2 minutes of CPR, then a rhythm check. Epinephrine after the second shock; amiodarone or lidocaine if VF persists.",
+    "tr": "Hemen CPR + asenkron defibrilasyon. Her şoktan sonra 2 dk CPR, sonra ritim kontrolü. İkinci şoktan sonra adrenalin; VF sürerse amiodaron ya da lidokain.",
+    "ctx": "rhythm vf: field management (treatment)"
+  },
+  {
+    "k": "2a2cd599",
+    "en": "Defibrillation (a shock) is indicated in VF.",
+    "tr": "VF’de defibrilasyon (şok) endikedir.",
+    "ctx": "rhythm vf: true/false statement (answer: true)"
+  },
+  {
+    "k": "c2d1bdef",
+    "en": "In VF the patient usually has a pulse.",
+    "tr": "VF’de hasta genellikle nabızlıdır.",
+    "ctx": "rhythm vf: true/false statement (answer: false)"
+  },
+  {
+    "k": "33b1d918",
+    "en": "The monitor shows chaotic quivering, the patient is unresponsive and pulseless. The defibrillator is ready. What do you do?",
+    "tr": "Monitörde kaotik titreşim var, hasta yanıtsız ve nabızsız. Defibrilatör hazır. Yapacağın?",
+    "ctx": "rhythm vf: case question"
+  },
+  {
+    "k": "b38c298f",
+    "en": "Shock immediately, then 2 minutes of CPR",
+    "tr": "Hemen şok ver, ardından 2 dk CPR",
+    "ctx": "rhythm vf: case option (CORRECT)"
+  },
+  {
+    "k": "4a54f353",
+    "en": "Wait 10 minutes, then give epinephrine first",
+    "tr": "Önce 10 dk bekleyip adrenalin ver",
+    "ctx": "rhythm vf: case option (wrong)"
+  },
+  {
+    "k": "7de26e66",
+    "en": "Give oxygen only",
+    "tr": "Sadece oksijen ver",
+    "ctx": "rhythm vf: case option (wrong)"
+  },
+  {
+    "k": "a19aa277",
+    "en": "If the defibrillator is ready, an asynchronous shock is delivered without delay, followed right away by 2 minutes of CPR.",
+    "tr": "Defibrilatör hazırsa gecikmeden asenkron şok verilir; şoktan hemen sonra 2 dakikalık CPR sürdürülür.",
+    "ctx": "rhythm vf: case explanation"
+  },
+  {
+    "k": "1e3eb2fd",
+    "en": "ASYS",
+    "tr": "ASYS",
+    "ctx": "rhythm asystole: abbreviation"
+  },
+  {
+    "k": "304ff7fb",
+    "en": "None",
+    "tr": "Yok",
+    "ctx": "rhythm asystole: rate"
+  },
+  {
+    "k": "150104d0",
+    "en": "No electrical activity: a flat line. But check the connections first.",
+    "tr": "Elektriksel aktivite yok: düz çizgi. Ama önce bağlantıları kontrol et.",
+    "ctx": "rhythm asystole: summary"
+  },
+  {
+    "k": "7441ba98",
+    "en": "An almost flat line with no complexes at all.",
+    "tr": "Neredeyse düz bir çizgi, hiçbir kompleks yok.",
+    "ctx": "rhythm asystole: one-sentence clue"
+  },
+  {
+    "k": "5f9ea52b",
+    "en": "It is not perfectly flat, a slightly wavy line may be seen.",
+    "tr": "Tam düz değil, hafif dalgalı bir çizgi görülebilir.",
+    "ctx": "rhythm asystole: recognition tip"
+  },
+  {
+    "k": "13d69f22",
+    "en": "It is a cardiac arrest rhythm and you do not shock it.",
+    "tr": "Kalp durması ritmidir, şok verilmez.",
+    "ctx": "rhythm asystole: recognition tip"
+  },
+  {
+    "k": "bd96ce02",
+    "en": "First check the electrodes, cables and gain setting.",
+    "tr": "Önce elektrot, kablo ve kazanç (gain) ayarını kontrol et.",
+    "ctx": "rhythm asystole: recognition tip"
+  },
+  {
+    "k": "01471717",
+    "en": "Confirm in another lead too.",
+    "tr": "Başka bir derivasyondan da doğrula.",
+    "ctx": "rhythm asystole: recognition tip"
+  },
+  {
+    "k": "98b17711",
+    "en": "No shock. High-quality CPR, epinephrine as soon as possible, and look for reversible causes (the H's and T's).",
+    "tr": "Şok verilmez. Kaliteli CPR, adrenalin mümkün olan en kısa sürede; geri döndürülebilir nedenleri (H’ler ve T’ler) ara.",
+    "ctx": "rhythm asystole: field management (treatment)"
+  },
+  {
+    "k": "248ab560",
+    "en": "Defibrillation (a shock) is not indicated in asystole.",
+    "tr": "Asistolide defibrilasyon (şok) endike değildir.",
+    "ctx": "rhythm asystole: true/false statement (answer: true)"
+  },
+  {
+    "k": "333c3a7e",
+    "en": "Asystole is a shockable rhythm.",
+    "tr": "Asistoli şoklanabilir bir ritimdir.",
+    "ctx": "rhythm asystole: true/false statement (answer: false)"
+  },
+  {
+    "k": "839f366f",
+    "en": "The patient is unresponsive and pulseless, and the monitor shows a flat line. What is the right approach?",
+    "tr": "Hasta yanıtsız ve nabızsız, monitörde düz çizgi var. Doğru yaklaşım hangisi?",
+    "ctx": "rhythm asystole: case question"
+  },
+  {
+    "k": "bf8dbd71",
+    "en": "Continue CPR, verify cables and lead, prepare epinephrine",
+    "tr": "CPR’a devam et, kabloları ve derivasyonu doğrula, adrenalin hazırla",
+    "ctx": "rhythm asystole: case option (CORRECT)"
+  },
+  {
+    "k": "944598fc",
+    "en": "Shock immediately at 200 J",
+    "tr": "Hemen 200 J şok ver",
+    "ctx": "rhythm asystole: case option (wrong)"
+  },
+  {
+    "k": "aab19b34",
+    "en": "Do synchronized cardioversion",
+    "tr": "Senkronize kardiyoversiyon yap",
+    "ctx": "rhythm asystole: case option (wrong)"
+  },
+  {
+    "k": "708a7190",
+    "en": "Asystole is not shocked. CPR continues while the connections are verified, and epinephrine and a search for reversible causes follow.",
+    "tr": "Asistolide şok verilmez. Kaliteli CPR sürerken bağlantılar doğrulanır ve adrenalin ile geri döndürülebilir nedenler aranır.",
+    "ctx": "rhythm asystole: case explanation"
+  },
+  {
+    "k": "d877ebb8",
+    "en": "Pulseless Electrical Activity",
+    "tr": "Nabızsız Elektriksel Aktivite",
+    "ctx": "rhythm pea: name"
+  },
+  {
+    "k": "3a29386e",
+    "en": "There is an organized rhythm on the monitor but no pulse. It is not a waveform pattern, it is a situation.",
+    "tr": "Monitörde organize bir ritim var ama nabız yok. Bu bir ritim şekli değil, bir durumdur.",
+    "ctx": "rhythm pea: summary"
+  },
+  {
+    "k": "2b1a6e1a",
+    "en": "An organized-looking rhythm on the monitor, but the patient has no pulse.",
+    "tr": "Monitörde organize görünen bir ritim ama hastada nabız yok.",
+    "ctx": "rhythm pea: one-sentence clue"
+  },
+  {
+    "k": "dfe8b630",
+    "en": "The diagnosis comes from the pulse check, not the monitor.",
+    "tr": "Tanıyı monitör değil, nabız kontrolü koydurur.",
+    "ctx": "rhythm pea: recognition tip"
+  },
+  {
+    "k": "ad1348ea",
+    "en": "It is not a shockable rhythm.",
+    "tr": "Şoklanabilir ritim değildir.",
+    "ctx": "rhythm pea: recognition tip"
+  },
+  {
+    "k": "df83ecc9",
+    "en": "Look for reversible causes (the H's and T's).",
+    "tr": "Geri döndürülebilir nedenleri ara (H’ler ve T’ler).",
+    "ctx": "rhythm pea: recognition tip"
+  },
+  {
+    "k": "b39cf95c",
+    "en": "Hypovolemia, hypoxia, tension pneumothorax and tamponade stand out.",
+    "tr": "Hipovolemi, hipoksi, tansiyon pnömotoraksı ve tamponad öne çıkar.",
+    "ctx": "rhythm pea: recognition tip"
+  },
+  {
+    "k": "619c0703",
+    "en": "CPR + epinephrine as soon as possible, no shock. H's: hypovolemia, hypoxia, acidosis, low/high potassium, hypothermia. T's: tension pneumothorax, tamponade, toxins, thrombosis.",
+    "tr": "CPR + mümkün olan en kısa sürede adrenalin, şok yok. H’ler: hipovolemi, hipoksi, asidoz, hipo/hiperkalemi, hipotermi. T’ler: tansiyon pnömotoraksı, tamponad, toksinler, trombozlar.",
+    "ctx": "rhythm pea: field management (treatment)"
+  },
+  {
+    "k": "28f3e6b6",
+    "en": "In PEA an organized rhythm can be seen on the monitor but no pulse is felt.",
+    "tr": "PEA’da monitörde organize ritim görülebilir ama nabız alınamaz.",
+    "ctx": "rhythm pea: true/false statement (answer: true)"
+  },
+  {
+    "k": "cb74bd18",
+    "en": "PEA is a shockable rhythm.",
+    "tr": "PEA şoklanabilir bir ritimdir.",
+    "ctx": "rhythm pea: true/false statement (answer: false)"
+  },
+  {
+    "k": "741c7522",
+    "en": "The monitor shows regular QRS complexes, but the patient is unresponsive and has no carotid pulse. What is this?",
+    "tr": "Monitörde düzenli QRS’ler var ama hasta yanıtsız ve karotis nabzı yok. Bu durum nedir?",
+    "ctx": "rhythm pea: case question"
+  },
+  {
+    "k": "1a3a1ec5",
+    "en": "Normal sinus rhythm, the patient is stable",
+    "tr": "Normal sinüs ritmi, hasta stabil",
+    "ctx": "rhythm pea: case option (wrong)"
+  },
+  {
+    "k": "584b5e70",
+    "en": "Organized rhythm + no pulse = PEA. Always look at the patient and check the pulse, not just the monitor.",
+    "tr": "Organize ritim + nabız yok = PEA. Monitörle birlikte her zaman hastaya ve nabza bak.",
+    "ctx": "rhythm pea: case explanation"
+  },
+  {
+    "k": "eed5080e",
+    "en": "AVB-1",
+    "tr": "AVB-1",
+    "ctx": "rhythm av1: abbreviation"
+  },
+  {
+    "k": "9eb224cf",
+    "en": "AV block",
+    "tr": "AV blok",
+    "ctx": "rhythm av1: atlas group heading"
+  },
+  {
+    "k": "e8cbb0ef",
+    "en": "Depends on the underlying rhythm (usually 60-100)",
+    "tr": "Altta yatan ritme bağlı (genelde 60-100)",
+    "ctx": "rhythm av1: rate"
+  },
+  {
+    "k": "d0939efb",
+    "en": "Present, every P is followed by a QRS",
+    "tr": "Var, her P’yi bir QRS izler",
+    "ctx": "rhythm av1: P wave"
+  },
+  {
+    "k": "4f0b5ddb",
+    "en": "Longer than 0.20 s and constant",
+    "tr": "0,20 sn’den uzun ve sabit",
+    "ctx": "rhythm av1: PR interval"
+  },
+  {
+    "k": "62228b21",
+    "en": "Conduction slows but no impulse is lost: a long, constant PR.",
+    "tr": "İleti yavaşlar ama hiçbir uyarı kaybolmaz: PR uzun ve sabit.",
+    "ctx": "rhythm av1: summary"
+  },
+  {
+    "k": "6dbee1ac",
+    "en": "Every P is followed by a QRS, but the PR interval is longer than 0.20 s and the same on every beat.",
+    "tr": "Her P’yi bir QRS izliyor ama PR aralığı 0,20 sn’den uzun ve her atımda aynı.",
+    "ctx": "rhythm av1: one-sentence clue"
+  },
+  {
+    "k": "59fe0944",
+    "en": "The PR is longer than 5 small squares.",
+    "tr": "PR 5 küçük kareden uzun.",
+    "ctx": "rhythm av1: recognition tip"
+  },
+  {
+    "k": "b099a5f1",
+    "en": "The PR is the same length on every beat.",
+    "tr": "PR her atımda aynı uzunlukta.",
+    "ctx": "rhythm av1: recognition tip"
+  },
+  {
+    "k": "7b154859",
+    "en": "No P wave is ever dropped.",
+    "tr": "Hiçbir P dalgası düşmez.",
+    "ctx": "rhythm av1: recognition tip"
+  },
+  {
+    "k": "c79bb6cb",
+    "en": "Usually harmless; linked to beta blockers, digoxin and high vagal tone.",
+    "tr": "Genelde zararsız; beta bloker, digoksin ve yüksek vagal tonusla ilişkili.",
+    "ctx": "rhythm av1: recognition tip"
+  },
+  {
+    "k": "53da96a5",
+    "en": "Usually needs no treatment. If it is new or comes with an MI, watch it, it can progress.",
+    "tr": "Genelde tedavi gerekmez. Yeni gelişmiş ya da MI ile birlikteyse izle, ilerleyebilir.",
+    "ctx": "rhythm av1: field management (treatment)"
+  },
+  {
+    "k": "7bbac0f3",
+    "en": "In 1st-degree AV block every P wave is followed by a QRS.",
+    "tr": "1. derece AV blokta tüm P dalgalarını bir QRS izler.",
+    "ctx": "rhythm av1: true/false statement (answer: true)"
+  },
+  {
+    "k": "599ff280",
+    "en": "In 1st-degree AV block the PR interval gets a little longer on every beat.",
+    "tr": "1. derece AV blokta PR aralığı her atımda biraz daha uzar.",
+    "ctx": "rhythm av1: true/false statement (answer: false)"
+  },
+  {
+    "k": "edecddc0",
+    "en": "2nd-Degree AV Block Mobitz I (Wenckebach)",
+    "tr": "2. Derece AV Blok Mobitz 1 (Wenckebach)",
+    "ctx": "rhythm mobitz1: name"
+  },
+  {
+    "k": "e4907fd9",
+    "en": "Mobitz I",
+    "tr": "Mobitz I",
+    "ctx": "rhythm mobitz1: abbreviation"
+  },
+  {
+    "k": "c99bbea3",
+    "en": "Ventricular rate is slower than the atrial rate",
+    "tr": "Ventrikül, atriyumdan yavaş",
+    "ctx": "rhythm mobitz1: rate"
+  },
+  {
+    "k": "d51f98f6",
+    "en": "Irregular (in groups)",
+    "tr": "Düzensiz (gruplar halinde)",
+    "ctx": "rhythm mobitz1: regularity"
+  },
+  {
+    "k": "96ef0ba1",
+    "en": "Present, some are not followed by a QRS",
+    "tr": "Var, bazıları QRS’siz kalır",
+    "ctx": "rhythm mobitz1: P wave"
+  },
+  {
+    "k": "85eec691",
+    "en": "Gets longer and longer, then a QRS is dropped",
+    "tr": "Giderek uzar, sonra bir QRS düşer",
+    "ctx": "rhythm mobitz1: PR interval"
+  },
+  {
+    "k": "b86ef2c8",
+    "en": "The PR gets longer and longer, and then a QRS drops. Then the cycle starts over.",
+    "tr": "PR giderek uzar ve bir QRS düşer. Sonra döngü baştan başlar.",
+    "ctx": "rhythm mobitz1: summary"
+  },
+  {
+    "k": "4463b6b6",
+    "en": "The PR keeps lengthening, finally a P is not followed by a QRS, and the rhythm comes in groups.",
+    "tr": "PR giderek uzuyor, sonunda bir P’yi QRS izlemiyor, ritim gruplar halinde.",
+    "ctx": "rhythm mobitz1: one-sentence clue"
+  },
+  {
+    "k": "4d409b34",
+    "en": "The PR gets longer, longer, longer, then a QRS drops.",
+    "tr": "PR uzar, uzar, uzar, sonra QRS düşer.",
+    "ctx": "rhythm mobitz1: recognition tip"
+  },
+  {
+    "k": "1c26c821",
+    "en": "You see grouped beating.",
+    "tr": "Gruplar halinde atım (grouped beating) görürsün.",
+    "ctx": "rhythm mobitz1: recognition tip"
+  },
+  {
+    "k": "2174c14c",
+    "en": "The block is at the AV node level, usually benign.",
+    "tr": "AV nod düzeyinde blok, genelde iyi huylu.",
+    "ctx": "rhythm mobitz1: recognition tip"
+  },
+  {
+    "k": "e48a074b",
+    "en": "Memory aid: \"Longer, longer, longer, drop: Wenckebach.\"",
+    "tr": "Ezber: “Uzar, uzar, uzar, düşer: Wenckebach.”",
+    "ctx": "rhythm mobitz1: recognition tip"
+  },
+  {
+    "k": "9c7132fa",
+    "en": "Usually harmless and without symptoms. If symptomatic, atropine; pacing is rarely needed.",
+    "tr": "Genelde zararsız ve belirtisiz. Belirtiliyse atropin; pacing nadiren gerekir.",
+    "ctx": "rhythm mobitz1: field management (treatment)"
+  },
+  {
+    "k": "a19777ae",
+    "en": "In Mobitz I the PR interval keeps lengthening until a beat is dropped.",
+    "tr": "Mobitz 1’de PR aralığı düşen atıma kadar giderek uzar.",
+    "ctx": "rhythm mobitz1: true/false statement (answer: true)"
+  },
+  {
+    "k": "13b7d21f",
+    "en": "In Mobitz I the PR interval always stays constant.",
+    "tr": "Mobitz 1’de PR aralığı hep sabit kalır.",
+    "ctx": "rhythm mobitz1: true/false statement (answer: false)"
+  },
+  {
+    "k": "ab30062b",
+    "en": "2nd-Degree AV Block Mobitz II",
+    "tr": "2. Derece AV Blok Mobitz 2",
+    "ctx": "rhythm mobitz2: name"
+  },
+  {
+    "k": "9b71d07c",
+    "en": "Irregular because of sudden dropped QRS complexes",
+    "tr": "Ani QRS düşmeleri nedeniyle düzensiz",
+    "ctx": "rhythm mobitz2: regularity"
+  },
+  {
+    "k": "16510fbd",
+    "en": "Constant; a QRS suddenly drops without warning",
+    "tr": "Sabit; uyarısız birden QRS düşer",
+    "ctx": "rhythm mobitz2: PR interval"
+  },
+  {
+    "k": "902b6576",
+    "en": "Narrow or wide",
+    "tr": "Dar ya da geniş",
+    "ctx": "rhythm mobitz2: QRS"
+  },
+  {
+    "k": "a3d04b44",
+    "en": "The PR is constant, but a QRS suddenly drops. It comes without warning and is dangerous: it can progress to complete block.",
+    "tr": "PR sabit ama bir anda QRS düşüyor. Uyarısız ve tehlikeli: tam bloğa ilerleyebilir.",
+    "ctx": "rhythm mobitz2: summary"
+  },
+  {
+    "k": "01d9d6f7",
+    "en": "The PR is constant, then suddenly a P is not followed by a QRS.",
+    "tr": "PR sabit, ansızın bir P’yi QRS izlemiyor.",
+    "ctx": "rhythm mobitz2: one-sentence clue"
+  },
+  {
+    "k": "268b22c9",
+    "en": "The PR never lengthens, the QRS just drops.",
+    "tr": "PR hiç uzamaz, QRS birden düşer.",
+    "ctx": "rhythm mobitz2: recognition tip"
+  },
+  {
+    "k": "d2a18f7c",
+    "en": "The block is at the His-Purkinje level.",
+    "tr": "His-Purkinje düzeyinde blok.",
+    "ctx": "rhythm mobitz2: recognition tip"
+  },
+  {
+    "k": "55d30cb9",
+    "en": "There is a high risk of progressing to complete AV block.",
+    "tr": "Tam AV bloğa ilerleme riski yüksek.",
+    "ctx": "rhythm mobitz2: recognition tip"
+  },
+  {
+    "k": "0a7a4eb5",
+    "en": "Much more dangerous than Wenckebach.",
+    "tr": "Wenckebach’tan çok daha tehlikelidir.",
+    "ctx": "rhythm mobitz2: recognition tip"
+  },
+  {
+    "k": "24e776ab",
+    "en": "It can progress to complete block; a permanent pacemaker is usually indicated. If unstable, transcutaneous pacing; atropine may not work.",
+    "tr": "Tam bloğa ilerleyebilir; çoğunlukla kalıcı pacemaker endikasyonu vardır. Kararsızsa transkutanöz pacing, atropin etkisiz kalabilir.",
+    "ctx": "rhythm mobitz2: field management (treatment)"
+  },
+  {
+    "k": "c5ff8078",
+    "en": "In Mobitz II the PR does not gradually lengthen before the dropped beat.",
+    "tr": "Mobitz 2’de düşen atımdan önce PR giderek uzamaz.",
+    "ctx": "rhythm mobitz2: true/false statement (answer: true)"
+  },
+  {
+    "k": "e5e4a62c",
+    "en": "Mobitz II is usually harmless and does not even need follow-up.",
+    "tr": "Mobitz 2 genellikle zararsızdır ve takip bile gerektirmez.",
+    "ctx": "rhythm mobitz2: true/false statement (answer: false)"
+  },
+  {
+    "k": "8add7337",
+    "en": "3rd-Degree (Complete) AV Block",
+    "tr": "3. Derece (Tam) AV Blok",
+    "ctx": "rhythm av3: name"
+  },
+  {
+    "k": "ecd504e8",
+    "en": "AVB-3",
+    "tr": "AVB-3",
+    "ctx": "rhythm av3: abbreviation"
+  },
+  {
+    "k": "b5754b5b",
+    "en": "Ventricles 20-60 bpm (usually 20-40 with a wide QRS), atria faster",
+    "tr": "Ventrikül 20-60/dk (geniş QRS’de genelde 20-40), atriyum daha hızlı",
+    "ctx": "rhythm av3: rate"
+  },
+  {
+    "k": "6ade935c",
+    "en": "P waves regular, QRS regular, but independent of each other",
+    "tr": "P’ler düzenli, QRS’ler düzenli, ikisi birbirinden bağımsız",
+    "ctx": "rhythm av3: regularity"
+  },
+  {
+    "k": "3d540285",
+    "en": "Present but unrelated to the QRS",
+    "tr": "Var ama QRS ile ilişkisiz",
+    "ctx": "rhythm av3: P wave"
+  },
+  {
+    "k": "95d7b0df",
+    "en": "Variable (no relationship)",
+    "tr": "Değişken (ilişki yok)",
+    "ctx": "rhythm av3: PR interval"
+  },
+  {
+    "k": "248ffe98",
+    "en": "Narrow (junctional escape) or wide (ventricular escape)",
+    "tr": "Dar (nodal kaçış) ya da geniş (ventriküler kaçış)",
+    "ctx": "rhythm av3: QRS"
+  },
+  {
+    "k": "0faf1116",
+    "en": "The atria and ventricles cannot hear each other: the P waves go at their own rate, the QRS complexes at theirs.",
+    "tr": "Atriyum ve ventrikül birbirini duymuyor: P’ler kendi hızında, QRS’ler kendi hızında.",
+    "ctx": "rhythm av3: summary"
+  },
+  {
+    "k": "2cb7e41d",
+    "en": "The P waves are regular, the QRS complexes are regular, but they have no relationship. The QRS is slow.",
+    "tr": "P’ler düzenli, QRS’ler düzenli ama ikisi arasında ilişki yok. QRS yavaş.",
+    "ctx": "rhythm av3: one-sentence clue"
+  },
+  {
+    "k": "da2807b9",
+    "en": "P-P is regular, R-R is regular, and they are independent (AV dissociation).",
+    "tr": "P-P düzenli, R-R düzenli, ikisi bağımsız (AV disosiyasyon).",
+    "ctx": "rhythm av3: recognition tip"
+  },
+  {
+    "k": "bc39fa7e",
+    "en": "The ventricular rate is slower than the atrial rate.",
+    "tr": "Ventrikül hızı atriyumdan yavaştır.",
+    "ctx": "rhythm av3: recognition tip"
+  },
+  {
+    "k": "676913eb",
+    "en": "A P wave sometimes hides inside the QRS or T wave.",
+    "tr": "P bazen QRS ya da T’nin içine gizlenir.",
+    "ctx": "rhythm av3: recognition tip"
+  },
+  {
+    "k": "4d877725",
+    "en": "If unstable, transcutaneous pacing; atropine may not work with a wide-QRS escape. A permanent pacemaker is usually needed.",
+    "tr": "Kararsızsa transkutanöz pacing; geniş QRS’li kaçışta atropin etkisiz olabilir. Çoğunlukla kalıcı pacemaker gerekir.",
+    "ctx": "rhythm av3: field management (treatment)"
+  },
+  {
+    "k": "e9e91e60",
+    "en": "In 3rd-degree AV block the P waves and QRS complexes are independent of each other.",
+    "tr": "3. derece AV blokta P dalgaları ile QRS’ler birbirinden bağımsızdır.",
+    "ctx": "rhythm av3: true/false statement (answer: true)"
+  },
+  {
+    "k": "63de3487",
+    "en": "In 3rd-degree AV block the PR interval is the same on every beat.",
+    "tr": "3. derece AV blokta PR aralığı her atımda sabittir.",
+    "ctx": "rhythm av3: true/false statement (answer: false)"
+  },
+  {
+    "k": "deec7e81",
+    "en": "The patient fainted, pulse 32, blood pressure 80/50. On the monitor the P waves and QRS complexes are independent of each other. What is the priority?",
+    "tr": "Hasta senkop geçirdi, nabız 32, tansiyon 80/50. Monitörde P’ler ile QRS’ler birbirinden bağımsız. Öncelikli müdahale?",
+    "ctx": "rhythm av3: case question"
+  },
+  {
+    "k": "4df1ee03",
+    "en": "Prepare transcutaneous pacing",
+    "tr": "Transkutanöz pacing hazırlığı",
+    "ctx": "rhythm av3: case option (CORRECT)"
+  },
+  {
+    "k": "73e5d51b",
+    "en": "Asynchronous shock",
+    "tr": "Asenkron şok",
+    "ctx": "rhythm av3: case option (wrong)"
+  },
+  {
+    "k": "33a7ccf4",
+    "en": "Oral fluids only",
+    "tr": "Sadece oral sıvı",
+    "ctx": "rhythm av3: case option (wrong)"
+  },
+  {
+    "k": "263653db",
+    "en": "In unstable complete AV block, prepare transcutaneous pacing. Atropine may fail, and adenosine and shocks have no place here.",
+    "tr": "Kararsız tam AV blokta transkutanöz pacing hazırlanır. Atropin etkisiz kalabilir, adenozin ve şok yeri değildir.",
+    "ctx": "rhythm av3: case explanation"
+  },
+  {
+    "k": "23fff466",
+    "en": "PM",
+    "tr": "PM",
+    "ctx": "rhythm paced: abbreviation"
+  },
+  {
+    "k": "1d1f34cf",
+    "en": "Depends on the device setting (usually 60-80)",
+    "tr": "Cihaz ayarına bağlı (genelde 60-80)",
+    "ctx": "rhythm paced: rate"
+  },
+  {
+    "k": "735ff403",
+    "en": "Absent or an atrial spike",
+    "tr": "Yok ya da atriyal spike",
+    "ctx": "rhythm paced: P wave"
+  },
+  {
+    "k": "672452cf",
+    "en": "Set by the device (QRS right after the spike)",
+    "tr": "Cihaz belirler (spike’ın hemen ardından QRS)",
+    "ctx": "rhythm paced: PR interval"
+  },
+  {
+    "k": "6b8c7600",
+    "en": "Wide (ventricular pacing)",
+    "tr": "Geniş (ventriküler pacing)",
+    "ctx": "rhythm paced: QRS"
+  },
+  {
+    "k": "5f08bdbb",
+    "en": "A thin, sharp line sits in front of every wide QRS: the pacemaker spike.",
+    "tr": "Her geniş QRS’in önünde ince, dik bir çizgi var: pacemaker spike’ı.",
+    "ctx": "rhythm paced: summary"
+  },
+  {
+    "k": "5705e449",
+    "en": "A sharp, thin line (spike) right before the QRS, followed by a wide QRS.",
+    "tr": "QRS’lerin hemen önünde dik, ince bir çizgi (spike), ardından geniş QRS.",
+    "ctx": "rhythm paced: one-sentence clue"
+  },
+  {
+    "k": "527029a8",
+    "en": "The spike is the electrical impulse delivered by the device.",
+    "tr": "Spike, cihazın verdiği elektrik uyarısıdır.",
+    "ctx": "rhythm paced: recognition tip"
+  },
+  {
+    "k": "347a814f",
+    "en": "If the spike is not followed by a QRS, it is called failure to capture.",
+    "tr": "Spike’ı bir QRS izlemiyorsa buna yakalama kaybı (failure to capture) denir.",
+    "ctx": "rhythm paced: recognition tip"
+  },
+  {
+    "k": "7aed7712",
+    "en": "Pacing from the right ventricle gives a left bundle branch block look.",
+    "tr": "Sağ ventrikülden pacing, sol dal bloğu görünümü verir.",
+    "ctx": "rhythm paced: recognition tip"
+  },
+  {
+    "k": "db0b386d",
+    "en": "If you see a spike, think the patient has a pacemaker.",
+    "tr": "Spike görürsen hastada pacemaker olduğunu düşün.",
+    "ctx": "rhythm paced: recognition tip"
+  },
+  {
+    "k": "3fc3c31d",
+    "en": "If there is failure to capture or a sensing problem, the device needs checking; if the patient is unstable, consider transcutaneous pacing.",
+    "tr": "Yakalama kaybı ya da algılama sorunu varsa cihaz kontrolü gerekir; hasta kararsızsa transkutanöz pacing düşünülür.",
+    "ctx": "rhythm paced: field management (treatment)"
+  },
+  {
+    "k": "f42af83d",
+    "en": "In a paced rhythm a thin spike is seen before the QRS.",
+    "tr": "Pacemaker ritminde QRS’in önünde ince bir spike görülür.",
+    "ctx": "rhythm paced: true/false statement (answer: true)"
+  },
+  {
+    "k": "c7382266",
+    "en": "A pacemaker spike always guarantees a QRS.",
+    "tr": "Pacemaker spike’ı her zaman bir QRS’i garanti eder.",
+    "ctx": "rhythm paced: true/false statement (answer: false)"
+  }
+]

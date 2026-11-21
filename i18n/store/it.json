@@ -1,0 +1,30 @@
+{
+  "name": "Rythmo: Impara l’ECG giocando",
+  "subtitle": "Lezioni e pratica dei ritmi",
+  "keywords": "ekg,aritmia,cuore,acls,infermiere,soccorritore,urgenza,monitor,tracciato,cardiologia,defibrillazione",
+  "promotional_text": "Impara a leggere i ritmi ECG divertendoti: lezioni brevi, combo, forzieri sorpresa, missioni giornaliere e leghe settimanali.",
+  "description": "Impara a leggere l’ECG giocando pochi minuti al giorno. Inizia con una breve lezione, poi esercitati con tracciati ECG animati e domande. Ricevi subito un riscontro, guadagna XP e passa alla lezione successiva con Pulsi.\n\nPARTI DALLE BASI DELL’ECG\n\n- Impara a leggere la griglia dell’ECG, calcolare la frequenza cardiaca e riconoscere onda P, complesso QRS e onda T.\n- Analizza i tracciati in cinque passaggi: frequenza cardiaca, regolarità del ritmo, onda P, intervallo PR e durata del QRS.\n- Inizia dal ritmo sinusale normale e impara a distinguere fibrillazione atriale, TSV, tachicardia ventricolare e blocchi AV.\n\nUNA LEZIONE AL GIORNO, UN OBIETTIVO PER LEZIONE\n\n- Rispondi bene più volte di fila per creare combo, ottenere più XP e salire di livello.\n- Mantieni la serie giornaliera, completa le missioni e apri il forziere delle ricompense.\n- Nella modalità 60 secondi, riconosci i ritmi studiati prima che scada il tempo. Batti il tuo record e sali da Bronzo a Diamante nelle leghe settimanali.\n\nCOMPLETA IL TUO ATLANTE DEI RITMI\n\nAggiungi nuove schede alla collezione quando completi le lezioni. Esplora 23 schede con tracciati animati a 25 mm/s, indizi per distinguere i ritmi e riferimenti. Ripassa con esercizi misti.\n\nRythmo è pensato per chi si avvicina all’ECG e per chi vuole esercitarsi a interpretare i ritmi. È adatto a studenti di medicina, infermieristica e soccorso sanitario, a soccorritori e a chi si prepara a un corso ACLS.\n\nRythmo ha finalità didattiche. Per le decisioni cliniche segui le linee guida aggiornate, i protocolli della struttura e le istruzioni del medico responsabile.\n\nInformativa sulla privacy: https://grkmcomert.github.io/rythmo/privacy.html\nCondizioni d’uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "L'app si apre nella lingua del tuo dispositivo e puoi cambiarla in qualsiasi momento in Profilo > Lingua. In più, nuovi modi di giocare: combo, forzieri sorpresa, missioni giornaliere, leghe settimanali, la sfida 60 secondi e la collezione dell'Atlante.",
+  "captions": [
+    [
+      "Impara l'ECG giocando",
+      "Lezioni brevi e divertenti, 5 minuti al giorno"
+    ],
+    [
+      "Veri tracciati da monitor",
+      "23 ritmi mostrati dal vivo in scala reale"
+    ],
+    [
+      "Impara e mettiti alla prova",
+      "Ogni lezione prima spiega e poi ti interroga"
+    ],
+    [
+      "Guadagna XP e colleziona stelle",
+      "Mantieni la serie e sblocca i badge"
+    ],
+    [
+      "Scala la classifica",
+      "Una sfida settimanale con altri studenti"
+    ]
+  ]
+}

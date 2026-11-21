@@ -1,0 +1,1 @@
+ecg,aritmia,jantung,acls,perawat,paramedis,gawat darurat,monitor,strip,kardiologi,defibrilasi

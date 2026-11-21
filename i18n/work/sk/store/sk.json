@@ -1,0 +1,30 @@
+{
+  "name": "Rythmo: Nauč sa EKG hrou",
+  "subtitle": "Nauč sa čítať srdcové rytmy",
+  "keywords": "ecg,arytmia,acls,kpr,kardiológia,záchranár,medicína,ošetrovateľstvo,kvíz,študent,monitor",
+  "promotional_text": "Trénuj čítanie EKG v krátkych lekciách. Buduj kombá, otváraj truhlice s prekvapením, plň denné úlohy a postupuj v týždenných ligách.",
+  "description": "Nauč sa čítať EKG v krátkych hrách. V aplikácii Rythmo ti stačí pár minút denne. Najprv si prejdi krátku lekciu, potom si učivo precvič na animovaných záznamoch EKG a v kvízoch. Hneď zistíš, či si odpovedal správne, získaš XP a s Pulsim sa pustíš do ďalšej lekcie.\n\nZAČNI OD ZÁKLADOV EKG\n\n- Nauč sa čítať mriežku EKG, vypočítať srdcovú frekvenciu a rozoznať vlnu P, komplex QRS a vlnu T.\n- Vyhodnoť záznam v piatich krokoch. Pozri sa na frekvenciu, pravidelnosť, vlnu P, interval PR a šírku QRS.\n- Začni normálnym sínusovým rytmom. Postupne sa naučíš rozpoznať fibriláciu predsiení, SVT, komorovú tachykardiu aj AV blokády.\n\nKAŽDÝ DEŇ LEKCIA, V KAŽDEJ LEKCII CIEĽ\n\n- Odpovedaj správne viackrát za sebou, vytváraj kombá, získavaj viac XP a postupuj na vyššie úrovne.\n- Udrž si dennú sériu, splň úlohy a otvor truhlicu s odmenou.\n- V režime 60 sekúnd rozpoznávaj známe rytmy na čas. Prekonaj svoj rekord a postúp v týždenných ligách z bronzovej až do diamantovej.\n\nDOPLŇ SI ATLAS RYTMOV\n\nPo každej dokončenej lekcii o rytme pribudne do tvojej zbierky karta. V Atlase nájdeš 23 kariet s animovanými záznamami pri rýchlosti 25 mm/s, znakmi na rozpoznanie rytmu a zdrojmi. Naučené rytmy si zopakuj v zmiešaných cvičeniach.\n\nRythmo je pre každého, kto sa s EKG ešte len zoznamuje alebo si chce precvičiť rozpoznávanie rytmov. Hodí sa pre študentov medicíny, ošetrovateľstva a urgentnej zdravotnej starostlivosti, zdravotníckych záchranárov aj účastníkov kurzov ACLS.\n\nRythmo slúži na vzdelávanie. Pri klinickom rozhodovaní sa riaď aktuálnymi odporúčaniami, protokolmi pracoviska a pokynmi zodpovedného lekára.\n\nOchrana súkromia: https://grkmcomert.github.io/rythmo/privacy.html\nPodmienky používania (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Rythmo podporuje viac jazykov. Aplikácia sa otvorí v jazyku zariadenia, ak ho podporuje. Jazyk môžeš zmeniť v časti Profil > Jazyk. Vyskúšaj kombá, truhlice s prekvapením, denné úlohy, týždenné ligy, 60-sekundovú výzvu a zbierku v Atlase. V lekciách je menej počítania a viac EKG záznamov.",
+  "captions": [
+    [
+      "Uč sa EKG hrou",
+      "Krátke lekcie, 5 minút denne"
+    ],
+    [
+      "Záznamy ako na monitore",
+      "23 rytmov v správnej mierke"
+    ],
+    [
+      "Najprv lekcia, potom kvíz",
+      "Over si, čo si sa naučil"
+    ],
+    [
+      "Získavaj XP a hviezdy",
+      "Udrž si sériu a odomykaj odznaky"
+    ],
+    [
+      "Stúpaj v rebríčku",
+      "Súťaž s ostatnými každý týždeň"
+    ]
+  ]
+}

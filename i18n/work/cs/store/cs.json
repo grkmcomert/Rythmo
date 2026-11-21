@@ -1,0 +1,30 @@
+{
+  "name": "Rythmo: Nauč se EKG hrou",
+  "subtitle": "Lekce a trénink rytmů",
+  "keywords": "ecg,arytmie,acls,srdce,kardiologie,sestra,záchranář,medik,monitor,kvíz,medicína,kpr,hra",
+  "promotional_text": "Objevte EKG hrou! Krátké lekce, komba, truhly, denní úkoly a týdenní ligy. Zvládněte arytmie zábavně.",
+  "description": "Naučte se EKG rytmy jako hru. Rythmo promění rozpoznávání arytmií v zábavnou, krátkou hru: pár minut denně, skutečné monitorové proužky a okamžitá zpětná vazba, dokud na první pohled nepojmenujete každý rytmus.\n\nHRAJTE SI K MISTROVSTVÍ V EKG\n• Krátké lekce, které nejprve učí, pak vás testují\n• Komba: správně odpovídejte za sebou a násobte své XP\n• Truhly s překvapením s bonusovým XP, zmrazením řady a zlatými srdci\n• Denní úkoly a denní truhla k otevření\n• Týdenní ligy: vyšplhejte z Bronzové do Diamantové ligy\n• 60sekundová výzva: pojmenujte co nejvíce rytmů v časovém limitu\n• Denní řady, úrovně, hvězdy a odznaky\n• Pulsi, váš trenér ve tvaru srdce, vás povzbuzuje\n\nSKUTEČNÉ PROUŽKY, VĚRNÉ MĚŘÍTKU\n• 23 rytmů vykreslených živě na skutečné EKG mřížce při 25 mm/s\n• Sinusové rytmy, fibrilace a flater síní, SVT, KES, komorová tachykardie, torsades, FK, asystolie, PEA, AV blokády a stimulované rytmy\n• 5krokové čtení rytmu: tepová frekvence, pravidelnost, vlna P, interval PQ, komplex QRS\n• Atlas rytmů: každý rytmus s jeho živým proužkem, klíčovými vlastnostmi a tipy. Sesbírejte je všechny\n\nVYTVOŘENO PRO STUDENTY A PROFESIONÁLY\nIdeální pro studenty ošetřovatelství a medicíny, záchranáře a kohokoli, kdo se připravuje na pokročilou resuscitaci (ACLS) nebo urgentní péči. Obsah je založen na aktuálních mezinárodních směrnicích pro resuscitaci a EKG a každá karta rytmu uvádí své zdroje.\n\nRYTHMO PRO\nOdemkněte všechny kapitoly a velké finále, poznámky „co dělat v terénu?“ a otázky k případům (léky, výboje, stimulace), neomezená srdce, všechna procvičovací kola, analýzu slabých míst, kompletní sbírku odznaků a žádné reklamy.\n\nPlatba bude účtována na váš účet Apple po potvrzení nákupu. Předplatné se automaticky obnovuje, pokud není zrušeno alespoň 24 hodin před koncem aktuálního období. Spravujte nebo zrušte kdykoli v nastavení účtu App Store.\nZásady ochrany osobních údajů: https://grkmcomert.github.io/rythmo/privacy.html\nPodmínky použití: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\n\nRythmo je určeno pouze pro vzdělávací účely. U skutečných pacientů se rozhodnutí a léčba řídí aktuálními směrnicemi pro pokročilou resuscitaci (ACLS) a národními směrnicemi a odpovědným lékařem.",
+  "release_notes": "Aplikace se otevře v jazyce vašeho zařízení a můžete ji kdykoli přepnout v Profil > Jazyk. Navíc nové způsoby hraní: komba, truhly s překvapením, denní úkoly, týdenní ligy, 60sekundová výzva a sbírka Atlasu. Lekce jsou nyní lehčí a vizuálnější: méně matematiky, více proužků.",
+  "captions": [
+    [
+      "Učte se EKG hrou",
+      "Zábavné krátké lekce, 5 minut denně"
+    ],
+    [
+      "Skutečné monitorové proužky",
+      "23 rytmů živě, věrné měřítku"
+    ],
+    [
+      "Naučte se, pak zvládněte kvíz",
+      "Každá lekce učí, pak se ptá"
+    ],
+    [
+      "Získejte XP, sbírejte hvězdy",
+      "Udržujte řadu, odemykejte odznaky"
+    ],
+    [
+      "Šplhejte žebříčkem",
+      "Týdenní závod s ostatními studenty"
+    ]
+  ]
+}

@@ -1,0 +1,1 @@
+ekg,arrhythmia,heart,als,nurse,paramedic,ambulance,monitor,strip,cardiology,defibrillation,emergency

@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -6,11 +7,13 @@ import 'audio.dart';
 import 'badges.dart';
 import 'cloud.dart';
 import 'course.dart';
+import 'game.dart';
 import 'l10n.dart';
 import 'mascot.dart';
 import 'reminders.dart';
 import 'rhythms.dart';
 import 'screens_atlas.dart';
+import 'screens_game.dart';
 import 'screens_pro.dart';
 import 'state.dart';
 import 'strip.dart';
@@ -60,6 +63,20 @@ class _LessonScreenState extends State<LessonScreen> {
   int _mistakes = 0;
   PulsiMood _mood = PulsiMood.happy;
 
+  // Kombo: üst üste doğru cevaplar XP çarpanını büyütür; yanlış cevap kırar.
+  int _combo = 0;
+  int _maxCombo = 0;
+  int _brokenCombo = 0;
+  int _answerXp = 0;
+  int _flash = 0;
+  bool _goldSaved = false;
+
+  /// Ders sonu / kalp bitişi işlenirken ikinci dokunuş yok sayılır (çift XP, çift pencere olmasın).
+  bool _busy = false;
+
+  /// Dersten önceki kombo rekoru: sonuçta "rekor!" yalnızca gerçekten kırıldıysa yazılır.
+  final int _bestComboBefore = Progress.i.bestCombo;
+
   bool get _inIntro => _page < _pages;
 
   @override
@@ -103,6 +120,10 @@ class _LessonScreenState extends State<LessonScreen> {
 
   Question get _q => _queue[_i];
 
+  /// Yalnızca testler/tanıtım videosu için: sorunun doğru cevabının ekranda görünen metni.
+  @visibleForTesting
+  String get debugAnswerText => _q.kind == QKind.stripPick ? String.fromCharCode(65 + _q.answer) : _q.options[_q.answer];
+
   void _select(int i) {
     if (_checked) return;
     Audio.tap();
@@ -112,27 +133,55 @@ class _LessonScreenState extends State<LessonScreen> {
   void _check() {
     final q = _q;
     final ok = _sel == q.answer;
+    var gold = false;
     setState(() {
       _checked = true;
       _ok = ok;
+      _flash++;
       _mood = ok ? PulsiMood.cheer : PulsiMood.sad;
+      _goldSaved = false;
       if (ok) {
         _correct++;
+        _combo++;
+        _brokenCombo = 0;
+        if (_combo > _maxCombo) _maxCombo = _combo;
+        _answerXp += answerXp(_combo);
       } else {
         _mistakes++;
+        _brokenCombo = _combo;
+        _combo = 0;
         if (!_unlimited) _hearts--;
+        // Altın kalp: son kalp giderken devreye girer.
+        if (!_unlimited && _hearts <= 0 && Progress.i.useGoldHeart()) {
+          _hearts = 1;
+          gold = true;
+          _goldSaved = true;
+        }
         if (!q.retry) _queue.add(q.asRetry());
       }
     });
     Progress.i.recordAnswer(q.tag, ok);
     if (ok) {
-      Audio.correct();
+      Progress.i.questAdd('correct', 1);
+      Progress.i.noteCombo(_combo);
+      Audio.combo(_combo);
     } else {
       Audio.wrong();
+      if (gold) Future.delayed(const Duration(milliseconds: 350), Audio.chest);
     }
   }
 
   Future<void> _next() async {
+    if (_busy) return;
+    _busy = true;
+    try {
+      await _nextInner();
+    } finally {
+      _busy = false;
+    }
+  }
+
+  Future<void> _nextInner() async {
     if (_hearts <= 0) {
       if (_revives < _maxRevives && !Progress.i.pro && await _adReady()) {
         final watch = await _offerRevive();
@@ -143,7 +192,7 @@ class _LessonScreenState extends State<LessonScreen> {
               _hearts = 3;
               _revives++;
             });
-            _advance();
+            await _advance();
             return;
           }
         }
@@ -151,7 +200,7 @@ class _LessonScreenState extends State<LessonScreen> {
       _fail();
       return;
     }
-    _advance();
+    await _advance();
   }
 
   /// Ödüllü reklam hazır değilse kısa bir süre yüklenmesini bekler.
@@ -184,8 +233,12 @@ class _LessonScreenState extends State<LessonScreen> {
             const SizedBox(height: 8),
             Text(
               ready
-                  ? t('Kısa bir reklam izle, 1 kalp kazan. Pro’da kalpler sınırsız.', 'Watch a short ad and earn 1 heart. Hearts are unlimited with Pro.')
-                  : t('Reklam şu an hazır değil, birazdan tekrar dene. Pro’da kalpler sınırsız.', 'No ad is ready right now, try again in a moment. Hearts are unlimited with Pro.'),
+                  ? (proHintsVisible
+                      ? t('Kısa bir reklam izle, 1 kalp kazan. Pro’da kalpler sınırsız.', 'Watch a short ad and earn 1 heart. Hearts are unlimited with Pro.')
+                      : t('Kısa bir reklam izle, 1 kalp kazan.', 'Watch a short ad and earn 1 heart.'))
+                  : (proHintsVisible
+                      ? t('Reklam şu an hazır değil, birazdan tekrar dene. Pro’da kalpler sınırsız.', 'No ad is ready right now, try again in a moment. Hearts are unlimited with Pro.')
+                      : t('Reklam şu an hazır değil, birazdan tekrar dene.', 'No ad is ready right now, try again in a moment.')),
               style: Txt.bodySoft,
               textAlign: TextAlign.center,
             ),
@@ -195,7 +248,8 @@ class _LessonScreenState extends State<LessonScreen> {
               onPressed: () => Navigator.of(ctx).pop(false),
               child: Text(t('VAZGEÇ', 'CANCEL'), style: ts(14, 900, C.inkSoft, 1, .8)),
             ),
-            TextButton(
+            if (proHintsVisible)
+              TextButton(
               onPressed: () {
                 Navigator.of(ctx).pop(false);
                 openPaywall(context);
@@ -214,9 +268,9 @@ class _LessonScreenState extends State<LessonScreen> {
     }
   }
 
-  void _advance() {
+  Future<void> _advance() async {
     if (_i + 1 >= _queue.length) {
-      _finish();
+      await _finish();
       return;
     }
     setState(() {
@@ -262,21 +316,54 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   Future<void> _finish() async {
-    final stars = _mistakes == 0 ? 3 : (_mistakes <= 2 ? 2 : 1);
-    final xp = 10 + _correct * 2 + (_mistakes == 0 ? 10 : 0);
+    final p = Progress.i;
+    final perfect = _mistakes == 0;
+    final stars = perfect ? 3 : (_mistakes <= 2 ? 2 : 1);
+    final xp = 10 + _answerXp + (perfect ? 10 : 0);
     final record = widget.lesson.kind != LessonKind.practice;
     final before = earnedMedalIds();
-    await Progress.i.finishLesson(widget.lesson.id, stars, xp, record: record);
+    final levelBefore = p.level;
+    final streakBefore = p.shownStreak;
+    final learnedBefore = learnedRhythms();
+    final questsBefore = questsDone;
+    p.questAdd('lessons', 1);
+    if (perfect) p.questAdd('perfect', 1);
+    await p.finishLesson(widget.lesson.id, stars, xp, record: record);
     Cloud.sync();
     // Bugün çalışıldı: bugünkü hatırlatma iptal, seri metni güncellenir. İlk dersten sonra izin sorulur.
     Reminders.askOnce().then((_) => Reminders.schedule());
     final fresh = earnedMedalIds().difference(before);
     final newMedals = kMedals.where((m) => fresh.contains(m.id)).toList();
+    final newRhythms = learnedRhythms().difference(learnedBefore).map(rhythmById).whereType<Rhythm>().toList();
+    // Yakın bitiş: bu bölümde kaç ders kaldı?
+    int? unitLeft;
+    if (record) {
+      final u = unitOf(widget.lesson);
+      unitLeft = u.lessons.where((l) => !p.isDone(l.id)).length;
+    }
+    final chest = Random().nextDouble() < chestChance(perfect: perfect, maxCombo: _maxCombo);
     if (!mounted) return;
     Audio.complete();
     final acc = _correct + _mistakes == 0 ? 100 : (_correct * 100 / (_correct + _mistakes)).round();
     Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
-      builder: (_) => ResultScreen(lesson: widget.lesson, stars: stars, xp: xp, accuracy: acc, color: _color, dark: _dark, showStars: record, newMedals: newMedals),
+      builder: (_) => ResultScreen(
+        lesson: widget.lesson,
+        stars: stars,
+        xp: xp,
+        accuracy: acc,
+        color: _color,
+        dark: _dark,
+        showStars: record,
+        newMedals: newMedals,
+        maxCombo: _maxCombo,
+        comboRecord: _maxCombo > _bestComboBefore,
+        chest: chest,
+        levelUp: p.level > levelBefore ? p.level : 0,
+        streakUp: p.shownStreak > streakBefore ? p.shownStreak : 0,
+        newRhythms: newRhythms,
+        unitLeft: unitLeft,
+        questsJustDone: questsBefore < 3 && questsDone == 3,
+      ),
     ));
   }
 
@@ -318,6 +405,17 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget build(BuildContext context) {
     if (_queue.isEmpty) return const Scaffold(backgroundColor: Colors.white);
     final frac = (_correct / _total).clamp(0.0, 1.0).toDouble();
+    // iOS'ta kenardan kaydırma ve Android geri tuşu dersi onaysız kapatmasın: önce "çıkılsın mı?" sorulur.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmExit();
+      },
+      child: _scaffold(frac),
+    );
+  }
+
+  Widget _scaffold(double frac) {
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -350,6 +448,7 @@ class _LessonScreenState extends State<LessonScreen> {
                   ]);
                 }),
               ),
+              if (_combo >= 2 && !_inIntro) ...[const SizedBox(width: 10), ComboFlame(combo: _combo)],
               const SizedBox(width: 14),
               GestureDetector(
                 onTap: _bonusHeart,
@@ -363,7 +462,12 @@ class _LessonScreenState extends State<LessonScreen> {
               ),
             ]),
           ),
-          Expanded(child: _inIntro ? _introBody() : _body()),
+          Expanded(
+            child: Stack(children: [
+              Positioned.fill(child: _inIntro ? _introBody() : _body()),
+              if (!_inIntro) Positioned.fill(child: AnswerFlash(id: _flash, ok: _ok)),
+            ]),
+          ),
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 220),
             transitionBuilder: (child, a) => SlideTransition(
@@ -451,7 +555,7 @@ class _LessonScreenState extends State<LessonScreen> {
     }
     final q = _q;
     final ok = _ok;
-    final right = q.kind == QKind.stripPick ? t('Şerit ${q.options[q.answer]}', 'Strip ${q.options[q.answer]}') : q.options[q.answer];
+    final right = q.kind == QKind.stripPick ? t('Şerit {0}', 'Strip {0}', [q.options[q.answer]]) : q.options[q.answer];
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
       color: ok ? C.mintBg : C.heartBg,
@@ -467,10 +571,32 @@ class _LessonScreenState extends State<LessonScreen> {
             ),
             const SizedBox(width: 10),
             Expanded(child: Text(ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length], style: ts(22, 900, ok ? C.mintDark : C.heartDark))),
+            if (ok) Text('+${answerXp(_combo)} XP', style: ts(16, 900, C.sunDark)),
           ]),
+          if (ok && _combo >= 3) ...[
+            const SizedBox(height: 6),
+            Text(
+              _combo == 3 || _combo == 5 || _combo == 8
+                  ? t('Üst üste {0} doğru! XP artık ×{1}', '{0} in a row! XP is now ×{1}', [_combo, comboMultiplier(_combo)])
+                  : t('Üst üste {0} doğru, böyle devam!', '{0} in a row, keep going!', [_combo]),
+              style: ts(15, 900, C.orangeDark),
+            ),
+          ],
+          if (!ok && _brokenCombo >= 3) ...[
+            const SizedBox(height: 6),
+            Text(t('Üst üste {0} doğru serin bozuldu!','Your {0}-answer combo broke!', [_brokenCombo]), style: ts(15, 900, C.heartDark)),
+          ],
+          if (_goldSaved) ...[
+            const SizedBox(height: 6),
+            Row(children: [
+              const Icon(Icons.favorite_rounded, color: Color(0xFFE5A100), size: 20),
+              const SizedBox(width: 6),
+              Expanded(child: Text(t('Altın kalp devreye girdi, ders kurtuldu!', 'Your golden heart kicked in and saved the lesson!'), style: ts(15, 900, const Color(0xFF8A6100)))),
+            ]),
+          ],
           const SizedBox(height: 10),
           if (!ok) ...[
-            Text(t('Doğru cevap: $right', 'Correct answer: $right'), style: ts(15.5, 900, C.heartDark, 1.3)),
+            Text(t('Doğru cevap: {0}', 'Correct answer: {0}', [right]), style: ts(15.5, 900, C.heartDark, 1.3)),
             const SizedBox(height: 4),
           ],
           Text(q.explain, style: ts(14.5, 700, ok ? C.mintDark : C.heartDark, 1.35)),
@@ -550,12 +676,44 @@ class ResultScreen extends StatefulWidget {
     required this.dark,
     required this.showStars,
     this.newMedals = const [],
+    this.maxCombo = 0,
+    this.comboRecord = false,
+    this.chest = false,
+    this.levelUp = 0,
+    this.streakUp = 0,
+    this.newRhythms = const [],
+    this.unitLeft,
+    this.questsJustDone = false,
   });
   final List<Medal> newMedals;
   final Lesson lesson;
   final int stars, xp, accuracy;
   final Color color, dark;
   final bool showStars;
+
+  /// Derste ulaşılan en uzun kombo.
+  final int maxCombo;
+
+  /// Bu derste kombo rekoru kırıldı mı?
+  final bool comboRecord;
+
+  /// Sürpriz sandık çıktı mı?
+  final bool chest;
+
+  /// Seviye atlandıysa yeni seviye, yoksa 0.
+  final int levelUp;
+
+  /// Seri bugün arttıysa yeni seri, yoksa 0.
+  final int streakUp;
+
+  /// Bu dersle Atlas koleksiyonuna eklenen ritimler.
+  final List<Rhythm> newRhythms;
+
+  /// Bu bölümde kalan ders sayısı (alıştırmada null).
+  final int? unitLeft;
+
+  /// Bu dersle günün 3 görevi de bitti mi?
+  final bool questsJustDone;
 
   @override
   State<ResultScreen> createState() => _ResultScreenState();
@@ -564,6 +722,7 @@ class ResultScreen extends StatefulWidget {
 class _ResultScreenState extends State<ResultScreen> {
   bool _claimed = false;
   bool _busy = false;
+  final _chestKey = GlobalKey<ChestCardState>();
 
   @override
   void initState() {
@@ -571,6 +730,42 @@ class _ResultScreenState extends State<ResultScreen> {
     Future.delayed(const Duration(milliseconds: 700), Audio.xp);
     Ads.i.loadRewarded();
     _askReviewOnce();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _celebrations());
+  }
+
+  /// Yıldızlar ve XP sayacı oturduktan sonra sırayla: seviye atlama, seri kilometre taşı.
+  Future<void> _celebrations() async {
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    if (!mounted) return;
+    if (widget.levelUp > 0) {
+      await celebrate(
+        context,
+        icon: Icons.trending_up_rounded,
+        color: C.grape,
+        title: t('Seviye {0}!', 'Level {0}!', [widget.levelUp]),
+        body: t('Seviye atladın. Gözün her gün biraz daha keskinleşiyor.', 'You levelled up. Your eye gets a little sharper every day.'),
+      );
+    }
+    if (!mounted) return;
+    if (widget.streakUp > 0 && isStreakMilestone(widget.streakUp)) {
+      await celebrate(
+        context,
+        icon: Icons.local_fire_department_rounded,
+        color: C.orange,
+        title: t('{0} günlük seri!', '{0}-day streak!', [widget.streakUp]),
+        body: t('{0} gündür her gün buradasın. Bu ateşi söndürme!', 'You’ve shown up {0} days in a row. Don’t let this fire go out!', [widget.streakUp]),
+      );
+    }
+  }
+
+  void _continue() {
+    final c = _chestKey.currentState;
+    // Açılmamış sandık bırakılmaz: ilk dokunuş sandığı açar.
+    if (c != null && !c.opened) {
+      c.open();
+      return;
+    }
+    Navigator.of(context).popUntil((r) => r.isFirst);
   }
 
   /// İlk ders bitince bir kez App Store puanlama penceresi (Apple yılda en çok 3 kez gösterir).
@@ -606,14 +801,40 @@ class _ResultScreenState extends State<ResultScreen> {
   @override
   Widget build(BuildContext context) {
     final p = Progress.i;
-    final compact = widget.newMedals.isNotEmpty;
+    final extras = (widget.newMedals.isNotEmpty ? 1 : 0) +
+        (widget.chest ? 1 : 0) +
+        (widget.newRhythms.isNotEmpty ? 1 : 0) +
+        (widget.unitLeft == 1 ? 1 : 0) +
+        (widget.questsJustDone ? 1 : 0);
+    final compact = extras > 0;
+    final notices = <Widget>[
+      if (widget.chest) ChestCard(key: _chestKey),
+      if (widget.questsJustDone)
+        NoticeBanner(
+          icon: Icons.redeem_rounded,
+          color: C.sunDark,
+          text: t('Günün 3 görevi tamam! Günlük sandığın hazır.', 'All 3 daily quests done! Your daily chest is ready.'),
+          onTap: () => showQuests(context),
+        ),
+      for (final r in widget.newRhythms)
+        NoticeBanner(icon: Icons.collections_bookmark_rounded, color: C.grape, text: t('Atlas koleksiyonuna eklendi: {0}', 'Added to your Atlas collection: {0}', [r.name])),
+      if (widget.unitLeft == 1)
+        NoticeBanner(icon: Icons.flag_rounded, color: widget.dark, text: t('Bölümü bitirmene sadece 1 ders kaldı!', 'Just 1 lesson left to finish this unit!')),
+    ];
     return Scaffold(
       body: Stack(children: [
         const Positioned.fill(child: Confetti()),
+        // DEVAM düğmesi alta sabit: küçük ekranda bildirimler çoğalınca kaydırmanın altında kaybolmasın.
         SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 10, 24, 20),
-            child: Column(children: [
+          child: Column(children: [
+            Expanded(
+          child: LayoutBuilder(
+            builder: (context, box) => SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(24, 10, 24, 8),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: box.maxHeight - 18),
+                child: IntrinsicHeight(
+                  child: Column(children: [
               const Spacer(),
               if (widget.showStars)
                 Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -629,19 +850,49 @@ class _ResultScreenState extends State<ResultScreen> {
                     ),
                 ]),
               const SizedBox(height: 8),
-              Pulsi(size: compact ? 140 : 190, mood: PulsiMood.cheer),
+              Pulsi(size: extras >= 2 ? 110 : (compact ? 140 : 190), mood: PulsiMood.cheer),
               const SizedBox(height: 8),
               Text(widget.stars == 3 && widget.showStars ? t('Kusursuz!', 'Flawless!') : t('Ders tamam!', 'Lesson complete!'), style: Txt.h1),
               const SizedBox(height: 4),
               Text(widget.lesson.name, style: Txt.bodySoft, textAlign: TextAlign.center),
               const SizedBox(height: 22),
               Row(children: [
-                _Stat(label: t('Kazanılan XP', 'XP earned'), value: '+${widget.xp + (_claimed ? widget.xp : 0)}', icon: Icons.bolt_rounded, color: C.sunDark, bg: const Color(0xFFFFF3D1)),
+                _Stat(
+                  label: t('Kazanılan XP', 'XP earned'),
+                  value: '+${widget.xp + (_claimed ? widget.xp : 0)}',
+                  count: widget.xp + (_claimed ? widget.xp : 0),
+                  icon: Icons.bolt_rounded,
+                  color: C.sunDark,
+                  bg: const Color(0xFFFFF3D1),
+                ),
                 const SizedBox(width: 10),
-                _Stat(label: t('Doğruluk', 'Accuracy'), value: t('%${widget.accuracy}', '${widget.accuracy}%'), icon: Icons.gps_fixed_rounded, color: C.mintDark, bg: C.mintBg),
+                _Stat(label: t('Doğruluk', 'Accuracy'), value: t('%{0}', '{0}%', [widget.accuracy]), icon: Icons.gps_fixed_rounded, color: C.mintDark, bg: C.mintBg),
                 const SizedBox(width: 10),
-                _Stat(label: t('Gün serisi', 'Day streak'), value: '${p.shownStreak}', icon: Icons.local_fire_department_rounded, color: C.orangeDark, bg: const Color(0xFFFFE9D6)),
+                _Stat(
+                  label: widget.streakUp > 0 ? t('Seri +1!', 'Streak +1!') : t('Gün serisi', 'Day streak'),
+                  value: '${p.shownStreak}',
+                  icon: Icons.local_fire_department_rounded,
+                  color: C.orangeDark,
+                  bg: const Color(0xFFFFE9D6),
+                  pop: widget.streakUp > 0,
+                ),
               ]),
+              if (widget.maxCombo >= 3) ...[
+                const SizedBox(height: 10),
+                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  const Icon(Icons.local_fire_department_rounded, color: C.orange, size: 20),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      widget.comboRecord
+                          ? t('En uzun kombo: {0} (rekor!)', 'Best combo: {0} (record!)', [widget.maxCombo])
+                          : t('En uzun kombo: {0}', 'Best combo: {0}', [widget.maxCombo]),
+                      style: ts(14.5, 900, C.orangeDark),
+                    ),
+                  ),
+                ]),
+              ],
+              for (final n in notices) ...[const SizedBox(height: 12), n],
               if (widget.newMedals.isNotEmpty) ...[
                 const SizedBox(height: 14),
                 _NewMedals(medals: widget.newMedals),
@@ -659,7 +910,7 @@ class _ResultScreenState extends State<ResultScreen> {
                       child: Row(children: [
                         const Icon(Icons.play_circle_rounded, color: C.mintDark, size: 34),
                         const SizedBox(width: 10),
-                        Expanded(child: Text(t('Kısa bir reklam izle, ${widget.xp} XP daha kazan.', 'Watch a short ad and earn ${widget.xp} more XP.'), style: ts(14.5, 800, C.mintDark, 1.3))),
+                        Expanded(child: Text(t('Kısa bir reklam izle, {0} XP daha kazan.', 'Watch a short ad and earn {0} more XP.', [widget.xp]), style: ts(14.5, 800, C.mintDark, 1.3))),
                         const SizedBox(width: 8),
                         SizedBox(
                           width: 92,
@@ -671,9 +922,17 @@ class _ResultScreenState extends State<ResultScreen> {
                 },
               ),
               const Spacer(),
-              PuffButton(color: widget.color, shadow: widget.dark, onTap: () => Navigator.of(context).popUntil((r) => r.isFirst), child: Text(t('DEVAM', 'CONTINUE'))),
-            ]),
+                  ]),
+                ),
+              ),
+            ),
           ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 6, 24, 16),
+              child: PuffButton(color: widget.color, shadow: widget.dark, onTap: _continue, child: Text(t('DEVAM', 'CONTINUE'))),
+            ),
+          ]),
         ),
       ]),
     );
@@ -687,6 +946,8 @@ class _NewMedals extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!Progress.i.pro) {
+      // Ücretsiz bölümler bitene kadar rozet kilidini belli etme.
+      if (!proHintsVisible) return const SizedBox.shrink();
       return GestureDetector(
         onTap: () => openPaywall(context),
         child: Panel(
@@ -700,7 +961,7 @@ class _NewMedals extends StatelessWidget {
               child: Text(
                 medals.length == 1
                     ? t('Yeni bir rozet kazandın! Görmek için Pro’ya geç.', 'You earned a new badge! Go Pro to see it.')
-                    : t('${medals.length} yeni rozet kazandın! Görmek için Pro’ya geç.', 'You earned ${medals.length} new badges! Go Pro to see them.'),
+                    : t('{0} yeni rozet kazandın! Görmek için Pro’ya geç.', 'You earned {0} new badges! Go Pro to see them.', [medals.length]),
                 style: ts(14.5, 800, const Color(0xFF6B4B00), 1.3),
               ),
             ),
@@ -714,7 +975,7 @@ class _NewMedals extends StatelessWidget {
         for (final m in medals.take(3)) Padding(padding: const EdgeInsets.only(right: 10), child: MedalView(medal: m, size: 54)),
         Expanded(
           child: Text(
-            medals.length == 1 ? t('Yeni rozet: ${medals.first.title}', 'New badge: ${medals.first.title}') : t('${medals.length} yeni rozet kazandın!', 'You earned ${medals.length} new badges!'),
+            medals.length == 1 ? t('Yeni rozet: {0}', 'New badge: {0}', [medals.first.title]) : t('{0} yeni rozet kazandın!', 'You earned {0} new badges!', [medals.length]),
             style: ts(15, 900, C.ink, 1.25),
           ),
         ),
@@ -724,21 +985,37 @@ class _NewMedals extends StatelessWidget {
 }
 
 class _Stat extends StatelessWidget {
-  const _Stat({required this.label, required this.value, required this.icon, required this.color, required this.bg});
+  const _Stat({required this.label, required this.value, required this.icon, required this.color, required this.bg, this.count, this.pop = false});
   final String label, value;
   final IconData icon;
   final Color color, bg;
 
+  /// Verilirse değer 0'dan buna akarak sayılır.
+  final int? count;
+
+  /// Değer zıplayarak gelir (seri arttı).
+  final bool pop;
+
   @override
   Widget build(BuildContext context) {
+    Widget icn = Icon(icon, color: color, size: 28);
+    if (pop) {
+      icn = TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: const Duration(milliseconds: 1400),
+        curve: Curves.elasticOut,
+        builder: (_, v, child) => Transform.scale(scale: .4 + v * .6 + (1 - v).abs() * .3, child: child),
+        child: Icon(icon, color: color, size: 32),
+      );
+    }
     return Expanded(
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 14),
-        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(18), border: Border.all(color: color, width: 2)),
+        decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(18), border: Border.all(color: color, width: pop ? 3 : 2)),
         child: Column(children: [
-          Icon(icon, color: color, size: 28),
+          icn,
           const SizedBox(height: 4),
-          Text(value, style: ts(22, 900, color)),
+          count != null ? CountUp(value: count!, prefix: '+', style: ts(22, 900, color)) : Text(value, style: ts(22, 900, color)),
           Text(label, style: ts(12, 800, color)),
         ]),
       ),

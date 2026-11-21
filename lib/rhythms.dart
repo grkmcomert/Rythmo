@@ -45,8 +45,49 @@ class Rhythm {
 }
 
 
-/// Seçili dile göre ritim listesi.
-List<Rhythm> get kRhythms => Lang.i.en ? enRhythms : trRhythms;
+/// Defibrilasyon (asenkron şok) verilen ritimler: Atlas'ta elektrik simgesi taşır.
+const kShockableIds = {'vf', 'vt', 'torsades'};
+
+bool isShockable(String id) => kShockableIds.contains(id);
+
+/// Seçili dile göre ritim listesi. Türkçe ve İngilizce yazılmış içeriktir; diğer diller
+/// İngilizce içeriğin çevirisidir (assets/i18n). Aynı dilde aynı nesneler döner (soru seçenekleri karşılaştırılır).
+List<Rhythm> get kRhythms => switch (Lang.i.code) { 'tr' => trRhythms, 'en' => enRhythms, _ => _localized() };
+
+List<Rhythm>? _locCache;
+String _locCode = '';
+
+List<Rhythm> _localized() {
+  if (_locCache != null && _locCode == Lang.i.code) return _locCache!;
+  _locCode = Lang.i.code;
+  return _locCache = [for (final r in enRhythms) localizeRhythm(r)];
+}
+
+/// İngilizce ritim kaydının etkin dildeki karşılığı.
+Rhythm localizeRhythm(Rhythm r) {
+  final s = r.scenario;
+  return Rhythm(
+    id: r.id,
+    name: tx(r.name),
+    abbr: tx(r.abbr),
+    group: tx(r.group),
+    rate: tx(r.rate),
+    regular: tx(r.regular),
+    pWave: tx(r.pWave),
+    pr: tx(r.pr),
+    qrs: tx(r.qrs),
+    summary: tx(r.summary),
+    clue: tx(r.clue),
+    tips: [for (final x in r.tips) tx(x)],
+    clinic: tx(r.clinic),
+    danger: r.danger,
+    tf: [for (final x in r.tf) (tx(x.$1), x.$2)],
+    similar: r.similar,
+    scenario: s == null ? null : Scenario(tx(s.prompt), [for (final o in s.options) tx(o)], tx(s.explain)),
+    identifiable: r.identifiable,
+    window: r.window,
+  );
+}
 
 Rhythm? rhythmById(String id) {
   for (final r in kRhythms) {
@@ -254,7 +295,7 @@ final List<Rhythm> trRhythms = [
     scenario: Scenario(
       'Nabız 150 ve düzensiz, tansiyon 75/40, göğüs ağrısı ve bilinç bulanıklığı var. Monitörde AF görüyorsun. Yaklaşımın?',
       ['Senkronize kardiyoversiyon', 'Sadece oral ilaç ve takip', 'Asenkron defibrilasyon', 'Adrenalin 1 mg'],
-      'Hemodinamik olarak kararsız taşiaritmide cevap senkronize kardiyoversiyondur. Asenkron şok yalnızca VF ve nabızsız VT için.',
+      'Bu vakada atriyal fibrilasyon hemodinamik instabiliteye neden oluyor. Doğru yanıt senkronize kardiyoversiyondur.',
     ),
   ),
   const Rhythm(
@@ -275,7 +316,7 @@ final List<Rhythm> trRhythms = [
       'Ventrikül genelde 2:1 ya da 4:1 iletimle yanıt verir.',
       '2:1 iletimde ventrikül hızı ~150 olur ve SVT ile karışır.',
     ],
-    clinic: 'Kararsızsa senkronize kardiyoversiyon (düşük enerjiyle bile iyi yanıt verir). Kararlıysa hız kontrolü, antikoagülasyon düşünülür.',
+    clinic: 'Hemodinamik olarak kararsızsa senkronize kardiyoversiyon uygulanır. Kararlıysa hız kontrolü ve antikoagülasyon değerlendirilir.',
     danger: Danger.watch,
     similar: ['af', 'svt', 'sinTachy'],
     tf: [
@@ -446,7 +487,7 @@ final List<Rhythm> trRhythms = [
       'Nabızlı ya da nabızsız olabilir.',
       'Nabızsız VT, VF gibi tedavi edilir: defibrilasyon.',
     ],
-    clinic: 'Nabızsız VT: CPR + asenkron defibrilasyon. Nabızlı ama kararsız: senkronize kardiyoversiyon. Kararlı: ilaç ve uzman desteği.',
+    clinic: 'Monomorfik VT’de nabız yoksa CPR’a başla ve defibrilasyon uygula. Nabız varsa ve hasta hemodinamik olarak kararsızsa senkronize kardiyoversiyon uygula. Kararlıysa ilaç tedavisini değerlendir ve uzman desteği al.',
     danger: Danger.critical,
     similar: ['svt', 'torsades', 'vf'],
     tf: [
@@ -478,7 +519,7 @@ final List<Rhythm> trRhythms = [
       'Hipomagnezemi, hipokalemi ve bazı ilaçlar tetikler.',
       'VF’ye dönüşebilir.',
     ],
-    clinic: 'Nabızsızsa CPR + defibrilasyon. Nabızlı ama kararsızsa da asenkron şok: QRS’ler değiştiği için senkronizasyon yapılamaz. Kararlıysa magnezyum sülfat IV. Tetikleyici ilaçları kes, elektrolitleri düzelt.',
+    clinic: 'Devam eden torsades’te hemen asenkron şok uygula. Nabız yoksa CPR’a başla. Uzamış QT ile tekrarlayan ataklarda IV magnezyum sülfatı değerlendir. Tetikleyici ilaçları kes ve elektrolitleri düzelt.',
     danger: Danger.critical,
     similar: ['vt', 'vf', 'af'],
     tf: [
@@ -486,9 +527,9 @@ final List<Rhythm> trRhythms = [
       ('Torsades de pointes’te QRS’lerin genliği hep sabit kalır.', false),
     ],
     scenario: Scenario(
-      'Uzamış QT’li hastada torsades de pointes görülüyor. Nabız var, tansiyon korunmuş, bilinç açık. Hangisi ilk seçenek ilaçtır?',
+      'Uzamış QT’si olan bir hastada kendiliğinden sonlanan kısa torsades de pointes atakları görülüyor. Yeni bir atağı önlemeye hangi ilaç yardımcı olabilir?',
       ['Magnezyum sülfat', 'Adenozin', 'Atropin', 'Amiodaron'],
-      'Torsades’te magnezyum sülfat ilk seçenektir. QT’yi uzatan amiodaron gibi ilaçlardan kaçınılır.',
+      'IV magnezyum sülfat, uzamış QT ile ilişkili torsades ataklarının tekrarını önlemeye yardımcı olabilir. Amiodaron gibi QT’yi daha da uzatan ilaçlardan kaçınılır.',
     ),
   ),
 

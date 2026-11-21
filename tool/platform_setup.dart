@@ -177,9 +177,9 @@ void iosPlist() {
   s = setString(s, 'CFBundleDisplayName', appName);
   s = setString(s, 'CFBundleName', appName);
   s = setString(s, 'GADApplicationIdentifier', admobIos);
-  // İzin penceresi tek dilli Info.plist'ten okunur; iki dili birlikte veriyoruz.
+  // Varsayılan metin İngilizce; diğer 44 dil iOS tarafından <kod>.lproj/InfoPlist.strings dosyalarından okunur.
   s = setString(s, 'NSUserTrackingUsageDescription',
-      'Ücretsiz sürümde sana daha ilgili reklamlar göstermek için kullanılır; izin vermesen de uygulama aynen çalışır. / Used to show you more relevant ads in the free version; the app works the same if you decline.');
+      'Used to show you more relevant ads in the free version; the app works the same if you decline.');
 
   // Yalnızca standart HTTPS kullanılıyor: TestFlight her yüklemede şifreleme sorusu sormasın.
   if (!s.contains('ITSAppUsesNonExemptEncryption')) {
@@ -189,6 +189,10 @@ void iosPlist() {
   if (!s.contains('CFBundleLocalizations')) {
     s = _addToRoot(s, '\t<key>CFBundleLocalizations</key>\n\t<array>\n\t\t<string>en</string>\n\t\t<string>tr</string>\n\t</array>\n');
   }
+
+  // Uygulama yalnızca dikey çalışır (main.dart da kilitler); iPhone yan tutulsa da açılış ekranı dönmesin.
+  s = s.replaceFirstMapped(RegExp(r'(<key>UISupportedInterfaceOrientations</key>\s*<array>)[\s\S]*?(</array>)'),
+      (m) => '${m[1]}\n\t\t<string>UIInterfaceOrientationPortrait</string>\n\t${m[2]}');
 
   if (!s.contains('SKAdNetworkItems')) {
     s = _addToRoot(

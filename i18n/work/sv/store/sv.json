@@ -1,0 +1,30 @@
+{
+  "name": "Rythmo: Lär dig EKG med spel",
+  "subtitle": "EKG-lektioner och rytmövning",
+  "keywords": "ecg,arytmi,hjärta,acls,omvårdnad,ambulans,monitor,rytmremsa,kardiologi,defibrillering",
+  "promotional_text": "Lär dig tyda EKG-rytmer på ett roligt sätt: korta lektioner, kombos, överraskningskistor, dagliga utmaningar och veckoligor.",
+  "description": "Lär dig att tolka EKG genom att spela några minuter om dagen. I Rythmo börjar du med en kort lektion och övar sedan på animerade EKG-remsor och frågor. Du får svar direkt, tjänar XP och går vidare till nästa lektion tillsammans med Pulsi.\n\nBÖRJA MED GRUNDERNA I EKG\n\n- Lär dig att läsa rutorna på EKG-papperet, räkna ut hjärtfrekvensen och skilja mellan P-vågen, QRS-komplexet och T-vågen.\n- Tolka rytmremsan i fem steg. Titta på hjärtfrekvens, regelbundenhet, P-våg, PR-intervall och QRS-bredd.\n- Börja med normal sinusrytm och lär dig sedan känna igen förmaksflimmer, SVT, ventrikeltakykardi och AV-block.\n\nEN LEKTION OM DAGEN, ETT MÅL I VARJE LEKTION\n\n- Svara rätt flera gånger i rad för att bygga kombos, tjäna mer XP och gå upp i nivå.\n- Håll igång din svit, klara dagens uppdrag och öppna belöningskistan.\n- Känn igen rytmerna du har lärt dig innan tiden går ut i 60-sekundersläget. Slå ditt rekord och klättra från brons till diamant i veckoligorna.\n\nFYLL PÅ DITT RYTMATLAS\n\nSlutför rytmlektionerna för att samla nya kort. I atlasen finns 23 kort med animerade exempelremsor vid 25 mm/s, kännetecken och källor. Repetera rytmerna du har lärt dig i blandade övningar.\n\nRythmo passar dig som är ny på EKG eller vill träna på rytmtolkning. Det är gjort för studerande inom medicin, omvårdnad och akutsjukvård, ambulanspersonal och dig som förbereder dig för ACLS.\n\nRythmo är till för utbildning. Följ aktuella riktlinjer, arbetsplatsens rutiner och ansvarig läkares anvisningar vid kliniska beslut.\n\nIntegritetspolicy: https://grkmcomert.github.io/rythmo/privacy.html\nAnvändarvillkor (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Rythmo finns nu på fler språk! Appen öppnas på enhetens språk om det stöds. Du kan byta när som helst under Profil > Språk. Dessutom nya sätt att spela: kombos, överraskningskistor, dagliga utmaningar, veckoligor, en 60-sekundersutmaning och Atlas-samlingen. Lektionerna är nu lättare och mer visuella: mindre matte, fler remsor.",
+  "captions": [
+    [
+      "Lär dig EKG genom att spela",
+      "Roliga korta lektioner, 5 min om dagen"
+    ],
+    [
+      "EKG-remsor som på en monitor",
+      "23 rytmer ritade live, skalenligt"
+    ],
+    [
+      "Lär dig, gläns sen på quizet",
+      "Varje lektion lär ut först, frågar sen"
+    ],
+    [
+      "Tjäna XP, samla stjärnor",
+      "Håll din svit, lås upp emblem"
+    ],
+    [
+      "Klättra på topplistan",
+      "En veckotävling med andra studenter"
+    ]
+  ]
+}

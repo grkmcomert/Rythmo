@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'ads.dart';
@@ -8,11 +9,13 @@ import 'cloud.dart';
 import 'config.dart';
 import 'course.dart';
 import 'l10n.dart';
+import 'lang_picker.dart';
 import 'mascot.dart';
 import 'names.dart';
 import 'rhythms.dart';
 import 'screens_atlas.dart';
 import 'screens_board.dart';
+import 'screens_game.dart';
 import 'screens_lesson.dart';
 import 'screens_pro.dart';
 import 'screens_profile.dart';
@@ -145,11 +148,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     super.dispose();
   }
 
-  Future<void> _lang(String code) async {
-    await Lang.i.set(code);
-    if (mounted) setState(() {});
-  }
-
   Future<void> _finish() async {
     final e = nameError(_c.text);
     if (e != null) {
@@ -177,7 +175,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: box.maxHeight - 32),
               child: Column(children: [
-                Align(alignment: Alignment.centerRight, child: _LangToggle(onPick: _lang)),
+                Align(alignment: AlignmentDirectional.centerEnd, child: LangButton(onChanged: () => setState(() {}))),
                 const SizedBox(height: 10),
                 Bubble(
                   child: Text(
@@ -219,33 +217,6 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   }
 }
 
-/// TR | EN küçük dil anahtarı.
-class _LangToggle extends StatelessWidget {
-  const _LangToggle({required this.onPick});
-  final ValueChanged<String> onPick;
-
-  @override
-  Widget build(BuildContext context) {
-    Widget chip(String code, String label) {
-      final on = Lang.i.code == code;
-      return GestureDetector(
-        onTap: () => onPick(code),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
-          decoration: BoxDecoration(color: on ? C.heart : Colors.transparent, borderRadius: BorderRadius.circular(12)),
-          child: Text(label, style: ts(13.5, 900, on ? Colors.white : C.inkSoft)),
-        ),
-      );
-    }
-
-    return Container(
-      padding: const EdgeInsets.all(3),
-      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(15), border: Border.all(color: C.line, width: 2)),
-      child: Row(mainAxisSize: MainAxisSize.min, children: [chip('tr', 'TR'), chip('en', 'EN')]),
-    );
-  }
-}
-
 // ───────────────────────────── Ana iskelet ─────────────────────────────
 
 class HomeShell extends StatefulWidget {
@@ -262,8 +233,14 @@ class _HomeShellState extends State<HomeShell> {
   void initState() {
     super.initState();
     // Güncellemeyle gelen eski kullanıcıların adı yoksa sor.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && Progress.i.name.isEmpty) askName(context, dismissible: false);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      if (Progress.i.name.isEmpty) {
+        await askName(context, dismissible: false);
+        if (!mounted) return;
+      }
+      // Seri koruma devreye girdiyse ya da lig değiştiyse haber ver.
+      await showStartupNotices(context);
     });
   }
 
@@ -311,8 +288,8 @@ class _NavBar extends StatelessWidget {
               Expanded(
                 child: _HoldFor(
                   // Gizli PIN (Pro aç/kapat): profil sekmesine 5 sn basılı tut.
-                  // App Store'a göndermeden önce kaldırılmalı (gizli özellik, kural 2.3.1).
-                  enabled: i == 4,
+                  // Release derlemede kapalı (kProPinEnabled).
+                  enabled: i == 4 && kProPinEnabled,
                   onHeld: () => askProPin(context),
                   child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
@@ -408,6 +385,10 @@ Future<void> askProPin(BuildContext context) async {
 
 const _proPin = '3333';
 
+/// Gizli PIN yalnızca geliştirme sürümünde (debug) ya da --dart-define=PRO_PIN=true ile derlenince çalışır.
+/// Mağazaya giden release derlemede kapalıdır (Apple 2.3.1: gizli özellik yasak).
+const kProPinEnabled = kDebugMode || bool.fromEnvironment('PRO_PIN');
+
 /// Denetleyici pencereyle birlikte atılır: kapanış animasyonu sırasında hâlâ kullanılıyor.
 class _PinDialog extends StatefulWidget {
   const _PinDialog();
@@ -502,7 +483,7 @@ class _PathPageState extends State<PathPage> {
             final l = u.lessons[li];
             final isDone = p.isDone(l.id);
             final isCur = l == cur;
-            final proLocked = !isDone && isProLocked(l);
+            final proLocked = !isDone && isProLocked(l) && proHintsVisible;
             final dx = _zig[li % _zig.length];
             items.add(SizedBox(
               height: _rowH,
@@ -556,7 +537,7 @@ class _PathPageState extends State<PathPage> {
         lesson: l,
         unit: u,
         unlocked: unlocked,
-        proLocked: !Progress.i.isDone(l.id) && isProLocked(l),
+        proLocked: !Progress.i.isDone(l.id) && isProLocked(l) && proHintsVisible,
         onGoPro: () {
           Navigator.of(ctx).pop();
           openPaywall(context);
@@ -585,10 +566,33 @@ class _TopBar extends StatelessWidget {
           const Pulsi(size: 44, animate: false, limbs: false),
           const SizedBox(width: 8),
           Text(Cfg.appName, style: ts(26, 900, C.heart, 1, .3)),
-          const Spacer(),
-          StatPill(icon: Icons.local_fire_department_rounded, color: C.orange, text: '${p.shownStreak}'),
-          const SizedBox(width: 16),
-          StatPill(icon: Icons.bolt_rounded, color: C.sunDark, text: '${p.xp}'),
+          const SizedBox(width: 8),
+          // Dar telefonlarda (iPhone SE gibi) ya da yüksek XP/seri sayısında taşmasın: sağ grup gerekirse küçülür.
+          Expanded(
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  const QuestButton(),
+                  const SizedBox(width: 10),
+                  StatPill(icon: Icons.local_fire_department_rounded, color: C.orange, text: '${p.shownStreak}'),
+                  if (p.freezes > 0) ...[
+                    const SizedBox(width: 2),
+                    Tooltip(
+                      message: t('Seri koruma: {0}', 'Streak freezes: {0}', [p.freezes]),
+                      child: Row(mainAxisSize: MainAxisSize.min, children: [
+                        const Icon(Icons.ac_unit_rounded, color: C.sky, size: 18),
+                        if (p.freezes > 1) Text('${p.freezes}', style: ts(12, 900, C.skyDark)),
+                      ]),
+                    ),
+                  ],
+                  const SizedBox(width: 14),
+                  StatPill(icon: Icons.bolt_rounded, color: C.sunDark, text: '${p.xp}'),
+                ]),
+              ),
+            ),
+          ),
         ]),
         const SizedBox(height: 10),
         Row(children: [
@@ -625,13 +629,35 @@ class _UnitHeader extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Text(t('Bölüm ${index + 1}', 'Unit ${index + 1}'), style: ts(13.5, 800, const Color(0xCCFFFFFF))),
-              if (index >= kFreeUnits && !Progress.i.pro) ...[const SizedBox(width: 8), const ProTag(small: true)],
+              Text(t('Bölüm {0}', 'Unit {0}', [index + 1]), style: ts(13.5, 800, const Color(0xCCFFFFFF))),
+              if (index >= kFreeUnits && proHintsVisible) ...[const SizedBox(width: 8), const ProTag(small: true)],
             ]),
             const SizedBox(height: 2),
             Text(unit.name, style: ts(22, 900, Colors.white, 1.15)),
             const SizedBox(height: 2),
             Text(unit.sub, style: ts(14, 700, const Color(0xE6FFFFFF))),
+            if (done > 0 && done < unit.lessons.length) ...[
+              const SizedBox(height: 8),
+              Row(children: [
+                Expanded(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(5),
+                    child: LinearProgressIndicator(value: done / unit.lessons.length, minHeight: 7, backgroundColor: const Color(0x33FFFFFF), valueColor: const AlwaysStoppedAnimation(Colors.white)),
+                  ),
+                ),
+                // Yakın bitiş: son derste dikkat çeken etiket.
+                if (unit.lessons.length - done == 1) ...[
+                  const SizedBox(width: 8),
+                  Wiggle(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(9)),
+                      child: Text(t('1 ders kaldı!', '1 lesson left!'), style: ts(11.5, 900, unit.dark, 1)),
+                    ),
+                  ),
+                ],
+              ]),
+            ],
           ]),
         ),
         Container(
@@ -794,7 +820,7 @@ class _LessonSheet extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           proLocked
-              ? t('Bu bölüm ${Cfg.appName} Pro ile açılır: ${unit.name}.', 'This unit unlocks with ${Cfg.appName} Pro: ${unit.name}.')
+              ? t('Bu bölüm {0} Pro ile açılır: {1}.', 'This unit unlocks with {0} Pro: {1}.', [Cfg.appName, unit.name])
               : (unlocked ? _desc : t('Bu dersi açmak için önceki dersi tamamla.', 'Finish the previous lesson to unlock this one.')),
           style: Txt.bodySoft,
         ),
@@ -803,7 +829,7 @@ class _LessonSheet extends StatelessWidget {
           Row(children: [
             const Icon(Icons.quiz_rounded, size: 20, color: C.inkSoft),
             const SizedBox(width: 6),
-            Text(t('$_qCount soru', '$_qCount questions'), style: Txt.small),
+            Text(t('{0} soru', '{0} questions', [_qCount]), style: Txt.small),
             const SizedBox(width: 16),
             for (var i = 0; i < 3; i++) Icon(Icons.star_rounded, size: 22, color: i < stars ? C.sun : C.line),
           ]),
@@ -824,6 +850,56 @@ class _LessonSheet extends StatelessWidget {
 
 // ───────────────────────────── Alıştırma ─────────────────────────────
 
+/// 60 saniye modu kartı: rekoru gösterir, öğrenilmiş en az 2 ritim yoksa ne gerektiğini söyler.
+class _BlitzCard extends StatelessWidget {
+  const _BlitzCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final ready = blitzReady;
+    final best = Progress.i.blitzBest;
+    return GestureDetector(
+      onTap: () {
+        Audio.tap();
+        if (!ready) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            content: Text(t('60 saniye turu için önce en az 2 ritim dersi bitir.', 'Finish at least 2 rhythm lessons first to unlock the 60-second round.'), style: ts(14, 800, Colors.white)),
+            backgroundColor: C.ink,
+            behavior: SnackBarBehavior.floating,
+          ));
+          return;
+        }
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const BlitzScreen()));
+      },
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFFF7A90), C.heartDark]),
+          borderRadius: BorderRadius.circular(22),
+          boxShadow: const [BoxShadow(color: Color(0xFFB0213F), offset: Offset(0, 5))],
+        ),
+        child: Row(children: [
+          Wiggle(active: ready, child: const Icon(Icons.timer_rounded, color: Colors.white, size: 46)),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(t('60 Saniye', '60 Seconds'), style: ts(21, 900, Colors.white, 1.1)),
+              const SizedBox(height: 2),
+              Text(
+                ready
+                    ? (best > 0 ? t('Rekorun {0}. Kırabilir misin?', 'Your record is {0}. Can you beat it?', [best]) : t('Zamana karşı ritim avı. İlk rekorunu kır!', 'A race against the clock. Set your first record!'))
+                    : t('2 ritim dersi bitirince açılır.', 'Unlocks after 2 rhythm lessons.'),
+                style: ts(13.5, 800, const Color(0xE6FFFFFF), 1.3),
+              ),
+            ]),
+          ),
+          Icon(ready ? Icons.play_circle_fill_rounded : Icons.lock_rounded, color: Colors.white, size: 36),
+        ]),
+      ),
+    );
+  }
+}
+
 class PracticePage extends StatelessWidget {
   const PracticePage({super.key});
 
@@ -833,7 +909,7 @@ class PracticePage extends StatelessWidget {
   void _open(BuildContext context, int i) {
     final l = kPractice[i];
     if (i > 0 && !Progress.i.pro) {
-      openPaywall(context);
+      if (proHintsVisible) openPaywall(context);
       return;
     }
     if (!practiceReady(l)) {
@@ -864,9 +940,11 @@ class PracticePage extends StatelessWidget {
           Expanded(child: Bubble(child: Text(t('Antrenman zamanı! Kasları değil, gözleri çalıştırıyoruz.', 'Training time! We’re working your eyes, not your muscles.'), style: ts(16, 800, C.ink, 1.3)))),
         ]),
         const SizedBox(height: 20),
-        const WeakSpotsSection(),
+        const _BlitzCard(),
         const SizedBox(height: 16),
-        for (var i = 0; i < kPractice.length; i++) ...[
+        if (Progress.i.pro || proHintsVisible) ...[const WeakSpotsSection(), const SizedBox(height: 16)],
+        // Pro turları, ücretsiz bölümler bitene kadar listede görünmez.
+        for (var i = 0; i < ((Progress.i.pro || proHintsVisible) ? kPractice.length : 1); i++) ...[
           GestureDetector(
             onTap: () => _open(context, i),
             child: Panel(
@@ -883,7 +961,7 @@ class PracticePage extends StatelessWidget {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
                       Flexible(child: Text(kPractice[i].name, style: Txt.h3)),
-                      if (i > 0 && !Progress.i.pro) ...[const SizedBox(width: 8), const ProTag(small: true)],
+                      if (i > 0 && proHintsVisible) ...[const SizedBox(width: 8), const ProTag(small: true)],
                     ]),
                     const SizedBox(height: 2),
                     Text(kPractice[i].desc, style: Txt.small),

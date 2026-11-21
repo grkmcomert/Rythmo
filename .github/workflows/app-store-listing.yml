@@ -1,0 +1,32 @@
+# App Store mağaza sayfası: 21 dilde metinleri (fastlane/metadata) ve ekran görüntülerini
+# (fastlane/screenshots) App Store Connect'e yükler. İncelemeye göndermez.
+# GitHub > Actions > "App Store mağaza sayfası" > Run workflow.
+name: App Store mağaza sayfası
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "Adımlar: info (ad/alt başlık) text (açıklama vb.) shots (görseller) check (yalnızca denetim). Boş = info text shots"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  listing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.APP_STORE_CONNECT_KEY_IDENTIFIER }}
+      APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+      APP_STORE_APP_ID: "6826685675"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyjwt cryptography requests
+      - run: python tool/asc/asc_store.py ${{ inputs.steps }}

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'cloud.dart';
+import 'course.dart';
 import 'l10n.dart';
 import 'mascot.dart';
 import 'screens_pro.dart';
@@ -63,7 +64,7 @@ class NameField extends StatelessWidget {
 /// Var olan adı değiştirmek Pro özelliğidir; ilk ad seçimi herkese açıktır.
 Future<bool> changeName(BuildContext context) async {
   if (Progress.i.name.isNotEmpty && !Progress.i.pro) {
-    openPaywall(context);
+    if (proHintsVisible) openPaywall(context);
     return false;
   }
   return askName(context);

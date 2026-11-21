@@ -1,0 +1,1 @@
+Rythmo obsługuje teraz więcej języków! Aplikacja otwiera się w języku urządzenia, jeśli go obsługuje. Możesz go zmienić w dowolnym momencie w Profil > Język. Do tego nowe sposoby na grę: kombo, skrzynie niespodzianek, zadania dnia, tygodniowe ligi, wyzwanie 60 sekund i kolekcja w Atlasie. Lekcje są teraz lżejsze i bardziej wizualne: mniej obliczeń, więcej zapisów EKG!

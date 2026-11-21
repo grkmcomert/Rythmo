@@ -37,6 +37,38 @@ class Progress extends ChangeNotifier {
   int lessonsSinceAd = 0;
   final Map<String, int> stars = {};
 
+  // ── Oyun döngüsü: seri koruma, altın kalp, kombo, 60 sn rekoru, lig, günlük görevler ──
+  static const maxFreezes = 2;
+  static const maxGoldHearts = 3;
+
+  /// Seri koruma (buz): çalışılmayan bir günü otomatik kapatır.
+  int freezes = 0;
+
+  /// Altın kalp: kalpler bitecekken devreye girip dersi kurtarır.
+  int goldHearts = 0;
+  int bestCombo = 0;
+  int blitzBest = 0;
+
+  /// Açılmış sandık sayısı (ilk ders sonrası sandık garantili).
+  int chestsOpened = 0;
+
+  /// 0 Bronz, 1 Gümüş, 2 Altın, 3 Elmas.
+  int league = 0;
+
+  /// Hafta kapanışındaki lig değişimi (+1 terfi, -1 düşme). Kullanıcıya bir kez gösterilip sıfırlanır.
+  int leagueChange = 0;
+  int lastWeekXp = 0;
+
+  /// Bu açılışta otomatik harcanan seri koruma sayısı (bildirim için, kaydedilmez).
+  int freezeUsed = 0;
+  String questDate = '';
+  final Map<String, int> quest = {};
+  bool questClaimed = false;
+
+  /// Lig eşikleri: haftayı [promoteXp] ve üstüyle bitiren terfi eder, [demoteXp] altında kalan düşer.
+  static const promoteXp = [150, 300, 500, 1 << 30];
+  static const demoteXp = [0, 40, 80, 120];
+
   /// ritim id -> [doğru, yanlış]
   final Map<String, List<int>> stats = {};
 
@@ -72,6 +104,123 @@ class Progress extends ChangeNotifier {
       final parts = s.split(':');
       if (parts.length == 3) stats[parts[0]] = [int.tryParse(parts[1]) ?? 0, int.tryParse(parts[2]) ?? 0];
     }
+    freezes = p.getInt('freezes') ?? 0;
+    goldHearts = p.getInt('goldHearts') ?? 0;
+    bestCombo = p.getInt('bestCombo') ?? 0;
+    blitzBest = p.getInt('blitzBest') ?? 0;
+    chestsOpened = p.getInt('chestsOpened') ?? 0;
+    league = p.getInt('league') ?? 0;
+    leagueChange = p.getInt('leagueChange') ?? 0;
+    lastWeekXp = p.getInt('lastWeekXp') ?? 0;
+    questDate = p.getString('questDate') ?? '';
+    questClaimed = p.getBool('questClaimed') ?? false;
+    quest.clear();
+    for (final s in p.getStringList('quest') ?? const <String>[]) {
+      final k = s.lastIndexOf(':');
+      if (k > 0) quest[s.substring(0, k)] = int.tryParse(s.substring(k + 1)) ?? 0;
+    }
+    freezeUsed = 0;
+    final before = '$lastDay|$weekId|$league';
+    _applyFreezes();
+    _rollWeek();
+    if (before != '$lastDay|$weekId|$league') await _save();
+  }
+
+  /// Dünden önce çalışılmayan günler varsa ve yeterli seri koruma varsa seriyi kurtarır.
+  void _applyFreezes() {
+    if (lastDay.isEmpty || streak <= 0) return;
+    final last = DateTime.tryParse(lastDay);
+    if (last == null) return;
+    final n = DateTime.now();
+    final today0 = DateTime(n.year, n.month, n.day);
+    final missed = today0.difference(DateTime(last.year, last.month, last.day)).inDays - 1;
+    if (missed <= 0 || missed > freezes) return;
+    freezes -= missed;
+    freezeUsed += missed;
+    lastDay = _fmt(today0.subtract(const Duration(days: 1)));
+  }
+
+  /// Hafta değiştiyse ligi kapatır: eşiği geçen terfi eder, altında kalan ya da hiç gelmeyen düşer.
+  void _rollWeek() {
+    final cw = currentWeek;
+    if (weekId.isEmpty || weekId == cw) return;
+    final prev = weekOf(DateTime.now().subtract(const Duration(days: 7)));
+    final xpLast = weekId == prev ? weekXp : 0;
+    lastWeekXp = xpLast;
+    var ch = 0;
+    if (xpLast >= promoteXp[league] && league < promoteXp.length - 1) {
+      ch = 1;
+    } else if (league > 0 && xpLast < demoteXp[league]) {
+      ch = -1;
+    }
+    league += ch;
+    if (ch != 0) leagueChange = ch;
+    weekId = cw;
+    weekXp = 0;
+  }
+
+  Future<void> ackLeague() async {
+    leagueChange = 0;
+    await _p?.setInt('leagueChange', 0);
+  }
+
+  // ── Günlük görevler ──
+  void _questDay() {
+    if (questDate == today) return;
+    questDate = today;
+    quest.clear();
+    questClaimed = false;
+  }
+
+  void questAdd(String key, int v) {
+    _questDay();
+    quest[key] = (quest[key] ?? 0) + v;
+  }
+
+  void questMax(String key, int v) {
+    _questDay();
+    if (v > (quest[key] ?? 0)) quest[key] = v;
+  }
+
+  int questValue(String key) => questDate == today ? (quest[key] ?? 0) : 0;
+
+  Future<void> claimQuestChest() async {
+    _questDay();
+    questClaimed = true;
+    await _save();
+    notifyListeners();
+  }
+
+  void noteCombo(int c) {
+    if (c > bestCombo) bestCombo = c;
+    questMax('combo', c);
+  }
+
+  /// Sandık / görev ödülü.
+  Future<void> grant({int xp = 0, int freeze = 0, int goldHeart = 0, bool chest = false}) async {
+    if (xp > 0) _addXp(xp);
+    freezes = (freezes + freeze).clamp(0, maxFreezes).toInt();
+    goldHearts = (goldHearts + goldHeart).clamp(0, maxGoldHearts).toInt();
+    if (chest) chestsOpened++;
+    await _save();
+    notifyListeners();
+  }
+
+  /// Altın kalbi harcar; yoksa false.
+  bool useGoldHeart() {
+    if (goldHearts <= 0) return false;
+    goldHearts--;
+    _p?.setInt('goldHearts', goldHearts);
+    return true;
+  }
+
+  /// 60 saniye turu bitti. Rekor kırıldıysa true döner.
+  Future<bool> finishBlitz(int score, int gained) async {
+    final record = score > blitzBest;
+    if (record) blitzBest = score;
+    questAdd('blitz', 1);
+    await finishLesson('blitz', 0, gained, record: false);
+    return record;
   }
 
   String _fmt(DateTime d) =>
@@ -132,14 +281,17 @@ class Progress extends ChangeNotifier {
       dayXp = 0;
     }
     dayXp += gained;
+    _rollWeek();
     if (weekId != currentWeek) {
       weekId = currentWeek;
       weekXp = 0;
     }
     weekXp += gained;
+    questAdd('xp', gained);
   }
 
   Future<void> finishLesson(String id, int starCount, int gained, {bool record = true}) async {
+    _applyFreezes();
     _addXp(gained);
     if (lastDay != today) {
       streak = shownStreak > 0 ? streak + 1 : 1;
@@ -227,6 +379,17 @@ class Progress extends ChangeNotifier {
     weekXp = 0;
     stars.clear();
     stats.clear();
+    freezes = 0;
+    goldHearts = 0;
+    bestCombo = 0;
+    blitzBest = 0;
+    chestsOpened = 0;
+    league = 0;
+    leagueChange = 0;
+    lastWeekXp = 0;
+    questDate = '';
+    quest.clear();
+    questClaimed = false;
     await _save();
     notifyListeners();
   }
@@ -244,5 +407,16 @@ class Progress extends ChangeNotifier {
     await p.setInt('weekXp', weekXp);
     await p.setStringList('done', stars.entries.map((e) => '${e.key}:${e.value}').toList());
     await p.setStringList('rstats', stats.entries.map((e) => '${e.key}:${e.value[0]}:${e.value[1]}').toList());
+    await p.setInt('freezes', freezes);
+    await p.setInt('goldHearts', goldHearts);
+    await p.setInt('bestCombo', bestCombo);
+    await p.setInt('blitzBest', blitzBest);
+    await p.setInt('chestsOpened', chestsOpened);
+    await p.setInt('league', league);
+    await p.setInt('leagueChange', leagueChange);
+    await p.setInt('lastWeekXp', lastWeekXp);
+    await p.setString('questDate', questDate);
+    await p.setBool('questClaimed', questClaimed);
+    await p.setStringList('quest', quest.entries.map((e) => '${e.key}:${e.value}').toList());
   }
 }

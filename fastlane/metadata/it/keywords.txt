@@ -1,0 +1,1 @@
+ekg,aritmia,cuore,acls,infermiere,soccorritore,urgenza,monitor,tracciato,cardiologia,defibrillazione

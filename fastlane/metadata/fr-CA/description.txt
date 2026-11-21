@@ -1,0 +1,24 @@
+Apprends à lire un ECG en jouant quelques minutes par jour. Commence par une courte leçon, puis entraîne-toi avec des tracés ECG animés et des questions. Obtiens une correction immédiate, gagne de l’XP et passe à la leçon suivante avec Pulsi.
+
+COMMENCE PAR LES BASES DE L’ECG
+
+- Apprends à lire le quadrillage de l’ECG, à calculer la fréquence cardiaque et à reconnaître l’onde P, le complexe QRS et l’onde T.
+- Analyse les tracés en cinq étapes : fréquence cardiaque, régularité du rythme, onde P, intervalle PR et durée du QRS.
+- Commence par le rythme sinusal normal, puis apprends à distinguer la fibrillation auriculaire, la TSV, la tachycardie ventriculaire et les blocs AV.
+
+UNE LEÇON PAR JOUR, UN OBJECTIF PAR LEÇON
+
+- Enchaîne les bonnes réponses pour faire des combos, gagner plus d’XP et monter de niveau.
+- Poursuis ta série quotidienne, termine les missions et ouvre ton coffre de récompenses.
+- En mode 60 secondes, reconnais les rythmes appris avant la fin du temps imparti. Bats ton record et passe de Bronze à Diamant dans les ligues hebdomadaires.
+
+COMPLÈTE TON ATLAS DES RYTHMES
+
+Ajoute des cartes à ta collection à chaque leçon de rythme terminée. Découvre 23 cartes avec des tracés animés à 25 mm/s, des repères pour distinguer les rythmes et des références. Révise avec des exercices qui mélangent les rythmes.
+
+Rythmo s’adresse aux personnes qui découvrent l’ECG ou souhaitent s’exercer à interpréter les rythmes. Il convient aux étudiants en médecine, en soins infirmiers et en soins d’urgence, aux paramédics et aux techniciens ambulanciers et aux personnes qui préparent une formation ACLS.
+
+Rythmo est destiné à la formation. Pour les décisions cliniques, suis les recommandations en vigueur, les protocoles de ton établissement et les consignes du médecin responsable.
+
+Politique de confidentialité: https://grkmcomert.github.io/rythmo/privacy.html
+Conditions d’utilisation (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

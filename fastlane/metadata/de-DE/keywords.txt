@@ -1,0 +1,1 @@
+ecg,arrhythmie,herz,acls,pflege,sanitäter,notfall,monitor,streifen,kardiologie,defibrillation

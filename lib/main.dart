@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'ads.dart';
 import 'audio.dart';
 import 'cloud.dart';
@@ -70,11 +71,18 @@ class _RythmoAppState extends State<RythmoApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: Cfg.appName,
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
-      home: const SplashScreen(),
+    // Dil değişince tüm uygulama yeniden kurulur; Arapça, İbranice ve Urducada düzen sağdan sola döner.
+    return AnimatedBuilder(
+      animation: Lang.i,
+      builder: (context, _) => MaterialApp(
+        title: Cfg.appName,
+        debugShowCheckedModeBanner: false,
+        theme: buildTheme(),
+        locale: Lang.i.current.locale,
+        supportedLocales: [for (final l in kLangs) l.locale],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: const SplashScreen(),
+      ),
     );
   }
 }

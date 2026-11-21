@@ -1,0 +1,30 @@
+{
+  "name": "Rythmo: Ucz się EKG, grając",
+  "subtitle": "Lekcje EKG i ćwiczenia rytmu",
+  "keywords": "ecg,arytmia,serce,acls,pielęgniarstwo,ratownik,monitor,zapis,kardiologia,defibrylacja",
+  "promotional_text": "Ucz się czytać rytmy EKG przez zabawę: krótkie lekcje, kombo, skrzynie niespodzianek, zadania dnia i ligi tygodniowe.",
+  "description": "Naucz się czytać EKG w krótkich rozgrywkach. W Rythmo wystarczy kilka minut dziennie. Zacznij od krótkiej lekcji, a potem ćwicz na animowanych zapisach EKG i odpowiadaj na pytania. Od razu zobaczysz wynik, zdobędziesz XP i przejdziesz z Pulsim do następnej lekcji.\n\nZACZNIJ OD PODSTAW EKG\n\n- Naucz się odczytywać kratki na papierze EKG, obliczać częstość pracy serca i odróżniać załamek P, zespół QRS i załamek T.\n- Oceniaj zapis w pięciu krokach. Sprawdź częstość, regularność rytmu, załamek P, odstęp PR i szerokość QRS.\n- Zacznij od prawidłowego rytmu zatokowego. Z czasem nauczysz się rozpoznawać migotanie przedsionków, SVT, częstoskurcz komorowy i bloki AV.\n\nCODZIENNIE NOWA LEKCJA, W KAŻDEJ LEKCJI CEL\n\n- Odpowiadaj poprawnie kilka razy z rzędu, twórz kombosy, zdobywaj więcej XP i awansuj na kolejne poziomy.\n- Utrzymuj serię nauki, wykonuj zadania dnia i otwieraj skrzynię z nagrodą.\n- W trybie 60 sekund rozpoznaj poznane rytmy, zanim skończy się czas. Pobij własny rekord i awansuj od ligi brązowej do diamentowej.\n\nSKOMPLETUJ ATLAS RYTMÓW\n\nPo ukończeniu każdej lekcji o rytmie dostaniesz nową kartę do kolekcji. W Atlasie znajdziesz 23 karty z animowanymi zapisami w skali 25 mm/s, wskazówkami i źródłami. Wracaj do poznanych rytmów w ćwiczeniach z mieszanymi pytaniami.\n\nRythmo jest dla osób, które zaczynają naukę EKG lub chcą nabrać wprawy w ocenie rytmu. Przyda się studentom medycyny, pielęgniarstwa i ratownictwa medycznego, ratownikom oraz osobom przygotowującym się do kursu ACLS.\n\nRythmo służy do nauki. Przy podejmowaniu decyzji klinicznych stosuj aktualne wytyczne, procedury placówki i zalecenia lekarza odpowiedzialnego za pacjenta.\n\nPolityka prywatności: https://grkmcomert.github.io/rythmo/privacy.html\nWarunki korzystania (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Rythmo obsługuje teraz więcej języków! Aplikacja otwiera się w języku urządzenia, jeśli go obsługuje. Możesz go zmienić w dowolnym momencie w Profil > Język. Do tego nowe sposoby na grę: kombo, skrzynie niespodzianek, zadania dnia, tygodniowe ligi, wyzwanie 60 sekund i kolekcja w Atlasie. Lekcje są teraz lżejsze i bardziej wizualne: mniej obliczeń, więcej zapisów EKG!",
+  "captions": [
+    [
+      "Ucz się EKG przez zabawę",
+      "Krótkie lekcje, 5 minut dziennie"
+    ],
+    [
+      "Zapisy EKG jak na monitorze",
+      "23 rytmy w skali, jak na żywo"
+    ],
+    [
+      "Najpierw nauka, potem quiz",
+      "Każda lekcja najpierw uczy, potem sprawdza"
+    ],
+    [
+      "Zdobywaj XP i gwiazdki",
+      "Utrzymuj serię i odblokuj odznaki"
+    ],
+    [
+      "Wspinaj się w rankingu",
+      "Tygodniowa rywalizacja z innymi"
+    ]
+  ]
+}

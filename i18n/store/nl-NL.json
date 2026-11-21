@@ -1,0 +1,15 @@
+{
+  "name": "Rythmo: Leer spelenderwijs ECG",
+  "subtitle": "ECG-lessen en ritmeoefeningen",
+  "keywords": "ekg,aritmie,hart,acls,verpleegkunde,ambulance,monitor,ritmestrook,cardiologie,defibrillatie",
+  "promotional_text": "Leer ECG-ritmes lezen op de leukste manier: korte lessen, combo’s, verrassingskisten, dagelijkse missies en wekelijkse competities.",
+  "description": "Leer ecg’s lezen door elke dag een paar minuten te spelen. Begin met een korte les en oefen daarna met bewegende ecg-stroken en vragen. Krijg direct feedback, verdien XP en ga met Pulsi naar de volgende les.\n\nBEGIN MET DE BASIS VAN HET ECG\n\n- Leer het ecg-raster lezen, de hartfrequentie berekenen en de P-top, het QRS-complex en de T-top herkennen.\n- Bekijk ritmestroken in vijf stappen: hartfrequentie, regelmaat, P-top, PR-interval en QRS-duur.\n- Begin met het normale sinusritme en leer vervolgens atriumfibrilleren, SVT, ventriculaire tachycardie en AV-blokken onderscheiden.\n\nELKE DAG EEN LES, ELKE LES EEN DOEL\n\n- Geef meerdere goede antwoorden achter elkaar voor combo’s, extra XP en hogere niveaus.\n- Houd je dagelijkse reeks vol, voltooi opdrachten en open je beloningskist.\n- Herken in de 60-secondenmodus de geleerde ritmes voordat de tijd om is. Verbreek je record en klim van Brons naar Diamant in de weekcompetities.\n\nMAAK JE RITMEATLAS COMPLEET\n\nVerzamel nieuwe kaarten na elke afgeronde ritmeles. Ontdek 23 kaarten met bewegende voorbeeldstroken op 25 mm/s, herkenningstips en bronnen. Herhaal de stof met gemengde oefeningen.\n\nRythmo is bedoeld voor beginners en iedereen die ritme-interpretatie wil oefenen: studenten geneeskunde, verpleegkunde en acute zorg, ambulanceprofessionals en deelnemers die zich voorbereiden op ACLS-training.\n\nRythmo is bedoeld voor onderwijs. Volg bij klinische beslissingen de geldende richtlijnen, de protocollen van je instelling en de aanwijzingen van de verantwoordelijke arts.\n\nPrivacybeleid: https://grkmcomert.github.io/rythmo/privacy.html\nGebruiksvoorwaarden (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Rythmo is nu beschikbaar in meer talen! De app opent in de taal van je apparaat als die wordt ondersteund. Je kunt altijd wisselen via Profiel > Taal. Plus nieuwe manieren om te spelen: combo’s, verrassingskisten, dagelijkse missies, wekelijkse competities, de 60-secondenuitdaging en de Atlas-collectie.",
+  "captions": [
+    ["Leer ECG al spelend", "Leuke korte lessen, 5 minuten per dag"],
+    ["Echte monitorstroken", "23 ritmes live getekend, op schaal"],
+    ["Leer het, haal dan de quiz", "Elke les leert eerst, vraagt dan"],
+    ["Verdien XP, verzamel sterren", "Houd je reeks vol, ontgrendel badges"],
+    ["Klim op de ranglijst", "Een wekelijkse race met medeleerlingen"]
+  ]
+}

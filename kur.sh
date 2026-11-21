@@ -24,6 +24,7 @@ flutter pub get
 
 echo "5/6 Android ve iOS ayarları yapılıyor..."
 dart tool/platform_setup.dart
+dart tool/i18n_apply.dart
 
 echo "6/6 İkon yerleştiriliyor..."
 dart run flutter_launcher_icons

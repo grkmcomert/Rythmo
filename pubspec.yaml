@@ -1,13 +1,15 @@
 name: rythmo
 description: Rythmo, EKG ritimlerini oyunla öğreten uygulama.
 publish_to: 'none'
-version: 1.0.3+1
+version: 1.1.0+1
 
 environment:
   sdk: ^3.10.0
 
 dependencies:
   flutter:
+    sdk: flutter
+  flutter_localizations:
     sdk: flutter
   audioplayers: ^6.5.0
   shared_preferences: ^2.5.0
@@ -32,6 +34,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/audio/
+    - assets/i18n/
   fonts:
     - family: Nunito
       fonts:

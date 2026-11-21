@@ -1,0 +1,30 @@
+{
+  "name": "Rythmo: Learn ECG by Playing",
+  "subtitle": "ECG lessons and rhythm drills",
+  "keywords": "ekg,arrhythmia,heart,als,nurse,paramedic,ambulance,monitor,strip,cardiology,defibrillation,emergency",
+  "promotional_text": "Learn to read ECG rhythms the fun way: bite-sized lessons, combos, surprise chests, daily quests and weekly leagues.",
+  "description": "Play for a few minutes a day and learn to read ECGs. Start each topic with a short lesson, then practise with animated ECG strips and quiz questions. Get instant feedback, earn XP, and move on to the next lesson with Pulsi.\n\nSTART WITH THE ECG BASICS\n\n- Learn to read the ECG grid, calculate heart rate, and identify the P wave, QRS complex, and T wave.\n- Read rhythm strips in five steps: check the heart rate, rhythm regularity, P wave, PR interval, and QRS width.\n- Start with normal sinus rhythm, then learn to distinguish rhythms and conduction abnormalities such as atrial fibrillation, SVT, ventricular tachycardia, and AV blocks.\n\nA LESSON EACH DAY, A GOAL IN EACH LESSON\n\n- Get consecutive answers right to build combos, earn more XP, and level up.\n- Keep your daily study streak going, complete quests, and open your reward chest.\n- In 60-Second mode, identify the rhythms you’ve learned before time runs out. Beat your personal best and climb from Bronze to Diamond in the weekly leagues.\n\nCOMPLETE YOUR RHYTHM ATLAS\n\nAdd cards to your collection as you finish rhythm lessons. Explore 23 Atlas cards with animated sample strips at 25 mm/s, tips for telling rhythms apart, and references. Review what you’ve learned with mixed practice sets.\n\nRythmo is designed for ECG beginners and anyone who wants to practise rhythm interpretation. It’s suitable for medical, nursing, and emergency medical services students, paramedics, ambulance technicians, and learners preparing for advanced life support training.\n\nRythmo is for educational use. For clinical decisions, follow current guidelines, your institution’s protocols, and the instructions of the responsible physician.\n\nPrivacy Policy: https://grkmcomert.github.io/rythmo/privacy.html\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "The app opens in your device language and you can switch anytime in Profile > Language. Plus new ways to play: combos, surprise chests, daily quests, weekly leagues, a 60-second challenge and the Atlas collection. Lessons are now lighter and more visual: less math, more strips.",
+  "captions": [
+    [
+      "Learn ECG by playing",
+      "Fun bite-sized lessons, 5 minutes a day"
+    ],
+    [
+      "Real monitor strips",
+      "23 rhythms drawn live, true to scale"
+    ],
+    [
+      "Learn it, then ace the quiz",
+      "Every lesson teaches first, then asks"
+    ],
+    [
+      "Earn XP, collect stars",
+      "Keep your streak, unlock badges"
+    ],
+    [
+      "Climb the leaderboard",
+      "A weekly race with fellow learners"
+    ]
+  ]
+}

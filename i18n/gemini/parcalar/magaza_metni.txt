@@ -1,0 +1,56 @@
+LANGUAGE: Norwegian Bokmål (code "nb")
+CHUNK: 11/11  (APP STORE LISTING for the "<MARKET, e.g. de-DE>" market)
+
+Localize the App Store listing below for the "<MARKET, e.g. de-DE>" market. This is localization for search and marketing, NOT literal translation. Reply with ONLY one JSON object with exactly the same fields as the English example. Follow these rules exactly:
+
+## App Store text (ASO)
+
+For each store locale assigned to you, write `store/<storeLocale>.json` from `i18n/store/en-US.json` (the Turkish
+`tr.json` shows how the author localizes rather than translates). This is **localization for search**, not literal
+translation:
+
+- `name` at most 30 chars: `Rythmo: <how people in this market would search "ECG rhythm game">`.
+- `subtitle` at most 30 chars: the playful promise (learn ECG by playing).
+- `keywords` at most 100 chars, comma-separated, **no space after commas**, no duplicates, do not repeat words already
+  in name/subtitle, no competitor brand names. Use the terms real users in this market type into the App Store
+  (both the local word and the commonly searched abbreviation, e.g. ECG/EKG/ЭКГ/心电图), plus audience terms
+  (nursing, paramedic, ACLS, medical student…). Prefer high-intent single words.
+- `promotional_text` at most 170, `description` at most 4000, `release_notes` at most 4000: keep the structure,
+  sections and every feature of the English text; emphasise playing and fun. Keep both URLs unchanged. Write the
+  subscription terms paragraph in the standard legal phrasing used for App Store subscriptions in that language.
+  Keep the education-only disclaimer.
+- `captions`: 5 `[title, subtitle]` pairs for the 5 screenshots (title at most 32 chars, subtitle at most 48; shorter
+  is better, they are printed large on the image). Same meaning as the English captions, punchy and fun.
+- Regional variants (es-ES/es-MX, fr-FR/fr-CA): adapt vocabulary and keywords to each market.
+
+English listing (JSON):
+{
+  "name": "Rythmo: ECG Rhythm Game",
+  "subtitle": "Learn ECG & EKG by playing",
+  "keywords": "arrhythmia,acls,cardiac,heart,nursing,paramedic,emt,monitor,strip,quiz,medical,cardiology,cpr",
+  "promotional_text": "Learn to read ECG rhythms the fun way: bite-sized lessons, combos, surprise chests, daily quests and weekly leagues.",
+  "description": "Learn ECG rhythms like a game. Rythmo turns arrhythmia recognition into fun, bite-sized play: a few minutes a day, real monitor strips and instant feedback until you can name every rhythm at a glance.\n\nPLAY YOUR WAY TO ECG MASTERY\n• Bite-sized lessons that teach first, then quiz you\n• Combos: get answers right in a row and multiply your XP\n• Surprise chests with bonus XP, streak freezes and golden hearts\n• Daily quests and a daily chest to open\n• Weekly leagues: climb from Bronze to Diamond\n• 60-second challenge: name as many rhythms as you can against the clock\n• Day streaks, levels, stars and badges\n• Pulsi, your heart-shaped coach, cheers you on\n\nREAL STRIPS, TRUE TO SCALE\n• 23 rhythms drawn live on a real ECG grid at 25 mm/s\n• Sinus rhythms, atrial fibrillation and flutter, SVT, PVCs, ventricular tachycardia, torsades, VF, asystole, PEA, AV blocks and paced rhythms\n• 5-step rhythm reading: rate, regularity, P wave, PR, QRS\n• The Rhythm Atlas: every rhythm with its live strip, key features and tips. Collect them all\n\nBUILT FOR STUDENTS AND PROS\nPerfect for nursing and medical students, paramedics and EMTs, and anyone preparing for ACLS or emergency care. Content is based on current international resuscitation and ECG guidelines, and every rhythm card lists its sources.\n\nRYTHMO PRO\nUnlock every unit and the grand finale, \"what do you do in the field?\" notes and case questions (drugs, shocks, pacing), unlimited hearts, all practice rounds, weak-spot analysis, the full badge collection and no ads.\n\nPayment is charged to your Apple Account at confirmation of purchase. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel anytime in your App Store account settings.\nPrivacy Policy: https://grkmcomert.github.io/rythmo/privacy.html\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\n\nRythmo is for education only. In real patients, decisions and treatment follow current ACLS and national guidelines and the responsible physician.",
+  "release_notes": "The app opens in your device language and you can switch anytime in Profile > Language. Plus new ways to play: combos, surprise chests, daily quests, weekly leagues, a 60-second challenge and the Atlas collection. Lessons are now lighter and more visual: less math, more strips.",
+  "captions": [
+    [
+      "Learn ECG by playing",
+      "Fun bite-sized lessons, 5 minutes a day"
+    ],
+    [
+      "Real monitor strips",
+      "23 rhythms drawn live, true to scale"
+    ],
+    [
+      "Learn it, then ace the quiz",
+      "Every lesson teaches first, then asks"
+    ],
+    [
+      "Earn XP, collect stars",
+      "Keep your streak, unlock badges"
+    ],
+    [
+      "Climb the leaderboard",
+      "A weekly race with fellow learners"
+    ]
+  ]
+}

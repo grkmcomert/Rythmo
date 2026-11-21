@@ -1,0 +1,30 @@
+{
+  "name": "Rythmo: Învață ECG prin joc",
+  "subtitle": "Lecții și exerciții de ritm",
+  "keywords": "EKG,electrocardiogramă,asistent,medicina,paramedic,ACLS,RCP,cardiologie,ritm,monitor,urgențe,quiz",
+  "promotional_text": "Învață ritmurile ECG ca într-un joc: lecții scurte, combo-uri, cufere-surpriză, misiuni zilnice și ligi săptămânale.",
+  "description": "Învață ritmurile ECG ca într-un joc. Rythmo transformă recunoașterea aritmiilor într-o joacă scurtă și distractivă: câteva minute pe zi, trasee reale de monitor și feedback instant, până când poți numi orice ritm dintr-o privire.\n\nJOACĂ-TE ȘI STĂPÂNEȘTE ECG-UL\n• Lecții scurte care te învață întâi, apoi te testează\n• Combo-uri: dă răspunsuri corecte la rând și înmulțește-ți XP-ul\n• Cufere-surpriză cu XP bonus, protecții de serie și inimi de aur\n• Misiuni zilnice și un cufăr zilnic de deschis\n• Ligi săptămânale: urcă de la Bronz la Diamant\n• Provocarea de 60 de secunde: numește cât mai multe ritmuri contra cronometru\n• Serii de zile, niveluri, stele și insigne\n• Pulsi, antrenorul tău în formă de inimă, te încurajează\n\nTRASEE REALE, LA SCARĂ\n• 23 de ritmuri desenate live pe o grilă ECG reală, la 25 mm/s\n• Ritmuri sinusale, fibrilație și flutter atrial, TSV, ESV, tahicardie ventriculară, torsada vârfurilor, FV, asistolă, AEFP, blocuri AV și ritmuri stimulate\n• Citirea ritmului în 5 pași: frecvență, regularitate, unda P, PR, QRS\n• Atlasul ritmurilor: fiecare ritm cu traseul lui live, trăsături cheie și sfaturi. Adună-le pe toate\n\nCREAT PENTRU STUDENȚI ȘI PROFESIONIȘTI\nPerfect pentru studenții la asistență medicală și medicină, paramedici și tehnicieni medicali de urgență, precum și pentru oricine se pregătește pentru ACLS sau îngrijirea de urgență. Conținutul se bazează pe ghidurile internaționale actuale de resuscitare și ECG, iar fiecare card de ritm își listează sursele.\n\nRYTHMO PRO\nDeblochează toate unitățile și marele final, notele „ce faci în teren?” și întrebările de caz (medicamente, șocuri, stimulare), inimi nelimitate, toate rundele de exersare, analiza punctelor slabe, colecția completă de insigne și fără reclame.\n\nPlata se debitează din contul tău Apple la confirmarea achiziției. Abonamentele se reînnoiesc automat, cu excepția cazului în care sunt anulate cu cel puțin 24 de ore înainte de sfârșitul perioadei curente. Poți gestiona sau anula oricând din setările contului tău App Store.\nPolitica de confidențialitate: https://grkmcomert.github.io/rythmo/privacy.html\nTermeni de utilizare: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\n\nRythmo este doar pentru educație. La pacienții reali, deciziile și tratamentul urmează ghidurile ACLS actuale, ghidurile naționale și medicul responsabil.",
+  "release_notes": "Aplicația se deschide în limba dispozitivului tău, iar o poți schimba oricând din Profil > Limbă. În plus, moduri noi de joc: combo-uri, cufere-surpriză, misiuni zilnice, ligi săptămânale, provocarea de 60 de secunde și colecția din Atlas.",
+  "captions": [
+    [
+      "Învață ECG jucându-te",
+      "Lecții scurte și distractive, 5 min/zi"
+    ],
+    [
+      "Trasee reale de monitor",
+      "23 de ritmuri desenate live, la scară"
+    ],
+    [
+      "Învață, apoi dă testul",
+      "Fiecare lecție explică întâi, apoi întreabă"
+    ],
+    [
+      "Câștigă XP, adună stele",
+      "Păstrează seria, deblochează insigne"
+    ],
+    [
+      "Urcă în clasament",
+      "O cursă săptămânală cu alți cursanți"
+    ]
+  ]
+}

@@ -1,0 +1,60 @@
+RYTHMO: GÖRSEL, FOTOĞRAF VE VİDEO METİNLERİ (Gemini'ye dil başına bir kez yapıştırılır)
+
+Bu metin, aynı sohbette uygulama metinlerini çevirdiğin dilin görsel/video yazılarını çevirmek içindir.
+Önce şu satırı kendi dilinle doldur: LANGUAGE: <dil adı> (code "<kod>")  örn. LANGUAGE: German (code "de")
+Sonra bu dosyanın TALİMAT bölümünü ve JSON bölümünü yapıştır.
+
+----------------------------------------------------------------------
+TALİMAT (Gemini'ye yapıştır)
+----------------------------------------------------------------------
+You are a senior app-marketing translator and a medical-education copywriter, native-level in the language I name above.
+
+The app "Rythmo" is a HEALTH / MEDICAL EDUCATION app that teaches ECG (EKG) rhythm recognition to nursing students, medical students and paramedics, through a fun game. The texts below are headlines and sub-headlines printed on App Store screenshots, social-media photos and in a short promo video. The core message everywhere: you LEARN BY PLAYING and it is FUN.
+
+Translate each English text into the target language. Rules:
+1. Meaning must be exact and natural. This is a health app, so never promise medical outcomes and keep clinical terms correct ("ECG"/"EKG" as used in that language, "heart rhythm", etc.). Do not exaggerate.
+2. Marketing tone: short, punchy, friendly, game-like. Native, idiomatic wording, not literal word-for-word.
+3. LENGTH LIMITS ARE HARD (count characters including spaces): every "title" at most 32 characters, every "sub" at most 48 characters, "store_badge" at most 22 characters. Shorter is better because the text is printed very large on the image. If a faithful translation is longer, rephrase it more briefly while keeping the meaning.
+4. Do not translate the product name "Rythmo". Keep "XP". For "store_badge" use the official wording Apple uses on its App Store badge in that language (the localized equivalent of "On the App Store" / "Download on the App Store"), kept short.
+5. "≥" or numbers like 23, 25, 60, 5, 3 must stay exactly. "mm/s" is the unit symbol (use the local convention if different).
+6. Use the same terminology you used for the app texts in this chat, if any (rhythm, streak, combo, XP, league, Atlas, quests, chest, golden heart, streak freeze).
+
+OUTPUT: reply with ONLY one JSON object in a single ```json code block, with exactly the same keys as the input and the translated strings as values. No comments, no extra text.
+
+----------------------------------------------------------------------
+JSON (Gemini'ye yapıştır)
+----------------------------------------------------------------------
+{
+  "v_intro_title": "Learn ECG by playing",
+  "v_intro_sub": "Rythmo",
+  "v1_title": "Real monitor strips",
+  "v1_sub": "Learn first, then play",
+  "v2_title": "Short lessons, quick questions",
+  "v2_sub": "A few minutes per lesson",
+  "v3_title": "Build combos, multiply your XP!",
+  "v3_sub": "Answer right in a row to grow the multiplier",
+  "v4_title": "A reward after every lesson",
+  "v4_sub": "Stars, XP and streak",
+  "v5_title": "Open surprise chests",
+  "v5_sub": "XP, golden hearts, streak freezes",
+  "v6_title": "New quests every day",
+  "v6_sub": "Finish 3 quests and grab the daily chest",
+  "v7_title": "Race against the clock",
+  "v7_sub": "How many rhythms can you name in 60 seconds?",
+  "v_outro_title": "Rythmo",
+  "v_outro_sub": "Learn ECG by playing",
+  "store_badge": "On the App Store",
+  "p_league_title": "Climb the weekly league",
+  "p_league_sub": "From Bronze to Diamond",
+  "p_atlas_title": "Collect the Atlas",
+  "p_atlas_sub": "23 rhythms, real monitor strips",
+  "p_strip_title": "Real monitor strips",
+  "p_strip_sub": "Live drawing at 25 mm/s scale",
+  "p_home_title": "Learn ECG by playing",
+  "p_home_sub": "5 minutes a day, fun mini lessons"
+}
+
+----------------------------------------------------------------------
+NOT: App Store ekran görüntüsü başlıkları (captions) bu listede YOK. Onlar mağaza metninin içinde
+(i18n/chatgpt veya Gemini döngüsünün "mağaza" parçasında) çevriliyor.
+Yanıtı bana gönder: ben i18n/promo/<kod>.json olarak yerleştiririm ve fotoğraf/videoyu o dilde yeniden üretirim.

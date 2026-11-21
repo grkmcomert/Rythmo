@@ -1,0 +1,30 @@
+{
+  "name": "Rythmo: Opi EKG:tä pelaamalla",
+  "subtitle": "Oppitunnit ja rytmiharjoitus",
+  "keywords": "ECG,sydän,rytmihäiriö,hoitaja,ensihoitaja,lääketiede,elvytys,kardiologia,tietovisa",
+  "promotional_text": "Opi lukemaan EKG-rytmejä hauskasti: lyhyet oppitunnit, komboja, yllätysarkkuja, päivittäisiä tehtäviä ja viikoittaisia liigoja.",
+  "description": "Opi EKG-rytmien tunnistus pelillisesti. Rythmo muuttaa rytmihäiriöiden opettelun hauskaksi: muutama minuutti päivässä, aidot monitoriliuskat ja välitön palaute, kunnes tunnistat jokaisen rytmin yhdellä silmäyksellä.\n\nOPI EKG:N MESTARIKSI PELAAMALLA\n• Lyhyet oppitunnit, jotka opettavat ensin ja testaavat sitten\n• Komboja: vastaa oikein peräkkäin ja kerro XP-pisteesi\n• Yllätysarkkuja: bonus-XP:tä, putken pysäytyksiä ja kultaisia sydämiä\n• Päivittäisiä tehtäviä ja päivittäinen arkku avattavaksi\n• Viikoittaiset liigat: nouse pronssiliigasta timanttiliigaan\n• 60 sekunnin haaste: nimeä niin monta rytmiä kuin ehdit aikaa vastaan\n• Päiväputkia, tasoja, tähtiä ja merkkejä\n• Pulsi, sydämenmuotoinen valmentajasi, kannustaa sinua\n\nAIDOT LIUSKAT, TODELLISESSA MITTAKAAVASSA\n• 23 rytmiä piirrettynä livenä aidolle EKG-ruudukolle (25 mm/s)\n• Sinusrytmit, eteisvärinä ja -lepatus, SVT, kammiolisälyönnit, kammiotakykardia, kääntyvien kärkien takykardia, kammiovärinä, asystole, PEA, eteis-kammiokatkokset ja tahdistetut rytmit\n• 5-vaiheinen rytminluku: syke, säännöllisyys, P-aalto, PR-väli, QRS-kompleksi\n• Rytmi-Atlas: jokainen rytmi live-liuskoineen, keskeisine piirteineen ja vinkkeineen. Kerää ne kaikki\n\nSUUNNITELTU OPISKELIJOILLE JA AMMATTILAISILLE\nTäydellinen hoitaja- ja lääkäriopiskelijoille, ensihoitajille ja kaikille, jotka valmistautuvat ACLS- tai ensihoitokoulutukseen. Sisältö perustuu ajankohtaisiin kansainvälisiin elvytys- ja EKG-ohjeisiin.\n\nRYTHMO PRO\nAvaa kaikki yksiköt ja suuri finaali, \"mitä teet kentällä?\" -muistiinpanot ja tapauskysymykset (lääkkeet, sähköiskut, tahdistus), rajoittamattomat sydämet, kaikki harjoituskierrokset, heikkojen kohtien analyysi, täysi merkkikokoelma ja ei mainoksia.\n\nMaksu veloitetaan Apple ID -tililtäsi oston vahvistuksen yhteydessä. Tilaus uusiutuu automaattisesti, ellei sitä peruuteta vähintään 24 tuntia ennen kuluvan tilausjakson päättymistä. Voit hallita tai peruuttaa tilauksesi milloin tahansa App Storen tiliasetuksissa.\nPrivacy Policy: https://grkmcomert.github.io/rythmo/privacy.html\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\n\nRythmo on tarkoitettu vain koulutuskäyttöön. Todellisilla potilailla päätökset ja hoito noudattavat ajankohtaisia ACLS- ja kansallisia ohjeita sekä vastuullisen lääkärin määräyksiä.",
+  "release_notes": "Sovellus avautuu laitteesi kielellä, ja voit vaihtaa kieltä milloin tahansa kohdasta Profiili > Kieli. Lisäksi uusia tapoja pelata: komboja, yllätysarkkuja, päivittäisiä tehtäviä, viikoittaisia liigoja, 60 sekunnin haaste ja Atlas-kokoelma. Oppitunnit ovat nyt kevyempiä ja visuaalisempia: vähemmän matematiikkaa, enemmän liuskoja.",
+  "captions": [
+    [
+      "Opi EKG pelaamalla",
+      "Hauskat, lyhyet oppitunnit, 5 min päivässä"
+    ],
+    [
+      "Aidot monitoriliuskat",
+      "23 rytmiä livenä, oikeassa mittakaavassa"
+    ],
+    [
+      "Opi ja voita tietokilpailu",
+      "Jokainen oppitunti opettaa ensin, sitten kysyy"
+    ],
+    [
+      "Ansaitse XP:tä, kerää tähtiä",
+      "Pidä putkesi, avaa merkkejä"
+    ],
+    [
+      "Nouse tulostaululla",
+      "Viikoittainen kisa muiden oppijoiden kanssa"
+    ]
+  ]
+}

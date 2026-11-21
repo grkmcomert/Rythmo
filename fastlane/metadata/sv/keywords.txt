@@ -1,0 +1,1 @@
+ecg,arytmi,hjärta,acls,omvårdnad,ambulans,monitor,rytmremsa,kardiologi,defibrillering

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'audio.dart';
 import 'cloud.dart';
+import 'course.dart';
 import 'l10n.dart';
 import 'mascot.dart';
 import 'names.dart';
+import 'screens_game.dart';
 import 'state.dart';
 import 'theme.dart';
 
@@ -120,6 +122,7 @@ class _BoardPageState extends State<BoardPage> {
                 ]),
               ),
               const SizedBox(height: 14),
+              if (_weekly) ...[const LeagueCard(), const SizedBox(height: 14)],
               Panel(
                 color: C.heartBg,
                 border: const Color(0xFFFFC3CF),
@@ -131,19 +134,21 @@ class _BoardPageState extends State<BoardPage> {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(p.name.isEmpty ? '-' : p.name, style: ts(17, 900, C.ink), maxLines: 1, overflow: TextOverflow.ellipsis),
                       Text(
-                        _myRank != null ? t('Sıran: $_myRank', 'Your rank: $_myRank') : (mine <= 0 ? t('Henüz XP kazanmadın', 'No XP yet') : '...'),
+                        _myRank != null ? t('Sıran: {0}', 'Your rank: {0}', [_myRank]) : (mine <= 0 ? t('Henüz XP kazanmadın', 'No XP yet') : (_failed ? '-' : '...')),
                         style: ts(13.5, 800, C.heartDark),
                       ),
                     ]),
                   ),
                   Text('$mine XP', style: ts(18, 900, C.heartDark)),
-                  IconButton(
-                    tooltip: t('Adı değiştir', 'Change name'),
-                    onPressed: () async {
-                      if (await changeName(context)) _load();
-                    },
-                    icon: Icon(p.pro ? Icons.edit_rounded : Icons.lock_rounded, color: C.heartDark, size: 22),
-                  ),
+                  // Ücretsiz bölümler bitene kadar kilit simgesi gösterilmez (Pro belli edilmez).
+                  if (p.pro || proHintsVisible)
+                    IconButton(
+                      tooltip: t('Adı değiştir', 'Change name'),
+                      onPressed: () async {
+                        if (await changeName(context)) _load();
+                      },
+                      icon: Icon(p.pro ? Icons.edit_rounded : Icons.lock_rounded, color: C.heartDark, size: 22),
+                    ),
                 ]),
               ),
               const SizedBox(height: 14),
@@ -177,7 +182,7 @@ class _BoardPageState extends State<BoardPage> {
                 for (var i = 0; i < _rows.length; i++) _Row(rank: i + 1, e: _rows[i], me: _rows[i].uid == Cloud.uid),
               if (_weekly) ...[
                 const SizedBox(height: 10),
-                Text(t('Haftalık sıralama her pazartesi sıfırlanır.', 'The weekly board resets every Monday.'), style: Txt.small, textAlign: TextAlign.center),
+                Text(t('Haftalık sıralama ve ligler her pazartesi sıfırlanır.', 'The weekly board and leagues reset every Monday.'), style: Txt.small, textAlign: TextAlign.center),
               ],
             ],
           ),
@@ -224,7 +229,7 @@ class _Row extends StatelessWidget {
                 Row(children: [
                   const Icon(Icons.local_fire_department_rounded, color: C.orange, size: 16),
                   const SizedBox(width: 2),
-                  Text(t('${e.streak} gün', '${e.streak} days'), style: ts(12.5, 800, C.orangeDark)),
+                  Text(enForm(t('{0} gün', '{0} days', [e.streak]), e.streak, one: '1 day'), style: ts(12.5, 800, C.orangeDark)),
                 ]),
             ]),
           ),

@@ -196,7 +196,7 @@ final List<Rhythm> enRhythms = [
     scenario: Scenario(
       'The pulse is 150 and irregular, blood pressure 75/40, with chest pain and confusion. The monitor shows AF. What is your approach?',
       ['Synchronized cardioversion', 'Oral medication and observation only', 'Asynchronous defibrillation', 'Epinephrine 1 mg'],
-      'In hemodynamically unstable tachyarrhythmia the answer is synchronized cardioversion. Asynchronous shocks are only for VF and pulseless VT.',
+      'In this case, atrial fibrillation is causing hemodynamic instability. Synchronized cardioversion is the correct answer.',
     ),
   ),
   const Rhythm(
@@ -217,7 +217,7 @@ final List<Rhythm> enRhythms = [
       'The ventricles usually respond with 2:1 or 4:1 conduction.',
       'With 2:1 conduction the ventricular rate is ~150 and it gets confused with SVT.',
     ],
-    clinic: 'If unstable, synchronized cardioversion (responds well even to low energy). If stable, rate control and anticoagulation are considered.',
+    clinic: 'If hemodynamically unstable, use synchronized cardioversion. If stable, consider rate control and anticoagulation.',
     danger: Danger.watch,
     similar: ['af', 'svt', 'sinTachy'],
     tf: [
@@ -388,7 +388,7 @@ final List<Rhythm> enRhythms = [
       'It can be with or without a pulse.',
       'Pulseless VT is treated like VF: defibrillation.',
     ],
-    clinic: 'Pulseless VT: CPR + asynchronous defibrillation. With a pulse but unstable: synchronized cardioversion. Stable: medication and expert support.',
+    clinic: 'For monomorphic VT: if pulseless, start CPR and defibrillate. With a pulse and hemodynamic instability, use synchronized cardioversion. If stable, consider medication and seek expert support.',
     danger: Danger.critical,
     similar: ['svt', 'torsades', 'vf'],
     tf: [
@@ -420,7 +420,7 @@ final List<Rhythm> enRhythms = [
       'Low magnesium, low potassium and some drugs trigger it.',
       'It can degenerate into VF.',
     ],
-    clinic: 'If pulseless, CPR + defibrillation. With a pulse but unstable, also an asynchronous shock: the QRS keeps changing, so synchronization is not possible. If stable, IV magnesium sulfate. Stop triggering drugs and correct electrolytes.',
+    clinic: 'Sustained torsades calls for an immediate unsynchronized shock. If there is no pulse, start CPR. For recurrences with long QT, consider IV magnesium sulfate. Stop triggering drugs and correct electrolytes.',
     danger: Danger.critical,
     similar: ['vt', 'vf', 'af'],
     tf: [
@@ -428,9 +428,9 @@ final List<Rhythm> enRhythms = [
       ('In torsades de pointes the QRS amplitude always stays constant.', false),
     ],
     scenario: Scenario(
-      'A patient with a prolonged QT develops torsades de pointes. There is a pulse, blood pressure is maintained and the patient is alert. Which drug is the first choice?',
+      'A patient with a prolonged QT has brief episodes of torsades de pointes that stop on their own. Which drug can help prevent another episode?',
       ['Magnesium sulfate', 'Adenosine', 'Atropine', 'Amiodarone'],
-      'Magnesium sulfate is first-line for torsades. Drugs that prolong the QT, like amiodarone, are avoided.',
+      'IV magnesium sulfate can help prevent recurrent torsades with long QT. Avoid drugs that further prolong the QT, such as amiodarone.',
     ),
   ),
 

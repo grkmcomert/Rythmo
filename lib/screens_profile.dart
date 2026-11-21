@@ -5,6 +5,7 @@ import 'cloud.dart';
 import 'config.dart';
 import 'course.dart';
 import 'l10n.dart';
+import 'lang_picker.dart';
 import 'mascot.dart';
 import 'names.dart';
 import 'reminders.dart';
@@ -27,9 +28,8 @@ List<String> get _titles => [
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
 
-  Future<void> _setLang(BuildContext context, String code) async {
-    if (Lang.i.code == code) return;
-    await Lang.i.set(code);
+  /// Dil değişti: tüm ekranları yeni dilde yeniden kur.
+  void _reload(BuildContext context) {
     if (!context.mounted) return;
     Navigator.of(context).pushAndRemoveUntil(fadeRoute(const HomeShell(initialTab: 4)), (r) => false);
   }
@@ -44,22 +44,29 @@ class ProfilePage extends StatelessWidget {
         final learned = learnedRhythms().length;
         final earned = earnedMedalIds();
         final shown = p.pro ? earned.length : kMedals.where((m) => m.teaser && earned.contains(m.id)).length;
+        // Rozet ekranıyla aynı payda: ücretsiz kullanıcı yalnızca ücretsiz rozetleri görür.
+        final medalTotal = p.pro ? kMedals.length : kMedals.where((m) => m.teaser).length;
+        // Ad değiştirme Pro özelliği; Pro ipuçları gizliyken dokunulunca hiçbir şey olmayan kalem gösterilmez.
+        final canEditName = p.pro || proHintsVisible;
         return ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 34), children: [
-          _ProCard(pro: p.pro),
-          const SizedBox(height: 16),
+          if (p.pro || proHintsVisible) ...[_ProCard(pro: p.pro), const SizedBox(height: 16)],
           Panel(
             padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
             child: Column(children: [
               const Pulsi(size: 140, mood: PulsiMood.cheer),
               const SizedBox(height: 4),
               GestureDetector(
-                onTap: () async {
-                  if (await changeName(context)) Audio.tap();
-                },
+                onTap: !canEditName
+                    ? null
+                    : () async {
+                        if (await changeName(context)) Audio.tap();
+                      },
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   Flexible(child: Text(p.name.isEmpty ? '-' : p.name, style: Txt.h2, overflow: TextOverflow.ellipsis)),
-                  const SizedBox(width: 6),
-                  p.pro ? const Icon(Icons.edit_rounded, size: 18, color: C.inkSoft) : const ProTag(small: true),
+                  if (canEditName) ...[
+                    const SizedBox(width: 6),
+                    p.pro ? const Icon(Icons.edit_rounded, size: 18, color: C.inkSoft) : const ProTag(small: true),
+                  ],
                 ]),
               ),
               const SizedBox(height: 2),
@@ -70,7 +77,7 @@ class ProfilePage extends StatelessWidget {
                 child: LinearProgressIndicator(value: p.levelXp / 120, minHeight: 12, backgroundColor: C.line, valueColor: const AlwaysStoppedAnimation(C.heart)),
               ),
               const SizedBox(height: 6),
-              Text(t('${p.levelXp}/120 XP ile sonraki seviye', '${p.levelXp}/120 XP to the next level'), style: Txt.small),
+              Text(t('{0}/120 XP ile sonraki seviye', '{0}/120 XP to the next level', [p.levelXp]), style: Txt.small),
             ]),
           ),
           const SizedBox(height: 16),
@@ -85,6 +92,18 @@ class ProfilePage extends StatelessWidget {
             const SizedBox(width: 12),
             _Tile(Icons.monitor_heart_rounded, C.heart, '$learned/${kRhythms.length}', t('Öğrenilen ritim', 'Rhythms learned')),
           ]),
+          const SizedBox(height: 12),
+          Row(children: [
+            _Tile(Icons.whatshot_rounded, C.orangeDark, '${p.bestCombo}', t('En uzun kombo', 'Best combo')),
+            const SizedBox(width: 12),
+            _Tile(Icons.timer_rounded, C.heartDark, '${p.blitzBest}', t('60 sn rekoru', '60s record')),
+          ]),
+          const SizedBox(height: 12),
+          Row(children: [
+            _Tile(Icons.ac_unit_rounded, C.skyDark, '${p.freezes}/${Progress.maxFreezes}', t('Seri koruma', 'Streak freezes')),
+            const SizedBox(width: 12),
+            _Tile(Icons.favorite_rounded, const Color(0xFFE5A100), '${p.goldHearts}/${Progress.maxGoldHearts}', t('Altın kalp', 'Golden hearts')),
+          ]),
           const SizedBox(height: 16),
           GestureDetector(
             onTap: () {
@@ -97,8 +116,8 @@ class ProfilePage extends StatelessWidget {
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(children: [Text(t('Rozetler', 'Badges'), style: Txt.h3), if (!p.pro) ...[const SizedBox(width: 8), const ProTag()]]),
-                    Text(p.pro ? t('$shown/${kMedals.length} kazanıldı', '$shown/${kMedals.length} earned') : t('Koleksiyon Pro ile açılır', 'The collection unlocks with Pro'), style: Txt.small),
+                    Row(children: [Text(t('Rozetler', 'Badges'), style: Txt.h3), if (proHintsVisible) ...[const SizedBox(width: 8), const ProTag()]]),
+                    Text((p.pro || !proHintsVisible) ? t('{0}/{1} kazanıldı', '{0}/{1} earned', [shown, medalTotal]) : t('Koleksiyon Pro ile açılır', 'The collection unlocks with Pro'), style: Txt.small),
                   ]),
                 ),
                 const Icon(Icons.chevron_right_rounded, color: C.inkSoft, size: 28),
@@ -114,9 +133,7 @@ class ProfilePage extends StatelessWidget {
               const Icon(Icons.language_rounded, color: C.inkSoft, size: 26),
               const SizedBox(width: 12),
               Expanded(child: Text(t('Dil', 'Language'), style: Txt.body)),
-              _LangPick(code: 'tr', label: 'Türkçe', onTap: () => _setLang(context, 'tr')),
-              const SizedBox(width: 8),
-              _LangPick(code: 'en', label: 'English', onTap: () => _setLang(context, 'en')),
+              LangButton(onChanged: () => _reload(context)),
             ]),
           ),
           const SizedBox(height: 12),
@@ -185,29 +202,6 @@ class ProfilePage extends StatelessWidget {
       await Cloud.deleteMine();
       await Progress.i.reset();
     }
-  }
-}
-
-class _LangPick extends StatelessWidget {
-  const _LangPick({required this.code, required this.label, required this.onTap});
-  final String code, label;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final on = Lang.i.code == code;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        decoration: BoxDecoration(
-          color: on ? C.heart : Colors.white,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: on ? C.heart : C.line, width: 2),
-        ),
-        child: Text(label, style: ts(13.5, 900, on ? Colors.white : C.inkSoft)),
-      ),
-    );
   }
 }
 

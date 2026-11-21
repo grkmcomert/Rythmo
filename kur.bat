@@ -28,6 +28,8 @@ if errorlevel 1 goto hata
 
 echo 5/6 Android ve iOS ayarlari yapiliyor...
 call dart tool\platform_setup.dart
+if errorlevel 1 goto hata
+call dart tool\i18n_apply.dart
 
 echo 6/6 Ikon yerlestiriliyor...
 call dart run flutter_launcher_icons

@@ -1,0 +1,24 @@
+Play for a few minutes a day and learn to read ECGs. Start each topic with a short lesson, then practise with animated ECG strips and quiz questions. Get instant feedback, earn XP, and move on to the next lesson with Pulsi.
+
+START WITH THE ECG BASICS
+
+- Learn to read the ECG grid, calculate heart rate, and identify the P wave, QRS complex, and T wave.
+- Read rhythm strips in five steps: check the heart rate, rhythm regularity, P wave, PR interval, and QRS width.
+- Start with normal sinus rhythm, then learn to distinguish rhythms and conduction abnormalities such as atrial fibrillation, SVT, ventricular tachycardia, and AV blocks.
+
+A LESSON EACH DAY, A GOAL IN EACH LESSON
+
+- Get consecutive answers right to build combos, earn more XP, and level up.
+- Keep your daily study streak going, complete quests, and open your reward chest.
+- In 60-Second mode, identify the rhythms you’ve learned before time runs out. Beat your personal best and climb from Bronze to Diamond in the weekly leagues.
+
+COMPLETE YOUR RHYTHM ATLAS
+
+Add cards to your collection as you finish rhythm lessons. Explore 23 Atlas cards with animated sample strips at 25 mm/s, tips for telling rhythms apart, and references. Review what you’ve learned with mixed practice sets.
+
+Rythmo is designed for ECG beginners and anyone who wants to practise rhythm interpretation. It’s suitable for medical, nursing, and emergency medical services students, paramedics, ambulance technicians, and learners preparing for advanced life support training.
+
+Rythmo is for educational use. For clinical decisions, follow current guidelines, your institution’s protocols, and the instructions of the responsible physician.
+
+Privacy Policy: https://grkmcomert.github.io/rythmo/privacy.html
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

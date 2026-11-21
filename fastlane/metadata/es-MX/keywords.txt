@@ -1,0 +1,1 @@
+ekg,arritmia,corazón,acls,enfermería,paramédico,urgencias,monitor,trazo,cardiología,desfibrilar

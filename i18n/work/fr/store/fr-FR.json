@@ -1,0 +1,30 @@
+{
+  "name": "Rythmo : L’ECG en jouant",
+  "subtitle": "Cours et pratique des rythmes",
+  "keywords": "ekg,arythmie,cœur,acls,infirmier,urgentiste,urgence,moniteur,tracé,cardiologie,défibrillation",
+  "promotional_text": "Apprends l'ECG en t'amusant : leçons rapides, combos, quêtes et ligues. Maîtrise les rythmes cardiaques en quelques minutes par jour !",
+  "description": "Apprends à lire un ECG en jouant quelques minutes par jour. Commence par une courte leçon, puis entraîne-toi avec des tracés ECG animés et des questions. Obtiens une correction immédiate, gagne de l’XP et passe à la leçon suivante avec Pulsi.\n\nCOMMENCE PAR LES BASES DE L’ECG\n\n- Apprends à lire le quadrillage de l’ECG, à calculer la fréquence cardiaque et à reconnaître l’onde P, le complexe QRS et l’onde T.\n- Analyse les tracés en cinq étapes : fréquence cardiaque, régularité du rythme, onde P, intervalle PR et durée du QRS.\n- Commence par le rythme sinusal normal, puis apprends à distinguer la fibrillation auriculaire, la TSV, la tachycardie ventriculaire et les blocs AV.\n\nUNE LEÇON PAR JOUR, UN OBJECTIF PAR LEÇON\n\n- Enchaîne les bonnes réponses pour faire des combos, gagner plus d’XP et monter de niveau.\n- Poursuis ta série quotidienne, termine les missions et ouvre ton coffre de récompenses.\n- En mode 60 secondes, reconnais les rythmes appris avant la fin du temps imparti. Bats ton record et passe de Bronze à Diamant dans les ligues hebdomadaires.\n\nCOMPLÈTE TON ATLAS DES RYTHMES\n\nAjoute des cartes à ta collection à chaque leçon de rythme terminée. Découvre 23 cartes avec des tracés animés à 25 mm/s, des repères pour distinguer les rythmes et des références. Révise avec des exercices qui mélangent les rythmes.\n\nRythmo s’adresse aux personnes qui découvrent l’ECG ou souhaitent s’exercer à interpréter les rythmes. Il convient aux étudiants en médecine, en soins infirmiers et en soins d’urgence, aux professionnels du secours et aux personnes qui préparent une formation ACLS.\n\nRythmo est destiné à la formation. Pour les décisions cliniques, suis les recommandations en vigueur, les protocoles de ton établissement et les consignes du médecin responsable.\n\nPolitique de confidentialité: https://grkmcomert.github.io/rythmo/privacy.html\nConditions d’utilisation (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "L’app s’adapte à la langue de ton appareil. Découvre aussi : combos, coffres surprise, quêtes, ligues, défi 60s et l’Atlas. Des leçons plus visuelles : moins de maths, plus de tracés !",
+  "captions": [
+    [
+      "Apprends l'ECG en jouant",
+      "Leçons ludiques en 5 min par jour"
+    ],
+    [
+      "Vrais tracés de moniteur",
+      "23 rythmes animés à l'échelle réelle"
+    ],
+    [
+      "Apprends, puis teste-toi",
+      "La théorie d'abord, le quiz ensuite"
+    ],
+    [
+      "Gagne de l'XP et des étoiles",
+      "Garde ta série et débloque des badges"
+    ],
+    [
+      "Grimpe au classement",
+      "Une course hebdo avec d'autres étudiants"
+    ]
+  ]
+}

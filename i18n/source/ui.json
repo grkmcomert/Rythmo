@@ -1,0 +1,2018 @@
+[
+  {
+    "k": "6bb90ff6",
+    "en": "Streak Freeze",
+    "tr": "Seri Koruma",
+    "ctx": "game.dart:33"
+  },
+  {
+    "k": "8e5e3550",
+    "en": "Golden Heart",
+    "tr": "Altın Kalp",
+    "ctx": "game.dart:34"
+  },
+  {
+    "k": "e045cbdc",
+    "en": "JACKPOT!",
+    "tr": "BÜYÜK İKRAMİYE!",
+    "ctx": "game.dart:38"
+  },
+  {
+    "k": "2d3f790a",
+    "en": "Bonus XP added to your total.",
+    "tr": "Bonus XP hesabına eklendi.",
+    "ctx": "game.dart:38"
+  },
+  {
+    "k": "535fd758",
+    "en": "Miss a day and your streak freezes instead of breaking.",
+    "tr": "Bir gün çalışamazsan serin donar, bozulmaz.",
+    "ctx": "game.dart:39"
+  },
+  {
+    "k": "fb39468b",
+    "en": "Kicks in when you run out of hearts and saves the lesson.",
+    "tr": "Kalplerin bitecekken devreye girer ve dersi kurtarır.",
+    "ctx": "game.dart:40"
+  },
+  {
+    "k": "15bab3d4",
+    "en": "Get {0} answers right",
+    "tr": "{0} doğru cevap ver",
+    "ctx": "game.dart:118"
+  },
+  {
+    "k": "d350d04a",
+    "en": "Hit a {0}-answer combo",
+    "tr": "Üst üste {0} doğru cevap ver",
+    "ctx": "game.dart:119"
+  },
+  {
+    "k": "b503822d",
+    "en": "Finish a lesson flawlessly",
+    "tr": "Bir dersi kusursuz bitir",
+    "ctx": "game.dart:120"
+  },
+  {
+    "k": "490cf23d",
+    "en": "Finish {0} lessons",
+    "tr": "{0} ders bitir",
+    "ctx": "game.dart:121"
+  },
+  {
+    "k": "714e200b",
+    "en": "Earn {0} XP",
+    "tr": "{0} XP kazan",
+    "ctx": "game.dart:122"
+  },
+  {
+    "k": "03c40719",
+    "en": "Play a 60-second round",
+    "tr": "Bir 60 saniye turu oyna",
+    "ctx": "game.dart:123"
+  },
+  {
+    "k": "1b9ae0bb",
+    "en": "English",
+    "tr": "Türkçe",
+    "ctx": "l10n.dart:239"
+  },
+  {
+    "k": "9a73db9b",
+    "en": "Language",
+    "tr": "Dil",
+    "ctx": "lang_picker.dart:77"
+  },
+  {
+    "k": "c646a2c9",
+    "en": "Search",
+    "tr": "Ara",
+    "ctx": "lang_picker.dart:86"
+  },
+  {
+    "k": "6b6160ea",
+    "en": "It must be at least 2 characters.",
+    "tr": "En az 2 karakter olmalı.",
+    "ctx": "names.dart:13"
+  },
+  {
+    "k": "3f76cb88",
+    "en": "It can be at most 16 characters.",
+    "tr": "En çok 16 karakter olabilir.",
+    "ctx": "names.dart:14"
+  },
+  {
+    "k": "50ba1ace",
+    "en": "Use only letters, numbers, spaces, dots, dashes and underscores.",
+    "tr": "Sadece harf, rakam, boşluk, nokta, tire ve alt çizgi kullan.",
+    "ctx": "names.dart:16"
+  },
+  {
+    "k": "130a9e1f",
+    "en": "This name is not allowed, please pick another.",
+    "tr": "Bu ad uygun değil, başka bir ad seç.",
+    "ctx": "names.dart:22"
+  },
+  {
+    "k": "3a0663bd",
+    "en": "Your name",
+    "tr": "Adın",
+    "ctx": "names.dart:49"
+  },
+  {
+    "k": "bb1fc4f8",
+    "en": "What is your name?",
+    "tr": "Adın ne?",
+    "ctx": "names.dart:130"
+  },
+  {
+    "k": "948b574b",
+    "en": "This is the name shown on the leaderboard.",
+    "tr": "Sıralamada bu adla görüneceksin.",
+    "ctx": "names.dart:132"
+  },
+  {
+    "k": "ca52e188",
+    "en": "SAVE",
+    "tr": "KAYDET",
+    "ctx": "names.dart:144"
+  },
+  {
+    "k": "52fabbdb",
+    "en": "CANCEL",
+    "tr": "VAZGEÇ",
+    "ctx": "names.dart:148"
+  },
+  {
+    "k": "ca343c3b",
+    "en": "Pulsi is waiting for you 💓",
+    "tr": "Pulsi seni bekliyor 💓",
+    "ctx": "reminders.dart:23"
+  },
+  {
+    "k": "980d7682",
+    "en": "Today’s lesson takes just a few minutes.",
+    "tr": "Bugünkü dersin yalnızca birkaç dakika sürer.",
+    "ctx": "reminders.dart:23"
+  },
+  {
+    "k": "d7b49778",
+    "en": "One rhythm, a few minutes ⚡",
+    "tr": "Bir ritim, birkaç dakika ⚡",
+    "ctx": "reminders.dart:24"
+  },
+  {
+    "k": "1f09483b",
+    "en": "Take a quick round and train your eye for the monitor.",
+    "tr": "Kısa bir tur at, gözün monitöre alışsın.",
+    "ctx": "reminders.dart:24"
+  },
+  {
+    "k": "20bdf19d",
+    "en": "VF or VT? 🤔",
+    "tr": "VF mi, VT mi? 🤔",
+    "ctx": "reminders.dart:25"
+  },
+  {
+    "k": "ab4f75cb",
+    "en": "Seconds matter in the field. Get a little practice in today.",
+    "tr": "Sahada saniyeler önemli. Bugün de biraz pratik yap.",
+    "ctx": "reminders.dart:25"
+  },
+  {
+    "k": "bdd9ac4a",
+    "en": "Back to the monitor 🩺",
+    "tr": "Monitör başına geç 🩺",
+    "ctx": "reminders.dart:26"
+  },
+  {
+    "k": "33fafb55",
+    "en": "It’s the perfect time to learn a new rhythm.",
+    "tr": "Yeni bir ritim öğrenmenin tam zamanı.",
+    "ctx": "reminders.dart:26"
+  },
+  {
+    "k": "7d88656a",
+    "en": "Your daily goal is waiting 🎯",
+    "tr": "Günlük hedefin seni bekliyor 🎯",
+    "ctx": "reminders.dart:27"
+  },
+  {
+    "k": "0971e900",
+    "en": "Hit your 50 XP goal today too.",
+    "tr": "Bugün de 50 XP hedefine ulaş.",
+    "ctx": "reminders.dart:27"
+  },
+  {
+    "k": "c9b48b71",
+    "en": "Hold your spot on the board 🏆",
+    "tr": "Sıralamada yerini koru 🏆",
+    "ctx": "reminders.dart:28"
+  },
+  {
+    "k": "037f8668",
+    "en": "One lesson can move you up the weekly board.",
+    "tr": "Haftalık sıralamada bir ders fark yaratır.",
+    "ctx": "reminders.dart:28"
+  },
+  {
+    "k": "8d36e192",
+    "en": "Keep speaking the heart’s language 💬",
+    "tr": "Kalbin dilini unutma 💬",
+    "ctx": "reminders.dart:29"
+  },
+  {
+    "k": "340139d8",
+    "en": "A short review makes it stick.",
+    "tr": "Kısa bir tekrar bilgiyi kalıcı yapar.",
+    "ctx": "reminders.dart:29"
+  },
+  {
+    "k": "46a5ef99",
+    "en": "Your {0}-day streak is at risk 🔥",
+    "tr": "{0} günlük serin tehlikede 🔥",
+    "ctx": "reminders.dart:35"
+  },
+  {
+    "k": "3c78c2ba",
+    "en": "You have a streak freeze, but save it! One lesson keeps your streak alive.",
+    "tr": "Seri koruman var ama harcama! Tek bir ders serini kurtarır.",
+    "ctx": "reminders.dart:37"
+  },
+  {
+    "k": "6c9dd6d7",
+    "en": "You haven’t studied today. One lesson saves your streak.",
+    "tr": "Bugün henüz çalışmadın. Tek bir ders serini kurtarır.",
+    "ctx": "reminders.dart:38"
+  },
+  {
+    "k": "bc444571",
+    "en": "Your daily chest is still locked 🎁",
+    "tr": "Günlük sandığın kapalı 🎁",
+    "ctx": "reminders.dart:44"
+  },
+  {
+    "k": "2ba3cbd8",
+    "en": "Finish the 3 quests and grab the reward inside.",
+    "tr": "3 görevi bitir, sandıktaki ödülü kap.",
+    "ctx": "reminders.dart:45"
+  },
+  {
+    "k": "465b04b4",
+    "en": "Daily reminder",
+    "tr": "Günlük hatırlatma",
+    "ctx": "reminders.dart:107"
+  },
+  {
+    "k": "c191948f",
+    "en": "Daily study reminder",
+    "tr": "Günlük çalışma hatırlatması",
+    "ctx": "reminders.dart:107"
+  },
+  {
+    "k": "73367fd5",
+    "en": "Usually harmless",
+    "tr": "Genelde zararsız",
+    "ctx": "screens_atlas.dart:16"
+  },
+  {
+    "k": "5d640b9c",
+    "en": "Needs attention",
+    "tr": "Dikkat gerekir",
+    "ctx": "screens_atlas.dart:16"
+  },
+  {
+    "k": "87d09fa8",
+    "en": "Critical",
+    "tr": "Kritik",
+    "ctx": "screens_atlas.dart:16"
+  },
+  {
+    "k": "c6b0b0ca",
+    "en": "Harmless",
+    "tr": "Zararsız",
+    "ctx": "screens_atlas.dart:22"
+  },
+  {
+    "k": "f374670a",
+    "en": "Rhythm Atlas",
+    "tr": "Ritim Atlası",
+    "ctx": "screens_atlas.dart:62"
+  },
+  {
+    "k": "ef4adaa1",
+    "en": "Every rhythm with its live strip and a short summary. Look things up here instead of memorizing.",
+    "tr": "Her ritmin canlı şeridi ve kısa özeti burada. Takıldığında bak, ezberleme.",
+    "ctx": "screens_atlas.dart:64"
+  },
+  {
+    "k": "66cfa8b1",
+    "en": "Collection",
+    "tr": "Koleksiyon",
+    "ctx": "screens_atlas.dart:106"
+  },
+  {
+    "k": "dffc2874",
+    "en": "Full collection! You have collected every rhythm.",
+    "tr": "Tam koleksiyon! Tüm ritimleri topladın.",
+    "ctx": "screens_atlas.dart:122"
+  },
+  {
+    "k": "d44ca331",
+    "en": "Only {0} rhythms left for the full collection!",
+    "tr": "Tam koleksiyona sadece {0} ritim kaldı!",
+    "ctx": "screens_atlas.dart:124"
+  },
+  {
+    "k": "d56bec03",
+    "en": "Every rhythm lesson adds a new card. The grey ones are waiting for you.",
+    "tr": "Her ritim dersi koleksiyonuna yeni bir kart ekler. Gri olanlar seni bekliyor.",
+    "ctx": "screens_atlas.dart:126"
+  },
+  {
+    "k": "b8d488d1",
+    "en": "Shockable",
+    "tr": "Şok verilir",
+    "ctx": "screens_atlas.dart:142"
+  },
+  {
+    "k": "8a867731",
+    "en": "Not collected",
+    "tr": "Toplanmadı",
+    "ctx": "screens_atlas.dart:204"
+  },
+  {
+    "k": "7de3e1c3",
+    "en": "In one sentence",
+    "tr": "Tek cümlede",
+    "ctx": "screens_atlas.dart:266"
+  },
+  {
+    "k": "2eafe887",
+    "en": "Rate",
+    "tr": "Hız",
+    "ctx": "screens_atlas.dart:276"
+  },
+  {
+    "k": "b5f16209",
+    "en": "Regularity",
+    "tr": "Düzen",
+    "ctx": "screens_atlas.dart:277"
+  },
+  {
+    "k": "66268af8",
+    "en": "PR interval",
+    "tr": "PR aralığı",
+    "ctx": "screens_atlas.dart:279"
+  },
+  {
+    "k": "5c338a74",
+    "en": "How do you tell it apart?",
+    "tr": "Nasıl ayırt edersin?",
+    "ctx": "screens_atlas.dart:291"
+  },
+  {
+    "k": "a2c773d1",
+    "en": "Sources",
+    "tr": "Kaynaklar",
+    "ctx": "screens_atlas.dart:341"
+  },
+  {
+    "k": "f7030b84",
+    "en": "This information is based on the guidelines below. Tap to open.",
+    "tr": "Bu bilgiler aşağıdaki kılavuzlara dayanır. Açmak için dokun.",
+    "ctx": "screens_atlas.dart:357"
+  },
+  {
+    "k": "4786cbb7",
+    "en": "Sources and medical references",
+    "tr": "Kaynaklar ve tıbbi referanslar",
+    "ctx": "screens_atlas.dart:411"
+  },
+  {
+    "k": "4ad4d239",
+    "en": "The rhythm criteria, recognition tips and field management in {0} are drawn from the international guidelines and papers below. Each rhythm card also lists its own sources.",
+    "tr": "{0}'daki ritim ölçütleri, ayırt etme ipuçları ve saha yaklaşımları aşağıdaki uluslararası kılavuzlardan ve makalelerden derlenmiştir. Her ritmin kartında o ritme ait kaynaklar ayrıca listelenir.",
+    "ctx": "screens_atlas.dart:439"
+  },
+  {
+    "k": "1e289131",
+    "en": "What do you do in the field?",
+    "tr": "Sahada ne yapılır?",
+    "ctx": "screens_atlas.dart:474"
+  },
+  {
+    "k": "f5d09d10",
+    "en": "How to manage this rhythm in the field (drugs, shocks, pacing) and the case questions unlock with {0} Pro.",
+    "tr": "Bu ritimde sahada nasıl yaklaşılacağı (ilaç, şok, pacing) ve vaka soruları {0} Pro ile açılır.",
+    "ctx": "screens_atlas.dart:486"
+  },
+  {
+    "k": "8934f908",
+    "en": "New rhythm time! Read everything carefully, then I’ll quiz you.",
+    "tr": "Yeni ritim zamanı! Her şeyi iyi oku, sonra seni sınayacağım.",
+    "ctx": "screens_atlas.dart:531"
+  },
+  {
+    "k": "c3359fcc",
+    "en": "Leaderboard",
+    "tr": "Sıralama",
+    "ctx": "screens_board.dart:109"
+  },
+  {
+    "k": "d7d31673",
+    "en": "This week",
+    "tr": "Bu hafta",
+    "ctx": "screens_board.dart:120"
+  },
+  {
+    "k": "923f702d",
+    "en": "All time",
+    "tr": "Tüm zamanlar",
+    "ctx": "screens_board.dart:121"
+  },
+  {
+    "k": "f0c0c4b4",
+    "en": "Your rank: {0}",
+    "tr": "Sıran: {0}",
+    "ctx": "screens_board.dart:137"
+  },
+  {
+    "k": "a3c4bfc8",
+    "en": "No XP yet",
+    "tr": "Henüz XP kazanmadın",
+    "ctx": "screens_board.dart:137"
+  },
+  {
+    "k": "da9b2044",
+    "en": "Change name",
+    "tr": "Adı değiştir",
+    "ctx": "screens_board.dart:146"
+  },
+  {
+    "k": "6258134a",
+    "en": "The leaderboard could not be loaded. Check your connection and try again.",
+    "tr": "Sıralama yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.",
+    "ctx": "screens_board.dart:164"
+  },
+  {
+    "k": "6f30bfda",
+    "en": "TRY AGAIN",
+    "tr": "TEKRAR DENE",
+    "ctx": "screens_board.dart:169"
+  },
+  {
+    "k": "f190f7ee",
+    "en": "No one here yet. Finish a lesson and be the first!",
+    "tr": "Henüz kimse yok. İlk sen ol, bir ders bitir!",
+    "ctx": "screens_board.dart:178"
+  },
+  {
+    "k": "8d76106a",
+    "en": "The weekly board and leagues reset every Monday.",
+    "tr": "Haftalık sıralama ve ligler her pazartesi sıfırlanır.",
+    "ctx": "screens_board.dart:185"
+  },
+  {
+    "k": "a2ee019c",
+    "en": "{0} days",
+    "tr": "{0} gün",
+    "ctx": "screens_board.dart:232"
+  },
+  {
+    "k": "06ecbd3a",
+    "en": "Surprise chest!",
+    "tr": "Sürpriz sandık!",
+    "ctx": "screens_game.dart:247"
+  },
+  {
+    "k": "d2aeef1e",
+    "en": "What’s inside? Tap to open.",
+    "tr": "İçinde ne var? Açmak için dokun.",
+    "ctx": "screens_game.dart:248"
+  },
+  {
+    "k": "0231a207",
+    "en": "AWESOME!",
+    "tr": "SÜPER!",
+    "ctx": "screens_game.dart:303"
+  },
+  {
+    "k": "ed9e2b2b",
+    "en": "Streak saved!",
+    "tr": "Serin kurtarıldı!",
+    "ctx": "screens_game.dart:322"
+  },
+  {
+    "k": "998401e3",
+    "en": "You missed a day, but {0} streak freeze kicked in. Your {1}-day streak lives on. Do a lesson today too!",
+    "tr": "Ara verdin ama {0} seri koruman devreye girdi. {1} günlük serin yaşıyor. Bugün de bir ders yap!",
+    "ctx": "screens_game.dart:324"
+  },
+  {
+    "k": "bab56a3b",
+    "en": "Promoted to {0}!",
+    "tr": "{0}'e yükseldin!",
+    "ctx": "screens_game.dart:341"
+  },
+  {
+    "k": "26854550",
+    "en": "Dropped to {0}",
+    "tr": "{0}'e düştün",
+    "ctx": "screens_game.dart:341"
+  },
+  {
+    "k": "56c117b6",
+    "en": "You earned {0} XP last week. Tougher rivals await in your new league!",
+    "tr": "Geçen hafta {0} XP topladın. Yeni ligde daha sıkı rakipler var!",
+    "ctx": "screens_game.dart:343"
+  },
+  {
+    "k": "a989b25b",
+    "en": "You earned {0} XP last week. Push a bit harder this week and climb back!",
+    "tr": "Geçen hafta {0} XP topladın. Bu hafta biraz daha çalış, geri çık!",
+    "ctx": "screens_game.dart:344"
+  },
+  {
+    "k": "dea4afaf",
+    "en": "{0}h {1}m",
+    "tr": "{0} sa {1} dk",
+    "ctx": "screens_game.dart:415"
+  },
+  {
+    "k": "a9dc27c5",
+    "en": "Daily quests",
+    "tr": "Günlük görevler",
+    "ctx": "screens_game.dart:433"
+  },
+  {
+    "k": "8484e461",
+    "en": "Finish all three to open the daily chest.",
+    "tr": "Üçünü de bitir, günlük sandığı aç.",
+    "ctx": "screens_game.dart:439"
+  },
+  {
+    "k": "6e199a03",
+    "en": "OPEN THE CHEST",
+    "tr": "SANDIĞI AÇ",
+    "ctx": "screens_game.dart:454"
+  },
+  {
+    "k": "e9a9f7f0",
+    "en": "Today’s chest is open. New quests in {0}!",
+    "tr": "Bugünün sandığı açıldı. Yeni görevler {0} sonra!",
+    "ctx": "screens_game.dart:463"
+  },
+  {
+    "k": "6f43bb11",
+    "en": "The chest holds bonus XP plus a streak freeze or a golden heart.",
+    "tr": "Sandıkta bonus XP ve seri koruma ya da altın kalp var.",
+    "ctx": "screens_game.dart:464"
+  },
+  {
+    "k": "17ee5409",
+    "en": "You’re at the top! Finish the week with at least {0} XP to stay in Diamond.",
+    "tr": "Zirvedesin! Elmas'ta kalmak için haftayı en az {0} XP ile bitir.",
+    "ctx": "screens_game.dart:538"
+  },
+  {
+    "k": "04c70779",
+    "en": "Promotion secured! You move up to {0} when the week ends.",
+    "tr": "Terfi cebinde! Hafta bitince {0}'e çıkıyorsun.",
+    "ctx": "screens_game.dart:540"
+  },
+  {
+    "k": "bacaf484",
+    "en": "{0} more XP this week for {1}.",
+    "tr": "{1} için bu hafta {0} XP daha.",
+    "ctx": "screens_game.dart:542"
+  },
+  {
+    "k": "d23639ff",
+    "en": "This week: {0} XP",
+    "tr": "Bu hafta: {0} XP",
+    "ctx": "screens_game.dart:561"
+  },
+  {
+    "k": "3cfe3370",
+    "en": "Finish the week under {0} XP and you drop to {1}.",
+    "tr": "Haftayı {0} XP altında bitirirsen {1}'e düşersin.",
+    "ctx": "screens_game.dart:591"
+  },
+  {
+    "k": "0925b3f0",
+    "en": "Name as many rhythms as you can in 60 seconds! A wrong answer costs 3 seconds, so build combos!",
+    "tr": "60 saniyede tanıyabildiğin kadar ritmi tanı! Yanlış cevap 3 saniye götürür, kombo yap!",
+    "ctx": "screens_game.dart:790"
+  },
+  {
+    "k": "300cbaab",
+    "en": "Your record",
+    "tr": "Rekorun",
+    "ctx": "screens_game.dart:803"
+  },
+  {
+    "k": "2419ee08",
+    "en": "Questions come from the {0} rhythms you have learned. More lessons, tougher rounds!",
+    "tr": "{0} öğrendiğin ritimden sorular gelir. Ne kadar çok ders, o kadar zor tur!",
+    "ctx": "screens_game.dart:808"
+  },
+  {
+    "k": "0d94a63f",
+    "en": "START",
+    "tr": "BAŞLA",
+    "ctx": "screens_game.dart:810"
+  },
+  {
+    "k": "77eb0235",
+    "en": "Score",
+    "tr": "Skor",
+    "ctx": "screens_game.dart:819"
+  },
+  {
+    "k": "f60c4582",
+    "en": "s",
+    "tr": "sn",
+    "ctx": "screens_game.dart:833"
+  },
+  {
+    "k": "04c13489",
+    "en": "NEW RECORD!",
+    "tr": "YENİ REKOR!",
+    "ctx": "screens_game.dart:859"
+  },
+  {
+    "k": "b8c6d688",
+    "en": "Time’s up!",
+    "tr": "Süre doldu!",
+    "ctx": "screens_game.dart:859"
+  },
+  {
+    "k": "2c34842f",
+    "en": "Your old record was {0}. The bar is now {1}!",
+    "tr": "Eski rekorun {0} idi. Şimdi çıta {1}!",
+    "ctx": "screens_game.dart:863"
+  },
+  {
+    "k": "c070ff0f",
+    "en": "Your record is {0}. {1} more and the record is yours!",
+    "tr": "Rekorun {0}. {1} doğru daha ve yeni rekor senin!",
+    "ctx": "screens_game.dart:864"
+  },
+  {
+    "k": "21459801",
+    "en": "Best combo",
+    "tr": "En uzun kombo",
+    "ctx": "screens_game.dart:872"
+  },
+  {
+    "k": "8c09c94a",
+    "en": "AGAIN!",
+    "tr": "BİR DAHA!",
+    "ctx": "screens_game.dart:878"
+  },
+  {
+    "k": "100e2fb1",
+    "en": "DONE",
+    "tr": "BİTİR",
+    "ctx": "screens_game.dart:880"
+  },
+  {
+    "k": "8457cb5a",
+    "en": "Learn the language of the heart",
+    "tr": "Kalbin dilini öğren",
+    "ctx": "screens_home.dart:83"
+  },
+  {
+    "k": "ae728377",
+    "en": "Hi! I’m Pulsi. I’m here to turn you into an ECG pro. Ready when you are!",
+    "tr": "Selam! Ben Pulsi. Seni EKG ustası yapmaya geldim. Hazırsan başlayalım!",
+    "ctx": "screens_home.dart:183"
+  },
+  {
+    "k": "bd3f2197",
+    "en": "First, let me get to know you. What’s your name? It’s the name you’ll appear under on the leaderboard.",
+    "tr": "Önce seni tanıyayım. Adın ne? Sıralamada bu adla görüneceksin.",
+    "ctx": "screens_home.dart:184"
+  },
+  {
+    "k": "122d586b",
+    "en": "Learn ECG rhythms like a game",
+    "tr": "EKG ritimlerini oyun gibi öğren",
+    "ctx": "screens_home.dart:193"
+  },
+  {
+    "k": "c8709ff8",
+    "en": "LET’S GO",
+    "tr": "HADİ BAŞLAYALIM",
+    "ctx": "screens_home.dart:209"
+  },
+  {
+    "k": "71395504",
+    "en": "CONTINUE",
+    "tr": "DEVAM",
+    "ctx": "screens_home.dart:209"
+  },
+  {
+    "k": "2524e8b5",
+    "en": "Learn",
+    "tr": "Öğren",
+    "ctx": "screens_home.dart:270"
+  },
+  {
+    "k": "ec65ee90",
+    "en": "Practice",
+    "tr": "Alıştır",
+    "ctx": "screens_home.dart:272"
+  },
+  {
+    "k": "b53018dc",
+    "en": "Ranks",
+    "tr": "Sıralama",
+    "ctx": "screens_home.dart:273"
+  },
+  {
+    "k": "cd17328e",
+    "en": "Profile",
+    "tr": "Profil",
+    "ctx": "screens_home.dart:274"
+  },
+  {
+    "k": "c06d31f9",
+    "en": "Wrong PIN",
+    "tr": "Hatalı PIN",
+    "ctx": "screens_home.dart:376"
+  },
+  {
+    "k": "cfd4c795",
+    "en": "Pro unlocked",
+    "tr": "Pro açıldı",
+    "ctx": "screens_home.dart:381"
+  },
+  {
+    "k": "acad196f",
+    "en": "Pro turned off",
+    "tr": "Pro kapatıldı",
+    "ctx": "screens_home.dart:381"
+  },
+  {
+    "k": "35afca3b",
+    "en": "Cancel",
+    "tr": "Vazgeç",
+    "ctx": "screens_home.dart:422"
+  },
+  {
+    "k": "85e4b82f",
+    "en": "OK",
+    "tr": "Tamam",
+    "ctx": "screens_home.dart:423"
+  },
+  {
+    "k": "e4ddcdb1",
+    "en": "Streak freezes: {0}",
+    "tr": "Seri koruma: {0}",
+    "ctx": "screens_home.dart:583"
+  },
+  {
+    "k": "a8ad8035",
+    "en": "Daily goal",
+    "tr": "Günlük hedef",
+    "ctx": "screens_home.dart:599"
+  },
+  {
+    "k": "08798799",
+    "en": "Unit {0}",
+    "tr": "Bölüm {0}",
+    "ctx": "screens_home.dart:632"
+  },
+  {
+    "k": "31a3c688",
+    "en": "1 lesson left!",
+    "tr": "1 ders kaldı!",
+    "ctx": "screens_home.dart:655"
+  },
+  {
+    "k": "a3ce9eb4",
+    "en": "Mixed questions from the rhythms in this unit.",
+    "tr": "Bu bölümdeki ritimlerden karışık sorular.",
+    "ctx": "screens_home.dart:787"
+  },
+  {
+    "k": "e49916a0",
+    "en": "This unit unlocks with {0} Pro: {1}.",
+    "tr": "Bu bölüm {0} Pro ile açılır: {1}.",
+    "ctx": "screens_home.dart:823"
+  },
+  {
+    "k": "bc88080f",
+    "en": "Finish the previous lesson to unlock this one.",
+    "tr": "Bu dersi açmak için önceki dersi tamamla.",
+    "ctx": "screens_home.dart:824"
+  },
+  {
+    "k": "98e4fec4",
+    "en": "{0} questions",
+    "tr": "{0} soru",
+    "ctx": "screens_home.dart:832"
+  },
+  {
+    "k": "ec63b7f4",
+    "en": "GO PRO",
+    "tr": "PRO’YA GEÇ",
+    "ctx": "screens_home.dart:838"
+  },
+  {
+    "k": "5cdc9052",
+    "en": "REPLAY",
+    "tr": "TEKRAR ET",
+    "ctx": "screens_home.dart:844"
+  },
+  {
+    "k": "84b43613",
+    "en": "LOCKED",
+    "tr": "KİLİTLİ",
+    "ctx": "screens_home.dart:844"
+  },
+  {
+    "k": "22bdb3f8",
+    "en": "Finish at least 2 rhythm lessons first to unlock the 60-second round.",
+    "tr": "60 saniye turu için önce en az 2 ritim dersi bitir.",
+    "ctx": "screens_home.dart:866"
+  },
+  {
+    "k": "4d1fe12e",
+    "en": "60 Seconds",
+    "tr": "60 Saniye",
+    "ctx": "screens_home.dart:886"
+  },
+  {
+    "k": "f24d3440",
+    "en": "Your record is {0}. Can you beat it?",
+    "tr": "Rekorun {0}. Kırabilir misin?",
+    "ctx": "screens_home.dart:890"
+  },
+  {
+    "k": "87f2ff58",
+    "en": "A race against the clock. Set your first record!",
+    "tr": "Zamana karşı ritim avı. İlk rekorunu kır!",
+    "ctx": "screens_home.dart:890"
+  },
+  {
+    "k": "d46e702f",
+    "en": "Unlocks after 2 rhythm lessons.",
+    "tr": "2 ritim dersi bitirince açılır.",
+    "ctx": "screens_home.dart:891"
+  },
+  {
+    "k": "3e8ff0e7",
+    "en": "Finish a few rhythm lessons first. Practice only asks about rhythms you have learned.",
+    "tr": "Önce birkaç ritim dersi bitir. Alıştırma yalnızca öğrendiğin ritimlerden soru sorar.",
+    "ctx": "screens_home.dart:919"
+  },
+  {
+    "k": "92b304b4",
+    "en": "You need to have learned at least two of the rhythms in this round.",
+    "tr": "Bu turdaki ritimlerden en az ikisini öğrenmen gerekiyor.",
+    "ctx": "screens_home.dart:920"
+  },
+  {
+    "k": "acd5e419",
+    "en": "Training time! We’re working your eyes, not your muscles.",
+    "tr": "Antrenman zamanı! Kasları değil, gözleri çalıştırıyoruz.",
+    "ctx": "screens_home.dart:940"
+  },
+  {
+    "k": "bdb20c7d",
+    "en": "Great!",
+    "tr": "Harika!",
+    "ctx": "screens_lesson.dart:24"
+  },
+  {
+    "k": "351b29c7",
+    "en": "Awesome!",
+    "tr": "Süpersin!",
+    "ctx": "screens_lesson.dart:25"
+  },
+  {
+    "k": "3deb0179",
+    "en": "Spot on!",
+    "tr": "Tam isabet!",
+    "ctx": "screens_lesson.dart:26"
+  },
+  {
+    "k": "38858324",
+    "en": "You caught the rhythm!",
+    "tr": "Ritmi yakaladın!",
+    "ctx": "screens_lesson.dart:27"
+  },
+  {
+    "k": "6b3efd82",
+    "en": "Well done!",
+    "tr": "Bravo!",
+    "ctx": "screens_lesson.dart:28"
+  },
+  {
+    "k": "fc3a2a50",
+    "en": "You’re getting the hang of it!",
+    "tr": "Ustalaşıyorsun!",
+    "ctx": "screens_lesson.dart:29"
+  },
+  {
+    "k": "71be37c7",
+    "en": "Not this time.",
+    "tr": "Olmadı ama olur.",
+    "ctx": "screens_lesson.dart:33"
+  },
+  {
+    "k": "d38d9636",
+    "en": "So close!",
+    "tr": "Yakındın!",
+    "ctx": "screens_lesson.dart:34"
+  },
+  {
+    "k": "20dabf28",
+    "en": "Careful, tricky one!",
+    "tr": "Dikkat, tuzaktı!",
+    "ctx": "screens_lesson.dart:35"
+  },
+  {
+    "k": "8ee7f9d1",
+    "en": "Let’s take another look.",
+    "tr": "Bir daha bakalım.",
+    "ctx": "screens_lesson.dart:36"
+  },
+  {
+    "k": "c88aa5e1",
+    "en": "One more heart?",
+    "tr": "Bir kalp daha?",
+    "ctx": "screens_lesson.dart:232"
+  },
+  {
+    "k": "684c2601",
+    "en": "Watch a short ad and earn 1 heart. Hearts are unlimited with Pro.",
+    "tr": "Kısa bir reklam izle, 1 kalp kazan. Pro’da kalpler sınırsız.",
+    "ctx": "screens_lesson.dart:237"
+  },
+  {
+    "k": "c020322e",
+    "en": "Watch a short ad and earn 1 heart.",
+    "tr": "Kısa bir reklam izle, 1 kalp kazan.",
+    "ctx": "screens_lesson.dart:238"
+  },
+  {
+    "k": "3bfdc78c",
+    "en": "No ad is ready right now, try again in a moment. Hearts are unlimited with Pro.",
+    "tr": "Reklam şu an hazır değil, birazdan tekrar dene. Pro’da kalpler sınırsız.",
+    "ctx": "screens_lesson.dart:240"
+  },
+  {
+    "k": "ad40a9b5",
+    "en": "No ad is ready right now, try again in a moment.",
+    "tr": "Reklam şu an hazır değil, birazdan tekrar dene.",
+    "ctx": "screens_lesson.dart:241"
+  },
+  {
+    "k": "df030d70",
+    "en": "WATCH AD (+1 HEART)",
+    "tr": "REKLAM İZLE (+1 KALP)",
+    "ctx": "screens_lesson.dart:246"
+  },
+  {
+    "k": "86b02099",
+    "en": "GO PRO FOR UNLIMITED HEARTS",
+    "tr": "SINIRSIZ KALP İÇİN PRO",
+    "ctx": "screens_lesson.dart:257"
+  },
+  {
+    "k": "0e9b85d4",
+    "en": "Out of hearts!",
+    "tr": "Kalpler bitti!",
+    "ctx": "screens_lesson.dart:296"
+  },
+  {
+    "k": "6ac40d25",
+    "en": "Watch a short ad and pick up where you left off with 3 hearts.",
+    "tr": "Kısa bir reklam izle, 3 kalple kaldığın yerden devam et.",
+    "ctx": "screens_lesson.dart:300"
+  },
+  {
+    "k": "d11ac4fa",
+    "en": "Watch a short ad and continue with 3 hearts. This is your last one in this lesson.",
+    "tr": "Kısa bir reklam izle, 3 kalple devam et. Bu dersteki son hakkın.",
+    "ctx": "screens_lesson.dart:301"
+  },
+  {
+    "k": "12e5a82d",
+    "en": "WATCH AD",
+    "tr": "REKLAM İZLE",
+    "ctx": "screens_lesson.dart:306"
+  },
+  {
+    "k": "93e5d2f5",
+    "en": "NO, END LESSON",
+    "tr": "HAYIR, BİTİR",
+    "ctx": "screens_lesson.dart:310"
+  },
+  {
+    "k": "905ce8cc",
+    "en": "Don’t go, the rhythm just started!",
+    "tr": "Gitme, ritim yeni başladı!",
+    "ctx": "screens_lesson.dart:387"
+  },
+  {
+    "k": "eb4f0682",
+    "en": "If you leave now, your progress in this lesson will be lost.",
+    "tr": "Şimdi çıkarsan bu dersteki ilerlemen kaybolur.",
+    "ctx": "screens_lesson.dart:389"
+  },
+  {
+    "k": "96bc70ea",
+    "en": "KEEP GOING",
+    "tr": "DEVAM ET",
+    "ctx": "screens_lesson.dart:391"
+  },
+  {
+    "k": "354c36e0",
+    "en": "LEAVE",
+    "tr": "ÇIK",
+    "ctx": "screens_lesson.dart:395"
+  },
+  {
+    "k": "7aa40bdc",
+    "en": "Tap the strip to redraw it",
+    "tr": "Şeride dokun, yeniden çizilsin",
+    "ctx": "screens_lesson.dart:501"
+  },
+  {
+    "k": "8e30945f",
+    "en": "GOT IT, LET’S GO",
+    "tr": "ANLADIM, BAŞLAYALIM",
+    "ctx": "screens_lesson.dart:550"
+  },
+  {
+    "k": "1b3af527",
+    "en": "CHECK",
+    "tr": "KONTROL ET",
+    "ctx": "screens_lesson.dart:554"
+  },
+  {
+    "k": "25c5d7af",
+    "en": "Strip {0}",
+    "tr": "Şerit {0}",
+    "ctx": "screens_lesson.dart:558"
+  },
+  {
+    "k": "51d9cab2",
+    "en": "{0} in a row! XP is now ×{1}",
+    "tr": "Üst üste {0} doğru! XP artık ×{1}",
+    "ctx": "screens_lesson.dart:580"
+  },
+  {
+    "k": "8fc07bf7",
+    "en": "{0} in a row, keep going!",
+    "tr": "Üst üste {0} doğru, böyle devam!",
+    "ctx": "screens_lesson.dart:581"
+  },
+  {
+    "k": "322a2509",
+    "en": "Your {0}-answer combo broke!",
+    "tr": "Üst üste {0} doğru serin bozuldu!",
+    "ctx": "screens_lesson.dart:587"
+  },
+  {
+    "k": "458fe36b",
+    "en": "Your golden heart kicked in and saved the lesson!",
+    "tr": "Altın kalp devreye girdi, ders kurtuldu!",
+    "ctx": "screens_lesson.dart:594"
+  },
+  {
+    "k": "fc0cab93",
+    "en": "Correct answer: {0}",
+    "tr": "Doğru cevap: {0}",
+    "ctx": "screens_lesson.dart:599"
+  },
+  {
+    "k": "38477986",
+    "en": "Level {0}!",
+    "tr": "Seviye {0}!",
+    "ctx": "screens_lesson.dart:745"
+  },
+  {
+    "k": "f659ecd2",
+    "en": "You levelled up. Your eye gets a little sharper every day.",
+    "tr": "Seviye atladın. Gözün her gün biraz daha keskinleşiyor.",
+    "ctx": "screens_lesson.dart:746"
+  },
+  {
+    "k": "534d426b",
+    "en": "{0}-day streak!",
+    "tr": "{0} günlük seri!",
+    "ctx": "screens_lesson.dart:755"
+  },
+  {
+    "k": "67df9283",
+    "en": "You’ve shown up {0} days in a row. Don’t let this fire go out!",
+    "tr": "{0} gündür her gün buradasın. Bu ateşi söndürme!",
+    "ctx": "screens_lesson.dart:756"
+  },
+  {
+    "k": "94fd98d8",
+    "en": "All 3 daily quests done! Your daily chest is ready.",
+    "tr": "Günün 3 görevi tamam! Günlük sandığın hazır.",
+    "ctx": "screens_lesson.dart:816"
+  },
+  {
+    "k": "9444b9fe",
+    "en": "Added to your Atlas collection: {0}",
+    "tr": "Atlas koleksiyonuna eklendi: {0}",
+    "ctx": "screens_lesson.dart:820"
+  },
+  {
+    "k": "e64c51da",
+    "en": "Just 1 lesson left to finish this unit!",
+    "tr": "Bölümü bitirmene sadece 1 ders kaldı!",
+    "ctx": "screens_lesson.dart:822"
+  },
+  {
+    "k": "c28689f1",
+    "en": "Flawless!",
+    "tr": "Kusursuz!",
+    "ctx": "screens_lesson.dart:852"
+  },
+  {
+    "k": "83f33923",
+    "en": "Lesson complete!",
+    "tr": "Ders tamam!",
+    "ctx": "screens_lesson.dart:852"
+  },
+  {
+    "k": "462049d0",
+    "en": "XP earned",
+    "tr": "Kazanılan XP",
+    "ctx": "screens_lesson.dart:858"
+  },
+  {
+    "k": "6ce670c4",
+    "en": "Accuracy",
+    "tr": "Doğruluk",
+    "ctx": "screens_lesson.dart:866"
+  },
+  {
+    "k": "6a76a5b4",
+    "en": "{0}%",
+    "tr": "%{0}",
+    "ctx": "screens_lesson.dart:866"
+  },
+  {
+    "k": "77246f9c",
+    "en": "Streak +1!",
+    "tr": "Seri +1!",
+    "ctx": "screens_lesson.dart:869"
+  },
+  {
+    "k": "0ecfa811",
+    "en": "Day streak",
+    "tr": "Gün serisi",
+    "ctx": "screens_lesson.dart:869"
+  },
+  {
+    "k": "642f9834",
+    "en": "Best combo: {0} (record!)",
+    "tr": "En uzun kombo: {0} (rekor!)",
+    "ctx": "screens_lesson.dart:885"
+  },
+  {
+    "k": "2bf90e3f",
+    "en": "Best combo: {0}",
+    "tr": "En uzun kombo: {0}",
+    "ctx": "screens_lesson.dart:886"
+  },
+  {
+    "k": "c3d8e600",
+    "en": "Watch a short ad and earn {0} more XP.",
+    "tr": "Kısa bir reklam izle, {0} XP daha kazan.",
+    "ctx": "screens_lesson.dart:910"
+  },
+  {
+    "k": "ea17a2c8",
+    "en": "WATCH",
+    "tr": "İZLE",
+    "ctx": "screens_lesson.dart:914"
+  },
+  {
+    "k": "0a7dd168",
+    "en": "You earned a new badge! Go Pro to see it.",
+    "tr": "Yeni bir rozet kazandın! Görmek için Pro’ya geç.",
+    "ctx": "screens_lesson.dart:956"
+  },
+  {
+    "k": "b1b4cb9d",
+    "en": "You earned {0} new badges! Go Pro to see them.",
+    "tr": "{0} yeni rozet kazandın! Görmek için Pro’ya geç.",
+    "ctx": "screens_lesson.dart:957"
+  },
+  {
+    "k": "b67217b2",
+    "en": "New badge: {0}",
+    "tr": "Yeni rozet: {0}",
+    "ctx": "screens_lesson.dart:971"
+  },
+  {
+    "k": "af4c48cc",
+    "en": "You earned {0} new badges!",
+    "tr": "{0} yeni rozet kazandın!",
+    "ctx": "screens_lesson.dart:971"
+  },
+  {
+    "k": "8e57302d",
+    "en": "No worries. Check the Atlas, review the rhythms and try again.",
+    "tr": "Sorun değil. Atlas’a göz at, ritimleri bir daha incele ve yeniden dene.",
+    "ctx": "screens_lesson.dart:1035"
+  },
+  {
+    "k": "9f81f3ff",
+    "en": "LEAVE FOR NOW",
+    "tr": "ŞİMDİLİK ÇIK",
+    "ctx": "screens_lesson.dart:1044"
+  },
+  {
+    "k": "77950979",
+    "en": " / year",
+    "tr": " / yıl",
+    "ctx": "screens_pro.dart:82"
+  },
+  {
+    "k": "5595a31e",
+    "en": " / month",
+    "tr": " / ay",
+    "ctx": "screens_pro.dart:83"
+  },
+  {
+    "k": "f55cb11c",
+    "en": " / week",
+    "tr": " / hafta",
+    "ctx": "screens_pro.dart:84"
+  },
+  {
+    "k": "609f4837",
+    "en": "What to do in the field",
+    "tr": "Sahada ne yapılır?",
+    "ctx": "screens_pro.dart:89"
+  },
+  {
+    "k": "0b28c1fb",
+    "en": "Drug, shock and pacing approach for every rhythm, plus case questions",
+    "tr": "Her ritim için ilaç, şok ve pacing yaklaşımı ile vaka soruları",
+    "ctx": "screens_pro.dart:89"
+  },
+  {
+    "k": "ddbeabb3",
+    "en": "All units",
+    "tr": "Tüm bölümler",
+    "ctx": "screens_pro.dart:90"
+  },
+  {
+    "k": "44615967",
+    "en": "Nodal, ventricular, cardiac arrest, blocks and the grand finale",
+    "tr": "Nodal, ventriküler, kalp durması, bloklar ve büyük final",
+    "ctx": "screens_pro.dart:90"
+  },
+  {
+    "k": "71331078",
+    "en": "No ads",
+    "tr": "Reklamsız",
+    "ctx": "screens_pro.dart:91"
+  },
+  {
+    "k": "bb38ff98",
+    "en": "Every banner and rewarded ad is removed",
+    "tr": "Banner ve ödüllü reklamların hepsi kalkar",
+    "ctx": "screens_pro.dart:91"
+  },
+  {
+    "k": "8094e49d",
+    "en": "Unlimited hearts",
+    "tr": "Sınırsız kalp",
+    "ctx": "screens_pro.dart:92"
+  },
+  {
+    "k": "564865d0",
+    "en": "Mistakes never end a lesson, keep trying as long as you like",
+    "tr": "Hata yapınca ders bitmez, istediğin kadar dene",
+    "ctx": "screens_pro.dart:92"
+  },
+  {
+    "k": "eec08478",
+    "en": "Shock or no shock?",
+    "tr": "Şok mu, değil mi?",
+    "ctx": "screens_pro.dart:93"
+  },
+  {
+    "k": "1dc19fb5",
+    "en": "A fast-decision round for pulseless patients and every practice round",
+    "tr": "Nabızsız hastada hızlı karar turu ve tüm alıştırmalar",
+    "ctx": "screens_pro.dart:93"
+  },
+  {
+    "k": "386d7d47",
+    "en": "Weak spot analysis",
+    "tr": "Zayıf nokta analizi",
+    "ctx": "screens_pro.dart:94"
+  },
+  {
+    "k": "63aa3534",
+    "en": "See which rhythms you miss and play a custom round",
+    "tr": "Hangi ritimde hata yaptığını gör, özel tur çöz",
+    "ctx": "screens_pro.dart:94"
+  },
+  {
+    "k": "689caaa4",
+    "en": "Badge collection",
+    "tr": "Rozet koleksiyonu",
+    "ctx": "screens_pro.dart:95"
+  },
+  {
+    "k": "bd503ca6",
+    "en": "Collect and show off 15 badges",
+    "tr": "İlerlemeni 15 rozetle topla ve sergile",
+    "ctx": "screens_pro.dart:95"
+  },
+  {
+    "k": "760356d1",
+    "en": "Pro is active!",
+    "tr": "Pro aktif!",
+    "ctx": "screens_pro.dart:122"
+  },
+  {
+    "k": "23b3e599",
+    "en": "All units, field notes, practice rounds, badges and analytics are unlocked and ads are gone. Happy studying.",
+    "tr": "Tüm bölümler, saha notları, alıştırmalar, rozetler ve analizler açıldı, reklamlar kalktı. İyi çalışmalar.",
+    "ctx": "screens_pro.dart:124"
+  },
+  {
+    "k": "bab174b0",
+    "en": "For those who truly want to master the ECG",
+    "tr": "EKG’yi gerçekten öğrenmek isteyenler için",
+    "ctx": "screens_pro.dart:150"
+  },
+  {
+    "k": "15670953",
+    "en": "Purchase options could not be loaded right now. Check your connection and try again.",
+    "tr": "Satın alma seçenekleri şu an yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.",
+    "ctx": "screens_pro.dart:162"
+  },
+  {
+    "k": "213e90fa",
+    "en": "Try again",
+    "tr": "Tekrar dene",
+    "ctx": "screens_pro.dart:166"
+  },
+  {
+    "k": "37979225",
+    "en": "Restore purchases",
+    "tr": "Satın alımları geri yükle",
+    "ctx": "screens_pro.dart:212"
+  },
+  {
+    "k": "cf21785a",
+    "en": "Developer: unlock Pro (debug only)",
+    "tr": "Geliştirici: Pro’yu aç (yalnızca debug)",
+    "ctx": "screens_pro.dart:216"
+  },
+  {
+    "k": "f7c86026",
+    "en": "Terms of Use",
+    "tr": "Kullanım Koşulları",
+    "ctx": "screens_pro.dart:219"
+  },
+  {
+    "k": "2526541f",
+    "en": "Privacy Policy",
+    "tr": "Gizlilik Politikası",
+    "ctx": "screens_pro.dart:220"
+  },
+  {
+    "k": "03476b6c",
+    "en": "Subscriptions renew automatically unless canceled at least 24 hours before the end of the period. Manage or cancel them in your store account settings.",
+    "tr": "Abonelikler, dönem bitiminden en az 24 saat önce iptal edilmediği sürece otomatik yenilenir. Yönetmek ve iptal etmek için mağaza hesap ayarlarını kullan.",
+    "ctx": "screens_pro.dart:223"
+  },
+  {
+    "k": "3e5922ab",
+    "en": "Yearly",
+    "tr": "Yıllık",
+    "ctx": "screens_pro.dart:244"
+  },
+  {
+    "k": "1640a356",
+    "en": "Monthly",
+    "tr": "Aylık",
+    "ctx": "screens_pro.dart:245"
+  },
+  {
+    "k": "417cc4ce",
+    "en": "Weekly",
+    "tr": "Haftalık",
+    "ctx": "screens_pro.dart:246"
+  },
+  {
+    "k": "f32d5a0e",
+    "en": "Lifetime",
+    "tr": "Ömür boyu",
+    "ctx": "screens_pro.dart:247"
+  },
+  {
+    "k": "1b504ceb",
+    "en": "Renews yearly · about {0} {1} a month",
+    "tr": "Yılda bir yenilenir · ayda yaklaşık {0} {1}",
+    "ctx": "screens_pro.dart:262"
+  },
+  {
+    "k": "be9b5852",
+    "en": "Renews every month",
+    "tr": "Her ay yenilenir",
+    "ctx": "screens_pro.dart:265"
+  },
+  {
+    "k": "b6b93860",
+    "en": "Renews every week",
+    "tr": "Her hafta yenilenir",
+    "ctx": "screens_pro.dart:266"
+  },
+  {
+    "k": "c10e13ab",
+    "en": "One-time payment, no subscription",
+    "tr": "Tek seferlik ödeme, abonelik yok",
+    "ctx": "screens_pro.dart:267"
+  },
+  {
+    "k": "163f6f45",
+    "en": "SAVE {0}%",
+    "tr": "%{0} TASARRUF",
+    "ctx": "screens_pro.dart:297"
+  },
+  {
+    "k": "a4be650a",
+    "en": "BEST VALUE",
+    "tr": "EN AVANTAJLI",
+    "ctx": "screens_pro.dart:297"
+  },
+  {
+    "k": "ec48d271",
+    "en": "Badges",
+    "tr": "Rozetler",
+    "ctx": "screens_pro.dart:335"
+  },
+  {
+    "k": "dadc4d0c",
+    "en": "{0}/{1} earned",
+    "tr": "{0}/{1} kazanıldı",
+    "ctx": "screens_pro.dart:338"
+  },
+  {
+    "k": "3750bf40",
+    "en": "{0} badges are waiting for you in Pro. Tap to unlock.",
+    "tr": "Pro’da {0} rozetin seni bekliyor. Açmak için dokun.",
+    "ctx": "screens_pro.dart:352"
+  },
+  {
+    "k": "0422bc12",
+    "en": "The full badge collection unlocks with {0} Pro.",
+    "tr": "Tüm rozet koleksiyonu {0} Pro ile açılır.",
+    "ctx": "screens_pro.dart:354"
+  },
+  {
+    "k": "84005c13",
+    "en": "Pro badge",
+    "tr": "Pro rozeti",
+    "ctx": "screens_pro.dart:377"
+  },
+  {
+    "k": "9b273786",
+    "en": "Earned",
+    "tr": "Kazandın",
+    "ctx": "screens_pro.dart:413"
+  },
+  {
+    "k": "d5157fc7",
+    "en": "Not earned yet",
+    "tr": "Henüz kazanılmadı",
+    "ctx": "screens_pro.dart:413"
+  },
+  {
+    "k": "134dfcfb",
+    "en": "Your weak spots",
+    "tr": "Zayıf noktaların",
+    "ctx": "screens_pro.dart:443"
+  },
+  {
+    "k": "356a5341",
+    "en": "See which rhythms you miss and play a custom round on them.",
+    "tr": "Hangi ritimde hata yaptığını gör, o ritimlerden özel tur çöz.",
+    "ctx": "screens_pro.dart:445"
+  },
+  {
+    "k": "12c8d577",
+    "en": "Not enough data yet. As you finish a few lessons, the rhythms you struggle with most will show up here.",
+    "tr": "Henüz yeterli veri yok. Birkaç ders çözdükçe en çok zorlandığın ritimler burada görünür.",
+    "ctx": "screens_pro.dart:462"
+  },
+  {
+    "k": "9c0bc668",
+    "en": "WEAK SPOTS ROUND",
+    "tr": "ZAYIF NOKTALAR TURU",
+    "ctx": "screens_pro.dart:495"
+  },
+  {
+    "k": "8afd919d",
+    "en": "Heart Listener",
+    "tr": "Kalp Dinleyicisi",
+    "ctx": "screens_profile.dart:20"
+  },
+  {
+    "k": "f8d3c1bc",
+    "en": "Rhythm Apprentice",
+    "tr": "Ritim Çırağı",
+    "ctx": "screens_profile.dart:21"
+  },
+  {
+    "k": "59999f6e",
+    "en": "ECG Intern",
+    "tr": "EKG Stajyeri",
+    "ctx": "screens_profile.dart:22"
+  },
+  {
+    "k": "cc441bb9",
+    "en": "Monitor Hunter",
+    "tr": "Monitör Avcısı",
+    "ctx": "screens_profile.dart:23"
+  },
+  {
+    "k": "0ba7e861",
+    "en": "Rhythm Master",
+    "tr": "Ritim Ustası",
+    "ctx": "screens_profile.dart:24"
+  },
+  {
+    "k": "3dcc4db8",
+    "en": "Legendary Medic",
+    "tr": "Efsane Paramedik",
+    "ctx": "screens_profile.dart:25"
+  },
+  {
+    "k": "4155597d",
+    "en": "Level",
+    "tr": "Seviye",
+    "ctx": "screens_profile.dart:65"
+  },
+  {
+    "k": "96ab9e1c",
+    "en": "{0}/120 XP to the next level",
+    "tr": "{0}/120 XP ile sonraki seviye",
+    "ctx": "screens_profile.dart:72"
+  },
+  {
+    "k": "ee45df67",
+    "en": "Total XP",
+    "tr": "Toplam XP",
+    "ctx": "screens_profile.dart:77"
+  },
+  {
+    "k": "1d4cfe96",
+    "en": "Lessons",
+    "tr": "Ders",
+    "ctx": "screens_profile.dart:83"
+  },
+  {
+    "k": "226e5635",
+    "en": "Rhythms learned",
+    "tr": "Öğrenilen ritim",
+    "ctx": "screens_profile.dart:85"
+  },
+  {
+    "k": "d6ff347d",
+    "en": "60s record",
+    "tr": "60 sn rekoru",
+    "ctx": "screens_profile.dart:91"
+  },
+  {
+    "k": "7d45d4bf",
+    "en": "Streak freezes",
+    "tr": "Seri koruma",
+    "ctx": "screens_profile.dart:95"
+  },
+  {
+    "k": "6ac4b4f9",
+    "en": "Golden hearts",
+    "tr": "Altın kalp",
+    "ctx": "screens_profile.dart:97"
+  },
+  {
+    "k": "e61928a8",
+    "en": "The collection unlocks with Pro",
+    "tr": "Koleksiyon Pro ile açılır",
+    "ctx": "screens_profile.dart:112"
+  },
+  {
+    "k": "4b058728",
+    "en": "Settings",
+    "tr": "Ayarlar",
+    "ctx": "screens_profile.dart:120"
+  },
+  {
+    "k": "d40ba662",
+    "en": "Sound effects",
+    "tr": "Ses efektleri",
+    "ctx": "screens_profile.dart:135"
+  },
+  {
+    "k": "584a1d74",
+    "en": "Music",
+    "tr": "Müzik",
+    "ctx": "screens_profile.dart:137"
+  },
+  {
+    "k": "bba606c9",
+    "en": "Vibration",
+    "tr": "Titreşim",
+    "ctx": "screens_profile.dart:146"
+  },
+  {
+    "k": "672e9eff",
+    "en": "Daily reminder (7 PM)",
+    "tr": "Günlük hatırlatma (19:00)",
+    "ctx": "screens_profile.dart:147"
+  },
+  {
+    "k": "bd4fb32d",
+    "en": "DELETE MY PROGRESS AND LEADERBOARD ENTRY",
+    "tr": "İLERLEMEYİ VE SIRALAMA KAYDIMI SİL",
+    "ctx": "screens_profile.dart:157"
+  },
+  {
+    "k": "9404cdb8",
+    "en": "Delete everything?",
+    "tr": "Her şey silinsin mi?",
+    "ctx": "screens_profile.dart:178"
+  },
+  {
+    "k": "b82751cc",
+    "en": "Your XP, streak, finished lessons and leaderboard entry are deleted. There is no undo. Your Pro membership is not affected.",
+    "tr": "XP, seri, tamamlanan dersler ve sıralamadaki kaydın silinir. Geri dönüş yok. Pro üyeliğin etkilenmez.",
+    "ctx": "screens_profile.dart:181"
+  },
+  {
+    "k": "89e57617",
+    "en": "YES, DELETE",
+    "tr": "EVET, SİL",
+    "ctx": "screens_profile.dart:188"
+  },
+  {
+    "k": "6dc91243",
+    "en": "Your membership is active. Everything is unlocked, no ads.",
+    "tr": "Üyeliğin aktif. Tüm içerik açık, reklam yok.",
+    "ctx": "screens_profile.dart:297"
+  },
+  {
+    "k": "8817616a",
+    "en": "Field notes, all units, unlimited hearts and no ads.",
+    "tr": "Saha notları, tüm bölümler, sınırsız kalp ve reklamsız deneyim.",
+    "ctx": "screens_profile.dart:298"
+  },
+  {
+    "k": "3b057323",
+    "en": "No internet connection. Connect and try again.",
+    "tr": "İnternet bağlantısı yok. Bağlanıp tekrar dene.",
+    "ctx": "store.dart:86"
+  },
+  {
+    "k": "51d80611",
+    "en": "Purchases are not allowed on this device (Screen Time > Content Restrictions).",
+    "tr": "Bu cihazda satın alma izni kapalı (Ekran Süresi > İçerik Kısıtlamaları).",
+    "ctx": "store.dart:88"
+  },
+  {
+    "k": "6309fb47",
+    "en": "The payment is pending. Pro unlocks automatically once it is approved.",
+    "tr": "Ödeme onay bekliyor. Onaylanınca Pro otomatik açılır.",
+    "ctx": "store.dart:90"
+  },
+  {
+    "k": "3f4c626d",
+    "en": "You already own this. Tap \"Restore purchases\".",
+    "tr": "Bu ürün zaten satın alınmış. \"Satın alımları geri yükle\"ye dokun.",
+    "ctx": "store.dart:92"
+  },
+  {
+    "k": "191c74e2",
+    "en": "The App Store is not responding right now. Please try again shortly.",
+    "tr": "App Store şu an yanıt vermiyor. Biraz sonra tekrar dene.",
+    "ctx": "store.dart:94"
+  },
+  {
+    "k": "292e7482",
+    "en": "The purchase could not be completed. Please try again.",
+    "tr": "İşlem tamamlanamadı. Tekrar dene.",
+    "ctx": "store.dart:95"
+  },
+  {
+    "k": "c6d2f723",
+    "en": "No Pro membership was found to restore on this Apple ID.",
+    "tr": "Bu Apple hesabında geri yüklenecek bir Pro üyelik bulunamadı.",
+    "ctx": "store.dart:126"
+  },
+  {
+    "k": "7a029cf8",
+    "en": "II   25 mm/s",
+    "tr": "II   25 mm/sn",
+    "ctx": "strip.dart:99"
+  },
+  {
+    "k": "818d5c41",
+    "en": "A Bit of Everything",
+    "tr": "Her Şeyden Biraz",
+    "ctx": "practice round title"
+  },
+  {
+    "k": "e1b352a5",
+    "en": "10 mixed questions from every rhythm you have learned",
+    "tr": "Öğrendiğin tüm ritimlerden karışık 10 soru",
+    "ctx": "practice round description"
+  },
+  {
+    "k": "814f7c1f",
+    "en": "Cardiac Arrest Round",
+    "tr": "Kalp Durması Turu",
+    "ctx": "practice round title"
+  },
+  {
+    "k": "f1c04f27",
+    "en": "VF, VT, asystole, PEA and torsades",
+    "tr": "VF, VT, asistoli, PEA ve torsades",
+    "ctx": "practice round description"
+  },
+  {
+    "k": "f406e88e",
+    "en": "Fast Rhythms",
+    "tr": "Hızlı Ritimler",
+    "ctx": "practice round title"
+  },
+  {
+    "k": "76d3cf7e",
+    "en": "Tachycardias: which is which?",
+    "tr": "Taşikardiler: kim hangisi?",
+    "ctx": "practice round description"
+  },
+  {
+    "k": "f08bb42b",
+    "en": "Slow Rhythms & Blocks",
+    "tr": "Yavaş Ritimler ve Bloklar",
+    "ctx": "practice round title"
+  },
+  {
+    "k": "846b3bc9",
+    "en": "Bradycardia and AV blocks",
+    "tr": "Bradikardi ve AV bloklar",
+    "ctx": "practice round description"
+  },
+  {
+    "k": "0deafa0e",
+    "en": "The Irregulars",
+    "tr": "Düzensizler",
+    "ctx": "practice round title"
+  },
+  {
+    "k": "b2237f96",
+    "en": "AF, flutter, MAT, PAC and sinus arrhythmia",
+    "tr": "AF, flutter, MAT, PAC ve sinüs aritmisi",
+    "ctx": "practice round description"
+  },
+  {
+    "k": "b9e9b52f",
+    "en": "Wide QRS Hunt",
+    "tr": "Geniş QRS Avı",
+    "ctx": "practice round title"
+  },
+  {
+    "k": "6b5f6ebc",
+    "en": "PVC, VT, torsades, IVR and pacemaker",
+    "tr": "PVC, VT, torsades, IVR ve pacemaker",
+    "ctx": "practice round description"
+  },
+  {
+    "k": "e5982b78",
+    "en": "Shock or No Shock?",
+    "tr": "Şok mu, Değil mi?",
+    "ctx": "practice round title"
+  },
+  {
+    "k": "5bcfd1a6",
+    "en": "Fast decisions in a pulseless patient: spot the shockable rhythm",
+    "tr": "Nabızsız hastada hızlı karar: şoklanabilir ritmi tanı",
+    "ctx": "practice round description"
+  },
+  {
+    "k": "e9333d87",
+    "en": "First Beat",
+    "tr": "İlk Atış",
+    "ctx": "badge title"
+  },
+  {
+    "k": "1a9b7cdd",
+    "en": "Complete your first lesson.",
+    "tr": "İlk dersini tamamla.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "953e675a",
+    "en": "Warm-Up",
+    "tr": "Isınma Turu",
+    "ctx": "badge title"
+  },
+  {
+    "k": "a54c5604",
+    "en": "Study 3 days in a row.",
+    "tr": "3 gün üst üste çalış.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "77f588ca",
+    "en": "Flawless",
+    "tr": "Kusursuz",
+    "ctx": "badge title"
+  },
+  {
+    "k": "456718ca",
+    "en": "Finish a lesson without a single mistake.",
+    "tr": "Bir dersi hiç hata yapmadan bitir.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "74cd6166",
+    "en": "Weekly Rhythm",
+    "tr": "Haftalık Ritim",
+    "ctx": "badge title"
+  },
+  {
+    "k": "73577da0",
+    "en": "Study 7 days in a row.",
+    "tr": "7 gün üst üste çalış.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "3c647ed7",
+    "en": "Iron Heart",
+    "tr": "Demir Kalp",
+    "ctx": "badge title"
+  },
+  {
+    "k": "9abbfa86",
+    "en": "Study 30 days in a row.",
+    "tr": "30 gün üst üste çalış.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "eb326a3a",
+    "en": "Sharp Eye",
+    "tr": "Titiz Göz",
+    "ctx": "badge title"
+  },
+  {
+    "k": "b1f263fc",
+    "en": "Finish 10 lessons with 3 stars.",
+    "tr": "10 dersi 3 yıldızla bitir.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "f3b883fb",
+    "en": "Half a Thousand",
+    "tr": "Yarım Bin",
+    "ctx": "badge title"
+  },
+  {
+    "k": "800de989",
+    "en": "Earn 500 XP in total.",
+    "tr": "Toplam 500 XP topla.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "bd3fcc54",
+    "en": "Busy Bee",
+    "tr": "Çalışkan Arı",
+    "ctx": "badge title"
+  },
+  {
+    "k": "112143b0",
+    "en": "Earn 2000 XP in total.",
+    "tr": "Toplam 2000 XP topla.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "2f603d11",
+    "en": "Sinus Master",
+    "tr": "Sinüs Ustası",
+    "ctx": "badge title"
+  },
+  {
+    "k": "61a1b48c",
+    "en": "Pass the sinus quiz.",
+    "tr": "Sinüs sınavını geç.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "184f290e",
+    "en": "Atrial Hunter",
+    "tr": "Atriyal Avcı",
+    "ctx": "badge title"
+  },
+  {
+    "k": "abfcf861",
+    "en": "Pass the atrial quiz.",
+    "tr": "Atriyal sınavı geç.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "95d3ebe4",
+    "en": "Wide QRS Hunter",
+    "tr": "Geniş QRS Avcısı",
+    "ctx": "badge title"
+  },
+  {
+    "k": "6a7830ab",
+    "en": "Pass the ventricular quiz.",
+    "tr": "Ventriküler sınavı geç.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "fa06a9e8",
+    "en": "Arrest Hero",
+    "tr": "Kalp Durması Kahramanı",
+    "ctx": "badge title"
+  },
+  {
+    "k": "a59ede8e",
+    "en": "Pass the cardiac arrest quiz.",
+    "tr": "Kalp durması sınavını geç.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "8f808a56",
+    "en": "Block Sage",
+    "tr": "Blok Bilgesi",
+    "ctx": "badge title"
+  },
+  {
+    "k": "8fcc5bf3",
+    "en": "Pass the block quiz.",
+    "tr": "Blok sınavını geç.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "8cdf1863",
+    "en": "Full Atlas",
+    "tr": "Tam Atlas",
+    "ctx": "badge title"
+  },
+  {
+    "k": "7969ae5d",
+    "en": "Finish every rhythm lesson.",
+    "tr": "Tüm ritim derslerini bitir.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "4dd208de",
+    "en": "Pass the grand finale.",
+    "tr": "Büyük finali geç.",
+    "ctx": "badge description"
+  },
+  {
+    "k": "9f52cdf2",
+    "en": "Bronze League",
+    "tr": "Bronz Lig",
+    "ctx": "weekly league name"
+  },
+  {
+    "k": "e49ac145",
+    "en": "Silver League",
+    "tr": "Gümüş Lig",
+    "ctx": "weekly league name"
+  },
+  {
+    "k": "5c037f4c",
+    "en": "Gold League",
+    "tr": "Altın Lig",
+    "ctx": "weekly league name"
+  },
+  {
+    "k": "904d6690",
+    "en": "Diamond League",
+    "tr": "Elmas Lig",
+    "ctx": "weekly league name"
+  },
+  {
+    "k": "ce3cf401",
+    "en": "Used to show you more relevant ads in the free version; the app works the same if you decline.",
+    "tr": "Ücretsiz sürümde sana daha ilgili reklamlar göstermek için kullanılır; izin vermesen de uygulama aynen çalışır.",
+    "ctx": "iOS tracking permission prompt (NSUserTrackingUsageDescription)"
+  }
+]

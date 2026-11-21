@@ -1,0 +1,30 @@
+{
+  "name": "Rythmo: Lær EKG ved at spille",
+  "subtitle": "Lektioner og rytmetræning",
+  "keywords": "ecg,arytmi,hjerte,sygepleje,medicin,paramediciner,hlr,acls,quiz,hjertestop",
+  "promotional_text": "Lær at læse EKG-rytmer på den sjove måde: korte lektioner, combos, overraskelseskister, daglige opgaver og ugentlige ligaer.",
+  "description": "Lær EKG-rytmer gennem leg. Rythmo gør genkendelse af arytmi til sjov og effektiv læring: få minutter om dagen, ægte monitorstrimler og øjeblikkelig feedback, indtil du mestrer hver rytme på et øjeblik.\n\nSPIL DIG TIL EKG-MESTER\n• Korte lektioner, der først underviser, derefter tester dig\n• Combos: svar rigtigt i træk og multiplicer din XP\n• Overraskelseskister med bonus XP, streak-beskyttere og gyldne hjerter\n• Daglige opgaver og en daglig kiste at åbne\n• Ugentlige ligaer: stig fra Bronze til Diamant\n• 60-sekunders udfordring: navngiv så mange rytmer som muligt mod uret\n• Daglige streaks, niveauer, stjerner og badges\n• Pulsi, din hjerteformede coach, hepper på dig\n\nÆGTE STRIMLER, SKALA-KORREKTE\n• 23 rytmer tegnet live på et ægte EKG-gitter ved 25 mm/s\n• Sinusrytmer, atrieflimmer og atrieflagren, SVT, PVC'er, ventrikulær takykardi, torsades, VF, asystoli, PEA, AV-blokke og pacemakerytmer\n• 5-trins rytmeanalyse: frekvens, regularitet, P-tak, PR-interval, QRS-kompleks\n• Rytmeatlas: hver rytme med sin live strimmel, nøglefunktioner og tips. Saml dem alle\n\nTIL STUDERENDE OG PROFESSIONELLE\nPerfekt til sygepleje- og medicinstuderende, paramedicinere og ambulancebehandlere, og enhver, der forbereder sig til avanceret genoplivning (ACLS) eller akut pleje. Indholdet er baseret på nuværende internationale genoplivnings- og EKG-retningslinjer, og hvert rytmekort angiver sine kilder.\n\nRYTHMO PRO\nLås op for alle enheder og den store finale, \"hvad gør du i praksis?\" noter og casespørgsmål (medicin, stød, pacing), ubegrænsede hjerter, alle øvelsesrunder, analyse af svage punkter, den fulde badge-samling og ingen annoncer.\n\nBetalingen trækkes fra din Apple-konto ved købsbekræftelse. Abonnementer fornyes automatisk, medmindre de opsiges mindst 24 timer før udgangen af den nuværende periode. Administrer eller opsig når som helst i dine App Store-kontoindstillinger.\nFortrolighedspolitik: https://grkmcomert.github.io/rythmo/privacy.html\nBrugsbetingelser: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\n\nRythmo er kun til uddannelsesformål. Hos rigtige patienter følger beslutninger og behandling nuværende ACLS og nationale retningslinjer samt den ansvarlige læge.",
+  "release_notes": "Appen åbner på dit enhedssprog, og du kan skifte når som helst under Profil > Sprog. Plus nye måder at spille på: combos, overraskelseskister, daglige opgaver, ugentlige ligaer, en 60-sekunders udfordring og Atlas-samlingen. Lektionerne er nu lettere og mere visuelle: mindre matematik, flere strimler.",
+  "captions": [
+    [
+      "Lær EKG gennem leg",
+      "Sjove lektioner, kun 5 minutter om dagen"
+    ],
+    [
+      "Ægte monitorstrimler",
+      "23 rytmer tegnet live, skala-korrekt"
+    ],
+    [
+      "Lær det, og bestå quizzen",
+      "Hver lektion lærer dig først, derefter tester"
+    ],
+    [
+      "Optjen XP, saml stjerner",
+      "Hold din streak i live, lås op for badges"
+    ],
+    [
+      "Stig på ranglisten",
+      "Ugentlig dyst mod andre studerende"
+    ]
+  ]
+}

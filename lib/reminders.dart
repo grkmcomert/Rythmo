@@ -29,9 +29,20 @@ class Reminders {
         (t('Kalbin dilini unutma 💬', 'Keep speaking the heart’s language 💬'), t('Kısa bir tekrar bilgiyi kalıcı yapar.', 'A short review makes it stick.')),
       ];
 
-  static (String, String) get _streakMessage => (
-        t('Serin tehlikede 🔥', 'Your streak is at risk 🔥'),
-        t('Bugün henüz çalışmadın. Tek bir ders serini kurtarır.', 'You haven’t studied today. One lesson saves your streak.'),
+  static (String, String) get _streakMessage {
+    final s = Progress.i.shownStreak;
+    return (
+      t('{0} günlük serin tehlikede 🔥', 'Your {0}-day streak is at risk 🔥', [s]),
+      Progress.i.freezes > 0
+          ? t('Seri koruman var ama harcama! Tek bir ders serini kurtarır.', 'You have a streak freeze, but save it! One lesson keeps your streak alive.')
+          : t('Bugün henüz çalışmadın. Tek bir ders serini kurtarır.', 'You haven’t studied today. One lesson saves your streak.'),
+    );
+  }
+
+  /// Günlük görevler bitmediyse akşam hatırlatmasına eklenen kanca.
+  static (String, String) get _questMessage => (
+        t('Günlük sandığın kapalı 🎁', 'Your daily chest is still locked 🎁'),
+        t('3 görevi bitir, sandıktaki ödülü kap.', 'Finish the 3 quests and grab the reward inside.'),
       );
 
   static bool get enabled => Progress.i.reminders;
@@ -92,9 +103,9 @@ class Reminders {
       final studiedToday = pr.lastDay == pr.today;
       final now = tz.TZDateTime.now(tz.local);
       final msgs = _messages;
-      const details = NotificationDetails(
-        android: AndroidNotificationDetails('daily', 'Günlük hatırlatma', channelDescription: 'Rythmo daily reminder', importance: Importance.defaultImportance),
-        iOS: DarwinNotificationDetails(),
+      final details = NotificationDetails(
+        android: AndroidNotificationDetails('daily', t('Günlük hatırlatma', 'Daily reminder'), channelDescription: t('Günlük çalışma hatırlatması', 'Daily study reminder'), importance: Importance.defaultImportance),
+        iOS: const DarwinNotificationDetails(),
       );
       for (var d = 0; d < _days; d++) {
         final at = tz.TZDateTime(tz.local, now.year, now.month, now.day + d, _hour);
@@ -103,7 +114,8 @@ class Reminders {
         // "Serin tehlikede" yalnızca kesin doğruysa: bugün (henüz çalışılmadı) ya da
         // bugün çalışıldıysa yarın. Bugün çalışılmazsa seri yarına zaten bozulur.
         final streakAtRisk = pr.shownStreak > 0 && ((d == 0 && !studiedToday) || (d == 1 && studiedToday));
-        final m = streakAtRisk ? _streakMessage : msgs[(at.day + d) % msgs.length];
+        // Seri yoksa birkaç günde bir günlük sandık kancası.
+        final m = streakAtRisk ? _streakMessage : ((at.day + d) % 3 == 0 ? _questMessage : msgs[(at.day + d) % msgs.length]);
         await _plugin.zonedSchedule(
           id: _baseId + d,
           scheduledDate: at,

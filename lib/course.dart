@@ -113,8 +113,20 @@ bool isUnlocked(Lesson l) {
   return i <= 0 || Progress.i.isDone(kAllLessons[i - 1].id);
 }
 
-/// İlk [kFreeUnits] bölüm ücretsiz, geri kalanı Rythmo Pro.
-const kFreeUnits = 3;
+/// İlk [kFreeUnits] bölüm (Temeller + Sinüs Ritimleri) ücretsiz, geri kalanı Rythmo Pro.
+const kFreeUnits = 2;
+
+/// Pro ipuçları (PRO etiketi, kilit, paywall metinleri) ücretsiz bölümler bitene kadar kullanıcıya gösterilmez.
+/// Pro üyede zaten hiçbir ipucu çıkmaz.
+bool get proHintsVisible {
+  if (Progress.i.pro) return false;
+  for (var i = 0; i < kFreeUnits && i < kUnits.length; i++) {
+    for (final l in kUnits[i].lessons) {
+      if (!Progress.i.isDone(l.id)) return false;
+    }
+  }
+  return true;
+}
 
 bool isProLocked(Lesson l) => !Progress.i.pro && kUnits.indexOf(unitOf(l)) >= kFreeUnits;
 
@@ -237,7 +249,7 @@ class QuizBuilder {
     return Question(
       kind: QKind.stripPick,
       tag: r.id,
-      prompt: t('Hangi şerit ${r.name} ritmine ait?', 'Which strip belongs to ${r.name}?'),
+      prompt: t('Hangi şerit {0} ritmine ait?', 'Which strip belongs to {0}?', [r.name]),
       options: List.generate(opts.length, (i) => String.fromCharCode(65 + i)),
       answer: opts.indexOf(r),
       pickIds: opts.map((x) => x.id).toList(),
@@ -409,18 +421,18 @@ List<TeachPage> conceptPages(String id) {
     case 'c_kagit':
       return [
         TeachPage(
-          t('EKG kağıdı bir ızgaradır', 'The ECG paper is a grid'),
+          t('EKG kağıdı bir harita', 'The ECG paper is a map'),
           [
-            t('Yatay eksen zamanı, dikey eksen elektrik gücünü (voltajı) gösterir.', 'The horizontal axis shows time, the vertical axis shows electrical strength (voltage).'),
-            t('Kağıt küçük karelere bölünmüştür. 5 küçük kare 1 büyük kare yapar.', 'The paper is divided into small squares. 5 small squares make 1 large square.'),
-            t('Standart kağıt hızı 25 mm/sn’dir.', 'The standard paper speed is 25 mm/s.'),
+            t('Soldan sağa zaman akar, aşağıdan yukarı elektrik gücü (voltaj) çıkar. Kalbin çizdiği yol bu haritada ilerler.', 'Time runs from left to right, electrical strength (voltage) goes up and down. The heart draws its path across this map.'),
+            t('Küçük kareler 5\'erli gruplanır. Kalın çizgili kareye büyük kare denir: 5 küçük = 1 büyük.', 'Small squares come in groups of 5. A square with thick edges is a large square: 5 small = 1 large.'),
+            t('Kağıt standart olarak 25 mm/sn hızla akar. Bunu ezberlemene gerek yok, karelerin süresi bir sonraki sayfada hazır.', 'The paper normally runs at 25 mm/s. No need to memorize it, the time of each square is ready on the next page.'),
           ],
           visual: TeachVisual.paper,
         ),
         TeachPage(
           t('Karelerin süresi', 'How long each square lasts'),
           [
-            t('Bu süreleri ezberle, tüm hız hesapları buna dayanır.', 'Memorize these times, every rate calculation is built on them.'),
+            t('Aşağıdaki dört satırı bir kez oku. Sonrası bir oyun gibi akıp gidiyor.', 'Read these four lines once. After that it all flows like a game.'),
           ],
           rows: [
             t('1 küçük kare|0,04 sn', '1 small square|0.04 s'),
@@ -430,11 +442,10 @@ List<TeachPage> conceptPages(String id) {
           ],
         ),
         TeachPage(
-          t('Kalp hızı nasıl hesaplanır?', 'How do you calculate heart rate?'),
+          t('Kalp hızı: şarkıyı öğren', 'Heart rate: learn the song'),
           [
-            t('Düzenli ritim: iki ardışık R dalgası arasındaki büyük kare sayısını say ve 300’ü buna böl.', 'Regular rhythm: count the large squares between two consecutive R waves and divide 300 by that number.'),
-            t('Örnek: R-R arası 4 büyük kare ise hız 300 ÷ 4 = 75/dk. Aşağıdaki şeritte kendin say.', 'Example: if R-R is 4 large squares, the rate is 300 ÷ 4 = 75 bpm. Count them yourself on the strip below.'),
-            t('Düzensiz ritim: 6 saniyelik şeritteki QRS sayısını 10 ile çarp. Örnek: 8 QRS × 10 = 80/dk.', 'Irregular rhythm: multiply the number of QRS complexes in a 6-second strip by 10. Example: 8 QRS × 10 = 80 bpm.'),
+            t('İki R dalgası arasında kaç büyük kare var? Say ve şu sırayı oku: 300, 150, 100, 75, 60, 50. Bölme yok, sadece şarkı!', 'How many large squares between two R waves? Count them and read off the song: 300, 150, 100, 75, 60, 50. No dividing, just a song!'),
+            t('Düzensiz ritimde daha da kolay: 6 saniyelik şeritte kaç QRS var? Say, sonuna sıfır ekle. 8 QRS → 80/dk.', 'Irregular rhythm is even easier: count the QRS complexes in a 6-second strip and add a zero. 8 QRS → 80 bpm.'),
           ],
           visual: TeachVisual.regular,
           rows: [
@@ -557,7 +568,21 @@ Question _tq(String prompt, String right, List<String> wrong, String explain, {S
   );
 }
 
-/// Yalnızca öğretim sayfalarında anlatılan bilgiler sorulur.
+/// Şerit seçtiren soru: sayı yok, göz var.
+Question _pick(String prompt, String rightId, List<String> wrongIds, String explain) {
+  final ids = <String>[rightId, ...wrongIds]..shuffle(_r);
+  return Question(
+    kind: QKind.stripPick,
+    prompt: prompt,
+    options: List.generate(ids.length, (i) => String.fromCharCode(65 + i)),
+    answer: ids.indexOf(rightId),
+    pickIds: ids,
+    pickSeeds: [for (var i = 0; i < ids.length; i++) _r.nextInt(900) + 1],
+    explain: explain,
+  );
+}
+
+/// Yalnızca öğretim sayfalarında anlatılan bilgiler sorulur. Hesap azdır, şerite bakmak çoktur.
 List<Question> conceptQuestions(String id) {
   switch (id) {
     case 'c_kagit':
@@ -566,20 +591,18 @@ List<Question> conceptQuestions(String id) {
             [t('0,20 sn', '0.20 s'), t('0,10 sn', '0.10 s'), t('1 sn', '1 s')], t('Standart hızda 1 küçük kare 0,04 saniyedir.', 'At the standard speed, 1 small square is 0.04 seconds.')),
         _tq(t('1 büyük kare (5 küçük kare) kaç saniyedir?', 'How many seconds is 1 large square (5 small squares)?'), t('0,20 sn', '0.20 s'),
             [t('0,04 sn', '0.04 s'), t('0,40 sn', '0.40 s'), t('1 sn', '1 s')], t('5 × 0,04 = 0,20 sn. 5 büyük kare tam 1 saniye eder.', '5 × 0.04 = 0.20 s. 5 large squares make exactly 1 second.')),
-        _tq(t('Standart EKG kağıt hızı nedir?', 'What is the standard ECG paper speed?'), t('25 mm/sn', '25 mm/s'),
-            [t('10 mm/sn', '10 mm/s'), t('50 mm/sn', '50 mm/s'), t('100 mm/sn', '100 mm/s')], t('Standart hız 25 mm/sn’dir.', 'The standard speed is 25 mm/s.')),
-        _tq(t('İki ardışık R dalgası arası 3 büyük kare. Düzenli ritimde hız yaklaşık kaçtır?', 'Two consecutive R waves are 3 large squares apart. In a regular rhythm, about what is the rate?'), t('100/dk', '100 bpm'),
-            [t('60/dk', '60 bpm'), t('75/dk', '75 bpm'), t('150/dk', '150 bpm')], t('300 ÷ 3 = 100.', '300 ÷ 3 = 100.')),
-        _tq(t('R-R aralığı 2 büyük kare ise kalp hızı yaklaşık kaçtır?', 'If the R-R interval is 2 large squares, about what is the heart rate?'), t('150/dk', '150 bpm'),
-            [t('75/dk', '75 bpm'), t('100/dk', '100 bpm'), t('300/dk', '300 bpm')], t('300 ÷ 2 = 150.', '300 ÷ 2 = 150.')),
-        _tq(t('Düzensiz bir ritimde 6 saniyelik şeritte 9 QRS var. Kalp hızı yaklaşık kaçtır?', 'In an irregular rhythm there are 9 QRS complexes in a 6-second strip. About what is the heart rate?'), t('90/dk', '90 bpm'),
-            [t('54/dk', '54 bpm'), t('60/dk', '60 bpm'), t('150/dk', '150 bpm')], t('Düzensiz ritimde 6 saniyedeki QRS sayısı × 10: 9 × 10 = 90.', 'In an irregular rhythm: QRS count in 6 seconds × 10 = 9 × 10 = 90.')),
         _tq(t('Bu şeritte iki ardışık R dalgası arası yaklaşık kaç büyük kare?', 'About how many large squares are between two consecutive R waves on this strip?'), '4',
             ['2', '6', '8'], t('Izgaradaki kalın çizgili büyük kareleri say: R-R aralığı 4 büyük kare.', 'Count the large squares (thick lines): the R-R interval is 4 large squares.'),
             strip: 'nsr', seed: 5),
-        _tq(t('Aynı şeritte kalp hızı yaklaşık kaçtır?', 'On the same strip, about what is the heart rate?'), t('75/dk', '75 bpm'),
-            [t('40/dk', '40 bpm'), t('110/dk', '110 bpm'), t('160/dk', '160 bpm')], t('R-R = 4 büyük kare, 300 ÷ 4 = 75/dk.', 'R-R = 4 large squares, 300 ÷ 4 = 75 bpm.'),
+        _tq(t('Şarkıyı hatırla: R-R arası 4 büyük kare. Kalp hızı?', 'Remember the song: R-R is 4 large squares. Heart rate?'), t('75/dk', '75 bpm'),
+            [t('40/dk', '40 bpm'), t('110/dk', '110 bpm'), t('160/dk', '160 bpm')], t('300, 150, 100, 75: dördüncü sayı 75.', '300, 150, 100, 75: the fourth number is 75.'),
             strip: 'nsr', seed: 5),
+        _tq(t('İki ardışık R dalgası arası 3 büyük kare. Düzenli ritimde hız yaklaşık kaçtır?', 'Two consecutive R waves are 3 large squares apart. In a regular rhythm, about what is the rate?'), t('100/dk', '100 bpm'),
+            [t('60/dk', '60 bpm'), t('75/dk', '75 bpm'), t('150/dk', '150 bpm')], t('300, 150, 100: üçüncü sayı 100.', '300, 150, 100: the third number is 100.')),
+        _tq(t('R-R aralığı 2 büyük kare ise kalp hızı yaklaşık kaçtır?', 'If the R-R interval is 2 large squares, about what is the heart rate?'), t('150/dk', '150 bpm'),
+            [t('75/dk', '75 bpm'), t('100/dk', '100 bpm'), t('300/dk', '300 bpm')], t('300, 150: ikinci sayı 150.', '300, 150: the second number is 150.')),
+        _tq(t('Düzensiz bir ritimde 6 saniyelik şeritte 9 QRS var. Sonuna sıfır ekle: kalp hızı yaklaşık kaçtır?', 'In an irregular rhythm there are 9 QRS complexes in a 6-second strip. Add a zero: about what is the heart rate?'), t('90/dk', '90 bpm'),
+            [t('54/dk', '54 bpm'), t('60/dk', '60 bpm'), t('150/dk', '150 bpm')], t('Düzensiz ritimde 6 saniyedeki QRS sayısının sonuna sıfır eklenir: 9 → 90.', 'In an irregular rhythm, add a zero to the QRS count in 6 seconds: 9 → 90.')),
       ];
     case 'c_dalga':
       return [
@@ -595,47 +618,34 @@ List<Question> conceptQuestions(String id) {
         _tq(t('Normal PR aralığı nedir?', 'What is the normal PR interval?'), t('0,12-0,20 sn (3-5 küçük kare)', '0.12-0.20 s (3-5 small squares)'),
             [t('0,04-0,08 sn', '0.04-0.08 s'), t('0,20-0,40 sn', '0.20-0.40 s'), t('0,40-0,60 sn', '0.40-0.60 s')],
             t('PR normalde 3-5 küçük karedir: 0,12-0,20 sn.', 'The PR is normally 3-5 small squares: 0.12-0.20 s.')),
-        _tq(t('Normal (dar) QRS süresi nedir?', 'What is the normal (narrow) QRS duration?'), t('0,12 sn’den kısa', 'Shorter than 0.12 s'),
-            [t('0,20 sn’den uzun', 'Longer than 0.20 s'), t('0,40 sn', '0.40 s'), t('0,04 sn’den kısa', 'Shorter than 0.04 s')],
-            t('0,12 sn ve üstü geniş QRS demektir.', '0.12 s or more means a wide QRS.')),
+        _tq(t('Bu şeritte QRS nasıl?', 'How is the QRS on this strip?'), t('Dar (0,12 sn’den kısa)', 'Narrow (shorter than 0.12 s)'),
+            [t('Geniş (0,12 sn ve üstü)', 'Wide (0.12 s or more)')], t('QRS ince ve sivri: dar. Normal iletim yolundan geliyor.', 'The QRS is thin and sharp: narrow. It travels the normal pathway.'),
+            strip: 'nsr', seed: 7),
+        _tq(t('Bu şeritte QRS nasıl?', 'How is the QRS on this strip?'), t('Geniş (0,12 sn ve üstü)', 'Wide (0.12 s or more)'),
+            [t('Dar (0,12 sn’den kısa)', 'Narrow (shorter than 0.12 s)')], t('QRS kalın ve geniş: ventriküler köken ya da iletim bozukluğu düşündürür.', 'The QRS is thick and wide: it suggests a ventricular origin or a conduction problem.'),
+            strip: 'vt', seed: 7),
         _tq(t('QRS içindeki ilk pozitif (yukarı) sapma hangisidir?', 'Which is the first positive (upward) deflection in the QRS?'), t('R dalgası', 'R wave'),
             [t('Q dalgası', 'Q wave'), t('S dalgası', 'S wave'), t('P dalgası', 'P wave')],
             t('Q: ilk negatif sapma. R: ilk pozitif sapma. S: R’dan sonraki negatif sapma.', 'Q: first negative deflection. R: first positive deflection. S: negative deflection after the R.')),
-        _tq(t('R dalgasından sonraki negatif sapma hangisidir?', 'Which is the negative deflection after the R wave?'), t('S dalgası', 'S wave'),
-            [t('Q dalgası', 'Q wave'), t('T dalgası', 'T wave'), t('P dalgası', 'P wave')],
-            t('S dalgası R’dan sonra gelen aşağı yönlü sapmadır.', 'The S wave is the downward deflection after the R.')),
-        _tq(t('PR aralığı hangi iki nokta arasında ölçülür?', 'Between which two points is the PR interval measured?'), t('P başlangıcı ile QRS başlangıcı', 'Start of the P wave and start of the QRS'),
-            [t('P başlangıcı ile T sonu', 'Start of the P wave and end of the T wave'), t('R tepesi ile T tepesi', 'Peak of the R and peak of the T'), t('QRS sonu ile T başlangıcı', 'End of the QRS and start of the T')],
-            t('PR: P dalgasının başlangıcından QRS’in başlangıcına.', 'PR: from the start of the P wave to the start of the QRS.')),
         _tq(t('Kalbin normal pacemaker’ı hangisidir?', 'What is the heart’s normal pacemaker?'), t('SA nod', 'SA node'),
             [t('AV nod', 'AV node'), t('Purkinje lifleri', 'Purkinje fibers'), t('His demeti', 'Bundle of His')],
             t('Uyarı normalde SA nodda doğar ve 60-100/dk hızında ateşler.', 'The impulse is normally born in the SA node, which fires at 60-100 bpm.')),
         _tq(t('SA nod susarsa AV nod / kavşak kaçış ritmi yaklaşık hangi hızda çalışır?', 'If the SA node goes silent, at about what rate does an AV node / junctional escape rhythm fire?'), t('40-60/dk', '40-60 bpm'),
             [t('60-100/dk', '60-100 bpm'), t('20-40/dk', '20-40 bpm'), t('150-250/dk', '150-250 bpm')],
             t('Aşağı indikçe hız düşer: SA nod 60-100, kavşak 40-60, ventriküller 20-40.', 'The lower the pacemaker, the slower: SA node 60-100, junction 40-60, ventricles 20-40.')),
-        _tq(t('QT aralığı hangi iki nokta arasında ölçülür?', 'Between which two points is the QT interval measured?'), t('QRS başlangıcı ile T sonu', 'Start of the QRS and end of the T wave'),
-            [t('P başlangıcı ile QRS başlangıcı', 'Start of the P wave and start of the QRS'), t('R tepesi ile sonraki R tepesi', 'One R peak and the next'), t('T sonu ile sonraki P başlangıcı', 'End of the T wave and start of the next P')],
-            t('QT: QRS’in başlangıcından T dalgasının sonuna. Uzun QT torsades riskini artırır.', 'QT: from the start of the QRS to the end of the T wave. A long QT raises the risk of torsades.')),
       ];
     case 'c_okuma':
       return [
         _tq(t('5 adımlı ritim okumada doğru sıra hangisidir?', 'What is the correct order in 5-step rhythm reading?'), t('Hız, düzen, P, PR, QRS', 'Rate, regularity, P, PR, QRS'),
             [t('QRS, PR, P, düzen, hız', 'QRS, PR, P, regularity, rate'), t('P, QRS, hız, düzen, PR', 'P, QRS, rate, regularity, PR'), t('Düzen, PR, QRS, hız, P', 'Regularity, PR, QRS, rate, P')],
             t('Sıra: hız, düzen, P dalgası, PR aralığı, QRS genişliği.', 'The order: rate, regularity, P wave, PR interval, QRS width.')),
-        _tq(t('Kalp hızı 45/dk. Bu hıza ne ad verilir?', 'The heart rate is 45 bpm. What is this called?'), t('Bradikardi', 'Bradycardia'),
-            [t('Taşikardi', 'Tachycardia'), t('Normal hız', 'Normal rate'), t('Fibrilasyon', 'Fibrillation')],
-            t('60’ın altı bradikardidir.', 'Below 60 is bradycardia.')),
+        _pick(t('Hangi şerit bradikardiyi (yavaş kalbi) gösteriyor?', 'Which strip shows bradycardia (a slow heart)?'), 'sinBrady', ['nsr', 'sinTachy'],
+            t('Bradikardide R dalgaları birbirinden uzak: hız 60’ın altında.', 'In bradycardia the R waves are far apart: the rate is below 60.')),
         _tq(t('Kalp hızı 130/dk. Bu hıza ne ad verilir?', 'The heart rate is 130 bpm. What is this called?'), t('Taşikardi', 'Tachycardia'),
             [t('Bradikardi', 'Bradycardia'), t('Normal hız', 'Normal rate'), t('Asistoli', 'Asystole')],
             t('100’ün üstü taşikardidir.', 'Above 100 is tachycardia.')),
-        _tq(t('Bu şeritte R-R aralıkları nasıl?', 'How are the R-R intervals on this strip?'), t('Düzenli', 'Regular'),
-            [t('Düzensiz düzensiz', 'Irregularly irregular'), t('Giderek uzuyor', 'Getting longer and longer'), t('Gruplar halinde', 'In groups')],
-            t('R-R aralıkları eşit, yani ritim düzenli.', 'The R-R intervals are equal, so the rhythm is regular.'),
-            strip: 'nsr', seed: 8),
-        _tq(t('Bu şeritte R-R aralıkları nasıl?', 'How are the R-R intervals on this strip?'), t('Düzensiz düzensiz', 'Irregularly irregular'),
-            [t('Düzenli', 'Regular'), t('Gruplar halinde', 'In groups'), t('Giderek kısalıyor', 'Getting shorter and shorter')],
-            t('Aralıklar tamamen rastgele, hiçbir örüntü yok.', 'The intervals are completely random, with no pattern at all.'),
-            strip: 'af', seed: 4),
+        _pick(t('Hangi şerit düzensiz düzensiz (R-R aralıkları rastgele)?', 'Which strip is irregularly irregular (random R-R intervals)?'), 'af', ['nsr', 'sinTachy'],
+            t('Aralıklar tamamen rastgele, hiçbir örüntü yok. Diğer şeritlerde R dalgaları düzenli.', 'The intervals are completely random, with no pattern. In the other strips the R waves are regular.')),
         _tq(t('QRS süresi 0,16 sn. Bu QRS için ne söylersin?', 'The QRS duration is 0.16 s. What do you say about this QRS?'), t('Geniş', 'Wide'),
             [t('Dar', 'Narrow'), t('Normal', 'Normal'), t('Ölçülemez', 'Cannot be measured')],
             t('0,12 sn ve üstü QRS geniştir.', 'A QRS of 0.12 s or more is wide.')),

@@ -39,7 +39,8 @@ void main() {
     await tester.tap(find.text('4'));
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Bir kalp daha?'), findsOneWidget);
-    expect(find.text('SINIRSIZ KALP İÇİN PRO'), findsOneWidget);
+    // Ücretsiz bölümler bitene kadar Pro belli edilmez.
+    expect(find.text('SINIRSIZ KALP İÇİN PRO'), findsNothing);
     await tester.tap(find.text('VAZGEÇ'));
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Bir kalp daha?'), findsNothing);

@@ -5,11 +5,16 @@ import 'strip.dart';
 import 'synth.dart';
 import 'theme.dart';
 
-void _text(Canvas c, String s, Offset at, {Color color = Colors.white, double size = 11.5, bool center = true, int weight = 800}) {
-  final tp = TextPainter(
-    text: TextSpan(text: s, style: ts(size, weight, color, 1)),
-    textDirection: TextDirection.ltr,
-  )..layout();
+/// Tuvale etiket yazar. Yön dile göre (Arapçada sağdan sola); [maxWidth] verilirse sığmayan metin küçültülür.
+void _text(Canvas c, String s, Offset at, {Color color = Colors.white, double size = 11.5, bool center = true, int weight = 800, double? maxWidth}) {
+  TextPainter make(double sz) => TextPainter(
+        text: TextSpan(text: s, style: ts(sz, weight, color, 1)),
+        textDirection: Lang.i.rtl ? TextDirection.rtl : TextDirection.ltr,
+      )..layout();
+  var tp = make(size);
+  if (maxWidth != null && maxWidth > 0 && tp.width > maxWidth) {
+    tp = make((size * maxWidth / tp.width).clamp(8.0, size).toDouble());
+  }
   c.drawText(tp, center ? Offset(at.dx - tp.width / 2, at.dy - tp.height / 2) : at);
 }
 
@@ -72,7 +77,7 @@ class _PaperPainter extends CustomPainter {
     // 1 küçük kare
     final sx = box * 1.0, sy = box * 0.6;
     canvas.drawRect(Rect.fromLTWH(sx, sy, small, small), Paint()..color = C.sun);
-    _text(canvas, t('1 küçük kare = 0,04 sn', '1 small square = 0.04 s'), Offset(sx + small + 8, sy + small / 2), color: C.sun, center: false, size: 12);
+    _text(canvas, t('1 küçük kare = 0,04 sn', '1 small square = 0.04 s'), Offset(sx + small + 8, sy + small / 2), color: C.sun, center: false, size: 12, maxWidth: size.width - sx - small - 14);
     // 1 büyük kare
     final bx = box * 3.0, by = box * 1.6;
     canvas.drawRect(
@@ -82,8 +87,9 @@ class _PaperPainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 3);
     canvas.drawRect(Rect.fromLTWH(bx, by, box, box), Paint()..color = const Color(0x2239FFA0));
-    _text(canvas, t('1 büyük kare', '1 large square'), Offset(bx + box + 8, by + box * .35), color: C.mint, center: false, size: 12);
-    _text(canvas, t('= 5 küçük = 0,20 sn', '= 5 small = 0.20 s'), Offset(bx + box + 8, by + box * .7), color: C.mint, center: false, size: 12);
+    final room = size.width - bx - box - 14;
+    _text(canvas, t('1 büyük kare', '1 large square'), Offset(bx + box + 8, by + box * .35), color: C.mint, center: false, size: 12, maxWidth: room);
+    _text(canvas, t('= 5 küçük = 0,20 sn', '= 5 small = 0.20 s'), Offset(bx + box + 8, by + box * .7), color: C.mint, center: false, size: 12, maxWidth: room);
     // 5 büyük kare = 1 sn
     final ly = size.height - box * .55;
     final x0 = box * 1.0, x1 = box * 6.0;
@@ -94,7 +100,7 @@ class _PaperPainter extends CustomPainter {
     canvas.drawLine(Offset(x0, ly), Offset(x1, ly), line);
     canvas.drawLine(Offset(x0, ly - 6), Offset(x0, ly + 6), line);
     canvas.drawLine(Offset(x1, ly - 6), Offset(x1, ly + 6), line);
-    _text(canvas, t('5 büyük kare = 1 saniye', '5 large squares = 1 second'), Offset((x0 + x1) / 2, ly - 14), size: 12);
+    _text(canvas, t('5 büyük kare = 1 saniye', '5 large squares = 1 second'), Offset((x0 + x1) / 2, ly - 14), size: 12, maxWidth: (x1 - x0) + box * 1.8);
   }
 
   @override

@@ -56,8 +56,6 @@
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>
-		<string>UIInterfaceOrientationLandscapeLeft</string>
-		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
@@ -69,7 +67,7 @@
 	<key>GADApplicationIdentifier</key>
 	<string>ca-app-pub-7480771330660307~9740016301</string>
 	<key>NSUserTrackingUsageDescription</key>
-	<string>Ücretsiz sürümde sana daha ilgili reklamlar göstermek için kullanılır; izin vermesen de uygulama aynen çalışır. / Used to show you more relevant ads in the free version; the app works the same if you decline.</string>
+	<string>Used to show you more relevant ads in the free version; the app works the same if you decline.</string>
 	<key>SKAdNetworkItems</key>
 	<array>
 		<dict>
@@ -83,6 +81,20 @@
 	<array>
 		<string>en</string>
 		<string>tr</string>
+		<string>ar</string>
+		<string>de</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>id</string>
+		<string>it</string>
+		<string>ja</string>
+		<string>ko</string>
+		<string>nl</string>
+		<string>pl</string>
+		<string>pt-BR</string>
+		<string>ru</string>
+		<string>sv</string>
+		<string>zh-Hans</string>
 	</array>
 </dict>
 </plist>

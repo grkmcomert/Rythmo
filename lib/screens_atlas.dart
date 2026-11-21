@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'audio.dart';
 import 'config.dart';
+import 'course.dart';
 import 'l10n.dart';
 import 'mascot.dart';
 import 'rhythms.dart';
@@ -14,9 +15,18 @@ Color dangerColor(Danger d) => d == Danger.safe ? C.mint : (d == Danger.watch ? 
 Color dangerDark(Danger d) => d == Danger.safe ? C.mintDark : (d == Danger.watch ? C.sunDark : C.heartDark);
 String dangerLabel(Danger d) => d == Danger.safe ? t('Genelde zararsız', 'Usually harmless') : (d == Danger.watch ? t('Dikkat gerekir', 'Needs attention') : t('Kritik', 'Critical'));
 
+/// Kesinlikle zararsız olanlar (normal sinüs ritmi, solunumla değişen sinüs aritmisi) "genelde" denmeden "Zararsız" yazılır;
+/// emin olmadığımız ritimler (PAC, 1. derece AV blok) "Genelde zararsız" kalır.
+const kHarmlessIds = {'nsr', 'sinArr'};
+
+String? harmlessLabel(Rhythm r) => r.danger == Danger.safe && kHarmlessIds.contains(r.id) ? t('Zararsız', 'Harmless') : null;
+
 class DangerChip extends StatelessWidget {
-  const DangerChip(this.d, {super.key});
+  const DangerChip(this.d, {super.key, this.label});
   final Danger d;
+
+  /// Verilirse varsayılan etiketin yerine gösterilir.
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +36,7 @@ class DangerChip extends StatelessWidget {
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Container(width: 8, height: 8, decoration: BoxDecoration(color: dangerColor(d), shape: BoxShape.circle)),
         const SizedBox(width: 6),
-        Text(dangerLabel(d), style: ts(12, 800, dangerDark(d))),
+        Flexible(child: Text(label ?? dangerLabel(d), style: ts(12, 800, dangerDark(d)))),
       ]),
     );
   }
@@ -37,40 +47,114 @@ class AtlasPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return AnimatedBuilder(animation: Progress.i, builder: (context, _) => _build(context));
+  }
+
+  Widget _build(BuildContext context) {
     final groups = <String>[];
     for (final r in kRhythms) {
       if (!groups.contains(r.group)) groups.add(r.group);
     }
+    final learned = learnedRhythms();
+    final have = kRhythms.where((r) => learned.contains(r.id)).length;
+    final total = kRhythms.length;
     final children = <Widget>[
       Text(t('Ritim Atlası', 'Rhythm Atlas'), style: Txt.h1),
       const SizedBox(height: 4),
       Text(t('Her ritmin canlı şeridi ve kısa özeti burada. Takıldığında bak, ezberleme.', 'Every rhythm with its live strip and a short summary. Look things up here instead of memorizing.'), style: Txt.bodySoft),
       const SizedBox(height: 12),
+      _CollectionBar(have: have, total: total),
+      const SizedBox(height: 12),
       const SourcesLink(),
       const SizedBox(height: 18),
     ];
     for (final g in groups) {
-      children.add(Padding(padding: const EdgeInsets.only(top: 6, bottom: 10), child: Text(g, style: Txt.h3)));
-      for (final r in kRhythms.where((x) => x.group == g)) {
-        children.add(Padding(padding: const EdgeInsets.only(bottom: 12), child: _AtlasTile(r: r)));
+      final inGroup = kRhythms.where((x) => x.group == g).toList();
+      final got = inGroup.where((r) => learned.contains(r.id)).length;
+      children.add(Padding(
+        padding: const EdgeInsets.only(top: 6, bottom: 10),
+        child: Row(children: [
+          Expanded(child: Text(g, style: Txt.h3)),
+          Text('$got/${inGroup.length}', style: ts(14, 900, got == inGroup.length ? C.mintDark : C.inkSoft)),
+          if (got == inGroup.length) const Padding(padding: EdgeInsets.only(left: 4), child: Icon(Icons.verified_rounded, color: C.mint, size: 20)),
+        ]),
+      ));
+      for (final r in inGroup) {
+        children.add(Padding(padding: const EdgeInsets.only(bottom: 12), child: _AtlasTile(r: r, learned: learned.contains(r.id))));
       }
     }
     return ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 30), children: children);
   }
 }
 
-class _AtlasTile extends StatelessWidget {
-  const _AtlasTile({required this.r});
-  final Rhythm r;
+/// Koleksiyon ilerlemesi: kaç ritim toplandı.
+class _CollectionBar extends StatelessWidget {
+  const _CollectionBar({required this.have, required this.total});
+  final int have, total;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        Audio.tap();
-        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => RhythmDetailScreen(r: r)));
-      },
-      child: Panel(
+    final left = total - have;
+    return Panel(
+      color: const Color(0xFFEFEAFF),
+      border: const Color(0xFFCFC2FF),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          const Icon(Icons.collections_bookmark_rounded, color: C.grapeDark, size: 24),
+          const SizedBox(width: 8),
+          Expanded(child: Text(t('Koleksiyon', 'Collection'), style: ts(17, 900, C.grapeDark))),
+          Text('$have/$total', style: ts(19, 900, C.grapeDark)),
+        ]),
+        const SizedBox(height: 8),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(7),
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: total == 0 ? 0 : have / total),
+            duration: const Duration(milliseconds: 900),
+            curve: Curves.easeOutCubic,
+            builder: (_, v, __) => LinearProgressIndicator(value: v, minHeight: 12, backgroundColor: Colors.white, valueColor: const AlwaysStoppedAnimation(C.grape)),
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          left == 0
+              ? t('Tam koleksiyon! Tüm ritimleri topladın.', 'Full collection! You have collected every rhythm.')
+              : (left <= 3
+                  ? enForm(t('Tam koleksiyona sadece {0} ritim kaldı!', 'Only {0} rhythms left for the full collection!', [left]), left,
+                      one: 'Only 1 rhythm left for the full collection!')
+                  : t('Her ritim dersi koleksiyonuna yeni bir kart ekler. Gri olanlar seni bekliyor.', 'Every rhythm lesson adds a new card. The grey ones are waiting for you.')),
+          style: ts(13, 800, C.grapeDark, 1.3),
+        ),
+      ]),
+    );
+  }
+}
+
+/// Şok verilen (defibrilasyon) ritimlerin yanındaki elektrik işareti.
+class ShockBolt extends StatelessWidget {
+  const ShockBolt({super.key, this.size = 20});
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: t('Şok verilir', 'Shockable'),
+      child: Icon(Icons.electric_bolt_rounded, color: C.sunDark, size: size),
+    );
+  }
+}
+
+class _AtlasTile extends StatelessWidget {
+  const _AtlasTile({required this.r, this.learned = true});
+  final Rhythm r;
+
+  /// Öğrenilmemiş ritim gri (silüet) görünür ama yine açılabilir: Atlas başvuru kaynağıdır.
+  final bool learned;
+
+  @override
+  Widget build(BuildContext context) {
+    final tile = Panel(
         padding: const EdgeInsets.all(12),
         child: Row(children: [
           // Tam pencere 128 piksele sıkışınca kompleksler çizgiye dönüyordu; kısa pencere gerçek oranı korur.
@@ -80,13 +164,48 @@ class _AtlasTile extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(r.name, style: ts(15.5, 900, C.ink, 1.18), maxLines: 2, overflow: TextOverflow.ellipsis),
               const SizedBox(height: 4),
-              Text(r.abbr, style: ts(13, 800, C.heart)),
+              Wrap(spacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                Text(r.abbr, style: ts(13, 800, C.heart)),
+                if (isShockable(r.id)) const ShockBolt(),
+              ]),
               const SizedBox(height: 6),
-              DangerChip(r.danger),
+              DangerChip(r.danger, label: harmlessLabel(r)),
             ]),
           ),
+          if (learned) const Padding(padding: EdgeInsets.only(left: 6), child: Icon(Icons.check_circle_rounded, color: C.mint, size: 22)),
         ]),
-      ),
+    );
+    return GestureDetector(
+      onTap: () {
+        Audio.tap();
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => RhythmDetailScreen(r: r)));
+      },
+      child: learned
+          ? tile
+          : Stack(children: [
+              Opacity(
+                opacity: .55,
+                child: ColorFiltered(
+                  colorFilter: const ColorFilter.matrix(<double>[
+                    0.2126, 0.7152, 0.0722, 0, 0, //
+                    0.2126, 0.7152, 0.0722, 0, 0,
+                    0.2126, 0.7152, 0.0722, 0, 0,
+                    0, 0, 0, 1, 0,
+                  ]),
+                  child: tile,
+                ),
+              ),
+              // Etiket şeridin köşesinde durur: sağ üstteyken uzun ritim adlarının üstüne biniyordu.
+              PositionedDirectional(
+                start: 18,
+                top: 18,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(color: C.grape, borderRadius: BorderRadius.circular(9)),
+                  child: Text(t('Toplanmadı', 'Not collected'), style: ts(11, 900, Colors.white, 1)),
+                ),
+              ),
+            ]),
     );
   }
 }
@@ -103,7 +222,10 @@ class RhythmDetailScreen extends StatelessWidget {
         surfaceTintColor: C.bg,
         elevation: 0,
         leading: IconButton(icon: const Icon(Icons.close_rounded, size: 30, color: C.inkSoft), onPressed: () => Navigator.of(context).pop()),
-        title: Text(r.abbr, style: ts(20, 900, C.heart)),
+        title: Row(mainAxisSize: MainAxisSize.min, children: [
+          Text(r.abbr, style: ts(20, 900, C.heart)),
+          if (isShockable(r.id)) ...[const SizedBox(width: 6), const ShockBolt(size: 24)],
+        ]),
       ),
       body: ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 36), children: [RhythmCard(r: r)]),
     );
@@ -132,7 +254,7 @@ class RhythmCard extends StatelessWidget {
         ),
       ]),
       const SizedBox(height: 8),
-      DangerChip(r.danger),
+      DangerChip(r.danger, label: harmlessLabel(r)),
       const SizedBox(height: 10),
       Text(r.summary, style: Txt.body),
       if (showClue) ...[
@@ -167,7 +289,7 @@ class RhythmCard extends StatelessWidget {
           Row(children: [
             const Icon(Icons.visibility_rounded, color: C.skyDark, size: 22),
             const SizedBox(width: 8),
-            Text(t('Nasıl ayırt edersin?', 'How do you tell it apart?'), style: ts(17, 900, C.skyDark)),
+            Flexible(child: Text(t('Nasıl ayırt edersin?', 'How do you tell it apart?'), style: ts(17, 900, C.skyDark))),
           ]),
           const SizedBox(height: 10),
           for (final tip in r.tips)
@@ -315,8 +437,8 @@ class SourcesScreen extends StatelessWidget {
       ),
       body: ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 36), children: [
         Text(
-          t('${Cfg.appName}\'daki ritim ölçütleri, ayırt etme ipuçları ve saha yaklaşımları aşağıdaki uluslararası kılavuzlardan ve makalelerden derlenmiştir. Her ritmin kartında o ritme ait kaynaklar ayrıca listelenir.',
-              'The rhythm criteria, recognition tips and field management in ${Cfg.appName} are drawn from the international guidelines and papers below. Each rhythm card also lists its own sources.'),
+          t('{0}\'daki ritim ölçütleri, ayırt etme ipuçları ve saha yaklaşımları aşağıdaki uluslararası kılavuzlardan ve makalelerden derlenmiştir. Her ritmin kartında o ritme ait kaynaklar ayrıca listelenir.',
+              'The rhythm criteria, recognition tips and field management in {0} are drawn from the international guidelines and papers below. Each rhythm card also lists its own sources.', [Cfg.appName]),
           style: Txt.body,
         ),
         const SizedBox(height: 16),
@@ -339,6 +461,8 @@ class FieldPanel extends StatelessWidget {
       animation: Progress.i,
       builder: (context, _) {
         final pro = Progress.i.pro;
+        // Ücretsiz bölümler bitene kadar Pro'yu hiç belli etme.
+        if (!pro && !proHintsVisible) return const SizedBox.shrink();
         return GestureDetector(
           onTap: pro ? null : () => openPaywall(context),
           child: Panel(
@@ -360,8 +484,8 @@ class FieldPanel extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      t('Bu ritimde sahada nasıl yaklaşılacağı (ilaç, şok, pacing) ve vaka soruları ${Cfg.appName} Pro ile açılır.',
-                          'How to manage this rhythm in the field (drugs, shocks, pacing) and the case questions unlock with ${Cfg.appName} Pro.'),
+                      t('Bu ritimde sahada nasıl yaklaşılacağı (ilaç, şok, pacing) ve vaka soruları {0} Pro ile açılır.',
+                          'How to manage this rhythm in the field (drugs, shocks, pacing) and the case questions unlock with {0} Pro.', [Cfg.appName]),
                       style: ts(14.5, 800, C.heartDark, 1.35),
                     ),
                   ),

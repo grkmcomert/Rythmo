@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'audio.dart';
+import 'l10n.dart';
 
 /// Rythmo renk paleti: sıcak krem zemin, kalp pembesi vurgu, monitör koyusu.
 class C {
@@ -34,10 +35,26 @@ class C {
   static const trace = Color(0xFF39FFA0);
 }
 
+/// Nunito'da olmayan yazı sistemleri (Arapça, Hint dilleri, Tayca, CJK...) için yedek aileler.
+/// Cihazda bu adlar yoksa sistem yazı tipine düşülür; mağaza görüntüsü testleri bu aileleri yükler.
+List<String> get kFontFallback {
+  // Çince/Japonca/Korece aynı karakterleri farklı çizer: etkin dilin yazı tipi önce gelir.
+  const cjk = {'ja': 'NotoSansJP', 'ko': 'NotoSansKR', 'zh-Hans': 'NotoSansSC', 'zh-Hant': 'NotoSansTC'};
+  final first = cjk[Lang.i.code];
+  return [
+    'NotoSans', 'NotoSansArabic', 'NotoSansHebrew', 'NotoSansDevanagari', 'NotoSansBengali',
+    'NotoSansThai',
+    if (first != null) first,
+    for (final f in cjk.values)
+      if (f != first) f,
+  ];
+}
+
 TextStyle ts(double size, int weight, [Color color = C.ink, double height = 1.25, double spacing = 0]) {
   final w = FontWeight.values[(((weight ~/ 100) - 1).clamp(0, 8) as num).toInt()];
   return TextStyle(
     fontFamily: 'Nunito',
+    fontFamilyFallback: kFontFallback,
     fontSize: size,
     fontWeight: w,
     fontVariations: [FontVariation('wght', weight.toDouble())],
@@ -49,13 +66,13 @@ TextStyle ts(double size, int weight, [Color color = C.ink, double height = 1.25
 
 class Txt {
   Txt._();
-  static final h1 = ts(30, 900, C.ink, 1.12);
-  static final h2 = ts(23, 900, C.ink, 1.18);
-  static final h3 = ts(18, 800, C.ink, 1.2);
-  static final body = ts(16, 700, C.ink, 1.4);
-  static final bodySoft = ts(15, 700, C.inkSoft, 1.4);
-  static final small = ts(13, 800, C.inkSoft, 1.2);
-  static final btn = ts(16.5, 900, Colors.white, 1.1, 0.8);
+  static TextStyle get h1 => ts(30, 900, C.ink, 1.12);
+  static TextStyle get h2 => ts(23, 900, C.ink, 1.18);
+  static TextStyle get h3 => ts(18, 800, C.ink, 1.2);
+  static TextStyle get body => ts(16, 700, C.ink, 1.4);
+  static TextStyle get bodySoft => ts(15, 700, C.inkSoft, 1.4);
+  static TextStyle get small => ts(13, 800, C.inkSoft, 1.2);
+  static TextStyle get btn => ts(16.5, 900, Colors.white, 1.1, 0.8);
 }
 
 ThemeData buildTheme() => ThemeData(
@@ -130,7 +147,8 @@ class _PuffButtonState extends State<PuffButton> {
               borderRadius: BorderRadius.circular(widget.radius),
               boxShadow: [BoxShadow(color: shadow, offset: Offset(0, pressed ? 0 : 4))],
             ),
-            child: widget.expand ? Center(child: label) : Center(widthFactor: 1, child: label),
+            // Uzun çevirilerde (Rusça, Almanca) etiket iki satıra kırılıp düğmeye sıkışmasın: tek satırda kalır, gerekirse küçülür.
+            child: widget.expand ? Center(child: FittedBox(fit: BoxFit.scaleDown, child: label)) : Center(widthFactor: 1, child: label),
           ),
         ),
       ),

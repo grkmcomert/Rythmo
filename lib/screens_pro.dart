@@ -30,6 +30,19 @@ Future<void> openLink(String url) async {
   } catch (_) {}
 }
 
+/// [value] tutarını mağazanın verdiği [priceString] biçiminde yazar: para simgesi, yeri ve ondalık ayırıcı korunur.
+/// "₺499,99" + 41.666 → "₺41,67"; "$29.99" + 2.499 → "$2.50"; "¥3,000" + 250 → "¥250". Çözülemezse "41.67 TRY".
+String priceLike(String priceString, double value, String currencyCode) {
+  final m = RegExp(r'\d[\d.,\s  ]*').firstMatch(priceString);
+  if (m == null) return '${value.toStringAsFixed(2)} $currencyCode';
+  final num = m.group(0)!.trimRight();
+  final dec = RegExp(r'[.,](\d{1,2})$').firstMatch(num);
+  final digits = dec?.group(1)?.length ?? 0;
+  var s = value.toStringAsFixed(digits);
+  if (dec != null && num[dec.start] == ',') s = s.replaceAll('.', ',');
+  return priceString.replaceRange(m.start, m.start + num.length, s);
+}
+
 /// Küçük altın "PRO" etiketi.
 class ProTag extends StatelessWidget {
   const ProTag({super.key, this.small = false});
@@ -202,7 +215,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
               onPressed: () => Progress.i.setPro(true),
               child: Text(t('Geliştirici: Pro’yu aç (yalnızca debug)', 'Developer: unlock Pro (debug only)'), style: ts(12, 800, const Color(0x80FFFFFF))),
             ),
-          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Wrap(alignment: WrapAlignment.center, children: [
             TextButton(onPressed: () => openLink(Cfg.termsUrl), child: Text(t('Kullanım Koşulları', 'Terms of Use'), style: ts(12, 800, const Color(0x99FFFFFF)))),
             if (Cfg.privacyUrl.isNotEmpty) TextButton(onPressed: () => openLink(Cfg.privacyUrl), child: Text(t('Gizlilik Politikası', 'Privacy Policy'), style: ts(12, 800, const Color(0x99FFFFFF)))),
           ]),
@@ -245,7 +258,10 @@ class _PlanCard extends StatelessWidget {
   String get _sub {
     final p = pkg.storeProduct;
     return switch (type) {
-      PackageType.annual => t('Yılda bir yenilenir · ayda yaklaşık ${(p.price / 12).toStringAsFixed(2)} ${p.currencyCode}', 'Renews yearly · about ${(p.price / 12).toStringAsFixed(2)} ${p.currencyCode} a month'),
+      // Aylık tutar mağazanın fiyat biçimiyle yazılır (₺41,67 gibi); {1} boş kalır, fazla boşluk temizlenir.
+      PackageType.annual => t('Yılda bir yenilenir · ayda yaklaşık {0} {1}', 'Renews yearly · about {0} {1} a month', [priceLike(p.priceString, p.price / 12, p.currencyCode), ''])
+          .replaceAll(RegExp(r' {2,}'), ' ')
+          .trim(),
       PackageType.monthly => t('Her ay yenilenir', 'Renews every month'),
       PackageType.weekly => t('Her hafta yenilenir', 'Renews every week'),
       _ => t('Tek seferlik ödeme, abonelik yok', 'One-time payment, no subscription'),
@@ -272,16 +288,14 @@ class _PlanCard extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
+              Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 Text(_title, style: ts(17, 900, Colors.white)),
-                if (type == PackageType.annual) ...[
-                  const SizedBox(width: 8),
+                if (type == PackageType.annual)
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                     decoration: BoxDecoration(color: _gold, borderRadius: BorderRadius.circular(8)),
-                    child: Text(_saving != null ? t('%$_saving TASARRUF', 'SAVE $_saving%') : t('EN AVANTAJLI', 'BEST VALUE'), style: ts(10.5, 900, _goldInk, 1, .4)),
+                    child: Text(_saving != null ? t('%{0} TASARRUF', 'SAVE {0}%', [_saving]) : t('EN AVANTAJLI', 'BEST VALUE'), style: ts(10.5, 900, _goldInk, 1, .4)),
                   ),
-                ],
               ]),
               const SizedBox(height: 2),
               Text(_sub, style: ts(13, 700, const Color(0xB3FFFFFF))),
@@ -307,6 +321,9 @@ class BadgesScreen extends StatelessWidget {
         final p = Progress.i;
         final earned = earnedMedalIds();
         final hiddenEarned = kMedals.where((m) => !m.teaser && earned.contains(m.id)).length;
+        final hints = proHintsVisible;
+        // Ücretsiz bölümler bitene kadar yalnızca ücretsiz rozetler listelenir, Pro rozetleri hiç belli edilmez.
+        final shownMedals = (p.pro || hints) ? kMedals : kMedals.where((m) => m.teaser).toList();
         final visibleTotal = p.pro ? kMedals.length : kMedals.where((m) => m.teaser).length;
         final visibleEarned = kMedals.where((m) => (p.pro || m.teaser) && earned.contains(m.id)).length;
         return Scaffold(
@@ -318,9 +335,9 @@ class BadgesScreen extends StatelessWidget {
             title: Text(t('Rozetler', 'Badges'), style: ts(21, 900, C.ink)),
           ),
           body: ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 30), children: [
-            Text(t('$visibleEarned/$visibleTotal kazanıldı', '$visibleEarned/$visibleTotal earned'), style: Txt.bodySoft),
+            Text(t('{0}/{1} kazanıldı', '{0}/{1} earned', [visibleEarned, visibleTotal]), style: Txt.bodySoft),
             const SizedBox(height: 14),
-            if (!p.pro)
+            if (!p.pro && hints)
               GestureDetector(
                 onTap: () => openPaywall(context),
                 child: Panel(
@@ -332,8 +349,9 @@ class BadgesScreen extends StatelessWidget {
                     Expanded(
                       child: Text(
                         hiddenEarned > 0
-                            ? t('Pro’da $hiddenEarned rozetin seni bekliyor. Açmak için dokun.', '$hiddenEarned badges are waiting for you in Pro. Tap to unlock.')
-                            : t('Tüm rozet koleksiyonu ${Cfg.appName} Pro ile açılır.', 'The full badge collection unlocks with ${Cfg.appName} Pro.'),
+                            ? enForm(t('Pro’da {0} rozetin seni bekliyor. Açmak için dokun.', '{0} badges are waiting for you in Pro. Tap to unlock.', [hiddenEarned]), hiddenEarned,
+                                one: '1 badge is waiting for you in Pro. Tap to unlock.')
+                            : t('Tüm rozet koleksiyonu {0} Pro ile açılır.', 'The full badge collection unlocks with {0} Pro.', [Cfg.appName]),
                         style: ts(15, 800, const Color(0xFF6B4B00), 1.3),
                       ),
                     ),
@@ -349,7 +367,7 @@ class BadgesScreen extends StatelessWidget {
               crossAxisSpacing: 8,
               childAspectRatio: .78,
               children: [
-                for (final m in kMedals)
+                for (final m in shownMedals)
                   GestureDetector(
                     onTap: () => _open(context, m, earned.contains(m.id), !p.pro && !m.teaser),
                     child: Column(children: [
@@ -457,7 +475,7 @@ class WeakSpotsSection extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 8),
-                SizedBox(width: 40, child: Text(t('%${(e.value * 100).round()}', '${(e.value * 100).round()}%'), style: ts(13, 900, C.heartDark), textAlign: TextAlign.right)),
+                SizedBox(width: 40, child: Text(t('%{0}', '{0}%', [(e.value * 100).round()]), style: ts(13, 900, C.heartDark), textAlign: TextAlign.right)),
               ]),
             ),
           const SizedBox(height: 6),
