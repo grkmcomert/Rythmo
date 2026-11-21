@@ -73,6 +73,21 @@ def check():
 # ── API ────────────────────────────────────────────────────────
 
 
+def private_key() -> str:
+    """API anahtarını PEM'e çevirir. Codemagic bağlantısı anahtarı bazen satır sonları kaybolmuş,
+    '\\n' kaçışlı ya da '@file:yol' / '@env:AD' biçiminde verir; hepsi kabul edilir."""
+    raw = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip()
+    if raw.startswith("@file:"):
+        raw = Path(os.path.expanduser(raw[6:])).read_text(encoding="utf-8")
+    elif raw.startswith("@env:"):
+        raw = os.environ[raw[5:]]
+    raw = raw.strip().strip('"').replace("\\n", "\n")
+    body = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", raw)
+    body = re.sub(r"\s+", "", body)
+    lines = "\n".join(body[i:i + 64] for i in range(0, len(body), 64))
+    return f"-----BEGIN PRIVATE KEY-----\n{lines}\n-----END PRIVATE KEY-----\n"
+
+
 def token() -> str:
     import jwt
 
@@ -81,7 +96,7 @@ def token() -> str:
     now = int(time.time())
     _token["value"] = jwt.encode(
         {"iss": os.environ["APP_STORE_CONNECT_ISSUER_ID"], "iat": now, "exp": now + 1100, "aud": "appstoreconnect-v1"},
-        os.environ["APP_STORE_CONNECT_PRIVATE_KEY"],
+        private_key(),
         algorithm="ES256",
         headers={"kid": os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"], "typ": "JWT"},
     )
