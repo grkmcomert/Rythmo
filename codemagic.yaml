@@ -58,14 +58,15 @@ workflows:
     max_build_duration: 60
     integrations:
       app_store_connect: gow
-    # "review-*" etiketi pushlanınca kendiliğinden başlar (Codemagic webhook'u bağlıysa); elle de başlatılabilir.
+    # "review" dalına push gelince kendiliğinden başlar (Codemagic webhook'u bağlıysa); elle de başlatılabilir.
     # Derlemeyi TestFlight'a yükler, incelemedeki eski gönderimi geri çeker ve yeni derlemeyi incelemeye gönderir.
     triggering:
       events:
-        - tag
-      tag_patterns:
-        - pattern: 'review-*'
+        - push
+      branch_patterns:
+        - pattern: 'review'
           include: true
+          source: true
     environment:
       flutter: stable
       xcode: latest
