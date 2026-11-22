@@ -52,6 +52,63 @@ workflows:
         submit_to_testflight: true
         submit_to_app_store: false
 
+  rythmo-ios-review:
+    name: Rythmo - iOS TestFlight + İncelemeye gönder
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: gow
+    # "review-*" etiketi pushlanınca kendiliğinden başlar (Codemagic webhook'u bağlıysa); elle de başlatılabilir.
+    # Derlemeyi TestFlight'a yükler, incelemedeki eski gönderimi geri çeker ve yeni derlemeyi incelemeye gönderir.
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'review-*'
+          include: true
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.grkmcomert.ambulance
+      vars:
+        APP_STORE_APP_ID: "6826685675"
+        BUNDLE_ID: com.grkmcomert.rythmo
+    scripts:
+      - name: Flutter dependencies
+        script: flutter pub get
+      - name: CocoaPods / SPM
+        script: flutter build ios --config-only --release --no-codesign
+      - name: Code signing
+        script: |
+          set -euo pipefail
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests || python3 -m pip install --quiet pyjwt cryptography requests
+          python3 tool/asc/make_profile.py
+          xcode-project use-profiles
+      - name: Build IPA
+        script: |
+          set -euo pipefail
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APP_ID" 2>/dev/null | tail -1 || echo 0)
+          [[ "$LATEST" =~ ^[0-9]+$ ]] || LATEST=0
+          NEXT=$((LATEST + 1))
+          NAME=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          echo "Sürüm: $NAME ($NEXT), TestFlight'taki son derleme: $LATEST"
+          flutter build ipa --release \
+            --build-name="$NAME" \
+            --build-number="$NEXT" \
+            --export-options-plist=/Users/builder/export_options.plist
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: true
+        cancel_previous_submissions: true
+
   rythmo-store-listing:
     name: Rythmo - App Store mağaza sayfası
     instance_type: mac_mini_m2
