@@ -62,8 +62,7 @@ workflows:
     environment:
       vars:
         APP_STORE_APP_ID: "6826685675"
-        # Boş = info text shots. Tek adım için ör. "shots".
-        STEPS: ""
+        # Tek adım çalıştırmak için ör. STEPS: shots ekle. Yoksa info text shots çalışır.
     scripts:
       - name: Python paketleri
         script: python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests || python3 -m pip install --quiet pyjwt cryptography requests
