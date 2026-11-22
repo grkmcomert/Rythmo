@@ -287,9 +287,9 @@
     "part": "course"
   },
   {
-    "k": "bc8c0947",
-    "en": "It pauses briefly in the AV node: most of the PR interval is this pause.",
-    "tr": "AV nodda kısa bir süre bekler: PR aralığının büyük kısmı bu beklemedir.",
+    "k": "1f6908c1",
+    "en": "It pauses briefly in the AV node: the short flat line between the P wave and the QRS is this pause.",
+    "tr": "AV nodda kısa bir süre bekler: P dalgası ile QRS arasındaki kısa düz çizgi bu beklemedir.",
     "ctx": "course.dart:450",
     "part": "course"
   },
@@ -392,9 +392,9 @@
     "part": "course"
   },
   {
-    "k": "dfec36a3",
-    "en": "QT interval: from the start of the QRS to the end of the T wave. It changes with heart rate; at normal rates it is roughly shorter than half the R-R interval. A long QT raises the risk of torsades de pointes.",
-    "tr": "QT aralığı: QRS’in başlangıcından T dalgasının sonuna kadar. Kalp hızıyla değişir; normal hızda kabaca R-R aralığının yarısından kısadır. Uzun QT, torsades de pointes riskini artırır.",
+    "k": "f4e58af6",
+    "en": "QT interval: from the start of the QRS to the end of the T wave. It changes with heart rate; at normal rates it is roughly shorter than half the distance between two R waves. A long QT raises the risk of torsades de pointes.",
+    "tr": "QT aralığı: QRS’in başlangıcından T dalgasının sonuna kadar. Kalp hızıyla değişir; normal hızda kabaca iki R dalgası arasındaki mesafenin yarısından kısadır. Uzun QT, torsades de pointes riskini artırır.",
     "ctx": "course.dart:491",
     "part": "course"
   },
@@ -623,9 +623,9 @@
     "part": "course"
   },
   {
-    "k": "b9abb94f",
-    "en": "Count the large squares (thick lines): the R-R interval is 4 large squares.",
-    "tr": "Izgaradaki kalın çizgili büyük kareleri say: R-R aralığı 4 büyük kare.",
+    "k": "29129f95",
+    "en": "Every square on this strip is a large square (small squares are not drawn). Two R waves are 4 large squares apart.",
+    "tr": "Bu şeritteki her kare bir büyük kare (küçük kareler çizilmiyor). İki R dalgası arası 4 büyük kare.",
     "ctx": "course.dart:651",
     "part": "course"
   },
