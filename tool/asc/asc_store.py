@@ -280,7 +280,78 @@ def setup_shots():
         soft(loc, run)
 
 
-STEPS = {"check": check, "info": setup_info, "text": setup_text, "shots": setup_shots}
+def setup_build():
+    """pubspec sürümünün işlenmiş (VALID) en yeni derlemesini bekler ve düzenlenebilir sürüme bağlar."""
+    print("\n=== Derleme seçimi ===", flush=True)
+    ver = pubspec_version()
+    want = os.environ.get("BUILD_NUMBER", "")
+    for _ in range(60):
+        builds = get_all("/v1/builds", {"filter[app]": APP_ID, "filter[preReleaseVersion.version]": ver,
+                                        "sort": "-uploadedDate", "limit": 20})
+        ok = [b for b in builds if b["attributes"]["processingState"] == "VALID" and not b["attributes"].get("expired")
+              and (not want or b["attributes"]["version"] == want)]
+        if ok:
+            ok.sort(key=lambda b: int(b["attributes"]["version"]), reverse=True)
+            b = ok[0]
+            break
+        print(f"  bekleniyor: {[(x['attributes']['version'], x['attributes']['processingState']) for x in builds]}", flush=True)
+        time.sleep(30)
+    else:
+        raise SystemExit("İşlenmiş derleme yok")
+    vid = editable_version()["id"]
+    call("PATCH", f"/v1/appStoreVersions/{vid}/relationships/build", {"data": {"type": "builds", "id": b["id"]}})
+    print(f"  sürüm {ver} -> derleme {b['attributes']['version']}")
+
+
+def setup_contact():
+    """İnceleme iletişim bilgisi yoksa uygulamanın önceki sürümlerinden kopyalanır (değerler yazdırılmaz)."""
+    print("\n=== İnceleme bilgisi ===", flush=True)
+    fields = ("contactFirstName", "contactLastName", "contactPhone", "contactEmail")
+    vid = editable_version()["id"]
+    rd = call("GET", f"/v1/appStoreVersions/{vid}/appStoreReviewDetail").get("data")
+    if rd and all(rd["attributes"].get(f) for f in fields):
+        print("  iletişim bilgisi zaten var")
+        return
+    src = None
+    for v in get_all(f"/v1/apps/{APP_ID}/appStoreVersions", {"filter[platform]": "IOS"}):
+        if v["id"] == vid:
+            continue
+        r = call("GET", f"/v1/appStoreVersions/{v['id']}/appStoreReviewDetail").get("data")
+        if r and all(r["attributes"].get(f) for f in fields):
+            src = {f: r["attributes"][f] for f in fields}
+            src["notes"] = r["attributes"].get("notes") or ""
+            break
+    if not src:
+        print("  ! kopyalanacak iletişim bilgisi bulunamadı; App Store Connect'te mevcut olan kullanılır")
+        return
+    attrs = {**src, "demoAccountRequired": False}
+    if rd:
+        call("PATCH", f"/v1/appStoreReviewDetails/{rd['id']}", {"data": {"type": "appStoreReviewDetails", "id": rd["id"], "attributes": attrs}})
+    else:
+        call("POST", "/v1/appStoreReviewDetails", {"data": {"type": "appStoreReviewDetails", "attributes": attrs,
+             "relationships": {"appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}})
+    print("  iletişim bilgisi önceki sürümden kopyalandı")
+
+
+def submit():
+    print("\n=== İncelemeye gönderim ===", flush=True)
+    v = editable_version()
+    vid = v["id"]
+    existing = get_all(f"/v1/apps/{APP_ID}/reviewSubmissions", {"filter[platform]": "IOS"})
+    rs = next((r for r in existing if r["attributes"]["state"] == "READY_FOR_REVIEW"), None)
+    if not rs:
+        rs = call("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+                  "relationships": {"app": {"data": {"type": "apps", "id": APP_ID}}}}})["data"]
+    soft("sürüm ekleme", lambda: call("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems",
+         "relationships": {"reviewSubmission": {"data": {"type": "reviewSubmissions", "id": rs["id"]}},
+                           "appStoreVersion": {"data": {"type": "appStoreVersions", "id": vid}}}}}))
+    call("PATCH", f"/v1/reviewSubmissions/{rs['id']}", {"data": {"type": "reviewSubmissions", "id": rs["id"],
+         "attributes": {"submitted": True}}})
+    print(f"  GÖNDERİLDİ: sürüm {v['attributes']['versionString']} incelemede")
+
+
+STEPS = {"check": check, "info": setup_info, "text": setup_text, "shots": setup_shots,
+         "build": setup_build, "contact": setup_contact, "submit": submit}
 
 if __name__ == "__main__":
     chosen = sys.argv[1:] or ["info", "text", "shots"]

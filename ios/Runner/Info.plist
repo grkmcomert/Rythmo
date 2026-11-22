@@ -85,6 +85,7 @@
 		<string>de</string>
 		<string>es</string>
 		<string>fr</string>
+		<string>hi</string>
 		<string>id</string>
 		<string>it</string>
 		<string>ja</string>
@@ -95,6 +96,7 @@
 		<string>ru</string>
 		<string>sv</string>
 		<string>zh-Hans</string>
+		<string>zh-Hant</string>
 	</array>
 </dict>
 </plist>

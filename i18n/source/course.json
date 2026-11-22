@@ -1161,49 +1161,49 @@
     "k": "34d95c40",
     "en": "1 small square = 0.04 s",
     "tr": "1 küçük kare = 0,04 sn",
-    "ctx": "teach.dart:75"
+    "ctx": "teach.dart:80"
   },
   {
     "k": "3eb1a32a",
     "en": "1 large square",
     "tr": "1 büyük kare",
-    "ctx": "teach.dart:85"
+    "ctx": "teach.dart:91"
   },
   {
     "k": "cd7b038c",
     "en": "= 5 small = 0.20 s",
     "tr": "= 5 küçük = 0,20 sn",
-    "ctx": "teach.dart:86"
+    "ctx": "teach.dart:92"
   },
   {
     "k": "34c32a39",
     "en": "5 large squares = 1 second",
     "tr": "5 büyük kare = 1 saniye",
-    "ctx": "teach.dart:97"
+    "ctx": "teach.dart:103"
   },
   {
     "k": "6bc0d544",
     "en": "PR  0.12-0.20 s",
     "tr": "PR  0,12-0,20 sn",
-    "ctx": "teach.dart:179"
+    "ctx": "teach.dart:185"
   },
   {
     "k": "2ece2993",
     "en": "QRS  < 0.12 s",
     "tr": "QRS  < 0,12 sn",
-    "ctx": "teach.dart:180"
+    "ctx": "teach.dart:186"
   },
   {
     "k": "828a7685",
     "en": "Regular: the R-R intervals are equal",
     "tr": "Düzenli: R-R aralıkları eşit",
-    "ctx": "teach.dart:205"
+    "ctx": "teach.dart:211"
   },
   {
     "k": "8110d040",
     "en": "Irregularly irregular: the intervals are random",
     "tr": "Düzensiz düzensiz: aralıklar rastgele",
-    "ctx": "teach.dart:209"
+    "ctx": "teach.dart:215"
   },
   {
     "k": "cf10ddc3",

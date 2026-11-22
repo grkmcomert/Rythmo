@@ -1753,91 +1753,91 @@
     "k": "8a867731",
     "en": "Not collected",
     "tr": "Toplanmadı",
-    "ctx": "screens_atlas.dart:204",
+    "ctx": "screens_atlas.dart:205",
     "part": "ui"
   },
   {
     "k": "7de3e1c3",
     "en": "In one sentence",
     "tr": "Tek cümlede",
-    "ctx": "screens_atlas.dart:266",
+    "ctx": "screens_atlas.dart:267",
     "part": "ui"
   },
   {
     "k": "2eafe887",
     "en": "Rate",
     "tr": "Hız",
-    "ctx": "screens_atlas.dart:276",
+    "ctx": "screens_atlas.dart:277",
     "part": "ui"
   },
   {
     "k": "b5f16209",
     "en": "Regularity",
     "tr": "Düzen",
-    "ctx": "screens_atlas.dart:277",
+    "ctx": "screens_atlas.dart:278",
     "part": "ui"
   },
   {
     "k": "66268af8",
     "en": "PR interval",
     "tr": "PR aralığı",
-    "ctx": "screens_atlas.dart:279",
+    "ctx": "screens_atlas.dart:280",
     "part": "ui"
   },
   {
     "k": "5c338a74",
     "en": "How do you tell it apart?",
     "tr": "Nasıl ayırt edersin?",
-    "ctx": "screens_atlas.dart:291",
+    "ctx": "screens_atlas.dart:292",
     "part": "ui"
   },
   {
     "k": "a2c773d1",
     "en": "Sources",
     "tr": "Kaynaklar",
-    "ctx": "screens_atlas.dart:341",
+    "ctx": "screens_atlas.dart:342",
     "part": "ui"
   },
   {
     "k": "f7030b84",
     "en": "This information is based on the guidelines below. Tap to open.",
     "tr": "Bu bilgiler aşağıdaki kılavuzlara dayanır. Açmak için dokun.",
-    "ctx": "screens_atlas.dart:357",
+    "ctx": "screens_atlas.dart:358",
     "part": "ui"
   },
   {
     "k": "4786cbb7",
     "en": "Sources and medical references",
     "tr": "Kaynaklar ve tıbbi referanslar",
-    "ctx": "screens_atlas.dart:411",
+    "ctx": "screens_atlas.dart:412",
     "part": "ui"
   },
   {
     "k": "4ad4d239",
     "en": "The rhythm criteria, recognition tips and field management in {0} are drawn from the international guidelines and papers below. Each rhythm card also lists its own sources.",
     "tr": "{0}'daki ritim ölçütleri, ayırt etme ipuçları ve saha yaklaşımları aşağıdaki uluslararası kılavuzlardan ve makalelerden derlenmiştir. Her ritmin kartında o ritme ait kaynaklar ayrıca listelenir.",
-    "ctx": "screens_atlas.dart:439",
+    "ctx": "screens_atlas.dart:440",
     "part": "ui"
   },
   {
     "k": "1e289131",
     "en": "What do you do in the field?",
     "tr": "Sahada ne yapılır?",
-    "ctx": "screens_atlas.dart:474",
+    "ctx": "screens_atlas.dart:475",
     "part": "ui"
   },
   {
     "k": "f5d09d10",
     "en": "How to manage this rhythm in the field (drugs, shocks, pacing) and the case questions unlock with {0} Pro.",
     "tr": "Bu ritimde sahada nasıl yaklaşılacağı (ilaç, şok, pacing) ve vaka soruları {0} Pro ile açılır.",
-    "ctx": "screens_atlas.dart:486",
+    "ctx": "screens_atlas.dart:487",
     "part": "ui"
   },
   {
     "k": "8934f908",
     "en": "New rhythm time! Read everything carefully, then I’ll quiz you.",
     "tr": "Yeni ritim zamanı! Her şeyi iyi oku, sonra seni sınayacağım.",
-    "ctx": "screens_atlas.dart:531",
+    "ctx": "screens_atlas.dart:532",
     "part": "ui"
   },
   {
@@ -1991,161 +1991,161 @@
     "k": "a9dc27c5",
     "en": "Daily quests",
     "tr": "Günlük görevler",
-    "ctx": "screens_game.dart:433",
+    "ctx": "screens_game.dart:435",
     "part": "ui"
   },
   {
     "k": "8484e461",
     "en": "Finish all three to open the daily chest.",
     "tr": "Üçünü de bitir, günlük sandığı aç.",
-    "ctx": "screens_game.dart:439",
+    "ctx": "screens_game.dart:441",
     "part": "ui"
   },
   {
     "k": "6e199a03",
     "en": "OPEN THE CHEST",
     "tr": "SANDIĞI AÇ",
-    "ctx": "screens_game.dart:454",
+    "ctx": "screens_game.dart:456",
     "part": "ui"
   },
   {
     "k": "e9a9f7f0",
     "en": "Today’s chest is open. New quests in {0}!",
     "tr": "Bugünün sandığı açıldı. Yeni görevler {0} sonra!",
-    "ctx": "screens_game.dart:463",
+    "ctx": "screens_game.dart:465",
     "part": "ui"
   },
   {
     "k": "6f43bb11",
     "en": "The chest holds bonus XP plus a streak freeze or a golden heart.",
     "tr": "Sandıkta bonus XP ve seri koruma ya da altın kalp var.",
-    "ctx": "screens_game.dart:464",
+    "ctx": "screens_game.dart:466",
     "part": "ui"
   },
   {
     "k": "17ee5409",
     "en": "You’re at the top! Finish the week with at least {0} XP to stay in Diamond.",
     "tr": "Zirvedesin! Elmas'ta kalmak için haftayı en az {0} XP ile bitir.",
-    "ctx": "screens_game.dart:538",
+    "ctx": "screens_game.dart:541",
     "part": "ui"
   },
   {
     "k": "04c70779",
     "en": "Promotion secured! You move up to {0} when the week ends.",
     "tr": "Terfi cebinde! Hafta bitince {0}'e çıkıyorsun.",
-    "ctx": "screens_game.dart:540",
+    "ctx": "screens_game.dart:543",
     "part": "ui"
   },
   {
     "k": "bacaf484",
     "en": "{0} more XP this week for {1}.",
     "tr": "{1} için bu hafta {0} XP daha.",
-    "ctx": "screens_game.dart:542",
+    "ctx": "screens_game.dart:545",
     "part": "ui"
   },
   {
     "k": "d23639ff",
     "en": "This week: {0} XP",
     "tr": "Bu hafta: {0} XP",
-    "ctx": "screens_game.dart:561",
+    "ctx": "screens_game.dart:564",
     "part": "ui"
   },
   {
     "k": "3cfe3370",
     "en": "Finish the week under {0} XP and you drop to {1}.",
     "tr": "Haftayı {0} XP altında bitirirsen {1}'e düşersin.",
-    "ctx": "screens_game.dart:591",
+    "ctx": "screens_game.dart:594",
     "part": "ui"
   },
   {
     "k": "0925b3f0",
     "en": "Name as many rhythms as you can in 60 seconds! A wrong answer costs 3 seconds, so build combos!",
     "tr": "60 saniyede tanıyabildiğin kadar ritmi tanı! Yanlış cevap 3 saniye götürür, kombo yap!",
-    "ctx": "screens_game.dart:790",
+    "ctx": "screens_game.dart:793",
     "part": "ui"
   },
   {
     "k": "300cbaab",
     "en": "Your record",
     "tr": "Rekorun",
-    "ctx": "screens_game.dart:803",
+    "ctx": "screens_game.dart:806",
     "part": "ui"
   },
   {
     "k": "2419ee08",
     "en": "Questions come from the {0} rhythms you have learned. More lessons, tougher rounds!",
     "tr": "{0} öğrendiğin ritimden sorular gelir. Ne kadar çok ders, o kadar zor tur!",
-    "ctx": "screens_game.dart:808",
+    "ctx": "screens_game.dart:811",
     "part": "ui"
   },
   {
     "k": "0d94a63f",
     "en": "START",
     "tr": "BAŞLA",
-    "ctx": "screens_game.dart:810",
+    "ctx": "screens_game.dart:813",
     "part": "ui"
   },
   {
     "k": "77eb0235",
     "en": "Score",
     "tr": "Skor",
-    "ctx": "screens_game.dart:819",
+    "ctx": "screens_game.dart:822",
     "part": "ui"
   },
   {
     "k": "f60c4582",
     "en": "s",
     "tr": "sn",
-    "ctx": "screens_game.dart:833",
+    "ctx": "screens_game.dart:836",
     "part": "ui"
   },
   {
     "k": "04c13489",
     "en": "NEW RECORD!",
     "tr": "YENİ REKOR!",
-    "ctx": "screens_game.dart:859",
+    "ctx": "screens_game.dart:862",
     "part": "ui"
   },
   {
     "k": "b8c6d688",
     "en": "Time’s up!",
     "tr": "Süre doldu!",
-    "ctx": "screens_game.dart:859",
+    "ctx": "screens_game.dart:862",
     "part": "ui"
   },
   {
     "k": "2c34842f",
     "en": "Your old record was {0}. The bar is now {1}!",
     "tr": "Eski rekorun {0} idi. Şimdi çıta {1}!",
-    "ctx": "screens_game.dart:863",
+    "ctx": "screens_game.dart:866",
     "part": "ui"
   },
   {
     "k": "c070ff0f",
     "en": "Your record is {0}. {1} more and the record is yours!",
     "tr": "Rekorun {0}. {1} doğru daha ve yeni rekor senin!",
-    "ctx": "screens_game.dart:864",
+    "ctx": "screens_game.dart:867",
     "part": "ui"
   },
   {
     "k": "21459801",
     "en": "Best combo",
     "tr": "En uzun kombo",
-    "ctx": "screens_game.dart:872",
+    "ctx": "screens_game.dart:875",
     "part": "ui"
   },
   {
     "k": "8c09c94a",
     "en": "AGAIN!",
     "tr": "BİR DAHA!",
-    "ctx": "screens_game.dart:878",
+    "ctx": "screens_game.dart:881",
     "part": "ui"
   },
   {
     "k": "100e2fb1",
     "en": "DONE",
     "tr": "BİTİR",
-    "ctx": "screens_game.dart:880",
+    "ctx": "screens_game.dart:883",
     "part": "ui"
   },
   {
@@ -2684,119 +2684,119 @@
     "k": "c28689f1",
     "en": "Flawless!",
     "tr": "Kusursuz!",
-    "ctx": "screens_lesson.dart:852",
+    "ctx": "screens_lesson.dart:855",
     "part": "ui"
   },
   {
     "k": "83f33923",
     "en": "Lesson complete!",
     "tr": "Ders tamam!",
-    "ctx": "screens_lesson.dart:852",
+    "ctx": "screens_lesson.dart:855",
     "part": "ui"
   },
   {
     "k": "462049d0",
     "en": "XP earned",
     "tr": "Kazanılan XP",
-    "ctx": "screens_lesson.dart:858",
+    "ctx": "screens_lesson.dart:861",
     "part": "ui"
   },
   {
     "k": "6ce670c4",
     "en": "Accuracy",
     "tr": "Doğruluk",
-    "ctx": "screens_lesson.dart:866",
+    "ctx": "screens_lesson.dart:869",
     "part": "ui"
   },
   {
     "k": "6a76a5b4",
     "en": "{0}%",
     "tr": "%{0}",
-    "ctx": "screens_lesson.dart:866",
+    "ctx": "screens_lesson.dart:869",
     "part": "ui"
   },
   {
     "k": "77246f9c",
     "en": "Streak +1!",
     "tr": "Seri +1!",
-    "ctx": "screens_lesson.dart:869",
+    "ctx": "screens_lesson.dart:872",
     "part": "ui"
   },
   {
     "k": "0ecfa811",
     "en": "Day streak",
     "tr": "Gün serisi",
-    "ctx": "screens_lesson.dart:869",
+    "ctx": "screens_lesson.dart:872",
     "part": "ui"
   },
   {
     "k": "642f9834",
     "en": "Best combo: {0} (record!)",
     "tr": "En uzun kombo: {0} (rekor!)",
-    "ctx": "screens_lesson.dart:885",
+    "ctx": "screens_lesson.dart:888",
     "part": "ui"
   },
   {
     "k": "2bf90e3f",
     "en": "Best combo: {0}",
     "tr": "En uzun kombo: {0}",
-    "ctx": "screens_lesson.dart:886",
+    "ctx": "screens_lesson.dart:889",
     "part": "ui"
   },
   {
     "k": "c3d8e600",
     "en": "Watch a short ad and earn {0} more XP.",
     "tr": "Kısa bir reklam izle, {0} XP daha kazan.",
-    "ctx": "screens_lesson.dart:910",
+    "ctx": "screens_lesson.dart:913",
     "part": "ui"
   },
   {
     "k": "ea17a2c8",
     "en": "WATCH",
     "tr": "İZLE",
-    "ctx": "screens_lesson.dart:914",
+    "ctx": "screens_lesson.dart:917",
     "part": "ui"
   },
   {
     "k": "0a7dd168",
     "en": "You earned a new badge! Go Pro to see it.",
     "tr": "Yeni bir rozet kazandın! Görmek için Pro’ya geç.",
-    "ctx": "screens_lesson.dart:956",
+    "ctx": "screens_lesson.dart:963",
     "part": "ui"
   },
   {
     "k": "b1b4cb9d",
     "en": "You earned {0} new badges! Go Pro to see them.",
     "tr": "{0} yeni rozet kazandın! Görmek için Pro’ya geç.",
-    "ctx": "screens_lesson.dart:957",
+    "ctx": "screens_lesson.dart:964",
     "part": "ui"
   },
   {
     "k": "b67217b2",
     "en": "New badge: {0}",
     "tr": "Yeni rozet: {0}",
-    "ctx": "screens_lesson.dart:971",
+    "ctx": "screens_lesson.dart:978",
     "part": "ui"
   },
   {
     "k": "af4c48cc",
     "en": "You earned {0} new badges!",
     "tr": "{0} yeni rozet kazandın!",
-    "ctx": "screens_lesson.dart:971",
+    "ctx": "screens_lesson.dart:978",
     "part": "ui"
   },
   {
     "k": "8e57302d",
     "en": "No worries. Check the Atlas, review the rhythms and try again.",
     "tr": "Sorun değil. Atlas’a göz at, ritimleri bir daha incele ve yeniden dene.",
-    "ctx": "screens_lesson.dart:1035",
+    "ctx": "screens_lesson.dart:1042",
     "part": "ui"
   },
   {
     "k": "9f81f3ff",
     "en": "LEAVE FOR NOW",
     "tr": "ŞİMDİLİK ÇIK",
-    "ctx": "screens_lesson.dart:1044",
+    "ctx": "screens_lesson.dart:1051",
     "part": "ui"
   },
   {
@@ -3181,140 +3181,140 @@
     "k": "4155597d",
     "en": "Level",
     "tr": "Seviye",
-    "ctx": "screens_profile.dart:65",
+    "ctx": "screens_profile.dart:73",
     "part": "ui"
   },
   {
     "k": "96ab9e1c",
     "en": "{0}/120 XP to the next level",
     "tr": "{0}/120 XP ile sonraki seviye",
-    "ctx": "screens_profile.dart:72",
+    "ctx": "screens_profile.dart:80",
     "part": "ui"
   },
   {
     "k": "ee45df67",
     "en": "Total XP",
     "tr": "Toplam XP",
-    "ctx": "screens_profile.dart:77",
+    "ctx": "screens_profile.dart:85",
     "part": "ui"
   },
   {
     "k": "1d4cfe96",
     "en": "Lessons",
     "tr": "Ders",
-    "ctx": "screens_profile.dart:83",
+    "ctx": "screens_profile.dart:91",
     "part": "ui"
   },
   {
     "k": "226e5635",
     "en": "Rhythms learned",
     "tr": "Öğrenilen ritim",
-    "ctx": "screens_profile.dart:85",
+    "ctx": "screens_profile.dart:93",
     "part": "ui"
   },
   {
     "k": "d6ff347d",
     "en": "60s record",
     "tr": "60 sn rekoru",
-    "ctx": "screens_profile.dart:91",
+    "ctx": "screens_profile.dart:99",
     "part": "ui"
   },
   {
     "k": "7d45d4bf",
     "en": "Streak freezes",
     "tr": "Seri koruma",
-    "ctx": "screens_profile.dart:95",
+    "ctx": "screens_profile.dart:103",
     "part": "ui"
   },
   {
     "k": "6ac4b4f9",
     "en": "Golden hearts",
     "tr": "Altın kalp",
-    "ctx": "screens_profile.dart:97",
+    "ctx": "screens_profile.dart:105",
     "part": "ui"
   },
   {
     "k": "e61928a8",
     "en": "The collection unlocks with Pro",
     "tr": "Koleksiyon Pro ile açılır",
-    "ctx": "screens_profile.dart:112",
+    "ctx": "screens_profile.dart:120",
     "part": "ui"
   },
   {
     "k": "4b058728",
     "en": "Settings",
     "tr": "Ayarlar",
-    "ctx": "screens_profile.dart:120",
+    "ctx": "screens_profile.dart:128",
     "part": "ui"
   },
   {
     "k": "d40ba662",
     "en": "Sound effects",
     "tr": "Ses efektleri",
-    "ctx": "screens_profile.dart:135",
+    "ctx": "screens_profile.dart:143",
     "part": "ui"
   },
   {
     "k": "584a1d74",
     "en": "Music",
     "tr": "Müzik",
-    "ctx": "screens_profile.dart:137",
+    "ctx": "screens_profile.dart:145",
     "part": "ui"
   },
   {
     "k": "bba606c9",
     "en": "Vibration",
     "tr": "Titreşim",
-    "ctx": "screens_profile.dart:146",
+    "ctx": "screens_profile.dart:154",
     "part": "ui"
   },
   {
     "k": "672e9eff",
     "en": "Daily reminder (7 PM)",
     "tr": "Günlük hatırlatma (19:00)",
-    "ctx": "screens_profile.dart:147",
+    "ctx": "screens_profile.dart:155",
     "part": "ui"
   },
   {
     "k": "bd4fb32d",
     "en": "DELETE MY PROGRESS AND LEADERBOARD ENTRY",
     "tr": "İLERLEMEYİ VE SIRALAMA KAYDIMI SİL",
-    "ctx": "screens_profile.dart:157",
+    "ctx": "screens_profile.dart:165",
     "part": "ui"
   },
   {
     "k": "9404cdb8",
     "en": "Delete everything?",
     "tr": "Her şey silinsin mi?",
-    "ctx": "screens_profile.dart:178",
+    "ctx": "screens_profile.dart:186",
     "part": "ui"
   },
   {
     "k": "b82751cc",
     "en": "Your XP, streak, finished lessons and leaderboard entry are deleted. There is no undo. Your Pro membership is not affected.",
     "tr": "XP, seri, tamamlanan dersler ve sıralamadaki kaydın silinir. Geri dönüş yok. Pro üyeliğin etkilenmez.",
-    "ctx": "screens_profile.dart:181",
+    "ctx": "screens_profile.dart:189",
     "part": "ui"
   },
   {
     "k": "89e57617",
     "en": "YES, DELETE",
     "tr": "EVET, SİL",
-    "ctx": "screens_profile.dart:188",
+    "ctx": "screens_profile.dart:196",
     "part": "ui"
   },
   {
     "k": "6dc91243",
     "en": "Your membership is active. Everything is unlocked, no ads.",
     "tr": "Üyeliğin aktif. Tüm içerik açık, reklam yok.",
-    "ctx": "screens_profile.dart:297",
+    "ctx": "screens_profile.dart:305",
     "part": "ui"
   },
   {
     "k": "8817616a",
     "en": "Field notes, all units, unlimited hearts and no ads.",
     "tr": "Saha notları, tüm bölümler, sınırsız kalp ve reklamsız deneyim.",
-    "ctx": "screens_profile.dart:298",
+    "ctx": "screens_profile.dart:306",
     "part": "ui"
   },
   {
@@ -3377,56 +3377,56 @@
     "k": "34d95c40",
     "en": "1 small square = 0.04 s",
     "tr": "1 küçük kare = 0,04 sn",
-    "ctx": "teach.dart:75",
+    "ctx": "teach.dart:80",
     "part": "course"
   },
   {
     "k": "3eb1a32a",
     "en": "1 large square",
     "tr": "1 büyük kare",
-    "ctx": "teach.dart:85",
+    "ctx": "teach.dart:91",
     "part": "course"
   },
   {
     "k": "cd7b038c",
     "en": "= 5 small = 0.20 s",
     "tr": "= 5 küçük = 0,20 sn",
-    "ctx": "teach.dart:86",
+    "ctx": "teach.dart:92",
     "part": "course"
   },
   {
     "k": "34c32a39",
     "en": "5 large squares = 1 second",
     "tr": "5 büyük kare = 1 saniye",
-    "ctx": "teach.dart:97",
+    "ctx": "teach.dart:103",
     "part": "course"
   },
   {
     "k": "6bc0d544",
     "en": "PR  0.12-0.20 s",
     "tr": "PR  0,12-0,20 sn",
-    "ctx": "teach.dart:179",
+    "ctx": "teach.dart:185",
     "part": "course"
   },
   {
     "k": "2ece2993",
     "en": "QRS  < 0.12 s",
     "tr": "QRS  < 0,12 sn",
-    "ctx": "teach.dart:180",
+    "ctx": "teach.dart:186",
     "part": "course"
   },
   {
     "k": "828a7685",
     "en": "Regular: the R-R intervals are equal",
     "tr": "Düzenli: R-R aralıkları eşit",
-    "ctx": "teach.dart:205",
+    "ctx": "teach.dart:211",
     "part": "course"
   },
   {
     "k": "8110d040",
     "en": "Irregularly irregular: the intervals are random",
     "tr": "Düzensiz düzensiz: aralıklar rastgele",
-    "ctx": "teach.dart:209",
+    "ctx": "teach.dart:215",
     "part": "course"
   },
   {

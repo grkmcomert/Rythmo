@@ -118,12 +118,9 @@ void main(List<String> args) {
     final d = Directory('$root/fastlane/metadata/$loc')..createSync(recursive: true);
     for (final field in ['name', 'subtitle', 'keywords', 'promotional_text', 'description', 'release_notes']) {
       var text = (m[field] as String).trim();
-      if (field == 'description') {
-        // Apple standart EULA bağlantısı her dilde aynı etiketle: "EULA: <url>"
-        text = text
-            .split('\n')
-            .map((l) => l.contains('stdeula') ? 'EULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/' : l)
-            .join('\n');
+      if (field == 'description' && !text.contains('stdeula')) {
+        // EULA bağlantısı yoksa eklenir; varsa dildeki etiketiyle olduğu gibi kalır (App Store'daki metin bozulmasın).
+        text = '$text\nEULA: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
       }
       File('${d.path}/$field.txt').writeAsStringSync('$text\n');
     }
