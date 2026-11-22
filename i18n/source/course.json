@@ -3,1159 +3,973 @@
     "k": "82cfce39",
     "en": "Which rhythm does this strip show?",
     "tr": "Bu şerit hangi ritmi gösteriyor?",
-    "ctx": "course.dart:238"
+    "ctx": "course.dart:240"
   },
   {
     "k": "739e1154",
     "en": "Which strip belongs to {0}?",
     "tr": "Hangi şerit {0} ritmine ait?",
-    "ctx": "course.dart:252"
+    "ctx": "course.dart:254"
   },
   {
     "k": "782368b7",
     "en": "Which rhythm is being described?",
     "tr": "Hangi ritim tarif ediliyor?",
-    "ctx": "course.dart:266"
+    "ctx": "course.dart:268"
   },
   {
     "k": "46f16ad2",
     "en": "True or false?",
     "tr": "Doğru mu, yanlış mı?",
-    "ctx": "course.dart:278"
+    "ctx": "course.dart:280"
   },
   {
     "k": "cdde5e05",
     "en": "True",
     "tr": "Doğru",
-    "ctx": "course.dart:279"
+    "ctx": "course.dart:281"
   },
   {
     "k": "977555f8",
     "en": "False",
     "tr": "Yanlış",
-    "ctx": "course.dart:279"
+    "ctx": "course.dart:281"
   },
   {
     "k": "400e3db1",
     "en": "True.",
     "tr": "Doğru.",
-    "ctx": "course.dart:281"
+    "ctx": "course.dart:283"
   },
   {
     "k": "43b61fe2",
     "en": "False.",
     "tr": "Yanlış.",
-    "ctx": "course.dart:281"
+    "ctx": "course.dart:283"
   },
   {
     "k": "e842d6dd",
     "en": "VF is shockable: an immediate asynchronous shock, then 2 minutes of CPR.",
     "tr": "VF şoklanabilir ritimdir: hemen asenkron şok, ardından 2 dk CPR.",
-    "ctx": "course.dart:324"
+    "ctx": "course.dart:326"
   },
   {
     "k": "1bda6aba",
     "en": "Pulseless VT is managed like VF: an asynchronous shock, then 2 minutes of CPR.",
     "tr": "Nabızsız VT, VF gibi yönetilir: asenkron şok, ardından 2 dk CPR.",
-    "ctx": "course.dart:325"
+    "ctx": "course.dart:327"
   },
   {
     "k": "835efc2c",
     "en": "Pulseless torsades is shocked (asynchronous), then 2 minutes of CPR.",
     "tr": "Nabızsız torsades şoklanır (asenkron), ardından 2 dk CPR.",
-    "ctx": "course.dart:326"
+    "ctx": "course.dart:328"
   },
   {
     "k": "0f564701",
     "en": "Asystole is not shocked: CPR + epinephrine. Check the cables, lead and gain.",
     "tr": "Asistoli şoklanmaz: CPR + adrenalin. Kabloları, derivasyonu ve kazancı kontrol et.",
-    "ctx": "course.dart:327"
+    "ctx": "course.dart:329"
   },
   {
     "k": "b2e7b090",
     "en": "There is an organized rhythm but no pulse: this is PEA. No shock, CPR + epinephrine, the H's and T's.",
     "tr": "Monitörde düzenli bir ritim var ama nabız yok: bu PEA’dır. Şok yok, CPR + adrenalin, H’ler ve T’ler.",
-    "ctx": "course.dart:328"
+    "ctx": "course.dart:330"
   },
   {
     "k": "fa534865",
     "en": "A slow, wide rhythm without a pulse is managed as PEA: no shock, CPR + epinephrine.",
     "tr": "Nabızsız yavaş, geniş bir ritim PEA olarak yönetilir: şok yok, CPR + adrenalin.",
-    "ctx": "course.dart:329"
+    "ctx": "course.dart:331"
   },
   {
     "k": "b4df8a9c",
     "en": "The patient is unresponsive, not breathing and has no pulse. The monitor shows this rhythm. Is a shock indicated?",
     "tr": "Hasta yanıtsız, solunumu yok ve nabız alınamıyor. Monitörde bu ritim var. Şok endike mi?",
-    "ctx": "course.dart:335"
+    "ctx": "course.dart:337"
   },
   {
     "k": "0c71b556",
     "en": "Yes, shock",
     "tr": "Evet, şok ver",
-    "ctx": "course.dart:339"
+    "ctx": "course.dart:341"
   },
   {
     "k": "42256751",
     "en": "No shock: CPR + epinephrine",
     "tr": "Hayır, şok yok: CPR + adrenalin",
-    "ctx": "course.dart:339"
+    "ctx": "course.dart:341"
   },
   {
     "k": "7cf3145c",
     "en": "The ECG paper is a map",
     "tr": "EKG kağıdı bir harita",
-    "ctx": "course.dart:424"
+    "ctx": "course.dart:465"
   },
   {
     "k": "a762e15a",
     "en": "Time runs from left to right, electrical strength (voltage) goes up and down. The heart draws its path across this map.",
     "tr": "Soldan sağa zaman akar, aşağıdan yukarı elektrik gücü (voltaj) çıkar. Kalbin çizdiği yol bu haritada ilerler.",
-    "ctx": "course.dart:426"
+    "ctx": "course.dart:467"
   },
   {
     "k": "4e680d42",
     "en": "Small squares come in groups of 5. A square with thick edges is a large square: 5 small = 1 large.",
     "tr": "Küçük kareler 5'erli gruplanır. Kalın çizgili kareye büyük kare denir: 5 küçük = 1 büyük.",
-    "ctx": "course.dart:427"
+    "ctx": "course.dart:468"
   },
   {
     "k": "6c669e3d",
     "en": "The paper normally runs at 25 mm/s. No need to memorize it, the time of each square is ready on the next page.",
     "tr": "Kağıt standart olarak 25 mm/sn hızla akar. Bunu ezberlemene gerek yok, karelerin süresi bir sonraki sayfada hazır.",
-    "ctx": "course.dart:428"
+    "ctx": "course.dart:469"
   },
   {
     "k": "fefe4a54",
     "en": "How long each square lasts",
     "tr": "Karelerin süresi",
-    "ctx": "course.dart:433"
+    "ctx": "course.dart:474"
   },
   {
     "k": "60d18c6a",
     "en": "Read these four lines once. After that it all flows like a game.",
     "tr": "Aşağıdaki dört satırı bir kez oku. Sonrası bir oyun gibi akıp gidiyor.",
-    "ctx": "course.dart:435"
+    "ctx": "course.dart:476"
   },
   {
     "k": "bc17cff5",
     "en": "1 small square|0.04 s",
     "tr": "1 küçük kare|0,04 sn",
-    "ctx": "course.dart:438"
+    "ctx": "course.dart:479"
   },
   {
     "k": "b50dde32",
     "en": "1 large square (5 small)|0.20 s",
     "tr": "1 büyük kare (5 küçük)|0,20 sn",
-    "ctx": "course.dart:439"
+    "ctx": "course.dart:480"
   },
   {
     "k": "f97f8a79",
     "en": "5 large squares|1 s",
     "tr": "5 büyük kare|1 sn",
-    "ctx": "course.dart:440"
+    "ctx": "course.dart:481"
   },
   {
     "k": "5fbb8c16",
     "en": "30 large squares|6 s",
     "tr": "30 büyük kare|6 sn",
-    "ctx": "course.dart:441"
-  },
-  {
-    "k": "d9cfb673",
-    "en": "Heart rate: learn the song",
-    "tr": "Kalp hızı: şarkıyı öğren",
-    "ctx": "course.dart:445"
-  },
-  {
-    "k": "418a74e8",
-    "en": "How many large squares between two R waves? Count them and read off the song: 300, 150, 100, 75, 60, 50. No dividing, just a song!",
-    "tr": "İki R dalgası arasında kaç büyük kare var? Say ve şu sırayı oku: 300, 150, 100, 75, 60, 50. Bölme yok, sadece şarkı!",
-    "ctx": "course.dart:447"
+    "ctx": "course.dart:482"
   },
   {
     "k": "7963ea4a",
     "en": "Irregular rhythm is even easier: count the QRS complexes in a 6-second strip and add a zero. 8 QRS → 80 bpm.",
     "tr": "Düzensiz ritimde daha da kolay: 6 saniyelik şeritte kaç QRS var? Say, sonuna sıfır ekle. 8 QRS → 80/dk.",
-    "ctx": "course.dart:448"
+    "ctx": "course.dart:535"
   },
   {
     "k": "8f1ee052",
     "en": "1 large square|300 bpm",
     "tr": "1 büyük kare|300/dk",
-    "ctx": "course.dart:452"
+    "ctx": "course.dart:521"
   },
   {
     "k": "1afd22a1",
     "en": "2 large squares|150 bpm",
     "tr": "2 büyük kare|150/dk",
-    "ctx": "course.dart:453"
+    "ctx": "course.dart:522"
   },
   {
     "k": "6af2d567",
     "en": "3 large squares|100 bpm",
     "tr": "3 büyük kare|100/dk",
-    "ctx": "course.dart:454"
+    "ctx": "course.dart:523"
   },
   {
     "k": "274aeccd",
     "en": "4 large squares|75 bpm",
     "tr": "4 büyük kare|75/dk",
-    "ctx": "course.dart:455"
+    "ctx": "course.dart:524"
   },
   {
     "k": "b61bb30e",
     "en": "5 large squares|60 bpm",
     "tr": "5 büyük kare|60/dk",
-    "ctx": "course.dart:456"
+    "ctx": "course.dart:525"
   },
   {
     "k": "d69af19a",
     "en": "6 large squares|50 bpm",
     "tr": "6 büyük kare|50/dk",
-    "ctx": "course.dart:457"
+    "ctx": "course.dart:526"
   },
   {
     "k": "fd441766",
     "en": "The story of one beat",
     "tr": "Bir atımın hikâyesi",
-    "ctx": "course.dart:464"
+    "ctx": "course.dart:427"
   },
   {
     "k": "182b2ec7",
     "en": "The electrical signal first activates the atria, then the ventricles.",
     "tr": "Elektrik önce atriyumları, sonra ventrikülleri harekete geçirir.",
-    "ctx": "course.dart:466"
+    "ctx": "course.dart:429"
   },
   {
     "k": "bd3548c4",
     "en": "P wave: electrical activation of the atria (atrial depolarization).",
     "tr": "P dalgası: atriyumların elektriksel aktivasyonu (atriyal depolarizasyon).",
-    "ctx": "course.dart:467"
+    "ctx": "course.dart:430"
   },
   {
     "k": "61e47131",
     "en": "QRS complex: electrical activation of the ventricles (ventricular depolarization).",
     "tr": "QRS kompleksi: ventriküllerin elektriksel aktivasyonu (ventriküler depolarizasyon).",
-    "ctx": "course.dart:468"
+    "ctx": "course.dart:431"
   },
   {
     "k": "ea8ed63d",
     "en": "T wave: the ventricles recharging (ventricular repolarization).",
     "tr": "T dalgası: ventriküllerin yeniden şarj olması (ventriküler repolarizasyon).",
-    "ctx": "course.dart:469"
+    "ctx": "course.dart:432"
   },
   {
     "k": "06b494ce",
     "en": "The heart’s wiring",
     "tr": "Kalbin elektrik yolu",
-    "ctx": "course.dart:474"
+    "ctx": "course.dart:447"
   },
   {
     "k": "139caf28",
     "en": "The impulse is born in the SA node and spreads through the atria: the P wave.",
     "tr": "Uyarı SA nodda doğar ve atriyumlara yayılır: P dalgası.",
-    "ctx": "course.dart:476"
+    "ctx": "course.dart:449"
   },
   {
     "k": "bc8c0947",
     "en": "It pauses briefly in the AV node: most of the PR interval is this pause.",
     "tr": "AV nodda kısa bir süre bekler: PR aralığının büyük kısmı bu beklemedir.",
-    "ctx": "course.dart:477"
+    "ctx": "course.dart:450"
   },
   {
     "k": "c717df65",
     "en": "It travels down the bundle of His, the bundle branches and the Purkinje fibers to the ventricles: the QRS complex.",
     "tr": "His demeti, dal ve Purkinje lifleriyle ventriküllere iner: QRS kompleksi.",
-    "ctx": "course.dart:478"
+    "ctx": "course.dart:451"
   },
   {
     "k": "c7dda752",
     "en": "If the upper pacemaker goes silent, a lower one takes over (an escape rhythm). The lower it is, the slower it fires:",
     "tr": "Üstteki merkez susarsa alttaki devreye girer (kaçış ritmi). Aşağı indikçe hız düşer:",
-    "ctx": "course.dart:479"
+    "ctx": "course.dart:452"
   },
   {
     "k": "bdedd759",
     "en": "SA node (normal pacemaker)|60-100 bpm",
     "tr": "SA nod (normal pacemaker)|60-100/dk",
-    "ctx": "course.dart:482"
+    "ctx": "course.dart:455"
   },
   {
     "k": "18ca59cd",
     "en": "AV node / junction|40-60 bpm",
     "tr": "AV nod / kavşak (junctional)|40-60/dk",
-    "ctx": "course.dart:483"
+    "ctx": "course.dart:456"
   },
   {
     "k": "cacbbf04",
     "en": "Ventricles|20-40 bpm",
     "tr": "Ventriküller|20-40/dk",
-    "ctx": "course.dart:484"
+    "ctx": "course.dart:457"
   },
   {
     "k": "794204d8",
     "en": "The parts of the QRS",
     "tr": "QRS’in parçaları",
-    "ctx": "course.dart:488"
+    "ctx": "course.dart:437"
   },
   {
     "k": "871b93b3",
     "en": "Q wave: the first negative (downward) deflection before the R.",
     "tr": "Q dalgası: R’dan önceki ilk negatif (aşağı) sapma.",
-    "ctx": "course.dart:490"
+    "ctx": "course.dart:439"
   },
   {
     "k": "ba118fa1",
     "en": "R wave: the first positive (upward) deflection.",
     "tr": "R dalgası: ilk pozitif (yukarı) sapma.",
-    "ctx": "course.dart:491"
+    "ctx": "course.dart:440"
   },
   {
     "k": "5f73d071",
     "en": "S wave: the negative deflection after the R.",
     "tr": "S dalgası: R’dan sonraki negatif sapma.",
-    "ctx": "course.dart:492"
+    "ctx": "course.dart:441"
   },
   {
     "k": "ce4c0529",
     "en": "You may not see all three in every rhythm, but together they are called the QRS complex.",
     "tr": "Üçü de her ritimde görünmeyebilir ama topluca QRS kompleksi denir.",
-    "ctx": "course.dart:493"
+    "ctx": "course.dart:442"
   },
   {
     "k": "9a956313",
     "en": "Intervals and normal values",
     "tr": "Aralıklar ve normal değerler",
-    "ctx": "course.dart:498"
+    "ctx": "course.dart:486"
   },
   {
     "k": "688fef2f",
     "en": "PR interval: from the start of the P wave to the start of the QRS. Normal is 0.12-0.20 s (3-5 small squares).",
     "tr": "PR aralığı: P dalgasının başlangıcından QRS’in başlangıcına kadar. Normali 0,12-0,20 sn (3-5 küçük kare).",
-    "ctx": "course.dart:500"
+    "ctx": "course.dart:488"
   },
   {
     "k": "0ef18835",
     "en": "QRS duration: normally shorter than 0.12 s (less than 3 small squares). This is called a narrow QRS.",
     "tr": "QRS süresi: normalde 0,12 sn’den kısadır (3 küçük kareden az). Buna dar QRS denir.",
-    "ctx": "course.dart:501"
+    "ctx": "course.dart:489"
   },
   {
     "k": "a1aecd4b",
     "en": "A QRS of 0.12 s or more is wide: it suggests a ventricular origin or a conduction problem.",
     "tr": "0,12 sn ve üstü QRS geniştir: ventriküler köken ya da iletim bozukluğu düşündürür.",
-    "ctx": "course.dart:502"
+    "ctx": "course.dart:490"
   },
   {
     "k": "dfec36a3",
     "en": "QT interval: from the start of the QRS to the end of the T wave. It changes with heart rate; at normal rates it is roughly shorter than half the R-R interval. A long QT raises the risk of torsades de pointes.",
     "tr": "QT aralığı: QRS’in başlangıcından T dalgasının sonuna kadar. Kalp hızıyla değişir; normal hızda kabaca R-R aralığının yarısından kısadır. Uzun QT, torsades de pointes riskini artırır.",
-    "ctx": "course.dart:503"
+    "ctx": "course.dart:491"
   },
   {
     "k": "f941f2f2",
     "en": "Look at every rhythm in the same order",
     "tr": "Her ritme aynı sırayla bak",
-    "ctx": "course.dart:512"
+    "ctx": "course.dart:501"
   },
   {
     "k": "df5ca4b0",
     "en": "1. Rate",
     "tr": "1. Hız",
-    "ctx": "course.dart:514"
+    "ctx": "course.dart:503"
   },
   {
     "k": "8785fa14",
     "en": "2. Regularity (is the rhythm regular?)",
     "tr": "2. Düzen (ritim düzenli mi?)",
-    "ctx": "course.dart:515"
+    "ctx": "course.dart:504"
   },
   {
     "k": "b4fcfbd5",
     "en": "3. P wave",
     "tr": "3. P dalgası",
-    "ctx": "course.dart:516"
+    "ctx": "course.dart:505"
   },
   {
     "k": "def23e28",
     "en": "4. PR interval",
     "tr": "4. PR aralığı",
-    "ctx": "course.dart:517"
+    "ctx": "course.dart:506"
   },
   {
     "k": "9f93a42a",
     "en": "5. QRS width",
     "tr": "5. QRS genişliği",
-    "ctx": "course.dart:518"
+    "ctx": "course.dart:507"
   },
   {
     "k": "d019daf5",
     "en": "If you always keep the same order, you will never miss a clue.",
     "tr": "Sırayı hep aynı tutarsan hiçbir ipucunu kaçırmazsın.",
-    "ctx": "course.dart:519"
+    "ctx": "course.dart:508"
   },
   {
     "k": "d019fdd6",
     "en": "Rate and regularity",
     "tr": "Hız ve düzen",
-    "ctx": "course.dart:523"
+    "ctx": "course.dart:530"
   },
   {
     "k": "ff781650",
     "en": "A rate below 60 is called bradycardia, 60-100 is normal, and above 100 is called tachycardia.",
     "tr": "Hız 60’ın altındaysa bradikardi, 60-100 arasıysa normal, 100’ün üstündeyse taşikardi denir.",
-    "ctx": "course.dart:525"
+    "ctx": "course.dart:532"
   },
   {
     "k": "66f79e5f",
     "en": "If the R-R intervals are equal, the rhythm is regular.",
     "tr": "R-R aralıkları eşitse ritim düzenlidir.",
-    "ctx": "course.dart:526"
+    "ctx": "course.dart:533"
   },
   {
     "k": "8f929f72",
     "en": "If the intervals differ, it is irregular. If there is no pattern at all, it is called irregularly irregular.",
     "tr": "Aralıklar birbirinden farklıysa düzensizdir. Hiçbir örüntü yoksa buna düzensiz düzensiz denir.",
-    "ctx": "course.dart:527"
+    "ctx": "course.dart:534"
   },
   {
     "k": "f15c1647",
     "en": "P wave, PR and QRS",
     "tr": "P dalgası, PR ve QRS",
-    "ctx": "course.dart:532"
+    "ctx": "course.dart:540"
   },
   {
     "k": "960a0e5d",
     "en": "Is there a P wave? Does it come before every QRS?",
     "tr": "P dalgası var mı? Her QRS’den önce mi geliyor?",
-    "ctx": "course.dart:534"
+    "ctx": "course.dart:542"
   },
   {
     "k": "56e4040f",
     "en": "If the PR is longer than 0.20 s, AV conduction is slowed.",
     "tr": "PR 0,20 sn’den uzunsa AV iletim yavaşlamıştır.",
-    "ctx": "course.dart:535"
+    "ctx": "course.dart:660"
   },
   {
     "k": "cebaf9a4",
     "en": "A QRS shorter than 0.12 s is narrow, 0.12 s or more is wide.",
     "tr": "QRS 0,12 sn’den kısaysa dar, 0,12 sn ve üstüyse geniştir.",
-    "ctx": "course.dart:536"
+    "ctx": "course.dart:544"
   },
   {
     "k": "354f911e",
     "en": "The answers to these five steps give you the name of the rhythm.",
     "tr": "Bu beş adımın cevapları ritmin adını koydurur.",
-    "ctx": "course.dart:537"
+    "ctx": "course.dart:545"
   },
   {
     "k": "f58724fe",
     "en": "Patient first, then the monitor",
     "tr": "Önce hasta, sonra monitör",
-    "ctx": "course.dart:541"
+    "ctx": "course.dart:549"
   },
   {
     "k": "f9d3ef1e",
     "en": "Whatever the monitor shows, look at the patient first: consciousness, breathing, pulse.",
     "tr": "Monitörde ne görürsen gör, önce hastaya bak: bilinç, solunum, nabız.",
-    "ctx": "course.dart:543"
+    "ctx": "course.dart:551"
   },
   {
     "k": "e6f607e6",
     "en": "No pulse means cardiac arrest; the rhythm only decides which path you take.",
     "tr": "Nabız yoksa bu bir kalp durmasıdır; ritim yalnızca hangi yoldan gideceğini belirler.",
-    "ctx": "course.dart:544"
+    "ctx": "course.dart:552"
   },
   {
     "k": "ef30cf6e",
     "en": "If there is a pulse, ask: is the patient stable or unstable?",
     "tr": "Nabız varsa sor: hasta kararlı mı, kararsız mı?",
-    "ctx": "course.dart:545"
+    "ctx": "course.dart:553"
   },
   {
     "k": "411c282a",
     "en": "Signs of instability: hypotension, altered consciousness, signs of shock (cold, pale, sweaty skin), ischemic chest pain, acute heart failure.",
     "tr": "Kararsızlık belirtileri: hipotansiyon, bilinç bulanıklığı, şok bulguları (soğuk, soluk, terli cilt), iskemik göğüs ağrısı, akut kalp yetmezliği.",
-    "ctx": "course.dart:546"
+    "ctx": "course.dart:554"
   },
   {
     "k": "2a8eb71d",
     "en": "The same rhythm can mean \"watch and wait\" in a stable patient and \"act now\" in an unstable one.",
     "tr": "Aynı ritim kararlı hastada beklemeye, kararsız hastada acil müdahaleye karar verdirir.",
-    "ctx": "course.dart:548"
+    "ctx": "course.dart:556"
   },
   {
     "k": "bbb64eab",
     "en": "On the ECG paper, how many seconds is 1 small square on the horizontal axis?",
     "tr": "EKG kağıdında yatay eksende 1 küçük kare kaç saniyedir?",
-    "ctx": "course.dart:590"
+    "ctx": "course.dart:623"
   },
   {
     "k": "9ba01752",
     "en": "0.04 s",
     "tr": "0,04 sn",
-    "ctx": "course.dart:590"
+    "ctx": "course.dart:628"
   },
   {
     "k": "41622238",
     "en": "0.20 s",
     "tr": "0,20 sn",
-    "ctx": "course.dart:591"
+    "ctx": "course.dart:628"
   },
   {
     "k": "cab06d2f",
     "en": "0.10 s",
     "tr": "0,10 sn",
-    "ctx": "course.dart:591"
+    "ctx": "course.dart:624"
   },
   {
     "k": "2a5a8405",
     "en": "1 s",
     "tr": "1 sn",
-    "ctx": "course.dart:591"
+    "ctx": "course.dart:627"
   },
   {
     "k": "5f2660af",
     "en": "At the standard speed, 1 small square is 0.04 seconds.",
     "tr": "Standart hızda 1 küçük kare 0,04 saniyedir.",
-    "ctx": "course.dart:591"
+    "ctx": "course.dart:624"
   },
   {
     "k": "2ed9ddf2",
     "en": "How many seconds is 1 large square (5 small squares)?",
     "tr": "1 büyük kare (5 küçük kare) kaç saniyedir?",
-    "ctx": "course.dart:592"
+    "ctx": "course.dart:625"
   },
   {
     "k": "43e041ca",
     "en": "0.40 s",
     "tr": "0,40 sn",
-    "ctx": "course.dart:593"
+    "ctx": "course.dart:628"
   },
   {
     "k": "a9af900a",
     "en": "5 × 0.04 = 0.20 s. 5 large squares make exactly 1 second.",
     "tr": "5 × 0,04 = 0,20 sn. 5 büyük kare tam 1 saniye eder.",
-    "ctx": "course.dart:593"
+    "ctx": "course.dart:626"
   },
   {
     "k": "265c6ff4",
     "en": "About how many large squares are between two consecutive R waves on this strip?",
     "tr": "Bu şeritte iki ardışık R dalgası arası yaklaşık kaç büyük kare?",
-    "ctx": "course.dart:594"
+    "ctx": "course.dart:650"
   },
   {
     "k": "b9abb94f",
     "en": "Count the large squares (thick lines): the R-R interval is 4 large squares.",
     "tr": "Izgaradaki kalın çizgili büyük kareleri say: R-R aralığı 4 büyük kare.",
-    "ctx": "course.dart:595"
-  },
-  {
-    "k": "eec68921",
-    "en": "Remember the song: R-R is 4 large squares. Heart rate?",
-    "tr": "Şarkıyı hatırla: R-R arası 4 büyük kare. Kalp hızı?",
-    "ctx": "course.dart:597"
+    "ctx": "course.dart:651"
   },
   {
     "k": "245916f4",
     "en": "75 bpm",
     "tr": "75/dk",
-    "ctx": "course.dart:597"
+    "ctx": "course.dart:653"
   },
   {
     "k": "57853284",
     "en": "40 bpm",
     "tr": "40/dk",
-    "ctx": "course.dart:598"
+    "ctx": "course.dart:654"
   },
   {
     "k": "31ea3028",
     "en": "110 bpm",
     "tr": "110/dk",
-    "ctx": "course.dart:598"
+    "ctx": "course.dart:654"
   },
   {
     "k": "74ebad93",
     "en": "160 bpm",
     "tr": "160/dk",
-    "ctx": "course.dart:598"
+    "ctx": "course.dart:654"
   },
   {
     "k": "5235b5ed",
     "en": "300, 150, 100, 75: the fourth number is 75.",
     "tr": "300, 150, 100, 75: dördüncü sayı 75.",
-    "ctx": "course.dart:598"
-  },
-  {
-    "k": "13a5eb54",
-    "en": "Two consecutive R waves are 3 large squares apart. In a regular rhythm, about what is the rate?",
-    "tr": "İki ardışık R dalgası arası 3 büyük kare. Düzenli ritimde hız yaklaşık kaçtır?",
-    "ctx": "course.dart:600"
-  },
-  {
-    "k": "58dd21a1",
-    "en": "100 bpm",
-    "tr": "100/dk",
-    "ctx": "course.dart:600"
-  },
-  {
-    "k": "5f99e712",
-    "en": "60 bpm",
-    "tr": "60/dk",
-    "ctx": "course.dart:601"
-  },
-  {
-    "k": "ccdd068c",
-    "en": "150 bpm",
-    "tr": "150/dk",
-    "ctx": "course.dart:601"
-  },
-  {
-    "k": "73cd0be5",
-    "en": "300, 150, 100: the third number is 100.",
-    "tr": "300, 150, 100: üçüncü sayı 100.",
-    "ctx": "course.dart:601"
-  },
-  {
-    "k": "1a9019f9",
-    "en": "If the R-R interval is 2 large squares, about what is the heart rate?",
-    "tr": "R-R aralığı 2 büyük kare ise kalp hızı yaklaşık kaçtır?",
-    "ctx": "course.dart:602"
-  },
-  {
-    "k": "bf9f820b",
-    "en": "300 bpm",
-    "tr": "300/dk",
-    "ctx": "course.dart:603"
-  },
-  {
-    "k": "1cf1127c",
-    "en": "300, 150: the second number is 150.",
-    "tr": "300, 150: ikinci sayı 150.",
-    "ctx": "course.dart:603"
-  },
-  {
-    "k": "d592b12d",
-    "en": "In an irregular rhythm there are 9 QRS complexes in a 6-second strip. Add a zero: about what is the heart rate?",
-    "tr": "Düzensiz bir ritimde 6 saniyelik şeritte 9 QRS var. Sonuna sıfır ekle: kalp hızı yaklaşık kaçtır?",
-    "ctx": "course.dart:604"
-  },
-  {
-    "k": "5630f4b1",
-    "en": "90 bpm",
-    "tr": "90/dk",
-    "ctx": "course.dart:604"
-  },
-  {
-    "k": "c13cced1",
-    "en": "54 bpm",
-    "tr": "54/dk",
-    "ctx": "course.dart:605"
-  },
-  {
-    "k": "6147d275",
-    "en": "In an irregular rhythm, add a zero to the QRS count in 6 seconds: 9 → 90.",
-    "tr": "Düzensiz ritimde 6 saniyedeki QRS sayısının sonuna sıfır eklenir: 9 → 90.",
-    "ctx": "course.dart:605"
+    "ctx": "course.dart:654"
   },
   {
     "k": "b296470d",
     "en": "What does the P wave represent?",
     "tr": "P dalgası neyi temsil eder?",
-    "ctx": "course.dart:609"
+    "ctx": "course.dart:598"
   },
   {
     "k": "55b394b7",
     "en": "Atrial depolarization",
     "tr": "Atriyal depolarizasyon",
-    "ctx": "course.dart:609"
+    "ctx": "course.dart:605"
   },
   {
     "k": "ed3e45c1",
     "en": "Ventricular depolarization",
     "tr": "Ventriküler depolarizasyon",
-    "ctx": "course.dart:610"
+    "ctx": "course.dart:605"
   },
   {
     "k": "14b1a7ff",
     "en": "Ventricular repolarization",
     "tr": "Ventriküler repolarizasyon",
-    "ctx": "course.dart:610"
+    "ctx": "course.dart:604"
   },
   {
     "k": "3bb2d85e",
     "en": "The signal spreading to the ventricles",
     "tr": "Sinyalin ventriküle yayılmasını",
-    "ctx": "course.dart:610"
+    "ctx": "course.dart:599"
   },
   {
     "k": "2ef57c1e",
     "en": "P: the two atria being electrically activated.",
     "tr": "P: iki atriyumun elektriksel olarak aktive olması.",
-    "ctx": "course.dart:611"
+    "ctx": "course.dart:600"
   },
   {
     "k": "92323e8c",
     "en": "What does the QRS complex represent?",
     "tr": "QRS kompleksi neyi temsil eder?",
-    "ctx": "course.dart:612"
+    "ctx": "course.dart:601"
   },
   {
     "k": "2d61b4b9",
     "en": "Atrial repolarization",
     "tr": "Atriyal repolarizasyon",
-    "ctx": "course.dart:613"
+    "ctx": "course.dart:605"
   },
   {
     "k": "9e4ab1f6",
     "en": "QRS: the ventricles being activated rapidly.",
     "tr": "QRS: ventriküllerin hızla aktive olması.",
-    "ctx": "course.dart:614"
+    "ctx": "course.dart:603"
   },
   {
     "k": "4e3526b1",
     "en": "What does the T wave represent?",
     "tr": "T dalgası neyi temsil eder?",
-    "ctx": "course.dart:615"
+    "ctx": "course.dart:604"
   },
   {
     "k": "16100e79",
     "en": "T: the ventricles recharging.",
     "tr": "T: ventriküllerin yeniden şarj olması.",
-    "ctx": "course.dart:617"
+    "ctx": "course.dart:606"
   },
   {
     "k": "27c3131b",
     "en": "What is the normal PR interval?",
     "tr": "Normal PR aralığı nedir?",
-    "ctx": "course.dart:618"
+    "ctx": "course.dart:629"
   },
   {
     "k": "ffdd29fd",
     "en": "0.12-0.20 s (3-5 small squares)",
     "tr": "0,12-0,20 sn (3-5 küçük kare)",
-    "ctx": "course.dart:618"
+    "ctx": "course.dart:629"
   },
   {
     "k": "19b7e1dd",
     "en": "0.04-0.08 s",
     "tr": "0,04-0,08 sn",
-    "ctx": "course.dart:619"
+    "ctx": "course.dart:630"
   },
   {
     "k": "ba33fbd7",
     "en": "0.20-0.40 s",
     "tr": "0,20-0,40 sn",
-    "ctx": "course.dart:619"
+    "ctx": "course.dart:630"
   },
   {
     "k": "b5bf1d7f",
     "en": "0.40-0.60 s",
     "tr": "0,40-0,60 sn",
-    "ctx": "course.dart:619"
+    "ctx": "course.dart:630"
   },
   {
     "k": "08eef4ad",
     "en": "The PR is normally 3-5 small squares: 0.12-0.20 s.",
     "tr": "PR normalde 3-5 küçük karedir: 0,12-0,20 sn.",
-    "ctx": "course.dart:620"
+    "ctx": "course.dart:631"
   },
   {
     "k": "bb8b8f2e",
     "en": "How is the QRS on this strip?",
     "tr": "Bu şeritte QRS nasıl?",
-    "ctx": "course.dart:621"
+    "ctx": "course.dart:637"
   },
   {
     "k": "e2523e25",
     "en": "Narrow (shorter than 0.12 s)",
     "tr": "Dar (0,12 sn’den kısa)",
-    "ctx": "course.dart:621"
+    "ctx": "course.dart:638"
   },
   {
     "k": "ef89a603",
     "en": "Wide (0.12 s or more)",
     "tr": "Geniş (0,12 sn ve üstü)",
-    "ctx": "course.dart:622"
+    "ctx": "course.dart:637"
   },
   {
     "k": "f57752f7",
     "en": "The QRS is thin and sharp: narrow. It travels the normal pathway.",
     "tr": "QRS ince ve sivri: dar. Normal iletim yolundan geliyor.",
-    "ctx": "course.dart:622"
+    "ctx": "course.dart:633"
   },
   {
     "k": "e24bb028",
     "en": "The QRS is thick and wide: it suggests a ventricular origin or a conduction problem.",
     "tr": "QRS kalın ve geniş: ventriküler köken ya da iletim bozukluğu düşündürür.",
-    "ctx": "course.dart:625"
+    "ctx": "course.dart:638"
   },
   {
     "k": "d74c4a2e",
     "en": "Which is the first positive (upward) deflection in the QRS?",
     "tr": "QRS içindeki ilk pozitif (yukarı) sapma hangisidir?",
-    "ctx": "course.dart:627"
+    "ctx": "course.dart:607"
   },
   {
     "k": "e5209f26",
     "en": "R wave",
     "tr": "R dalgası",
-    "ctx": "course.dart:627"
+    "ctx": "course.dart:607"
   },
   {
     "k": "8587670d",
     "en": "Q wave",
     "tr": "Q dalgası",
-    "ctx": "course.dart:628"
+    "ctx": "course.dart:608"
   },
   {
     "k": "469b432f",
     "en": "S wave",
     "tr": "S dalgası",
-    "ctx": "course.dart:628"
+    "ctx": "course.dart:608"
   },
   {
     "k": "942f998c",
     "en": "P wave",
     "tr": "P dalgası",
-    "ctx": "course.dart:628"
+    "ctx": "course.dart:608"
   },
   {
     "k": "8fad5048",
     "en": "Q: first negative deflection. R: first positive deflection. S: negative deflection after the R.",
     "tr": "Q: ilk negatif sapma. R: ilk pozitif sapma. S: R’dan sonraki negatif sapma.",
-    "ctx": "course.dart:629"
+    "ctx": "course.dart:609"
   },
   {
     "k": "f87a5e09",
     "en": "What is the heart’s normal pacemaker?",
     "tr": "Kalbin normal pacemaker’ı hangisidir?",
-    "ctx": "course.dart:630"
+    "ctx": "course.dart:610"
   },
   {
     "k": "3bf2bbcb",
     "en": "SA node",
     "tr": "SA nod",
-    "ctx": "course.dart:630"
+    "ctx": "course.dart:610"
   },
   {
     "k": "110f6566",
     "en": "AV node",
     "tr": "AV nod",
-    "ctx": "course.dart:631"
+    "ctx": "course.dart:611"
   },
   {
     "k": "8af9b0fa",
     "en": "Purkinje fibers",
     "tr": "Purkinje lifleri",
-    "ctx": "course.dart:631"
+    "ctx": "course.dart:611"
   },
   {
     "k": "07a86e1e",
     "en": "Bundle of His",
     "tr": "His demeti",
-    "ctx": "course.dart:631"
+    "ctx": "course.dart:611"
   },
   {
     "k": "e81c3c6a",
     "en": "The impulse is normally born in the SA node, which fires at 60-100 bpm.",
     "tr": "Uyarı normalde SA nodda doğar ve 60-100/dk hızında ateşler.",
-    "ctx": "course.dart:632"
+    "ctx": "course.dart:612"
   },
   {
     "k": "9000ba8f",
     "en": "If the SA node goes silent, at about what rate does an AV node / junctional escape rhythm fire?",
     "tr": "SA nod susarsa AV nod / kavşak kaçış ritmi yaklaşık hangi hızda çalışır?",
-    "ctx": "course.dart:633"
+    "ctx": "course.dart:617"
   },
   {
     "k": "d18674a3",
     "en": "40-60 bpm",
     "tr": "40-60/dk",
-    "ctx": "course.dart:633"
+    "ctx": "course.dart:617"
   },
   {
     "k": "9514c33c",
     "en": "60-100 bpm",
     "tr": "60-100/dk",
-    "ctx": "course.dart:634"
+    "ctx": "course.dart:618"
   },
   {
     "k": "a20cf57b",
     "en": "20-40 bpm",
     "tr": "20-40/dk",
-    "ctx": "course.dart:634"
+    "ctx": "course.dart:618"
   },
   {
     "k": "4efafa0e",
     "en": "150-250 bpm",
     "tr": "150-250/dk",
-    "ctx": "course.dart:634"
+    "ctx": "course.dart:618"
   },
   {
     "k": "fc3e15cb",
     "en": "The lower the pacemaker, the slower: SA node 60-100, junction 40-60, ventricles 20-40.",
     "tr": "Aşağı indikçe hız düşer: SA nod 60-100, kavşak 40-60, ventriküller 20-40.",
-    "ctx": "course.dart:635"
+    "ctx": "course.dart:619"
   },
   {
     "k": "6a941068",
     "en": "What is the correct order in 5-step rhythm reading?",
     "tr": "5 adımlı ritim okumada doğru sıra hangisidir?",
-    "ctx": "course.dart:639"
+    "ctx": "course.dart:643"
   },
   {
     "k": "7002bd61",
     "en": "Rate, regularity, P, PR, QRS",
     "tr": "Hız, düzen, P, PR, QRS",
-    "ctx": "course.dart:639"
+    "ctx": "course.dart:643"
   },
   {
     "k": "5adb48d1",
     "en": "QRS, PR, P, regularity, rate",
     "tr": "QRS, PR, P, düzen, hız",
-    "ctx": "course.dart:640"
+    "ctx": "course.dart:644"
   },
   {
     "k": "580c5851",
     "en": "P, QRS, rate, regularity, PR",
     "tr": "P, QRS, hız, düzen, PR",
-    "ctx": "course.dart:640"
+    "ctx": "course.dart:644"
   },
   {
     "k": "09742a45",
     "en": "Regularity, PR, QRS, rate, P",
     "tr": "Düzen, PR, QRS, hız, P",
-    "ctx": "course.dart:640"
+    "ctx": "course.dart:644"
   },
   {
     "k": "61c7d9ee",
     "en": "The order: rate, regularity, P wave, PR interval, QRS width.",
     "tr": "Sıra: hız, düzen, P dalgası, PR aralığı, QRS genişliği.",
-    "ctx": "course.dart:641"
+    "ctx": "course.dart:645"
   },
   {
     "k": "dd16175a",
     "en": "Which strip shows bradycardia (a slow heart)?",
     "tr": "Hangi şerit bradikardiyi (yavaş kalbi) gösteriyor?",
-    "ctx": "course.dart:642"
+    "ctx": "course.dart:648"
   },
   {
     "k": "6136f85a",
     "en": "In bradycardia the R waves are far apart: the rate is below 60.",
     "tr": "Bradikardide R dalgaları birbirinden uzak: hız 60’ın altında.",
-    "ctx": "course.dart:643"
-  },
-  {
-    "k": "697b4939",
-    "en": "The heart rate is 130 bpm. What is this called?",
-    "tr": "Kalp hızı 130/dk. Bu hıza ne ad verilir?",
-    "ctx": "course.dart:644"
-  },
-  {
-    "k": "c3ea2ed8",
-    "en": "Tachycardia",
-    "tr": "Taşikardi",
-    "ctx": "course.dart:644"
-  },
-  {
-    "k": "55e4d7ef",
-    "en": "Bradycardia",
-    "tr": "Bradikardi",
-    "ctx": "course.dart:645"
-  },
-  {
-    "k": "605d1f54",
-    "en": "Normal rate",
-    "tr": "Normal hız",
-    "ctx": "course.dart:645"
-  },
-  {
-    "k": "de822bff",
-    "en": "Asystole",
-    "tr": "Asistoli",
-    "ctx": "course.dart:645"
-  },
-  {
-    "k": "906e496e",
-    "en": "Above 100 is tachycardia.",
-    "tr": "100’ün üstü taşikardidir.",
-    "ctx": "course.dart:646"
+    "ctx": "course.dart:649"
   },
   {
     "k": "9fde763f",
     "en": "Which strip is irregularly irregular (random R-R intervals)?",
     "tr": "Hangi şerit düzensiz düzensiz (R-R aralıkları rastgele)?",
-    "ctx": "course.dart:647"
+    "ctx": "course.dart:656"
   },
   {
     "k": "e392c968",
     "en": "The intervals are completely random, with no pattern. In the other strips the R waves are regular.",
     "tr": "Aralıklar tamamen rastgele, hiçbir örüntü yok. Diğer şeritlerde R dalgaları düzenli.",
-    "ctx": "course.dart:648"
-  },
-  {
-    "k": "2dc26c1d",
-    "en": "The QRS duration is 0.16 s. What do you say about this QRS?",
-    "tr": "QRS süresi 0,16 sn. Bu QRS için ne söylersin?",
-    "ctx": "course.dart:649"
-  },
-  {
-    "k": "77501a0a",
-    "en": "Wide",
-    "tr": "Geniş",
-    "ctx": "course.dart:649"
-  },
-  {
-    "k": "58fb051a",
-    "en": "Narrow",
-    "tr": "Dar",
-    "ctx": "course.dart:650"
+    "ctx": "course.dart:657"
   },
   {
     "k": "58de2772",
     "en": "Normal",
     "tr": "Normal",
-    "ctx": "course.dart:650"
+    "ctx": "course.dart:659"
   },
   {
     "k": "fff6731d",
     "en": "Cannot be measured",
     "tr": "Ölçülemez",
-    "ctx": "course.dart:650"
-  },
-  {
-    "k": "d5b4e4f4",
-    "en": "A QRS of 0.12 s or more is wide.",
-    "tr": "0,12 sn ve üstü QRS geniştir.",
-    "ctx": "course.dart:651"
+    "ctx": "course.dart:659"
   },
   {
     "k": "afa295bb",
     "en": "The PR interval is 0.26 s. What do you say about this PR?",
     "tr": "PR aralığı 0,26 sn. Bu PR için ne söylersin?",
-    "ctx": "course.dart:652"
+    "ctx": "course.dart:658"
   },
   {
     "k": "748dccce",
     "en": "Longer than normal",
     "tr": "Normalden uzun",
-    "ctx": "course.dart:652"
+    "ctx": "course.dart:658"
   },
   {
     "k": "55a019f4",
     "en": "Shorter than normal",
     "tr": "Normalden kısa",
-    "ctx": "course.dart:653"
-  },
-  {
-    "k": "4c44c62f",
-    "en": "Which of the 5 steps asks \"Is there a P wave before every QRS?\"",
-    "tr": "“Her QRS’den önce P dalgası var mı?” sorusu 5 adımın hangisidir?",
-    "ctx": "course.dart:655"
-  },
-  {
-    "k": "79a1a4f0",
-    "en": "Step 3: the P wave",
-    "tr": "3. adım: P dalgası",
-    "ctx": "course.dart:655"
-  },
-  {
-    "k": "9dbe58cc",
-    "en": "Step 1: rate",
-    "tr": "1. adım: hız",
-    "ctx": "course.dart:656"
-  },
-  {
-    "k": "dfe3466f",
-    "en": "Step 2: regularity",
-    "tr": "2. adım: düzen",
-    "ctx": "course.dart:656"
-  },
-  {
-    "k": "7607b88e",
-    "en": "Step 5: QRS width",
-    "tr": "5. adım: QRS genişliği",
-    "ctx": "course.dart:656"
-  },
-  {
-    "k": "073a4493",
-    "en": "In the third step you look at whether the P wave is present and where it sits.",
-    "tr": "Üçüncü adımda P dalgasının varlığına ve yerine bakılır.",
-    "ctx": "course.dart:657"
+    "ctx": "course.dart:659"
   },
   {
     "k": "27e471cb",
     "en": "Which of these is NOT a sign of instability?",
     "tr": "Hangisi kararsızlık belirtisi DEĞİLDİR?",
-    "ctx": "course.dart:658"
+    "ctx": "course.dart:661"
   },
   {
     "k": "8e8a5265",
     "en": "Alert, normal blood pressure",
     "tr": "Bilinç açık, tansiyon normal",
-    "ctx": "course.dart:658"
+    "ctx": "course.dart:661"
   },
   {
     "k": "e3dc514b",
     "en": "Blood pressure 75/40",
     "tr": "Tansiyon 75/40",
-    "ctx": "course.dart:659"
+    "ctx": "course.dart:662"
   },
   {
     "k": "835a5103",
     "en": "Altered consciousness",
     "tr": "Bilinç bulanıklığı",
-    "ctx": "course.dart:659"
+    "ctx": "course.dart:662"
   },
   {
     "k": "11053987",
     "en": "Ischemic chest pain",
     "tr": "İskemik göğüs ağrısı",
-    "ctx": "course.dart:659"
+    "ctx": "course.dart:662"
   },
   {
     "k": "7ac6d25e",
     "en": "Instability: hypotension, altered consciousness, signs of shock, ischemic chest pain, acute heart failure.",
     "tr": "Kararsızlık: hipotansiyon, bilinç bulanıklığı, şok bulguları, iskemik göğüs ağrısı, akut kalp yetmezliği.",
-    "ctx": "course.dart:660"
+    "ctx": "course.dart:663"
   },
   {
     "k": "5d04d272",
     "en": "You see a rhythm on the monitor. What do you do first?",
     "tr": "Monitörde bir ritim gördün. İlk yapacağın nedir?",
-    "ctx": "course.dart:661"
+    "ctx": "course.dart:664"
   },
   {
     "k": "3abc84ab",
     "en": "Look at the patient: consciousness, breathing, pulse",
     "tr": "Hastaya bak: bilinç, solunum, nabız",
-    "ctx": "course.dart:661"
+    "ctx": "course.dart:664"
   },
   {
     "k": "1adbcb6b",
     "en": "Name the rhythm",
     "tr": "Ritmin adını koymak",
-    "ctx": "course.dart:662"
+    "ctx": "course.dart:665"
   },
   {
     "k": "4bcc5de3",
     "en": "Measure the PR interval",
     "tr": "PR aralığını ölçmek",
-    "ctx": "course.dart:662"
+    "ctx": "course.dart:665"
   },
   {
     "k": "de839435",
     "en": "Check the paper speed",
     "tr": "Kağıt hızını kontrol etmek",
-    "ctx": "course.dart:662"
+    "ctx": "course.dart:665"
   },
   {
     "k": "3b048ea4",
     "en": "Patient first, then the monitor. No pulse means cardiac arrest.",
     "tr": "Önce hasta, sonra monitör. Nabız yoksa kalp durmasıdır.",
-    "ctx": "course.dart:663"
+    "ctx": "course.dart:666"
   },
   {
     "k": "34d95c40",
@@ -1222,24 +1036,6 @@
     "en": "The ECG Paper",
     "tr": "EKG Kağıdı",
     "ctx": "course: lesson title"
-  },
-  {
-    "k": "3258adc0",
-    "en": "Squares, time and heart rate maths",
-    "tr": "Kareler, süre ve hız hesabı",
-    "ctx": "course: lesson blurb"
-  },
-  {
-    "k": "ff64e56d",
-    "en": "Waves & Intervals",
-    "tr": "Dalgalar ve Aralıklar",
-    "ctx": "course: lesson title"
-  },
-  {
-    "k": "2ca0d621",
-    "en": "P, QRS, T and normal values",
-    "tr": "P, QRS, T ve normal değerler",
-    "ctx": "course: lesson blurb"
   },
   {
     "k": "543590c5",
@@ -1516,5 +1312,113 @@
     "en": "Mixed questions from every rhythm",
     "tr": "Tüm ritimlerden karışık sorular",
     "ctx": "course: lesson blurb"
+  },
+  {
+    "k": "62e65d30",
+    "en": "The Waves of a Beat",
+    "tr": "Bir Atımın Dalgaları",
+    "ctx": "course: lesson title"
+  },
+  {
+    "k": "bb197649",
+    "en": "P, QRS, T and the heart’s wiring",
+    "tr": "P, QRS, T ve kalbin elektrik yolu",
+    "ctx": "course: lesson blurb"
+  },
+  {
+    "k": "6cc6b999",
+    "en": "Squares, time and intervals",
+    "tr": "Kareler, süre ve aralıklar",
+    "ctx": "course: lesson blurb"
+  },
+  {
+    "k": "00b33995",
+    "en": "Heart rate: the 300 rule",
+    "tr": "Kalp hızı: 300 kuralı",
+    "ctx": "course.dart:512"
+  },
+  {
+    "k": "303c0c45",
+    "en": "Start with your eyes: R waves close together mean a fast heart, far apart mean a slow one. Most of the time that is all you need.",
+    "tr": "Önce gözünle bak: R dalgaları sık sık geliyorsa kalp hızlı, araları açıksa yavaş. Çoğu zaman bu kadarı yeter.",
+    "ctx": "course.dart:514"
+  },
+  {
+    "k": "fbd04600",
+    "en": "Need a number? Count the large squares between two R waves and read it off this list: 300, 150, 100, 75, 60, 50. No dividing, no maths.",
+    "tr": "Sayı lazımsa: iki R dalgası arasındaki büyük kareleri say ve şu diziden oku: 300, 150, 100, 75, 60, 50. Bölme yok, hesap yok.",
+    "ctx": "course.dart:516"
+  },
+  {
+    "k": "016cca08",
+    "en": "Which path does the impulse take through the heart?",
+    "tr": "Uyarı kalpte hangi yolu izler?",
+    "ctx": "course.dart:613"
+  },
+  {
+    "k": "9ecc0112",
+    "en": "SA node → AV node → His → Purkinje",
+    "tr": "SA nod → AV nod → His → Purkinje",
+    "ctx": "course.dart:613"
+  },
+  {
+    "k": "f78056c2",
+    "en": "AV node → SA node → Purkinje → His",
+    "tr": "AV nod → SA nod → Purkinje → His",
+    "ctx": "course.dart:614"
+  },
+  {
+    "k": "df873758",
+    "en": "Purkinje → His → AV node → SA node",
+    "tr": "Purkinje → His → AV nod → SA nod",
+    "ctx": "course.dart:614"
+  },
+  {
+    "k": "881b1f4f",
+    "en": "The impulse is born in the SA node, pauses briefly in the AV node, then travels down the bundle of His and the Purkinje fibers to the ventricles.",
+    "tr": "Uyarı SA nodda doğar, AV nodda kısa bir süre bekler, sonra His demeti ve Purkinje lifleriyle ventriküllere iner.",
+    "ctx": "course.dart:615"
+  },
+  {
+    "k": "7f76d66c",
+    "en": "How long are 5 large squares?",
+    "tr": "5 büyük kare kaç saniye eder?",
+    "ctx": "course.dart:627"
+  },
+  {
+    "k": "65d2a7e7",
+    "en": "Third line of the table: 5 large squares are exactly 1 second.",
+    "tr": "Tablodaki üçüncü satır: 5 büyük kare tam 1 saniye.",
+    "ctx": "course.dart:628"
+  },
+  {
+    "k": "afc21733",
+    "en": "Which strip has a wide QRS?",
+    "tr": "Hangi şeritte QRS geniş?",
+    "ctx": "course.dart:635"
+  },
+  {
+    "k": "0620d6b9",
+    "en": "A wide QRS looks thick and broad. On the other strips the QRS is thin and sharp.",
+    "tr": "Geniş QRS kalın ve yayvan görünür. Diğer şeritlerde QRS ince ve sivri.",
+    "ctx": "course.dart:636"
+  },
+  {
+    "k": "eb23606a",
+    "en": "Which strip shows tachycardia (a fast heart)?",
+    "tr": "Hangi şerit taşikardiyi (hızlı kalbi) gösteriyor?",
+    "ctx": "course.dart:646"
+  },
+  {
+    "k": "e71e28b7",
+    "en": "In tachycardia the R waves are crowded together: the rate is above 100.",
+    "tr": "Taşikardide R dalgaları birbirine çok yakın: hız 100’ün üstünde.",
+    "ctx": "course.dart:647"
+  },
+  {
+    "k": "3f4b6c4b",
+    "en": "R-R is 4 large squares. Read it off the list: heart rate?",
+    "tr": "R-R arası 4 büyük kare. Diziden oku: kalp hızı?",
+    "ctx": "course.dart:653"
   }
 ]
