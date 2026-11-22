@@ -205,6 +205,12 @@ def setup_text():
     v = editable_version()
     vid = v["id"]
     print(f"  sürüm {v['attributes']['versionString']} ({v['attributes']['appStoreState']})")
+    # Mağazadaki sürüm numarası pubspec.yaml ile aynı olmalı; yoksa yeni derleme bu sayfaya bağlanamaz.
+    want = pubspec_version()
+    if v["attributes"]["versionString"] != want:
+        if soft("sürüm numarası", lambda: call("PATCH", f"/v1/appStoreVersions/{vid}", {"data": {
+                "type": "appStoreVersions", "id": vid, "attributes": {"versionString": want}}})) is not None:
+            print(f"  sürüm numarası {v['attributes']['versionString']} -> {want}")
     first = is_first_release()
     have = {l["attributes"]["locale"]: l for l in get_all(f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations")}
     for loc in locales():
