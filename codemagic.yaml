@@ -1,8 +1,8 @@
 # Rythmo iOS: Codemagic'te imzalı IPA üretir ve TestFlight'a yükler; ayrıca App Store mağaza
 # sayfasını (21 dilde metinler + ekran görüntüleri) günceller. İncelemeye göndermez.
-# İmzalama GitHub akışıyla aynı: App Store Connect API (gow entegrasyonu) + dağıtım sertifikasının
-# özel anahtarı. Codemagic > Rythmo > Environment variables'ta "rythmo_signing" grubuna
-# CERTIFICATE_PRIVATE_KEY (secret, PEM) eklenmiş olmalı. Profil yoksa derleme sırasında oluşturulur.
+# İmzalama: Apple'daki dağıtım sertifikası sınırı dolu, yeni sertifika açılamıyor. Bu yüzden Codemagic
+# ekibinde kayıtlı dağıtım sertifikası kullanılır: ios_signing onu (Yol Ver profiliyle birlikte) anahtarlığa
+# kurar, tool/asc/make_profile.py aynı sertifikayla Rythmo App Store profilini bulur ya da oluşturur.
 workflows:
   rythmo-ios:
     name: Rythmo - iOS TestFlight
@@ -14,8 +14,9 @@ workflows:
       flutter: stable
       xcode: latest
       cocoapods: default
-      groups:
-        - rythmo_signing
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.grkmcomert.ambulance
       vars:
         APP_STORE_APP_ID: "6826685675"
         BUNDLE_ID: com.grkmcomert.rythmo
@@ -27,10 +28,8 @@ workflows:
       - name: Code signing
         script: |
           set -euo pipefail
-          test -n "${CERTIFICATE_PRIVATE_KEY:-}" || { echo "CERTIFICATE_PRIVATE_KEY eksik (rythmo_signing grubu)"; exit 1; }
-          keychain initialize
-          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
-          keychain add-certificates
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests || python3 -m pip install --quiet pyjwt cryptography requests
+          python3 tool/asc/make_profile.py
           xcode-project use-profiles
       - name: Build IPA
         script: |
