@@ -34,7 +34,7 @@ final List<Medal> kMedals = [
   Medal('ventr', 'Geniş QRS Avcısı', 'Wide QRS Hunter', 'Ventriküler sınavı geç.', 'Pass the ventricular quiz.', Icons.track_changes_rounded, C.orange, C.orangeDark, (p) => _done(p, 'v_ventrikuler')),
   Medal('arrest', 'Kalp Durması Kahramanı', 'Arrest Hero', 'Kalp durması sınavını geç.', 'Pass the cardiac arrest quiz.', Icons.electric_bolt_rounded, C.heart, C.heartDark, (p) => _done(p, 'v_arrest')),
   Medal('blocks', 'Blok Bilgesi', 'Block Sage', 'Blok sınavını geç.', 'Pass the block quiz.', Icons.link_off_rounded, C.teal, C.tealDark, (p) => _done(p, 'v_blok')),
-  Medal('atlas', 'Tam Atlas', 'Full Atlas', 'Tüm ritim derslerini bitir.', 'Finish every rhythm lesson.', Icons.menu_book_rounded, C.grape, C.grapeDark, (p) => learnedRhythms().length >= kRhythms.length),
+  Medal('atlas', 'Tam Atlas', 'Full Atlas', 'Tüm ritim derslerini bitir.', 'Finish every rhythm lesson.', Icons.menu_book_rounded, C.grape, C.grapeDark, (p) => p.atlasEver || learnedRhythms().length >= kRhythms.length),
   Medal('final', 'Usta Ritimci', 'Rhythm Master', 'Büyük finali geç.', 'Pass the grand finale.', Icons.workspace_premium_rounded, C.sun, C.sunDark, (p) => _done(p, 'final')),
 ];
 

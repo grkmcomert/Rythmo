@@ -216,6 +216,17 @@ class TeachView extends StatelessWidget {
           const SizedBox(height: 6),
           const EcgStrip(rhythmId: 'af', seed: 12, height: 110, label: false),
         ]);
+      case TeachVisual.strip:
+        return EcgStrip(key: ValueKey('ts${page.stripId}'), rhythmId: page.stripId, seed: page.seeds.isEmpty ? 2 : page.seeds.first, height: 150);
+      case TeachVisual.variants:
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          for (var k = 0; k < page.seeds.length; k++) ...[
+            Text(k < page.captions.length ? page.captions[k] : '', style: ts(14, 800, C.skyDark)),
+            const SizedBox(height: 6),
+            EcgStrip(key: ValueKey('tv${page.stripId}$k'), rhythmId: page.stripId, seed: page.seeds[k], height: 110, label: false),
+            const SizedBox(height: 14),
+          ],
+        ]);
       case TeachVisual.none:
         return const SizedBox.shrink();
     }
@@ -228,6 +239,19 @@ class TeachView extends StatelessWidget {
       Text(page.title, style: Txt.h2),
       const SizedBox(height: 14),
       if (hasVisual) ...[_visual(), const SizedBox(height: 16)],
+      if (page.lead.isNotEmpty) ...[
+        Panel(
+          color: const Color(0xFFFFF3D1),
+          border: const Color(0xFFFFDC85),
+          padding: const EdgeInsets.all(14),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            if (page.leadTitle.isNotEmpty) Text(page.leadTitle, style: ts(14, 900, const Color(0xFF8A6100))),
+            if (page.leadTitle.isNotEmpty) const SizedBox(height: 4),
+            Text(page.lead, style: ts(16, 800, C.ink, 1.35)),
+          ]),
+        ),
+        const SizedBox(height: 16),
+      ],
       for (final p in page.points)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),

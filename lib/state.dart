@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'course.dart';
 
 /// Tüm ilerleme tek yerde: kullanıcı adı, XP, haftalık XP, gün serisi, ders yıldızları,
 /// ritim istatistikleri, Pro durumu ve ayarlar.
@@ -72,6 +73,17 @@ class Progress extends ChangeNotifier {
   /// ritim id -> [doğru, yanlış]
   final Map<String, List<int>> stats = {};
 
+  /// Şekil varyantları kullanıcıya gösterilmiş ritimler (ders sayfası ya da atlas). Varyantlı şeritler
+  /// yalnızca bunlar için sorulur; böylece öğretilmemiş bir görünüm soru olarak karşına çıkmaz.
+  final Set<String> variantsSeen = {};
+
+  /// İçerik sürümü: sürüm değişince eski kullanıcının kazanımları bir kez korunur (bkz. [load]).
+  static const contentVersion = 2;
+  int contentV = 0;
+
+  /// "Tam Atlas" rozeti bir kez kazanıldıysa, sonradan yeni ritim eklense de kalır.
+  bool atlasEver = false;
+
   Future<void> load() async {
     final p = await SharedPreferences.getInstance();
     _p = p;
@@ -104,6 +116,11 @@ class Progress extends ChangeNotifier {
       final parts = s.split(':');
       if (parts.length == 3) stats[parts[0]] = [int.tryParse(parts[1]) ?? 0, int.tryParse(parts[2]) ?? 0];
     }
+    variantsSeen
+      ..clear()
+      ..addAll(p.getStringList('vseen') ?? const <String>[]);
+    atlasEver = p.getBool('atlasEver') ?? false;
+    contentV = p.getInt('contentV') ?? 0;
     freezes = p.getInt('freezes') ?? 0;
     goldHearts = p.getInt('goldHearts') ?? 0;
     bestCombo = p.getInt('bestCombo') ?? 0;
@@ -123,7 +140,20 @@ class Progress extends ChangeNotifier {
     final before = '$lastDay|$weekId|$league';
     _applyFreezes();
     _rollWeek();
-    if (before != '$lastDay|$weekId|$league') await _save();
+    // Göç (bir kez): önceki sürümde bütün ritim derslerini bitirmiş kullanıcı "Tam Atlas" rozetini kaybetmesin.
+    var migrated = false;
+    if (contentV < contentVersion) {
+      if (legacyAtlasDone()) atlasEver = true;
+      contentV = contentVersion;
+      migrated = true;
+    }
+    if (migrated || before != '$lastDay|$weekId|$league') await _save();
+  }
+
+  /// [id] ritminin şekil varyantları gösterildi: artık varyantlı şeritlerle sorulabilir.
+  void markVariantsSeen(String id) {
+    if (!variantsSeen.add(id)) return;
+    _p?.setStringList('vseen', variantsSeen.toList());
   }
 
   /// Dünden önce çalışılmayan günler varsa ve yeterli seri koruma varsa seriyi kurtarır.
@@ -379,6 +409,8 @@ class Progress extends ChangeNotifier {
     weekXp = 0;
     stars.clear();
     stats.clear();
+    variantsSeen.clear();
+    atlasEver = false;
     freezes = 0;
     goldHearts = 0;
     bestCombo = 0;
@@ -407,6 +439,9 @@ class Progress extends ChangeNotifier {
     await p.setInt('weekXp', weekXp);
     await p.setStringList('done', stars.entries.map((e) => '${e.key}:${e.value}').toList());
     await p.setStringList('rstats', stats.entries.map((e) => '${e.key}:${e.value[0]}:${e.value[1]}').toList());
+    await p.setStringList('vseen', variantsSeen.toList());
+    await p.setBool('atlasEver', atlasEver);
+    await p.setInt('contentV', contentV);
     await p.setInt('freezes', freezes);
     await p.setInt('goldHearts', goldHearts);
     await p.setInt('bestCombo', bestCombo);

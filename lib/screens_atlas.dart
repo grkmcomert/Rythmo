@@ -9,6 +9,7 @@ import 'screens_pro.dart';
 import 'sources.dart';
 import 'state.dart';
 import 'strip.dart';
+import 'synth.dart';
 import 'theme.dart';
 
 Color dangerColor(Danger d) => d == Danger.safe ? C.mint : (d == Danger.watch ? C.sun : C.heart);
@@ -210,12 +211,25 @@ class _AtlasTile extends StatelessWidget {
   }
 }
 
-class RhythmDetailScreen extends StatelessWidget {
+class RhythmDetailScreen extends StatefulWidget {
   const RhythmDetailScreen({super.key, required this.r});
   final Rhythm r;
 
   @override
+  State<RhythmDetailScreen> createState() => _RhythmDetailScreenState();
+}
+
+class _RhythmDetailScreenState extends State<RhythmDetailScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Farklı görünümler kartta gösterildi: bu ritim artık varyantlı şeritlerle sorulabilir.
+    if (widget.r.variants.length > 1) Progress.i.markVariantsSeen(widget.r.id);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final r = widget.r;
     return Scaffold(
       appBar: AppBar(
         backgroundColor: C.bg,
@@ -303,11 +317,54 @@ class RhythmCard extends StatelessWidget {
             ),
         ]),
       ),
+      if (r.variants.length > 1) ...[const SizedBox(height: 16), _VariantsPanel(r: r)],
+      if (r.trap.isNotEmpty) ...[
+        const SizedBox(height: 16),
+        Panel(
+          color: const Color(0xFFFFF3D1),
+          border: const Color(0xFFFFDC85),
+          padding: const EdgeInsets.all(14),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Karıştırma!', style: ts(14, 900, const Color(0xFF8A6100))),
+            const SizedBox(height: 4),
+            Text(r.trap, style: ts(15.5, 800, C.ink, 1.35)),
+          ]),
+        ),
+      ],
       const SizedBox(height: 16),
       FieldPanel(r: r),
       const SizedBox(height: 16),
       SourcesPanel(sources: sourcesFor(r.id)),
     ]);
+  }
+}
+
+/// Ritmin farklı görünümleri: her varyant kendi şeridi ve notuyla (yalnızca varyant içeriği olan dillerde).
+class _VariantsPanel extends StatelessWidget {
+  const _VariantsPanel({required this.r});
+  final Rhythm r;
+
+  @override
+  Widget build(BuildContext context) {
+    return Panel(
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          const Icon(Icons.auto_awesome_motion_rounded, color: C.grapeDark, size: 22),
+          const SizedBox(width: 8),
+          Flexible(child: Text('Farklı görünümler', style: ts(17, 900, C.grapeDark))),
+        ]),
+        const SizedBox(height: 6),
+        Text('Aynı ritim her zaman aynı görünmez.', style: Txt.small),
+        for (var k = 0; k < r.variants.length; k++) ...[
+          const SizedBox(height: 14),
+          Text(r.variants[k].name, style: ts(15.5, 900, C.ink)),
+          const SizedBox(height: 6),
+          EcgStrip(key: ValueKey('vg${r.id}$k'), rhythmId: r.id, seed: Synth.variantSeed(r.id, k), height: 110, label: false, animateIn: false),
+          const SizedBox(height: 6),
+          Text(r.variants[k].note, style: Txt.body),
+        ],
+      ]),
+    );
   }
 }
 
@@ -477,7 +534,7 @@ class FieldPanel extends StatelessWidget {
               ]),
               const SizedBox(height: 8),
               if (pro)
-                Text(r.clinic, style: Txt.body)
+                (r.field != null ? _FieldBody(f: r.field!) : Text(r.clinic, style: Txt.body))
               else
                 Row(children: [
                   const Icon(Icons.lock_rounded, color: C.heartDark, size: 20),
@@ -496,6 +553,79 @@ class FieldPanel extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// Saha notu gövdesi: önce kilit bilgi, sonra sırayla adımlar, en sonda sık yapılan hatalar.
+class _FieldBody extends StatelessWidget {
+  const _FieldBody({required this.f});
+  final FieldNote f;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFFFC3CF), width: 2)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Kilit bilgi', style: ts(13, 900, C.heartDark)),
+          const SizedBox(height: 4),
+          Text(f.key, style: ts(16, 900, C.ink, 1.35)),
+        ]),
+      ),
+      if (kShockGuides[f.shock] != null) ...[const SizedBox(height: 12), _ShockBox(kind: f.shock)],
+      const SizedBox(height: 12),
+      for (var i = 0; i < f.steps.length; i++)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SizedBox(width: 26, child: Text('${i + 1}.', style: ts(15, 900, C.heartDark))),
+            Expanded(child: Text(f.steps[i], style: Txt.body)),
+          ]),
+        ),
+      if (f.avoid.isNotEmpty) const SizedBox(height: 4),
+      for (final a in f.avoid)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 6),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Padding(padding: EdgeInsets.only(top: 1), child: Icon(Icons.warning_amber_rounded, color: C.heartDark, size: 19)),
+            const SizedBox(width: 6),
+            Expanded(child: Text(a, style: ts(14.5, 800, C.heartDark, 1.35))),
+          ]),
+        ),
+    ]);
+  }
+}
+
+/// "Şok mu, kardiyoversiyon mu?" kutusu: önce tek cümlelik kural, sonra ayrıntılar.
+class _ShockBox extends StatelessWidget {
+  const _ShockBox({required this.kind});
+  final String kind;
+
+  @override
+  Widget build(BuildContext context) {
+    final g = kShockGuides[kind]!;
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: const Color(0xFFFFF3D1), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFFFDC85), width: 2)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(kind == 'none' ? 'Bu ritimde şok var mı?' : 'Şok mu, kardiyoversiyon mu?', style: ts(13, 900, const Color(0xFF8A6100))),
+        const SizedBox(height: 4),
+        Text(g.rule, style: ts(15.5, 900, C.ink, 1.35)),
+        const SizedBox(height: 8),
+        for (final x in g.points)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Padding(padding: EdgeInsets.only(top: 7), child: Icon(Icons.circle, size: 6, color: Color(0xFF8A6100))),
+              const SizedBox(width: 8),
+              Expanded(child: Text(x, style: Txt.body)),
+            ]),
+          ),
+      ]),
     );
   }
 }

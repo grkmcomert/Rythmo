@@ -908,8 +908,9 @@ class PracticePage extends StatelessWidget {
 
   void _open(BuildContext context, int i) {
     final l = kPractice[i];
+    // Pro turlar ilk günden kilitli görünür; dokununca paywall açılır.
     if (i > 0 && !Progress.i.pro) {
-      if (proHintsVisible) openPaywall(context);
+      openPaywall(context);
       return;
     }
     if (!practiceReady(l)) {
@@ -942,9 +943,10 @@ class PracticePage extends StatelessWidget {
         const SizedBox(height: 20),
         const _BlitzCard(),
         const SizedBox(height: 16),
-        if (Progress.i.pro || proHintsVisible) ...[const WeakSpotsSection(), const SizedBox(height: 16)],
-        // Pro turları, ücretsiz bölümler bitene kadar listede görünmez.
-        for (var i = 0; i < ((Progress.i.pro || proHintsVisible) ? kPractice.length : 1); i++) ...[
+        // Pro içerik (zayıf noktalar ve turlar) ilk günden kilitli görünür: alıştırma sekmesi boş durmasın.
+        const WeakSpotsSection(),
+        const SizedBox(height: 16),
+        for (var i = 0; i < kPractice.length; i++) ...[
           GestureDetector(
             onTap: () => _open(context, i),
             child: Panel(
@@ -961,13 +963,22 @@ class PracticePage extends StatelessWidget {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
                       Flexible(child: Text(kPractice[i].name, style: Txt.h3)),
-                      if (i > 0 && proHintsVisible) ...[const SizedBox(width: 8), const ProTag(small: true)],
+                      if (i > 0 && !Progress.i.pro) ...[const SizedBox(width: 8), const ProTag(small: true)],
                     ]),
                     const SizedBox(height: 2),
-                    Text(kPractice[i].desc, style: Txt.small),
+                    Text(
+                      (i == 0 || Progress.i.pro) && !practiceReady(kPractice[i])
+                          ? (i == 0 ? t('2 ritim dersi bitirince açılır.', 'Unlocks after 2 rhythm lessons.') : t('Bu turdaki ritimlerden en az ikisini öğrenmen gerekiyor.', 'You need to have learned at least two of the rhythms in this round.'))
+                          : kPractice[i].desc,
+                      style: Txt.small,
+                    ),
                   ]),
                 ),
-                const Icon(Icons.chevron_right_rounded, color: C.inkSoft, size: 30),
+                Icon(
+                  (i > 0 && !Progress.i.pro) || !practiceReady(kPractice[i]) ? Icons.lock_rounded : Icons.chevron_right_rounded,
+                  color: C.inkSoft,
+                  size: (i > 0 && !Progress.i.pro) || !practiceReady(kPractice[i]) ? 26 : 30,
+                ),
               ]),
             ),
           ),

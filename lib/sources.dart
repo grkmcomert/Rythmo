@@ -100,6 +100,17 @@ const kRhythmSources = <String, List<String>>{
   'mobitz2': ['ecgStd', 'brady', 'ahaAls'],
   'av3': ['ecgStd', 'brady', 'ahaAls'],
   'paced': ['ecgStd', 'brady', 'ahaAls'],
+  'sinPause': ['ecgStd', 'brady', 'ahaAls'],
+  'wap': ['ecgStd', 'svt', 'svtEsc'],
+  'at': ['ecgStd', 'svt', 'svtEsc', 'ahaAls'],
+  'pjc': ['ecgStd', 'brady'],
+  'accJunc': ['ecgStd', 'brady', 'ahaAls'],
+  'trigeminy': ['ecgStd', 'ecgIvcd', 'va', 'vaEsc'],
+  'nsvt': ['ecgStd', 'ecgIvcd', 'va', 'vaEsc'],
+  'aivr': ['ecgStd', 'ecgIvcd', 'va', 'vaEsc'],
+  'polyVT': ['ecgStd', 'ecgIvcd', 'ahaAls', 'va', 'vaEsc'],
+  'agonal': ['ahaAls', 'ercAls'],
+  'av2to1': ['ecgStd', 'brady', 'ahaAls'],
 };
 
 List<Source> sourcesFor(String rhythmId) => [for (final k in kRhythmSources[rhythmId] ?? const ['ecgStd', 'ahaAls']) kSources[k]!];

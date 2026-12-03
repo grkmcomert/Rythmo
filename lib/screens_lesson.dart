@@ -50,7 +50,11 @@ class _LessonScreenState extends State<LessonScreen> {
   late final Color _color, _dark;
   Rhythm? _rhythm;
   List<TeachPage> _teach = const [];
-  int _pages = 0; // giriş (öğretim) sayfası sayısı
+
+  /// Türkçe ritim dersi planı: öğretim sayfaları soruların arasına serpiştirilir. Diğer derslerde null.
+  LessonPlan? _plan;
+  int _group = 1; // sıradaki öğretim grubu (0. grup dersin başında gösterilir)
+  int _pages = 0; // şimdiye kadar gösterilmesi gereken öğretim sayfası sayısı
   int _page = 0;
   int _i = 0;
   int? _sel;
@@ -82,12 +86,19 @@ class _LessonScreenState extends State<LessonScreen> {
   @override
   void initState() {
     super.initState();
-    _queue = buildQuestions(widget.lesson);
-    _total = _queue.isEmpty ? 1 : _queue.length;
     final l = widget.lesson;
+    _plan = rhythmPlan(l);
+    _queue = _plan?.questions ?? buildQuestions(l);
+    _total = _queue.isEmpty ? 1 : _queue.length;
     if (l.kind == LessonKind.rhythm) {
-      _rhythm = rhythmById(l.rhythmIds.first);
-      _pages = _rhythm != null ? 1 : 0;
+      final plan = _plan;
+      if (plan != null) {
+        _teach = plan.pages;
+        _pages = plan.groups.first;
+      } else {
+        _rhythm = rhythmById(l.rhythmIds.first);
+        _pages = _rhythm != null ? 1 : 0;
+      }
     } else if (l.kind == LessonKind.concept) {
       _teach = conceptPages(l.id);
       _pages = _teach.length;
@@ -278,6 +289,12 @@ class _LessonScreenState extends State<LessonScreen> {
       _sel = null;
       _checked = false;
       _mood = PulsiMood.happy;
+      // Sıradaki öğretim grubunun soru sırası geldiyse önce o sayfalar gösterilir.
+      final plan = _plan;
+      if (plan != null && _group < plan.gates.length && _i == plan.gates[_group]) {
+        _pages += plan.groups[_group];
+        _group++;
+      }
     });
   }
 
@@ -427,7 +444,7 @@ class _LessonScreenState extends State<LessonScreen> {
               IconButton(icon: const Icon(Icons.close_rounded, size: 30, color: C.inkSoft), onPressed: _confirmExit),
               Expanded(
                 child: LayoutBuilder(builder: (_, c) {
-                  final w = _inIntro || frac == 0 ? 0.0 : (c.maxWidth * frac).clamp(16.0, c.maxWidth).toDouble();
+                  final w = frac == 0 ? 0.0 : (c.maxWidth * frac).clamp(16.0, c.maxWidth).toDouble();
                   return Stack(children: [
                     Container(height: 16, decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(10))),
                     AnimatedContainer(
@@ -482,7 +499,7 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   Widget _introBody() {
-    if (_rhythm != null) return RhythmIntro(r: _rhythm!);
+    if (_plan == null && _rhythm != null) return RhythmIntro(r: _rhythm!);
     return TeachView(key: ValueKey('t$_page'), page: _teach[_page], color: _color);
   }
 
@@ -546,8 +563,12 @@ class _LessonScreenState extends State<LessonScreen> {
       return _bar(PuffButton(
         color: _color,
         shadow: _dark,
-        onTap: () => setState(() => _page++),
-        child: Text(last ? t('ANLADIM, BAŞLAYALIM', 'GOT IT, LET’S GO') : t('DEVAM', 'CONTINUE')),
+        onTap: () {
+          // Farklı görünümler sayfası geçildi: bu ritim artık varyantlı şeritlerle sorulabilir.
+          if (_page < _teach.length && _teach[_page].visual == TeachVisual.variants) Progress.i.markVariantsSeen(_teach[_page].stripId);
+          setState(() => _page++);
+        },
+        child: Text(last ? (_plan != null ? 'SORULARA GEÇ' : t('ANLADIM, BAŞLAYALIM', 'GOT IT, LET’S GO')) : t('DEVAM', 'CONTINUE')),
       ));
     }
     if (!_checked) {
