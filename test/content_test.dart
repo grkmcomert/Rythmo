@@ -42,13 +42,12 @@ void main() {
       }
     });
 
-    test('TR ve EN ritim listeleri birebir eşleşir', () {
-      expect(enRhythms.length, trRhythms.length);
-      for (var i = 0; i < trRhythms.length; i++) {
-        final a = trRhythms[i], b = enRhythms[i];
-        expect(b.id, a.id);
+    test('EN listesindeki her ritim TR listesinde de var ve birebir eşleşir (TR yeni ritimlerle daha uzun olabilir)', () {
+      expect(trRhythms.length, greaterThanOrEqualTo(enRhythms.length));
+      for (final b in enRhythms) {
+        final a = trRhythms.firstWhere((x) => x.id == b.id, orElse: () => throw 'TR listesinde yok: ${b.id}');
         expect(b.danger, a.danger, reason: a.id);
-        expect(b.similar, a.similar, reason: a.id);
+        expect(b.similar.every(a.similar.contains), isTrue, reason: '${a.id}: EN benzer ritimleri TR listesinin alt kümesi olmalı');
         expect(b.identifiable, a.identifiable, reason: a.id);
         expect(b.window, a.window, reason: a.id);
         expect(b.tips.length, a.tips.length, reason: a.id);
@@ -96,7 +95,8 @@ void main() {
                 expect(rhythmById(id)?.identifiable, isTrue, reason: '${l.id}: $id');
               }
             }
-            if (!Progress.i.pro) expect(trRhythms.any((r) => r.scenario?.prompt == q.prompt), isFalse, reason: 'Vaka sorusu ücretsiz kullanıcıya gitmemeli');
+            // Eski akışta vaka sorusu Pro'dur; Türkçe ritim dersi planı herkese aynı dersi verir (bkz. rework_test).
+            if (!Progress.i.pro && rhythmPlan(l) == null) expect(trRhythms.any((r) => r.scenario?.prompt == q.prompt), isFalse, reason: 'Vaka sorusu ücretsiz kullanıcıya gitmemeli');
           }
           if (l.kind == LessonKind.rhythm) {
             final prompts = qs.where((q) => q.kind == QKind.text).map((q) => q.prompt).toList();
@@ -126,10 +126,10 @@ void main() {
     test('Şok turu doğru cevaplar', () {
       Lang.i.code = 'tr';
       final b = QuizBuilder(trRhythms);
-      for (final id in ['vf', 'vt', 'torsades']) {
+      for (final id in ['vf', 'vt', 'torsades', 'polyVT']) {
         expect(b.shock(rhythmById(id)!).answer, 0, reason: id);
       }
-      for (final id in ['asystole', 'pea', 'idio']) {
+      for (final id in ['asystole', 'pea', 'idio', 'agonal']) {
         expect(b.shock(rhythmById(id)!).answer, 1, reason: id);
       }
     });

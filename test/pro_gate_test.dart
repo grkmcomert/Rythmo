@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
+import 'package:rythmo/l10n.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,8 +33,11 @@ void main() {
     expect(proHintsVisible, isFalse);
   });
 
-  test('Şok verilen ritimler: VF, VT, Torsades', () {
-    expect(kShockableIds, {'vf', 'vt', 'torsades'});
+  test('Şok verilen ritimler: VF, VT, Torsades, Polimorfik VT', () {
+    // Polimorfik VT yalnızca Türkçe içerikte var; dil Türkçeyken bütün şoklanabilir ritimler bulunur.
+    Lang.i.code = 'tr';
+    addTearDown(() => Lang.i.code = 'en');
+    expect(kShockableIds, {'vf', 'vt', 'torsades', 'polyVT'});
     for (final r in kRhythms) {
       expect(isShockable(r.id), kShockableIds.contains(r.id));
     }

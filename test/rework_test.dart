@@ -1,0 +1,348 @@
+import 'dart:math';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rythmo/course.dart';
+import 'package:rythmo/l10n.dart';
+import 'package:rythmo/rhythms.dart';
+import 'package:rythmo/rhythms_en.dart';
+import 'package:rythmo/state.dart';
+import 'package:rythmo/synth.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// R tepelerinin zamanları (sn): eşiği aşan yerel tepeler, 0,2 sn refrakter.
+List<double> rPeaks(EcgSignal s, {double threshold = 0.5}) {
+  final out = <double>[];
+  var last = -1.0;
+  for (var i = 1; i < s.y.length - 1; i++) {
+    final v = s.y[i];
+    if (v > threshold && v >= s.y[i - 1] && v > s.y[i + 1]) {
+      final t = i / s.fs;
+      if (last < 0 || t - last > 0.2) {
+        out.add(t);
+        last = t;
+      }
+    }
+  }
+  return out;
+}
+
+List<double> rrOf(List<double> p) => [for (var i = 1; i < p.length; i++) p[i] - p[i - 1]];
+
+double bpmOf(String id, {int seed = 3, double th = 0.5}) {
+  final rr = rrOf(rPeaks(Synth.make(id, seconds: 30, seed: seed), threshold: th));
+  return 60 / (rr.reduce((a, b) => a + b) / rr.length);
+}
+
+Set<String> lateIds() => {
+      for (final u in kUnits)
+        for (final l in u.allLessons)
+          if (l.kind == LessonKind.rhythm && l.addedLater) ...l.rhythmIds,
+    };
+
+void main() {
+  setUp(() {
+    Lang.i.code = 'tr';
+    Progress.i.pro = false;
+    Progress.i.stars.clear();
+    Progress.i.variantsSeen.clear();
+  });
+  tearDown(() => Lang.i.code = 'en');
+
+  group('Yeni ritimler ve şekil varyantları', () {
+    test('Her Türkçe ritimde saha notu, tuzak ve (varsa) varyant sayısı Synth ile aynı', () {
+      expect(trRhythms.length, 34);
+      for (final r in trRhythms) {
+        expect(r.field, isNotNull, reason: r.id);
+        expect(r.field!.steps.length, greaterThanOrEqualTo(3), reason: r.id);
+        expect(r.field!.avoid, isNotEmpty, reason: r.id);
+        expect(r.trap, isNotEmpty, reason: r.id);
+        expect(r.variants.isEmpty ? 1 : r.variants.length, Synth.variantCount(r.id), reason: r.id);
+      }
+    });
+
+    test('Varyant tohumu ilgili varyantı seçer, 1000 altı tohum klasik görünümdür', () {
+      for (final id in ['torsades', 'vt', 'vf', 'af', 'flutter', 'paced', 'av3', 'pvc']) {
+        expect(Synth.variantOf(id, 999), 0);
+        for (var k = 0; k < Synth.variantCount(id); k++) {
+          expect(Synth.variantOf(id, Synth.variantSeed(id, k, 7)), k, reason: '$id#$k');
+        }
+        final base = Synth.make(id, seconds: 6, seed: 7).y;
+        expect(Synth.make(id, seconds: 6, seed: Synth.variantSeed(id, 1)).y, isNot(base), reason: id);
+      }
+    });
+
+    test('Bütün ritim ve varyantların sinyali sonlu ve makul genlikte', () {
+      for (final r in trRhythms) {
+        for (var k = 0; k < Synth.variantCount(r.id); k++) {
+          final s = Synth.make(r.id, seconds: r.window * 5, seed: Synth.variantSeed(r.id, k, 2));
+          expect(s.y.every((x) => x.isFinite), isTrue, reason: '${r.id}#$k');
+          expect(s.y.map((x) => x.abs()).reduce(max), lessThan(2.0), reason: '${r.id}#$k');
+        }
+      }
+    });
+
+    test('Hızlar anlatılanla uyuşur', () {
+      expect(bpmOf('flutter', seed: Synth.variantSeed('flutter', 1)), inInclusiveRange(140, 160));
+      expect(bpmOf('af', seed: Synth.variantSeed('af', 1)), inInclusiveRange(120, 200));
+      expect(bpmOf('af', seed: Synth.variantSeed('af', 2)), inInclusiveRange(30, 70));
+      expect(bpmOf('vt', seed: Synth.variantSeed('vt', 1)), inInclusiveRange(140, 160));
+      expect(bpmOf('av3', seed: Synth.variantSeed('av3', 1)), inInclusiveRange(40, 60));
+      expect(bpmOf('wap'), inInclusiveRange(60, 100));
+      expect(bpmOf('at'), inInclusiveRange(140, 220));
+      expect(bpmOf('accJunc'), inInclusiveRange(60, 100));
+      expect(bpmOf('accJunc', seed: Synth.variantSeed('accJunc', 2)), inInclusiveRange(100, 130));
+      expect(bpmOf('aivr'), inInclusiveRange(40, 100));
+      expect(bpmOf('av2to1'), inInclusiveRange(40, 60));
+      expect(bpmOf('agonal', th: 0.3), inInclusiveRange(3, 25));
+    });
+
+    test('Sinüs durmasında uzun duraklama, PJC/PVC/trigeminide erken atım var', () {
+      for (final v in [0, 1]) {
+        final rr = rrOf(rPeaks(Synth.make('sinPause', seconds: 30, seed: Synth.variantSeed('sinPause', v))));
+        expect(rr.reduce(max), greaterThan(1.9), reason: 'v$v');
+      }
+      for (final id in ['pjc', 'trigeminy', 'pvc']) {
+        final rr = rrOf(rPeaks(Synth.make(id, seconds: 30, seed: 3), threshold: 0.4));
+        expect(rr.any((x) => x < 0.6) && rr.any((x) => x > 1.0), isTrue, reason: id);
+      }
+    });
+  });
+
+  group('Türkçe ritim dersi planı', () {
+    for (final pro in [false, true]) {
+      test('Her ritim dersinde sayfalar sorularla serpiştirilir (pro: $pro)', () {
+        Progress.i.pro = pro;
+        for (final l in kAllLessons.where((l) => l.kind == LessonKind.rhythm)) {
+          for (var round = 0; round < 10; round++) {
+            final plan = rhythmPlan(l)!;
+            expect(plan.groups.length, plan.gates.length, reason: l.id);
+            expect(plan.groups.length, 3, reason: l.id);
+            expect(plan.groups.fold<int>(0, (a, b) => a + b), plan.pages.length, reason: l.id);
+            expect(plan.gates.first, 0, reason: l.id);
+            for (var i = 1; i < plan.gates.length; i++) {
+              expect(plan.gates[i], greaterThan(plan.gates[i - 1]), reason: l.id);
+              expect(plan.gates[i], lessThan(plan.questions.length), reason: l.id);
+            }
+            // Varyantlar öğretilmeden önce yalnızca klasik görünüm sorulur.
+            for (var i = 0; i < plan.gates[1]; i++) {
+              if (plan.questions[i].kind == QKind.strip) expect(plan.questions[i].seed, lessThan(1000), reason: l.id);
+            }
+            final r = rhythmById(l.rhythmIds.first)!;
+            expect(plan.pages.any((p) => p.visual == TeachVisual.variants), r.variants.length > 1, reason: l.id);
+            for (final p in plan.pages.where((p) => p.visual == TeachVisual.variants)) {
+              for (var k = 0; k < p.seeds.length; k++) {
+                expect(Synth.variantOf(p.stripId, p.seeds[k]), k, reason: l.id);
+              }
+            }
+          }
+        }
+      });
+    }
+
+    test('İngilizcede yeni dersler gizli ve plan yok (eski akış)', () {
+      Lang.i.code = 'en';
+      expect(kAllLessons.every((l) => !l.trOnly), isTrue);
+      expect(kAllLessons.where((l) => l.kind == LessonKind.rhythm).every((l) => rhythmPlan(l) == null), isTrue);
+      expect(enRhythms.length, 23);
+    });
+  });
+
+  group('Şok mu, kardiyoversiyon mu?', () {
+    test('Şok rehberi türleri doğru ritimlere atanmış ve rehber metinleri var', () {
+      const expectShock = {'vf': 'defib', 'vt': 'both', 'torsades': 'both', 'polyVT': 'both', 'af': 'cardio', 'flutter': 'cardio', 'svt': 'cardio', 'at': 'cardio', 'asystole': 'none', 'pea': 'none', 'agonal': 'none'};
+      for (final r in trRhythms) {
+        final k = r.field!.shock;
+        expect(k, expectShock[r.id] ?? '', reason: r.id);
+        if (k.isNotEmpty) expect(kShockGuides.containsKey(k), isTrue, reason: r.id);
+      }
+      for (final id in ['vf', 'vt', 'torsades', 'polyVT', 'af', 'flutter', 'svt', 'at']) {
+        expect(rhythmById(id)!.field!.steps.join(' '), contains('SYNC'), reason: id);
+      }
+    });
+
+    test('Ücretsiz ve Pro aynı dersi alır: şok sayfası ve şok türü sorusu herkeste var, cevap doğru türü verir', () {
+      for (final l in kAllLessons.where((l) => l.kind == LessonKind.rhythm)) {
+        final r = rhythmById(l.rhythmIds.first)!;
+        final k = r.field!.shock;
+        for (var n = 0; n < 12; n++) {
+          final structure = <String>[];
+          for (final pro in [false, true]) {
+            Progress.i.pro = pro;
+            final plan = rhythmPlan(l)!;
+            structure.add('${plan.groups}${plan.gates}${plan.pages.map((p) => p.title).toList()}');
+            expect(plan.groups.last, k.isNotEmpty ? 2 : 1, reason: l.id);
+            if (r.scenario != null) expect(plan.questions.any((q) => q.prompt == r.scenario!.prompt), isTrue, reason: l.id);
+            final sk = plan.questions.where((q) => q.prompt.contains('Şoku nasıl') || q.prompt.contains('Şok verilir mi')).toList();
+            expect(sk.length, k.isNotEmpty ? 1 : 0, reason: l.id);
+            for (final q in sk) {
+              final right = q.options[q.answer];
+              if (k == 'cardio') expect(right, startsWith('Senkronize'), reason: l.id);
+              if (k == 'defib') expect(right, startsWith('Asenkron'), reason: l.id);
+              if (k == 'none') expect(right, startsWith('Şok verme'), reason: l.id);
+              if (k == 'both') {
+                final exp = (q.prompt.contains('Nabzı olmayan') || r.id != 'vt') ? 'Asenkron' : 'Senkronize';
+                expect(right, startsWith(exp), reason: '${l.id}: ${q.prompt}');
+              }
+              expect(q.options.toSet().length, 4, reason: l.id);
+            }
+          }
+          expect(structure[0], structure[1], reason: '${l.id}: ücretsiz ve Pro ders yapısı aynı olmalı');
+        }
+      }
+    });
+  });
+
+  group('Soru kalitesi', () {
+    setUp(() {
+      Progress.i.pro = true;
+      Progress.i.stats.clear();
+      for (final l in kAllLessons) {
+        Progress.i.stars[l.id] = 3;
+      }
+    });
+    tearDown(() => Progress.i.stats.clear());
+
+    test('Doğru/Yanlış: ilk ifade hep doğru olan olmaz, iki ifade farklıdır', () {
+      var n = 0, yes = 0;
+      for (var i = 0; i < 60; i++) {
+        final b = QuizBuilder(trRhythms);
+        for (final r in trRhythms) {
+          final a = b.trueFalse(r, 0), c = b.trueFalse(r, 1);
+          expect(a.prompt, isNot(c.prompt), reason: r.id);
+          n++;
+          if (a.answer == 0) yes++;
+        }
+      }
+      expect(yes / n, inExclusiveRange(0.42, 0.58));
+    });
+
+    test('Final bütün 6 grubu kapsar, art arda aynı ritim gelmez (en fazla %5)', () {
+      final fin = kAllLessons.firstWhere((l) => l.kind == LessonKind.finalExam);
+      for (var n = 0; n < 50; n++) {
+        expect(buildQuestions(fin).map((q) => rhythmById(q.tag!)!.group).toSet().length, 6);
+      }
+      var adj = 0, tot = 0;
+      for (final l in kAllLessons.where((l) => l.kind == LessonKind.review || l.kind == LessonKind.finalExam)) {
+        for (var n = 0; n < 40; n++) {
+          final qs = buildQuestions(l);
+          for (var i = 1; i < qs.length; i++) {
+            tot++;
+            if (qs[i].tag == qs[i - 1].tag) adj++;
+          }
+        }
+      }
+      expect(adj / tot, lessThan(0.05));
+    });
+
+    test('Zayıf olduğun ritim alıştırmada daha sık sorulur', () {
+      Progress.i.stats['vf'] = [2, 12];
+      Progress.i.stats['nsr'] = [20, 0];
+      var vf = 0, nsr = 0, all = 0;
+      for (var n = 0; n < 200; n++) {
+        for (final q in buildQuestions(kPractice.firstWhere((l) => l.id == 'p_mix'))) {
+          all++;
+          if (q.tag == 'vf') vf++;
+          if (q.tag == 'nsr') nsr++;
+        }
+      }
+      expect(vf / all, greaterThan(2 / 34));
+      expect(nsr, lessThan(vf));
+    });
+  });
+
+  group('Önceki sürümde tüm dersleri bitirmiş kullanıcı', () {
+    void legacyDone() {
+      for (final u in kUnits) {
+        for (final l in u.allLessons) {
+          if (!l.addedLater) Progress.i.stars[l.id] = 3;
+        }
+      }
+    }
+
+    for (final lang in ['tr', 'en']) {
+      for (final pro in [false, true]) {
+        test('Hiçbir ders kilitli kalmaz, yeni ritimler sınavda sorulmaz ($lang, pro: $pro)', () {
+          Lang.i.code = lang;
+          Progress.i.pro = pro;
+          legacyDone();
+          expect(kAllLessons.where((l) => !isUnlocked(l)).map((l) => l.id).toList(), isEmpty);
+          if (lang == 'tr') {
+            expect(currentLesson()?.addedLater, isTrue);
+          } else {
+            expect(currentLesson(), isNull);
+          }
+          if (!pro) expect(proHintsVisible, isTrue);
+          final late = lateIds();
+          final learned = learnedRhythms();
+          for (final l in kAllLessons.where((l) => l.kind == LessonKind.review || l.kind == LessonKind.finalExam)) {
+            for (var i = 0; i < 25; i++) {
+              for (final q in buildQuestions(l)) {
+                if (q.tag != null) expect(!late.contains(q.tag) || learned.contains(q.tag), isTrue, reason: '${l.id}: ${q.tag}');
+              }
+            }
+          }
+        });
+      }
+    }
+
+    test('Yeni dersi bitirince her şey yerinde kalır', () {
+      Progress.i.pro = true;
+      legacyDone();
+      Progress.i.stars['r_sinPause'] = 2;
+      expect(kAllLessons.every(isUnlocked), isTrue);
+      expect(learnedRhythms(), contains('sinPause'));
+      expect(currentLesson()?.id, 'r_wap');
+    });
+
+    test('Göç: Tam Atlas rozeti korunur, yeni kullanıcıya verilmez', () async {
+      final legacy = [for (final u in kUnits) for (final l in u.allLessons) if (!l.addedLater) '${l.id}:3'];
+      SharedPreferences.setMockInitialValues({'done': legacy});
+      await Progress.i.load();
+      expect(Progress.i.atlasEver, isTrue);
+      SharedPreferences.setMockInitialValues({'done': ['c_dalga:3', 'r_nsr:3']});
+      await Progress.i.load();
+      expect(Progress.i.atlasEver, isFalse);
+      SharedPreferences.setMockInitialValues({});
+      await Progress.i.load();
+      expect(Progress.i.atlasEver, isFalse);
+    });
+  });
+
+  group('Sıfırdan başlayan kullanıcı', () {
+    test('Ders zinciri sırayla açılır', () {
+      final all = kAllLessons;
+      expect(isUnlocked(all[0]) && !isUnlocked(all[1]), isTrue);
+      for (var i = 0; i < all.length - 1; i++) {
+        Progress.i.stars[all[i].id] = 1;
+        expect(isUnlocked(all[i + 1]), isTrue, reason: all[i + 1].id);
+        if (i + 2 < all.length) expect(isUnlocked(all[i + 2]), isFalse, reason: all[i + 2].id);
+      }
+    });
+
+    test('Varyantlı şerit yalnızca varyantı gösterilmiş ritimde sorulur', () {
+      Progress.i.pro = true;
+      for (final l in kAllLessons) {
+        Progress.i.stars[l.id] = 3;
+      }
+      var any = false;
+      for (final l in [...kPractice, ...kAllLessons.where((l) => l.kind == LessonKind.review || l.kind == LessonKind.finalExam)]) {
+        for (var i = 0; i < 20; i++) {
+          for (final q in buildQuestions(l)) {
+            any = any || q.seed >= 1000 || q.pickSeeds.any((s) => s >= 1000);
+          }
+        }
+      }
+      expect(any, isFalse);
+      Progress.i.variantsSeen.addAll(['torsades', 'vf', 'paced']);
+      var seen = false;
+      for (var i = 0; i < 60; i++) {
+        for (final q in buildQuestions(kPractice.firstWhere((l) => l.id == 'p_mix'))) {
+          if (q.seed >= 1000) {
+            seen = true;
+            expect(const {'torsades', 'vf', 'paced'}, contains(q.stripId));
+          }
+        }
+      }
+      expect(seen, isTrue);
+    });
+  });
+}
