@@ -104,7 +104,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] idio
 - [x] aivr
 - [x] vt
-- [ ] polyVT
+- [x] polyVT
 - [ ] torsades
 - [ ] vf
 - [ ] asystole

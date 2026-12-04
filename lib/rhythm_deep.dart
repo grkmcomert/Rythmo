@@ -427,7 +427,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Şekil sürekli değiştiği için cihaz tek bir R dalgasına bağlanamaz: kardiyoversiyon yerine asenkron şok gerekir.',
       'QT normalse iskemi, uzunsa torsades de pointes düşünülür.',
     ],
-    remember: 'QRS şekli her atımda değişen hızlı ritim: ventriküler taşikardinin çok biçimlisi.',
+    remember: 'Ritim hızlı ve QRS’nin şekli her atımda değişiyor. Polimorfik ventriküler taşikardiyi düşün.',
     causes: [
       'Akut iskemi ya da miyokard infarktüsü (QT genellikle normal).',
       'Kalıtsal kanal hastalıkları, kardiyomiyopati.',

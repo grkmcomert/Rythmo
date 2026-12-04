@@ -1096,7 +1096,7 @@ final List<Rhythm> trRhythms = [
         'Nabzı kontrol et.',
         'Nabız yoksa CPR’a başla. Ritim devam ediyorsa nabız olsa da asenkron şok uygula (SYNC kapalı).',
         'Atak sonlandıysa monitör, IV yol, 12 derivasyonlu EKG ve acil kardiyoloji değerlendirmesi.',
-        'Nedeni ara: akut iskemi ve MI en sık neden.',
+        'Nedeni ara: akut iskemi ve miyokart enfarktüsü en sık neden.',
         'QT uzun değilse magnezyumdan sınırlı fayda beklenir. QT uzunsa torsades yaklaşımı.',
       ],
       [
@@ -1118,7 +1118,7 @@ final List<Rhythm> trRhythms = [
     tips: [
       'QRS’lerin şekli ve yönü sürekli değişir.',
       'Düzenli iğ (artıp azalan genlik) yok: torsades’ten ayıran ipucu bu.',
-      'QT normaldir. En sık neden akut iskemi ve MI.',
+      'QT normaldir. En sık neden akut iskemi ve miyokart enfarktüsü.',
       'Ventriküler fibrilasyona dönüşebilir, nabızsızsa şoklanır.',
     ],
     clinic: 'Ritim devam ediyorsa hemen asenkron şok uygula. Nabız yoksa CPR’a başla. Atak sonlandıysa akut iskemiyi değerlendir ve acil kardiyoloji desteği al. QT uzun değilse magnezyumdan sınırlı fayda beklenir.',
