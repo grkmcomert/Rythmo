@@ -321,7 +321,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Her normal atımı erken gelen geniş bir atım (prematüre ventriküler kontraksiyon) izler: normal, erken, normal, erken.',
       'Erken gelen atımda kalp yeterince dolmaz; bu yüzden elle alınan nabız, monitördeki hızdan düşük çıkabilir.',
     ],
-    remember: 'Bir normal, bir erken geniş atım, bir normal, bir erken geniş atım: ikili desen.',
+    remember: 'Bir normal atım, bir erken ve geniş atım. Bu ikili sıra tekrarlanır.',
     causes: [
       'Prematüre ventriküler kontraksiyon nedenlerinin aynısı: kafein, elektrolit bozukluğu, iskemi.',
       'Digoksin toksisitesi klasik bir nedendir.',
