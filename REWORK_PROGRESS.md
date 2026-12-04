@@ -200,7 +200,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [ ] `lib/lang_picker.dart`
 - [ ] `lib/main.dart`
 - [ ] `lib/mascot.dart`
-- [ ] `lib/names.dart`
+- [x] `lib/names.dart`
 - [ ] `lib/reminders.dart`
 - [ ] `lib/rhythm_comparison.dart`
 - [ ] `lib/rhythm_deep.dart`

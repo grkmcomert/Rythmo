@@ -10,8 +10,8 @@ import 'theme.dart';
 /// Kullanıcı adı denetimi. Geçerliyse null, değilse kullanıcıya gösterilecek hata metni.
 String? nameError(String raw) {
   final n = raw.trim();
-  if (n.length < 2) return t('En az 2 karakter olmalı.', 'It must be at least 2 characters.');
-  if (n.length > 16) return t('En çok 16 karakter olabilir.', 'It can be at most 16 characters.');
+  if (n.length < 2) return t('Adın en az 2 karakter olsun.', 'It must be at least 2 characters.');
+  if (n.length > 16) return t('Adın en çok 16 karakter olsun.', 'It can be at most 16 characters.');
   if (!RegExp(r'^[\p{L}\p{N} _.\-]+$', unicode: true).hasMatch(n)) {
     return t('Sadece harf, rakam, boşluk, nokta, tire ve alt çizgi kullan.', 'Use only letters, numbers, spaces, dots, dashes and underscores.');
   }
@@ -19,9 +19,9 @@ String? nameError(String raw) {
   const longBad = ['fuck', 'shit', 'bitch', 'nigg', 'orospu', 'yarrak', 'yarak', 'sikik', 'sikerim', 'amcik', 'amcık', 'götveren', 'piç', 'fasist', 'nazi', 'hitler'];
   const exactBad = ['amk', 'aq', 'sik', 'göt', 'oç', 'mk'];
   for (final w in longBad) {
-    if (flat.contains(w)) return t('Bu ad uygun değil, başka bir ad seç.', 'This name is not allowed, please pick another.');
+    if (flat.contains(w)) return t('Başka bir ad seç.', 'This name is not allowed, please pick another.');
   }
-  if (exactBad.contains(flat)) return t('Bu ad uygun değil, başka bir ad seç.', 'This name is not allowed, please pick another.');
+  if (exactBad.contains(flat)) return t('Başka bir ad seç.', 'This name is not allowed, please pick another.');
   return null;
 }
 
