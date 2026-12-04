@@ -932,7 +932,7 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: sürekli ventriküler taşikardi ve ventriküler fibrilasyon. Kısa ventriküler taşikardi salvosu 30 saniyeden kısadır, kendiliğinden biter ve hasta kararlıdır.',
     field: FieldNote(
       'Kısa ve kendiliğinden biten ventriküler taşikardi salvosu: hastaya ve nedene bak, uzarsa ventriküler taşikardi gibi yönet.',
-      ['Belirtileri ve vital bulguları değerlendir.', 'Belirtisiz ve kısa salvoda izle, defibrilatörü hazır tut.', 'Nedeni ara: iskemi, MI, elektrolit (potasyum, magnezyum), ilaç, kalp yetmezliği.', '30 saniyeden uzarsa ya da hasta kararsızlaşırsa sürekli ventriküler taşikardi gibi yönet.'],
+      ['Belirtileri ve vital bulguları değerlendir.', 'Belirtisiz ve kısa salvoda izle, defibrilatörü hazır tut.', 'Nedeni ara: iskemi, miyokart enfarktüsü, elektrolit (potasyum, magnezyum), ilaç, kalp yetmezliği.', '30 saniyeden uzarsa ya da hasta kararsızlaşırsa sürekli ventriküler taşikardi gibi yönet.'],
       ['Kısa salvoyu görüp şok verme: nabız var ve hasta kararlıysa şok gerekmez.'],
     ),
     variants: [

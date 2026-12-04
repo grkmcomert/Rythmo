@@ -354,7 +354,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Ventriküllerde art arda en az üç hızlı atım (üç ya da daha fazla erken geniş atım) bir salvo oluşturur.',
       'Salvo 30 saniyeden kısa sürer ve kendiliğinden biter. Şeritte geniş QRS’li kısa bir hız artışı görülür.',
     ],
-    remember: 'Üç ya da daha fazla ardışık geniş QRS, 30 saniyeden kısa: kısa ventriküler taşikardi salvosu.',
+    remember: 'Arka arkaya en az üç geniş QRS görürsün. Kısa ventriküler taşikardi salvosu 30 saniyeden kısa sürer.',
     causes: [
       'İskemi, miyokard infarktüsü, kalp yetmezliği, kardiyomiyopati.',
       'Elektrolit bozukluğu: potasyum, magnezyum.',
