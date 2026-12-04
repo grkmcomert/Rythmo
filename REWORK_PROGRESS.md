@@ -99,7 +99,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] accJunc
 - [x] pvc
 - [x] bigeminy
-- [ ] trigeminy
+- [x] trigeminy
 - [ ] nsvt
 - [ ] idio
 - [ ] aivr
