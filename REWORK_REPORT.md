@@ -17,7 +17,7 @@ Flutter 3.50.1 varsayılan analizinde kullanım ömrü bilgileri görünür. `fl
 
 34 İngilizce ders başlığı tam ad sözlüğüyle eşleştirildi ve `Rhythm.abbr` kaldırıldı. Paylaşılan bileşen ritim adlarını Atlas kartında, öğretim başlığında, seçeneklerde, sonuçlarda ve zayıf noktalarda satıra sığacak biçimde gösterir. İngilizce arayüz tek ad gösterir. Türkçe, Almanca ve Arapça ayrı ayrı sınandı. Şıklar karıştığında veya tekrar sorulduğunda doğru ritim kimliği korunur.
 
-Yeni kaynak anahtarı bulunan 61 metin, dil dosyasında yeni değer yoksa eski çevirisini okumayı sürdürür. Bu uyumluluk eşlemesi geçicidir. Canlı 16 dildeki eski cümleleri tam adlarla yeniden yazma işi açık. `flutter test tool/no_abbreviations_test.dart` bunu bağımsız olarak görünür kılar ve dil bulguları kalana kadar başarısız olur.
+Yeni kaynak anahtarı bulunan 61 metin, dil dosyasında yeni değer yoksa eski çevirisini okumayı sürdürür. Bu uyumluluk eşlemesi geçicidir. Canlı 16 dildeki eski cümleleri tam adlarla yeniden yazma işi açık. `flutter test test/no_abbreviations_test.dart` artık aynı kapıyı normal test paketinde işletiyor.
 
 Bu noktada normal Flutter paketi 71 testle yeşil. Ayrı tam ad denetiminde Dart kaynakları ve bağlam istisnaları geçiyor. Dil dosyası denetimi açık. Flutter analizinde 0 hata, 0 uyarı ve 34 kullanım ömrü bilgisi var.
 
@@ -68,6 +68,10 @@ Hintçe dil varlığı ve karşılık gelen çalışma metinlerinde 88 girdi gü
 ### Endonezce, Hollandaca ve İsveççede tam adlar
 
 Endonezce 88, Hollandaca 76 ve İsveççe 76 girdi güncellendi. Her dil ayrı commit'te kaydedildi. Üç dilde kısaltma ve yer tutucu farkı yok. `i18n_validate.dart --final` her dilde 0 hata verdi. Kalan uyarılar İngilizceyle aynı yazılan özel adlar ve ilaç-ölçü girdileriyle ilgili.
+
+### Lehçe ve Rusçada tam adlar
+
+Lehçe 79 ve Rusça 92 girdi güncellendi. İki dilin kısaltma ve yer tutucu sayaçları sıfır. Eski yayımlanan katalog üzerinde her iki dil de `i18n_validate.dart --final` denetimini 0 hata ve 0 uyarıyla geçti. Bu işlemlerle `lib/` ve 16 dil varlığında kısaltma sayacı sıfıra ulaştı.
 
 ## Klinik inceleme gerekenler
 

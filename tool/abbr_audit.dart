@@ -164,6 +164,30 @@ const _localizedAliases = <String, Map<String, String>>{
     'Ⅲ°AVB': 'AVB-3',
   },
   'sv': {'SVES': 'PAC', 'VES': 'PVC', 'FF': 'AF', 'FFL': 'AFL', 'ASY': 'ASYS'},
+  'pl': {'AVB I': 'AVB-1', 'AVB III': 'AVB-3'},
+  'ru': {
+    'НСР': 'NSR',
+    'СБ': 'SB',
+    'СТ': 'ST',
+    'Син. аритмия': 'SA',
+    'ПЭС': 'PAC',
+    'МПТ': 'MAT',
+    'ФП': 'AF',
+    'ТП': 'AFL',
+    'НЖТ': 'SVT',
+    'УР': 'JR',
+    'ЖЭС': 'PVC',
+    'ЖБ': 'VB',
+    'ИВР': 'IVR',
+    'УИВР': 'AIVR',
+    'ЖТ': 'VT',
+    'ФЖ': 'VF',
+    'БПЭА': 'PEA',
+    'ЭАБП': 'PEA',
+    'АВБ I': 'AVB-1',
+    'АВБ III': 'AVB-3',
+    'ЭКС': 'PM',
+  },
 };
 
 final _abbreviationsByLocale = <String, RegExp>{};
@@ -176,7 +200,7 @@ RegExp _abbreviationsFor(
   ];
   final alternatives = tokens.map(RegExp.escape).join('|');
   return RegExp(
-    '(?<![\\p{Script=Latin}\\p{N}_])($alternatives)(?=s?(?![\\p{Script=Latin}\\p{N}_]))',
+    '(?<![\\p{Script=Latin}\\p{Script=Cyrillic}\\p{N}_])($alternatives)(?=s?(?![\\p{Script=Latin}\\p{Script=Cyrillic}\\p{N}_]))',
     unicode: true,
   );
 });

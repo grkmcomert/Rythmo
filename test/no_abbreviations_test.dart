@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'abbr_audit.dart';
+import '../tool/abbr_audit.dart';
 
 void main() {
   test('Uygulama kaynaklarında ritim adları kısaltılmaz', () {

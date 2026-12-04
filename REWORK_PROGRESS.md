@@ -38,7 +38,9 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] Endonezce varlıklarda ve çeviri kaynaklarında 88 metin güncellendi. Kısaltma denetimi sıfır.
 - [x] Hollandaca varlıklarda ve çeviri kaynaklarında 76 metin güncellendi. Kısaltma denetimi sıfır.
 - [x] İsveççe varlıklarda ve çeviri kaynaklarında 76 metin güncellendi. Yerel kısaltmalar da denetime eklendi.
-- [ ] Üretimdeki 16 dilde yerel kısaltmaları yazıldığı cümleyle birlikte gözden geçir.
+- [x] Lehçe varlıklarda ve çeviri kaynaklarında 79 metin güncellendi. Lehçe kısaltma sayacı sıfır.
+- [x] Rusça varlıklarda ve çeviri kaynaklarında 92 metin güncellendi. Kiril harfli kısaltmalar da denetime eklendi.
+- [x] Üretimdeki 16 dilin ritim kısaltması denetimi sıfır bulgu veriyor.
 - [ ] Dinamik başlıklar dışındaki cümle içi adları ve bildirimleri iki dilli sunum açısından denetle.
 
 ## B · Ritimler
