@@ -107,7 +107,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] polyVT
 - [x] torsades
 - [x] vf
-- [ ] asystole
+- [x] asystole
 - [ ] pea
 - [ ] agonal
 - [ ] av1

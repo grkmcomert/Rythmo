@@ -483,7 +483,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Kalpte elektriksel aktivite kalmamıştır: kalp ne uyarı üretir ne kasılır.',
       'Şeritte düz ya da hafif dalgalı bir çizgi görülür.',
     ],
-    remember: 'Düz çizgiyi önce doğrula, sonra CPR ve adrenalin.',
+    remember: 'Düz çizgiyi önce doğrula. Ardından CPR ve adrenalin.',
     causes: [
       'Uzun süren hipoksi ve iskemi, ağır asidoz.',
       'Hiperkalemi, hipotermi, ağır hipovolemi.',
