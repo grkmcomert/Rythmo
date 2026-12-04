@@ -30,10 +30,10 @@ const Map<String, RhythmDeep> kDeep = {
   // ───────────── SİNÜS ─────────────
   'nsr': RhythmDeep(
     how: [
-      'SA nod düzenli aralıklarla ateşler ve uyarı normal yoldan iner: atriyumlar, AV nod, His demeti, dallar, Purkinje lifleri.',
+      'Sinüs düğümü düzenli aralıklarla ateşler ve uyarı normal yoldan iner: atriyumlar, AV düğümü, His demeti, dallar, Purkinje lifleri.',
       'Her basamak zamanında ve sırayla çalıştığı için şerit düzenli ve temizdir: P, ardından dar bir QRS, ardından T.',
     ],
-    remember: 'Her P’nin ardından bir QRS, her QRS’nin önünde bir P. Diğer bütün ritimler bunun bozulmuş hâlidir.',
+    remember: 'Her P dalgasını bir QRS izler. Her QRS’nin önünde bir P dalgası vardır. Diğer bütün ritimler bunun bozulmuş hâlidir.',
     causesTitle: 'Ne zaman görülür?',
     causes: [
       'Sağlıklı kalpte dinlenirken görülen normal ritimdir.',

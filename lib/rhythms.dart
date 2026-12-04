@@ -270,7 +270,7 @@ final List<Rhythm> trRhythms = [
     pWave: 'Var, her QRS’den önce, dik',
     pr: '0,12-0,20 sn',
     qrs: 'Dar (0,12 sn’den kısa)',
-    summary: 'Kalbin normal elektrik düzeni: SA nod ateşler, uyarı doğru yoldan iner.',
+    summary: 'Kalbin normal elektrik düzeni: sinüs düğümü ateşler, uyarı doğru yoldan iner.',
     clue: 'Hız 60-100, ritim düzenli, her QRS’den önce bir P var, QRS dar.',
     tips: [
       'Her P dalgasını bir QRS, her QRS’yi bir T izler.',
