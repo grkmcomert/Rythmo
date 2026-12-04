@@ -112,7 +112,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] agonal
 - [x] av1
 - [x] mobitz1
-- [ ] mobitz2
+- [x] mobitz2
 - [ ] av2to1
 - [ ] av3
 - [ ] paced

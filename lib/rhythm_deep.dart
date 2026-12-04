@@ -570,10 +570,10 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'mobitz2': RhythmDeep(
     how: [
-      'İletim kusuru AV nodun altındadır (His-Purkinje sistemi).',
+      'İletim kusuru AV düğümünün altındadır (His-Purkinje sistemi).',
       'PR aralığı sabittir, ama ansızın bir P iletilmez ve QRS düşer. Öncesinde PR uzaması uyarı vermez.',
     ],
-    remember: 'PR sabit, birden bir QRS düşer: uyarısız kesilme.',
+    remember: 'PR aralığı sabit kalır. Bir QRS aniden düşer.',
     causes: [
       'Anterior miyokard infarktüsü ve iletim sistemi hasarı.',
       'İletim sisteminin yaşa bağlı dejenerasyonu.',
