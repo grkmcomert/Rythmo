@@ -1,4 +1,5 @@
 import 'l10n.dart';
+import 'rhythm_field_en.dart';
 import 'rhythms_en.dart';
 
 enum Danger { safe, watch, critical }
@@ -50,13 +51,13 @@ const Map<String, ShockGuide> kShockGuides = {
     'Neden senkron: şok T dalgasına denk gelirse ventriküler fibrilasyon tetikleyebilir.',
     'Hasta bilinçliyse sedasyon ve analjezi (hekim talimatıyla).',
     'Her şoktan sonra SYNC’i kontrol et. Bazı cihazlarda kendiliğinden kapanır.',
-    'Başlangıç enerjisi (bifazik, kılavuz): dar düzenli ritim ve flutter 50-100 J, atriyal fibrilasyon 120-200 J, nabızlı monomorfik ventriküler taşikardi 100 J. Kendi protokolüne bak.',
+    'Ritime ve cihaza uygun güncel protokolü izle. Amerikan Kalp Derneğinin 2025 yetişkin algoritmasında bifazik başlangıç enerjisi atriyal fibrilasyon ve atriyal flutter için 200 J, dar kompleks taşikardi ve monomorfik ventriküler taşikardi için 100 J.',
   ]),
   'both': ShockGuide('Önce nabız: yok = asenkron şok (SYNC kapalı). Var ve kararsız = senkronize (SYNC açık).', [
     'Nabız YOK: defibrilasyon. SYNC kapalı, asenkron şok, sonra 2 dk CPR.',
     'Nabız VAR ve hasta kararsız: senkronize kardiyoversiyon. SYNC açık, R dalgası işaretini gör, tuşu basılı tut.',
     'Nabız VAR ve hasta kararlı: şok yok. Monitör, IV yol, 12 derivasyonlu EKG, uzman desteği.',
-    'İstisna: şekli sürekli değişen (polimorfik) ventriküler taşikardi ve torsades’te cihaz R dalgasına bağlanamaz. Hasta kararsızsa nabızlı olsa bile asenkron şok ver, senkron bekleyip zaman kaybetme.',
+    'Devam eden polimorfik ventriküler taşikardide asenkron şoku geciktirme. Değişken QRS şekli güvenilir senkronizasyonu engeller.',
     'SYNC açıkken ritim ventriküler fibrilasyona dönerse şok çıkmaz: SYNC’i kapatıp asenkron şok ver.',
   ]),
   // AHA 2025 yetişkin ileri yaşam desteği, bölüm 16 (sources.dart: ahaAls).
@@ -118,13 +119,13 @@ class Rhythm {
   final bool identifiable;
   final double window;
 
-  /// En sık karıştığı ritim ve aradaki fark (yalnızca Türkçe içerikte dolu).
+  /// En sık karıştığı ritim ve aradaki fark.
   final String trap;
 
-  /// Yapılandırılmış saha notu (yalnızca Türkçe içerikte dolu; yoksa [clinic] gösterilir).
+  /// Yapılandırılmış saha notu (yoksa [clinic] gösterilir).
   final FieldNote? field;
 
-  /// Ritmin farklı şekilleri (yalnızca Türkçe içerikte dolu; sırası Synth varyant sırasıdır).
+  /// Ritmin farklı şekilleri, Synth varyant sırasıyla.
   final List<RhythmVariant> variants;
 }
 
@@ -214,12 +215,13 @@ String _locCode = '';
 List<Rhythm> _localized() {
   if (_locCache != null && _locCode == Lang.i.code) return _locCache!;
   _locCode = Lang.i.code;
-  return _locCache = [for (final r in enRhythms) localizeRhythm(r)];
+  return _locCache = [for (final r in legacyEnglishRhythms) localizeRhythm(r)];
 }
 
 /// İngilizce ritim kaydının etkin dildeki karşılığı.
 Rhythm localizeRhythm(Rhythm r) {
   final s = r.scenario;
+  final f = r.field;
   return Rhythm(
     id: r.id,
     name: tx(r.name),
@@ -239,8 +241,24 @@ Rhythm localizeRhythm(Rhythm r) {
     scenario: s == null ? null : Scenario(tx(s.prompt), [for (final o in s.options) tx(o)], tx(s.explain)),
     identifiable: r.identifiable,
     window: r.window,
+    trap: tx(r.trap),
+    field: f == null ? null : FieldNote(
+      tx(f.key), f.steps.map(tx).toList(), f.avoid.map(tx).toList(), shock: f.shock,
+    ),
+    variants: [for (final v in r.variants) RhythmVariant(tx(v.name), tx(v.note))],
   );
 }
+
+ShockGuide? shockGuideFor(String kind) {
+  if (Lang.i.code == 'tr') return kShockGuides[kind];
+  final guide = englishShockGuides[kind];
+  if (guide == null || Lang.i.code == 'en') return guide;
+  return ShockGuide(tx(guide.rule), guide.points.map(tx).toList());
+}
+
+String shockGuideTitle(String kind) => kind == 'none'
+    ? t('Bu ritimde şok var mı?', 'Should you shock this rhythm?')
+    : t('Şok mu, kardiyoversiyon mu?', 'Defibrillation or synchronized cardioversion?');
 
 Rhythm? rhythmById(String id) {
   for (final r in kRhythms) {
@@ -571,7 +589,7 @@ final List<Rhythm> trRhythms = [
       'Kararsızsa senkronize kardiyoversiyon (SYNC açık). Kararlıysa şok yok, acele etme.',
       [
         'Önce kararlı mı kararsız mı: bilinç, tansiyon, göğüs ağrısı, kalp yetmezliği bulguları (nefes darlığı, akciğerde ral, ödem).',
-        'KARARSIZ: senkronize kardiyoversiyon. SYNC açık, monitörde R dalgalarının üstünde işaret gör, bilinçliyse sedasyon. Atriyal fibrilasyon için kılavuz başlangıç enerjisi bifazikte 120-200 J (protokolüne bak). Tuşu basılı tut, şok R dalgasında çıkar.',
+        'Ritim hastayı kararsız hâle getiriyorsa senkronize kardiyoversiyon uygula. SYNC’i aç, R dalgası işaretlerini doğrula ve şok verilene kadar tuşu basılı tut. Gecikmeye yol açmadan sedasyon uygula ve enerji için güncel protokolü izle.',
         'Her şoktan sonra ritmi ve SYNC’in hâlâ açık olduğunu kontrol et.',
         'KARARLI: şok yok. Monitör, IV yol, 12 derivasyonlu EKG. Hız kontrolü kararını hekime bırak.',
         'Başlangıç zamanını sor: 48 saatten uzun ya da bilinmiyorsa pıhtı riski vardır, kardiyoversiyonu hekim değerlendirir.',
@@ -624,7 +642,7 @@ final List<Rhythm> trRhythms = [
       '150 civarı, çok düzenli, dar taşikardide flutter 2:1’i düşün. Kararsızsa senkronize kardiyoversiyon (SYNC açık).',
       [
         'Önce kararlılığı değerlendir.',
-        'KARARSIZ: senkronize kardiyoversiyon. SYNC açık, bilinçliyse sedasyon. Flutter genelde düşük enerjiyle döner (dar düzenli ritim için kılavuz başlangıcı bifazikte 50-100 J). Tuşu basılı tut.',
+        'Ritim hastayı kararsız hâle getiriyorsa senkronize kardiyoversiyon uygula. SYNC’i aç ve R dalgası işaretlerini doğrula. Gecikmeye yol açmadan sedasyon uygula ve enerji için güncel protokolü izle.',
         'KARARLI: şok yok. Hız kontrolü ve antikoagülasyon kararını hekime bırak.',
         'Testere dişini II, III ve aVF derivasyonlarında ara, en net oralarda görünür.',
       ],
@@ -675,7 +693,7 @@ final List<Rhythm> trRhythms = [
         'KARARLI: modifiye Valsalva. Yarı oturur pozisyonda 15 sn üfle, hemen sırtüstü yatır ve bacakları kaldır.',
         'Olmazsa adenozin 6 mg hızlı IV bolus, hemen ardından serum itmesi. Gerekirse 12 mg.',
         'Adenozini büyük bir damardan (dirsek) ve hızlı ver. Kısa süreli göğüste sıkışma ve birkaç saniyelik duraklama normaldir.',
-        'KARARSIZ: senkronize kardiyoversiyon. SYNC açık, zaman varsa sedasyon, dar düzenli taşikardi için kılavuz başlangıcı bifazikte 50-100 J. Tuşu basılı tut. Kararsız hastada şoku adenozin için geciktirme.',
+        'Ritim hastayı kararsız hâle getiriyorsa senkronize kardiyoversiyon uygula. SYNC’i aç ve R dalgası işaretlerini doğrula. Güncel enerji protokolünü izle. Acil kardiyoversiyonu adenozin veya sedasyon için geciktirme.',
       ],
       [
         'Geniş QRS’li taşikardide adenozin ya da verapamil deneme: bu ventriküler taşikardi olabilir.',

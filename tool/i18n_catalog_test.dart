@@ -11,9 +11,9 @@ import 'package:rythmo/game.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/rhythm_deep.dart';
 import 'package:rythmo/rhythm_deep_en.dart';
+import 'package:rythmo/rhythm_field_en.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/rhythms_en.dart';
-import 'package:rythmo/rhythms_en_added.dart';
 
 class Entry {
   Entry(this.en, this.tr, this.ctx, this.part);
@@ -148,7 +148,7 @@ void main() {
     }
 
     // 3) Ritim içeriği: İngilizce kaynak, Türkçe referans (aynı id).
-    for (final r in [...enRhythms, ...addedEnglishRhythms]) {
+    for (final r in enRhythms) {
       final tr = trRhythms.firstWhere((x) => x.id == r.id);
       final c = 'rhythm ${r.id}';
       add(r.name, tr.name, '$c: name', 'rhythms');
@@ -164,6 +164,22 @@ void main() {
         add(r.tips[i], i < tr.tips.length ? tr.tips[i] : '', '$c: recognition tip', 'rhythms');
       }
       add(r.clinic, tr.clinic, '$c: field management (treatment)', 'rhythms');
+      add(r.trap, tr.trap, '$c: common mix-up', 'rhythms');
+      final field = r.field!, fieldTr = tr.field!;
+      add(field.key, fieldTr.key, '$c: clinical key point', 'rhythms');
+      for (final (label, english, turkish) in [
+        ('clinical action', field.steps, fieldTr.steps),
+        ('clinical precaution', field.avoid, fieldTr.avoid),
+      ]) {
+        for (var i = 0; i < english.length; i++) {
+          add(english[i], i < turkish.length ? turkish[i] : '', '$c: $label', 'rhythms');
+        }
+      }
+      for (var i = 0; i < r.variants.length; i++) {
+        final variant = r.variants[i], reference = tr.variants[i];
+        add(variant.name, reference.name, '$c: variant name', 'rhythms');
+        add(variant.note, reference.note, '$c: variant note', 'rhythms');
+      }
       for (var i = 0; i < r.tf.length; i++) {
         add(r.tf[i].$1, i < tr.tf.length ? tr.tf[i].$1 : '', '$c: true/false statement (answer: ${r.tf[i].$2})', 'rhythms');
       }
@@ -188,6 +204,13 @@ void main() {
           add(english[i], i < turkish.length ? turkish[i] : '',
               '$c: $name', 'rhythms');
         }
+      }
+    }
+    for (final MapEntry(:key, :value) in englishShockGuides.entries) {
+      final reference = kShockGuides[key]!;
+      add(value.rule, reference.rule, '$key: shock guide rule', 'rhythms');
+      for (var i = 0; i < value.points.length; i++) {
+        add(value.points[i], reference.points[i], '$key: shock guide', 'rhythms');
       }
     }
 

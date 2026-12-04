@@ -6,9 +6,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/l10n_ready.dart';
 import 'package:rythmo/rhythm_deep_en.dart';
+import 'package:rythmo/rhythm_field_en.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/rhythms_en.dart';
-import 'package:rythmo/rhythms_en_added.dart';
 
 Set<String> _ph(String s) => RegExp(r'\{\d+\}').allMatches(s).map((m) => m[0]!).toSet();
 
@@ -16,16 +16,21 @@ void main() {
   tearDown(() => Lang.i.debugUse('en', const {}));
 
   test('English source has definitions and learning notes for all 34 rhythm IDs', () {
-    final sources = [...enRhythms, ...addedEnglishRhythms];
-    expect(sources.map((r) => r.id), unorderedEquals(trRhythms.map((r) => r.id)));
+    expect(enRhythms.map((r) => r.id), orderedEquals(trRhythms.map((r) => r.id)));
     expect(englishDeep.keys, unorderedEquals(kEnglishNames.keys));
-    for (final rhythm in sources) {
+    expect(englishShockGuides.keys, unorderedEquals(kShockGuides.keys));
+    for (final rhythm in enRhythms) {
       expect(rhythm.name, kEnglishNames[rhythm.id]);
       final notes = englishDeep[rhythm.id]!;
       expect([notes.how, notes.causes, notes.patient], everyElement(isNotEmpty), reason: rhythm.id);
       expect(notes.remember, isNotEmpty, reason: rhythm.id);
       final reference = trRhythms.singleWhere((entry) => entry.id == rhythm.id);
       expect(rhythm.scenario != null, reference.scenario != null, reason: rhythm.id);
+      expect(rhythm.field?.shock, reference.field?.shock, reason: rhythm.id);
+      expect(rhythm.field!.steps, isNotEmpty, reason: rhythm.id);
+      expect(rhythm.field!.avoid, isNotEmpty, reason: rhythm.id);
+      expect(rhythm.trap, isNotEmpty, reason: rhythm.id);
+      expect(rhythm.variants.length, reference.variants.length, reason: rhythm.id);
     }
   });
 

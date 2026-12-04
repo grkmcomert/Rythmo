@@ -1,7 +1,42 @@
 import 'rhythms.dart';
+import 'rhythms_en_added.dart';
+import 'rhythm_field_en.dart';
 
-/// English content. Same structure as the Turkish list, keep both in sync.
 final List<Rhythm> enRhythms = [
+  for (final reference in trRhythms)
+    _withEnglishNotes(
+      _englishDefinitions.firstWhere((rhythm) => rhythm.id == reference.id),
+    ),
+];
+
+final _englishDefinitions = [...legacyEnglishRhythms, ...addedEnglishRhythms];
+
+Rhythm _withEnglishNotes(Rhythm rhythm) => Rhythm(
+  id: rhythm.id,
+  name: rhythm.name,
+  group: rhythm.group,
+  rate: rhythm.rate,
+  regular: rhythm.regular,
+  pWave: rhythm.pWave,
+  pr: rhythm.pr,
+  qrs: rhythm.qrs,
+  summary: rhythm.summary,
+  clue: rhythm.clue,
+  tips: rhythm.tips,
+  clinic: rhythm.clinic,
+  danger: rhythm.danger,
+  tf: rhythm.tf,
+  similar: rhythm.similar,
+  scenario: rhythm.scenario,
+  identifiable: rhythm.identifiable,
+  window: rhythm.window,
+  trap: englishTraps[rhythm.id]!,
+  field: englishField[rhythm.id]!,
+  variants: englishVariants[rhythm.id] ?? const [],
+);
+
+/// Rhythm definitions already shipped in the translated editions.
+final List<Rhythm> legacyEnglishRhythms = [
   // ───────────── SINUS ─────────────
   const Rhythm(
     id: 'nsr',

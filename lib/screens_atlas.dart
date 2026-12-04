@@ -260,10 +260,10 @@ class _RhythmCardState extends State<RhythmCard> {
       builder: (context, _) {
         // Ücretsiz bölümler bitene kadar Pro'yu hiç belli etme: Sahada sekmesi de o zamana kadar yok.
         final showField = Progress.i.pro || proHintsVisible;
-        final hasDeep = Lang.i.code == 'tr' && kDeep.containsKey(r.id);
+        final deep = r.field == null ? null : rhythmDeepFor(r.id);
         final tabs = <(_CardTab, String, IconData)>[
           (_CardTab.identify, t('Tanı', 'Identify'), Icons.visibility_rounded),
-          if (hasDeep) (_CardTab.understand, t('Anla', 'Understand'), Icons.lightbulb_rounded),
+          if (deep != null) (_CardTab.understand, t('Anla', 'Understand'), Icons.lightbulb_rounded),
           if (showField) (_CardTab.field, t('Sahada', 'Field'), Icons.medical_services_rounded),
           (_CardTab.sources, t('Kaynak', 'Sources'), Icons.verified_rounded),
         ];
@@ -278,7 +278,7 @@ class _RhythmCardState extends State<RhythmCard> {
           _CardTabBar(tabs: tabs, current: cur, onTap: _go),
           const SizedBox(height: Space.lg),
           if (cur == _CardTab.identify) ..._identify(r),
-          if (cur == _CardTab.understand) ..._understand(r),
+          if (cur == _CardTab.understand && deep != null) ..._understand(deep),
           if (cur == _CardTab.field) ..._field(r),
           if (cur == _CardTab.sources) ..._sources(r),
         ]);
@@ -306,24 +306,21 @@ class _RhythmCardState extends State<RhythmCard> {
         ),
         const SizedBox(height: 12),
         _SectionCard(title: t('Nasıl ayırt edersin?', 'How do you tell it apart?'), icon: Icons.visibility_rounded, child: _Bullets(r.tips)),
-        if (r.trap.isNotEmpty) ...[const SizedBox(height: 12), _Callout(title: 'Karıştırma!', text: r.trap)],
+        if (r.trap.isNotEmpty) ...[const SizedBox(height: 12), _Callout(title: t('Karıştırma!', 'Avoid this mix-up'), text: r.trap)],
         if (r.variants.length > 1) ...[const SizedBox(height: 12), _VariantsPanel(r: r)],
         const SizedBox(height: 14),
         _SourceNote(keys: criteriaKeysFor(r.id), onTap: () => _go(_CardTab.sources)),
       ];
 
-  List<Widget> _understand(Rhythm r) {
-    final d = kDeep[r.id]!;
-    return [
-      _Callout(title: 'Aklında tut', text: d.remember, tone: _CalloutTone.mint),
+  List<Widget> _understand(RhythmDeep d) => [
+      _Callout(title: t('Aklında tut', 'Remember'), text: d.remember, tone: _CalloutTone.mint),
       const SizedBox(height: 12),
-      _SectionCard(title: 'Nasıl oluşur?', icon: Icons.account_tree_rounded, child: _Bullets(d.how)),
+      _SectionCard(title: t('Nasıl oluşur?', 'How does it happen?'), icon: Icons.account_tree_rounded, child: _Bullets(d.how)),
       const SizedBox(height: 12),
       _SectionCard(title: d.causesTitle, icon: Icons.help_outline_rounded, child: _Bullets(d.causes)),
       const SizedBox(height: 12),
-      _SectionCard(title: 'Hastada ne görürsün?', icon: Icons.personal_injury_rounded, child: _Bullets(d.patient)),
+      _SectionCard(title: t('Hastada ne görürsün?', 'What might you see in the patient?'), icon: Icons.personal_injury_rounded, child: _Bullets(d.patient)),
     ];
-  }
 
   List<Widget> _field(Rhythm r) => [
         FieldPanel(r: r),
@@ -488,10 +485,10 @@ class _VariantsPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _SectionCard(
-      title: 'Farklı görünümler',
+      title: t('Farklı görünümler', 'Rhythm variants'),
       icon: Icons.auto_awesome_motion_rounded,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('Aynı ritim her zaman aynı görünmez.', style: Txt.small),
+        Text(t('Aynı ritim her zaman aynı görünmez.', 'The same rhythm can look different.'), style: Txt.small),
         for (var k = 0; k < r.variants.length; k++) ...[
           const SizedBox(height: 14),
           RhythmNameText(r.variants[k].name, findMentions: true, style: ts(15.5, 900, C.ink)),
@@ -774,18 +771,19 @@ class _FieldBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final guide = shockGuideFor(f.shock);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Container(
         width: double.infinity,
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(color: C.heartBg, borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFFFC3CF), width: 2)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Kilit bilgi', style: ts(13, 900, C.heartDark)),
+          Text(t('Kilit bilgi', 'Key point'), style: ts(13, 900, C.heartDark)),
           const SizedBox(height: 4),
           RhythmNameText(f.key, findMentions: true, style: ts(16, 900, C.ink, 1.35)),
         ]),
       ),
-      if (kShockGuides[f.shock] != null) ...[const SizedBox(height: 12), _ShockBox(kind: f.shock)],
+      if (guide != null) ...[const SizedBox(height: 12), _ShockBox(kind: f.shock, guide: guide)],
       const SizedBox(height: 12),
       for (var i = 0; i < f.steps.length; i++)
         Padding(
@@ -811,22 +809,22 @@ class _FieldBody extends StatelessWidget {
 
 /// "Şok mu, kardiyoversiyon mu?" kutusu: önce tek cümlelik kural, sonra ayrıntılar.
 class _ShockBox extends StatelessWidget {
-  const _ShockBox({required this.kind});
+  const _ShockBox({required this.kind, required this.guide});
   final String kind;
+  final ShockGuide guide;
 
   @override
   Widget build(BuildContext context) {
-    final g = kShockGuides[kind]!;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(color: const Color(0xFFFFF3D1), borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFFFDC85), width: 2)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(kind == 'none' ? 'Bu ritimde şok var mı?' : 'Şok mu, kardiyoversiyon mu?', style: ts(13, 900, const Color(0xFF8A6100))),
+        Text(shockGuideTitle(kind), style: ts(13, 900, const Color(0xFF8A6100))),
         const SizedBox(height: 4),
-        RhythmNameText(g.rule, findMentions: true, style: ts(15.5, 900, C.ink, 1.35)),
+        RhythmNameText(guide.rule, findMentions: true, style: ts(15.5, 900, C.ink, 1.35)),
         const SizedBox(height: 8),
-        for (final x in g.points)
+        for (final x in guide.points)
           Padding(
             padding: const EdgeInsets.only(bottom: 6),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [

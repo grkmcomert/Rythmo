@@ -130,9 +130,11 @@ Giriş animasyonu, karşılama ekranı, uygulama içi ad, Android ve iOS etiketl
 
 ## F · İngilizce kaynak kontrol noktası
 
-11 yeni ritmin İngilizce ölçütleri, ayırıcı bulguları, doğru/yanlış soruları ve 5 yeni ritim vakası katalog üreticisine eklendi. 34 ritmin mekanizma, nedenler, hastadaki bulgular ve hatırlama notları İngilizce kaynakta yer alıyor. Türkçe ve İngilizce temel dersler aynı beş ek uygulama sayfasını kullanıyor. Bu noktada saha notları, şekil varyantları, genişletilmiş derslerin dil kapıları ve 16 dilin yeni çevirileri açık.
+İngilizce ders yolunda ve Atlas'ta 34 ritim açıldı. Bunların tümünde mekanizma, hasta bulguları, hatırlama notu, saha notu ve ayırıcı uyarı var. 15 ritimde şekil varyantları, 11 ritimde beş ortak şok rehberinden biri gösteriliyor. Türkçe ve İngilizce temel dersler aynı beş ek uygulama sayfasını kullanıyor. Önceki sürümden gelen İngilizce ve Türkçe kayıtlar yeni derslere erişebiliyor. Bu dersler tamamlanana kadar eski kullanıcıların sınav sorularına eklenmiyor. İngilizce açılışından önce var olan 16 çeviri, 23 ritimlik yolu kullanmaya devam ediyor.
 
-Taslak katalogda 1.517 anahtar var. Uygulama varlıkları ile çalışma dosyalarının önceki 922 anahtarlık yayımlanmış kataloğu ayrı doğrulanıyor. Klinik editör, özellikle yeni İngilizce derin içerikteki klinik ifadelerin ve beş vaka seçeneğinin Türkçe dayanakla uyumunu incelemeli.
+Yeni katalog 1.936 anahtar içeriyor. Önceki 922 anahtarlık yayımlanmış katalog, çeviriler tamamlanana kadar uygulama varlıklarıyla birlikte ayrı doğrulanıyor. Genişletilmiş kaynakta 16 dilin her birinde 829 doğrudan ve 61 eski anahtar eşleşmesi var. Dil başına 1.046 anahtar eksik. 131 uygulama testi başarılı.
+
+İngilizce ve Türkçe şok rehberi, yetişkin algoritmasındaki bifazik başlangıç değerlerine göre güncellendi. Maddeler cihaz ve kurum protokolüne başvurmayı belirtir. Klinik editörün yeni İngilizce saha notlarını ve güncellenen Türkçe atriyal fibrilasyon, atriyal flutter ve supraventriküler taşikardi öğretimini incelemesi gerekiyor. [AHA 2025 elektriksel kardiyoversiyon algoritması](https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Electrical-Cardioversion-250514.pdf#page=1)
 
 ## E · Ekranlar ve erişilebilirlik
 

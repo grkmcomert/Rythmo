@@ -182,11 +182,24 @@ void main() {
       });
     }
 
-    test('İngilizcede yeni dersler gizli ve plan yok (eski akış)', () {
+    test('İngilizcede 34 ritim, öğretim sayfaları ve vaka soruları görünür', () {
       Lang.i.code = 'en';
-      expect(kAllLessons.every((l) => !l.trOnly), isTrue);
-      expect(kAllLessons.where((l) => l.kind == LessonKind.rhythm).every((l) => rhythmPlan(l) == null), isTrue);
-      expect(enRhythms.length, 23);
+      final lessons = kAllLessons.where((l) => l.kind == LessonKind.rhythm);
+      expect(lessons, hasLength(34));
+      expect(lessons.map((l) => l.rhythmId), unorderedEquals(enRhythms.map((r) => r.id)));
+      for (final lesson in lessons) {
+        final plan = rhythmPlan(lesson)!;
+        expect(plan.pages.any((p) => p.title == 'What do you do in the field?'), isTrue, reason: lesson.id);
+        expect(plan.pages.any((p) => p.title == 'How does it happen?'), isTrue, reason: lesson.id);
+        expect(plan.questions.map((q) => q.kind).toSet().length, greaterThanOrEqualTo(4), reason: lesson.id);
+      }
+    });
+
+    test('Çeviri sözlüğü önceki ritim derslerini açmaya devam eder', () {
+      Lang.i.debugUse('de', const {});
+      final lessons = kAllLessons.where((l) => l.kind == LessonKind.rhythm);
+      expect(lessons, hasLength(23));
+      expect(lessons.every((l) => rhythmPlan(l) == null), isTrue);
     });
   });
 
@@ -304,17 +317,17 @@ void main() {
       }
     }
 
-    for (final lang in ['tr', 'en']) {
+    for (final lang in ['tr', 'en', 'de']) {
       for (final pro in [false, true]) {
         test('Hiçbir ders kilitli kalmaz, yeni ritimler sınavda sorulmaz ($lang, pro: $pro)', () {
           Lang.i.code = lang;
           Progress.i.pro = pro;
           legacyDone();
           expect(kAllLessons.where((l) => !isUnlocked(l)).map((l) => l.id).toList(), isEmpty);
-          if (lang == 'tr') {
-            expect(currentLesson()?.addedLater, isTrue);
-          } else {
+          if (lang == 'de') {
             expect(currentLesson(), isNull);
+          } else {
+            expect(currentLesson()?.addedLater, isTrue);
           }
           if (!pro) expect(proHintsVisible, isTrue);
           final late = lateIds();

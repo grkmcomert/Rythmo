@@ -1,4 +1,20 @@
-/// Ritim derslerinin derinleştirilmiş öğretim içeriği (yalnızca Türkçe).
+import 'l10n.dart';
+import 'rhythm_deep_en.dart';
+
+RhythmDeep? rhythmDeepFor(String id) {
+  if (Lang.i.code == 'tr') return kDeep[id];
+  final deep = englishDeep[id];
+  if (deep == null || Lang.i.code == 'en') return deep;
+  return RhythmDeep(
+    how: deep.how.map(tx).toList(),
+    remember: tx(deep.remember),
+    causes: deep.causes.map(tx).toList(),
+    causesTitle: tx(deep.causesTitle),
+    patient: deep.patient.map(tx).toList(),
+  );
+}
+
+/// Ritim derslerinin derinleştirilmiş öğretim içeriği.
 ///
 /// Her ritim için üç ek bilgi: nasıl oluşur (mekanizma), neden görülür (nedenler) ve hastada ne görülür
 /// (klinik anlam). Ders akışında [rhythmTeachGroups] bu içeriği ek sayfalar olarak gösterir.

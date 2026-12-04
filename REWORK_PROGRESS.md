@@ -268,10 +268,11 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] 11 ek ritim için İngilizce ölçüt, tarif, ipuçları ve doğru/yanlış içeriği. 5 eski vaka İngilizceye alındı.
 - [x] 34 ritmin İngilizce mekanizma, neden, hasta bulgusu ve hatırlama notları.
 - [x] Temel derslerdeki 5 ek öğretim sayfasının İngilizce metni.
-- [ ] Saha akışı, şekil varyantları ve karıştırma uyarılarının İngilizce kaynakları.
-- [ ] İngilizce ritim derslerini ve yeni katalog anahtarlarını üretim akışına bağla.
+- [x] 34 saha notu ve karıştırma uyarısı, 15 şekil varyantı grubu ve 5 şok rehberi İngilizce kaynakta.
+- [x] İngilizce ders yolunda, sınav üreticisinde ve Atlas'ta 34 ritim açıldı. Ders görünürlüğü seçili dilin ritim verisine bağlı.
+- [ ] 1.936 anahtarlık yeni kataloğu, bu metinleri karşılayan dil dosyalarıyla yayımla.
 
-- [ ] en (kaynak)
+- [x] en (kaynak)
 - [ ] tr (kaynak)
 - [ ] ar
 - [ ] de
