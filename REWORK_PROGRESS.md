@@ -31,6 +31,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] İtalyanca varlıklarda ve çeviri kaynaklarında 90 metin güncellendi. İtalyancaya özgü kısaltmalar da denetime eklendi.
 - [x] Brezilya Portekizcesi varlıklarında ve çeviri kaynaklarında 80 metin güncellendi. Yerel kısaltmalar da denetime eklendi.
 - [x] Japonca varlıklarda ve çeviri kaynaklarında 76 metin güncellendi. Kısaltma denetimi sıfır.
+- [x] Korece varlıklarda ve çeviri kaynaklarında 76 metin güncellendi. Kısaltma denetimi sıfır.
 - [ ] Üretimdeki 16 dilde yerel kısaltmaları yazıldığı cümleyle birlikte gözden geçir.
 - [ ] Dinamik başlıklar dışındaki cümle içi adları ve bildirimleri iki dilli sunum açısından denetle.
 

@@ -49,6 +49,10 @@ Brezilya Portekizcesi dil varlığı ve karşılık gelen çalışma metinlerind
 
 Japonca dil varlığı ve karşılık gelen çalışma metinlerinde 76 girdi güncellendi. Sözcüklere bitişik yazılan kısaltmalar da kontrol edildi. Kısaltma ve yer tutucu sayaçları sıfır. `i18n_validate.dart --final` 0 hata, 0 uyarı verdi.
 
+### Korece tam adlar
+
+Korece dil varlığı ve karşılık gelen çalışma metinlerinde 76 girdi güncellendi. Tam adların ekleri de gözden geçirildi. Kısaltma ve yer tutucu sayaçları sıfır. `i18n_validate.dart --final` 0 hata, 0 uyarı verdi.
+
 ## Klinik inceleme gerekenler
 
 - Polimorfik ventriküler taşikardi ve Torsades de Pointes saha rehberindeki değişiklikleri klinik editör, özellikle devam eden atak ile kendiliğinden biten atak ayrımı ve Türkçe vaka seçenekleri için doğrulamalı. Başlangıç onarımı mevcut doz ve enerji değerlerine dokunmadı. [AHA 2025 yetişkin ileri yaşam desteği, bölüm 16](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support)
