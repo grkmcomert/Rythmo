@@ -332,13 +332,13 @@ class QuizBuilder {
     String prompt, correct, explain;
     List<String> others;
     // VT'de nabza göre cevap değişir; torsades ve polimorfik VT'de nabızsız da kararsız da asenkron.
-    final pulseless = kind == 'defib' || (kind == 'both' && rnd.nextBool());
+    final pulseless = kind == 'defib' || ((kind == 'both' || kind == 'poly') && rnd.nextBool());
     switch (kind) {
       case 'cardio':
         prompt = 'Nabzı olan ama tansiyonu düşük ve bilinci bulanık hastada ${r.name}. Şoku nasıl verirsin?';
         correct = sync;
         others = [aSync, watch, 'Önce 2 dk CPR yap'];
-        explain = 'Nabız var ama hasta kararsız: senkronize kardiyoversiyon. SYNC açık olmalı ve cihaz şoku R dalgasına denk getirir. SYNC kapalı şok T dalgasına denk gelip VF tetikleyebilir.';
+        explain = 'Nabız var ama hasta kararsız: senkronize kardiyoversiyon. SYNC açık olmalı ve cihaz şoku R dalgasına denk getirir. SYNC kapalı şok T dalgasına denk gelip ventriküler fibrilasyon tetikleyebilir.';
       case 'none':
         prompt = 'Nabzı olmayan hastada monitörde ${r.name} var. Şok verilir mi?';
         correct = noShock;
@@ -351,10 +351,10 @@ class QuizBuilder {
           others = [sync, noShock, 'Önce adenozin, sonra şok'];
           explain = 'Nabız yok: defibrilasyon. SYNC kapalı, cihaz hemen şok verir. Şoktan sonra hemen 2 dk CPR.';
         } else if (r.id == 'vt') {
-          prompt = 'Nabzı olan ama tansiyonu düşük ve bilinci bulanık hastada VT var. Şoku nasıl verirsin?';
+          prompt = 'Nabzı olan ama tansiyonu düşük ve bilinci bulanık hastada ventriküler taşikardi var. Şoku nasıl verirsin?';
           correct = sync;
           others = [aSync, watch, 'Önce 2 dk CPR yap'];
-          explain = 'Nabız var ama hasta kararsız: senkronize kardiyoversiyon, SYNC açık. Şekli sürekli değişen (polimorfik) VT olsaydı cihaz R dalgasına bağlanamazdı ve asenkron şok gerekirdi.';
+          explain = 'Nabız var ama hasta kararsız: senkronize kardiyoversiyon, SYNC açık. Şekli sürekli değişen (polimorfik) ventriküler taşikardi olsaydı cihaz R dalgasına bağlanamazdı ve asenkron şok gerekirdi.';
         } else {
           prompt = 'Nabzı olan ama kararsız hastada ${r.name}. Şoku nasıl verirsin?';
           correct = aSync;
@@ -677,6 +677,9 @@ List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
   if (r.trap.isNotEmpty) {
     final sim = r.similar.map(rhythmById).whereType<Rhythm>().take(3).map((x) => x.name).toList();
     bPages.add(TeachPage('Karıştırma!', [r.trap, if (sim.isNotEmpty) 'Sık karıştığı ritimler: ${sim.join(', ')}.']));
+  }
+  if (r.comparison != null) {
+    bPages.add(TeachPage(t('Şeritleri karşılaştır', 'Compare the strips'), const [], visual: TeachVisual.compare, stripId: r.id));
   }
   if (deep != null) {
     bPages.add(TeachPage(deep.causesTitle, deep.causes));

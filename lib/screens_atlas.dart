@@ -651,7 +651,7 @@ class SourceChips extends StatelessWidget {
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               const Icon(Icons.verified_rounded, color: C.mintDark, size: 15),
               const SizedBox(width: 4),
-              Text(kSourceShort[k] ?? kSources[k]!.title, style: ts(12.5, 800, C.grapeDark)),
+              Flexible(child: Text(kSourceShort[k] ?? kSources[k]!.title, style: ts(12.5, 800, C.grapeDark))),
             ]),
           ),
         ),

@@ -47,7 +47,7 @@ void main() {
       expect(lesson.name, r.name);
       final plan = rhythmPlan(lesson)!;
       final texts = [
-        lesson.displayName,
+        lesson.name,
         for (final p in plan.pages) ...[p.title, p.lead, ...p.points, ...p.captions],
         for (final q in plan.questions) ...[q.prompt, ...q.options, q.explain],
       ];

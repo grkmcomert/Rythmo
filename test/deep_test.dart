@@ -3,6 +3,7 @@ import 'package:rythmo/course.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/rhythm_deep.dart';
 import 'package:rythmo/rhythms.dart';
+import 'package:rythmo/rhythms_en.dart';
 import 'package:rythmo/sources.dart';
 import 'package:rythmo/state.dart';
 

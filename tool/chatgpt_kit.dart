@@ -102,7 +102,6 @@ String chunkPrompt(String code, String mode, int n, {bool template = false}) {
   final l = lang(code);
   final m = manifest();
   final N = total(code, mode);
-  final head = template ? 'LANGUAGE: <TARGET LANGUAGE NAME> (code "<CODE>")' : 'LANGUAGE: ${l.name} (code "${l.code}")';
   if (n > m.length) {
     final loc = template ? '<MARKET, e.g. de-DE>' : l.store[n - m.length - 1];
     final en = File('$root/i18n/store/en-US.json').readAsStringSync();

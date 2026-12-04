@@ -115,7 +115,7 @@ void main(List<String> args) {
           if (words.toSet().length != words.length) errors.add('$n: tekrarlanan anahtar kelime');
         }
         final caps = m['captions'];
-        if (caps is! List || caps.length != 5 || caps.any((c) => c is! List || c.length != 2 || c.any((x) => x is! String || (x as String).trim().isEmpty))) {
+        if (caps is! List || caps.length != 5 || caps.any((c) => c is! List || c.length != 2 || c.any((x) => x is! String || x.trim().isEmpty))) {
           errors.add('$n: "captions" 5 adet [başlık, alt başlık] çifti olmalı');
         } else {
           for (final c in caps.cast<List>()) {
