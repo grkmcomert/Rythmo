@@ -192,9 +192,9 @@ const Map<String, RhythmDeep> kDeep = {
   'af': RhythmDeep(
     how: [
       'Atriyumlarda çok sayıda küçük uyarı dalgası aynı anda dolaşır: atriyum düzenli kasılamaz, titrer. Bu yüzden P dalgası yoktur.',
-      'AV nod bu uyarıların yalnızca bir kısmını ventriküllere geçirir ve geçiş rastgeledir: R-R aralıkları düzensiz düzensizdir.',
+      'AV düğümü bu uyarıların yalnızca bir kısmını ventriküllere geçirir ve geçiş rastgeledir: R-R aralıkları düzensiz düzensizdir.',
     ],
-    remember: 'Rastgele aralıklar, P yok, titrek taban çizgisi: düzensiz düzensiz.',
+    remember: 'Aralıklar rastgele, P dalgası yok ve taban çizgisi titrek.',
     causes: [
       'İleri yaş, hipertansiyon, kalp yetmezliği, kapak hastalığı (özellikle mitral).',
       'Hipertiroidi, uyku apnesi, obezite, aşırı alkol.',

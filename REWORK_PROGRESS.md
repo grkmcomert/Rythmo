@@ -91,7 +91,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] wap
 - [x] mat
 - [x] at
-- [ ] af
+- [x] af
 - [ ] flutter
 - [ ] svt
 - [ ] junctional
