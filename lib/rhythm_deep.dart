@@ -299,11 +299,11 @@ const Map<String, RhythmDeep> kDeep = {
   // ───────────── VENTRİKÜLER ─────────────
   'pvc': RhythmDeep(
     how: [
-      'Ventriküllerden biri, SA nodun beklemediği anda erken bir uyarı üretir.',
+      'Ventriküllerden biri, sinüs düğümünün beklemediği anda erken bir uyarı üretir.',
       'Uyarı normal iletim yolunu kullanmadığı için kas içinde yavaş yayılır: QRS geniş ve garip şekillidir, T dalgası ters yöndedir ve önünde P yoktur.',
       'Ardından çoğunlukla bir duraklama gelir: kalp bir sonraki normal atım için dinlenir.',
     ],
-    remember: 'Erken, geniş, garip QRS; önünde P yok; ardından duraklama.',
+    remember: 'QRS erken gelir, geniştir ve şekli farklıdır. Önünde P dalgası yok, ardından duraklama gelir.',
     causes: [
       'Kafein, alkol, nikotin, stres, uykusuzluk.',
       'Elektrolit bozukluğu: hipokalemi, hipomagnezemi.',

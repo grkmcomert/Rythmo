@@ -830,8 +830,8 @@ final List<Rhythm> trRhythms = [
     id: 'pvc',
     trap: 'En sık karıştığı: prematüre atriyal kontraksiyon. Prematüre ventriküler kontraksiyon geniş ve garip, öncesinde P yok, T dalgası ters yönde.',
     field: FieldNote(
-      'Tek tük prematüre ventriküler kontraksiyon genelde zararsızdır; seri prematüre ventriküler kontraksiyon ve MI’da uyarıdır.',
-      ['Belirti ve bağlama bak: göğüs ağrısı, MI, elektrolit, ilaç.', 'Arka arkaya 3 ya da daha fazla prematüre ventriküler kontraksiyon ventriküler taşikardi sayılır: o başlığa geç.', 'Akut MI’da sık, çok odaklı ya da R üzerinde T prematüre ventriküler kontraksiyon varsa defibrilatörü hazır tut.', 'Oksijen, monitör, IV yol. İlaç kararı hekimindir.'],
+      'Tek tük prematüre ventriküler kontraksiyon genelde zararsızdır; seri prematüre ventriküler kontraksiyon ve miyokart enfarktüsünde uyarıdır.',
+      ['Belirti ve bağlama bak: göğüs ağrısı, miyokart enfarktüsü, elektrolit, ilaç.', 'Arka arkaya 3 ya da daha fazla prematüre ventriküler kontraksiyon ventriküler taşikardi sayılır: o başlığa geç.', 'Akut miyokart enfarktüsünde sık, çok odaklı ya da R üzerinde T prematüre ventriküler kontraksiyon varsa defibrilatörü hazır tut.', 'Oksijen, monitör, IV yol. İlaç kararı hekimindir.'],
       ['Tek tük prematüre ventriküler kontraksiyonu sırf görüldü diye antiaritmikle bastırma.', 'Geniş erken atımı prematüre atriyal kontraksiyon sanma: önce QRS’in genişliğine bak.'],
     ),
     variants: [
@@ -855,7 +855,7 @@ final List<Rhythm> trRhythms = [
       'T dalgası QRS’e ters yönde.',
       'Ardından genellikle tam telafi edici duraklama gelir.',
     ],
-    clinic: 'Tek tük prematüre ventriküler kontraksiyon genelde zararsızdır. Arka arkaya 3 ve üstü prematüre ventriküler kontraksiyon = ventriküler taşikardi. Akut MI’da sık prematüre ventriküler kontraksiyon ve “R on T” fenomeni ventriküler taşikardi/ventriküler fibrilasyon riski taşır.',
+    clinic: 'Tek tük prematüre ventriküler kontraksiyon genelde zararsızdır. Arka arkaya 3 ve üstü prematüre ventriküler kontraksiyon = ventriküler taşikardi. Akut miyokart enfarktüsünde sık prematüre ventriküler kontraksiyon ve “R on T” fenomeni ventriküler taşikardi/ventriküler fibrilasyon riski taşır.',
     danger: Danger.watch,
     similar: ['pac', 'bigeminy', 'vt', 'pjc', 'trigeminy', 'nsvt'],
     tf: [
