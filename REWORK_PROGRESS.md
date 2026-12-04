@@ -34,6 +34,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] Korece varlıklarda ve çeviri kaynaklarında 76 metin güncellendi. Kısaltma denetimi sıfır.
 - [x] Geleneksel Çince varlıklarda ve çeviri kaynaklarında 76 metin güncellendi. Kısaltma denetimi sıfır.
 - [x] Basitleştirilmiş Çince varlıklarda ve çeviri kaynaklarında 83 metin güncellendi. Çince kısa adlar da denetime eklendi.
+- [x] Hintçe varlıklarda ve çeviri kaynaklarında 88 metin güncellendi. Kısaltma denetimi sıfır.
 - [ ] Üretimdeki 16 dilde yerel kısaltmaları yazıldığı cümleyle birlikte gözden geçir.
 - [ ] Dinamik başlıklar dışındaki cümle içi adları ve bildirimleri iki dilli sunum açısından denetle.
 
