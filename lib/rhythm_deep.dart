@@ -121,14 +121,14 @@ const Map<String, RhythmDeep> kDeep = {
   // ───────────── ATRİYAL ─────────────
   'pac': RhythmDeep(
     how: [
-      'Atriyumda SA nod dışında bir odak, sıradaki atımı beklenenden erken ateşler.',
-      'Bu P dalgası SA nodunkinden farklı bir yoldan yayıldığı için şekli farklı görünür. QRS çoğunlukla normal yoldan indiği için dardır.',
+      'Atriyumda sinüs düğümü dışında bir odak, sıradaki atımı beklenenden erken ateşler.',
+      'Bu P dalgası sinüs düğümününkinden farklı bir yoldan yayıldığı için şekli farklı görünür. QRS çoğunlukla normal yoldan indiği için dardır.',
     ],
-    remember: 'Erken gelen, şekli farklı bir P ve çoğunlukla dar QRS.',
+    remember: 'P dalgası erken gelir ve şekli farklıdır. QRS genellikle dardır.',
     causes: [
       'Kafein, alkol, nikotin, stres, uykusuzluk.',
       'Elektrolit bozukluğu, hipoksi, ateş.',
-      'Kalp yetmezliği, atriyal genişleme, KOAH.',
+      'Kalp yetmezliği, atriyal genişleme, kronik obstrüktif akciğer hastalığı.',
       'Sağlıklı kişide de rastlanır.',
     ],
     patient: [
