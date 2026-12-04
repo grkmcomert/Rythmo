@@ -164,7 +164,7 @@ class _BoardPageState extends State<BoardPage> {
                     const Pulsi(size: 120, mood: PulsiMood.sad),
                     const SizedBox(height: 8),
                     Text(
-                      t('Sıralama yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.', 'The leaderboard could not be loaded. Check your connection and try again.'),
+                      t('Sıralama açılmadı. Bağlantını kontrol et ve tekrar dene.', 'The leaderboard could not be loaded. Check your connection and try again.'),
                       style: Txt.bodySoft,
                       textAlign: TextAlign.center,
                     ),
@@ -178,7 +178,7 @@ class _BoardPageState extends State<BoardPage> {
                   child: Column(children: [
                     const Pulsi(size: 120),
                     const SizedBox(height: 8),
-                    Text(t('Henüz kimse yok. İlk sen ol, bir ders bitir!', 'No one here yet. Finish a lesson and be the first!'), style: Txt.bodySoft, textAlign: TextAlign.center),
+                    Text(t('Sıralama henüz boş. Bir ders bitirip ilk sırayı al!', 'No one here yet. Finish a lesson and be the first!'), style: Txt.bodySoft, textAlign: TextAlign.center),
                   ]),
                 )
               else
