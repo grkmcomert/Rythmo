@@ -291,7 +291,7 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: junctional ritim. Sinüs bradikardisinde her QRS’in önünde dik bir P var, junctional ritimde yok ya da ters.',
     field: FieldNote(
       'Hız yavaş ama asıl soru hastada belirti var mı: belirti yoksa tedavi yok.',
-      ['Belirtilere bak: baş dönmesi, bayılma, göğüs ağrısı, hipotansiyon, bilinç bulanıklığı.', 'Belirti yoksa izle. Sporcuda ve uykuda yavaş nabız normal olabilir.', 'Belirti varsa (kararsız): hava yolu, oksijen, IV yol, atropin (erişkinde 1 mg IV).', 'Atropin yetmezse transkutanöz pacing ya da adrenalin/dopamin infüzyonu (hekim talimatıyla).', 'Nedeni ara: beta bloker, kalsiyum kanal blokeri, digoksin, hipotermi, hipoksi, MI.'],
+      ['Belirtilere bak: baş dönmesi, bayılma, göğüs ağrısı, hipotansiyon, bilinç bulanıklığı.', 'Belirti yoksa izle. Sporcuda ve uykuda yavaş nabız normal olabilir.', 'Belirti varsa (kararsız): hava yolu, oksijen, IV yol, atropin (erişkinde 1 mg IV).', 'Atropin yetmezse transkutanöz pacing ya da adrenalin/dopamin infüzyonu (hekim talimatıyla).', 'Nedeni ara: beta bloker, kalsiyum kanal blokeri, digoksin, hipotermi, hipoksi, miyokart enfarktüsü.'],
       ['Yavaş nabzı tek başına tedavi etme; önce belirti var mı bak.', 'Atropin yanıt vermezse vakit kaybetmeden pacing’e geç.'],
     ),
     name: 'Sinüs Bradikardisi',

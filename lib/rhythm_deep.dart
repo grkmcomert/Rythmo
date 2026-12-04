@@ -47,10 +47,10 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'sinBrady': RhythmDeep(
     how: [
-      'SA nod normalden yavaş ateşler (60/dk altı), ama uyarı yine doğru yoldan iner.',
+      'Sinüs düğümü normalden yavaş ateşler (60/dk altı), ama uyarı yine doğru yoldan iner.',
       'Bu yüzden şerit normal sinüs ritmine benzer: P var, PR normal, QRS dar. Tek fark, atımlar arasındaki mesafenin uzun olmasıdır.',
     ],
-    remember: 'Yavaş ama düzgün: P var, PR normal, QRS dar. Tek fark hız.',
+    remember: 'Ritim yavaş ama düzenli. P dalgası var, PR normal ve QRS dar. Tek fark hız.',
     causes: [
       'Sporcular ve uyku: vagal tonus yüksektir.',
       'İlaçlar: beta bloker, kalsiyum kanal blokeri, digoksin.',

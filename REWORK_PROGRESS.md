@@ -83,7 +83,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 ## C · Ritimler
 
 - [x] nsr
-- [ ] sinBrady
+- [x] sinBrady
 - [ ] sinTachy
 - [ ] sinArr
 - [ ] sinPause
