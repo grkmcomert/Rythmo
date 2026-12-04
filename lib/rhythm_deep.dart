@@ -159,9 +159,9 @@ const Map<String, RhythmDeep> kDeep = {
       'Atriyumda en az üç ayrı odak kontrolsüzce ateşler.',
       'Bu yüzden P dalgaları birbirinden farklıdır, PR ve R-R aralıkları düzensizdir ve hız 100’ü aşar.',
     ],
-    remember: 'Üç ya da daha fazla farklı P, hız 100’ün üstünde, her şey düzensiz: multifokal atriyal taşikardi.',
+    remember: 'Hız 100’ün üstünde ve ritim düzensiz. P dalgası en az üç farklı şekilde görünür.',
     causes: [
-      'Ağır akciğer hastalığı: KOAH, pnömoni, pulmoner hipertansiyon.',
+      'Ağır akciğer hastalığı: kronik obstrüktif akciğer hastalığı, pnömoni, pulmoner hipertansiyon.',
       'Hipoksi, hiperkapni, teofilin toksisitesi.',
       'Hipokalemi, hipomagnezemi, sepsis.',
     ],

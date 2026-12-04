@@ -497,7 +497,7 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: atriyal fibrilasyon. Multifokal atriyal taşikardide P dalgaları var (en az 3 şekil), atriyal fibrilasyonda hiç yok.',
     field: FieldNote(
       'Tedavi akciğerde ve oksijende: kardiyoversiyon işe yaramaz.',
-      ['Solunumu değerlendir: KOAH alevlenmesi, hipoksi.', 'Oksijen ver. KOAH’lıda aşırı oksijenden kaçın, hedef saturasyon yaklaşık %88-92.', 'Elektrolit bozukluğunu (magnezyum, potasyum) hastanede düzelttir.', 'Hızı düşürmek için ilaç kararı hekimindir; sahada nedeni düzeltmeye odaklan.'],
+      ['Solunumu değerlendir: kronik obstrüktif akciğer hastalığı alevlenmesi, hipoksi.', 'Oksijen ver. kronik obstrüktif akciğer hastalığı olan kişide aşırı oksijenden kaçın, hedef satürasyon yaklaşık %88-92.', 'Elektrolit bozukluğunu (magnezyum, potasyum) hastanede düzelttir.', 'Hızı düşürmek için ilaç kararı hekimindir; sahada nedeni düzeltmeye odaklan.'],
       ['Kardiyoversiyon uygulama: ritim tek bir döngüden değil, birden çok odaktan geliyor.', 'atriyal fibrilasyon ile karıştırma: P dalgaları var.'],
     ),
     name: 'Multifokal Atriyal Taşikardi',
@@ -507,15 +507,15 @@ final List<Rhythm> trRhythms = [
     pWave: 'En az 3 farklı şekilde P',
     pr: 'Değişken',
     qrs: 'Dar',
-    summary: 'Atriyumda birden fazla odak sırayla ateşliyor: P’lerin şekli değişiyor, ritim düzensiz. KOAH’lılarda klasiktir.',
+    summary: 'Atriyumda birden fazla odak sırayla ateşliyor: P’lerin şekli değişiyor, ritim düzensiz. kronik obstrüktif akciğer hastalığı olan kişilerde klasiktir.',
     clue: 'Düzensiz düzensiz, hız 100 üstü, en az üç farklı P şekli.',
     tips: [
       'En az 3 farklı P morfolojisi ara.',
       'PR aralığı atımdan atıma değişir.',
-      'KOAH ve hipoksik hastalarda sık görülür.',
+      'kronik obstrüktif akciğer hastalığı ve hipoksik hastalarda sık görülür.',
       'Atriyal fibrilasyondan farkı: P dalgaları var, sadece her biri farklı.',
     ],
-    clinic: 'Altta yatan nedeni düzelt (hipoksi, KOAH alevlenmesi, elektrolit bozukluğu). Kardiyoversiyon işe yaramaz.',
+    clinic: 'Altta yatan nedeni düzelt (hipoksi, kronik obstrüktif akciğer hastalığı alevlenmesi, elektrolit bozukluğu). Kardiyoversiyon işe yaramaz.',
     danger: Danger.watch,
     similar: ['af', 'sinTachy', 'pac', 'wap', 'at'],
     tf: [
