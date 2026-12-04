@@ -372,7 +372,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Atriyum ve kavşak susunca ventriküller kendi kaçış ritmini üstlenir: dakikada 20-40 atım.',
       'Uyarı normal yoldan inmediği için QRS geniştir. P dalgası yoktur. Bu, kalbin son yedek sistemidir.',
     ],
-    remember: 'Geniş QRS, P yok, hız 20-40: kalbin son yedek motoru.',
+    remember: 'QRS geniş, P dalgası yok ve hız 20-40. Kalbin son yedek motoru devrede.',
     causes: [
       'Tam AV blok ve ağır bradikardi.',
       'Ağır iskemi, miyokard infarktüsü, hiperkalemi.',

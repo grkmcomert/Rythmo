@@ -101,7 +101,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] bigeminy
 - [x] trigeminy
 - [x] nsvt
-- [ ] idio
+- [x] idio
 - [ ] aivr
 - [ ] vt
 - [ ] polyVT
