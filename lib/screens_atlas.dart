@@ -3,7 +3,6 @@ import 'audio.dart';
 import 'config.dart';
 import 'course.dart';
 import 'l10n.dart';
-import 'mascot.dart';
 import 'rhythm_deep.dart';
 import 'rhythm_name.dart';
 import 'rhythms.dart';
@@ -34,12 +33,12 @@ class DangerChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(color: dangerColor(d).withValues(alpha: .18), borderRadius: BorderRadius.circular(10)),
+      padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.xs),
+      decoration: BoxDecoration(color: dangerColor(d).withValues(alpha: .12), borderRadius: BorderRadius.circular(Corners.control)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Container(width: 8, height: 8, decoration: BoxDecoration(color: dangerColor(d), shape: BoxShape.circle)),
-        const SizedBox(width: 6),
-        Flexible(child: Text(label ?? dangerLabel(d), style: ts(12, 800, dangerDark(d)))),
+        const SizedBox(width: Space.xs),
+        Flexible(child: Text(label ?? dangerLabel(d), style: ts(12, 800, C.ink))),
       ]),
     );
   }
@@ -63,30 +62,28 @@ class AtlasPage extends StatelessWidget {
     final total = kRhythms.length;
     final children = <Widget>[
       Text(t('Ritim Atlası', 'Rhythm Atlas'), style: Txt.h1),
-      const SizedBox(height: 4),
-      Text(t('Takıldığında ritmin hareketli şeridine ve kısa özetine göz at.', 'Every rhythm with its live strip and a short summary. Look things up here instead of memorizing.'), style: Txt.bodySoft),
-      const SizedBox(height: 12),
+      const SizedBox(height: Space.lg),
       _CollectionBar(have: have, total: total),
-      const SizedBox(height: 12),
+      const SizedBox(height: Space.md),
       const SourcesLink(),
-      const SizedBox(height: 18),
+      const SizedBox(height: Space.xl),
     ];
     for (final g in groups) {
       final inGroup = kRhythms.where((x) => x.group == g).toList();
       final got = inGroup.where((r) => learned.contains(r.id)).length;
       children.add(Padding(
-        padding: const EdgeInsets.only(top: 6, bottom: 10),
+        padding: const EdgeInsets.only(top: Space.sm, bottom: Space.md),
         child: Row(children: [
           Expanded(child: Text(g, style: Txt.h3)),
-          Text('$got/${inGroup.length}', style: ts(14, 900, got == inGroup.length ? C.mintDark : C.inkSoft)),
+          Text('$got/${inGroup.length}', style: ts(14, 900, C.englishName)),
           if (got == inGroup.length) const Padding(padding: EdgeInsets.only(left: 4), child: Icon(Icons.verified_rounded, color: C.mint, size: 20)),
         ]),
       ));
       for (final r in inGroup) {
-        children.add(Padding(padding: const EdgeInsets.only(bottom: 12), child: _AtlasTile(r: r, learned: learned.contains(r.id))));
+        children.add(Padding(padding: const EdgeInsets.only(bottom: Space.md), child: _AtlasTile(r: r, learned: learned.contains(r.id))));
       }
     }
-    return ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 30), children: children);
+    return ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xl, Space.lg, Space.xl), children: children);
   }
 }
 
@@ -99,36 +96,36 @@ class _CollectionBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final left = total - have;
     return Panel(
-      color: const Color(0xFFEFEAFF),
-      border: const Color(0xFFCFC2FF),
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      raised: false,
+      radius: Corners.card,
+      padding: const EdgeInsets.all(Space.lg),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           const Icon(Icons.collections_bookmark_rounded, color: C.grapeDark, size: 24),
-          const SizedBox(width: 8),
-          Expanded(child: Text(t('Koleksiyon', 'Collection'), style: ts(17, 900, C.grapeDark))),
-          Text('$have/$total', style: ts(19, 900, C.grapeDark)),
+          const SizedBox(width: Space.sm),
+          Expanded(child: Text(t('Koleksiyon', 'Collection'), style: Txt.h3)),
+          Text('$have/$total', style: Txt.h3),
         ]),
-        const SizedBox(height: 8),
+        const SizedBox(height: Space.sm),
         ClipRRect(
-          borderRadius: BorderRadius.circular(7),
+          borderRadius: BorderRadius.circular(Corners.control),
           child: TweenAnimationBuilder<double>(
             tween: Tween(begin: 0, end: total == 0 ? 0 : have / total),
-            duration: const Duration(milliseconds: 900),
+            duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : studyTransition,
             curve: Curves.easeOutCubic,
-            builder: (_, v, __) => LinearProgressIndicator(value: v, minHeight: 12, backgroundColor: Colors.white, valueColor: const AlwaysStoppedAnimation(C.grape)),
+            builder: (_, v, __) => LinearProgressIndicator(value: v, minHeight: Space.sm, backgroundColor: C.line, valueColor: const AlwaysStoppedAnimation(C.grape)),
           ),
         ),
-        const SizedBox(height: 6),
-        Text(
-          left == 0
-              ? t('Tam koleksiyon! Tüm ritimleri topladın.', 'Full collection! You have collected every rhythm.')
-              : (left <= 3
-                  ? enForm(t('Tam koleksiyona sadece {0} ritim kaldı!', 'Only {0} rhythms left for the full collection!', [left]), left,
-                      one: 'Only 1 rhythm left for the full collection!')
-                  : t('Her ritim dersi koleksiyonuna yeni bir kart ekler. Gri olanlar seni bekliyor.', 'Every rhythm lesson adds a new card. The grey ones are waiting for you.')),
-          style: ts(13, 800, C.grapeDark, 1.3),
-        ),
+        if (left <= 3) ...[
+          const SizedBox(height: Space.sm),
+          Text(
+            left == 0
+                ? t('Tam koleksiyon! Tüm ritimleri topladın.', 'Full collection! You have collected every rhythm.')
+                : enForm(t('Tam koleksiyona sadece {0} ritim kaldı!', 'Only {0} rhythms left for the full collection!', [left]), left,
+                    one: 'Only 1 rhythm left for the full collection!'),
+            style: Txt.small.copyWith(color: C.englishName),
+          ),
+        ],
       ]),
     );
   }
@@ -152,61 +149,48 @@ class _AtlasTile extends StatelessWidget {
   const _AtlasTile({required this.r, this.learned = true});
   final Rhythm r;
 
-  /// Öğrenilmemiş ritim gri (silüet) görünür ama yine açılabilir: Atlas başvuru kaynağıdır.
+  /// Her kart başvuru için açılır. Koleksiyon durumunu metin ve simge bildirir.
   final bool learned;
 
   @override
   Widget build(BuildContext context) {
-    final tile = Panel(
-        padding: const EdgeInsets.all(12),
-        child: Row(children: [
-          // Tam pencere 128 piksele sıkışınca kompleksler çizgiye dönüyordu; kısa pencere gerçek oranı korur.
-          SizedBox(width: 140, child: EcgStrip(rhythmId: r.id, seed: 4, height: 80, animateIn: false, label: false, radius: 14, window: (r.window * 0.6).clamp(2.4, 4.5).toDouble())),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              RhythmNameText.rhythm(r, style: ts(15.5, 900, C.ink, 1.18)),
-              const SizedBox(height: 8),
-              Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                DangerChip(r.danger, label: harmlessLabel(r)),
-                if (isShockable(r.id)) const ShockBolt(),
-              ]),
-            ]),
-          ),
-          if (learned) const Padding(padding: EdgeInsets.only(left: 6), child: Icon(Icons.check_circle_rounded, color: C.mint, size: 22)),
-        ]),
-    );
-    return GestureDetector(
-      onTap: () {
-        Audio.tap();
-        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => RhythmDetailScreen(r: r)));
-      },
-      child: learned
-          ? tile
-          : Stack(children: [
-              Opacity(
-                opacity: .55,
-                child: ColorFiltered(
-                  colorFilter: const ColorFilter.matrix(<double>[
-                    0.2126, 0.7152, 0.0722, 0, 0, //
-                    0.2126, 0.7152, 0.0722, 0, 0,
-                    0.2126, 0.7152, 0.0722, 0, 0,
-                    0, 0, 0, 1, 0,
-                  ]),
-                  child: tile,
-                ),
-              ),
-              // Etiket şeridin köşesinde durur: sağ üstteyken uzun ritim adlarının üstüne biniyordu.
-              PositionedDirectional(
-                start: 18,
-                top: 18,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(color: C.grape, borderRadius: BorderRadius.circular(9)),
-                  child: Text(t('Toplanmadı', 'Not collected'), style: ts(11, 900, Colors.white, 1)),
-                ),
-              ),
-            ]),
+    final header = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(child: RhythmNameText.rhythm(r, style: Txt.h3)),
+        const SizedBox(width: Space.sm),
+        Icon(learned ? Icons.check_circle_rounded : Icons.chevron_right_rounded,
+            color: learned ? C.grapeDark : C.englishName, size: 20,
+            semanticLabel: learned ? t('Toplandı', 'Collected') : null),
+      ]),
+      const SizedBox(height: Space.sm),
+      Wrap(spacing: Space.sm, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        DangerChip(r.danger, label: harmlessLabel(r)),
+        if (isShockable(r.id)) const ShockBolt(),
+        if (!learned) Text(t('Toplanmadı', 'Not collected'), style: Txt.small.copyWith(color: C.englishName)),
+      ]),
+    ]);
+    final trace = EcgStrip(rhythmId: r.id, seed: 4, height: 76, animateIn: false,
+        label: false, replayOnTap: false, radius: Corners.control,
+        window: (r.window * 0.6).clamp(2.4, 4.5).toDouble());
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(Corners.card),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Corners.card),
+        onTap: () {
+          Audio.tap();
+          Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => RhythmDetailScreen(r: r)));
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(Space.md),
+          child: LayoutBuilder(builder: (context, constraints) {
+            final roomy = constraints.maxWidth >= 350 && MediaQuery.textScalerOf(context).scale(16) < 21;
+            return roomy
+                ? Row(children: [SizedBox(width: 104, child: trace), const SizedBox(width: Space.md), Expanded(child: header)])
+                : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [header, const SizedBox(height: Space.md), trace]);
+          }),
+        ),
+      ),
     );
   }
 }
@@ -235,13 +219,13 @@ class _RhythmDetailScreenState extends State<RhythmDetailScreen> {
         backgroundColor: C.bg,
         surfaceTintColor: C.bg,
         elevation: 0,
-        leading: IconButton(icon: const Icon(Icons.close_rounded, size: 30, color: C.inkSoft), onPressed: () => Navigator.of(context).pop()),
+        leading: BackButton(color: C.englishName),
         title: Row(mainAxisSize: MainAxisSize.min, children: [
-          Flexible(child: Text(t('Ritim kartı', 'Rhythm card'), style: ts(20, 900, C.heart))),
-          if (isShockable(r.id)) ...[const SizedBox(width: 6), const ShockBolt(size: 24)],
+          Flexible(child: Text(t('Ritim kartı', 'Rhythm card'), style: Txt.h3)),
+          if (isShockable(r.id)) ...[const SizedBox(width: Space.xs), const ShockBolt(size: 22)],
         ]),
       ),
-      body: ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 36), children: [RhythmCard(r: r)]),
+      body: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xs, Space.lg, Space.xl), children: [RhythmCard(r: r)]),
     );
   }
 }
@@ -285,20 +269,14 @@ class _RhythmCardState extends State<RhythmCard> {
         ];
         final cur = tabs.any((x) => x.$1 == _tab) ? _tab : _CardTab.identify;
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          EcgStrip(rhythmId: r.id, sweep: true, height: 176, seed: 2),
-          const SizedBox(height: 16),
           RhythmNameText.rhythm(r, style: Txt.h2),
-          const SizedBox(height: 10),
+          const SizedBox(height: Space.sm),
           DangerChip(r.danger, label: harmlessLabel(r)),
-          const SizedBox(height: 12),
-          RhythmNameText(r.summary, findMentions: true, style: Txt.body),
-          if (widget.showClue) ...[
-            const SizedBox(height: 14),
-            _Callout(title: t('Tek cümlede', 'In one sentence'), text: r.clue),
-          ],
-          const SizedBox(height: 18),
+          const SizedBox(height: Space.lg),
+          EcgStrip(rhythmId: r.id, sweep: true, height: 164, seed: 2),
+          const SizedBox(height: Space.lg),
           _CardTabBar(tabs: tabs, current: cur, onTap: _go),
-          const SizedBox(height: 14),
+          const SizedBox(height: Space.lg),
           if (cur == _CardTab.identify) ..._identify(r),
           if (cur == _CardTab.understand) ..._understand(r),
           if (cur == _CardTab.field) ..._field(r),
@@ -309,6 +287,12 @@ class _RhythmCardState extends State<RhythmCard> {
   }
 
   List<Widget> _identify(Rhythm r) => [
+        RhythmNameText(r.summary, findMentions: true, style: Txt.body),
+        const SizedBox(height: Space.lg),
+        if (widget.showClue) ...[
+          _Callout(title: t('Tek cümlede', 'In one sentence'), text: r.clue),
+          const SizedBox(height: Space.md),
+        ],
         _SectionCard(
           title: t('Ölçütler', 'Criteria'),
           icon: Icons.straighten_rounded,
@@ -354,7 +338,7 @@ class _RhythmCardState extends State<RhythmCard> {
       ];
 }
 
-/// Dört sekmeli, yuvarlak kaydırıcı: seçili sekme beyaz ve kenarlıklı görünür.
+/// On narrow or enlarged layouts labels keep their text size across two rows.
 class _CardTabBar extends StatelessWidget {
   const _CardTabBar({required this.tabs, required this.current, required this.onTap});
   final List<(_CardTab, String, IconData)> tabs;
@@ -363,36 +347,36 @@ class _CardTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(4),
-      decoration: BoxDecoration(color: C.line.withValues(alpha: .6), borderRadius: BorderRadius.circular(16)),
-      child: Row(children: [
-        for (final x in tabs)
-          Expanded(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: () => onTap(x.$1),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 160),
-                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-                decoration: BoxDecoration(
-                  color: x.$1 == current ? Colors.white : Colors.transparent,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: x.$1 == current ? C.line : Colors.transparent, width: 2),
+    return LayoutBuilder(builder: (context, constraints) {
+      final compact = constraints.maxWidth < 340 || MediaQuery.textScalerOf(context).scale(14) > 17;
+      final columns = compact ? 2 : tabs.length;
+      final width = (constraints.maxWidth - Space.xs * (columns - 1)) / columns;
+      return Wrap(spacing: Space.xs, runSpacing: Space.xs, children: [
+        for (final (tab, label, icon) in tabs)
+          SizedBox(
+            width: width,
+            child: Semantics(
+              selected: tab == current,
+              child: TextButton(
+                style: TextButton.styleFrom(
+                  foregroundColor: tab == current ? C.heartDark : C.englishName,
+                  backgroundColor: tab == current ? C.heartBg : Colors.white,
+                  minimumSize: const Size(0, 48),
+                  padding: const EdgeInsets.symmetric(horizontal: Space.xs, vertical: Space.sm),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Corners.control)),
+                  animationDuration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : studyTransition,
                 ),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Icon(x.$3, size: 17, color: x.$1 == current ? C.heart : C.inkSoft),
-                    const SizedBox(width: 5),
-                    Text(x.$2, style: ts(14, 900, x.$1 == current ? C.heart : C.inkSoft)),
-                  ]),
-                ),
+                onPressed: () => onTap(tab),
+                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Icon(icon, size: 16),
+                  const SizedBox(width: Space.xs),
+                  Flexible(child: Text(label, textAlign: TextAlign.center)),
+                ]),
               ),
             ),
           ),
-      ]),
-    );
+      ]);
+    });
   }
 }
 
@@ -407,7 +391,9 @@ class _SectionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Panel(
-      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      raised: false,
+      radius: Corners.card,
+      padding: const EdgeInsets.all(Space.lg),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Container(
@@ -420,7 +406,7 @@ class _SectionCard extends StatelessWidget {
           Flexible(child: Text(title, style: ts(16.5, 900, C.ink))),
           if (trailing != null) ...[const SizedBox(width: 8), trailing!],
         ]),
-        const SizedBox(height: 10),
+        const SizedBox(height: Space.md),
         child,
       ]),
     );
@@ -536,35 +522,39 @@ class _SourcesPanelState extends State<SourcesPanel> {
   @override
   Widget build(BuildContext context) {
     final sources = widget.sources;
+    final duration = MediaQuery.disableAnimationsOf(context) ? Duration.zero : studyTransition;
     return Panel(
+      raised: false,
+      radius: Corners.card,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () {
+        TextButton(
+          onPressed: () {
             Audio.tap();
             setState(() => _open = !_open);
           },
+          style: TextButton.styleFrom(
+            foregroundColor: C.englishName,
+            minimumSize: const Size(48, 48),
+            padding: EdgeInsets.zero,
+          ),
           child: Row(children: [
             const Icon(Icons.menu_book_rounded, color: C.heart, size: 22),
-            const SizedBox(width: 8),
-            Expanded(child: Text('${t('Kaynaklar', 'Sources')} (${sources.length})', style: ts(16.5, 900, C.ink))),
+            const SizedBox(width: Space.sm),
+            Expanded(child: Text('${t('Kaynaklar', 'Sources')} (${sources.length})', style: Txt.h3)),
             AnimatedRotation(
               turns: _open ? .5 : 0,
-              duration: const Duration(milliseconds: 200),
+              duration: duration,
               child: const Icon(Icons.expand_more_rounded, color: C.inkSoft, size: 26),
             ),
           ]),
         ),
         AnimatedSize(
-          duration: const Duration(milliseconds: 220),
+          duration: duration,
           curve: Curves.easeOut,
           alignment: Alignment.topCenter,
           child: !_open
               ? const SizedBox(width: double.infinity)
               : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const SizedBox(height: 4),
-                  Text(t('Kılavuzu açmak için adına dokun.', 'This information is based on the guidelines below. Tap to open.'), style: Txt.small),
-                  const SizedBox(height: 8),
                   for (var i = 0; i < sources.length; i++) _SourceRow(s: sources[i], last: i == sources.length - 1),
                 ]),
         ),
@@ -593,13 +583,13 @@ class _SourceRow extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(s.title, style: ts(14, 800, C.ink, 1.3)),
               const SizedBox(height: 3),
-              Text(s.cite, style: ts(12.5, 700, C.inkSoft, 1.3)),
+              Text(s.cite, style: Txt.small.copyWith(color: C.englishName)),
               const SizedBox(height: 2),
-              Text('doi:${s.doi}', style: ts(12.5, 800, C.skyDark, 1.3)),
+              Text('doi:${s.doi}', style: Txt.small.copyWith(color: C.englishName)),
             ]),
           ),
           const SizedBox(width: 8),
-          const Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.open_in_new_rounded, color: C.skyDark, size: 18)),
+          const Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.open_in_new_rounded, color: C.englishName, size: 18)),
         ]),
       ),
     );
@@ -868,21 +858,16 @@ class _Row extends StatelessWidget {
   }
 }
 
-/// Ders girişinde Pulsi'nin sunduğu "yeni ritim" sayfası.
+/// Dersin başında ritim kartının ayırıcı bulguyla açılan görünümü.
 class RhythmIntro extends StatelessWidget {
   const RhythmIntro({super.key, required this.r});
   final Rhythm r;
 
   @override
   Widget build(BuildContext context) {
-    return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
-      Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        const Pulsi(size: 84, mood: PulsiMood.cheer),
-        const SizedBox(width: 4),
-        Expanded(child: Bubble(child: Text(t('Yeni bir ritme geçiyoruz. Önce şeride bak, sonra soruları çöz.', 'New rhythm time! Read everything carefully, then I’ll quiz you.'), style: ts(15.5, 800, C.ink, 1.3)))),
-      ]),
-      const SizedBox(height: 16),
-      RhythmCard(r: r, showClue: true),
-    ]);
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.xl),
+      children: [RhythmCard(r: r, showClue: true)],
+    );
   }
 }

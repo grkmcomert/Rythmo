@@ -266,18 +266,20 @@ Future<void> celebrate(BuildContext context, {required IconData icon, required C
   } else {
     Audio.tap();
   }
+  final reduceMotion = MediaQuery.disableAnimationsOf(context);
+  final duration = reduceMotion ? Duration.zero : studyTransition;
   return showGeneralDialog<void>(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'celebrate',
     barrierColor: const Color(0x99140F22),
-    transitionDuration: const Duration(milliseconds: 380),
+    transitionDuration: duration,
     transitionBuilder: (_, a, __, child) => FadeTransition(
       opacity: a,
-      child: ScaleTransition(scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack), child: child),
+      child: child,
     ),
     pageBuilder: (ctx, _, __) => Stack(children: [
-      if (confetti) const Positioned.fill(child: Confetti()),
+      if (confetti && !reduceMotion) const Positioned.fill(child: Confetti()),
       Center(
         child: Material(
           color: Colors.transparent,
@@ -288,8 +290,8 @@ Future<void> celebrate(BuildContext context, {required IconData icon, required C
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               TweenAnimationBuilder<double>(
                 tween: Tween(begin: 0, end: 1),
-                duration: const Duration(milliseconds: 900),
-                curve: Curves.elasticOut,
+                duration: duration,
+                curve: Curves.easeOut,
                 builder: (_, v, child) => Transform.scale(scale: v, child: child),
                 child: Container(
                   width: 110,
@@ -427,8 +429,8 @@ class _QuestSheetState extends State<_QuestSheet> {
         final ready = questChestReady;
         final claimed = Progress.i.questDate == Progress.i.today && Progress.i.questClaimed;
         return Container(
-          padding: EdgeInsets.fromLTRB(22, 14, 22, 22 + MediaQuery.of(context).padding.bottom),
-          decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+          padding: EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, Space.lg + MediaQuery.paddingOf(context).bottom),
+          decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(Corners.pill))),
           // Büyük yazı boyutunda küçük ekrana sığmazsa kaydırılır (taşmaz).
           child: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -436,9 +438,9 @@ class _QuestSheetState extends State<_QuestSheet> {
             const SizedBox(height: 16),
             Row(children: [
               Expanded(child: Text(t('Günlük görevler', 'Daily quests'), style: Txt.h2)),
-              const Icon(Icons.schedule_rounded, size: 18, color: C.inkSoft),
-              const SizedBox(width: 4),
-              Text(_untilMidnight(), style: Txt.small),
+              const Icon(Icons.schedule_rounded, size: 18, color: C.englishName),
+              const SizedBox(width: Space.xs),
+              Text(_untilMidnight(), style: Txt.small.copyWith(color: C.englishName)),
             ]),
             const SizedBox(height: 4),
             Text(t('Üçünü de bitir, günlük sandığı aç.', 'Finish all three to open the daily chest.'), style: Txt.bodySoft),
@@ -449,6 +451,7 @@ class _QuestSheetState extends State<_QuestSheet> {
               for (var i = 0; i < _opened!.length; i++) ...[RewardTile(reward: _opened![i], delay: i * 250), const SizedBox(height: 8)],
             ] else if (ready)
               Wiggle(
+                active: !MediaQuery.disableAnimationsOf(context),
                 child: PuffButton(
                   color: C.sun,
                   shadow: C.sunDark,
@@ -748,11 +751,12 @@ class _BlitzScreenState extends State<BlitzScreen> {
   @override
   Widget build(BuildContext context) {
     final frac = (_left / _len).clamp(0.0, 1.0).toDouble();
-    final barColor = _left > 20 ? C.mint : (_left > 10 ? C.sun : C.heart);
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final barColor = _left <= 10 && _phase == 1 ? C.heartDark : C.heart;
     return Scaffold(
       backgroundColor: Colors.white,
       body: Stack(children: [
-        if (_phase == 2 && _record) const Positioned.fill(child: Confetti()),
+        if (_phase == 2 && _record && !reduceMotion) const Positioned.fill(child: Confetti()),
         SafeArea(
           child: Column(children: [
             Padding(
@@ -767,20 +771,23 @@ class _BlitzScreenState extends State<BlitzScreen> {
                 ),
                 Expanded(
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: LinearProgressIndicator(value: _phase == 0 ? 1 : frac, minHeight: 16, backgroundColor: C.line, valueColor: AlwaysStoppedAnimation(barColor)),
+                    borderRadius: BorderRadius.circular(Corners.control),
+                    child: LinearProgressIndicator(value: _phase == 0 ? 1 : frac, minHeight: Space.sm, backgroundColor: C.line, valueColor: AlwaysStoppedAnimation(barColor)),
                   ),
                 ),
                 const SizedBox(width: 12),
                 const Icon(Icons.timer_rounded, color: C.inkSoft, size: 24),
                 const SizedBox(width: 2),
-                SizedBox(width: 30, child: Text('${_left.ceil().clamp(0, 99)}', style: ts(19, 900, _left <= 10 && _phase == 1 ? C.heart : C.ink))),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minWidth: 36),
+                  child: Text('${_left.ceil().clamp(0, 99)}', style: ts(19, 900, _left <= 10 && _phase == 1 ? C.heartDark : C.ink)),
+                ),
               ]),
             ),
             Expanded(child: switch (_phase) { 0 => _intro(), 1 => _game(), _ => _result() }),
           ]),
         ),
-        if (_phase == 1) Positioned.fill(child: AnswerFlash(id: _flash, ok: _flashOk)),
+        if (_phase == 1 && !reduceMotion) Positioned.fill(child: AnswerFlash(id: _flash, ok: _flashOk)),
       ]),
     );
   }
@@ -827,8 +834,8 @@ class _BlitzScreenState extends State<BlitzScreen> {
         TweenAnimationBuilder<double>(
           key: ValueKey(_score),
           tween: Tween(begin: 1.4, end: 1),
-          duration: const Duration(milliseconds: 400),
-          curve: Curves.elasticOut,
+          duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : studyTransition,
+          curve: Curves.easeOut,
           builder: (_, s, child) => Transform.scale(scale: s, child: child),
           child: Text('$_score', style: ts(30, 900, C.heart, 1)),
         ),

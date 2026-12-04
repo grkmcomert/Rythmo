@@ -798,7 +798,6 @@ class _LessonSheet extends StatelessWidget {
   int get _qCount {
     switch (lesson.kind) {
       case LessonKind.concept:
-        return conceptQuestions(lesson.id).length;
       case LessonKind.rhythm:
         return buildQuestions(lesson).length;
       default:
@@ -819,8 +818,8 @@ class _LessonSheet extends StatelessWidget {
           Container(
             width: 56,
             height: 56,
-            decoration: BoxDecoration(color: unlocked ? unit.color : C.lock, shape: BoxShape.circle, boxShadow: [BoxShadow(color: unlocked ? unit.dark : C.lockDark, offset: const Offset(0, 4))]),
-            child: Icon(unlocked ? lesson.icon : Icons.lock_rounded, color: Colors.white, size: 28),
+            decoration: BoxDecoration(color: unlocked ? unit.color.withValues(alpha: .14) : C.lock, borderRadius: BorderRadius.circular(Corners.card)),
+            child: Icon(unlocked ? lesson.icon : Icons.lock_rounded, color: unlocked ? unit.dark : C.englishName, size: 28),
           ),
           const SizedBox(width: 14),
           Expanded(child: RhythmNameText(lesson.name, rhythmId: lesson.rhythmId, style: Txt.h2)),
@@ -830,16 +829,19 @@ class _LessonSheet extends StatelessWidget {
           proLocked
               ? t('Bu bölüm {0} Pro ile açılır: {1}.', 'This unit unlocks with {0} Pro: {1}.', [Cfg.appName, unit.name])
               : (unlocked ? _desc : t('Bu dersi açmak için önceki dersi tamamla.', 'Finish the previous lesson to unlock this one.')),
-          style: Txt.bodySoft,
+          style: Txt.body.copyWith(color: C.englishName),
         ),
         const SizedBox(height: 14),
         if (unlocked && !proLocked)
-          Row(children: [
-            const Icon(Icons.quiz_rounded, size: 20, color: C.inkSoft),
-            const SizedBox(width: 6),
-            Text(t('{0} soru', '{0} questions', [_qCount]), style: Txt.small),
-            const SizedBox(width: 16),
-            for (var i = 0; i < 3; i++) Icon(Icons.star_rounded, size: 22, color: i < stars ? C.sun : C.line),
+          Wrap(spacing: Space.lg, runSpacing: Space.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.quiz_rounded, size: 20, color: C.englishName),
+              const SizedBox(width: Space.xs),
+              Text(t('{0} soru', '{0} questions', [_qCount]), style: Txt.small.copyWith(color: C.englishName)),
+            ]),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              for (var i = 0; i < 3; i++) Icon(Icons.star_rounded, size: 22, color: i < stars ? C.sun : C.line),
+            ]),
           ]),
         const SizedBox(height: 18),
         if (proLocked)
@@ -911,9 +913,6 @@ class _BlitzCard extends StatelessWidget {
 class PracticePage extends StatelessWidget {
   const PracticePage({super.key});
 
-  static const _cols = [C.heart, C.orange, C.sky, C.teal, C.grape, C.sunDark, C.mint];
-  static const _darks = [C.heartDark, C.orangeDark, C.skyDark, C.tealDark, C.grapeDark, Color(0xFFB07E00), C.mintDark];
-
   void _open(BuildContext context, int i) {
     final l = kPractice[i];
     // Pro turlar ilk günden kilitli görünür; dokununca paywall açılır.
@@ -942,29 +941,27 @@ class PracticePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: Progress.i,
-      builder: (context, _) => ListView(padding: const EdgeInsets.fromLTRB(20, 18, 20, 30), children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-          const Pulsi(size: 96, mood: PulsiMood.cheer),
-          const SizedBox(width: 6),
-          Expanded(child: Bubble(child: Text(t('Alıştırma zamanı! Şeritte öğrendiğin ipuçlarını ara.', 'Training time! We’re working your eyes, not your muscles.'), style: ts(16, 800, C.ink, 1.3)))),
-        ]),
-        const SizedBox(height: 20),
+      builder: (context, _) => ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xl, Space.lg, Space.xl), children: [
+        Text(t('Alıştırma', 'Practice'), style: Txt.h1),
+        const SizedBox(height: Space.lg),
         const _BlitzCard(),
-        const SizedBox(height: 16),
+        const SizedBox(height: Space.lg),
         // Pro içerik (zayıf noktalar ve turlar) ilk günden kilitli görünür: alıştırma sekmesi boş durmasın.
         const WeakSpotsSection(),
-        const SizedBox(height: 16),
+        const SizedBox(height: Space.lg),
         for (var i = 0; i < kPractice.length; i++) ...[
           GestureDetector(
             onTap: () => _open(context, i),
             child: Panel(
-              padding: const EdgeInsets.all(14),
+              raised: false,
+              radius: Corners.card,
+              padding: const EdgeInsets.all(Space.md),
               child: Row(children: [
                 Container(
                   width: 56,
                   height: 56,
-                  decoration: BoxDecoration(color: _cols[i % _cols.length], borderRadius: BorderRadius.circular(18), boxShadow: [BoxShadow(color: _darks[i % _darks.length], offset: const Offset(0, 4))]),
-                  child: Icon(kPractice[i].icon, color: Colors.white, size: 30),
+                  decoration: BoxDecoration(color: C.heartBg, borderRadius: BorderRadius.circular(Corners.control)),
+                  child: Icon(kPractice[i].icon, color: C.heartDark, size: 26),
                 ),
                 const SizedBox(width: 14),
                 Expanded(

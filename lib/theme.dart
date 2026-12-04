@@ -33,6 +33,9 @@ class C {
   static const lockDark = Color(0xFFBDB5CE);
   static const monitor = Color(0xFF0A1322);
   static const monitor2 = Color(0xFF12203A);
+  static const monitorFrame = Color(0xFF234056);
+  static const gridMinor = Color(0x2539FFA0);
+  static const gridMajor = Color(0x4939FFA0);
   static const trace = Color(0xFF39FFA0);
 }
 
@@ -75,6 +78,24 @@ class Txt {
   static TextStyle get small => ts(13, 800, C.inkSoft, 1.2);
   static TextStyle get btn => ts(16.5, 900, Colors.white, 1.1, 0.8);
 }
+
+class Space {
+  Space._();
+  static const xs = 4.0;
+  static const sm = 8.0;
+  static const md = 12.0;
+  static const lg = 16.0;
+  static const xl = 24.0;
+}
+
+class Corners {
+  Corners._();
+  static const control = 12.0;
+  static const card = 16.0;
+  static const pill = 24.0;
+}
+
+const studyTransition = Duration(milliseconds: 200);
 
 ThemeData buildTheme() => ThemeData(
       useMaterial3: true,
@@ -166,12 +187,14 @@ class Panel extends StatelessWidget {
     this.color = Colors.white,
     this.border = C.line,
     this.radius = 20,
+    this.raised = true,
   });
 
   final Widget child;
   final EdgeInsets padding;
   final Color color, border;
   final double radius;
+  final bool raised;
 
   @override
   Widget build(BuildContext context) {
@@ -180,8 +203,8 @@ class Panel extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: border, width: 2),
-        boxShadow: [BoxShadow(color: border, offset: const Offset(0, 4))],
+        border: raised ? Border.all(color: border, width: 2) : null,
+        boxShadow: raised ? [BoxShadow(color: border, offset: const Offset(0, 4))] : null,
       ),
       child: child,
     );

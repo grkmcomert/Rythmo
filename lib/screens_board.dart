@@ -80,17 +80,20 @@ class _BoardPageState extends State<BoardPage> {
   }
 
   Widget _tab(String label, bool on, VoidCallback tap) => Expanded(
-        child: GestureDetector(
-          onTap: tap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
-            padding: const EdgeInsets.symmetric(vertical: 11),
-            decoration: BoxDecoration(color: on ? C.heart : Colors.transparent, borderRadius: BorderRadius.circular(14)),
-            alignment: Alignment.center,
-            child: Text(label, style: ts(15, 900, on ? Colors.white : C.inkSoft)),
-          ),
+    child: Semantics(
+      selected: on,
+      child: TextButton(
+        onPressed: tap,
+        style: TextButton.styleFrom(
+          foregroundColor: on ? C.heartDark : C.englishName,
+          backgroundColor: on ? C.heartBg : Colors.white,
+          minimumSize: const Size(0, 48),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Corners.control)),
         ),
-      );
+        child: Text(label, textAlign: TextAlign.center),
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +107,7 @@ class _BoardPageState extends State<BoardPage> {
           onRefresh: _load,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
+            padding: const EdgeInsets.fromLTRB(Space.lg, Space.xl, Space.lg, Space.xl),
             children: [
               Row(children: [
                 Expanded(child: Text(kIsWeb ? t('İlerlemem', 'My progress') : t('Sıralama', 'Leaderboard'), style: Txt.h1)),
@@ -113,10 +116,10 @@ class _BoardPageState extends State<BoardPage> {
                   icon: const Icon(Icons.refresh_rounded, color: C.inkSoft, size: 28),
                 ),
               ]),
-              const SizedBox(height: 6),
+              const SizedBox(height: Space.sm),
               Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: C.line, width: 2)),
+                padding: const EdgeInsets.all(Space.xs),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(Corners.card)),
                 child: Row(children: [
                   _tab(t('Bu hafta', 'This week'), _weekly, () => _pick(true)),
                   _tab(t('Tüm zamanlar', 'All time'), !_weekly, () => _pick(false)),
@@ -125,6 +128,8 @@ class _BoardPageState extends State<BoardPage> {
               const SizedBox(height: 14),
               if (_weekly) ...[const LeagueCard(), const SizedBox(height: 14)],
               Panel(
+                raised: false,
+                radius: Corners.card,
                 color: C.heartBg,
                 border: const Color(0xFFFFC3CF),
                 padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),

@@ -34,7 +34,7 @@ class NameField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    OutlineInputBorder b(Color c) => OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: c, width: 2.2));
+    OutlineInputBorder b(Color c) => OutlineInputBorder(borderRadius: BorderRadius.circular(Corners.control), borderSide: BorderSide(color: c, width: 2));
     return TextField(
       controller: controller,
       autofocus: autofocus,
@@ -46,15 +46,15 @@ class NameField extends StatelessWidget {
         counterText: '',
         filled: true,
         fillColor: Colors.white,
-        hintText: t('Adın', 'Your name'),
-        hintStyle: ts(18, 700, C.inkSoft),
+        labelText: t('Adın', 'Your name'),
+        labelStyle: Txt.body.copyWith(color: C.englishName),
         errorText: error,
         errorStyle: ts(13, 800, C.heartDark),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        contentPadding: const EdgeInsets.all(Space.lg),
         enabledBorder: b(C.line),
-        focusedBorder: b(C.heart),
-        errorBorder: b(C.heart),
-        focusedErrorBorder: b(C.heart),
+        focusedBorder: b(C.heartDark),
+        errorBorder: b(C.heartDark),
+        focusedErrorBorder: b(C.heartDark),
       ),
     );
   }
@@ -120,16 +120,16 @@ class _NameDialogState extends State<_NameDialog> {
       canPop: widget.canCancel,
       child: Dialog(
         backgroundColor: C.bg,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+        insetPadding: const EdgeInsets.all(Space.xl),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Corners.pill)),
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(22, 20, 22, 18 + MediaQuery.of(context).viewInsets.bottom * 0),
+          padding: const EdgeInsets.all(Space.xl),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Pulsi(size: 96, mood: PulsiMood.cheer),
-            const SizedBox(height: 6),
+            Pulsi(size: 76, mood: PulsiMood.cheer, animate: !MediaQuery.disableAnimationsOf(context)),
+            const SizedBox(height: Space.sm),
             Text(t('Adın ne?', 'What is your name?'), style: Txt.h2),
             const SizedBox(height: 6),
-            Text(t('Sıralamada bu adla görüneceksin.', 'This is the name shown on the leaderboard.'), style: Txt.bodySoft, textAlign: TextAlign.center),
+            Text(t('Sıralamada bu adla görüneceksin.', 'This is the name shown on the leaderboard.'), style: Txt.bodySoft.copyWith(color: C.englishName), textAlign: TextAlign.center),
             const SizedBox(height: 16),
             NameField(
               controller: _c,

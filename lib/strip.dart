@@ -52,19 +52,24 @@ class _EcgStripState extends State<EcgStrip> with SingleTickerProviderStateMixin
   late final AnimationController _c = AnimationController(vsync: this);
   late EcgSignal _sig;
   late double _win;
+  bool _reduceMotion = false;
+  bool _prepared = false;
+  bool _paused = false;
+  bool get _sweep => widget.sweep && !_reduceMotion;
 
   void _prepare() {
     _win = widget.window ?? rhythmById(widget.rhythmId)?.window ?? 5.0;
     _sig = widget.referenceBeat
         ? Synth.cleanBeat()
-        : Synth.make(widget.rhythmId, seconds: _win * (widget.sweep ? pages : 1), seed: widget.seed);
+        : Synth.make(widget.rhythmId, seconds: _win * (_sweep ? pages : 1), seed: widget.seed);
     _c.stop();
-    if (widget.sweep) {
+    _paused = false;
+    if (_sweep) {
       _c.duration = Duration(milliseconds: (_win * pages * 1000).round());
       _c.repeat();
     } else {
       _c.duration = const Duration(milliseconds: 1400);
-      if (widget.animateIn) {
+      if (widget.animateIn && !_reduceMotion) {
         _c.forward(from: 0);
       } else {
         _c.value = 1;
@@ -73,9 +78,14 @@ class _EcgStripState extends State<EcgStrip> with SingleTickerProviderStateMixin
   }
 
   @override
-  void initState() {
-    super.initState();
-    _prepare();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    if (!_prepared || _reduceMotion != reduce) {
+      _reduceMotion = reduce;
+      _prepared = true;
+      _prepare();
+    }
   }
 
   @override
@@ -90,29 +100,52 @@ class _EcgStripState extends State<EcgStrip> with SingleTickerProviderStateMixin
     super.dispose();
   }
 
+  void _toggleSweep() {
+    setState(() {
+      _paused = !_paused;
+      if (_paused) {
+        _c.stop();
+      } else {
+        _c.repeat();
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: widget.sweep || !widget.replayOnTap ? null : () => _c.forward(from: 0),
+      onTap: widget.sweep || _reduceMotion || !widget.replayOnTap ? null : () => _c.forward(from: 0),
       child: Container(
         height: widget.height,
         decoration: BoxDecoration(
           gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [C.monitor2, C.monitor]),
           borderRadius: BorderRadius.circular(widget.radius),
-          border: Border.all(color: const Color(0xFF1F3050), width: EcgStrip.frameWidth),
+          border: Border.all(color: C.monitorFrame, width: EcgStrip.frameWidth),
           boxShadow: const [BoxShadow(color: Color(0xFF060C17), offset: Offset(0, 4))],
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(widget.radius - 2),
           child: Stack(children: [
             Positioned.fill(
-              child: CustomPaint(painter: _StripPainter(_sig, _win, _c, widget.sweep, pages)),
+              child: CustomPaint(painter: _StripPainter(_sig, _win, _c, _sweep, pages)),
             ),
             if (widget.label)
               Positioned(
                 left: 12,
                 top: 8,
-                child: Text(t('II   25 mm/sn', 'II   25 mm/s'), style: ts(10.5, 800, C.trace.withValues(alpha: .55), 1, .8)),
+                child: Text(t('II   25 mm/sn', 'II   25 mm/s'), style: ts(10.5, 800, C.trace.withValues(alpha: .76), 1, .5)),
+              ),
+            if (_sweep)
+              PositionedDirectional(
+                top: Space.xs,
+                end: Space.xs,
+                child: IconButton(
+                  color: C.trace,
+                  style: IconButton.styleFrom(backgroundColor: C.monitor),
+                  tooltip: _paused ? t('Şeridi oynat', 'Play strip') : t('Şeridi durdur', 'Pause strip'),
+                  onPressed: _toggleSweep,
+                  icon: Icon(_paused ? Icons.play_arrow_rounded : Icons.pause_rounded),
+                ),
               ),
           ]),
         ),
@@ -140,7 +173,7 @@ class _StripPainter extends CustomPainter {
     final small = box / 5;
     if (small >= 3.4) {
       final minor = Paint()
-        ..color = const Color(0x1439FFA0)
+        ..color = C.gridMinor
         ..strokeWidth = 1;
       for (var x = 0.0; x <= w + .5; x += small) {
         canvas.drawLine(Offset(x, 0), Offset(x, h), minor);
@@ -150,7 +183,7 @@ class _StripPainter extends CustomPainter {
       }
     }
     final major = Paint()
-      ..color = const Color(0x2E39FFA0)
+      ..color = C.gridMajor
       ..strokeWidth = 1.2;
     for (var x = 0.0; x <= w + .5; x += box) {
       canvas.drawLine(Offset(x, 0), Offset(x, h), major);
@@ -187,7 +220,7 @@ class _StripPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeJoin = StrokeJoin.round
       ..strokeCap = StrokeCap.round
-      ..strokeWidth = 2.3
+      ..strokeWidth = 2.1
       ..color = C.trace;
 
     int page = 0;

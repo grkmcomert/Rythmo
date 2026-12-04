@@ -49,13 +49,15 @@ class ProfilePage extends StatelessWidget {
         final medalTotal = p.pro ? kMedals.length : kMedals.where((m) => m.teaser).length;
         // Ad değiştirme Pro özelliği; Pro ipuçları gizliyken dokunulunca hiçbir şey olmayan kalem gösterilmez.
         final canEditName = p.pro || proHintsVisible;
-        return ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 34), children: [
+        return ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xl, Space.lg, Space.xl), children: [
           if (!kIsWeb && (p.pro || proHintsVisible)) ...[_ProCard(pro: p.pro), const SizedBox(height: 16)],
           Panel(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
+            raised: false,
+            radius: Corners.card,
+            padding: const EdgeInsets.all(Space.lg),
             child: Column(children: [
-              const Pulsi(size: 140, mood: PulsiMood.cheer),
-              const SizedBox(height: 4),
+              Pulsi(size: 96, mood: PulsiMood.cheer, animate: !MediaQuery.disableAnimationsOf(context)),
+              const SizedBox(height: Space.sm),
               GestureDetector(
                 onTap: !canEditName
                     ? null
@@ -71,14 +73,14 @@ class ProfilePage extends StatelessWidget {
                 ]),
               ),
               const SizedBox(height: 2),
-              Text('$title  ·  ${t('Seviye', 'Level')} ${p.level}', style: Txt.bodySoft),
+              Text('$title  ·  ${t('Seviye', 'Level')} ${p.level}', style: Txt.bodySoft.copyWith(color: C.englishName), textAlign: TextAlign.center),
               const SizedBox(height: 14),
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: LinearProgressIndicator(value: p.levelXp / 120, minHeight: 12, backgroundColor: C.line, valueColor: const AlwaysStoppedAnimation(C.heart)),
               ),
               const SizedBox(height: 6),
-              Text(t('{0}/120 XP ile sonraki seviye', '{0}/120 XP to the next level', [p.levelXp]), style: Txt.small),
+              Text(t('{0}/120 XP ile sonraki seviye', '{0}/120 XP to the next level', [p.levelXp]), style: Txt.small.copyWith(color: C.englishName), textAlign: TextAlign.center),
             ]),
           ),
           const SizedBox(height: 16),
@@ -112,12 +114,17 @@ class ProfilePage extends StatelessWidget {
               Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const BadgesScreen()));
             },
             child: Panel(
+              raised: false,
+              radius: Corners.card,
               child: Row(children: [
                 const Icon(Icons.military_tech_rounded, color: C.sunDark, size: 32),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(children: [Text(t('Rozetler', 'Badges'), style: Txt.h3), if (proHintsVisible) ...[const SizedBox(width: 8), const ProTag()]]),
+                    Wrap(spacing: Space.sm, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                      Text(t('Rozetler', 'Badges'), style: Txt.h3),
+                      if (proHintsVisible) const ProTag(),
+                    ]),
                     Text((p.pro || !proHintsVisible) ? t('{0}/{1} kazanıldı', '{0}/{1} earned', [shown, medalTotal]) : t('Koleksiyon Pro ile açılır', 'The collection unlocks with Pro'), style: Txt.small),
                   ]),
                 ),
@@ -129,7 +136,9 @@ class ProfilePage extends StatelessWidget {
           Text(t('Ayarlar', 'Settings'), style: Txt.h3),
           const SizedBox(height: 10),
           Panel(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            raised: false,
+            radius: Corners.card,
+            padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.md),
             child: Row(children: [
               const Icon(Icons.language_rounded, color: C.inkSoft, size: 26),
               const SizedBox(width: 12),
@@ -139,7 +148,9 @@ class ProfilePage extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Panel(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            raised: false,
+            radius: Corners.card,
+            padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.sm),
             child: Column(children: [
               _Switch(t('Ses efektleri', 'Sound effects'), Icons.volume_up_rounded, p.sfx, (v) => p.setFlag('sfx', v)),
               if (p.sfx) _Slide(value: p.sfxVol, onChanged: (v) => p.setVolume('sfxVol', v), onEnd: (_) => Audio.tap()),
@@ -299,7 +310,10 @@ class _ProCard extends StatelessWidget {
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [Text('${Cfg.appName} Pro', style: ts(21, 900, Colors.white)), const SizedBox(width: 8), const ProTag()]),
+              Wrap(spacing: Space.sm, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                Text('${Cfg.appName} Pro', style: ts(21, 900, Colors.white)),
+                const ProTag(),
+              ]),
               const SizedBox(height: 4),
               Text(
                 pro

@@ -259,21 +259,21 @@ class _TeachViewState extends State<TeachView> {
     return Scrollbar(
       controller: _scroll,
       thumbVisibility: true,
-      child: ListView(controller: _scroll, padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
+      child: ListView(controller: _scroll, padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.xl), children: [
       RhythmNameText(page.title, rhythmId: page.titleRhythmId, style: Txt.h2),
-      const SizedBox(height: 14),
-      if (hasVisual) ...[_visual(), const SizedBox(height: 16)],
+      const SizedBox(height: Space.md),
+      if (hasVisual) ...[_visual(), const SizedBox(height: Space.lg)],
       if (page.lead.isNotEmpty && !page.recall) ...[
         _lead(),
-        const SizedBox(height: 16),
+        const SizedBox(height: Space.lg),
       ],
       for (final p in page.points)
         Padding(
-          padding: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.only(bottom: Space.md),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Padding(
-              padding: const EdgeInsetsDirectional.only(top: 7, end: 12),
-              child: Container(width: 9, height: 9, decoration: BoxDecoration(color: widget.color, shape: BoxShape.circle)),
+              padding: const EdgeInsetsDirectional.only(top: Space.sm, end: Space.md),
+              child: Container(width: 6, height: 6, decoration: BoxDecoration(color: widget.color, shape: BoxShape.circle)),
             ),
             Expanded(child: RhythmNameText(p, findMentions: true, style: Txt.body)),
           ]),
@@ -283,13 +283,15 @@ class _TeachViewState extends State<TeachView> {
           tilePadding: EdgeInsets.zero,
           title: Text(t('İpucunu hatırla', 'Recall the clue'), style: Txt.h3),
           subtitle: Text(t('Ayırt edici bulguyu söyle, sonra ipucunu aç.',
-              'Name the distinguishing finding, then reveal the clue.'), style: Txt.small),
+              'Name the distinguishing finding, then reveal the clue.'), style: Txt.small.copyWith(color: C.englishName)),
           children: [_lead()],
         ),
       if (page.rows.isNotEmpty) ...[
         const SizedBox(height: 4),
         Panel(
-          padding: const EdgeInsets.fromLTRB(16, 6, 16, 6),
+          raised: false,
+          radius: Corners.card,
+          padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.xs),
           child: Column(children: [
             for (var i = 0; i < page.rows.length; i++)
               Container(
@@ -297,7 +299,7 @@ class _TeachViewState extends State<TeachView> {
                 decoration: BoxDecoration(border: i == page.rows.length - 1 ? null : const Border(bottom: BorderSide(color: C.line, width: 1.5))),
                 child: Row(children: [
                   Expanded(child: Text(page.rows[i].split('|').first, style: ts(15.5, 700, C.ink))),
-                  Text(page.rows[i].split('|').last, style: ts(16.5, 900, widget.color)),
+                  Flexible(child: Text(page.rows[i].split('|').last, style: ts(16.5, 900, C.ink), textAlign: TextAlign.end)),
                 ]),
               ),
           ]),
@@ -308,13 +310,14 @@ class _TeachViewState extends State<TeachView> {
   }
 
   Widget _lead() => Panel(
-    color: const Color(0xFFFFF3D1),
-    border: const Color(0xFFFFDC85),
-    padding: const EdgeInsets.all(14),
+    color: C.heartBg,
+    raised: false,
+    radius: Corners.card,
+    padding: const EdgeInsets.all(Space.md),
     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (page.leadTitle.isNotEmpty) ...[
-        Text(page.leadTitle, style: ts(14, 900, const Color(0xFF8A6100))),
-        const SizedBox(height: 4),
+        Text(page.leadTitle, style: Txt.small.copyWith(color: C.heartDark)),
+        const SizedBox(height: Space.xs),
       ],
       RhythmNameText(page.lead, findMentions: true, style: ts(16, 800, C.ink, 1.35)),
     ]),

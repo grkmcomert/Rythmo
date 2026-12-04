@@ -34,3 +34,35 @@ Kısa hata tekrarları ve beceriye odaklanan alıştırmalar Duolingo'dan, cevab
 | Profil | Öğrenme ve ayar grupları · İlerleme başlığı ardından birincil ayar · Aktivite zaman çizgisi | Gruplar dili ve erişilebilirlik ayarlarını iki dokunuşta bulunur tutar. |
 | Kaynaklar | Önce hangi bölümü desteklediğini söyle · Tek bir alfabetik bibliyografya · Ritim ailesine göre filtrele | Bölüm odaklı yerleşim şeritle ilgili ölçütü tedavi dayanağından ayırır. |
 | Diğer mevcut ekran ve paneller | Bağlama göre liste · Tek eylemle kart · Tam ekran tek görev | Küçük diyalog için kart, çok adımlı görevlerde tam ekran, tarama ekranlarında liste. |
+
+## Ekran düzeni seçenekleri
+
+| Ekran | Seçilen düzen | Diğer iki düzen |
+| --- | --- | --- |
+| Ders kapağı | Ders adı, amaç ve başlatma düğmesi | Büyük maskot · İçerik listesi |
+| Açılış | Birleşik maskot ve marka animasyonu | Tam ekran şerit · Sabit marka |
+| İlk karşılama | Tek mesaj, ayar öğesi ve alt eylem | Üç tanıtım kartı · Sadece isim alanı |
+| Alıştırmalar | Birincil çalışma üstte, diğer turlar listede | Kart destesi · Kategori sekmeleri |
+| Ders akışı | Sabit ilerleme ve alt eylem | İlerleme adımları · Sağ kenar göstergesi |
+| Öğretim | Başlık, aynı konunun metinleri ve ilgili şerit | Bölüm sekmeleri · Kart destesi |
+| Soru ve seçenek | Şerit, soru ve dokunulabilir seçenekler | İki sütun · Seçenek çekmecesi |
+| Geri bildirim | Alt bölgede tek gerekçe ve ilerleme | Ayrı ekran · Geçici bildirim |
+| Sonuç ve rozetler | Tek sonuç özeti, ardından ödüller | İstatistik panosu · Maskot ve açılır ayrıntı |
+| Başarısızlık | Sakin tekrar seçeneği ve ikincil çıkış | Şerit özeti · Kısa iletişim kutusu |
+| Atlas listesi | Tam isim ve geniş şerit birlikte | Yoğun liste · Ritim aileleri galerisi |
+| Atlas koleksiyonu | Sayı ve sade ilerleme göstergesi | Boş yuva galerisi · Ayrı koleksiyon sekmesi |
+| Ritim kartı | Bir şerit ve doğrudan erişilebilir dört sekme | Kaydırmalı tek sayfa · Karşılaştırma odaklı kart destesi |
+| Ritim detay rotası | Geri dönüş düğmesi ve kartın gerçek başlığı | Alt sayfa · Tam ekran modal |
+| Ritim tanıtımı | Tek örnek ve ayırıcı bulgu | Öğrenci tahminiyle giriş · Kaynakla giriş |
+| Kaynaklar | Okunabilir kaynak listesi | Alfabetik dizin · Ritim başına gruplar |
+| Şerit karşılaştırması | İki şerit ve açılabilir bulgu | Üst üste bindirme · Kaydırılabilir üçlü |
+| Rozetler | Grup başlıkları ve kazanım durumu | Galeri · Zaman çizgisi |
+| Zayıf noktalar | Ritim adı ve yakın dönem performansı | Hata galerisi · Tek çalışma tavsiyesi |
+| Profil | İlerleme ve ayar bölümleri | Sadece ayarlar · Tek gösterge panosu |
+| Dil seçimi | Arama, yerel ad ve seçili durum | Alfabetik sekmeler · Bölge seçimi |
+| Ad seçimi | Tek giriş alanı | Öneri kartları · Çok adımlı profil sihirbazı |
+| Sıralama | Kullanıcının konumu ve kaydırılan liste | Podyum · Sıralama zaman çizgisi |
+| Günlük görevler | Üç görev ve toplu ödül eylemi | Takvim · Tek görev kartı |
+| 60 saniye turu | Şerit ile süreye öncelik | Tam ekran zamanlayıcı · Üç panel |
+| Bildirimler ve ödüller | Gerektiğinde tek odaklı panel | Birikimli bildirim listesi · Görsel galeri |
+| Üyelik | Açık plan seçimi ve bir satın alma eylemi | Özellik karşılaştırması · Tam ekran plan kartları |

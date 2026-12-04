@@ -13,6 +13,9 @@ import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
 import 'package:rythmo/cloud.dart';
 import 'package:rythmo/course.dart';
 import 'package:rythmo/l10n.dart';
+import 'package:rythmo/lang_picker.dart';
+import 'package:rythmo/names.dart';
+import 'package:rythmo/rhythm_comparison.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/screens_atlas.dart';
 import 'package:rythmo/screens_board.dart';
@@ -89,7 +92,11 @@ void main() {
       Cloud.debugRows = [BoardEntry('a', 'Maximilian', 1820, 21), BoardEntry('me', p.name, 260, 12), BoardEntry('b', 'Jo', 60, 2)];
       // --dart-define=SMALL=true: en küçük desteklenen iPhone (SE 2./3. nesil, 375×667).
       // --dart-define=TEXT_SCALE=1.3: büyütülmüş sistem yazı boyutu.
-      if (const bool.fromEnvironment('SMALL')) {
+      const width = int.fromEnvironment('WIDTH');
+      if (width != 0) {
+        tester.view.physicalSize = Size(width.toDouble(), 740);
+        tester.view.devicePixelRatio = 1;
+      } else if (const bool.fromEnvironment('SMALL')) {
         tester.view.physicalSize = const Size(750, 1334);
         tester.view.devicePixelRatio = 2;
       } else {
@@ -117,6 +124,7 @@ void main() {
       Future<void> show(String name, Widget home, {Future<void> Function()? then}) async {
         screen = name;
         await tester.pumpWidget(MaterialApp(
+          key: ValueKey(name),
           debugShowCheckedModeBanner: false,
           theme: buildTheme(),
           locale: Lang.i.current.locale,
@@ -130,9 +138,24 @@ void main() {
       }
 
       Widget tab(Widget w) => Scaffold(body: SafeArea(child: w));
+      Future<void> showDialogFrom(String name, void Function(BuildContext) open, Finder expected) async {
+        const key = ValueKey('open-demo-dialog');
+        await show(name, Scaffold(body: Builder(builder: (context) =>
+          TextButton(key: key, onPressed: () => open(context), child: const Text('›')),
+        )), then: () async {
+          await tester.tap(find.byKey(key).hitTestable());
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 350));
+          expect(expected, findsOneWidget, reason: name);
+        });
+      }
       await show('yol', tab(const PathPage()));
       await show('atlas', tab(const AtlasPage()));
       await show('ritim kartı', RhythmDetailScreen(r: rhythmById('mobitz2')!));
+      await show('kaynaklar', const SourcesScreen());
+      await show('şerit karşılaştırması', tab(ListView(children: [
+        RhythmComparison(rhythm: rhythmById('af')!, other: rhythmById('flutter')!),
+      ])));
       await show('alıştırma', tab(const PracticePage()));
       await show('sıralama', tab(const BoardPage(active: true)));
       await show('profil', tab(const ProfilePage()));
@@ -167,6 +190,13 @@ void main() {
         await tester.pump(const Duration(milliseconds: 600));
       });
       await show('rozetler', const BadgesScreen());
+      await showDialogFrom('dil seçimi', (context) => pickLanguage(context), find.byType(TextField));
+      await showDialogFrom('ad seçimi', (context) => askName(context), find.byType(TextField));
+      await showDialogFrom('ödül bildirimi', (context) => celebrate(
+        context, icon: Icons.redeem_rounded, color: C.grape,
+        title: t('Günün sandığı açıldı!', 'Daily chest opened!'),
+        body: t('Günün 3 görevi tamam!', 'All 3 daily quests done!'),
+      ), find.text(t('Günün sandığı açıldı!', 'Daily chest opened!')));
       const ctx = PresentedOfferingContext('default', null, null);
       Package pkg(String id, PackageType type, String product, double price, String period) =>
           Package(id, type, StoreProduct(product, '', '', price, '₺${price.toStringAsFixed(2)}', 'TRY', subscriptionPeriod: period), ctx);
@@ -179,6 +209,7 @@ void main() {
         ..loading = false;
       PaywallScreen.hideDebug = true;
       await show('Pro', const PaywallScreen());
+      await show('açılış', const SplashScreen());
       await show('karşılama', const WelcomeScreen());
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 3));

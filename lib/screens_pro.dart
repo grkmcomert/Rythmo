@@ -115,15 +115,23 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
   Widget _thanks(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(Space.xl),
       child: Column(children: [
-        const Spacer(),
-        const Pulsi(size: 230, mood: PulsiMood.cheer),
-        const SizedBox(height: 10),
-        Text(t('Pro aktif!', 'Pro is active!'), style: ts(34, 900, Colors.white)),
-        const SizedBox(height: 8),
-        Text(t('Tüm bölümler, saha notları, alıştırmalar, rozetler ve analizler açıldı, reklamlar kalktı. İyi çalışmalar.', 'All units, field notes, practice rounds, badges and analytics are unlocked and ads are gone. Happy studying.'), style: ts(16, 700, const Color(0xCCFFFFFF), 1.4), textAlign: TextAlign.center),
-        const Spacer(),
+        Expanded(
+          child: LayoutBuilder(builder: (context, constraints) => SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Pulsi(size: 172, mood: PulsiMood.cheer, animate: !MediaQuery.disableAnimationsOf(context)),
+                const SizedBox(height: Space.lg),
+                Text(t('Pro aktif!', 'Pro is active!'), style: Txt.h1.copyWith(color: Colors.white), textAlign: TextAlign.center),
+                const SizedBox(height: Space.sm),
+                Text(t('Tüm bölümler, saha notları, alıştırmalar, rozetler ve analizler açıldı, reklamlar kalktı. İyi çalışmalar.', 'All units, field notes, practice rounds, badges and analytics are unlocked and ads are gone. Happy studying.'), style: Txt.body.copyWith(color: Colors.white70), textAlign: TextAlign.center),
+                const SizedBox(height: Space.lg),
+              ]),
+            ),
+          )),
+        ),
         PuffButton(color: _gold, shadow: _goldDark, onTap: () => Navigator.of(context).pop(), child: Text(t('DEVAM', 'CONTINUE'), style: Txt.btn.copyWith(color: _goldInk))),
       ]),
     );
@@ -139,14 +147,14 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final pkg = selected == null ? null : s.package(selected);
     return Column(children: [
       Align(
-        alignment: Alignment.centerRight,
+        alignment: AlignmentDirectional.centerEnd,
         child: IconButton(icon: const Icon(Icons.close_rounded, color: Color(0x99FFFFFF), size: 28), onPressed: () => Navigator.of(context).pop()),
       ),
       Expanded(
-        child: ListView(padding: const EdgeInsets.fromLTRB(22, 0, 22, 12), children: [
+        child: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md), children: [
           const Center(child: Pulsi(size: 92, mood: PulsiMood.cheer)),
           const SizedBox(height: 6),
-          Center(child: Text('${Cfg.appName} Pro', style: ts(34, 900, Colors.white, 1.1))),
+          Center(child: Text('${Cfg.appName} Pro', style: Txt.h1.copyWith(color: Colors.white), textAlign: TextAlign.center)),
           const SizedBox(height: 4),
           Center(child: Text(t('Derslere, saha notlarına ve alıştırmalara tam erişim', 'For those who truly want to master the ECG'), style: ts(15, 700, const Color(0xB3FFFFFF)), textAlign: TextAlign.center)),
           const SizedBox(height: 16),
@@ -277,11 +285,11 @@ class _PlanCard extends StatelessWidget {
         onTap();
       },
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
+        duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : studyTransition,
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         decoration: BoxDecoration(
           color: selected ? const Color(0x26FFC53D) : const Color(0x14FFFFFF),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(Corners.card),
           border: Border.all(color: selected ? _gold : const Color(0x33FFFFFF), width: 2.2),
         ),
         child: Row(children: [
@@ -335,7 +343,7 @@ class BadgesScreen extends StatelessWidget {
             leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, size: 28, color: C.inkSoft), onPressed: () => Navigator.of(context).pop()),
             title: Text(t('Rozetler', 'Badges'), style: ts(21, 900, C.ink)),
           ),
-          body: ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 30), children: [
+          body: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xs, Space.lg, Space.xl), children: [
             Text(t('{0}/{1} kazanıldı', '{0}/{1} earned', [visibleEarned, visibleTotal]), style: Txt.bodySoft),
             const SizedBox(height: 14),
             if (!p.pro && hints)
@@ -360,31 +368,29 @@ class BadgesScreen extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 16),
-            GridView.count(
-              crossAxisCount: 3,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 18,
-              crossAxisSpacing: 8,
-              childAspectRatio: .78,
-              children: [
-                for (final m in shownMedals)
-                  GestureDetector(
-                    onTap: () => _open(context, m, earned.contains(m.id), !p.pro && !m.teaser),
-                    child: Column(children: [
-                      MedalView(medal: m, earned: earned.contains(m.id), locked: !p.pro && !m.teaser),
-                      const SizedBox(height: 8),
-                      Text(
-                        (!p.pro && !m.teaser) ? t('Pro rozeti', 'Pro badge') : m.title,
-                        style: ts(12.5, 800, earned.contains(m.id) || (!p.pro && !m.teaser) ? C.ink : C.inkSoft, 1.2),
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+            for (final medal in shownMedals)
+              Padding(
+                padding: const EdgeInsets.only(bottom: Space.sm),
+                child: Panel(
+                  raised: false,
+                  radius: Corners.card,
+                  padding: EdgeInsets.zero,
+                  child: Material(
+                    color: Colors.transparent,
+                    child: ListTile(
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Corners.card)),
+                      leading: MedalView(medal: medal, earned: earned.contains(medal.id), locked: !p.pro && !medal.teaser, size: 46),
+                      title: Text(!p.pro && !medal.teaser ? t('Pro rozeti', 'Pro badge') : medal.title, style: Txt.body),
+                      trailing: Icon(
+                        !p.pro && !medal.teaser ? Icons.lock_rounded
+                            : earned.contains(medal.id) ? Icons.check_circle_rounded : Icons.chevron_right_rounded,
+                        color: C.englishName,
                       ),
-                    ]),
+                      onTap: () => _open(context, medal, earned.contains(medal.id), !p.pro && !medal.teaser),
+                    ),
                   ),
-              ],
-            ),
+                ),
+              ),
           ]),
         );
       },
@@ -436,6 +442,8 @@ class WeakSpotsSection extends StatelessWidget {
       return GestureDetector(
         onTap: () => openPaywall(context),
         child: Panel(
+          raised: false,
+          radius: Corners.card,
           child: Row(children: [
             const Icon(Icons.insights_rounded, color: C.inkSoft, size: 30),
             const SizedBox(width: 12),
@@ -452,11 +460,13 @@ class WeakSpotsSection extends StatelessWidget {
     }
     final weak = p.weakSpots().take(5).toList();
     return Panel(
+      raised: false,
+      radius: Corners.card,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           const Icon(Icons.insights_rounded, color: C.heart, size: 26),
           const SizedBox(width: 8),
-          Text(t('Zayıf noktaların', 'Your weak spots'), style: Txt.h3),
+          Expanded(child: Text(t('Zayıf noktaların', 'Your weak spots'), style: Txt.h3)),
         ]),
         const SizedBox(height: 12),
         if (weak.isEmpty)

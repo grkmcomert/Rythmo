@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
 import 'package:rythmo/l10n.dart';
-import 'package:rythmo/lesson_interactions.dart';
 import 'package:rythmo/rhythm_name.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/screens_lesson.dart';
 import 'package:rythmo/state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../tool/lesson_demo_steps.dart';
 
 void main() {
   tearDown(() => Lang.i.code = 'en');
@@ -140,7 +140,6 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.takeException(), isNull, reason: 'öğretim sayfası $page');
     }
-    final trace = find.byType(ReferenceTraceChoices);
     expect(
       find.textContaining('örnek atımda P dalgası'),
       findsOneWidget,
@@ -149,9 +148,7 @@ void main() {
           .map((text) => text.data)
           .join(' | '),
     );
-    await tester.scrollUntilVisible(trace, 100);
-    await tester.tap(find.bySemanticsLabel('1. bölge').hitTestable());
-    await tester.pump();
+    await selectDemoAnswer(tester);
     await tester.tap(find.text('KONTROL ET'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
@@ -169,8 +166,10 @@ void main() {
           of: labels,
           matching: find.byWidgetPredicate(
             (widget) =>
-                widget is GestureDetector &&
-                widget.behavior == HitTestBehavior.opaque,
+                widget.key is ValueKey<String> &&
+                (widget.key! as ValueKey<String>).value.startsWith(
+                  'lesson-option-',
+                ),
           ),
         )
         .hitTestable();

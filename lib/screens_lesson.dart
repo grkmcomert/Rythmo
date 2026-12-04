@@ -474,6 +474,7 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   Widget _scaffold(double frac) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -523,11 +524,11 @@ class _LessonScreenState extends State<LessonScreen> {
           Expanded(
             child: Stack(children: [
               Positioned.fill(child: _inIntro ? _introBody() : _body()),
-              if (!_inIntro) Positioned.fill(child: AnswerFlash(id: _flash, ok: _ok)),
+              if (!_inIntro && !reduceMotion) Positioned.fill(child: AnswerFlash(id: _flash, ok: _ok)),
             ]),
           ),
           AnimatedSwitcher(
-            duration: const Duration(milliseconds: 220),
+            duration: reduceMotion ? Duration.zero : studyTransition,
             transitionBuilder: (child, a) => SlideTransition(
               position: Tween<Offset>(begin: const Offset(0, .35), end: Offset.zero).animate(CurvedAnimation(parent: a, curve: Curves.easeOut)),
               child: FadeTransition(opacity: a, child: child),
@@ -546,18 +547,18 @@ class _LessonScreenState extends State<LessonScreen> {
 
   Widget _body() {
     final q = _q;
-    return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 20), children: [
+    return ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.xl), children: [
       if (q.retry && _plan != null)
         Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: Text(t('Son tur · Bir kez daha', 'Review · One more try'), style: Txt.small),
+          padding: const EdgeInsets.only(bottom: Space.sm),
+          child: Text(t('Son tur · Bir kez daha', 'Review · One more try'), style: Txt.small.copyWith(color: C.englishName)),
         ),
       Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        Pulsi(size: 80, mood: _mood),
-        const SizedBox(width: 4),
+        Pulsi(size: 64, mood: _mood, animate: !MediaQuery.disableAnimationsOf(context)),
+        const SizedBox(width: Space.sm),
         Expanded(child: Bubble(child: RhythmNameText(q.prompt, rhythmId: q.promptRhythmId, findMentions: true, style: ts(17, 800, C.ink, 1.35)))),
       ]),
-      const SizedBox(height: 16),
+      const SizedBox(height: Space.lg),
       if (q.kind == QKind.strip) ...[
         EcgStrip(key: ValueKey('s$_i${q.retry}'), rhythmId: q.stripId!, seed: q.seed, height: 160),
         const SizedBox(height: 4),
@@ -581,19 +582,19 @@ class _LessonScreenState extends State<LessonScreen> {
       if (q.kind == QKind.comparison)
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(child: _stripOption(q, 0, comparison: true)),
-          const SizedBox(width: 8),
+          const SizedBox(width: Space.sm),
           Expanded(child: _stripOption(q, 1, comparison: true)),
         ]),
       if (q.kind != QKind.order && q.kind != QKind.trace && q.kind != QKind.comparison)
         for (var i = 0; i < q.options.length; i++)
         Padding(
-          padding: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.only(bottom: Space.md),
           child: q.kind == QKind.stripPick
               ? _stripOption(q, i)
               : _Opt(
                   key: ValueKey('lesson-option-$i'),
                   state: _stateOf(i),
-                  onTap: () => _select(i),
+                  onTap: _checked ? null : () => _select(i),
                   child: Row(children: [
                     _Badge(String.fromCharCode(65 + i), _stateOf(i)),
                     const SizedBox(width: 12),
@@ -612,7 +613,7 @@ class _LessonScreenState extends State<LessonScreen> {
     return _Opt(
       key: ValueKey('lesson-option-$index'),
       state: state,
-      onTap: () => _select(index),
+      onTap: _checked ? null : () => _select(index),
       padding: EdgeInsets.zero,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Stack(children: [
@@ -738,31 +739,31 @@ class _LessonScreenState extends State<LessonScreen> {
 }
 
 class _Opt extends StatelessWidget {
-  const _Opt({super.key, required this.child, required this.state, required this.onTap, this.padding = const EdgeInsets.all(14)});
+  const _Opt({super.key, required this.child, required this.state, required this.onTap, this.padding = const EdgeInsets.all(Space.md)});
   final Widget child;
   final int state; // 0 boş, 1 seçili, 2 doğru, 3 yanlış, 4 soluk
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) {
-    final border = switch (state) { 1 => C.sky, 2 => C.mint, 3 => C.heart, _ => C.line };
+    final border = switch (state) { 1 => C.skyDark, 2 => C.mintDark, 3 => C.heartDark, _ => C.line };
     final bg = switch (state) { 1 => C.skyBg, 2 => C.mintBg, 3 => C.heartBg, _ => Colors.white };
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: AnimatedOpacity(
-        duration: const Duration(milliseconds: 150),
-        opacity: state == 4 ? .55 : 1,
-        child: Container(
-          padding: padding,
-          decoration: BoxDecoration(
-            color: bg,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: border, width: 2.4),
-            boxShadow: [BoxShadow(color: border, offset: const Offset(0, 3))],
-          ),
-          child: child,
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(Corners.card),
+      side: BorderSide(color: border, width: state == 0 ? 1 : 2),
+    );
+    return Semantics(
+      button: true,
+      selected: state == 1 || state == 3,
+      enabled: onTap != null,
+      child: Material(
+        color: bg,
+        shape: shape,
+        child: InkWell(
+          onTap: onTap,
+          customBorder: shape,
+          child: Padding(padding: padding, child: child),
         ),
       ),
     );
@@ -930,6 +931,7 @@ class _ResultScreenState extends State<ResultScreen> {
   @override
   Widget build(BuildContext context) {
     final p = Progress.i;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final extras = (widget.newMedals.isNotEmpty ? 1 : 0) +
         (widget.chest ? 1 : 0) +
         (widget.newRhythms.isNotEmpty ? 1 : 0) +
@@ -952,7 +954,7 @@ class _ResultScreenState extends State<ResultScreen> {
     ];
     return Scaffold(
       body: Stack(children: [
-        const Positioned.fill(child: Confetti()),
+        if (!reduceMotion) const Positioned.fill(child: Confetti()),
         // DEVAM düğmesi alta sabit: küçük ekranda bildirimler çoğalınca kaydırmanın altında kaybolmasın.
         SafeArea(
           child: Column(children: [
@@ -970,8 +972,8 @@ class _ResultScreenState extends State<ResultScreen> {
                   for (var i = 0; i < 3; i++)
                     TweenAnimationBuilder<double>(
                       tween: Tween(begin: 0, end: 1),
-                      duration: Duration(milliseconds: 500 + i * 280),
-                      curve: Curves.elasticOut,
+                      duration: reduceMotion ? Duration.zero : studyTransition,
+                      curve: Curves.easeOut,
                       builder: (_, v, __) => Transform.scale(
                         scale: v,
                         child: Icon(Icons.star_rounded, size: i == 1 ? 78 : 62, color: i < widget.stars ? C.sun : C.line),
@@ -979,9 +981,9 @@ class _ResultScreenState extends State<ResultScreen> {
                     ),
                 ]),
               const SizedBox(height: 8),
-              Pulsi(size: extras >= 2 ? 110 : (compact ? 140 : 190), mood: PulsiMood.cheer),
+              Pulsi(size: compact ? 104 : 146, mood: PulsiMood.cheer, animate: !reduceMotion),
               const SizedBox(height: 8),
-              Text(widget.stars == 3 && widget.showStars ? t('Kusursuz!', 'Flawless!') : t('Ders tamam!', 'Lesson complete!'), style: Txt.h1),
+              Text(widget.stars == 3 && widget.showStars ? t('Kusursuz!', 'Flawless!') : t('Ders tamam!', 'Lesson complete!'), style: Txt.h1, textAlign: TextAlign.center),
               const SizedBox(height: 4),
               RhythmNameText(widget.lesson.name, rhythmId: widget.lesson.rhythmId, style: Txt.bodySoft, textAlign: TextAlign.center),
               const SizedBox(height: 22),
@@ -1023,7 +1025,7 @@ class _ResultScreenState extends State<ResultScreen> {
               ],
               for (final n in notices) ...[const SizedBox(height: 12), n],
               if (widget.newMedals.isNotEmpty) ...[
-                const SizedBox(height: 14),
+                const SizedBox(height: Space.lg),
                 _NewMedals(medals: widget.newMedals),
               ],
               AnimatedBuilder(
@@ -1161,15 +1163,23 @@ class FailScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 10, 24, 20),
+          padding: const EdgeInsets.fromLTRB(Space.xl, Space.md, Space.xl, Space.lg),
           child: Column(children: [
-            const Spacer(),
-            const Pulsi(size: 220, mood: PulsiMood.sad),
-            const SizedBox(height: 12),
-            Text(t('Kalpler bitti!', 'Out of hearts!'), style: Txt.h1),
-            const SizedBox(height: 8),
-            Text(t('Atlas’ta ritimlere yeniden göz at. Hazır olduğunda tekrar dene.', 'No worries. Check the Atlas, review the rhythms and try again.'), style: Txt.bodySoft, textAlign: TextAlign.center),
-            const Spacer(),
+            Expanded(
+              child: LayoutBuilder(builder: (context, constraints) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Pulsi(size: 172, mood: PulsiMood.sad, animate: !MediaQuery.disableAnimationsOf(context)),
+                    const SizedBox(height: Space.lg),
+                    Text(t('Kalpler bitti!', 'Out of hearts!'), style: Txt.h1, textAlign: TextAlign.center),
+                    const SizedBox(height: Space.sm),
+                    Text(t('Atlas’ta ritimlere yeniden göz at. Hazır olduğunda tekrar dene.', 'No worries. Check the Atlas, review the rhythms and try again.'), style: Txt.bodySoft.copyWith(color: C.englishName), textAlign: TextAlign.center),
+                    const SizedBox(height: Space.lg),
+                  ]),
+                ),
+              )),
+            ),
             PuffButton(
               onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => LessonScreen(lesson: lesson))),
               child: Text(t('TEKRAR DENE', 'TRY AGAIN')),

@@ -128,6 +128,42 @@ Kullanıcı geri bildirimi üzerine öğretim metnini kelime sayısına göre so
 
 Giriş animasyonu, karşılama ekranı, uygulama içi ad, Android ve iOS etiketleri, web başlığı ve ikonları ile Fastlane mağaza metinleri aynı yazımı kullanıyor. Başlığın 30 karakter sınırına uyması için Hollanda mağazası başlığı `Rhythmo: Leer spelend ECG` oldu. 23 Fastlane başlığı mağaza kaynak dosyasıyla karşılaştırıldı. Klinik bilgilendirme satırının 16 canlı dildeki çevirisi yeni kaynak anahtarına taşındı. 320 dp genişlikte ve 1,5 yazı ölçeğinde açılış, karşılama ve ana ekran doğrulandı.
 
+## E · Ekranlar ve erişilebilirlik
+
+Aralıklar, köşe yarıçapları ve 200 ms geçişler tema üzerinden paylaşılıyor. Ana öğrenme yolunun gövdesi ile alt gezinmenin yerleşimi eski sürümle aynı. Atlas ve ders başlıklarında metin dar ekran için satıra sarılıyor. Tarayıcıda yeni Atlas listesi ve normal sinüs ritmi kartı açıldı, hareketli şerit durduruldu.
+
+| Ekran | Önceki görünüm ve değişiklik |
+| --- | --- |
+| Ders kapağı | Kalın gölgeli simge yerine hafif renkli simge. Soru sayısı açılan dersle eşleşiyor. |
+| Açılış | Büyük yazıda marka birkaç satıra taşabiliyordu. Aynı animasyonda marka genişliğe sığıyor. |
+| İlk karşılama | Marka ve dil düğmesi daha dar yerleşime uyuyor. |
+| Alıştırmalar | Maskot ve yedi renkli kutuların yerinde tek başlık ve benzer çalışma satırları var. |
+| Ders akışı | Ortak aralıklar kullanılıyor. Hareketi azaltma ayarı geçişe ve yanıt flaşına uygulanıyor. |
+| Öğretim | Bir konunun metni, şeridi ve tablosu aynı kaydırılabilir bölümde kalıyor. |
+| Soru ve seçenekler | Ağır kart gölgelerinin yerini odaklanabilir seçimler ve daha ince kenarlar aldı. |
+| Ders geri bildirimi | Gerekçe kaydırılabiliyor. İlerleme düğmesi sabit kalıyor. |
+| Ders sonucu ve yeni rozetler | Daha küçük maskot, daha kısa yıldız geçişi ve görünür sonuç başlığı kullanılıyor. |
+| Ders başarısızlığı | Küçük ekranda içerik kaydırılabiliyor ve tekrar düğmesi sabit. |
+| Atlas ritim listesi | Dar alanlarda şerit tam genişliğe taşınıyor. Ad her zaman okunaklı. |
+| Atlas koleksiyonu | Soluk kartlar yerine görünür şerit, sayısal ilerleme ve açık koleksiyon durumu var. |
+| Ritim kartı ve dört sekme | Şerit ve sekmeler başlığın hemen altında. Dar görünümde sekmeler iki sıraya geçiyor. |
+| Ritim detay rotası | Tanınan geri dönüş düğmesi ve kart başlığı kullanılıyor. |
+| Ritim tanıtımı | İkinci karşılama konuşması kaldırıldı. Öğrenci doğrudan ritmin kartını görüyor. |
+| Kaynaklar | Kaynak satırlarında uzun başlık ve künyeler sarılıyor. Liste başlığı klavyeyle açılabiliyor. |
+| Şerit karşılaştırması | Geniş alanda iki şerit yan yana. Dar alanda ikisi tam genişlikte alt alta. |
+| Rozetler | Üçlü ızgaranın yerinde, uzun adları kesmeyen bir liste var. |
+| Zayıf noktalar | Başlık satırı ve uzun ritim adları kullanılabilir genişliği paylaşıyor. |
+| Profil | Daha küçük maskot ve daha hafif ayar kartları var. Rozet başlığı ve üyelik etiketi sarılıyor. |
+| Dil seçimi | Dil düğmesi odağı destekliyor. Arama alanında kalıcı etiket var. |
+| Ad seçimi | Alan etiketi girişte görünür kalıyor ve hata kontrastı iyileşti. |
+| Sıralama | Hafta ve tüm zamanlar seçenekleri seçili durumu bildiriyor. Kendi sıran ayrı kartta. |
+| Günlük görevler | Kalan süre ve sandık durumu görünür. Azaltılmış harekette sandık çağrısı sabit. |
+| 60 saniye turu | Süre metni kesilmiyor. Puan ve kalan süre görsel odağı taşıyor. |
+| Bildirim ve ödüller | Geçiş 200 ms. Hareketi azaltma etkinse konfeti kapalı. |
+| Üyelik | Planlar ve fiyatlar aynı sıra ve işlevde. Pro onayı küçük ekranda kaydırılabiliyor. |
+
+127 Flutter testi geçti. Türkçe, İngilizce, Arapça ve Almancada 320, 360 ve 430 dp genişlikler, 1,0 ve 1,5 yazı ölçeğiyle taşma denetiminden geçti. Atlas'ın dört sekmesi altı ekran ve yazı kombinasyonunda ayrıca açıldı. Web önizleme üretim derlemesi başarılı.
+
 ## Klinik inceleme gerekenler
 
 - Polimorfik ventriküler taşikardi ve Torsades de Pointes saha rehberindeki değişiklikleri klinik editör, özellikle devam eden atak ile kendiliğinden biten atak ayrımı ve Türkçe vaka seçenekleri için doğrulamalı. Başlangıç onarımı mevcut doz ve enerji değerlerine dokunmadı. [AHA 2025 yetişkin ileri yaşam desteği, bölüm 16](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support)
