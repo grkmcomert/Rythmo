@@ -128,6 +128,12 @@ Kullanıcı geri bildirimi üzerine öğretim metnini kelime sayısına göre so
 
 Giriş animasyonu, karşılama ekranı, uygulama içi ad, Android ve iOS etiketleri, web başlığı ve ikonları ile Fastlane mağaza metinleri aynı yazımı kullanıyor. Başlığın 30 karakter sınırına uyması için Hollanda mağazası başlığı `Rhythmo: Leer spelend ECG` oldu. 23 Fastlane başlığı mağaza kaynak dosyasıyla karşılaştırıldı. Klinik bilgilendirme satırının 16 canlı dildeki çevirisi yeni kaynak anahtarına taşındı. 320 dp genişlikte ve 1,5 yazı ölçeğinde açılış, karşılama ve ana ekran doğrulandı.
 
+## F · İngilizce kaynak kontrol noktası
+
+11 yeni ritmin İngilizce ölçütleri, ayırıcı bulguları, doğru/yanlış soruları ve 5 yeni ritim vakası katalog üreticisine eklendi. 34 ritmin mekanizma, nedenler, hastadaki bulgular ve hatırlama notları İngilizce kaynakta yer alıyor. Türkçe ve İngilizce temel dersler aynı beş ek uygulama sayfasını kullanıyor. Bu noktada saha notları, şekil varyantları, genişletilmiş derslerin dil kapıları ve 16 dilin yeni çevirileri açık.
+
+Taslak katalogda 1.517 anahtar var. Uygulama varlıkları ile çalışma dosyalarının önceki 922 anahtarlık yayımlanmış kataloğu ayrı doğrulanıyor. Klinik editör, özellikle yeni İngilizce derin içerikteki klinik ifadelerin ve beş vaka seçeneğinin Türkçe dayanakla uyumunu incelemeli.
+
 ## E · Ekranlar ve erişilebilirlik
 
 Aralıklar, köşe yarıçapları ve 200 ms geçişler tema üzerinden paylaşılıyor. Ana öğrenme yolunun gövdesi ile alt gezinmenin yerleşimi eski sürümle aynı. Atlas ve ders başlıklarında metin dar ekran için satıra sarılıyor. Tarayıcıda yeni Atlas listesi ve normal sinüs ritmi kartı açıldı, hareketli şerit durduruldu.

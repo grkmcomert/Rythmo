@@ -960,72 +960,88 @@ class TeachPage {
   final List<String> rows;
 }
 
-/// Temel dersler. Türkçede her dersin sonuna, öğrenileni şeritte uygulatan ek sayfalar eklenir
-/// (diğer dillerde çeviri hazır olana kadar eski sayfalar gösterilir).
-List<TeachPage> conceptPages(String id) => [..._conceptBase(id), if (Lang.i.code == 'tr') ..._conceptExtra(id)];
+/// Additional practice is available in the two source languages.
+List<TeachPage> conceptPages(String id) => [
+  ..._conceptBase(id),
+  if (Lang.i.code == 'tr' || Lang.i.code == 'en') ..._conceptExtra(id),
+];
 
 List<TeachPage> _conceptExtra(String id) {
   switch (id) {
     case 'c_dalga':
-      return const [
+      return [
         TeachPage(
-          'Şeritte bir atımı bul',
+          t('Şeritte bir atımı bul', 'Find one beat on the strip'),
           [
-            'Önce şeritteki en yüksek, sivri çizgiyi bul: bu R dalgasıdır, yani QRS’in tepesi.',
-            'Ondan hemen önce gelen küçük, yuvarlak tümsek P dalgasıdır.',
-            'R’dan sonra gelen daha geniş, yuvarlak tümsek T dalgasıdır.',
-            'Bir atımı bu üç işaretle (P, R, T) tanıyabiliyorsan ritim okumanın yarısı bitti.',
+            t('Önce şeritteki en yüksek, sivri çizgiyi bul: bu R dalgasıdır, yani QRS’in tepesi.',
+                'In this example the tallest sharp peak is the R wave, part of the QRS complex.'),
+            t('Ondan hemen önce gelen küçük, yuvarlak tümsek P dalgasıdır.',
+                'The small, rounded bump before it is the P wave.'),
+            t('R’dan sonra gelen daha geniş, yuvarlak tümsek T dalgasıdır.',
+                'The broader rounded bump after it is the T wave.'),
+            t('Bir atımı bu üç işaretle (P, R, T) tanıyabiliyorsan ritim okumanın yarısı bitti.',
+                'Use P, R and T to pick out the same landmarks on the next beat.'),
           ],
           visual: TeachVisual.strip,
           stripId: 'nsr',
           seeds: [2],
         ),
         TeachPage(
-          'EKG elektriği gösterir',
+          t('EKG elektriği gösterir', 'An ECG shows electrical activity'),
           [
-            'EKG, kalbin elektriksel aktivitesini çizer; kasılmayı değil.',
-            'Elektrik olması kalbin kan pompaladığı anlamına gelmez. Şeritte düzenli bir ritim görüp nabız bulamıyorsan bu nabızsız elektriksel aktivitedir.',
-            'Bu yüzden monitöre bakmadan önce ve baktıktan sonra hastaya ve nabza bak.',
+            t('EKG, kalbin elektriksel aktivitesini çizer; kasılmayı değil.',
+              'The ECG records electrical activity. Check mechanical contraction separately.'),
+            t('Elektrik olması kalbin kan pompaladığı anlamına gelmez. Şeritte düzenli bir ritim görüp nabız bulamıyorsan bu nabızsız elektriksel aktivitedir.',
+              'Organized electrical activity can be present without a palpable pulse. This is called pulseless electrical activity.'),
+            t('Bu yüzden monitöre bakmadan önce ve baktıktan sonra hastaya ve nabza bak.',
+              'Assess the patient and their pulse before and after interpreting the monitor.'),
           ],
         ),
       ];
     case 'c_kagit':
-      return const [
+      return [
         TeachPage(
-          'Şeritte ölç',
+          t('Şeritte ölç', 'Measure on the strip'),
           [
-            'Bir aralığı ölçerken dalganın başladığı yerden bittiği yere kadar küçük kareleri say.',
-            'Her küçük kare 0,04 sn: 3 kare 0,12 sn, 5 kare 0,20 sn eder.',
-            'Örnek: PR 4 küçük kare ise 4 × 0,04 = 0,16 sn. Bu normaldir (0,12-0,20 sn).',
-            'Örnek: QRS 4 küçük kare ise 0,16 sn. Bu geniş bir QRS’tir (0,12 sn ve üstü).',
-            'Kâğıt standart olarak 25 mm/sn akar. Bazı cihazlar 50 mm/sn kullanır; o zaman her küçük kare 0,02 sn eder. Hesaplamadan önce kâğıt hızını kontrol et.',
+            t('Bir aralığı ölçerken dalganın başladığı yerden bittiği yere kadar küçük kareleri say.',
+                'Count the small squares between the start and end points of the interval.'),
+            t('Her küçük kare 0,04 sn: 3 kare 0,12 sn, 5 kare 0,20 sn eder.',
+                'At 25 mm/s each small square is 0.04 s. Three squares are 0.12 s and five are 0.20 s.'),
+            t('Örnek: PR 4 küçük kare ise 4 × 0,04 = 0,16 sn. Bu normaldir (0,12-0,20 sn).',
+                'Four small squares give a PR interval of 4 × 0.04 = 0.16 s, within the usual 0.12–0.20 s range.'),
+            t('Örnek: QRS 4 küçük kare ise 0,16 sn. Bu geniş bir QRS’tir (0,12 sn ve üstü).',
+                'Four small squares give a QRS duration of 0.16 s, which is wide (0.12 s or more).'),
+            t('Kâğıt standart olarak 25 mm/sn akar. Bazı cihazlar 50 mm/sn kullanır; o zaman her küçük kare 0,02 sn eder. Hesaplamadan önce kâğıt hızını kontrol et.',
+                'Check the paper speed before calculating. At 50 mm/s each small square is 0.02 s.'),
           ],
           visual: TeachVisual.paper,
         ),
       ];
     case 'c_okuma':
-      return const [
+      return [
         TeachPage(
-          'Örnek: baştan sona oku',
+          t('Örnek: baştan sona oku', 'Worked example: read the whole strip'),
           [
-            '1. Hız: iki R dalgası arası yaklaşık 4 büyük kare, 300-150-100-75: hız 75/dk, normal.',
-            '2. Düzen: R-R aralıkları eşit, ritim düzenli.',
-            '3. P dalgası: her QRS’den önce geliyor ve hep aynı şekilde.',
-            '4. PR aralığı: 3-5 küçük kare arasında, yani 0,12-0,20 sn: normal.',
-            '5. QRS: ince ve sivri, dar.',
-            'Sonuç: normal sinüs ritmi. Beş sorunun cevabı ritmin adını verdi.',
+            t('1. Hız: iki R dalgası arası yaklaşık 4 büyük kare, 300-150-100-75: hız 75/dk, normal.',
+                '1. Rate. There are about four large squares between R waves. Read 300, 150, 100, 75. The rate is about 75 bpm.'),
+            t('2. Düzen: R-R aralıkları eşit, ritim düzenli.', '2. Regularity. The R-R intervals are equal, so the rhythm is regular.'),
+            t('3. P dalgası: her QRS’den önce geliyor ve hep aynı şekilde.', '3. P wave. A P wave of the same shape precedes each QRS.'),
+            t('4. PR aralığı: 3-5 küçük kare arasında, yani 0,12-0,20 sn: normal.', '4. PR interval. It spans three to five small squares, or 0.12–0.20 s.'),
+            t('5. QRS: ince ve sivri, dar.', '5. QRS width. The complexes are sharp and narrow.'),
+            t('Sonuç: normal sinüs ritmi. Beş sorunun cevabı ritmin adını verdi.', 'Together, the five observations point to normal sinus rhythm.'),
           ],
           visual: TeachVisual.strip,
           stripId: 'nsr',
           seeds: [5],
         ),
         TeachPage(
-          'Sık yapılan hatalar',
+          t('Sık yapılan hatalar', 'Common mistakes'),
           [
-            'Yalnızca hıza bakıp ritme karar verme: hız tek başına ritmin adını koydurmaz.',
-            'Sırayı atlama. P dalgasını aramadan QRS’in dar olması ritmi açıklamaz.',
-            'Şeridin bir kısmına bakıp bırakma: bazı ritimlerde düzensizlik şeridin sadece bir yerinde ortaya çıkar.',
-            'Şerit hastayı değil elektriği anlatır: önce hasta, sonra monitör.',
+            t('Yalnızca hıza bakıp ritme karar verme: hız tek başına ritmin adını koydurmaz.', 'Use rate alongside the other findings when naming the rhythm.'),
+            t('Sırayı atlama. P dalgasını aramadan QRS’in dar olması ritmi açıklamaz.', 'Work through the steps. Check the P waves even when the QRS is narrow.'),
+            t('Şeridin bir kısmına bakıp bırakma: bazı ritimlerde düzensizlik şeridin sadece bir yerinde ortaya çıkar.',
+                'Review the whole strip. Some rhythms show an irregularity only in part of the recording.'),
+            t('Şerit hastayı değil elektriği anlatır: önce hasta, sonra monitör.', 'Start with the patient. Then interpret the electrical activity on the monitor.'),
           ],
         ),
       ];

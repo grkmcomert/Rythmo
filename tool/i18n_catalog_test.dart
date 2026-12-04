@@ -9,8 +9,11 @@ import 'package:rythmo/badges.dart';
 import 'package:rythmo/course.dart';
 import 'package:rythmo/game.dart';
 import 'package:rythmo/l10n.dart';
+import 'package:rythmo/rhythm_deep.dart';
+import 'package:rythmo/rhythm_deep_en.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/rhythms_en.dart';
+import 'package:rythmo/rhythms_en_added.dart';
 
 class Entry {
   Entry(this.en, this.tr, this.ctx, this.part);
@@ -145,7 +148,7 @@ void main() {
     }
 
     // 3) Ritim içeriği: İngilizce kaynak, Türkçe referans (aynı id).
-    for (final r in enRhythms) {
+    for (final r in [...enRhythms, ...addedEnglishRhythms]) {
       final tr = trRhythms.firstWhere((x) => x.id == r.id);
       final c = 'rhythm ${r.id}';
       add(r.name, tr.name, '$c: name', 'rhythms');
@@ -171,6 +174,20 @@ void main() {
           add(s.options[i], st != null && i < st.options.length ? st.options[i] : '', '$c: case option ${i == 0 ? '(CORRECT)' : '(wrong)'}', 'rhythms');
         }
         add(s.explain, st?.explain ?? '', '$c: case explanation', 'rhythms');
+      }
+      final deep = englishDeep[r.id]!;
+      final reference = kDeep[r.id]!;
+      add(deep.remember, reference.remember, '$c: recall clue', 'rhythms');
+      add(deep.causesTitle, reference.causesTitle, '$c: causes heading', 'rhythms');
+      for (final (name, english, turkish) in [
+        ('mechanism', deep.how, reference.how),
+        ('causes', deep.causes, reference.causes),
+        ('patient presentation', deep.patient, reference.patient),
+      ]) {
+        for (var i = 0; i < english.length; i++) {
+          add(english[i], i < turkish.length ? turkish[i] : '',
+              '$c: $name', 'rhythms');
+        }
       }
     }
 
