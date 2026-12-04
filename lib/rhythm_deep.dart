@@ -407,7 +407,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Ventrikülde bir odak ya da devre (re-entry) çok hızlı ve düzenli ateşler, genellikle 150-250/dk.',
       'Uyarı kas içinde yavaş yayıldığı için QRS geniştir. Atriyum ritme uymaz; P dalgaları çoğunlukla görünmez, görünürse QRS ile ilişkisizdir.',
     ],
-    remember: 'Geniş QRS, hızlı, düzenli: kanıtlanana kadar ventriküler taşikardi.',
+    remember: 'Hızlı ve düzenli bir ritimde geniş QRS görürsen aksi kanıtlanana kadar ventriküler taşikardiyi düşün.',
     causes: [
       'Yaralı (skarlı) kalp kası: eski infarkt, kardiyomiyopati.',
       'Akut iskemi, elektrolit bozukluğu (potasyum, magnezyum).',

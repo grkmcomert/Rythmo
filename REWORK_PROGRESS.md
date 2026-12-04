@@ -103,7 +103,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] nsvt
 - [x] idio
 - [x] aivr
-- [ ] vt
+- [x] vt
 - [ ] polyVT
 - [ ] torsades
 - [ ] vf
