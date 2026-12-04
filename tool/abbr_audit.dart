@@ -1,0 +1,236 @@
+import 'dart:io';
+
+const rhythmAbbreviations = <String, (String, String)>{
+  'NSR': ('Normal sinüs ritmi', 'Normal sinus rhythm'),
+  'SB': ('Sinüs bradikardisi', 'Sinus bradycardia'),
+  'ST': ('Sinüs taşikardisi', 'Sinus tachycardia'),
+  'SA': ('Sinüs aritmisi', 'Sinus arrhythmia'),
+  'SP': ('Sinüs durması', 'Sinus pause'),
+  'PAC': ('Prematüre atriyal kontraksiyon', 'Premature atrial contraction'),
+  'WAP': ('Gezgin atriyal pacemaker', 'Wandering atrial pacemaker'),
+  'MAT': ('Multifokal atriyal taşikardi', 'Multifocal atrial tachycardia'),
+  'AT': ('Atriyal taşikardi', 'Atrial tachycardia'),
+  'AF': ('Atriyal fibrilasyon', 'Atrial fibrillation'),
+  'AFL': ('Atriyal flutter', 'Atrial flutter'),
+  'SVT': ('Supraventriküler taşikardi', 'Supraventricular tachycardia'),
+  'JR': ('Junctional ritim', 'Junctional rhythm'),
+  'PJC': (
+    'Prematüre junctional kontraksiyon',
+    'Premature junctional contraction',
+  ),
+  'AJR': ('Akselere junctional ritim', 'Accelerated junctional rhythm'),
+  'PVC': (
+    'Prematüre ventriküler kontraksiyon',
+    'Premature ventricular contraction',
+  ),
+  'VB': ('Ventriküler bigemini', 'Ventricular bigeminy'),
+  'VTg': ('Ventriküler trigemini', 'Ventricular trigeminy'),
+  'NSVT': (
+    'Kısa ventriküler taşikardi salvosu',
+    'Non-sustained ventricular tachycardia',
+  ),
+  'IVR': ('İdyoventriküler ritim', 'Idioventricular rhythm'),
+  'AIVR': (
+    'Akselere idyoventriküler ritim',
+    'Accelerated idioventricular rhythm',
+  ),
+  'VT': ('Ventriküler taşikardi', 'Ventricular tachycardia'),
+  'PMVT': (
+    'Polimorfik ventriküler taşikardi',
+    'Polymorphic ventricular tachycardia',
+  ),
+  'TdP': ('Torsades de Pointes', 'Torsades de Pointes'),
+  'VF': ('Ventriküler fibrilasyon', 'Ventricular fibrillation'),
+  'ASYS': ('Asistoli', 'Asystole'),
+  'PEA': ('Nabızsız elektriksel aktivite', 'Pulseless electrical activity'),
+  'AGON': ('Ağonal ritim', 'Agonal rhythm'),
+  'AVB-1': ('Birinci derece AV blok', 'First-degree AV block'),
+  'AVB-3': ('Tam AV blok', 'Complete AV block'),
+  'PM': ('Pacemaker ritmi', 'Paced rhythm'),
+};
+
+final _abbreviation = RegExp(
+  '(?<![\\p{L}\\p{N}_])(${rhythmAbbreviations.keys.join('|')})(?![\\p{L}\\p{N}_])',
+  unicode: true,
+);
+final _node = RegExp(r'^[-\s]*(?:nod|düğüm)', caseSensitive: false);
+final _segmentAfter = RegExp(r'^[-\s]*segment', caseSensitive: false);
+final _segmentBefore = RegExp(
+  r'segment\p{L}*\s+$',
+  unicode: true,
+  caseSensitive: false,
+);
+final _clock = RegExp(r'\d(?:\s|\u00a0)*$');
+
+Iterable<RegExpMatch> rhythmAbbreviationMatches(String value) sync* {
+  for (final match in _abbreviation.allMatches(value)) {
+    final before = value.substring(0, match.start);
+    final after = value.substring(match.end);
+    final exempt = switch (match[0]) {
+      'SA' => _node.hasMatch(after),
+      'ST' => _segmentAfter.hasMatch(after) || _segmentBefore.hasMatch(before),
+      'PM' => _clock.hasMatch(before),
+      _ => false,
+    };
+    if (!exempt) yield match;
+  }
+}
+
+typedef AbbreviationHit = ({
+  String path,
+  int line,
+  String token,
+  String text,
+  String turkishSuggestion,
+  String englishSuggestion,
+});
+
+List<File> auditFiles(String path, String suffix) =>
+    Directory(path)
+        .listSync(recursive: true)
+        .whereType<File>()
+        .where((file) => file.path.endsWith(suffix))
+        .toList()
+      ..sort((a, b) => a.path.compareTo(b.path));
+
+Iterable<AbbreviationHit> findRhythmAbbreviations({
+  bool dart = true,
+  bool assets = true,
+}) sync* {
+  for (final file in [
+    if (dart) ...auditFiles('lib', '.dart'),
+    if (assets) ...auditFiles('assets/i18n', '.json'),
+  ]) {
+    final source = file.readAsStringSync();
+    final path = file.path.replaceAll('\\', '/');
+    for (final (value, offset) in _StringScanner(
+      source,
+      isDart: path.endsWith('.dart'),
+    ).scan()) {
+      for (final match in rhythmAbbreviationMatches(value)) {
+        final token = match[0]!;
+        final (tr, en) = rhythmAbbreviations[token]!;
+        final line =
+            '\n'.allMatches(source.substring(0, offset + match.start)).length +
+            1;
+        yield (
+          path: path,
+          line: line,
+          token: token,
+          text: value,
+          turkishSuggestion: value.replaceRange(
+            match.start,
+            match.end,
+            tr.toLowerCase(),
+          ),
+          englishSuggestion: value.replaceRange(
+            match.start,
+            match.end,
+            en.toLowerCase(),
+          ),
+        );
+      }
+    }
+  }
+}
+
+/// Reads source spans of quoted text and descends into Dart interpolations.
+/// Escapes stay in the span so source offsets remain accurate.
+class _StringScanner {
+  _StringScanner(this.source, {required this.isDart});
+
+  final String source;
+  final bool isDart;
+  int index = 0;
+  final _identifier = RegExp(r'[A-Za-z0-9_]');
+
+  Iterable<(String, int)> scan({bool interpolation = false}) sync* {
+    var braces = interpolation ? 1 : 0;
+    while (index < source.length) {
+      final character = source[index];
+      if (isDart && source.startsWith('//', index)) {
+        final end = source.indexOf('\n', index);
+        index = end < 0 ? source.length : end;
+      } else if (isDart && source.startsWith('/*', index)) {
+        _blockComment();
+      } else if (character == '"' || character == "'") {
+        yield* _quoted(character);
+      } else {
+        index++;
+        if (interpolation && character == '{') braces++;
+        if (interpolation && character == '}' && --braces == 0) return;
+      }
+    }
+  }
+
+  void _blockComment() {
+    var depth = 1;
+    index += 2;
+    while (index < source.length && depth > 0) {
+      if (source.startsWith('/*', index)) {
+        depth++;
+        index += 2;
+      } else if (source.startsWith('*/', index)) {
+        depth--;
+        index += 2;
+      } else {
+        index++;
+      }
+    }
+  }
+
+  Iterable<(String, int)> _quoted(String quote) sync* {
+    final raw =
+        isDart &&
+        index > 0 &&
+        source[index - 1] == 'r' &&
+        (index == 1 || !_identifier.hasMatch(source[index - 2]));
+    final triple = quote * 3;
+    final delimiter = isDart && source.startsWith(triple, index)
+        ? triple
+        : quote;
+    index += delimiter.length;
+    var start = index;
+    while (index < source.length) {
+      if (source.startsWith(delimiter, index)) {
+        if (index > start) yield (source.substring(start, index), start);
+        index += delimiter.length;
+        return;
+      }
+      final character = source[index];
+      if (!raw && character == '\\') {
+        index += 2;
+      } else if (isDart && !raw && character == r'$') {
+        if (index > start) yield (source.substring(start, index), start);
+        if (source.startsWith(r'${', index)) {
+          index += 2;
+          yield* scan(interpolation: true);
+        } else {
+          index++;
+          while (index < source.length && _identifier.hasMatch(source[index])) {
+            index++;
+          }
+        }
+        start = index;
+      } else {
+        index++;
+      }
+    }
+  }
+}
+
+void main(List<String> args) {
+  final sourceOnly = args.contains('--source');
+  final assetsOnly = args.contains('--assets');
+  final hits = findRhythmAbbreviations(
+    dart: !assetsOnly,
+    assets: !sourceOnly,
+  ).toList();
+  for (final hit in hits) {
+    stdout.writeln(
+      '${hit.path}:${hit.line}\t${hit.token}\t${hit.text}\t${hit.turkishSuggestion}\t${hit.englishSuggestion}',
+    );
+  }
+  stderr.writeln('${hits.length} rhythm abbreviation occurrences');
+  if (hits.isNotEmpty) exitCode = 1;
+}

@@ -127,7 +127,7 @@ void main() {
     for (final u in kUnits) {
       add(u.titleEn, u.title, 'course: unit title', 'course');
       add(u.subtitleEn, u.subtitle, 'course: unit subtitle', 'course');
-      for (final l in u.lessons) {
+      for (final l in u.allLessons) {
         add(l.titleEn, l.title, 'course: lesson title', 'course');
         add(l.blurbEn, l.blurb, 'course: lesson blurb', 'course');
       }
@@ -188,11 +188,12 @@ void main() {
     }
 
     final all = entries.values.toList();
-    Directory('i18n/source').createSync(recursive: true);
+    const output = String.fromEnvironment('CATALOG_OUTPUT_DIR', defaultValue: 'i18n');
+    Directory('$output/source').createSync(recursive: true);
     const enc = JsonEncoder.withIndent('  ');
-    File('i18n/catalog.json').writeAsStringSync(enc.convert([for (final e in all) e.toJson()..['part'] = e.part]));
+    File('$output/catalog.json').writeAsStringSync(enc.convert([for (final e in all) e.toJson()..['part'] = e.part]));
     for (final part in ['ui', 'course', 'rhythms']) {
-      File('i18n/source/$part.json').writeAsStringSync(enc.convert([for (final e in all.where((e) => e.part == part)) e.toJson()]));
+      File('$output/source/$part.json').writeAsStringSync(enc.convert([for (final e in all.where((e) => e.part == part)) e.toJson()]));
     }
     final words = all.fold<int>(0, (n, e) => n + e.en.split(RegExp(r'\s+')).length);
     // ignore: avoid_print
