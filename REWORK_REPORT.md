@@ -29,6 +29,10 @@ Arapça dil varlığı ve karşılık gelen çalışma metinlerinde 79 girdi gö
 
 Almanca dil varlığı ve karşılık gelen çalışma metinlerinde 75 girdi gözden geçirildi. Almancaya özgü klinik kısaltmalar da kapsandığında denetim 0 kısaltma, 0 eksik, İngilizceyle aynı kalan 12 kayıt ve 0 yer tutucu farkı bildiriyor. Yayımlanan Almanca varlıkta `i18n_validate.dart --final` 0 hata ve Wenckebach özel adından gelen 1 uyarı veriyor.
 
+### İspanyolca tam adlar
+
+İspanyolca dil varlığı ve karşılık gelen çalışma metinlerinde 88 girdi güncellendi. Yayımlanan varlıkta `i18n_validate.dart --final` 0 hata, birebir aynı kalan iki ad için 2 uyarı veriyor. Tam ritim adları için yerel kısaltmalar da denetim kapsamına eklendi.
+
 ## Klinik inceleme gerekenler
 
 - Polimorfik ventriküler taşikardi ve Torsades de Pointes saha rehberindeki değişiklikleri klinik editör, özellikle devam eden atak ile kendiliğinden biten atak ayrımı ve Türkçe vaka seçenekleri için doğrulamalı. Başlangıç onarımı mevcut doz ve enerji değerlerine dokunmadı. [AHA 2025 yetişkin ileri yaşam desteği, bölüm 16](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support)
