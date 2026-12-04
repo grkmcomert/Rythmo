@@ -100,11 +100,11 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'sinPause': RhythmDeep(
     how: [
-      'SA nod bir süre uyarı üretmez. Bu yüzden şeritte ne P ne QRS olan düz bir boşluk kalır.',
+      'Sinüs düğümü bir süre uyarı üretmez. Bu yüzden şeritte ne P ne QRS olan düz bir boşluk kalır.',
       'Boşluk, normal P-P aralığının tam katı değildir; tam kat olsaydı sinüs bloğu denirdi.',
-      'Boşlukta alttaki bir odak (örneğin AV nod) devreye girerse P’siz bir kaçış atımı görülür.',
+      'Boşlukta alttaki bir odak (örneğin AV düğümü) devreye girerse P’siz bir kaçış atımı görülür.',
     ],
-    remember: 'Ritimde bir boşluk: o boşlukta ne P var ne QRS.',
+    remember: 'Şeritteki duraklamada ne P dalgası ne de QRS görünür.',
     causes: [
       'Hastalıklı sinüs sendromu, özellikle yaşlılarda.',
       'Aşırı vagal tonus: uyku, kusma, öksürük, sporcu.',

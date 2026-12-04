@@ -405,7 +405,7 @@ final List<Rhythm> trRhythms = [
     pr: 'Normal',
     qrs: 'Dar',
     window: 8,
-    summary: 'SA nod bir süre uyarı üretmez: normal sinüs atımları arasında P ve QRS’siz düz bir duraklama olur. Duraklama normal P-P aralığının tam katı değildir.',
+    summary: 'Sinüs düğümü bir süre uyarı üretmez: normal sinüs atımları arasında P ve QRS’siz düz bir duraklama olur. Duraklama normal P-P aralığının tam katı değildir.',
     clue: 'Normal sinüs ritmi, ortada ani ve uzun bir düz çizgi: duraklamada ne P ne QRS var, sonra ritim yeniden başlıyor.',
     tips: [
       'Duraklama sırasında P dalgası da yok, QRS de.',
