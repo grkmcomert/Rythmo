@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-curl.exe -fsS --max-time 2 http://127.0.0.1:8765/ | findstr /C:"<title>Rythmo</title>" >nul 2>&1
+curl.exe -fsS --max-time 2 http://127.0.0.1:8765/ | findstr /C:"<title>Rhythmo</title>" >nul 2>&1
 if not errorlevel 1 (
   start "" http://127.0.0.1:8765/
   exit /b 0

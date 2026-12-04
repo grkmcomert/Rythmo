@@ -1,4 +1,4 @@
-# pt-PT glossary (Rythmo)
+# pt-PT glossary (Rhythmo)
 
 Register: informal "tu". European Portuguese spelling (auricular, defibrilhação, equipa, ecrã).
 

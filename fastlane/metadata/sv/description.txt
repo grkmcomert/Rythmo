@@ -16,9 +16,9 @@ KOMPLETTERA DIN RYTMATLAS
 
 Lägg till kort i samlingen när du slutför rytmlektioner. Utforska 23 kort med animerade exempelremsor vid 25 mm/s, tips och källor. Repetera med övningar som blandar olika rytmer.
 
-Rythmo passar nybörjare och alla som vill öva på rytmtolkning, till exempel studenter inom medicin, omvårdnad och akutsjukvård, ambulanspersonal och deltagare som förbereder sig för ACLS-utbildning.
+Rhythmo passar nybörjare och alla som vill öva på rytmtolkning, till exempel studenter inom medicin, omvårdnad och akutsjukvård, ambulanspersonal och deltagare som förbereder sig för ACLS-utbildning.
 
-Rythmo är avsett för utbildning. Följ aktuella riktlinjer, verksamhetens rutiner och ansvarig läkares instruktioner vid kliniska beslut.
+Rhythmo är avsett för utbildning. Följ aktuella riktlinjer, verksamhetens rutiner och ansvarig läkares instruktioner vid kliniska beslut.
 
 Integritetspolicy: https://grkmcomert.github.io/rythmo/privacy.html
 Användarvillkor (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

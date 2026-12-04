@@ -1,4 +1,4 @@
-# Rythmo Türkçe yazım ve terim sözlüğü
+# Rhythmo Türkçe yazım ve terim sözlüğü
 
 ## Yazım ve hitap
 

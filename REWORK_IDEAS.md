@@ -1,4 +1,4 @@
-# Rythmo öğrenme fikirleri
+# Rhythmo öğrenme fikirleri
 
 Kısa hata tekrarları ve beceriye odaklanan alıştırmalar Duolingo'dan, cevabı açmadan hatırlama Anki'den, vaka sonrası karar değerlendirmesi uçuş ve sağlık simülasyonlarından, kademeli ipucu ve günlük küçük alıştırma bulmaca tasarımından ilham alır. [Duolingo Practice](https://blog.duolingo.com/guide-to-duolingo-practice-hub/) · [Anki Manual](https://docs.ankiweb.net/manual/background) · [FAA FITS](https://www.faa.gov/sites/faa.gov/files/training_testing/training/fits/research/SBT_for_RM.pdf#page=24) · [Laerdal SimCapture](https://www.laerdal.com/services-and-programs/educational-services/getting-started-with-simcapture) · [Puzzmo](https://blog.puzzmo.com/posts/2024/09/02/more-puzzles-now-in-card-form/)
 

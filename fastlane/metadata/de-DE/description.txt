@@ -16,9 +16,9 @@ VERVOLLSTÄNDIGE DEINEN RHYTHMUSATLAS
 
 Nach abgeschlossenen Rhythmuslektionen kommen neue Karten hinzu. Entdecke 23 Karten mit animierten Beispielstreifen bei 25 mm/s, Tipps zur Unterscheidung und Quellen. Wiederhole das Gelernte in gemischten Übungen.
 
-Rythmo eignet sich für den EKG-Einstieg und zum Üben der Rhythmusinterpretation: für Medizin- und Pflegestudierende, Auszubildende und Fachkräfte im Rettungsdienst sowie alle, die sich auf ein ACLS-Training vorbereiten.
+Rhythmo eignet sich für den EKG-Einstieg und zum Üben der Rhythmusinterpretation: für Medizin- und Pflegestudierende, Auszubildende und Fachkräfte im Rettungsdienst sowie alle, die sich auf ein ACLS-Training vorbereiten.
 
-Rythmo dient der Ausbildung. Befolge bei klinischen Entscheidungen aktuelle Leitlinien, die Vorgaben deiner Einrichtung und die Anweisungen der zuständigen Ärztin oder des zuständigen Arztes.
+Rhythmo dient der Ausbildung. Befolge bei klinischen Entscheidungen aktuelle Leitlinien, die Vorgaben deiner Einrichtung und die Anweisungen der zuständigen Ärztin oder des zuständigen Arztes.
 
 Datenschutzerklärung: https://grkmcomert.github.io/rythmo/privacy.html
 Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -21,7 +21,7 @@ class AppLang {
   }
 }
 
-/// Rythmo’nun hedeflenen uygulama dilleri.
+/// Rhythmo’nun hedeflenen uygulama dilleri.
 /// Türkçe ve İngilizce kaynak dillerdir; diğerleri assets/i18n/<kod>.json dosyasından yüklenir.
 /// Kullanıcıya yalnızca incelemeden geçip yayınlananlar ([kLangs]) gösterilir.
 const kAllLangs = <AppLang>[

@@ -16,9 +16,9 @@ COMPLÈTE TON ATLAS DES RYTHMES
 
 Ajoute des cartes à ta collection à chaque leçon de rythme terminée. Découvre 23 cartes avec des tracés animés à 25 mm/s, des repères pour distinguer les rythmes et des références. Révise avec des exercices qui mélangent les rythmes.
 
-Rythmo s’adresse aux personnes qui découvrent l’ECG ou souhaitent s’exercer à interpréter les rythmes. Il convient aux étudiants en médecine, en soins infirmiers et en soins d’urgence, aux paramédics et aux techniciens ambulanciers et aux personnes qui préparent une formation ACLS.
+Rhythmo s’adresse aux personnes qui découvrent l’ECG ou souhaitent s’exercer à interpréter les rythmes. Il convient aux étudiants en médecine, en soins infirmiers et en soins d’urgence, aux paramédics et aux techniciens ambulanciers et aux personnes qui préparent une formation ACLS.
 
-Rythmo est destiné à la formation. Pour les décisions cliniques, suis les recommandations en vigueur, les protocoles de ton établissement et les consignes du médecin responsable.
+Rhythmo est destiné à la formation. Pour les décisions cliniques, suis les recommandations en vigueur, les protocoles de ton établissement et les consignes du médecin responsable.
 
 Politique de confidentialité: https://grkmcomert.github.io/rythmo/privacy.html
 Conditions d’utilisation (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

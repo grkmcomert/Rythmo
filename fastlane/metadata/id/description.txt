@@ -16,9 +16,9 @@ LENGKAPI ATLAS IRAMA
 
 Tambahkan kartu ke koleksimu setelah menyelesaikan pelajaran irama. Jelajahi 23 kartu yang berisi contoh strip animasi pada skala 25 mm/detik, petunjuk pembeda, dan referensi. Ulangi materi melalui latihan campuran.
 
-Rythmo dirancang untuk pemula EKG dan siapa pun yang ingin berlatih menafsirkan irama, termasuk mahasiswa kedokteran, keperawatan, dan kegawatdaruratan, paramedis, petugas medis darurat, serta peserta yang mempersiapkan pelatihan ACLS.
+Rhythmo dirancang untuk pemula EKG dan siapa pun yang ingin berlatih menafsirkan irama, termasuk mahasiswa kedokteran, keperawatan, dan kegawatdaruratan, paramedis, petugas medis darurat, serta peserta yang mempersiapkan pelatihan ACLS.
 
-Rythmo ditujukan untuk pembelajaran. Untuk keputusan klinis, ikuti pedoman terkini, protokol fasilitas kesehatan, dan arahan dokter yang bertanggung jawab.
+Rhythmo ditujukan untuk pembelajaran. Untuk keputusan klinis, ikuti pedoman terkini, protokol fasilitas kesehatan, dan arahan dokter yang bertanggung jawab.
 
 Kebijakan Privasi: https://grkmcomert.github.io/rythmo/privacy.html
 Ketentuan Penggunaan (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

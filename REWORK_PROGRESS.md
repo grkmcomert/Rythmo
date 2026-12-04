@@ -1,4 +1,4 @@
-# Rythmo yeniden çalışma durumu
+# Rhythmo yeniden çalışma durumu
 
 Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK_PROMPT_AUTONOMOUS.md`.
 

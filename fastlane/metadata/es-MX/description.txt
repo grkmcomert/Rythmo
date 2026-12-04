@@ -16,9 +16,9 @@ COMPLETA TU ATLAS DE RITMOS
 
 Añade cartas a tu colección a medida que termines las lecciones. Explora 23 cartas con trazos animadas a 25 mm/s, claves para distinguir los ritmos y referencias. Repasa con ejercicios que mezclan distintos ritmos.
 
-Rythmo está pensado para quienes empiezan con el ECG o quieren practicar la interpretación de ritmos. Es adecuado para estudiantes de medicina, enfermería y atención prehospitalaria, personal de urgencias y quienes se preparan para un curso de ACLS.
+Rhythmo está pensado para quienes empiezan con el ECG o quieren practicar la interpretación de ritmos. Es adecuado para estudiantes de medicina, enfermería y atención prehospitalaria, personal de urgencias y quienes se preparan para un curso de ACLS.
 
-Rythmo tiene fines educativos. Para las decisiones clínicas, sigue las guías vigentes, los protocolos de la institución y las indicaciones del médico responsable.
+Rhythmo tiene fines educativos. Para las decisiones clínicas, sigue las guías vigentes, los protocolos de la institución y las indicaciones del médico responsable.
 
 Política de privacidad: https://grkmcomert.github.io/rythmo/privacy.html
 Condiciones de uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

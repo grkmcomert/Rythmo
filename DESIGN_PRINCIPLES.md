@@ -1,4 +1,4 @@
-# Rythmo için mobil tasarım ilkeleri
+# Rhythmo için mobil tasarım ilkeleri
 
 İlkeler Hallmark 2.0.0'ın Floor ve ekran inceleme kurallarından Flutter'a uyarlanmıştır. Uygulamanın mevcut paleti, Pulsi, kalın yuvarlatılmış düğmeleri ve ana gezinmesi tasarımın temelidir.
 

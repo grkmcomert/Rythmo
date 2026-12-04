@@ -1,5 +1,5 @@
 @echo off
-REM Rythmo kurulum (Windows): android/ios klasorlerini uretir, ayarlarini yapar. lib ve pubspec.yaml'a dokunmaz.
+REM Rhythmo kurulum (Windows): android/ios klasorlerini uretir, ayarlarini yapar. lib ve pubspec.yaml'a dokunmaz.
 cd /d "%~dp0"
 set ORG=com.grkmcomert
 set BAK=%TEMP%\rythmo_bak

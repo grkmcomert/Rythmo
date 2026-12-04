@@ -1,4 +1,4 @@
-# Rythmo – Glossario italiano (it)
+# Rhythmo – Glossario italiano (it)
 
 Registro: "tu" informale, tono da gioco, incoraggiante. Decimali con virgola (0,04 s). "bpm" resta "bpm" (uso corrente in Italia, "battiti al minuto").
 Terminologia clinica secondo le traduzioni italiane delle linee guida ERC/IRC (Italian Resuscitation Council) e la didattica infermieristica/medica italiana.
@@ -80,4 +80,4 @@ Terminologia clinica secondo le traduzioni italiane delle linee guida ERC/IRC (I
 | Atlas / collection | Atlante / collezione |
 | practice | Allenamento |
 | 60-second round | round da 60 secondi / sfida 60 secondi |
-| Pro, XP, Pulsi, Rythmo | invariati |
+| Pro, XP, Pulsi, Rhythmo | invariati |

@@ -161,7 +161,7 @@ bool isUnlocked(Lesson l) {
   return false;
 }
 
-/// İlk [kFreeUnits] bölüm (Temeller + Sinüs Ritimleri) ücretsiz, geri kalanı Rythmo Pro.
+/// İlk [kFreeUnits] bölüm (Temeller + Sinüs Ritimleri) ücretsiz, geri kalanı Rhythmo Pro.
 const kFreeUnits = 2;
 
 /// Pro ipuçları (PRO etiketi, kilit, paywall metinleri) ücretsiz bölümler bitene kadar kullanıcıya gösterilmez.

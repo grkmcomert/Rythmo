@@ -1,6 +1,6 @@
-# Rythmo translation brief
+# Rhythmo translation brief
 
-Rythmo is a gamified app that teaches ECG (EKG) rhythm recognition the fun way, like a language-learning game:
+Rhythmo is a gamified app that teaches ECG (EKG) rhythm recognition the fun way, like a language-learning game:
 bite-sized lessons, live monitor strips, quizzes, XP, combos, surprise chests, daily quests, weekly leagues, a
 60-second challenge, streaks, badges and a heart-shaped mascot coach called **Pulsi**. Audience: nursing and medical
 students, paramedics/EMTs, anyone preparing for ACLS. The marketing message everywhere: **you learn by playing, and it is fun**.
@@ -23,13 +23,13 @@ Source language is English (`en`). Turkish (`tr`) is given as a second reference
 ## Format rules
 
 - Placeholders `{0}`, `{1}` … must all be kept (order may change to fit grammar). Never translate or renumber them.
-  Values are numbers or already-translated names (rhythm name, league name, the app name "Rythmo").
+  Values are numbers or already-translated names (rhythm name, league name, the app name "Rhythmo").
 - Plurals: if a string has a number placeholder and your language needs different forms, the value may be an object
   `{"one": "...", "few": "...", "many": "...", "other": "..."}` using CLDR integer categories for your language
   (only categories your language uses; `other` is required). The count is the first integer argument; add `"_n": 1`
   to use argument `{1}` instead. Use plain strings when one form works.
 - Keep `\n` line breaks exactly as in the source. Keep emoji.
-- Do not translate: Rythmo, Pulsi, Pro (the subscription name), XP, ECG lead "II", URLs, "×2" style multipliers.
+- Do not translate: Rhythmo, Pulsi, Pro (the subscription name), XP, ECG lead "II", URLs, "×2" style multipliers.
 - ALL-CAPS strings are button labels: keep them in capitals in scripts that have letter case; keep them short.
 - Match length roughly: buttons, chips, tab labels and titles must stay short (at most ~130% of the English length).
 - Tone: friendly, encouraging, playful, addressing the learner directly as a game would (use the informal "you" where
@@ -81,7 +81,7 @@ For each store locale assigned to you, write `store/<storeLocale>.json` from `i1
 `tr.json` shows how the author localizes rather than translates). This is **localization for search**, not literal
 translation:
 
-- `name` at most 30 chars: `Rythmo: <how people in this market would search "ECG rhythm game">`.
+- `name` at most 30 chars: `Rhythmo: <how people in this market would search "ECG rhythm game">`.
 - `subtitle` at most 30 chars: the playful promise (learn ECG by playing).
 - `keywords` at most 100 chars, comma-separated, **no space after commas**, no duplicates, do not repeat words already
   in name/subtitle, no competitor brand names. Use the terms real users in this market type into the App Store

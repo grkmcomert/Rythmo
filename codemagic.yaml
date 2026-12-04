@@ -1,11 +1,11 @@
-# Rythmo iOS: Codemagic'te imzalı IPA üretir ve TestFlight'a yükler; ayrıca App Store mağaza
+# Rhythmo iOS: Codemagic'te imzalı IPA üretir ve TestFlight'a yükler; ayrıca App Store mağaza
 # sayfasını (21 dilde metinler + ekran görüntüleri) günceller. İncelemeye göndermez.
 # İmzalama: Apple'daki dağıtım sertifikası sınırı dolu, yeni sertifika açılamıyor. Bu yüzden Codemagic
 # ekibinde kayıtlı dağıtım sertifikası kullanılır: ios_signing onu (Yol Ver profiliyle birlikte) anahtarlığa
-# kurar, tool/asc/make_profile.py aynı sertifikayla Rythmo App Store profilini bulur ya da oluşturur.
+# kurar, tool/asc/make_profile.py aynı sertifikayla Rhythmo App Store profilini bulur ya da oluşturur.
 workflows:
   rythmo-ios:
-    name: Rythmo - iOS TestFlight
+    name: Rhythmo - iOS TestFlight
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
@@ -53,7 +53,7 @@ workflows:
         submit_to_app_store: false
 
   rythmo-ios-review:
-    name: Rythmo - iOS TestFlight + İncelemeye gönder
+    name: Rhythmo - iOS TestFlight + İncelemeye gönder
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
@@ -111,7 +111,7 @@ workflows:
         cancel_previous_submissions: true
 
   rythmo-store-listing:
-    name: Rythmo - App Store mağaza sayfası
+    name: Rhythmo - App Store mağaza sayfası
     instance_type: mac_mini_m2
     max_build_duration: 30
     integrations:

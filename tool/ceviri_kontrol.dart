@@ -78,7 +78,7 @@ void main(List<String> args) {
           }
         }
         final s0 = forms.first;
-        if (en.length > 14 && RegExp(r'[A-Za-z]{4}').hasMatch(en) && s0.trim().toLowerCase() == en.trim().toLowerCase() && !en.contains('Rythmo')) {
+        if (en.length > 14 && RegExp(r'[A-Za-z]{4}').hasMatch(en) && s0.trim().toLowerCase() == en.trim().toLowerCase() && !en.contains('Rhythmo')) {
           reasons.add('çevrilmemiş olabilir');
         }
         final ratio = s0.length / en.length;

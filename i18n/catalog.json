@@ -1449,9 +1449,9 @@
     "part": "ui"
   },
   {
-    "k": "d26d78eb",
-    "en": "Rythmo is for education only. In real patients, decisions and treatment follow current ACLS and national guidelines and the responsible physician.",
-    "tr": "Rythmo eğitim amaçlıdır. Gerçek hastada karar ve uygulama için güncel ACLS ve ulusal kılavuzlar ile yetkili hekim talimatı esastır.",
+    "k": "9c67953d",
+    "en": "Rhythmo is for education only. In real patients, decisions and treatment follow current ACLS and national guidelines and the responsible physician.",
+    "tr": "Rhythmo eğitim amaçlıdır. Gerçek hastada karar ve uygulama için güncel ACLS ve ulusal kılavuzlar ile yetkili hekim talimatı esastır.",
     "ctx": "rhythms.dart:99",
     "part": "rhythms"
   },

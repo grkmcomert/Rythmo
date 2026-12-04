@@ -1,4 +1,4 @@
-RYTHMO: ChatGPT İLE ÇEVİRİ REHBERİ
+Rhythmo: ChatGPT İLE ÇEVİRİ REHBERİ
 
 Bir dil = 12 mesaj kadar iş (10 metin parçası + mağaza metni, İspanyolca ve Fransızca'da 2 mağaza metni).
 Sonra aynı dil için bir de KONTROL turu (10 mesaj). Hepsi kopyala-yapıştır, gerisini araç yapar.

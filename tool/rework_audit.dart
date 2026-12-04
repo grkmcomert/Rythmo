@@ -4,7 +4,7 @@ import 'dart:io';
 import 'abbr_audit.dart';
 
 const _unchangedWords = {
-  'Rythmo',
+  'Rhythmo',
   'Pulsi',
   'Pro',
   'XP',

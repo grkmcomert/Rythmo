@@ -79,7 +79,13 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Transform.scale(scale: pop, child: const Pulsi(size: 230, mood: PulsiMood.cheer)),
                 const SizedBox(height: 18),
-                Opacity(opacity: fade, child: Text(Cfg.appName, style: ts(54, 900, Colors.white, 1, 1))),
+                Opacity(
+                  opacity: fade,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(Cfg.appName, style: ts(54, 900, Colors.white, 1, 1))),
+                  ),
+                ),
                 const SizedBox(height: 4),
                 Opacity(opacity: fade, child: Text(t('Kalbin dilini öğren', 'Learn the language of the heart'), style: ts(17, 800, const Color(0xE6FFFFFF)))),
                 const SizedBox(height: 30),
@@ -190,7 +196,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 const SizedBox(height: 14),
                 Pulsi(size: _step == 0 ? 250 : 190, mood: PulsiMood.cheer),
                 const SizedBox(height: 10),
-                Text(Cfg.appName, style: ts(40, 900, C.heart, 1, .5)),
+                FittedBox(fit: BoxFit.scaleDown, child: Text(Cfg.appName, style: ts(40, 900, C.heart, 1, .5))),
                 const SizedBox(height: 4),
                 Text(t('EKG ritimlerini oyun gibi öğren', 'Learn ECG rhythms like a game'), style: Txt.bodySoft),
                 const SizedBox(height: 22),

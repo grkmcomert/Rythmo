@@ -6,6 +6,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rythmo/config.dart';
 import 'package:rythmo/mascot.dart';
 
 const _size = 1024.0;
@@ -76,16 +77,24 @@ void _content(Canvas c, double s, double k) {
   PulsiPainter(mood: PulsiMood.cheer).paint(c, Size(m, m));
   c.restore();
 
-  // "Rythmo" yazısı: Duolingo tarzı kabarık, altta koyu gölge.
-  final fontSize = s * .215 * k;
-  TextPainter word(Color color) => TextPainter(
-        text: TextSpan(text: 'Rythmo', style: TextStyle(fontFamily: 'Nunito', fontSize: fontSize, fontWeight: FontWeight.w900, color: color, letterSpacing: -fontSize * .02, height: 1)),
+  final nominalSize = s * .215 * k;
+  TextPainter word(Color color, double fontSize) => TextPainter(
+        text: TextSpan(text: Cfg.appName, style: TextStyle(fontFamily: 'Nunito', fontSize: fontSize, fontWeight: FontWeight.w900, color: color, letterSpacing: -fontSize * .02, height: 1)),
         textDirection: TextDirection.ltr,
       )..layout();
-  final front = word(_heart);
+  final measurement = word(_heart, nominalSize);
+  final maxWidth = s * .82 * k;
+  final fontSize = measurement.width > maxWidth
+      ? nominalSize * maxWidth / measurement.width
+      : nominalSize;
+  measurement.dispose();
+  final front = word(_heart, fontSize);
+  final shadow = word(_heartDark, fontSize);
   final at = Offset(cx - front.width / 2, s * (.5 + .2 * k));
-  word(_heartDark).paint(c, at + Offset(0, fontSize * .07));
+  shadow.paint(c, at + Offset(0, fontSize * .07));
   front.paint(c, at);
+  shadow.dispose();
+  front.dispose();
 }
 
 Future<void> _write(String path, void Function(Canvas c, double s) draw) async {

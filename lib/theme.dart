@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'audio.dart';
 import 'l10n.dart';
 
-/// Rythmo renk paleti: sıcak krem zemin, kalp pembesi vurgu, monitör koyusu.
+/// Rhythmo renk paleti: sıcak krem zemin, kalp pembesi vurgu, monitör koyusu.
 class C {
   C._();
   static const bg = Color(0xFFFFF8F4);

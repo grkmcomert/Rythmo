@@ -16,9 +16,9 @@
 
 完成心律課程後，把卡片收進你的收藏。圖鑑的 23 張卡片包含以 25 mm/s 播放的動態範例條圖、分辨心律的技巧和參考資料。用綜合練習複習學過的內容。
 
-Rythmo 專為心電圖初學者，以及想練習心律判讀的人設計，適合醫學系、護理系與緊急醫療救護相關科系學生、救護技術員（EMT），以及準備 ACLS 訓練的學員。
+Rhythmo 專為心電圖初學者，以及想練習心律判讀的人設計，適合醫學系、護理系與緊急醫療救護相關科系學生、救護技術員（EMT），以及準備 ACLS 訓練的學員。
 
-Rythmo 僅供教育用途。臨床決策請遵循最新指引、所屬機構的作業規範，以及負責醫師的指示。
+Rhythmo 僅供教育用途。臨床決策請遵循最新指引、所屬機構的作業規範，以及負責醫師的指示。
 
 隱私權政策：https://grkmcomert.github.io/rythmo/privacy.html
 使用條款（EULA）：https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

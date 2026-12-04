@@ -98,7 +98,7 @@ def main():
                         threading.Thread(target=server.serve_forever, daemon=True).start()
                         if args.open:
                             webbrowser.open(f"http://127.0.0.1:{args.port}")
-                    print(f"Rythmo http://127.0.0.1:{args.port} (build {server.version})", flush=True)
+                    print(f"Rhythmo http://127.0.0.1:{args.port} (build {server.version})", flush=True)
             time.sleep(1)
     except KeyboardInterrupt:
         pass

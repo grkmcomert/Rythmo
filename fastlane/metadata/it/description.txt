@@ -16,9 +16,9 @@ COMPLETA IL TUO ATLANTE DEI RITMI
 
 Aggiungi nuove schede alla collezione quando completi le lezioni. Esplora 23 schede con tracciati animati a 25 mm/s, indizi per distinguere i ritmi e riferimenti. Ripassa con esercizi misti.
 
-Rythmo è pensato per chi si avvicina all’ECG e per chi vuole esercitarsi a interpretare i ritmi. È adatto a studenti di medicina, infermieristica e soccorso sanitario, a soccorritori e a chi si prepara a un corso ACLS.
+Rhythmo è pensato per chi si avvicina all’ECG e per chi vuole esercitarsi a interpretare i ritmi. È adatto a studenti di medicina, infermieristica e soccorso sanitario, a soccorritori e a chi si prepara a un corso ACLS.
 
-Rythmo ha finalità didattiche. Per le decisioni cliniche segui le linee guida aggiornate, i protocolli della struttura e le istruzioni del medico responsabile.
+Rhythmo ha finalità didattiche. Per le decisioni cliniche segui le linee guida aggiornate, i protocolli della struttura e le istruzioni del medico responsabile.
 
 Informativa sulla privacy: https://grkmcomert.github.io/rythmo/privacy.html
 Condizioni d’uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

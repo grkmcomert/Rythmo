@@ -340,7 +340,7 @@ List<List<Map<String, dynamic>>> chunk(List<Map<String, dynamic>> all, int maxCh
 }
 
 String sysTranslate(L l, Map<String, dynamic> glossary) => '''
-You are a professional medical and game localizer, native-level in ${l.name} (code "${l.code}"), translating the Rythmo app (an ECG learning game) from English.
+You are a professional medical and game localizer, native-level in ${l.name} (code "${l.code}"), translating the Rhythmo app (an ECG learning game) from English.
 Follow these project rules EXACTLY (they matter more than your own preferences, medical accuracy comes first):
 
 $rules
@@ -469,7 +469,7 @@ Future<void> translateStore(L l, String loc, Map<String, dynamic> glossary, {req
   }
   final en = File('$root/i18n/store/en-US.json').readAsStringSync();
   final guide = rules.contains('## App Store text (ASO)') ? rules.substring(rules.indexOf('## App Store text (ASO)')) : '';
-  final sys = 'You are a native ${l.name} App Store localizer (ASO specialist) for the Rythmo app. This is localization for the "$loc" market and for search, not literal translation.\n$guide\nGlossary (use these terms): ${jsonEncode(glossary)}\nReturn ONLY a JSON object with exactly the same fields as the English example.';
+  final sys = 'You are a native ${l.name} App Store localizer (ASO specialist) for the Rhythmo app. This is localization for the "$loc" market and for search, not literal translation.\n$guide\nGlossary (use these terms): ${jsonEncode(glossary)}\nReturn ONLY a JSON object with exactly the same fields as the English example.';
   var feedback = '';
   for (var round = 0; round < 5; round++) {
     final user = 'Localize this App Store listing for "$loc":\n$en$feedback';
@@ -493,7 +493,7 @@ Future<void> translateStore(L l, String loc, Map<String, dynamic> glossary, {req
 // ───────────── İnceleme ─────────────
 
 String sysReview(L l) => '''
-You are an independent senior reviewer: a clinician-educator (ACLS instructor, emergency medicine) who is a native ${l.name} speaker and an experienced app localizer. You review a translation of the Rythmo ECG learning game. Assume some entries contain errors.
+You are an independent senior reviewer: a clinician-educator (ACLS instructor, emergency medicine) who is a native ${l.name} speaker and an experienced app localizer. You review a translation of the Rhythmo ECG learning game. Assume some entries contain errors.
 Project rules (follow them):
 
 $rules
@@ -548,8 +548,8 @@ Future<void> reviewStore(L l) async {
   for (final f in dir.listSync().whereType<File>().where((f) => f.path.endsWith('.json'))) {
     final loc = f.uri.pathSegments.last.replaceAll('.json', '');
     final cur = f.readAsStringSync();
-    final sys = 'You are a native ${l.name} App Store ASO specialist and marketing copywriter reviewing the "$loc" listing of Rythmo (an ECG learning game). Fix errors, unnatural phrasing and weak keywords. '
-        'Localize the name as Rythmo followed by a natural equivalent of "Learn ECG by Playing". Keep all limits: name<=30 characters, subtitle<=30, keywords<=100 UTF-8 bytes including commas with no space after commas and no duplicates, promotional_text<=170, captions: 5 pairs [title<=32, subtitle<=48], both URLs unchanged. The tone must stress learning by playing and fun. '
+    final sys = 'You are a native ${l.name} App Store ASO specialist and marketing copywriter reviewing the "$loc" listing of Rhythmo (an ECG learning game). Fix errors, unnatural phrasing and weak keywords. '
+        'Localize the name as Rhythmo followed by a natural equivalent of "Learn ECG by Playing". Keep all limits: name<=30 characters, subtitle<=30, keywords<=100 UTF-8 bytes including commas with no space after commas and no duplicates, promotional_text<=170, captions: 5 pairs [title<=32, subtitle<=48], both URLs unchanged. The tone must stress learning by playing and fun. '
         'Return ONLY the complete corrected JSON object with the same fields.';
     try {
       final m = parseJson(await reviewer.generate(sys, 'English source:\n$en\n\nCurrent $loc listing:\n$cur'));

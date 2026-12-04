@@ -135,8 +135,8 @@ void main(List<String> args) {
   for (final code in langs) {
     final d = Directory('$ios/$code.lproj')..createSync(recursive: true);
     File('${d.path}/InfoPlist.strings').writeAsStringSync(
-      '/* Rythmo: tool/i18n_apply.dart tarafından üretilir. Elle düzenleme. */\n'
-      '"CFBundleDisplayName" = "Rythmo";\n'
+      '/* Rhythmo: tool/i18n_apply.dart tarafından üretilir. Elle düzenleme. */\n'
+      '"CFBundleDisplayName" = "Rhythmo";\n'
       '"NSUserTrackingUsageDescription" = "${esc(att[code] ?? attEn)}";\n',
     );
   }

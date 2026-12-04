@@ -1,4 +1,4 @@
-# Glossaire FR (fr) — Rythmo
+# Glossaire FR (fr) — Rhythmo
 
 Registre : tutoiement partout (jeu d'apprentissage). Typographie française : espace insécable avant ! ? : ; % et à l'intérieur des « guillemets ». Séparateur décimal : virgule (0,20 s). Apostrophe typographique ’.
 Référence terminologique : recommandations ERC traduites (CFRC / SFMU), SFC, référentiels IFSI.
@@ -95,7 +95,7 @@ Référence terminologique : recommandations ERC traduites (CFRC / SFMU), SFC, r
 | round / 60-second round | manche / manche de 60 secondes |
 | record / score | record / score |
 | ad | pub |
-| Pro, XP, Rythmo, Pulsi | inchangés |
+| Pro, XP, Rhythmo, Pulsi | inchangés |
 
 ## App Store
 - fr-FR : « ECG », RCP, IDE / étudiant infirmier, ambulancier, AFGSU, ECOS.

@@ -1,4 +1,4 @@
-# Rythmo 繁體中文（台灣／香港）詞彙表 — zh-Hant
+# Rhythmo 繁體中文（台灣／香港）詞彙表 — zh-Hant
 
 Register: 以「你」稱呼學習者，語氣輕鬆、鼓勵，像遊戲。全形標點（，。！？：「」）。
 Numbers keep the decimal point (0.20 秒). Units: s → 秒, bpm → 次/分, mm/s 保留。
@@ -89,4 +89,4 @@ Drug names: 腎上腺素 and 硫酸鎂 in Chinese; Atropine, Adenosine, Amiodaro
 | collection | 收藏 |
 | practice | 練習 |
 | 60-second round | 60 秒挑戰 |
-| XP, Pro, Rythmo, Pulsi | not translated |
+| XP, Pro, Rhythmo, Pulsi | not translated |

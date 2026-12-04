@@ -1,4 +1,4 @@
-# Rythmo başlangıç envanteri
+# Rhythmo başlangıç envanteri
 
 Ölçüm dalı `rework/all-languages`, önceki turun onarımı `ecb553f`. Sayılar bu anı temsil eder. Kısaltma denetimi sözlük ve yer tutucu doğrulaması sağlar. Öneri sütunlarında verilen açılımlar cümlenin bağlamına ve çekimine göre düzenlenir.
 

@@ -1,4 +1,4 @@
-# Rythmo glossary: Brazilian Portuguese (pt-BR)
+# Rhythmo glossary: Brazilian Portuguese (pt-BR)
 
 Register: informal "você", imperative in the usual Brazilian form ("Toque", "Faça", "Termine").
 Numbers: decimal comma (0,04 s; 0,12-0,20 s). Ranges and units unchanged. `bpm` kept (standard in Brazilian clinical use).
@@ -81,4 +81,4 @@ Terminology follows AHA/SBC (Sociedade Brasileira de Cardiologia) Portuguese usa
 | card (atlas) | carta |
 | practice | prática / Praticar (tab) |
 | 60-second round | rodada de 60 segundos |
-| Pro, XP, Pulsi, Rythmo | unchanged |
+| Pro, XP, Pulsi, Rhythmo | unchanged |

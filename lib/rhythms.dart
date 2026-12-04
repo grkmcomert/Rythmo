@@ -250,8 +250,8 @@ Rhythm? rhythmById(String id) {
 }
 
 String get kClinicNote => t(
-    'Rythmo eğitim amaçlıdır. Gerçek hastada karar ve uygulama için güncel ACLS ve ulusal kılavuzlar ile yetkili hekim talimatı esastır.',
-    'Rythmo is for education only. In real patients, decisions and treatment follow current ACLS and national guidelines and the responsible physician.');
+    'Rhythmo eğitim amaçlıdır. Gerçek hastada karar ve uygulama için güncel ACLS ve ulusal kılavuzlar ile yetkili hekim talimatı esastır.',
+    'Rhythmo is for education only. In real patients, decisions and treatment follow current ACLS and national guidelines and the responsible physician.');
 
 final List<Rhythm> trRhythms = [
   // ───────────── SİNÜS ─────────────

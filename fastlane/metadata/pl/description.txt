@@ -16,9 +16,9 @@ UZUPEŁNIJ ATLAS RYTMÓW
 
 Po ukończonych lekcjach dodawaj karty do kolekcji. Zobacz 23 karty z animowanymi zapisami w skali 25 mm/s, wskazówkami i źródłami. Powtarzaj materiał w ćwiczeniach łączących różne rytmy.
 
-Rythmo jest dla osób uczących się podstaw EKG lub ćwiczących interpretację rytmów. Przyda się studentom medycyny, pielęgniarstwa i ratownictwa medycznego, ratownikom oraz osobom przygotowującym się do kursu ACLS.
+Rhythmo jest dla osób uczących się podstaw EKG lub ćwiczących interpretację rytmów. Przyda się studentom medycyny, pielęgniarstwa i ratownictwa medycznego, ratownikom oraz osobom przygotowującym się do kursu ACLS.
 
-Rythmo służy do nauki. Przy podejmowaniu decyzji klinicznych stosuj aktualne wytyczne, protokoły placówki i zalecenia odpowiedzialnego lekarza.
+Rhythmo służy do nauki. Przy podejmowaniu decyzji klinicznych stosuj aktualne wytyczne, protokoły placówki i zalecenia odpowiedzialnego lekarza.
 
 Polityka prywatności: https://grkmcomert.github.io/rythmo/privacy.html
 Warunki użytkowania (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

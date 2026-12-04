@@ -123,7 +123,7 @@ class _Outro extends StatelessWidget {
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
             const Pulsi(size: 250, mood: PulsiMood.cheer),
             const SizedBox(height: 18),
-            Text('Rythmo', style: ts(58, 900, Colors.white, 1, 1)),
+            Text('Rhythmo', style: ts(58, 900, Colors.white, 1, 1)),
             const SizedBox(height: 8),
             Text('EKG\'yi oynayarak öğren', style: ts(20, 800, const Color(0xF2FFFFFF))),
             const SizedBox(height: 26),
@@ -249,7 +249,7 @@ void main() {
 
     // ── 1. Açılış ──
     await mount(const SplashScreen());
-    await adv(2000, t: 'EKG\'yi oynayarak öğren', s: 'Rythmo');
+    await adv(2000, t: 'EKG\'yi oynayarak öğren', s: 'Rhythmo');
 
     // ── 2. Ders: gerçek şeritler, kombo ──
     final lesson = kAllLessons.firstWhere((l) => l.id == 'r_sinTachy');
@@ -318,7 +318,7 @@ void main() {
 
     // ── 6. Kapanış ──
     await mount(const _Outro());
-    await adv(2200, t: 'Rythmo', s: 'EKG\'yi oynayarak öğren', showPhone: false);
+    await adv(2200, t: 'Rhythmo', s: 'EKG\'yi oynayarak öğren', showPhone: false);
 
     // ── Yalnızca fotoğraflar ──
     phone = true;

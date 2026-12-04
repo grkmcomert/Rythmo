@@ -1,4 +1,4 @@
-# Rythmo yeniden çalışma raporu
+# Rhythmo yeniden çalışma raporu
 
 ## A · Başlangıç ve ölçüm
 
@@ -123,6 +123,10 @@ Kullanıcı geri bildirimi üzerine öğretim metnini kelime sayısına göre so
 | 2:1 AV Blok | 11 | 17 | 7 |
 | 3. Derece (Tam) AV Blok | 11 | 17 | 7 |
 | Pacemaker Ritmi | 11 | 17 | 7 |
+
+## Rhythmo adı
+
+Giriş animasyonu, karşılama ekranı, uygulama içi ad, Android ve iOS etiketleri, web başlığı ve ikonları ile Fastlane mağaza metinleri aynı yazımı kullanıyor. Başlığın 30 karakter sınırına uyması için Hollanda mağazası başlığı `Rhythmo: Leer spelend ECG` oldu. 23 Fastlane başlığı mağaza kaynak dosyasıyla karşılaştırıldı. Klinik bilgilendirme satırının 16 canlı dildeki çevirisi yeni kaynak anahtarına taşındı. 320 dp genişlikte ve 1,5 yazı ölçeğinde açılış, karşılama ve ana ekran doğrulandı.
 
 ## Klinik inceleme gerekenler
 

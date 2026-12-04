@@ -4,18 +4,18 @@ MALTEPE ÜNİVERSİTESİ SAYFASI İÇİN METİN
 
 1) ANA METİN
 
-Merhaba, ben Maltepe Üniversitesi öğrencisiyim. Kalp ritimlerini (EKG) kısa oyunlarla öğreten Rythmo adında bir mobil uygulama geliştirdim.
+Merhaba, ben Maltepe Üniversitesi öğrencisiyim. Kalp ritimlerini (EKG) kısa oyunlarla öğreten Rhythmo adında bir mobil uygulama geliştirdim.
 
 Uygulamada gerçek monitör şeritlerine bakarak ritim tanımayı kısa derslerle ve sorularla çalışıyorsunuz. Günlük görevler, haftalık sıralama ve 60 saniyede kaç ritim tanıyabildiğinizi deneyebileceğiniz bir mod da var. Temel konular ve sinüs ritimleri ücretsiz.
 
-Rythmo eğitim amaçlı hazırlandı. Sağlık alanında okuyan arkadaşlarımın EKG çalışırken işine yaramasını umuyorum.
+Rhythmo eğitim amaçlı hazırlandı. Sağlık alanında okuyan arkadaşlarımın EKG çalışırken işine yaramasını umuyorum.
 
-Uygulamayı App Store'da Rythmo adıyla bulabilirsiniz. Görüş ve önerilerinizi duymaktan memnuniyet duyarım.
+Uygulamayı App Store'da Rhythmo adıyla bulabilirsiniz. Görüş ve önerilerinizi duymaktan memnuniyet duyarım.
 
 
 2) KISA METİN
 
-Maltepe Üniversitesi öğrencisi olarak, kalp ritimlerini (EKG) kısa oyunlarla öğreten Rythmo adlı bir mobil uygulama geliştirdim. Gerçek monitör şeritleriyle çalışabilir, günlük görevlerle ilerleyebilirsiniz. App Store'da Rythmo adıyla bulabilirsiniz.
+Maltepe Üniversitesi öğrencisi olarak, kalp ritimlerini (EKG) kısa oyunlarla öğreten Rhythmo adlı bir mobil uygulama geliştirdim. Gerçek monitör şeritleriyle çalışabilir, günlük görevlerle ilerleyebilirsiniz. App Store'da Rhythmo adıyla bulabilirsiniz.
 
 
 NOTLAR

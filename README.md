@@ -1,4 +1,4 @@
-# Rythmo: EKG ritimlerini oyunla öğren
+# Rhythmo: EKG ritimlerini oyunla öğren
 
 Maskot **Pulsi**. Türkçe ve İngilizce (cihaz Türkçeyse Türkçe, değilse İngilizce; Profil > Dil'den değişir). Öğretici sayfalar, 23 ritim, canlı monitör şeritleri, quizler, sesler, müzik, XP/seri, haftalık ve tüm zamanlar sıralaması, rozetler, reklamlar ve Pro üyelik.
 
@@ -19,7 +19,7 @@ Sonra `flutter run`. Paket adı / bundle id: `com.grkmcomert.rythmo`. Android'de
 
 1. **Firebase konsolu**: Authentication > Sign-in method > **Anonymous** aç. Firestore Database oluştur, `firestore.rules` içeriğini Rules sekmesine yapıştırıp Publish et. Kurallar olmadan sıralama çalışmaz (varsayılan kurallar ya her şeyi açar ya her şeyi kapatır).
 2. **RevenueCat**: Entitlement tanımlayıcısı `ritmo_pro`. **Current** offering içinde `$rc_weekly` → `rythmo.weekly`, `$rc_monthly` → `rythmo.monthly`, `$rc_annual` → `rythmo.yearly` paketleri olmalı ve üç ürün de `ritmo_pro` entitlement'ına bağlanmalı. Fiyatlar ve ürün kimlikleri koda yazılmaz, SDK'dan gelir. Android için ayrı bir Google Play uygulaması ekleyip `goog_...` anahtarını `lib/config.dart` > `Cfg.rcGoogle` içine yaz. Boş kalırsa Android'de satın alma kapalıdır.
-3. **Mağaza ürünleri**: App Store Connect'te "Rythmo Pro" abonelik grubu ve üç ürün hazır (adlar ve açıklamalar TR/EN girildi). Kalan: her ürüne fiyat, inceleme ekran görüntüsü ve inceleme notu.
+3. **Mağaza ürünleri**: App Store Connect'te "Rhythmo Pro" abonelik grubu ve üç ürün hazır (adlar ve açıklamalar TR/EN girildi). Kalan: her ürüne fiyat, inceleme ekran görüntüsü ve inceleme notu.
 4. **Gizlilik politikası ve destek**: https://grkmcomert.github.io/rythmo/privacy.html ve https://grkmcomert.github.io/rythmo/ (kaynak: `grkmcomert.github.io` deposu, `rythmo/` klasörü). `Cfg.privacyUrl` ayarlı.
 5. **AdMob**: iOS ve Android uygulamalarını mağazaya yükledikten sonra AdMob'da mağaza listesine bağla. Avrupa için AdMob > Privacy & messaging bölümünden onay (GDPR) mesajını oluştur ve yayınla; yoksa AB'de reklam gelmez. iOS için aynı yerde izleme (ATT) mesajı da açabilirsin.
 6. **iOS**: Apple Developer'da App ID için In-App Purchase yeteneği açık olmalı. Xcode'da takımını seç.

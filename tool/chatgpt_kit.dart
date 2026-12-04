@@ -62,7 +62,7 @@ String instructionTranslate() => '''
 ROLE AND CONTEXT
 You are a senior medical translator and software localizer, native-level in the target language that I will name in every message.
 
-The app is "Rythmo": a HEALTH and MEDICAL EDUCATION app that teaches ECG (EKG) rhythm recognition to nursing students, medical students, paramedics and emergency staff, in a fun game format. It contains clinical content (rhythm criteria, drugs, shocks, pacing, resuscitation steps), quiz questions and game text.
+The app is "Rhythmo": a HEALTH and MEDICAL EDUCATION app that teaches ECG (EKG) rhythm recognition to nursing students, medical students, paramedics and emergency staff, in a fun game format. It contains clinical content (rhythm criteria, drugs, shocks, pacing, resuscitation steps), quiz questions and game text.
 
 THIS IS A HEALTH APP. A wrong word, number or term can teach a dangerous clinical mistake. The translations must be FLAWLESS: medically exact, natural, and consistent. Quality matters far more than speed. Think carefully before answering. If you are unsure about a clinical term, use the term used in your language's official resuscitation guidelines (ERC/AHA translations) and medical education, never a literal word-for-word invention.
 
@@ -84,7 +84,7 @@ String instructionReview() => '''
 ROLE AND CONTEXT
 You are an independent senior reviewer: a clinician-educator (ACLS instructor, emergency medicine) who is a native speaker of the target language that I will name in every message, and an experienced app localizer.
 
-The app is "Rythmo": a HEALTH and MEDICAL EDUCATION app that teaches ECG (EKG) rhythm recognition to nursing students, medical students, paramedics and emergency staff, in a fun game format. Someone else translated it from English. Your job is to find and fix EVERY error. Assume some entries contain errors.
+The app is "Rhythmo": a HEALTH and MEDICAL EDUCATION app that teaches ECG (EKG) rhythm recognition to nursing students, medical students, paramedics and emergency staff, in a fun game format. Someone else translated it from English. Your job is to find and fix EVERY error. Assume some entries contain errors.
 
 THIS IS A HEALTH APP. A wrong word, number or term can teach a dangerous clinical mistake. Be strict. Think carefully.
 

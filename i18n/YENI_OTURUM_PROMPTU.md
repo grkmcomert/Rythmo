@@ -1,12 +1,12 @@
-# Rythmo: yeni oturum devir promptu
+# Rhythmo: yeni oturum devir promptu
 
 Aşağıdaki metni yeni bir Claude Code oturumunun ilk mesajı olarak yapıştır. Çalışma klasörü olarak
-`C:\Users\gkmcn\OneDrive\Masaüstü\GitHub\Rythmo` seçili olsun.
+`C:\Users\gkmcn\OneDrive\Masaüstü\GitHub\Rhythmo` seçili olsun.
 
 ---
 
-Rythmo (EKG ritimlerini oyunla öğreten Flutter uygulaması, bundle id `com.grkmcomert.rythmo`) üzerinde kaldığımız yerden devam et.
-Proje: `C:\Users\gkmcn\OneDrive\Masaüstü\GitHub\Rythmo`. Flutter/Dart: `C:\Users\gkmcn\dev\flutter\bin` (`flutter`, `dart`).
+Rhythmo (EKG ritimlerini oyunla öğreten Flutter uygulaması, bundle id `com.grkmcomert.rythmo`) üzerinde kaldığımız yerden devam et.
+Proje: `C:\Users\gkmcn\OneDrive\Masaüstü\GitHub\Rhythmo`. Flutter/Dart: `C:\Users\gkmcn\dev\flutter\bin` (`flutter`, `dart`).
 Önce `README.md` ve `i18n/TRANSLATING.md` oku. Türkçe, sade ve kısa yaz. Çalışma sırasında bana soru sorma, ama harcamaya dikkat et (aşağıda).
 
 ## Çalışma kuralları (kullanıcının tercihleri)

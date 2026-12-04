@@ -733,7 +733,7 @@ class SourcesScreen extends StatelessWidget {
   }
 }
 
-/// "Sahada ne yapılır?" kutusu. Tedavi bilgisi Rythmo Pro içeriğidir.
+/// "Sahada ne yapılır?" kutusu. Tedavi bilgisi Rhythmo Pro içeriğidir.
 class FieldPanel extends StatelessWidget {
   const FieldPanel({super.key, required this.r});
   final Rhythm r;

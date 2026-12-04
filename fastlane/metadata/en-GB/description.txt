@@ -16,9 +16,9 @@ COMPLETE YOUR RHYTHM ATLAS
 
 Add cards to your collection as you finish rhythm lessons. Explore 23 Atlas cards with animated sample strips at 25 mm/s, tips for telling rhythms apart, and references. Review what you’ve learned with mixed practice sets.
 
-Rythmo is designed for ECG beginners and anyone who wants to practise rhythm interpretation. It’s suitable for medical, nursing, and emergency medical services students, paramedics, ambulance technicians, and learners preparing for advanced life support training.
+Rhythmo is designed for ECG beginners and anyone who wants to practise rhythm interpretation. It’s suitable for medical, nursing, and emergency medical services students, paramedics, ambulance technicians, and learners preparing for advanced life support training.
 
-Rythmo is for educational use. For clinical decisions, follow current guidelines, your institution’s protocols, and the instructions of the responsible physician.
+Rhythmo is for educational use. For clinical decisions, follow current guidelines, your institution’s protocols, and the instructions of the responsible physician.
 
 Privacy Policy: https://grkmcomert.github.io/rythmo/privacy.html
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

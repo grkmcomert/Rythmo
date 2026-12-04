@@ -7,7 +7,7 @@ import 'config.dart';
 import 'state.dart';
 
 /// AdMob: banner (alt çubuğun üstünde) ve ödüllü geçiş reklamı (kullanıcı onayıyla).
-/// Rythmo Pro üyelerine hiçbir reklam gösterilmez ve yüklenmez.
+/// Rhythmo Pro üyelerine hiçbir reklam gösterilmez ve yüklenmez.
 class Ads extends ChangeNotifier {
   Ads._();
   static final Ads i = Ads._();
