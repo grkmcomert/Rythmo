@@ -193,7 +193,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 
 ## C · Türkçe kaynaklar
 
-- [ ] `lib/badges.dart`
+- [x] `lib/badges.dart`
 - [ ] `lib/config.dart`
 - [ ] `lib/course.dart`
 - [ ] `lib/game.dart`
