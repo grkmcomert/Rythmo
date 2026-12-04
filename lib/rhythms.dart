@@ -1399,7 +1399,7 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: Mobitz 2. Wenckebach’ta PR düşen atıma kadar uzar. Mobitz 2’de PR sabittir ve QRS birden düşer.',
     field: FieldNote(
       'Genelde iyi huylu: belirti yoksa izle, belirti varsa atropin.',
-      ['Belirti ve MI bulgusu ara.', 'Belirtisizse izle.', 'Belirtili ya da kararsızsa bradikardi algoritması: atropin, gerekirse pacing.', 'Sık nedenler: inferior MI, beta bloker, yüksek vagal tonus.'],
+      ['Belirti ve miyokart enfarktüsü bulgusu ara.', 'Belirtisizse izle.', 'Belirtili ya da kararsızsa bradikardi algoritması: atropin, gerekirse pacing.', 'Sık nedenler: inferior miyokart enfarktüsü, beta bloker, yüksek vagal tonus.'],
       ['Mobitz 2 ile karıştırma: PR uzuyorsa Wenckebach, sabit kalıyorsa Mobitz 2.'],
     ),
     name: '2. Derece AV Blok Mobitz 1 (Wenckebach)',
@@ -1415,7 +1415,7 @@ final List<Rhythm> trRhythms = [
     tips: [
       'PR uzar, uzar, uzar, sonra QRS düşer.',
       'Gruplar halinde atım (grouped beating) görürsün.',
-      'AV nod düzeyinde blok, genelde iyi huylu.',
+      'AV düğümü düzeyinde blok, genelde iyi huylu.',
       'Ezber: “Uzar, uzar, uzar, düşer: Wenckebach.”',
     ],
     clinic: 'Genelde zararsız ve belirtisiz. Belirtiliyse atropin; pacing nadiren gerekir.',

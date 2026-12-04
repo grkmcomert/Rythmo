@@ -552,10 +552,10 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'mobitz1': RhythmDeep(
     how: [
-      'AV nod her atımda biraz daha geç iletir: PR her atımda uzar.',
+      'AV düğümü her atımda biraz daha geç iletir: PR her atımda uzar.',
       'Sonunda bir P iletilemez ve QRS düşer. Duraklamadan sonra PR yine kısa başlar, döngü yenilenir.',
     ],
-    remember: 'PR uzar, uzar, uzar, sonra bir QRS düşer: Wenckebach.',
+    remember: 'PR uzar, uzar, uzar. Sonra bir QRS düşer. Bu, Wenckebach örüntüsü.',
     causes: [
       'Yüksek vagal tonus, uyku, sporcular.',
       'İlaçlar: beta bloker, kalsiyum kanal blokeri, digoksin.',
@@ -563,7 +563,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Miyokardit, kalp ameliyatı sonrası.',
     ],
     patient: [
-      'Çoğu zaman belirtisizdir. Blok AV nod düzeyindedir ve genellikle iyi huyludur.',
+      'Çoğu zaman belirtisizdir. Blok AV düğümü düzeyindedir ve genellikle iyi huyludur.',
       'QRS dardır ve nadiren tam bloğa ilerler.',
       'Belirtili ya da yavaşsa bradikardi gibi yönetilir; nedeni düzelt.',
     ],
