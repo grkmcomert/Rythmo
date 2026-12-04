@@ -187,7 +187,7 @@ class ProfilePage extends StatelessWidget {
             Text(t('Her şey silinsin mi?', 'Delete everything?'), style: Txt.h3),
             const SizedBox(height: 8),
             Text(
-              t('XP, seri, tamamlanan dersler ve sıralamadaki kaydın silinir. Geri dönüş yok. Pro üyeliğin etkilenmez.', 'Your XP, streak, finished lessons and leaderboard entry are deleted. There is no undo. Your Pro membership is not affected.'),
+              t('XP’n, serin, tamamladığın dersler ve sıralama kaydın silinecek. Bu işlem geri alınamaz. Pro üyeliğin devam eder.', 'Your XP, streak, finished lessons and leaderboard entry are deleted. There is no undo. Your Pro membership is not affected.'),
               style: Txt.bodySoft,
               textAlign: TextAlign.center,
             ),
@@ -303,7 +303,7 @@ class _ProCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 pro
-                    ? t('Üyeliğin aktif. Tüm içerik açık, reklam yok.', 'Your membership is active. Everything is unlocked, no ads.')
+                    ? t('Pro üyeliğin açık. Tüm içeriğe reklamsız erişebilirsin.', 'Your membership is active. Everything is unlocked, no ads.')
                     : t('Saha notları, tüm bölümler, sınırsız kalp ve reklamsız deneyim.', 'Field notes, all units, unlimited hearts and no ads.'),
                 style: ts(13.5, 700, const Color(0xCCFFFFFF), 1.3),
               ),
