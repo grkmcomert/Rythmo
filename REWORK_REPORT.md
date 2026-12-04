@@ -21,6 +21,10 @@ Yeni kaynak anahtarı bulunan 61 metin, dil dosyasında yeni değer yoksa eski �
 
 Bu noktada normal Flutter paketi 71 testle yeşil. Ayrı tam ad denetiminde Dart kaynakları ve bağlam istisnaları geçiyor. Dil dosyası denetimi açık. Flutter analizinde 0 hata, 0 uyarı ve 34 kullanım ömrü bilgisi var.
 
+### Arapça tam adlar
+
+Arapça dil varlığı ve karşılık gelen çalışma metinlerinde 79 girdi gözden geçirildi. Ritim adları açıldı. Arapça denetimi 0 kısaltma, 0 eksik kayıt, İngilizceyle aynı kalan 2 kayıt ve katı denetime göre 5 yer tutucu farkı bildiriyor. Yayımlanan varlık, süregelen `i18n_validate.dart --final` kontrolünde 0 hata ve 0 uyarı veriyor. Eski çalışma dosyalarının bölüm anahtarları yeni katalogla F aşamasında eşitlenecek.
+
 ## Klinik inceleme gerekenler
 
 - Polimorfik ventriküler taşikardi ve Torsades de Pointes saha rehberindeki değişiklikleri klinik editör, özellikle devam eden atak ile kendiliğinden biten atak ayrımı ve Türkçe vaka seçenekleri için doğrulamalı. Başlangıç onarımı mevcut doz ve enerji değerlerine dokunmadı. [AHA 2025 yetişkin ileri yaşam desteği, bölüm 16](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support)
