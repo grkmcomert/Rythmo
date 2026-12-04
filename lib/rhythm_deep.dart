@@ -444,7 +444,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Uzamış QT zemininde, ventrikülde QRS’lerin tepeleri büyüyüp küçülerek bir eksen etrafında dönüyormuş gibi görünür.',
       'Genellikle kısa sürer ve kendiliğinden biter, ama sık tekrarlar ve ventriküler fibrilasyona dönebilir.',
     ],
-    remember: 'Uzun QT ve büyüyüp küçülen, dönen QRS’ler: magnezyum düşün.',
+    remember: 'QT uzun ve QRS’ler büyüyüp küçülerek dönüyor. Magnezyumu düşün.',
     causes: [
       'QT uzatan ilaçlar: bazı antiaritmikler, bazı antibiyotikler, antipsikotikler, ondansetron.',
       'Hipokalemi, hipomagnezemi, hipokalsemi.',
