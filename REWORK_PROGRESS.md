@@ -27,6 +27,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] Arapça varlıklarda ve yayımlanan çeviri kaynaklarında 79 metnin ritim adları açıldı. Arapça kısaltma sayacı sıfır.
 - [x] Almanca varlıklarda ve çeviri kaynaklarında 75 metnin ritim adları açıldı. Almancaya özgü kısaltmalar da denetime eklendi.
 - [x] İspanyolca varlıklarda ve çeviri kaynaklarında 88 metin güncellendi. İspanyolcaya özgü kısaltmalar da denetime eklendi.
+- [x] Fransızca varlıklarda ve çeviri kaynaklarında 75 metin güncellendi. Fransızcaya özgü kısaltmalar da denetime eklendi.
 - [ ] Üretimdeki 16 dilde yerel kısaltmaları yazıldığı cümleyle birlikte gözden geçir.
 - [ ] Dinamik başlıklar dışındaki cümle içi adları ve bildirimleri iki dilli sunum açısından denetle.
 

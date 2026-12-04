@@ -33,6 +33,10 @@ Almanca dil varlığı ve karşılık gelen çalışma metinlerinde 75 girdi gö
 
 İspanyolca dil varlığı ve karşılık gelen çalışma metinlerinde 88 girdi güncellendi. Yayımlanan varlıkta `i18n_validate.dart --final` 0 hata, birebir aynı kalan iki ad için 2 uyarı veriyor. Tam ritim adları için yerel kısaltmalar da denetim kapsamına eklendi.
 
+### Fransızca tam adlar
+
+Fransızca dil varlığı ve karşılık gelen çalışma metinlerinde 75 girdi güncellendi. Yerel kısaltmalar dahil tarama sıfır bulgu verdi. `flutter build web --release` önceki dil kontrol noktasında başarıyla tamamlandı.
+
 ## Klinik inceleme gerekenler
 
 - Polimorfik ventriküler taşikardi ve Torsades de Pointes saha rehberindeki değişiklikleri klinik editör, özellikle devam eden atak ile kendiliğinden biten atak ayrımı ve Türkçe vaka seçenekleri için doğrulamalı. Başlangıç onarımı mevcut doz ve enerji değerlerine dokunmadı. [AHA 2025 yetişkin ileri yaşam desteği, bölüm 16](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support)
