@@ -49,10 +49,35 @@ const rhythmAbbreviations = <String, (String, String)>{
   'PM': ('Pacemaker ritmi', 'Paced rhythm'),
 };
 
-final _abbreviation = RegExp(
-  '(?<![\\p{Script=Latin}\\p{N}_])(${rhythmAbbreviations.keys.join('|')})(?=s?(?![\\p{Script=Latin}\\p{N}_]))',
-  unicode: true,
-);
+const _localizedAliases = <String, Map<String, String>>{
+  'de': {
+    'SR': 'NSR',
+    'SVES': 'PAC',
+    'VES': 'PVC',
+    'VHF': 'AF',
+    'VHFL': 'AFL',
+    'KF': 'VF',
+    'ASY': 'ASYS',
+    'AVB I°': 'AVB-1',
+    'AVB III°': 'AVB-3',
+    'SM': 'PM',
+  },
+};
+
+final _abbreviationsByLocale = <String, RegExp>{};
+RegExp _abbreviationsFor(
+  String locale,
+) => _abbreviationsByLocale.putIfAbsent(locale, () {
+  final tokens = [
+    ...rhythmAbbreviations.keys,
+    ...?_localizedAliases[locale]?.keys,
+  ];
+  final alternatives = tokens.map(RegExp.escape).join('|');
+  return RegExp(
+    '(?<![\\p{Script=Latin}\\p{N}_])($alternatives)(?=s?(?![\\p{Script=Latin}\\p{N}_]))',
+    unicode: true,
+  );
+});
 final _node = RegExp(r'^[-\s]*(?:nod|düğüm)', caseSensitive: false);
 final _segmentAfter = RegExp(r'^[-\s]*segment', caseSensitive: false);
 final _segmentBefore = RegExp(
@@ -62,8 +87,11 @@ final _segmentBefore = RegExp(
 );
 final _clock = RegExp(r'\d(?:\s|\u00a0)*$');
 
-Iterable<RegExpMatch> rhythmAbbreviationMatches(String value) sync* {
-  for (final match in _abbreviation.allMatches(value)) {
+Iterable<RegExpMatch> rhythmAbbreviationMatches(
+  String value, {
+  String locale = '',
+}) sync* {
+  for (final match in _abbreviationsFor(locale).allMatches(value)) {
     final before = value.substring(0, match.start);
     final after = value.substring(match.end);
     final exempt = switch (match[0]) {
@@ -103,13 +131,17 @@ Iterable<AbbreviationHit> findRhythmAbbreviations({
   ]) {
     final source = file.readAsStringSync();
     final path = file.path.replaceAll('\\', '/');
+    final locale = path.endsWith('.json')
+        ? file.uri.pathSegments.last.split('.').first
+        : '';
     for (final (value, offset) in _StringScanner(
       source,
       isDart: path.endsWith('.dart'),
     ).scan()) {
-      for (final match in rhythmAbbreviationMatches(value)) {
+      for (final match in rhythmAbbreviationMatches(value, locale: locale)) {
         final token = match[0]!;
-        final (tr, en) = rhythmAbbreviations[token]!;
+        final canonical = _localizedAliases[locale]?[token] ?? token;
+        final (tr, en) = rhythmAbbreviations[canonical]!;
         final line =
             '\n'.allMatches(source.substring(0, offset + match.start)).length +
             1;

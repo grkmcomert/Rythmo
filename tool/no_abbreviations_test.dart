@@ -29,4 +29,12 @@ void main() {
     final matches = rhythmAbbreviationMatches('SA, ST, PM, AF’de, PEAについて');
     expect(matches.map((match) => match[0]), ['SA', 'ST', 'PM', 'AF', 'PEA']);
   });
+
+  test('Almanca klinik kısaltmalar ilgili dil kapsamına girer', () {
+    final matches = rhythmAbbreviationMatches(
+      'VES, VHF, KF und AVB III°',
+      locale: 'de',
+    );
+    expect(matches.map((match) => match[0]), ['VES', 'VHF', 'KF', 'AVB III°']);
+  });
 }
