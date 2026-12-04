@@ -163,6 +163,7 @@ const _localizedAliases = <String, Map<String, String>>{
     'Ⅰ°AVB': 'AVB-1',
     'Ⅲ°AVB': 'AVB-3',
   },
+  'sv': {'SVES': 'PAC', 'VES': 'PVC', 'FF': 'AF', 'FFL': 'AFL', 'ASY': 'ASYS'},
 };
 
 final _abbreviationsByLocale = <String, RegExp>{};
