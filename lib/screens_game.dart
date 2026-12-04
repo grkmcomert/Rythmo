@@ -248,7 +248,7 @@ class ChestCardState extends State<ChestCard> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(t('Sürpriz sandık!', 'Surprise chest!'), style: ts(18, 900, const Color(0xFF8A6100), 1.1)),
-              Text(t('İçinde ne var? Açmak için dokun.', 'What’s inside? Tap to open.'), style: ts(13.5, 800, const Color(0xFF8A6100), 1.25)),
+              Text(t('Ödülünü görmek için sandığa dokun.', 'What’s inside? Tap to open.'), style: ts(13.5, 800, const Color(0xFF8A6100), 1.25)),
             ]),
           ),
         ]),
@@ -793,7 +793,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
         Expanded(
           child: Bubble(
             child: Text(
-              t('60 saniyede tanıyabildiğin kadar ritmi tanı! Yanlış cevap 3 saniye götürür, kombo yap!', 'Name as many rhythms as you can in 60 seconds! A wrong answer costs 3 seconds, so build combos!'),
+              t('60 saniyede olabildiğince çok ritim tanı. Yanlış cevap 3 saniye götürür. Üst üste doğru cevaplarla kombo yap.', 'Name as many rhythms as you can in 60 seconds! A wrong answer costs 3 seconds, so build combos!'),
               style: ts(16, 800, C.ink, 1.3),
             ),
           ),
@@ -811,7 +811,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
         ]),
       ),
       const SizedBox(height: 12),
-      Text(t('{0} öğrendiğin ritimden sorular gelir. Ne kadar çok ders, o kadar zor tur!', 'Questions come from the {0} rhythms you have learned. More lessons, tougher rounds!', [_pool.length]), style: Txt.bodySoft),
+      Text(t('Sorular öğrendiğin {0} ritimden geliyor. Yeni ritimler öğrendikçe tur çeşitlenir.', 'Questions come from the {0} rhythms you have learned. More lessons, tougher rounds!', [_pool.length]), style: Txt.bodySoft),
       const SizedBox(height: 24),
       PuffButton(color: C.heart, shadow: C.heartDark, onTap: _start, child: Text(t('BAŞLA', 'START'))),
     ]);
@@ -867,7 +867,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
       const SizedBox(height: 4),
       Text(
         _record
-            ? t('Eski rekorun {0} idi. Şimdi çıta {1}!', 'Your old record was {0}. The bar is now {1}!', [_prevBest, _score])
+            ? t('Önceki rekorun {0}. Şimdi {1} puana ulaştın!', 'Your old record was {0}. The bar is now {1}!', [_prevBest, _score])
             : t('Rekorun {0}. {1} doğru daha ve yeni rekor senin!', 'Your record is {0}. {1} more and the record is yours!', [Progress.i.blitzBest, max(1, Progress.i.blitzBest - _score + 1)]),
         style: Txt.bodySoft,
         textAlign: TextAlign.center,
