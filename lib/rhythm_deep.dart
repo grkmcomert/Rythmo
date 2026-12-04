@@ -209,12 +209,12 @@ const Map<String, RhythmDeep> kDeep = {
   'flutter': RhythmDeep(
     how: [
       'Atriyumda büyük bir devre dakikada yaklaşık 300 kez döner. Her tur bir flutter dalgası çizer: testere dişi görünümü.',
-      'AV nod bu uyarıların her ikisinden, üçünden ya da dördünden yalnızca birini geçirir. Bu yüzden ventrikül hızı genelde 75-150/dk civarındadır.',
+      'AV düğümü bu uyarıların her ikisinden, üçünden ya da dördünden yalnızca birini geçirir. Bu yüzden ventrikül hızı genelde 75-150/dk civarındadır.',
     ],
-    remember: 'Testere dişi taban çizgisi ve sabit, yaklaşık 150 hız: flutter’dan şüphelen.',
+    remember: 'Testere dişi görünümü ve yaklaşık 150’de sabit bir hız görürsen atriyal flutterı düşün.',
     causes: [
       'Yapısal kalp hastalığı, kalp yetmezliği, kapak hastalığı.',
-      'KOAH, pulmoner emboli.',
+      'kronik obstrüktif akciğer hastalığı, pulmoner emboli.',
       'Hipertiroidi, kalp ameliyatı sonrası.',
       'Atriyal fibrilasyonla birlikte ya da dönüşümlü olarak görülebilir.',
     ],
