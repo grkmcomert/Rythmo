@@ -1,10 +1,10 @@
-EKG okumayı günde birkaç dakikalık oyunlarla öğren. Rythmo’da önce kısa bir dersle konuyu öğren, ardından hareketli EKG şeritleri ve sorularla pratik yap. Cevabını anında gör, XP kazan ve Pulsi ile bir sonraki derse geç.
+Rythmo ile EKG okumaya kısa derslerle başla. Hareketli ritim şeritlerini incele ve soruları çöz. Cevabını anında gör, XP kazan ve Pulsi ile bir sonraki derse geç.
 
 EKG’YE TEMELDEN BAŞLA
 
 - EKG kâğıdındaki kareleri okumayı, kalp hızını hesaplamayı ve P, QRS ile T’yi ayırt etmeyi öğren.
 - Ritim şeritlerini beş adımda incele. Kalp hızına, ritmin düzenine, P dalgasına, PR aralığına ve QRS genişliğine bak.
-- Normal sinüs ritminden başlayarak atriyal fibrilasyon, SVT, ventriküler taşikardi ve AV bloklar gibi ritimleri ve iletim bozukluklarını ayırt et.
+- Normal sinüs ritminden başlayarak atriyal fibrilasyon, supraventriküler taşikardi, ventriküler taşikardi ve AV bloklar gibi ritimleri ve iletim bozukluklarını ayırt et.
 
 HER GÜN BİR DERS, HER DERSTE BİR HEDEF
 
@@ -14,7 +14,7 @@ HER GÜN BİR DERS, HER DERSTE BİR HEDEF
 
 RİTİM ATLASI’NI TAMAMLA
 
-Ritim derslerini bitirdikçe koleksiyonuna yeni kartlar ekle. Atlas’taki 23 kartta 25 mm/sn ölçeğinde hareketli örnek şeritleri, ayırt etme ipuçlarını ve kaynakları incele. Karışık alıştırmalarda öğrendiğin ritimleri tekrar et.
+Ritim derslerini bitirdikçe koleksiyonuna yeni kartlar ekle. Türkçe Atlas’taki 34 ritmin 25 mm/sn ölçeğinde hareketli örnek şeritlerini, ayırt etme ipuçlarını ve kaynaklarını incele. Karışık alıştırmalarda öğrendiğin ritimleri tekrar et.
 
 Rythmo, EKG’ye yeni başlayanlar ve ritim yorumlama pratiği yapmak isteyenler için tasarlandı. Tıp, hemşirelik ve ilk ve acil yardım öğrencileri, paramedikler, acil tıp teknisyenleri ve ACLS eğitimine hazırlananlar için uygundur.
 

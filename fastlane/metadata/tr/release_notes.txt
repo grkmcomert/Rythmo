@@ -1,1 +1,1 @@
-Uygulama cihazının dilinde açılır, istediğin zaman Profil > Dil'den değiştirebilirsin. Ayrıca yeni oyun özellikleri: kombolar, sürpriz sandıklar, günlük görevler, haftalık ligler, 60 saniye meydan okuması ve Atlas koleksiyonu. Dersler artık daha hafif ve daha görsel: daha az hesap, daha çok şerit.
+Uygulama desteklenen cihaz dillerinden biriyle açılır. Dili Profil > Dil bölümünden değiştirebilirsin. Bu sürümde kombolar, sürpriz sandıklar, günlük görevler, haftalık ligler, 60 saniye turu ve Atlas koleksiyonu var. Derslerde daha az hesap, daha çok şerit var.

@@ -6,7 +6,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 
 - [x] A · Keşif, önceki tur onarımı ve ölçüm
 - [x] B · Tam ritim adları
-- [ ] C · Türkçe metin
+- [x] C · Türkçe metin
 - [ ] D · Ders akışı ve etkileşimler
 - [ ] E · Arayüz ve erişilebilirlik
 - [ ] F · İngilizce kaynak ve 16 varlık dili
@@ -194,17 +194,17 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 ## C · Türkçe kaynaklar
 
 - [x] `lib/badges.dart`
-- [ ] `lib/config.dart`
+- [x] `lib/config.dart`
 - [x] `lib/course.dart`
 - [x] `lib/game.dart`
-- [ ] `lib/lang_picker.dart`
-- [ ] `lib/main.dart`
-- [ ] `lib/mascot.dart`
+- [x] `lib/lang_picker.dart`
+- [x] `lib/main.dart`
+- [x] `lib/mascot.dart`
 - [x] `lib/names.dart`
 - [x] `lib/reminders.dart`
 - [x] `lib/rhythm_comparison.dart`
-- [ ] `lib/rhythm_deep.dart`
-- [ ] `lib/rhythms.dart`
+- [x] `lib/rhythm_deep.dart`
+- [x] `lib/rhythms.dart`
 - [x] `lib/screens_atlas.dart`
 - [x] `lib/screens_board.dart`
 - [x] `lib/screens_game.dart`
@@ -212,14 +212,14 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] `lib/screens_lesson.dart`
 - [x] `lib/screens_pro.dart`
 - [x] `lib/screens_profile.dart`
-- [ ] `lib/sources.dart`
-- [ ] `lib/state.dart`
+- [x] `lib/sources.dart`
+- [x] `lib/state.dart`
 - [x] `lib/store.dart`
-- [ ] `lib/strip.dart`
+- [x] `lib/strip.dart`
 - [x] `lib/teach.dart`
-- [ ] `lib/theme.dart`
-- [ ] `i18n/store/tr.json`
-- [ ] `fastlane/metadata/tr`
+- [x] `lib/theme.dart`
+- [x] `i18n/store/tr.json`
+- [x] `fastlane/metadata/tr`
 
 ## D · Öğrenme fikirleri
 

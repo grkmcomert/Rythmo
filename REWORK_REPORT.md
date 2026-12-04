@@ -73,10 +73,17 @@ Endonezce 88, Hollandaca 76 ve İsveççe 76 girdi güncellendi. Her dil ayrı c
 
 Lehçe 79 ve Rusça 92 girdi güncellendi. İki dilin kısaltma ve yer tutucu sayaçları sıfır. Eski yayımlanan katalog üzerinde her iki dil de `i18n_validate.dart --final` denetimini 0 hata ve 0 uyarıyla geçti. Bu işlemlerle `lib/` ve 16 dil varlığında kısaltma sayacı sıfıra ulaştı.
 
+## C · Türkçe kaynak metinler
+
+TDK yazımı ve ortak terimler `i18n/glossary_tr.md` içinde. 34 ritmin öğretim ve vaka metni ritim başına ayrı commit ile gözden geçirildi. Öğretimde, geri bildirimde, boş durumlarda, bildirimlerde ve Pro akışında kısa cümleler kullanıldı. Türkçe mağaza açıklaması ile ilgili görsel altyazısı, Türkçe Atlas'ın 34 ritmini ve örnek şeritlerin niteliğini yansıtıyor. Mağaza metinleri depoda kaldı.
+
+`hunspell` çalıştırılabilir dosyası ortamda yoktu. Türkçe kaynak taraması ve Flutter doğrulaması 77 geçen test, sıfır ritim kısaltması, 0 analiz hatası, 0 uyarı ve 34 kullanım ömrü bilgisi ile tamamlandı. Rastgele şık sırasına bağlı dar ekran testi, ekranda gerçekten dokunulabilen şıkkı seçecek şekilde onarıldı.
+
 ## Klinik inceleme gerekenler
 
 - Polimorfik ventriküler taşikardi ve Torsades de Pointes saha rehberindeki değişiklikleri klinik editör, özellikle devam eden atak ile kendiliğinden biten atak ayrımı ve Türkçe vaka seçenekleri için doğrulamalı. Başlangıç onarımı mevcut doz ve enerji değerlerine dokunmadı. [AHA 2025 yetişkin ileri yaşam desteği, bölüm 16](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support)
 - Türkçe derin içerik, önceki saha notları ve şok enerjisi satırlarının kaynaklarla kapsamlı karşılaştırması son klinik inceleme listesinde açık.
+- Normal sinüs ritmini diğer tüm ritimlerin çıkış noktası gibi gösteren hafıza cümlesi, sinüs duraklaması ile sinüs durmasının birlikte adlandırılması ve daha eski kardiyoversiyon enerji aralıkları için klinik editör kararı gerekli. Türkçe üslup turunda bu iddialar korundu.
 
 ## Anadil incelemesi gerekenler
 

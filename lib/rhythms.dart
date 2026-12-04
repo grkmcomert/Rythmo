@@ -41,15 +41,15 @@ const Map<String, ShockGuide> kShockGuides = {
     'Cihaz: SYNC KAPALI. Şok tuşuna basınca şok hemen çıkar.',
     'Neden senkron değil: ventriküler fibrilasyonda düzenli QRS yoktur, cihazın bağlanacağı R dalgası bulunamaz.',
     'Enerji: bifazik cihazda üreticinin önerdiği enerji (genelde 120-200 J).',
-    'Şoktan hemen sonra nabıza bakmadan 2 dk CPR.',
+    'Şoktan hemen sonra nabza bakmadan 2 dk CPR yap.',
   ]),
   'cardio': ShockGuide('Nabız var ama hasta kararsız = senkronize kardiyoversiyon, SYNC açık.', [
     'Ne zaman: nabız var, ritim hızlı ve hasta kararsız (hipotansiyon, bilinç bozukluğu, göğüs ağrısı, şok bulguları, akut kalp yetmezliği). Kararlı hastaya şok yok.',
-    'Cihaz: SYNC AÇIK. Monitörde her R dalgasının üstünde bir işaret görmelisin.',
+    'SYNC’i aç. Monitörde her R dalgasının üstünde bir işaret görmelisin.',
     'Tuşu basılı tut: cihaz şoku bir sonraki R dalgasında verir, bu yüzden şok anında çıkmaz. Elini hemen çekme.',
     'Neden senkron: şok T dalgasına denk gelirse ventriküler fibrilasyon tetikleyebilir.',
     'Hasta bilinçliyse sedasyon ve analjezi (hekim talimatıyla).',
-    'Her şoktan sonra SYNC’in hâlâ açık olduğunu kontrol et, bazı cihazlarda kendiliğinden kapanır.',
+    'Her şoktan sonra SYNC’i kontrol et. Bazı cihazlarda kendiliğinden kapanır.',
     'Başlangıç enerjisi (bifazik, kılavuz): dar düzenli ritim ve flutter 50-100 J, atriyal fibrilasyon 120-200 J, nabızlı monomorfik ventriküler taşikardi 100 J. Kendi protokolüne bak.',
   ]),
   'both': ShockGuide('Önce nabız: yok = asenkron şok (SYNC kapalı). Var ve kararsız = senkronize (SYNC açık).', [
