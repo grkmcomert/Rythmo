@@ -1199,7 +1199,7 @@ final List<Rhythm> trRhythms = [
         'Defibrilatörü aç, pedleri tak ve ritmi analiz ettir. Ventriküler fibrilasyon ya da nabızsız ventriküler taşikardi ise defibrilasyona hazırlan.',
         'SYNC’in kapalı olduğunu doğrula ve şarj et. Şarj olurken CPR sürsün.',
         '“Herkes geri çekilsin”: kimse hastaya ya da sedyeye dokunmasın, oksijeni uzaklaştır, sonra şoku ver (bifazik cihazda üreticinin önerdiği enerji, genelde 120-200 J).',
-        'Şoktan hemen sonra nabıza bakmadan 2 dk CPR. Sonra ritim kontrolü.',
+        'Şoktan hemen sonra nabza bakmadan 2 dk CPR. Sonra ritim kontrolü.',
         'IV/IO yol aç. İkinci şoktan sonra adrenalin 1 mg, 3-5 dk’da bir. Ventriküler fibrilasyon sürerse amiodaron 300 mg (ya da lidokain). H’leri ve T’leri ara.',
       ],
       [

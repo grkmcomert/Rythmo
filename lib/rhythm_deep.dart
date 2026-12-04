@@ -465,7 +465,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Ventriküller düzenli kasılmak yerine titrer: yüzlerce kaotik elektriksel dalga aynı anda dolaşır.',
       'Kalp kan pompalayamaz, nabız ve tansiyon yoktur. Şeritte düzenli QRS yoktur, kaotik bir dalgalanma vardır.',
     ],
-    remember: 'Kaotik titreşim, nabız yok: şok ve CPR.',
+    remember: 'Şerit kaotik biçimde titreşiyor ve nabız yok. Şok ve CPR gerekir.',
     causes: [
       'Akut miyokard infarktüsü ve iskemi (en sık neden).',
       'Kardiyomiyopati, kalp yetmezliği, kalıtsal kanal hastalıkları.',
