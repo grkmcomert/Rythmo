@@ -64,7 +64,7 @@ class AtlasPage extends StatelessWidget {
     final children = <Widget>[
       Text(t('Ritim Atlası', 'Rhythm Atlas'), style: Txt.h1),
       const SizedBox(height: 4),
-      Text(t('Her ritmin canlı şeridi ve kısa özeti burada. Takıldığında bak, ezberleme.', 'Every rhythm with its live strip and a short summary. Look things up here instead of memorizing.'), style: Txt.bodySoft),
+      Text(t('Takıldığında ritmin hareketli şeridine ve kısa özetine göz at.', 'Every rhythm with its live strip and a short summary. Look things up here instead of memorizing.'), style: Txt.bodySoft),
       const SizedBox(height: 12),
       _CollectionBar(have: have, total: total),
       const SizedBox(height: 12),
@@ -563,7 +563,7 @@ class _SourcesPanelState extends State<SourcesPanel> {
               ? const SizedBox(width: double.infinity)
               : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   const SizedBox(height: 4),
-                  Text(t('Bu bilgiler aşağıdaki kılavuzlara dayanır. Açmak için dokun.', 'This information is based on the guidelines below. Tap to open.'), style: Txt.small),
+                  Text(t('Kılavuzu açmak için adına dokun.', 'This information is based on the guidelines below. Tap to open.'), style: Txt.small),
                   const SizedBox(height: 8),
                   for (var i = 0; i < sources.length; i++) _SourceRow(s: sources[i], last: i == sources.length - 1),
                 ]),
@@ -658,7 +658,7 @@ class VerifyPanel extends StatelessWidget {
       icon: Icons.verified_rounded,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(
-          t('Kartın her bölümü aşağıdaki kılavuzlara dayanır. Etikete dokun, kılavuz yayıncısının sayfasında açılsın.',
+          t('Her bölümün dayandığı kılavuzu burada bulabilirsin. Yayıncı sayfasını açmak için kılavuza dokun.',
               'Each part of this card is based on the guidelines below. Tap a label to open the guideline on the publisher’s page.'),
           style: Txt.small,
         ),
@@ -761,7 +761,7 @@ class FieldPanel extends StatelessWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      t('Bu ritimde sahada nasıl yaklaşılacağı (ilaç, şok, pacing) ve vaka soruları {0} Pro ile açılır.',
+                      t('Saha notlarını (ilaç, şok ve kalp uyarımı) ve vaka sorularını {0} Pro ile aç.',
                           'How to manage this rhythm in the field (drugs, shocks, pacing) and the case questions unlock with {0} Pro.', [Cfg.appName]),
                       style: ts(14.5, 800, C.heartDark, 1.35),
                     ),
@@ -879,7 +879,7 @@ class RhythmIntro extends StatelessWidget {
       Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
         const Pulsi(size: 84, mood: PulsiMood.cheer),
         const SizedBox(width: 4),
-        Expanded(child: Bubble(child: Text(t('Yeni ritim zamanı! Her şeyi iyi oku, sonra seni sınayacağım.', 'New rhythm time! Read everything carefully, then I’ll quiz you.'), style: ts(15.5, 800, C.ink, 1.3)))),
+        Expanded(child: Bubble(child: Text(t('Yeni bir ritme geçiyoruz. Önce şeride bak, sonra soruları çöz.', 'New rhythm time! Read everything carefully, then I’ll quiz you.'), style: ts(15.5, 800, C.ink, 1.3)))),
       ]),
       const SizedBox(height: 16),
       RhythmCard(r: r, showClue: true),

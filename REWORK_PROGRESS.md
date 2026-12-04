@@ -205,7 +205,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] `lib/rhythm_comparison.dart`
 - [ ] `lib/rhythm_deep.dart`
 - [ ] `lib/rhythms.dart`
-- [ ] `lib/screens_atlas.dart`
+- [x] `lib/screens_atlas.dart`
 - [ ] `lib/screens_board.dart`
 - [ ] `lib/screens_game.dart`
 - [ ] `lib/screens_home.dart`
