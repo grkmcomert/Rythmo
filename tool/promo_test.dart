@@ -23,6 +23,7 @@ import 'package:rythmo/screens_lesson.dart';
 import 'package:rythmo/state.dart';
 import 'package:rythmo/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'lesson_demo_steps.dart';
 
 const _fps = 30;
 const _stepMs = 1000 ~/ _fps; // 33 ms
@@ -254,10 +255,10 @@ void main() {
     final lesson = kAllLessons.firstWhere((l) => l.id == 'r_sinTachy');
     await mount(LessonScreen(lesson: lesson));
     await adv(1500, t: 'Gerçek monitör şeritleri', s: 'Önce öğren, sonra oyna');
-    await tester.tap(find.text('ANLADIM, BAŞLAYALIM'));
     for (var q = 0; q < 3; q++) {
+      await advanceDemoTeaching(tester);
       await adv(950, t: q == 0 ? 'Kısa dersler, hızlı sorular' : null, s: q == 0 ? 'Her ders birkaç dakika' : null);
-      await tester.tap(find.text(answer<LessonScreen>()).first);
+      await selectDemoAnswer(tester);
       await adv(300);
       await tester.tap(find.text('KONTROL ET'));
       if (q == 1) await adv(0, t: 'Kombo yap, XP\'ni katla!', s: 'Üst üste doğru cevap, çarpan büyür');

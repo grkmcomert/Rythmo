@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,6 +10,7 @@ import 'cloud.dart';
 import 'course.dart';
 import 'game.dart';
 import 'l10n.dart';
+import 'lesson_interactions.dart';
 import 'mascot.dart';
 import 'reminders.dart';
 import 'rhythms.dart';
@@ -28,6 +30,12 @@ List<String> get _praise => [
       t('Ritmi yakaladın!', 'You caught the rhythm!'),
       t('Bravo!', 'Well done!'),
       t('Ustalaşıyorsun!', 'You’re getting the hang of it!'),
+      t('Pulsi’den bir alkış!', 'A round of applause from Pulsi!'),
+      t('İyi gözlem!', 'Good observation!'),
+      t('O ayrıntıyı kaçırmadın.', 'You caught that detail.'),
+      t('Şerit senden kaçmaz!', 'That strip didn’t get past you!'),
+      t('Bir bulgu daha cebinde.', 'One more finding under your belt.'),
+      t('Bu yanıtın ritmi yerinde.', 'That answer hit the right beat.'),
     ];
 
 List<String> get _oops => [
@@ -35,6 +43,14 @@ List<String> get _oops => [
       t('Bu kez olmadı.', 'So close!'),
       t('Açıklamayı inceleyelim.', 'Careful, tricky one!'),
       t('Bir daha bakalım.', 'Let’s take another look.'),
+      t('Pulsi de burada durup düşündü.', 'Pulsi paused on this one too.'),
+      t('Bir bulgu gözden kaçmış olabilir.', 'A finding may have slipped by.'),
+      t('Doğru yanıtın izini sürelim.', 'Let’s follow the clue to the answer.'),
+      t('Bu soruda acelemiz yok.', 'There’s no rush on this one.'),
+      t('Küçük bir ayrıntıya bakalım.', 'Let’s look at one small detail.'),
+      t('Bir ipucu işi kolaylaştırabilir.', 'A clue might make this easier.'),
+      t('Pulsi bir açıklama getirdi.', 'Pulsi brought an explanation.'),
+      t('Bu yanıtı birlikte inceleyelim.', 'Let’s work through this answer together.'),
     ];
 
 class LessonScreen extends StatefulWidget {
@@ -51,13 +67,14 @@ class _LessonScreenState extends State<LessonScreen> {
   Rhythm? _rhythm;
   List<TeachPage> _teach = const [];
 
-  /// Türkçe ritim dersi planı: öğretim sayfaları soruların arasına serpiştirilir. Diğer derslerde null.
+  /// Yapılandırılmış derslerde öğretim sayfaları ve sorular sırayla gösterilir.
   LessonPlan? _plan;
   int _group = 1; // sıradaki öğretim grubu (0. grup dersin başında gösterilir)
   int _pages = 0; // şimdiye kadar gösterilmesi gereken öğretim sayfası sayısı
   int _page = 0;
   int _i = 0;
   int? _sel;
+  final _order = <int>[];
   bool _checked = false;
   bool _ok = false;
   int _revives = 0;
@@ -87,20 +104,15 @@ class _LessonScreenState extends State<LessonScreen> {
   void initState() {
     super.initState();
     final l = widget.lesson;
-    _plan = rhythmPlan(l);
+    _plan = rhythmPlan(l) ?? conceptPlan(l);
     _queue = _plan?.questions ?? buildQuestions(l);
-    if (l.kind == LessonKind.rhythm) {
-      final plan = _plan;
-      if (plan != null) {
-        _teach = plan.pages;
-        _pages = plan.groups.first;
-      } else {
-        _rhythm = rhythmById(l.rhythmIds.first);
-        _pages = _rhythm != null ? 1 : 0;
-      }
-    } else if (l.kind == LessonKind.concept) {
-      _teach = conceptPages(l.id);
-      _pages = _teach.length;
+    final plan = _plan;
+    if (plan != null) {
+      _teach = plan.pages;
+      _pages = plan.groups.isEmpty ? 0 : plan.groups.first;
+    } else if (l.kind == LessonKind.rhythm) {
+      _rhythm = rhythmById(l.rhythmIds.first);
+      _pages = _rhythm != null ? 1 : 0;
     }
     if (l.kind == LessonKind.practice) {
       _color = C.heart;
@@ -132,17 +144,44 @@ class _LessonScreenState extends State<LessonScreen> {
 
   /// Yalnızca testler/tanıtım videosu için: sorunun doğru cevabının ekranda görünen metni.
   @visibleForTesting
-  String get debugAnswerText => _q.kind == QKind.stripPick ? String.fromCharCode(65 + _q.answer) : _q.options[_q.answer];
+  String get debugAnswerText => _q.kind == QKind.order
+      ? _q.correctOrder.map((index) => _q.options[index]).join(' → ')
+      : _q.options[_q.answer];
+
+  @visibleForTesting
+  int get debugAnswerIndex => _q.answer;
+
+  @visibleForTesting
+  QKind get debugQuestionKind => _q.kind;
+
+  bool get _readyToCheck => _q.kind == QKind.order
+      ? _order.length == _q.options.length
+      : _sel != null;
 
   void _select(int i) {
     if (_checked) return;
     Audio.tap();
-    setState(() => _sel = i);
+    setState(() {
+      if (_q.kind == QKind.order) {
+        _order.add(i);
+      } else {
+        _sel = i;
+      }
+    });
+  }
+
+  void _undoOrder() {
+    if (_checked || _order.isEmpty) return;
+    Audio.tap();
+    setState(_order.removeLast);
   }
 
   void _check() {
+    if (_checked || !_readyToCheck) return;
     final q = _q;
-    final ok = _sel == q.answer;
+    final ok = q.kind == QKind.order
+        ? listEquals(_order, q.correctOrder)
+        : _sel == q.answer;
     var gold = false;
     setState(() {
       _checked = true;
@@ -167,7 +206,7 @@ class _LessonScreenState extends State<LessonScreen> {
           gold = true;
           _goldSaved = true;
         }
-        if (!q.retry) _queue.add(q.asRetry());
+        if (!q.retry) _queue.add(q.asRetry(reorder: _plan != null));
       }
     });
     Progress.i.recordAnswer(q.tag, ok);
@@ -286,6 +325,7 @@ class _LessonScreenState extends State<LessonScreen> {
     setState(() {
       _i++;
       _sel = null;
+      _order.clear();
       _checked = false;
       _mood = PulsiMood.happy;
       // Sıradaki öğretim grubunun soru sırası geldiyse önce o sayfalar gösterilir.
@@ -507,6 +547,11 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget _body() {
     final q = _q;
     return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 20), children: [
+      if (q.retry && _plan != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Text(t('Son tur · Bir kez daha', 'Review · One more try'), style: Txt.small),
+        ),
       Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
         Pulsi(size: 80, mood: _mood),
         const SizedBox(width: 4),
@@ -519,20 +564,34 @@ class _LessonScreenState extends State<LessonScreen> {
         Center(child: Text(t('Şeridi yeniden çizmek için dokun', 'Tap the strip to redraw it'), style: Txt.small)),
         const SizedBox(height: 12),
       ],
-      for (var i = 0; i < q.options.length; i++)
+      if (q.kind == QKind.order)
+        ReadingOrderChoices(
+          choices: q.options, order: _order, checked: _checked,
+          onSelect: _select, onUndo: _undoOrder,
+        ),
+      if (q.kind == QKind.trace)
+        ReferenceTraceChoices(
+          choices: q.options, selected: _sel, revealed: _checked ? q.answer : null,
+          onSelect: _select,
+        ),
+      if (q.kind == QKind.measure) ...[
+        ReferenceMeasureStrip(squares: q.markedSquares),
+        const SizedBox(height: 16),
+      ],
+      if (q.kind == QKind.comparison)
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: _stripOption(q, 0, comparison: true)),
+          const SizedBox(width: 8),
+          Expanded(child: _stripOption(q, 1, comparison: true)),
+        ]),
+      if (q.kind != QKind.order && q.kind != QKind.trace && q.kind != QKind.comparison)
+        for (var i = 0; i < q.options.length; i++)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
           child: q.kind == QKind.stripPick
-              ? _Opt(
-                  state: _stateOf(i),
-                  onTap: () => _select(i),
-                  padding: EdgeInsets.zero,
-                  child: Stack(children: [
-                    EcgStrip(rhythmId: q.pickIds[i], seed: q.pickSeeds[i], height: 104, animateIn: false, label: false, radius: 14),
-                    PositionedDirectional(start: 10, top: 10, child: _Badge(q.options[i], _stateOf(i))),
-                  ]),
-                )
+              ? _stripOption(q, i)
               : _Opt(
+                  key: ValueKey('lesson-option-$i'),
                   state: _stateOf(i),
                   onTap: () => _select(i),
                   child: Row(children: [
@@ -543,6 +602,34 @@ class _LessonScreenState extends State<LessonScreen> {
                 ),
         ),
     ]);
+  }
+
+  Widget _stripOption(Question q, int index, {bool comparison = false}) {
+    final id = q.pickIds[index];
+    final state = _stateOf(index);
+    final showPulse = comparison && q.pickIds.contains('pea');
+    final hasPulse = !const {'pea', 'asystole', 'vf', 'agonal'}.contains(id);
+    return _Opt(
+      key: ValueKey('lesson-option-$index'),
+      state: state,
+      onTap: () => _select(index),
+      padding: EdgeInsets.zero,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Stack(children: [
+          EcgStrip(rhythmId: id, seed: q.pickSeeds[index], height: 104, window: comparison ? 5 : null,
+              animateIn: false, label: false, radius: 14, replayOnTap: false),
+          PositionedDirectional(start: 10, top: 10, child: _Badge(q.options[index], state)),
+        ]),
+        if (showPulse)
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Text(
+              hasPulse ? t('Nabız var', 'Pulse present') : t('Nabız yok', 'No pulse'),
+              style: Txt.small,
+            ),
+          ),
+      ]),
+    );
   }
 
   int _stateOf(int i) {
@@ -569,15 +656,23 @@ class _LessonScreenState extends State<LessonScreen> {
           if (_page < _teach.length && _teach[_page].visual == TeachVisual.variants) Progress.i.markVariantsSeen(_teach[_page].stripId);
           setState(() => _page++);
         },
-        child: Text(last ? (_plan != null ? 'SORULARA GEÇ' : t('ANLADIM, BAŞLAYALIM', 'GOT IT, LET’S GO')) : t('DEVAM', 'CONTINUE')),
+        child: Text(last
+            ? (_plan != null && widget.lesson.kind == LessonKind.rhythm
+                ? t('SORULARA GEÇ', 'CONTINUE TO QUESTIONS')
+                : t('ANLADIM, BAŞLAYALIM', 'GOT IT, LET’S GO'))
+            : t('DEVAM', 'CONTINUE')),
       ));
     }
     if (!_checked) {
-      return _bar(PuffButton(color: _color, shadow: _dark, onTap: _sel == null ? null : _check, child: Text(t('KONTROL ET', 'CHECK'))));
+      return _bar(PuffButton(color: _color, shadow: _dark, onTap: _readyToCheck ? _check : null, child: Text(t('KONTROL ET', 'CHECK'))));
     }
     final q = _q;
     final ok = _ok;
-    final right = q.kind == QKind.stripPick ? t('Şerit {0}', 'Strip {0}', [q.options[q.answer]]) : q.options[q.answer];
+    final right = switch (q.kind) {
+      QKind.stripPick || QKind.comparison => t('Şerit {0}', 'Strip {0}', [q.options[q.answer]]),
+      QKind.order => q.correctOrder.map((index) => q.options[index]).join(' → '),
+      _ => q.options[q.answer],
+    };
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .55),
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
@@ -625,6 +720,11 @@ class _LessonScreenState extends State<LessonScreen> {
               if (!ok) ...[
                 RhythmNameText(t('Doğru cevap: {0}', 'Correct answer: {0}', [right]), rhythmId: q.optionRhythmId(q.answer), findMentions: true, style: ts(15.5, 900, C.heartDark, 1.3)),
                 const SizedBox(height: 4),
+                if (q.kind == QKind.order)
+                  Text(t('İlk farklı adım: {0}.', 'First step out of place: {0}.', [
+                    1 + List.generate(_order.length, (index) => index)
+                        .firstWhere((index) => _order[index] != q.correctOrder[index]),
+                  ]), style: Txt.small),
               ],
               RhythmNameText(q.explain, rhythmId: ok || q.optionRhythmIds.isEmpty ? q.explanationRhythmId : null, findMentions: ok || q.optionRhythmIds.isEmpty, style: ts(14.5, 700, ok ? C.mintDark : C.heartDark, 1.35)),
             ]),
@@ -638,7 +738,7 @@ class _LessonScreenState extends State<LessonScreen> {
 }
 
 class _Opt extends StatelessWidget {
-  const _Opt({required this.child, required this.state, required this.onTap, this.padding = const EdgeInsets.all(14)});
+  const _Opt({super.key, required this.child, required this.state, required this.onTap, this.padding = const EdgeInsets.all(14)});
   final Widget child;
   final int state; // 0 boş, 1 seçili, 2 doğru, 3 yanlış, 4 soluk
   final VoidCallback onTap;

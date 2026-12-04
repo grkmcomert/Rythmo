@@ -79,11 +79,58 @@ TDK yazımı ve ortak terimler `i18n/glossary_tr.md` içinde. 34 ritmin öğreti
 
 `hunspell` çalıştırılabilir dosyası ortamda yoktu. Türkçe kaynak taraması ve Flutter doğrulaması 77 geçen test, sıfır ritim kısaltması, 0 analiz hatası, 0 uyarı ve 34 kullanım ömrü bilgisi ile tamamlandı. Rastgele şık sırasına bağlı dar ekran testi, ekranda gerçekten dokunulabilen şıkkı seçecek şekilde onarıldı.
 
+## D · Dersler ve etkileşimler
+
+34 Türkçe ritim dersi giriş, şeritte uygulama, beş okuma ölçütü, mekanizma, ayırıcı karşılaştırma, nedenler, hasta bulguları ve saha vakası içeriyor. Önceki 14 vaka korundu. 20 yeni kurmaca vaka gözleme ve öyküye odaklandı. EKG şeridindeki üç seçim alanı temiz referans atımı kullanır. Ölçümde işaretlerin aralığı 25 mm/sn çizime bağlandı. Beş okuma adımı dokunarak sıralanır. Maskotta 12 doğru ve 12 yanlış yanıt tepkisi var. Kaçırılan soru ders sonunda bir kez döner ve konuma bağlı şerit bölgeleri dışındaki şıklar yer değiştirir.
+
+Kullanıcı geri bildirimi üzerine öğretim metnini kelime sayısına göre sonraki ekrana taşıyan kural kaldırıldı. Bir başlığın maddeleri, şeması ve tabloları artık aynı kaydırılabilir ekranda kalır. EKG kâğıdı dersinin üç maddesi 320 dp genişlikte, 1,5 yazı ölçeğinde sınandı. 45 kelime ve üç madde hedefi uzun mevcut içeriklerde kaynak anlamı korunarak elle çalışılacak. 5–8 dakika hedefi gerçek kullanıcılarla henüz ölçülmedi.
+
+119 Flutter testi geçti. Türkçe, İngilizce, Arapça ve Almanca 375 dp genişlikte ve 1,5 metin ölçeğinde taşma denetiminden geçti. Türkçe 34 ritimde 10–12 öğretim bölümü, 15–18 ilk tur sorusu ve 5–7 etkileşim türü ölçüldü. İngilizce ve diğer dillerdeki genişletilmiş ritim içeriği F aşamasında açılacak.
+
+| Ritim | Bölüm | Soru | Etkileşim türü |
+| --- | ---: | ---: | ---: |
+| Normal Sinüs Ritmi | 10 | 16 | 7 |
+| Sinüs Bradikardisi | 10 | 16 | 7 |
+| Sinüs Taşikardisi | 10 | 16 | 7 |
+| Sinüs Aritmisi | 10 | 16 | 7 |
+| Sinüs Durması (Duraklaması) | 11 | 17 | 7 |
+| Prematüre Atriyal Kontraksiyon | 10 | 16 | 7 |
+| Gezgin Atriyal Pacemaker | 10 | 16 | 7 |
+| Multifokal Atriyal Taşikardi | 10 | 16 | 7 |
+| Atriyal Taşikardi | 11 | 17 | 7 |
+| Atriyal Fibrilasyon | 12 | 18 | 7 |
+| Atriyal Flutter | 12 | 18 | 7 |
+| Supraventriküler Taşikardi | 11 | 17 | 7 |
+| Junctional (Nodal) Ritim | 11 | 17 | 7 |
+| Prematüre Junctional Kontraksiyon | 11 | 17 | 7 |
+| Akselere Junctional Ritim | 11 | 17 | 7 |
+| Prematüre Ventriküler Kontraksiyon | 11 | 17 | 7 |
+| Ventriküler Bigemini | 10 | 16 | 7 |
+| Ventriküler Trigemini | 10 | 16 | 7 |
+| Kısa Ventriküler Taşikardi Salvosu | 11 | 17 | 7 |
+| İdyoventriküler Ritim | 10 | 16 | 7 |
+| Akselere İdyoventriküler Ritim | 10 | 16 | 7 |
+| Ventriküler Taşikardi | 12 | 18 | 7 |
+| Polimorfik Ventriküler Taşikardi | 11 | 17 | 7 |
+| Torsades de Pointes | 12 | 18 | 7 |
+| Ventriküler Fibrilasyon | 12 | 18 | 7 |
+| Asistoli | 11 | 17 | 7 |
+| Nabızsız Elektriksel Aktivite | 12 | 15 | 5 |
+| Ağonal Ritim | 11 | 17 | 7 |
+| 1. Derece AV Blok | 10 | 16 | 7 |
+| 2. Derece AV Blok Mobitz 1 (Wenckebach) | 10 | 16 | 7 |
+| 2. Derece AV Blok Mobitz 2 | 10 | 16 | 7 |
+| 2:1 AV Blok | 11 | 17 | 7 |
+| 3. Derece (Tam) AV Blok | 11 | 17 | 7 |
+| Pacemaker Ritmi | 11 | 17 | 7 |
+
 ## Klinik inceleme gerekenler
 
 - Polimorfik ventriküler taşikardi ve Torsades de Pointes saha rehberindeki değişiklikleri klinik editör, özellikle devam eden atak ile kendiliğinden biten atak ayrımı ve Türkçe vaka seçenekleri için doğrulamalı. Başlangıç onarımı mevcut doz ve enerji değerlerine dokunmadı. [AHA 2025 yetişkin ileri yaşam desteği, bölüm 16](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support)
 - Türkçe derin içerik, önceki saha notları ve şok enerjisi satırlarının kaynaklarla kapsamlı karşılaştırması son klinik inceleme listesinde açık.
 - Normal sinüs ritmini diğer tüm ritimlerin çıkış noktası gibi gösteren hafıza cümlesi, sinüs duraklaması ile sinüs durmasının birlikte adlandırılması ve daha eski kardiyoversiyon enerji aralıkları için klinik editör kararı gerekli. Türkçe üslup turunda bu iddialar korundu.
+
+- Kurmaca değerlendirme vakaları ve ritim girişleri klinik editör tarafından incelenmeli. Yeni vaka kimlikleri `nsr`, `sinTachy`, `sinArr`, `pac`, `wap`, `mat`, `at`, `flutter`, `junctional`, `pjc`, `accJunc`, `pvc`, `bigeminy`, `trigeminy`, `nsvt`, `idio`, `av1`, `mobitz1`, `mobitz2` ve `paced`. [AHA 2025 yetişkin ileri yaşam desteği](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support) · [ACC/AHA/HRS bradikardi ve iletim kılavuzu](https://www.acc.org/Guidelines/Guidelines/2018/11/05/06/18/Bradycardia-and-Cardiac-Conduction-Delay)
 
 ## Anadil incelemesi gerekenler
 

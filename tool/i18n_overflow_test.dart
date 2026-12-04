@@ -25,6 +25,7 @@ import 'package:rythmo/state.dart';
 import 'package:rythmo/store.dart';
 import 'package:rythmo/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'lesson_demo_steps.dart';
 
 Future<void> _fonts() async {
   await (FontLoader('Nunito')..addFont(rootBundle.load('assets/fonts/Nunito.ttf'))).load();
@@ -151,8 +152,8 @@ void main() {
           await tester.pump(const Duration(milliseconds: 500));
         }
 
-        await tapIf(find.text(t('ANLADIM, BAŞLAYALIM', 'GOT IT, LET’S GO')), 'başla');
-        await tapIf(find.text(rhythmById('sinBrady')!.name), 'şık');
+        await advanceDemoTeaching(tester);
+        await selectDemoAnswer(tester);
         await tapIf(find.text(t('KONTROL ET', 'CHECK')), 'kontrol');
       });
       final cl = kAllLessons.firstWhere((l) => l.id == 'c_okuma');

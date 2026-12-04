@@ -1,0 +1,374 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:rythmo/course.dart';
+import 'package:rythmo/l10n.dart';
+import 'package:rythmo/lesson_interactions.dart';
+import 'package:rythmo/rhythm_lesson_cases.dart';
+import 'package:rythmo/rhythms.dart';
+import 'package:rythmo/screens_lesson.dart';
+import 'package:rythmo/state.dart';
+import 'package:rythmo/strip.dart';
+import 'package:rythmo/teach.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../tool/lesson_demo_steps.dart';
+
+void main() {
+  setUp(() => Lang.i.code = 'tr');
+  tearDown(() => Lang.i.code = 'en');
+
+  for (final rhythm in trRhythms) {
+    test('${rhythm.id}: hook, reading, recall, comparison, field and review', () {
+      final lesson = kAllLessons.singleWhere(
+        (lesson) => lesson.rhythmId == rhythm.id,
+      );
+      final plan = rhythmPlan(lesson)!;
+      _checkPacing(plan);
+      final authored = rhythmTeachGroups(
+        rhythm,
+        withField: true,
+      ).expand((group) => group);
+      expect(
+        plan.pages.map((page) => page.points).toList(),
+        equals(authored.map((page) => page.points).toList()),
+      );
+      expect(plan.pages.first.titleRhythmId, rhythm.id);
+      expect(plan.pages.first.lead, isNotEmpty);
+      expect(plan.questions.first.kind, QKind.trace);
+      expect(plan.pages.singleWhere((page) => page.recall).lead, isNotEmpty);
+      expect(
+        plan.pages.any((page) => page.title == 'Hastada ne görürsün?'),
+        isTrue,
+      );
+      expect(
+        plan.pages.any((page) => page.title == 'Sahada ne yapılır?'),
+        isTrue,
+      );
+      expect(
+        plan.questions.where((question) => question.kind == QKind.order).length,
+        1,
+      );
+      final comparison = plan.questions.singleWhere(
+        (question) => question.kind == QKind.comparison,
+      );
+      expect(
+        comparison.pickIds,
+        unorderedEquals([rhythm.id, rhythm.comparison!.id]),
+      );
+      expect(comparison.pickIds[comparison.answer], rhythm.id);
+      final retry = comparison.asRetry(reorder: true);
+      expect(retry.answer, isNot(comparison.answer));
+      expect(retry.pickIds[retry.answer], rhythm.id);
+      expect(retry.retry, isTrue);
+      expect(
+        plan.questions.map((question) => question.kind).toSet().length,
+        greaterThanOrEqualTo(4),
+      );
+      final scenario = (rhythm.scenario ?? rhythmLessonCase(rhythm.id))!;
+      final question = plan.questions.singleWhere(
+        (question) => question.prompt == scenario.prompt,
+      );
+      expect(question.options[question.answer], scenario.options.first);
+      if (const bool.fromEnvironment('RYTHMO_LESSON_REPORT')) {
+        final types = plan.questions
+            .map((question) => question.kind)
+            .toSet()
+            .length;
+        // A machine-readable row for the rework report.
+        // ignore: avoid_print
+        print(
+          '| ${rhythm.name} | ${plan.pages.length} | ${plan.questions.length} | $types |',
+        );
+      }
+    });
+  }
+
+  test('All concept lessons are paced in introductory units', () {
+    for (final language in ['tr', 'en']) {
+      Lang.i.code = language;
+      for (final lesson in kAllLessons.where(
+        (entry) => entry.kind == LessonKind.concept,
+      )) {
+        _checkPacing(conceptPlan(lesson)!);
+        expect(
+          conceptPlan(lesson)!.pages.map((page) => page.points).toList(),
+          equals(conceptPages(lesson.id).map((page) => page.points).toList()),
+        );
+      }
+    }
+  });
+
+  testWidgets('The three paper explanations stay under one heading at 320 dp', (
+    tester,
+  ) async {
+    _smallViewport(tester);
+    await _startLesson(tester, 'c_kagit', textScale: 1.5);
+    final section = find.byType(TeachView);
+    final first = tester.widget<TeachView>(section).page;
+    expect(first.points, hasLength(3));
+    expect(find.byType(Scrollbar), findsOneWidget);
+    for (final point in first.points) {
+      final text = find.text(point);
+      await tester.scrollUntilVisible(
+        text,
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pump();
+      final viewport = tester.getRect(find.byType(Scrollable).first);
+      expect(viewport.contains(tester.getCenter(text)), isTrue, reason: point);
+      expect(tester.widget<TeachView>(section).page.title, first.title);
+      expect(tester.takeException(), isNull);
+    }
+    await tester.tap(_teachingButton);
+    await _settleTransition(tester);
+    expect(tester.widget<TeachView>(section).page.title, isNot(first.title));
+    expect(find.text(first.points.last), findsNothing);
+  });
+
+  testWidgets('Trace zones keep their time order in a right-to-left layout', (
+    tester,
+  ) async {
+    _smallViewport(tester);
+    int? selected;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Directionality(
+          textDirection: TextDirection.rtl,
+          child: Scaffold(
+            body: StatefulBuilder(
+              builder: (context, setState) => ReferenceTraceChoices(
+                choices: const ['One', 'Two', 'Three'],
+                selected: selected,
+                revealed: selected == null ? null : 0,
+                onSelect: (index) => setState(() => selected = index),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final first = find.bySemanticsLabel('One');
+    final second = find.bySemanticsLabel('Two');
+    expect(tester.getCenter(first).dx, lessThan(tester.getCenter(second).dx));
+    await tester.tap(second);
+    await tester.pump();
+    expect(selected, 1);
+    expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.close_rounded), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Measurement markers align with the reference ECG grid', (
+    tester,
+  ) async {
+    _smallViewport(tester);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(body: ReferenceMeasureStrip(squares: 4)),
+      ),
+    );
+    final trace = tester.getRect(find.byType(EcgStrip));
+    final markers = find.descendant(
+      of: find.byType(ReferenceMeasureStrip),
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is ColoredBox &&
+            widget.child is SizedBox &&
+            (widget.child! as SizedBox).width == 2,
+      ),
+    );
+    expect(markers, findsNWidgets(2));
+    final plotWidth = trace.width - 2 * EcgStrip.frameWidth;
+    expect(
+      tester.getCenter(markers.last).dx - tester.getCenter(markers.first).dx,
+      closeTo(plotWidth * .16, .01),
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Recall hides its clue until the learner opens it', (
+    tester,
+  ) async {
+    _smallViewport(tester);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: TeachView(
+            page: TeachPage(
+              'Mekanizma',
+              ['Mekanizma açıklaması.'],
+              lead: 'Hatırlanacak kısa ipucu.',
+              leadTitle: 'Aklında tut',
+              recall: true,
+            ),
+            color: Colors.green,
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Hatırlanacak kısa ipucu.'), findsNothing);
+    await tester.tap(find.text('İpucunu hatırla'));
+    await _settleTransition(tester);
+    expect(find.text('Hatırlanacak kısa ipucu.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('A learner can correct the step order and submit it', (
+    tester,
+  ) async {
+    final lesson = await _startLesson(tester, 'r_nsr');
+    await _advanceTeaching(tester);
+    await _answerChoice(tester);
+    await _answerChoice(tester);
+    await _advanceTeaching(tester);
+    await _skipUntil(tester, find.byType(ReadingOrderChoices));
+    final order = _answer(lesson).split(' → ');
+    await tester.tap(find.text(order.last));
+    await tester.pump();
+    await tester.tap(find.text('Son adımı geri al'));
+    await tester.pump();
+    for (final step in order) {
+      await tester.tap(find.text(step));
+      await tester.pump();
+    }
+    expect(find.text('1. ${order.first}'), findsOneWidget);
+    await tester.tap(find.text('KONTROL ET'));
+    await _settleTransition(tester);
+    expect(find.textContaining('Önce hıza ve düzene bak.'), findsOneWidget);
+    expect(find.textContaining('Doğru cevap:'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Side-by-side strips accept a tap on the trace itself', (
+    tester,
+  ) async {
+    final lesson = await _startLesson(tester, 'r_sinPause');
+    final comparison = find.textContaining(
+      'Hangi şerit bu bulguyla eşleşiyor?',
+    );
+    await _skipUntil(tester, comparison);
+    final strips = find.byType(EcgStrip);
+    expect(strips, findsNWidgets(2));
+    expect(
+      tester.getTopLeft(strips.first).dy,
+      tester.getTopLeft(strips.last).dy,
+    );
+    await tester.tap(_answer(lesson) == 'A' ? strips.first : strips.last);
+    await tester.pump();
+    await tester.tap(find.text('KONTROL ET'));
+    await _settleTransition(tester);
+    expect(find.textContaining('Doğru cevap:'), findsNothing);
+    expect(find.text('DEVAM').hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'A missed question returns once at the end with reordered choices',
+    (tester) async {
+      final lesson = await _startLesson(tester, 'c_kagit');
+      await _advanceTeaching(tester);
+      await tester.tap(find.text('0,20 sn'));
+      await tester.pump();
+      await tester.tap(find.text('KONTROL ET'));
+      await _settleTransition(tester);
+      expect(find.textContaining('Doğru cevap:'), findsOneWidget);
+      await tester.tap(find.text('DEVAM').hitTestable());
+      await _settleTransition(tester);
+      final review = find.text('Son tur · Bir kez daha');
+      await _skipUntil(tester, review);
+      expect(review, findsOneWidget);
+      expect(_answer(lesson), '0,04 sn');
+      await tester.tap(find.text('0,20 sn'));
+      await tester.pump();
+      await tester.tap(find.text('KONTROL ET'));
+      await _settleTransition(tester);
+      await tester.tap(find.text('DEVAM').hitTestable());
+      await _settleTransition(tester);
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(ResultScreen), findsOneWidget);
+      expect(review, findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 3));
+    },
+  );
+}
+
+void _checkPacing(LessonPlan plan) {
+  expect(plan.questions.length, greaterThanOrEqualTo(8));
+  expect(plan.groups, everyElement(inInclusiveRange(1, 2)));
+  expect(plan.groups.reduce((a, b) => a + b), plan.pages.length);
+  expect(plan.gates.toSet().length, plan.groups.length);
+  expect(plan.gates.first, 0);
+  expect(plan.gates.last, lessThan(plan.questions.length));
+}
+
+void _smallViewport(WidgetTester tester) {
+  tester.view.devicePixelRatio = 1;
+  tester.view.physicalSize = const Size(320, 568);
+  addTearDown(tester.view.reset);
+}
+
+Future<dynamic> _startLesson(
+  WidgetTester tester,
+  String id, {
+  double textScale = 1,
+}) async {
+  SharedPreferences.setMockInitialValues({});
+  await tester.runAsync(Progress.i.load);
+  Progress.i
+    ..pro = true
+    ..sfx = false
+    ..haptics = false;
+  addTearDown(() => Progress.i.pro = false);
+  final lesson = kAllLessons.singleWhere((lesson) => lesson.id == id);
+  await tester.pumpWidget(
+    MaterialApp(
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(textScale)),
+        child: child!,
+      ),
+      home: LessonScreen(lesson: lesson),
+    ),
+  );
+  await _settleTransition(tester);
+  return tester.state(find.byType(LessonScreen));
+}
+
+String _answer(dynamic lesson) => lesson.debugAnswerText as String;
+
+Future<void> _settleTransition(WidgetTester tester) async {
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 300));
+}
+
+final _teachingButton = find
+    .textContaining(RegExp(r'^(DEVAM|SORULARA GEÇ|ANLADIM, BAŞLAYALIM)$'))
+    .hitTestable();
+
+Future<void> _advanceTeaching(WidgetTester tester) async {
+  while (find.byType(TeachView).evaluate().isNotEmpty) {
+    await tester.tap(_teachingButton);
+    await _settleTransition(tester);
+  }
+}
+
+Future<void> _answerChoice(WidgetTester tester) async {
+  await selectDemoAnswer(tester);
+  await tester.tap(find.text('KONTROL ET'));
+  await _settleTransition(tester);
+  await tester.tap(find.text('DEVAM').hitTestable());
+  await _settleTransition(tester);
+}
+
+Future<void> _skipUntil(
+  WidgetTester tester,
+  Finder target,
+) async {
+  for (var step = 0; step < 40 && target.evaluate().isEmpty; step++) {
+    await _advanceTeaching(tester);
+    if (target.evaluate().isEmpty) await _answerChoice(tester);
+  }
+  expect(target, findsOneWidget);
+}

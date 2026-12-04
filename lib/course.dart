@@ -2,6 +2,8 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'l10n.dart';
 import 'rhythm_deep.dart';
+import 'rhythm_lesson_cases.dart';
+import 'rhythm_lesson_hooks.dart';
 import 'rhythms.dart';
 import 'sources.dart';
 import 'state.dart';
@@ -205,7 +207,7 @@ bool practiceReady(Lesson l) => practiceIds(l).length >= 2;
 
 // ─────────────────────────── Soru modeli ───────────────────────────
 
-enum QKind { text, strip, stripPick }
+enum QKind { text, strip, stripPick, order, trace, measure, comparison }
 
 class Question {
   const Question({
@@ -219,6 +221,8 @@ class Question {
     this.pickIds = const [],
     this.pickSeeds = const [],
     this.optionRhythmIds = const [],
+    this.correctOrder = const [],
+    this.markedSquares = 0,
     this.promptRhythmId,
     this.explanationRhythmId,
     this.retry = false,
@@ -235,6 +239,8 @@ class Question {
   final List<String> pickIds;
   final List<int> pickSeeds;
   final List<String> optionRhythmIds;
+  final List<int> correctOrder;
+  final int markedSquares;
   final String? promptRhythmId, explanationRhythmId;
   final bool retry;
 
@@ -243,22 +249,105 @@ class Question {
 
   String? optionRhythmId(int index) => optionRhythmIds.isEmpty ? null : optionRhythmIds[index];
 
-  Question asRetry() => Question(
+  Question asRetry({bool reorder = false}) {
+    // A retry changes option positions while keeping their rhythm IDs and strips aligned.
+    // The three trace zones refer to physical positions on the reference beat.
+    final indices = List.generate(options.length, (index) => index);
+    final stripOptions = kind == QKind.stripPick || kind == QKind.comparison;
+    if (reorder && kind != QKind.trace) {
+      indices.add(indices.removeAt(0));
+    }
+    return Question(
         kind: kind,
         prompt: prompt,
-        options: options,
-        answer: answer,
+        options: stripOptions
+            ? options
+            : [for (final index in indices) options[index]],
+        answer: indices.indexOf(answer),
         explain: explain,
         stripId: stripId,
         seed: seed,
-        pickIds: pickIds,
-        pickSeeds: pickSeeds,
-        optionRhythmIds: optionRhythmIds,
+        pickIds: stripOptions
+            ? [for (final index in indices) pickIds[index]]
+            : pickIds,
+        pickSeeds: stripOptions
+            ? [for (final index in indices) pickSeeds[index]]
+            : pickSeeds,
+        optionRhythmIds: optionRhythmIds.isEmpty
+            ? const []
+            : [for (final index in indices) optionRhythmIds[index]],
+        correctOrder: correctOrder.map(indices.indexOf).toList(),
+        markedSquares: markedSquares,
         promptRhythmId: promptRhythmId,
         explanationRhythmId: explanationRhythmId,
         retry: true,
         tag: tag,
       );
+  }
+}
+
+List<String> get _readingSteps => [
+  t('Hız', 'Rate'),
+  t('Düzen', 'Regularity'),
+  t('P dalgası', 'P wave'),
+  t('PR aralığı', 'PR interval'),
+  t('QRS genişliği', 'QRS width'),
+];
+
+Question _orderReadingSteps(Random random, {String? rhythmId}) {
+  final steps = _readingSteps;
+  final indices = List.generate(steps.length, (index) => index)..shuffle(random);
+  if (indices.indexOf(0) == 0 && indices.indexOf(1) == 1) {
+    indices.add(indices.removeAt(0));
+  }
+  return Question(
+    kind: QKind.order,
+    prompt: t('Ritim okumanın beş adımına sırayla dokun.',
+        'Tap the five rhythm-reading steps in order.'),
+    options: [for (final index in indices) steps[index]],
+    answer: indices.indexOf(0),
+    correctOrder: List.generate(steps.length, indices.indexOf),
+    explain: t('Önce hıza ve düzene bak. Sonra P dalgasını, PR aralığını ve QRS genişliğini incele.',
+        'Start with rate and regularity. Then look at the P wave, PR interval and QRS width.'),
+    tag: rhythmId,
+  );
+}
+
+Question _traceReference({required bool findP, String? rhythmId}) => Question(
+  kind: QKind.trace,
+  prompt: findP
+      ? t('Bu örnek atımda P dalgasının olduğu bölgeye dokun.',
+          'Tap the section that contains the P wave in this reference beat.')
+      : t('Bu örnek atımda QRS kompleksinin olduğu bölgeye dokun.',
+          'Tap the section that contains the QRS complex in this reference beat.'),
+  options: [
+    t('1. bölge', 'Section 1'),
+    t('2. bölge', 'Section 2'),
+    t('3. bölge', 'Section 3'),
+  ],
+  answer: findP ? 0 : 1,
+  explain: findP
+      ? t('Bu örnekte küçük P dalgası, sivri QRS kompleksinden önce gelir.',
+          'In this example, the small P wave comes before the sharp QRS complex.')
+      : t('Bu örnekte sivri tepe, QRS kompleksinin bir parçasıdır.',
+          'In this example, the sharp peak is part of the QRS complex.'),
+  tag: rhythmId,
+);
+
+Question _countReferenceSquares(Random random, {String? rhythmId}) {
+  final count = 3 + random.nextInt(3);
+  final options = [2, 3, 4, 5]..shuffle(random);
+  return Question(
+    kind: QKind.measure,
+    prompt: t('Örnek şeritte iki işaret arasında kaç küçük kare var?',
+        'How many small squares are between the two markers on the reference strip?'),
+    options: [for (final option in options) '$option'],
+    answer: options.indexOf(count),
+    markedSquares: count,
+    explain: t('İşaretler arasında {0} küçük kare var. Bu kâğıt hızında her küçük kare 0,04 saniye.',
+        'There are {0} small squares between the markers. At this paper speed, each small square is 0.04 seconds.', [count]),
+    tag: rhythmId,
+  );
 }
 
 // ─────────────────────────── Soru üretici ───────────────────────────
@@ -345,6 +434,47 @@ class QuizBuilder {
     );
   }
 
+  Question compareFinding(Rhythm rhythm, Rhythm other) {
+    final pair = [rhythm, other]..shuffle(rnd);
+    return Question(
+      kind: QKind.comparison,
+      tag: rhythm.id,
+      prompt: t('Hangi şerit bu bulguyla eşleşiyor?', 'Which strip matches this finding?') +
+          '\n\n${rhythm.clue}',
+      options: const ['A', 'B'],
+      answer: pair.indexOf(rhythm),
+      pickIds: [for (final entry in pair) entry.id],
+      pickSeeds: const [2, 2],
+      explanationRhythmId: rhythm.id,
+      explain: rhythm.trap,
+    );
+  }
+
+  Question readingFinding(Rhythm rhythm, int step) {
+    List<String> features(Rhythm r) => [r.rate, r.regular, r.pWave, r.pr, r.qrs];
+    final correct = features(rhythm)[step];
+    final alternatives = {
+      for (final r in _others(rhythm, 15)) features(r)[step],
+    }..remove(correct);
+    final options = [correct, ...alternatives.take(2)]..shuffle(rnd);
+    final stepName = _readingSteps[step];
+    return Question(
+      kind: rhythm.identifiable ? QKind.strip : QKind.text,
+      tag: rhythm.id,
+      prompt: rhythm.identifiable
+          ? t('Bu örnekte hangi gözlem doğru? Ölçüt: {0}.',
+              'Which observation fits this example? Check: {0}.', [stepName])
+          : t('{0} hakkında hangi gözlem geçerli? Ölçüt: {1}.',
+              'Which finding applies to {0}? Check: {1}.', [rhythm.name, stepName]),
+      promptRhythmId: rhythm.identifiable ? null : rhythm.id,
+      options: options,
+      answer: options.indexOf(correct),
+      stripId: rhythm.identifiable ? rhythm.id : null,
+      seed: 2,
+      explain: correct,
+    );
+  }
+
   /// Şok türü sorusu (asenkron şok mu, senkronize kardiyoversiyon mu, şok yok mu). Saha sayfasında öğretildiği için
   /// yalnızca Türkçe ve Pro derslerde sorulur.
   Question shockKind(Rhythm r) {
@@ -410,8 +540,9 @@ class QuizBuilder {
   /// Vaka (sahada ne yapılır) sorusu. Eski ders akışında yalnızca Pro'da sorulur; Türkçe yeni ders planı
   /// ([rhythmPlan]) herkese aynı dersi verdiği için [always] ile Pro'ya bakmadan sorar.
   Question? scenario(Rhythm r, {bool always = false}) {
-    final s = r.scenario;
-    if (s == null || (!always && !Progress.i.pro)) return null;
+    if (!always && !Progress.i.pro) return null;
+    final s = r.scenario ?? (always ? rhythmLessonCase(r.id) : null);
+    if (s == null) return null;
     final idx = List<int>.generate(s.options.length, (i) => i)..shuffle(rnd);
     return Question(
       kind: QKind.text,
@@ -568,7 +699,7 @@ List<Question> buildQuestions(Lesson l) {
   final learned = learnedRhythms();
   switch (l.kind) {
     case LessonKind.concept:
-      return conceptQuestions(l.id);
+      return conceptPlan(l)?.questions ?? conceptQuestions(l.id);
     case LessonKind.rhythm:
       final plan = rhythmPlan(l);
       if (plan != null) return plan.questions;
@@ -637,22 +768,55 @@ LessonPlan? rhythmPlan(Lesson l) {
   final pool = {...learned, r.id}.map(rhythmById).whereType<Rhythm>().toList();
   final b = QuizBuilder(pool);
   // Ücretsiz ve Pro kullanıcı aynı dersi alır: Pro sınırı ünite bazlıdır (sinüs ritimlerinden sonrası), ders içeriği değil.
-  final groups = rhythmTeachGroups(r, withField: true);
-  final pages = [for (final g in groups) ...g];
-
-  // 1. aşama (tanış + 5 adımda oku): yalnızca klasik görünüm, kolay sorular.
+  final content = rhythmTeachGroups(r, withField: true);
+  final opening = content[0], identification = content[1], field = content[2];
+  final pages = <TeachPage>[];
   final qs = <Question>[];
+  final groups = <int>[];
+  final gates = <int>[];
+  var measureOnBreak = true;
+  void teach(Iterable<TeachPage> authoredPages) {
+    // Keep a teaching section, its illustration and its explanations together.
+    final section = authoredPages.toList();
+    for (var start = 0; start < section.length; start += 2) {
+      final end = min(start + 2, section.length);
+      gates.add(qs.length);
+      groups.add(end - start);
+      pages.addAll(section.getRange(start, end));
+      if (end < section.length) {
+        qs.add(measureOnBreak
+            ? _countReferenceSquares(b.rnd, rhythmId: r.id)
+            : _traceReference(findP: false, rhythmId: r.id));
+        measureOnBreak = !measureOnBreak;
+      }
+    }
+  }
+
+  teach(opening.take(1));
+  qs.add(_traceReference(findP: true, rhythmId: r.id));
   qs.add(b.clue(r));
-  if (r.identifiable) qs.add(b.nameFromStrip(r));
-  final gateB = qs.length;
-
-  // 2. aşama (ayırt etme + farklı görünümler + tuzak): artık varyantlar öğretildi.
-  b.varyIds = {r.id};
+  teach(opening.skip(1).take(2));
+  qs.add(_orderReadingSteps(b.rnd, rhythmId: r.id));
+  for (var factor = 0; factor < _readingSteps.length; factor++) {
+    qs.add(b.readingFinding(r, factor));
+  }
+  teach(opening.skip(3));
+  qs.add(_traceReference(findP: false, rhythmId: r.id));
+  final comparison = identification.indexWhere((page) => page.visual == TeachVisual.compare);
+  teach(comparison < 0 ? identification : identification.take(comparison));
   qs.add(b.trueFalse(r, 0));
-  if (r.identifiable) qs.add(b.stripFromName(r));
-  final gateC = qs.length;
-
-  // 3. aşama (sahada ne yapılır): vaka sorusu, şok türü sorusu, kalan tekrarlar.
+  if (r.identifiable) {
+    b.varyIds = {r.id};
+    qs.add(b.nameFromStrip(r));
+  }
+  final other = r.comparison;
+  if (other != null) {
+    teach(identification.skip(comparison).take(1));
+    qs.add(b.compareFinding(r, other));
+    teach(identification.skip(comparison + 1));
+  }
+  qs.add(_countReferenceSquares(b.rnd, rhythmId: r.id));
+  teach(field);
   qs.add(b.scenario(r, always: true) ?? b.trueFalse(r, 1));
   if (r.field!.shock.isNotEmpty) qs.add(b.shockKind(r));
   if (r.identifiable) qs.add(b.nameFromStrip(r));
@@ -665,8 +829,30 @@ LessonPlan? rhythmPlan(Lesson l) {
     qs.add(b.stripFromName(r));
   }
 
-  final gates = <int>[0, gateB, if (groups.length > 2) gateC];
-  return LessonPlan(qs, pages, [for (final g in groups) g.length], gates);
+  return LessonPlan(qs, pages, groups, gates);
+}
+
+LessonPlan? conceptPlan(Lesson lesson) {
+  if (lesson.kind != LessonKind.concept) return null;
+  final rawPages = conceptPages(lesson.id);
+  final random = Random();
+  final questions = [
+    ...conceptQuestions(lesson.id),
+    switch (lesson.id) {
+      'c_dalga' => _traceReference(findP: true),
+      'c_kagit' => _countReferenceSquares(random),
+      _ => _orderReadingSteps(random),
+    },
+  ];
+  final pages = rawPages;
+  final groups = <int>[];
+  for (var start = 0; start < pages.length; start += 2) {
+    groups.add(min(2, pages.length - start));
+  }
+  while (questions.length < groups.length) {
+    questions.add(_countReferenceSquares(random));
+  }
+  return LessonPlan(questions, pages, groups, List.generate(groups.length, (index) => index));
 }
 
 /// Ritim için öğretim sayfaları, soru aralarında gösterilecek gruplar halinde.
@@ -674,7 +860,8 @@ LessonPlan? rhythmPlan(Lesson l) {
 List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
   final deep = kDeep[r.id];
   final a = <TeachPage>[
-    TeachPage(r.name, [r.summary], titleRhythmId: r.id, visual: TeachVisual.strip, stripId: r.id, seeds: const [2], lead: r.clue, leadTitle: 'Tek cümlede'),
+    TeachPage(r.name, const [], titleRhythmId: r.id, visual: TeachVisual.strip, stripId: r.id, seeds: const [2], lead: rhythmLessonHook(r.id)),
+    TeachPage(t('Ritmi tanı', 'Meet the rhythm'), [r.summary]),
     TeachPage(
       '5 adımda oku',
       ['Hız: ${r.rate}', 'Düzen: ${r.regular}', 'P dalgası: ${r.pWave}', 'PR aralığı: ${r.pr}', 'QRS: ${r.qrs}'],
@@ -683,7 +870,7 @@ List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
       seeds: const [2],
     ),
     // Ritmin neden böyle göründüğü: ezberletmek yerine mekanizmayı anlat.
-    if (deep != null) TeachPage('Nasıl oluşur?', deep.how, lead: deep.remember, leadTitle: 'Aklında tut'),
+    if (deep != null) TeachPage('Nasıl oluşur?', deep.how, lead: deep.remember, leadTitle: 'Aklında tut', recall: true),
   ];
   final bPages = <TeachPage>[TeachPage('Ayırt etme ipuçları', r.tips)];
   if (r.variants.length > 1) {
@@ -753,6 +940,7 @@ class TeachPage {
     this.lead = '',
     this.leadTitle = '',
     this.titleRhythmId,
+    this.recall = false,
   });
   final String title;
   final String? titleRhythmId;
@@ -766,6 +954,7 @@ class TeachPage {
 
   /// Sayfanın en üstünde vurgulanan kilit bilgi ([leadTitle] başlığıyla).
   final String lead, leadTitle;
+  final bool recall;
 
   /// "sol|sağ" biçiminde tablo satırları.
   final List<String> rows;
@@ -890,9 +1079,9 @@ List<TeachPage> _conceptBase(String id) {
         TeachPage(
           t('EKG kâğıdı bir harita', 'The ECG paper is a map'),
           [
-            t('Soldan sağa zaman akar, aşağıdan yukarı elektrik gücü (voltaj) çıkar. Kalbin çizdiği yol bu haritada ilerler.', 'Time runs from left to right, electrical strength (voltage) goes up and down. The heart draws its path across this map.'),
-            t('Küçük kareler 5\'erli gruplanır. Kalın çizgili kareye büyük kare denir: 5 küçük = 1 büyük.', 'Small squares come in groups of 5. A square with thick edges is a large square: 5 small = 1 large.'),
-            t('Kâğıt standart olarak 25 mm/sn hızla akar. Bunu ezberlemene gerek yok, karelerin süresi bir sonraki sayfada hazır.', 'The paper normally runs at 25 mm/s. No need to memorize it, the time of each square is ready on the next page.'),
+            t('Yatay eksen zamanı, dikey eksen voltajı gösterir.', 'Time runs from left to right, electrical strength (voltage) goes up and down. The heart draws its path across this map.'),
+            t('Beş küçük kare, bir büyük kareye eşittir.', 'Small squares come in groups of 5. A square with thick edges is a large square: 5 small = 1 large.'),
+            t('Standart kâğıt hızı 25 mm/sn. Karelerin süresine sıradaki bölümde bak.', 'The paper normally runs at 25 mm/s. No need to memorize it, the time of each square is ready on the next page.'),
           ],
           visual: TeachVisual.paper,
         ),

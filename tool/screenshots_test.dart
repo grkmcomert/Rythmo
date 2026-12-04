@@ -26,6 +26,7 @@ import 'package:rythmo/store.dart';
 import 'package:rythmo/state.dart';
 import 'package:rythmo/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'lesson_demo_steps.dart';
 
 const _w = 1290.0, _h = 2796.0;
 
@@ -203,9 +204,8 @@ void main() {
       // 3. Doğru cevaplanmış şerit sorusu
       final lesson = kAllLessons.firstWhere((l) => l.id == 'r_vt');
       await show(LessonScreen(lesson: lesson), then: () async {
-        await tester.tap(find.text(t('ANLADIM, BAŞLAYALIM', 'GOT IT, LET’S GO')));
-        await tester.pump(const Duration(seconds: 2));
-        await tester.tap(find.text(rhythmById('vt')!.name).first);
+        await advanceDemoTeaching(tester);
+        await selectDemoAnswer(tester);
         await tester.pump(const Duration(milliseconds: 300));
         await tester.tap(find.text(t('KONTROL ET', 'CHECK')));
         await tester.pump(const Duration(seconds: 1));

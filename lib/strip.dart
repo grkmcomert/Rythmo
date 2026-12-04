@@ -18,7 +18,21 @@ class EcgStrip extends StatefulWidget {
     this.label = true,
     this.radius = 18,
     this.window,
-  });
+    this.replayOnTap = true,
+  }) : referenceBeat = false;
+
+  const EcgStrip.referenceBeat({super.key, this.height = 150})
+      : rhythmId = 'nsr',
+        seed = 1,
+        sweep = false,
+        animateIn = false,
+        label = true,
+        radius = 18,
+        window = 1,
+        replayOnTap = false,
+        referenceBeat = true;
+
+  static const frameWidth = 2.0;
 
   final String rhythmId;
   final int seed;
@@ -27,7 +41,7 @@ class EcgStrip extends StatefulWidget {
   /// Küçük önizlemede kısa pencere, kompleksleri gerçek oranında gösterir.
   final double? window;
   final double height, radius;
-  final bool sweep, animateIn, label;
+  final bool sweep, animateIn, label, referenceBeat, replayOnTap;
 
   @override
   State<EcgStrip> createState() => _EcgStripState();
@@ -41,7 +55,9 @@ class _EcgStripState extends State<EcgStrip> with SingleTickerProviderStateMixin
 
   void _prepare() {
     _win = widget.window ?? rhythmById(widget.rhythmId)?.window ?? 5.0;
-    _sig = Synth.make(widget.rhythmId, seconds: _win * (widget.sweep ? pages : 1), seed: widget.seed);
+    _sig = widget.referenceBeat
+        ? Synth.cleanBeat()
+        : Synth.make(widget.rhythmId, seconds: _win * (widget.sweep ? pages : 1), seed: widget.seed);
     _c.stop();
     if (widget.sweep) {
       _c.duration = Duration(milliseconds: (_win * pages * 1000).round());
@@ -65,7 +81,7 @@ class _EcgStripState extends State<EcgStrip> with SingleTickerProviderStateMixin
   @override
   void didUpdateWidget(covariant EcgStrip old) {
     super.didUpdateWidget(old);
-    if (old.rhythmId != widget.rhythmId || old.seed != widget.seed || old.sweep != widget.sweep || old.window != widget.window) _prepare();
+    if (old.rhythmId != widget.rhythmId || old.seed != widget.seed || old.sweep != widget.sweep || old.window != widget.window || old.referenceBeat != widget.referenceBeat) _prepare();
   }
 
   @override
@@ -77,13 +93,13 @@ class _EcgStripState extends State<EcgStrip> with SingleTickerProviderStateMixin
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: widget.sweep ? null : () => _c.forward(from: 0),
+      onTap: widget.sweep || !widget.replayOnTap ? null : () => _c.forward(from: 0),
       child: Container(
         height: widget.height,
         decoration: BoxDecoration(
           gradient: const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [C.monitor2, C.monitor]),
           borderRadius: BorderRadius.circular(widget.radius),
-          border: Border.all(color: const Color(0xFF1F3050), width: 2),
+          border: Border.all(color: const Color(0xFF1F3050), width: EcgStrip.frameWidth),
           boxShadow: const [BoxShadow(color: Color(0xFF060C17), offset: Offset(0, 4))],
         ),
         child: ClipRRect(

@@ -194,10 +194,25 @@ class _AnatomyPainter extends CustomPainter {
 }
 
 /// Bir öğretim sayfasını (başlık, şema, maddeler, tablo) çizer.
-class TeachView extends StatelessWidget {
+class TeachView extends StatefulWidget {
   const TeachView({super.key, required this.page, required this.color});
   final TeachPage page;
   final Color color;
+
+  @override
+  State<TeachView> createState() => _TeachViewState();
+}
+
+class _TeachViewState extends State<TeachView> {
+  final _scroll = ScrollController();
+
+  TeachPage get page => widget.page;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   Widget _visual() {
     switch (page.visual) {
@@ -241,21 +256,15 @@ class TeachView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final hasVisual = page.visual != TeachVisual.none;
-    return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
+    return Scrollbar(
+      controller: _scroll,
+      thumbVisibility: true,
+      child: ListView(controller: _scroll, padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
       RhythmNameText(page.title, rhythmId: page.titleRhythmId, style: Txt.h2),
       const SizedBox(height: 14),
       if (hasVisual) ...[_visual(), const SizedBox(height: 16)],
-      if (page.lead.isNotEmpty) ...[
-        Panel(
-          color: const Color(0xFFFFF3D1),
-          border: const Color(0xFFFFDC85),
-          padding: const EdgeInsets.all(14),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            if (page.leadTitle.isNotEmpty) Text(page.leadTitle, style: ts(14, 900, const Color(0xFF8A6100))),
-            if (page.leadTitle.isNotEmpty) const SizedBox(height: 4),
-            RhythmNameText(page.lead, findMentions: true, style: ts(16, 800, C.ink, 1.35)),
-          ]),
-        ),
+      if (page.lead.isNotEmpty && !page.recall) ...[
+        _lead(),
         const SizedBox(height: 16),
       ],
       for (final p in page.points)
@@ -263,11 +272,19 @@ class TeachView extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 12),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Padding(
-              padding: const EdgeInsets.only(top: 7, right: 12),
-              child: Container(width: 9, height: 9, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+              padding: const EdgeInsetsDirectional.only(top: 7, end: 12),
+              child: Container(width: 9, height: 9, decoration: BoxDecoration(color: widget.color, shape: BoxShape.circle)),
             ),
             Expanded(child: RhythmNameText(p, findMentions: true, style: Txt.body)),
           ]),
+        ),
+      if (page.recall)
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: Text(t('İpucunu hatırla', 'Recall the clue'), style: Txt.h3),
+          subtitle: Text(t('Ayırt edici bulguyu söyle, sonra ipucunu aç.',
+              'Name the distinguishing finding, then reveal the clue.'), style: Txt.small),
+          children: [_lead()],
         ),
       if (page.rows.isNotEmpty) ...[
         const SizedBox(height: 4),
@@ -280,12 +297,26 @@ class TeachView extends StatelessWidget {
                 decoration: BoxDecoration(border: i == page.rows.length - 1 ? null : const Border(bottom: BorderSide(color: C.line, width: 1.5))),
                 child: Row(children: [
                   Expanded(child: Text(page.rows[i].split('|').first, style: ts(15.5, 700, C.ink))),
-                  Text(page.rows[i].split('|').last, style: ts(16.5, 900, color)),
+                  Text(page.rows[i].split('|').last, style: ts(16.5, 900, widget.color)),
                 ]),
               ),
           ]),
         ),
       ],
-    ]);
+      ]),
+    );
   }
+
+  Widget _lead() => Panel(
+    color: const Color(0xFFFFF3D1),
+    border: const Color(0xFFFFDC85),
+    padding: const EdgeInsets.all(14),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (page.leadTitle.isNotEmpty) ...[
+        Text(page.leadTitle, style: ts(14, 900, const Color(0xFF8A6100))),
+        const SizedBox(height: 4),
+      ],
+      RhythmNameText(page.lead, findMentions: true, style: ts(16, 800, C.ink, 1.35)),
+    ]),
+  );
 }

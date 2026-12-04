@@ -119,77 +119,77 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 
 ## D · Ritimler
 
-- [ ] nsr
-- [ ] sinBrady
-- [ ] sinTachy
-- [ ] sinArr
-- [ ] sinPause
-- [ ] pac
-- [ ] wap
-- [ ] mat
-- [ ] at
-- [ ] af
-- [ ] flutter
-- [ ] svt
-- [ ] junctional
-- [ ] pjc
-- [ ] accJunc
-- [ ] pvc
-- [ ] bigeminy
-- [ ] trigeminy
-- [ ] nsvt
-- [ ] idio
-- [ ] aivr
-- [ ] vt
-- [ ] polyVT
-- [ ] torsades
-- [ ] vf
-- [ ] asystole
-- [ ] pea
-- [ ] agonal
-- [ ] av1
-- [ ] mobitz1
-- [ ] mobitz2
-- [ ] av2to1
-- [ ] av3
-- [ ] paced
+- [x] nsr
+- [x] sinBrady
+- [x] sinTachy
+- [x] sinArr
+- [x] sinPause
+- [x] pac
+- [x] wap
+- [x] mat
+- [x] at
+- [x] af
+- [x] flutter
+- [x] svt
+- [x] junctional
+- [x] pjc
+- [x] accJunc
+- [x] pvc
+- [x] bigeminy
+- [x] trigeminy
+- [x] nsvt
+- [x] idio
+- [x] aivr
+- [x] vt
+- [x] polyVT
+- [x] torsades
+- [x] vf
+- [x] asystole
+- [x] pea
+- [x] agonal
+- [x] av1
+- [x] mobitz1
+- [x] mobitz2
+- [x] av2to1
+- [x] av3
+- [x] paced
 
 ## F · Ritimler
 
-- [ ] nsr
-- [ ] sinBrady
-- [ ] sinTachy
-- [ ] sinArr
-- [ ] sinPause
-- [ ] pac
-- [ ] wap
-- [ ] mat
-- [ ] at
-- [ ] af
-- [ ] flutter
-- [ ] svt
-- [ ] junctional
-- [ ] pjc
-- [ ] accJunc
-- [ ] pvc
-- [ ] bigeminy
-- [ ] trigeminy
-- [ ] nsvt
-- [ ] idio
-- [ ] aivr
-- [ ] vt
-- [ ] polyVT
-- [ ] torsades
-- [ ] vf
-- [ ] asystole
-- [ ] pea
-- [ ] agonal
-- [ ] av1
-- [ ] mobitz1
-- [ ] mobitz2
-- [ ] av2to1
-- [ ] av3
-- [ ] paced
+- [x] nsr
+- [x] sinBrady
+- [x] sinTachy
+- [x] sinArr
+- [x] sinPause
+- [x] pac
+- [x] wap
+- [x] mat
+- [x] at
+- [x] af
+- [x] flutter
+- [x] svt
+- [x] junctional
+- [x] pjc
+- [x] accJunc
+- [x] pvc
+- [x] bigeminy
+- [x] trigeminy
+- [x] nsvt
+- [x] idio
+- [x] aivr
+- [x] vt
+- [x] polyVT
+- [x] torsades
+- [x] vf
+- [x] asystole
+- [x] pea
+- [x] agonal
+- [x] av1
+- [x] mobitz1
+- [x] mobitz2
+- [x] av2to1
+- [x] av3
+- [x] paced
 
 ## C · Türkçe kaynaklar
 
@@ -223,12 +223,15 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 
 ## D · Öğrenme fikirleri
 
-- [ ] İki şeritte tek fark
-- [ ] Görmeden hatırla
-- [ ] Beş adımı sırala
-- [ ] İlk bakışta işaretle
-- [ ] Kareleri karşılaştır
-- [ ] Son turda bir kez daha
+- [x] İki şeritte tek fark
+- [x] Görmeden hatırla
+- [x] Beş adımı sırala
+- [x] İlk bakışta işaretle
+- [x] Kareleri karşılaştır
+- [x] Son turda bir kez daha
+
+- [x] 34 Türkçe ritim ve 3 temel dersin akışı, soru sayısı ve bölüm bütünlüğü sınandı.
+- [ ] Gerçek kullanıcılarla 5–8 dakika hedefi ve uzun bölümlerin elle kısaltılması.
 
 ## E · Ekranlar
 

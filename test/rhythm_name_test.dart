@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
 import 'package:rythmo/l10n.dart';
+import 'package:rythmo/lesson_interactions.dart';
 import 'package:rythmo/rhythm_name.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/screens_lesson.dart';
@@ -139,19 +140,40 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.takeException(), isNull, reason: 'öğretim sayfası $page');
     }
+    final trace = find.byType(ReferenceTraceChoices);
+    expect(
+      find.textContaining('örnek atımda P dalgası'),
+      findsOneWidget,
+      reason: tester
+          .widgetList<Text>(find.byType(Text))
+          .map((text) => text.data)
+          .join(' | '),
+    );
+    await tester.scrollUntilVisible(trace, 100);
+    await tester.tap(find.bySemanticsLabel('1. bölge').hitTestable());
+    await tester.pump();
+    await tester.tap(find.text('KONTROL ET'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('DEVAM').hitTestable());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
     final labels = find.byWidgetPredicate(
       (widget) =>
           widget is RhythmNameText &&
           widget.rhythmId != null &&
           widget.rhythmId != 'nsvt',
     );
-    final options = find.ancestor(
-      of: labels,
-      matching: find.byWidgetPredicate(
-        (widget) => widget is GestureDetector &&
-            widget.behavior == HitTestBehavior.opaque,
-      ),
-    ).hitTestable();
+    final options = find
+        .ancestor(
+          of: labels,
+          matching: find.byWidgetPredicate(
+            (widget) =>
+                widget is GestureDetector &&
+                widget.behavior == HitTestBehavior.opaque,
+          ),
+        )
+        .hitTestable();
     final position = tester
         .state<ScrollableState>(find.byType(Scrollable).first)
         .position;

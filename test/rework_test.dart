@@ -145,7 +145,8 @@ void main() {
           for (var round = 0; round < 10; round++) {
             final plan = rhythmPlan(l)!;
             expect(plan.groups.length, plan.gates.length, reason: l.id);
-            expect(plan.groups.length, 3, reason: l.id);
+            expect(plan.groups.length, greaterThanOrEqualTo(3), reason: l.id);
+            expect(plan.groups, everyElement(inInclusiveRange(1, 2)), reason: l.id);
             expect(plan.groups.fold<int>(0, (a, b) => a + b), plan.pages.length, reason: l.id);
             expect(plan.gates.first, 0, reason: l.id);
             for (var i = 1; i < plan.gates.length; i++) {
@@ -153,8 +154,19 @@ void main() {
               expect(plan.gates[i], lessThan(plan.questions.length), reason: l.id);
             }
             // Varyantlar öğretilmeden önce yalnızca klasik görünüm sorulur.
-            for (var i = 0; i < plan.gates[1]; i++) {
-              if (plan.questions[i].kind == QKind.strip) expect(plan.questions[i].seed, lessThan(1000), reason: l.id);
+            final variantPage = plan.pages.indexWhere((page) => page.visual == TeachVisual.variants);
+            if (variantPage >= 0) {
+              var pagesShown = 0;
+              for (var index = 0; index < plan.groups.length; index++) {
+                pagesShown += plan.groups[index];
+                if (pagesShown > variantPage) {
+                  for (final question in plan.questions.take(plan.gates[index])) {
+                    expect(question.seed, lessThan(1000), reason: l.id);
+                    expect(question.pickSeeds, everyElement(lessThan(1000)), reason: l.id);
+                  }
+                  break;
+                }
+              }
             }
             final r = rhythmById(l.rhythmIds.first)!;
             expect(r.comparison, isNotNull, reason: l.id);
@@ -201,7 +213,9 @@ void main() {
             Progress.i.pro = pro;
             final plan = rhythmPlan(l)!;
             structure.add('${plan.groups}${plan.gates}${plan.pages.map((p) => p.title).toList()}');
-            expect(plan.groups.last, k.isNotEmpty ? 2 : 1, reason: l.id);
+            expect(plan.pages.any((p) => p.title == 'Sahada ne yapılır?'), isTrue, reason: l.id);
+            expect(plan.pages.any((p) => p.title == 'Şok mu, kardiyoversiyon mu?' || p.title == 'Bu ritimde şok var mı?'),
+                k.isNotEmpty, reason: l.id);
             if (r.scenario != null) expect(plan.questions.any((q) => q.prompt == r.scenario!.prompt), isTrue, reason: l.id);
             final sk = plan.questions.where((q) => q.prompt.contains('Şoku nasıl') || q.prompt.contains('Şok verilir mi')).toList();
             expect(sk.length, k.isNotEmpty ? 1 : 0, reason: l.id);
