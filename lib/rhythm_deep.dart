@@ -228,12 +228,12 @@ const Map<String, RhythmDeep> kDeep = {
   // ───────────── NODAL ─────────────
   'svt': RhythmDeep(
     how: [
-      'AV nodun içinde ya da çevresinde dönen bir devre (re-entry) kalbi çok hızlı ve çok düzenli sürer.',
+      'AV düğümünün içinde ya da çevresinde dönen bir devre (re-entry) kalbi çok hızlı ve çok düzenli sürer.',
       'Devre ani başlar, ani biter. P dalgaları çoğunlukla QRS’in içine ya da hemen arkasına gömülür, bu yüzden görünmez.',
     ],
-    remember: 'Ani başlar, ani biter: çok hızlı, çok düzenli, dar QRS, P görünmez.',
+    remember: 'Ani başlar ve ani biter. Ritim hızlı ve düzenli. QRS dar, P dalgası görünmüyor.',
     causes: [
-      'Çoğu kişide AV nod içinde ikili yol ya da ek bir yol vardır; genç ve sağlıklı kişide de görülür.',
+      'Çoğu kişide AV düğümü içinde ikili yol ya da ek bir yol vardır; genç ve sağlıklı kişide de görülür.',
       'Tetikleyiciler: kafein, alkol, stres, efor, bazı ilaçlar.',
       'WPW gibi ek yol sendromları.',
     ],
