@@ -139,29 +139,34 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(tester.takeException(), isNull, reason: 'öğretim sayfası $page');
     }
-    final options = find.byWidgetPredicate(
+    final labels = find.byWidgetPredicate(
       (widget) =>
           widget is RhythmNameText &&
           widget.rhythmId != null &&
           widget.rhythmId != 'nsvt',
     );
+    final options = find.ancestor(
+      of: labels,
+      matching: find.byWidgetPredicate(
+        (widget) => widget is GestureDetector &&
+            widget.behavior == HitTestBehavior.opaque,
+      ),
+    ).hitTestable();
     final position = tester
         .state<ScrollableState>(find.byType(Scrollable).first)
         .position;
     for (
       var attempt = 0;
-      options.evaluate().isEmpty && attempt < 5;
+      options.evaluate().isEmpty && attempt < 10;
       attempt++
     ) {
       position.jumpTo(
-        (position.pixels + 260).clamp(0, position.maxScrollExtent),
+        (position.pixels + 120).clamp(0, position.maxScrollExtent),
       );
       await tester.pump();
     }
     expect(options, findsWidgets);
-    final wrongOption = options.first;
-    await tester.ensureVisible(wrongOption);
-    await tester.tap(wrongOption);
+    await tester.tap(options.first);
     await tester.pump();
     await tester.tap(find.text('KONTROL ET'));
     await tester.pump();
