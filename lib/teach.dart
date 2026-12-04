@@ -54,7 +54,7 @@ void _grid(Canvas canvas, Size size, double box) {
   }
 }
 
-/// EKG kağıdı şeması: küçük kare, büyük kare ve zaman ekseni.
+/// EKG kâğıdı şeması: küçük kare, büyük kare ve zaman ekseni.
 class PaperDiagram extends StatelessWidget {
   const PaperDiagram({super.key});
 
@@ -215,7 +215,7 @@ class TeachView extends StatelessWidget {
           const SizedBox(height: 6),
           const EcgStrip(rhythmId: 'nsr', seed: 12, height: 110, label: false),
           const SizedBox(height: 14),
-          Text(t('Düzensiz düzensiz: aralıklar rastgele', 'Irregularly irregular: the intervals are random'), style: ts(14, 800, C.heartDark)),
+          Text(t('Düzen yok: aralıklar rastgele', 'Irregularly irregular: the intervals are random'), style: ts(14, 800, C.heartDark)),
           const SizedBox(height: 6),
           const EcgStrip(rhythmId: 'af', seed: 12, height: 110, label: false),
         ]);
