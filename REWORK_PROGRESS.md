@@ -115,7 +115,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] mobitz2
 - [x] av2to1
 - [x] av3
-- [ ] paced
+- [x] paced
 
 ## D · Ritimler
 

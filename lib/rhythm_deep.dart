@@ -626,7 +626,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Kalp pili ventriküle (ya da atriyuma) çok kısa bir elektrik darbesi gönderir. Şeritte bu darbe ince, dik bir çizgi olarak görülür: pacing spike.',
       'Spike’ın ardından gelen QRS çoğu zaman geniştir, çünkü uyarı normal yoldan değil pil elektrotundan yayılır.',
     ],
-    remember: 'Spike’ın ardından QRS geliyorsa yakalama var, gelmiyorsa yok.',
+    remember: 'Uyarı çizgisinden sonra QRS görünüyorsa yakalama var. QRS görünmüyorsa yakalama yok.',
     causes: [
       'Hastalıklı sinüs sendromu, tam AV blok ve diğer bradikardi nedenleri.',
       'Geçici pacing: akut infarkt, kalp ameliyatı, ilaç zehirlenmesi.',
