@@ -233,114 +233,35 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] 34 Türkçe ritim ve 3 temel dersin akışı, soru sayısı ve bölüm bütünlüğü sınandı.
 - [ ] Gerçek kullanıcılarla 5–8 dakika hedefi ve uzun bölümlerin elle kısaltılması.
 
-## F · Ritimler
-
-- [x] nsr
-- [x] sinBrady
-- [x] sinTachy
-- [x] sinArr
-- [x] sinPause
-- [x] pac
-- [x] wap
-- [x] mat
-- [x] at
-- [x] af
-- [x] flutter
-- [x] svt
-- [x] junctional
-- [x] pjc
-- [x] accJunc
-- [x] pvc
-- [x] bigeminy
-- [x] trigeminy
-- [x] nsvt
-- [x] idio
-- [x] aivr
-- [x] vt
-- [x] polyVT
-- [x] torsades
-- [x] vf
-- [x] asystole
-- [x] pea
-- [x] agonal
-- [x] av1
-- [x] mobitz1
-- [x] mobitz2
-- [x] av2to1
-- [x] av3
-- [x] paced
-
-## C · Türkçe kaynaklar
-
-- [x] `lib/badges.dart`
-- [x] `lib/config.dart`
-- [x] `lib/course.dart`
-- [x] `lib/game.dart`
-- [x] `lib/lang_picker.dart`
-- [x] `lib/main.dart`
-- [x] `lib/mascot.dart`
-- [x] `lib/names.dart`
-- [x] `lib/reminders.dart`
-- [x] `lib/rhythm_comparison.dart`
-- [x] `lib/rhythm_deep.dart`
-- [x] `lib/rhythms.dart`
-- [x] `lib/screens_atlas.dart`
-- [x] `lib/screens_board.dart`
-- [x] `lib/screens_game.dart`
-- [x] `lib/screens_home.dart`
-- [x] `lib/screens_lesson.dart`
-- [x] `lib/screens_pro.dart`
-- [x] `lib/screens_profile.dart`
-- [x] `lib/sources.dart`
-- [x] `lib/state.dart`
-- [x] `lib/store.dart`
-- [x] `lib/strip.dart`
-- [x] `lib/teach.dart`
-- [x] `lib/theme.dart`
-- [x] `i18n/store/tr.json`
-- [x] `fastlane/metadata/tr`
-
-## D · Öğrenme fikirleri
-
-- [x] İki şeritte tek fark
-- [x] Görmeden hatırla
-- [x] Beş adımı sırala
-- [x] İlk bakışta işaretle
-- [x] Kareleri karşılaştır
-- [x] Son turda bir kez daha
-
-- [x] 34 Türkçe ritim ve 3 temel dersin akışı, soru sayısı ve bölüm bütünlüğü sınandı.
-- [ ] Gerçek kullanıcılarla 5–8 dakika hedefi ve uzun bölümlerin elle kısaltılması.
-
 ## E · Ekranlar
 
-- [ ] Ders kapak sayfası
-- [ ] Açılış
-- [ ] İlk karşılama
-- [ ] Alıştırmalar
-- [ ] Ders akışı
-- [ ] Öğretim sayfası
-- [ ] Soru ve cevap seçenekleri
-- [ ] Ders geri bildirimi
-- [ ] Ders sonucu ve yeni rozetler
-- [ ] Ders başarısızlığı
-- [ ] Atlas ritim listesi
-- [ ] Atlas koleksiyonu
-- [ ] Ritim kartı ve dört sekme
-- [ ] Ritim detay rotası
-- [ ] Ritim tanıtımı
-- [ ] Kaynaklar
-- [ ] Şerit karşılaştırması
-- [ ] Rozetler
-- [ ] Zayıf noktalar
-- [ ] Profil
-- [ ] Dil seçimi
-- [ ] Ad seçimi
-- [ ] Sıralama
-- [ ] Günlük görevler
-- [ ] 60 saniye turu
-- [ ] Başlangıç bildirimleri ve ödül panelleri
-- [ ] Üyelik ekranı
+- [x] Ders kapak sayfası
+- [x] Açılış
+- [x] İlk karşılama
+- [x] Alıştırmalar
+- [x] Ders akışı
+- [x] Öğretim sayfası
+- [x] Soru ve cevap seçenekleri
+- [x] Ders geri bildirimi
+- [x] Ders sonucu ve yeni rozetler
+- [x] Ders başarısızlığı
+- [x] Atlas ritim listesi
+- [x] Atlas koleksiyonu
+- [x] Ritim kartı ve dört sekme
+- [x] Ritim detay rotası
+- [x] Ritim tanıtımı
+- [x] Kaynaklar
+- [x] Şerit karşılaştırması
+- [x] Rozetler
+- [x] Zayıf noktalar
+- [x] Profil
+- [x] Dil seçimi
+- [x] Ad seçimi
+- [x] Sıralama
+- [x] Günlük görevler
+- [x] 60 saniye turu
+- [x] Başlangıç bildirimleri ve ödül panelleri
+- [x] Üyelik ekranı
 
 ## F · Diller
 
