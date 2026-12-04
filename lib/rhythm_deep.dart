@@ -139,13 +139,13 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'wap': RhythmDeep(
     how: [
-      'Pacemaker görevi atımdan atıma SA nod, atriyum ve AV nod arasında gezinir.',
+      'Pacemaker görevi atımdan atıma sinüs düğümü, atriyum ve AV düğümü arasında gezinir.',
       'Her odağın P dalgası farklı şekildedir ve PR aralığı buna göre hafifçe oynar. Hız normaldir, 100’ün altındadır.',
     ],
-    remember: 'En az üç farklı P şekli ve hız 100’ün altında: gezgin pacemaker.',
+    remember: 'Gezgin atriyal pacemaker ritminde P dalgası en az üç farklı şekilde görünür. Hız 100’ün altındadır.',
     causes: [
       'Yüksek vagal tonus: sporcular, uyku.',
-      'KOAH ve diğer akciğer hastalıkları.',
+      'kronik obstrüktif akciğer hastalığı ve diğer akciğer hastalıkları.',
       'Sağlıklı genç kişilerde de görülebilir.',
     ],
     patient: [

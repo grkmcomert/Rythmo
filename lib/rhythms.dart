@@ -462,10 +462,10 @@ final List<Rhythm> trRhythms = [
   ),
   const Rhythm(
     id: 'wap',
-    trap: 'En sık karıştığı: multifokal atriyal taşikardi. Gezgin atriyal pacemakerde hız 100’ün altındadır, multifokal atriyal taşikardide üstünde.',
+    trap: 'En sık karıştığı: multifokal atriyal taşikardi. Gezgin atriyal pacemakerda hız 100’ün altındadır, multifokal atriyal taşikardide üstünde.',
     field: FieldNote(
       'Hız 100’ün altında, P’leri değişen ritim: genellikle tedavi gerekmez.',
-      ['Hasta kararlıysa izle.', 'Zemini ara: KOAH, hipoksi, ilaç etkisi.', 'Hız 100’ü geçerse multifokal atriyal taşikardiye dönmüş say ve oksijenasyona odaklan.'],
+      ['Hasta kararlıysa izle.', 'Zemini ara: kronik obstrüktif akciğer hastalığı, hipoksi, ilaç etkisi.', 'Hız 100’ü geçerse multifokal atriyal taşikardiye dönmüş say ve oksijenasyona odaklan.'],
       ['Kardiyoversiyon ya da antiaritmik verme, gerekmez.', 'Hız normal diye nedeni araştırmayı atlama.'],
     ),
     name: 'Gezgin Atriyal Pacemaker',
@@ -476,20 +476,20 @@ final List<Rhythm> trRhythms = [
     pr: 'Değişken (hafifçe oynar)',
     qrs: 'Dar',
     window: 6,
-    summary: 'Uyarının doğduğu yer SA nod ile atriyumdaki diğer odaklar arasında gezer: P dalgalarının şekli yavaş yavaş değişir, hız normaldir.',
+    summary: 'Uyarının doğduğu yer sinüs düğümü ile atriyumdaki diğer odaklar arasında gezer: P dalgalarının şekli yavaş yavaş değişir, hız normaldir.',
     clue: 'Hız 100’ün altında, ritim hafif düzensiz, P dalgalarının şekli atımdan atıma değişiyor, QRS dar.',
     tips: [
       'En az 3 farklı P şekli ara. Şekil bir anda değil, yavaş yavaş değişir.',
       'Hız 100’ün altı. 100’ü geçerse multifokal atriyal taşikardi olur.',
       'PR aralığı P’nin şekline göre hafifçe değişir.',
-      'Sporcuda, yaşlıda ve KOAH’ta görülebilir, çoğu zaman zararsızdır.',
+      'Sporcuda, yaşlıda ve kronik obstrüktif akciğer hastalığında görülebilir, çoğu zaman zararsızdır.',
     ],
-    clinic: 'Genellikle tedavi gerekmez. Zemindeki nedeni (KOAH, hipoksi, ilaç) düşün.',
+    clinic: 'Genellikle tedavi gerekmez. Zemindeki nedeni (kronik obstrüktif akciğer hastalığı, hipoksi, ilaç) düşün.',
     danger: Danger.safe,
     similar: ['mat', 'sinArr', 'pac'],
     tf: [
-      ('Gezgin atriyal pacemakerde hız 100/dk’nın altındadır.', true),
-      ('Gezgin atriyal pacemakerde P dalgaları hep aynı şekildedir.', false),
+      ('Gezgin atriyal pacemakerda hız 100/dk’nın altındadır.', true),
+      ('Gezgin atriyal pacemakerda P dalgaları hep aynı şekildedir.', false),
     ],
   ),
   const Rhythm(

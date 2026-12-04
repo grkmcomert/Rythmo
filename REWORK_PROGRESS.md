@@ -88,7 +88,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] sinArr
 - [x] sinPause
 - [x] pac
-- [ ] wap
+- [x] wap
 - [ ] mat
 - [ ] at
 - [ ] af
