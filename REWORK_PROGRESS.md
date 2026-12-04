@@ -5,7 +5,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 ## Aşamalar
 
 - [x] A · Keşif, önceki tur onarımı ve ölçüm
-- [ ] B · Tam ritim adları
+- [x] B · Tam ritim adları
 - [ ] C · Türkçe metin
 - [ ] D · Ders akışı ve etkileşimler
 - [ ] E · Arayüz ve erişilebilirlik
@@ -41,44 +41,44 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] Lehçe varlıklarda ve çeviri kaynaklarında 79 metin güncellendi. Lehçe kısaltma sayacı sıfır.
 - [x] Rusça varlıklarda ve çeviri kaynaklarında 92 metin güncellendi. Kiril harfli kısaltmalar da denetime eklendi.
 - [x] Üretimdeki 16 dilin ritim kısaltması denetimi sıfır bulgu veriyor.
-- [ ] Dinamik başlıklar dışındaki cümle içi adları ve bildirimleri iki dilli sunum açısından denetle.
+- [x] Açıklama, Atlas ve alıştırma metinlerinin adları ile ritim bildirimi ortak İngilizce ad sözlüğüne bağlandı. 320 dp ders geri bildirimi test edildi.
 
 ## B · Ritimler
 
-- [ ] nsr
-- [ ] sinBrady
-- [ ] sinTachy
-- [ ] sinArr
-- [ ] sinPause
-- [ ] pac
-- [ ] wap
-- [ ] mat
-- [ ] at
-- [ ] af
-- [ ] flutter
-- [ ] svt
-- [ ] junctional
-- [ ] pjc
-- [ ] accJunc
-- [ ] pvc
-- [ ] bigeminy
-- [ ] trigeminy
-- [ ] nsvt
-- [ ] idio
-- [ ] aivr
-- [ ] vt
-- [ ] polyVT
-- [ ] torsades
-- [ ] vf
-- [ ] asystole
-- [ ] pea
-- [ ] agonal
-- [ ] av1
-- [ ] mobitz1
-- [ ] mobitz2
-- [ ] av2to1
-- [ ] av3
-- [ ] paced
+- [x] nsr
+- [x] sinBrady
+- [x] sinTachy
+- [x] sinArr
+- [x] sinPause
+- [x] pac
+- [x] wap
+- [x] mat
+- [x] at
+- [x] af
+- [x] flutter
+- [x] svt
+- [x] junctional
+- [x] pjc
+- [x] accJunc
+- [x] pvc
+- [x] bigeminy
+- [x] trigeminy
+- [x] nsvt
+- [x] idio
+- [x] aivr
+- [x] vt
+- [x] polyVT
+- [x] torsades
+- [x] vf
+- [x] asystole
+- [x] pea
+- [x] agonal
+- [x] av1
+- [x] mobitz1
+- [x] mobitz2
+- [x] av2to1
+- [x] av3
+- [x] paced
 
 ## C · Ritimler
 

@@ -176,6 +176,34 @@ const kEnglishNames = <String, String>{
 /// İngilizce dışındaki arayüzler ritmin İngilizce adını da gösterebilir.
 String? englishNameOf(Rhythm r) => Lang.i.code == 'en' ? null : kEnglishNames[r.id];
 
+String englishRhythmNames(Iterable<String> ids, {String visibleText = ''}) {
+  if (Lang.i.code == 'en') return '';
+  final visible = visibleText.toLowerCase();
+  return ids.map((id) => kEnglishNames[id]).whereType<String>()
+      .where((name) => !visible.contains(name.toLowerCase())).toSet().join(', ');
+}
+
+/// Identify only names already printed in the text. Longer names take priority
+/// so an explanation of polymorphic tachycardia does not also label its parent.
+Iterable<String> rhythmIdsNamedIn(String text) sync* {
+  final rhythms = [...kRhythms]..sort((a, b) => b.name.length.compareTo(a.name.length));
+  String normalize(String value) {
+    if (Lang.i.code == 'tr') value = value.replaceAll('I', 'ı').replaceAll('İ', 'i');
+    return value.toLowerCase();
+  }
+  var remaining = normalize(text);
+  final matches = <(int, String)>[];
+  for (final rhythm in rhythms) {
+    final name = normalize(rhythm.name);
+    final index = remaining.indexOf(name);
+    if (index == -1) continue;
+    matches.add((index, rhythm.id));
+    remaining = remaining.replaceAll(name, ' ' * name.length);
+  }
+  matches.sort((a, b) => a.$1.compareTo(b.$1));
+  yield* matches.map((match) => match.$2);
+}
+
 /// Seçili dile göre ritim listesi. Türkçe ve İngilizce yazılmış içeriktir; diğer diller
 /// İngilizce içeriğin çevirisidir (assets/i18n). Aynı dilde aynı nesneler döner (soru seçenekleri karşılaştırılır).
 List<Rhythm> get kRhythms => switch (Lang.i.code) { 'tr' => trRhythms, 'en' => enRhythms, _ => _localized() };

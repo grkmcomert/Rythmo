@@ -18,21 +18,21 @@ class RhythmComparison extends StatelessWidget {
       else Text(t('İki şeridi incele. Hangi bulgu kararını değiştirir?',
           'Study both strips. Which finding changes your interpretation?'), style: Txt.body),
       if (!rhythm.identifiable || !other.identifiable)
-        Text(t('Nabızsız elektriksel aktivite örneğinde hasta yanıtsızdır ve nabız alınamaz. Bu bilgiyi şeritle birlikte değerlendir.',
-            'In the pulseless electrical activity example the patient is unresponsive and has no pulse. Interpret the strip alongside this finding.'), style: Txt.small),
+        RhythmNameText(t('Nabızsız elektriksel aktivite örneğinde hasta yanıtsızdır ve nabız alınamaz. Bu bilgiyi şeritle birlikte değerlendir.',
+            'In the pulseless electrical activity example the patient is unresponsive and has no pulse. Interpret the strip alongside this finding.'), rhythmId: 'pea', style: Txt.small),
       for (final r in [rhythm, other]) ...[
         const SizedBox(height: 12),
         RhythmNameText.rhythm(r, style: ts(15, 900, C.ink)),
         const SizedBox(height: 4),
         EcgStrip(rhythmId: r.id, seed: 2, window: 6, height: 110, label: false, animateIn: false),
-        if (atlasDetail) Padding(padding: const EdgeInsets.only(top: 6), child: Text(r.clue, style: Txt.body)),
+        if (atlasDetail) Padding(padding: const EdgeInsets.only(top: 6), child: RhythmNameText(r.clue, findMentions: true, style: Txt.body)),
       ],
       if (!atlasDetail) ExpansionTile(
         tilePadding: EdgeInsets.zero,
         title: Text(t('Bulguları karşılaştır', 'Compare the findings'), style: Txt.h3),
         children: [
           for (final r in [rhythm, other])
-            ListTile(contentPadding: EdgeInsets.zero, title: RhythmNameText.rhythm(r), subtitle: Text(r.clue, style: Txt.body)),
+            ListTile(contentPadding: EdgeInsets.zero, title: RhythmNameText.rhythm(r), subtitle: RhythmNameText(r.clue, findMentions: true, style: Txt.body)),
         ],
       ),
     ]);

@@ -10,6 +10,8 @@ class RhythmNameText extends StatelessWidget {
     this.text, {
     super.key,
     this.rhythmId,
+    this.additionalRhythmIds = const [],
+    this.findMentions = false,
     this.style,
     this.textAlign = TextAlign.start,
   });
@@ -19,18 +21,22 @@ class RhythmNameText extends StatelessWidget {
 
   final String text;
   final String? rhythmId;
+  final List<String> additionalRhythmIds;
+  final bool findMentions;
   final TextStyle? style;
   final TextAlign textAlign;
 
   @override
   Widget build(BuildContext context) {
-    final english = kEnglishNames[rhythmId];
     final primary = Text(text, style: style ?? Txt.body, textAlign: textAlign);
-    if (Lang.i.code == 'en' ||
-        english == null ||
-        text.toLowerCase() == english.toLowerCase()) {
-      return primary;
-    }
+    if (Lang.i.code == 'en') return primary;
+    final ids = [
+      if (rhythmId case final id?) id,
+      ...additionalRhythmIds,
+      if (findMentions) ...rhythmIdsNamedIn(text),
+    ];
+    final english = englishRhythmNames(ids, visibleText: text);
+    if (english.isEmpty) return primary;
 
     return Column(
       mainAxisSize: MainAxisSize.min,

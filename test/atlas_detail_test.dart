@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/rhythms.dart';
+import 'package:rythmo/rhythm_name.dart';
 import 'package:rythmo/screens_atlas.dart';
 import 'package:rythmo/rhythm_deep.dart';
 import 'package:rythmo/sources.dart';
@@ -21,7 +22,8 @@ void main() {
     final r = rhythmById('af')!;
     await tester.pumpWidget(MaterialApp(home: RhythmDetailScreen(r: r)));
     expect(find.text(r.name), findsOneWidget);
-    expect(find.text(r.englishName), findsOneWidget);
+    final name = find.widgetWithText(RhythmNameText, r.name);
+    expect(find.descendant(of: name, matching: find.text(r.englishName)), findsOneWidget);
     expect(find.text(r.variants.last.note), findsOneWidget);
     for (final (tab, content) in [
       ('Anla', kDeep[r.id]!.remember),

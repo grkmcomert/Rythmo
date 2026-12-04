@@ -510,7 +510,7 @@ class _LessonScreenState extends State<LessonScreen> {
       Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
         Pulsi(size: 80, mood: _mood),
         const SizedBox(width: 4),
-        Expanded(child: Bubble(child: RhythmNameText(q.prompt, rhythmId: q.promptRhythmId, style: ts(17, 800, C.ink, 1.35)))),
+        Expanded(child: Bubble(child: RhythmNameText(q.prompt, rhythmId: q.promptRhythmId, findMentions: true, style: ts(17, 800, C.ink, 1.35)))),
       ]),
       const SizedBox(height: 16),
       if (q.kind == QKind.strip) ...[
@@ -538,7 +538,7 @@ class _LessonScreenState extends State<LessonScreen> {
                   child: Row(children: [
                     _Badge(String.fromCharCode(65 + i), _stateOf(i)),
                     const SizedBox(width: 12),
-                    Expanded(child: RhythmNameText(q.options[i], rhythmId: q.optionRhythmId(i), style: ts(16.5, 800, C.ink, 1.3))),
+                    Expanded(child: RhythmNameText(q.options[i], rhythmId: q.optionRhythmId(i), findMentions: true, style: ts(16.5, 800, C.ink, 1.3))),
                   ]),
                 ),
         ),
@@ -579,50 +579,56 @@ class _LessonScreenState extends State<LessonScreen> {
     final ok = _ok;
     final right = q.kind == QKind.stripPick ? t('Şerit {0}', 'Strip {0}', [q.options[q.answer]]) : q.options[q.answer];
     return Container(
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .55),
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
       color: ok ? C.mintBg : C.heartBg,
       child: SafeArea(
         top: false,
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(color: ok ? C.mint : C.heart, shape: BoxShape.circle),
-              child: Icon(ok ? Icons.check_rounded : Icons.close_rounded, color: Colors.white, size: 24),
-            ),
-            const SizedBox(width: 10),
-            Expanded(child: Text(ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length], style: ts(22, 900, ok ? C.mintDark : C.heartDark))),
-            if (ok && _combo >= 2) ...[ComboFlame(combo: _combo), const SizedBox(width: 6)],
-            if (ok) Text('+${answerXp(_combo)} XP', style: ts(16, 900, C.sunDark)),
-          ]),
-          if (ok && _combo >= 3) ...[
-            const SizedBox(height: 6),
-            Text(
-              _combo == 3 || _combo == 5 || _combo == 8
-                  ? t('Üst üste {0} doğru! XP artık ×{1}', '{0} in a row! XP is now ×{1}', [_combo, comboMultiplier(_combo)])
-                  : t('Üst üste {0} doğru, böyle devam!', '{0} in a row, keep going!', [_combo]),
-              style: ts(15, 900, C.orangeDark),
-            ),
-          ],
-          if (!ok && _brokenCombo >= 3) ...[
-            const SizedBox(height: 6),
-            Text(t('{0} doğru yanıttan sonra seri sona erdi.','Your {0}-answer combo broke!', [_brokenCombo]), style: ts(15, 900, C.heartDark)),
-          ],
-          if (_goldSaved) ...[
-            const SizedBox(height: 6),
-            Row(children: [
-              const Icon(Icons.favorite_rounded, color: Color(0xFFE5A100), size: 20),
-              const SizedBox(width: 6),
-              Expanded(child: Text(t('Altın kalp devreye girdi, ders kurtuldu!', 'Your golden heart kicked in and saved the lesson!'), style: ts(15, 900, const Color(0xFF8A6100)))),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Flexible(child: SingleChildScrollView(
+            primary: false,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(color: ok ? C.mint : C.heart, shape: BoxShape.circle),
+                  child: Icon(ok ? Icons.check_rounded : Icons.close_rounded, color: Colors.white, size: 24),
+                ),
+                const SizedBox(width: 10),
+                Expanded(child: Text(ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length], style: ts(22, 900, ok ? C.mintDark : C.heartDark))),
+                if (ok && _combo >= 2) ...[ComboFlame(combo: _combo), const SizedBox(width: 6)],
+                if (ok) Text('+${answerXp(_combo)} XP', style: ts(16, 900, C.sunDark)),
+              ]),
+              if (ok && _combo >= 3) ...[
+                const SizedBox(height: 6),
+                Text(
+                  _combo == 3 || _combo == 5 || _combo == 8
+                      ? t('Üst üste {0} doğru! XP artık ×{1}', '{0} in a row! XP is now ×{1}', [_combo, comboMultiplier(_combo)])
+                      : t('Üst üste {0} doğru, böyle devam!', '{0} in a row, keep going!', [_combo]),
+                  style: ts(15, 900, C.orangeDark),
+                ),
+              ],
+              if (!ok && _brokenCombo >= 3) ...[
+                const SizedBox(height: 6),
+                Text(t('{0} doğru yanıttan sonra seri sona erdi.','Your {0}-answer combo broke!', [_brokenCombo]), style: ts(15, 900, C.heartDark)),
+              ],
+              if (_goldSaved) ...[
+                const SizedBox(height: 6),
+                Row(children: [
+                  const Icon(Icons.favorite_rounded, color: Color(0xFFE5A100), size: 20),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text(t('Altın kalp devreye girdi, ders kurtuldu!', 'Your golden heart kicked in and saved the lesson!'), style: ts(15, 900, const Color(0xFF8A6100)))),
+                ]),
+              ],
+              const SizedBox(height: 10),
+              if (!ok) ...[
+                RhythmNameText(t('Doğru cevap: {0}', 'Correct answer: {0}', [right]), rhythmId: q.optionRhythmId(q.answer), findMentions: true, style: ts(15.5, 900, C.heartDark, 1.3)),
+                const SizedBox(height: 4),
+              ],
+              RhythmNameText(q.explain, rhythmId: ok || q.optionRhythmIds.isEmpty ? q.explanationRhythmId : null, findMentions: ok || q.optionRhythmIds.isEmpty, style: ts(14.5, 700, ok ? C.mintDark : C.heartDark, 1.35)),
             ]),
-          ],
-          const SizedBox(height: 10),
-          if (!ok) ...[
-            RhythmNameText(t('Doğru cevap: {0}', 'Correct answer: {0}', [right]), rhythmId: q.optionRhythmId(q.answer), style: ts(15.5, 900, C.heartDark, 1.3)),
-            const SizedBox(height: 4),
-          ],
-          RhythmNameText(q.explain, rhythmId: ok || q.optionRhythmIds.isEmpty ? q.explanationRhythmId : null, style: ts(14.5, 700, ok ? C.mintDark : C.heartDark, 1.35)),
+          )),
           const SizedBox(height: 14),
           PuffButton(color: ok ? C.mint : C.heart, shadow: ok ? C.mintDark : C.heartDark, onTap: _next, child: Text(t('DEVAM', 'CONTINUE'))),
         ]),

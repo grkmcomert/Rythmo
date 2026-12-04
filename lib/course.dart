@@ -42,6 +42,13 @@ class Lesson {
   String? get rhythmId => kind == LessonKind.rhythm ? rhythmIds.firstOrNull : null;
   String get name => rhythmId == null ? t(title, titleEn) : rhythmById(rhythmId!)?.name ?? t(title, titleEn);
   String get desc => t(blurb, blurbEn);
+
+  List<String> get descriptionRhythmIds => switch (id) {
+    'p_arrest' => const ['vf', 'vt', 'asystole', 'pea', 'torsades'],
+    'p_irreg' => const ['af', 'flutter', 'mat', 'pac', 'sinArr'],
+    'p_wide' => const ['pvc', 'vt', 'torsades', 'idio', 'paced'],
+    _ => const [],
+  };
 }
 
 class Unit {

@@ -968,12 +968,10 @@ class PracticePage extends StatelessWidget {
                       if (i > 0 && !Progress.i.pro) ...[const SizedBox(width: 8), const ProTag(small: true)],
                     ]),
                     const SizedBox(height: 2),
-                    Text(
-                      (i == 0 || Progress.i.pro) && !practiceReady(kPractice[i])
-                          ? (i == 0 ? t('2 ritim dersi bitirince açılır.', 'Unlocks after 2 rhythm lessons.') : t('Bu turdaki ritimlerden en az ikisini öğrenmen gerekiyor.', 'You need to have learned at least two of the rhythms in this round.'))
-                          : kPractice[i].desc,
-                      style: Txt.small,
-                    ),
+                    if ((i == 0 || Progress.i.pro) && !practiceReady(kPractice[i]))
+                      Text(i == 0 ? t('2 ritim dersi bitirince açılır.', 'Unlocks after 2 rhythm lessons.') : t('Bu turdaki ritimlerden en az ikisini öğrenmen gerekiyor.', 'You need to have learned at least two of the rhythms in this round.'), style: Txt.small)
+                    else
+                      RhythmNameText(kPractice[i].desc, additionalRhythmIds: kPractice[i].descriptionRhythmIds, style: Txt.small),
                   ]),
                 ),
                 Icon(

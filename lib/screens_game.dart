@@ -840,7 +840,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
         ],
       ]),
       const SizedBox(height: 10),
-      RhythmNameText(q.prompt, rhythmId: q.promptRhythmId, style: ts(17, 800, C.ink, 1.3)),
+      RhythmNameText(q.prompt, rhythmId: q.promptRhythmId, findMentions: true, style: ts(17, 800, C.ink, 1.3)),
       const SizedBox(height: 12),
       if (q.kind == QKind.strip) ...[
         EcgStrip(key: ValueKey('b$_qn'), rhythmId: q.stripId!, seed: q.seed, height: 150, animateIn: false),
@@ -937,7 +937,7 @@ class _BlitzOpt extends StatelessWidget {
             border: Border.all(color: border, width: 2.4),
             boxShadow: [BoxShadow(color: border, offset: const Offset(0, 3))],
           ),
-          child: RhythmNameText(text, rhythmId: rhythmId, style: ts(16, 800, C.ink, 1.25)),
+          child: RhythmNameText(text, rhythmId: rhythmId, findMentions: true, style: ts(16, 800, C.ink, 1.25)),
         ),
       ),
     );

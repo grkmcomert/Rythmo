@@ -17,9 +17,9 @@ Flutter 3.50.1 varsayılan analizinde kullanım ömrü bilgileri görünür. `fl
 
 34 İngilizce ders başlığı tam ad sözlüğüyle eşleştirildi ve `Rhythm.abbr` kaldırıldı. Paylaşılan bileşen ritim adlarını Atlas kartında, öğretim başlığında, seçeneklerde, sonuçlarda ve zayıf noktalarda satıra sığacak biçimde gösterir. İngilizce arayüz tek ad gösterir. Türkçe, Almanca ve Arapça ayrı ayrı sınandı. Şıklar karıştığında veya tekrar sorulduğunda doğru ritim kimliği korunur.
 
-Yeni kaynak anahtarı bulunan 61 metin, dil dosyasında yeni değer yoksa eski çevirisini okumayı sürdürür. Bu uyumluluk eşlemesi geçicidir. Canlı 16 dildeki eski cümleleri tam adlarla yeniden yazma işi açık. `flutter test test/no_abbreviations_test.dart` artık aynı kapıyı normal test paketinde işletiyor.
+Yeni kaynak anahtarı bulunan 61 metin, dil dosyasında yeni değer yoksa önceki anahtardaki çeviriyi okumayı sürdürür. Bu uyumluluk eşlemesi geçicidir. `flutter test test/no_abbreviations_test.dart` kaynak ve dil dosyalarındaki kısaltmaları normal test paketinde denetliyor.
 
-Bu noktada normal Flutter paketi 71 testle yeşil. Ayrı tam ad denetiminde Dart kaynakları ve bağlam istisnaları geçiyor. Dil dosyası denetimi açık. Flutter analizinde 0 hata, 0 uyarı ve 34 kullanım ömrü bilgisi var.
+Faz B sonunda 77 Flutter testi geçti ve `lib/` ile 16 dil dosyasında kısaltma sayacı sıfır. 320 dp ve 1,5 metin ölçeğinde uzun ritim seçeneği, yanlış cevap geri bildirimi ve Devam düğmesi sınandı. Flutter analizinde 0 hata, 0 uyarı ve 34 kullanım ömrü bilgisi var. İngilizceyle aynı metin, katı yer tutucu farkı ve güncel kaynağa göre eksik çeviri sayaçları F kapsamında açık.
 
 ### Arapça tam adlar
 

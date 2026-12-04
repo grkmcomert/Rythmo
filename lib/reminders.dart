@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 import 'l10n.dart';
+import 'rhythms.dart';
 import 'state.dart';
 import 'browser_reminders_stub.dart' if (dart.library.js_interop) 'browser_reminders.dart' as browser;
 
@@ -25,12 +26,19 @@ class Reminders {
   static List<(String, String)> get _messages => [
         (t('Pulsi seni bekliyor 💓', 'Pulsi is waiting for you 💓'), t('Bugünkü dersin yalnızca birkaç dakika sürer.', 'Today’s lesson takes just a few minutes.')),
         (t('Bir ritim, birkaç dakika ⚡', 'One rhythm, a few minutes ⚡'), t('Kısa bir tur at, gözün monitöre alışsın.', 'Take a quick round and train your eye for the monitor.')),
-        (t('Ventriküler fibrilasyon mu, ventriküler taşikardi mi? 🤔', 'Ventricular fibrillation or ventricular tachycardia? 🤔'), t('Sahada saniyeler önemli. Bugün de biraz pratik yap.', 'Seconds matter in the field. Get a little practice in today.')),
+        _rhythmReminder,
         (t('Monitör başına geç 🩺', 'Back to the monitor 🩺'), t('Yeni bir ritim öğrenmenin tam zamanı.', 'It’s the perfect time to learn a new rhythm.')),
         (t('Günlük hedefin seni bekliyor 🎯', 'Your daily goal is waiting 🎯'), t('Bugün de 50 XP hedefine ulaş.', 'Hit your 50 XP goal today too.')),
         (t('Sıralamada yerini koru 🏆', 'Hold your spot on the board 🏆'), t('Haftalık sıralamada bir ders fark yaratır.', 'One lesson can move you up the weekly board.')),
         (t('Kalbin dilini unutma 💬', 'Keep speaking the heart’s language 💬'), t('Kısa bir tekrar bilgiyi kalıcı yapar.', 'A short review makes it stick.')),
       ];
+
+  static (String, String) get _rhythmReminder {
+    final title = t('Ventriküler fibrilasyon mu, ventriküler taşikardi mi? 🤔', 'Ventricular fibrillation or ventricular tachycardia? 🤔');
+    final names = englishRhythmNames(const ['vf', 'vt'], visibleText: title);
+    final message = t('Sahada saniyeler önemli. Bugün de biraz pratik yap.', 'Seconds matter in the field. Get a little practice in today.');
+    return (title, [if (names.isNotEmpty) names, message].join('\n'));
+  }
 
   static (String, String) get _streakMessage {
     final s = Progress.i.shownStreak;

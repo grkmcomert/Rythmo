@@ -253,7 +253,7 @@ class TeachView extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (page.leadTitle.isNotEmpty) Text(page.leadTitle, style: ts(14, 900, const Color(0xFF8A6100))),
             if (page.leadTitle.isNotEmpty) const SizedBox(height: 4),
-            Text(page.lead, style: ts(16, 800, C.ink, 1.35)),
+            RhythmNameText(page.lead, findMentions: true, style: ts(16, 800, C.ink, 1.35)),
           ]),
         ),
         const SizedBox(height: 16),
@@ -266,7 +266,7 @@ class TeachView extends StatelessWidget {
               padding: const EdgeInsets.only(top: 7, right: 12),
               child: Container(width: 9, height: 9, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
             ),
-            Expanded(child: Text(p, style: Txt.body)),
+            Expanded(child: RhythmNameText(p, findMentions: true, style: Txt.body)),
           ]),
         ),
       if (page.rows.isNotEmpty) ...[

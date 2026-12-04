@@ -291,7 +291,7 @@ class _RhythmCardState extends State<RhythmCard> {
           const SizedBox(height: 10),
           DangerChip(r.danger, label: harmlessLabel(r)),
           const SizedBox(height: 12),
-          Text(r.summary, style: Txt.body),
+          RhythmNameText(r.summary, findMentions: true, style: Txt.body),
           if (widget.showClue) ...[
             const SizedBox(height: 14),
             _Callout(title: t('Tek cümlede', 'In one sentence'), text: r.clue),
@@ -440,7 +440,7 @@ class _Bullets extends StatelessWidget {
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Padding(padding: EdgeInsets.only(top: 8), child: Icon(Icons.circle, size: 6, color: C.heart)),
             const SizedBox(width: 10),
-            Expanded(child: Text(items[i], style: Txt.body)),
+            Expanded(child: RhythmNameText(items[i], findMentions: true, style: Txt.body)),
           ]),
         ),
     ]);
@@ -466,7 +466,7 @@ class _Callout extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(title, style: ts(13.5, 900, dark)),
         const SizedBox(height: 4),
-        Text(text, style: ts(15.5, 800, C.ink, 1.35)),
+        RhythmNameText(text, findMentions: true, style: ts(15.5, 800, C.ink, 1.35)),
       ]),
     );
   }
@@ -508,11 +508,11 @@ class _VariantsPanel extends StatelessWidget {
         Text('Aynı ritim her zaman aynı görünmez.', style: Txt.small),
         for (var k = 0; k < r.variants.length; k++) ...[
           const SizedBox(height: 14),
-          Text(r.variants[k].name, style: ts(15.5, 900, C.ink)),
+          RhythmNameText(r.variants[k].name, findMentions: true, style: ts(15.5, 900, C.ink)),
           const SizedBox(height: 6),
           EcgStrip(key: ValueKey('vg${r.id}$k'), rhythmId: r.id, seed: Synth.variantSeed(r.id, k), height: 110, label: false, animateIn: false),
           const SizedBox(height: 6),
-          Text(r.variants[k].note, style: Txt.body),
+          RhythmNameText(r.variants[k].note, findMentions: true, style: Txt.body),
         ],
       ]),
     );
@@ -754,7 +754,7 @@ class FieldPanel extends StatelessWidget {
             trailing: pro ? null : const ProTag(small: true),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               if (pro)
-                (r.field != null ? _FieldBody(f: r.field!) : Text(r.clinic, style: Txt.body))
+                (r.field != null ? _FieldBody(f: r.field!) : RhythmNameText(r.clinic, findMentions: true, style: Txt.body))
               else
                 Row(children: [
                   const Icon(Icons.lock_rounded, color: C.heartDark, size: 20),
@@ -792,7 +792,7 @@ class _FieldBody extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Kilit bilgi', style: ts(13, 900, C.heartDark)),
           const SizedBox(height: 4),
-          Text(f.key, style: ts(16, 900, C.ink, 1.35)),
+          RhythmNameText(f.key, findMentions: true, style: ts(16, 900, C.ink, 1.35)),
         ]),
       ),
       if (kShockGuides[f.shock] != null) ...[const SizedBox(height: 12), _ShockBox(kind: f.shock)],
@@ -802,7 +802,7 @@ class _FieldBody extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 8),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(width: 26, child: Text('${i + 1}.', style: ts(15, 900, C.heartDark))),
-            Expanded(child: Text(f.steps[i], style: Txt.body)),
+            Expanded(child: RhythmNameText(f.steps[i], findMentions: true, style: Txt.body)),
           ]),
         ),
       if (f.avoid.isNotEmpty) const SizedBox(height: 4),
@@ -812,7 +812,7 @@ class _FieldBody extends StatelessWidget {
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const Padding(padding: EdgeInsets.only(top: 1), child: Icon(Icons.warning_amber_rounded, color: C.heartDark, size: 19)),
             const SizedBox(width: 6),
-            Expanded(child: Text(a, style: ts(14.5, 800, C.heartDark, 1.35))),
+            Expanded(child: RhythmNameText(a, findMentions: true, style: ts(14.5, 800, C.heartDark, 1.35))),
           ]),
         ),
     ]);
@@ -834,7 +834,7 @@ class _ShockBox extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(kind == 'none' ? 'Bu ritimde şok var mı?' : 'Şok mu, kardiyoversiyon mu?', style: ts(13, 900, const Color(0xFF8A6100))),
         const SizedBox(height: 4),
-        Text(g.rule, style: ts(15.5, 900, C.ink, 1.35)),
+        RhythmNameText(g.rule, findMentions: true, style: ts(15.5, 900, C.ink, 1.35)),
         const SizedBox(height: 8),
         for (final x in g.points)
           Padding(
@@ -842,7 +842,7 @@ class _ShockBox extends StatelessWidget {
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               const Padding(padding: EdgeInsets.only(top: 7), child: Icon(Icons.circle, size: 6, color: Color(0xFF8A6100))),
               const SizedBox(width: 8),
-              Expanded(child: Text(x, style: Txt.body)),
+              Expanded(child: RhythmNameText(x, findMentions: true, style: Txt.body)),
             ]),
           ),
       ]),
