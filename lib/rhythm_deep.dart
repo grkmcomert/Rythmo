@@ -83,10 +83,10 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'sinArr': RhythmDeep(
     how: [
-      'Nefes alınca vagal tonus azalır ve SA nod hızlanır; nefes verilince vagal tonus artar ve yavaşlar.',
+      'Nefes alınca vagal tonus azalır ve sinüs düğümü hızlanır; nefes verilince vagal tonus artar ve yavaşlar.',
       'Sonuç, nefesle birlikte kısalıp uzayan R-R aralıklarıdır. P dalgaları hep aynı şekildedir.',
     ],
-    remember: 'Nefes al hızlan, nefes ver yavaşla. P’ler yerinde, şekilleri hep aynı.',
+    remember: 'Nefes alırken hız artar, verirken azalır. P dalgalarının şekli değişmez.',
     causes: [
       'Genç ve sağlıklı kişilerde, özellikle çocuklarda sık görülür.',
       'Uykuda ve dinlenirken belirginleşir.',
