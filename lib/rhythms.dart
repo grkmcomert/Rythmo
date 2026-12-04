@@ -1001,7 +1001,7 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: ventriküler taşikardi. Akselere idyoventriküler ritim yavaştır (40-100), düzenlidir ve genellikle hasta kararlıdır. Ventriküler taşikardiden daha yavaş.',
     field: FieldNote(
       'Çoğunlukla zararsız bir “reperfüzyon ritmi”: antiaritmikle bastırma.',
-      ['Nabız ve belirtileri kontrol et.', 'MI sonrası damar açıldıysa (trombolitik ya da PCI) beklenen bir bulgudur.', 'Belirtisiz ve kararlıysa tedavi gerekmez, izle.', 'Hemodinami bozulursa hekimle yönet.', 'Ventriküler taşikardiye dönüşürse ventriküler taşikardi algoritmasına geç.'],
+      ['Nabız ve belirtileri kontrol et.', 'miyokart enfarktüsü sonrası damar açıldıysa (trombolitik ya da perkütan koroner girişim) beklenen bir bulgudur.', 'Belirtisiz ve kararlıysa tedavi gerekmez, izle.', 'Hemodinami bozulursa hekimle yönet.', 'Ventriküler taşikardiye dönüşürse ventriküler taşikardi algoritmasına geç.'],
       ['Lidokain ya da amiodaronla bastırma.', 'ventriküler taşikardi sanıp şok verme: hız düşük ve hasta kararlıysa gerekmez.'],
     ),
     name: 'Akselere İdyoventriküler Ritim',
@@ -1013,11 +1013,11 @@ final List<Rhythm> trRhythms = [
     qrs: 'Geniş',
     window: 6,
     summary: 'Ventrikül, kaçış hızından daha hızlı (40-100/dk) ateşler: düzenli, geniş QRS ve P yok. “Reperfüzyon ritmi” olarak da bilinir.',
-    clue: 'Düzenli, geniş QRS, hız 40-100, P yok. Çoğunlukla MI sonrası damar açıldıktan sonra görülür.',
+    clue: 'Düzenli, geniş QRS, hız 40-100, P yok. Çoğunlukla miyokart enfarktüsü sonrası damar açıldıktan sonra görülür.',
     tips: [
       'Hız 40-100: idyoventriküler ritimden hızlı, ventriküler taşikardiden yavaş.',
       'Geniş QRS, P yok, ritim düzenli.',
-      'Trombolitik ya da PCI sonrası damar açılınca sık görülür (reperfüzyon ritmi).',
+      'Trombolitik ya da perkütan koroner girişim sonrası damar açılınca sık görülür (reperfüzyon ritmi).',
       'Çoğunlukla kısa sürer ve zararsızdır.',
     ],
     clinic: 'Belirtisiz ve kararlıysa izle, antiaritmikle bastırma. Hemodinami bozulursa hekimle birlikte yönet. Ventriküler taşikardiye dönüşürse ventriküler taşikardi algoritması.',
@@ -1028,7 +1028,7 @@ final List<Rhythm> trRhythms = [
       ('Akselere idyoventriküler ritimin hızı 150-250/dk’dır.', false),
     ],
     scenario: Scenario(
-      'MI hastasına PCI yapıldıktan sonra monitörde 75/dk, geniş ve düzenli bir ritim görülüyor. Hasta rahat, tansiyon 120/80. Yaklaşımın ne olur?',
+      'miyokart enfarktüsü hastasına perkütan koroner girişim yapıldıktan sonra monitörde 75/dk, geniş ve düzenli bir ritim görülüyor. Hasta rahat, tansiyon 120/80. Yaklaşımın ne olur?',
       ['İzle, antiaritmik verme', 'Hemen amiodaron yükle', 'Asenkron şok ver', 'Senkronize kardiyoversiyon uygula'],
       'Hasta kararlıyken yavaş akselere idyoventriküler ritim çoğunlukla zararsız bir reperfüzyon ritmidir: izlenir, antiaritmikle bastırılmaz.',
     ),

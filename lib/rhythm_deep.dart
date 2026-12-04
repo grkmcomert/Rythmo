@@ -388,9 +388,9 @@ const Map<String, RhythmDeep> kDeep = {
   'aivr': RhythmDeep(
     how: [
       'Ventrikül odağı kendi doğal hızından (20-40) daha hızlı ateşler: 40-100/dk. Ventriküler taşikardiye göre yavaştır.',
-      'SA nod bu odaktan daha yavaşsa ritim ventriküle geçer; SA nod hızlanınca ritmi geri alır. Bu yüzden ritim kendiliğinden başlar ve biter.',
+      'Sinüs düğümü bu odaktan daha yavaşsa ritim ventriküle geçer; sinüs düğümü hızlanınca ritmi geri alır. Bu yüzden ritim kendiliğinden başlar ve biter.',
     ],
-    remember: 'Ventriküler taşikardinin yavaşı: geniş QRS ama hız 100’ün civarında ya da altında.',
+    remember: 'Ventriküler taşikardiye benzeyen geniş QRS’ler var. Hız 100 civarında ya da daha düşük.',
     causes: [
       'Reperfüzyon: infarkt sonrası tıkalı damar açıldığında klasik bir işarettir.',
       'Digoksin toksisitesi, kalp hastalığı.',
