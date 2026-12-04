@@ -87,12 +87,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
       };
 
   List<(IconData, String, String)> get _features => [
-        (Icons.medical_services_rounded, t('Sahada ne yapılır?', 'What to do in the field'), t('Her ritim için ilaç, şok ve pacing yaklaşımı ile vaka soruları', 'Drug, shock and pacing approach for every rhythm, plus case questions')),
+        (Icons.medical_services_rounded, t('Sahada ne yapılır?', 'What to do in the field'), t('Ritimlere göre ilaç, şok ve kalp uyarımı notları. Vaka soruları da dahil.', 'Drug, shock and pacing approach for every rhythm, plus case questions')),
         (Icons.lock_open_rounded, t('Tüm bölümler', 'All units'), t('Nodal, ventriküler, kalp durması, bloklar ve büyük final', 'Nodal, ventricular, cardiac arrest, blocks and the grand finale')),
-        (Icons.block_rounded, t('Reklamsız', 'No ads'), t('Banner ve ödüllü reklamların hepsi kalkar', 'Every banner and rewarded ad is removed')),
+        (Icons.block_rounded, t('Reklamsız', 'No ads'), t('Derslerde ve diğer ekranlarda reklam görmezsin', 'Every banner and rewarded ad is removed')),
         (Icons.all_inclusive_rounded, t('Sınırsız kalp', 'Unlimited hearts'), t('Hata yapınca ders bitmez, istediğin kadar dene', 'Mistakes never end a lesson, keep trying as long as you like')),
         (Icons.bolt_rounded, t('Şok mu, değil mi?', 'Shock or no shock?'), t('Nabızsız hastada hızlı karar turu ve tüm alıştırmalar', 'A fast-decision round for pulseless patients and every practice round')),
-        (Icons.insights_rounded, t('Zayıf nokta analizi', 'Weak spot analysis'), t('Hangi ritimde hata yaptığını gör, özel tur çöz', 'See which rhythms you miss and play a custom round')),
+        (Icons.insights_rounded, t('Zayıf nokta analizi', 'Weak spot analysis'), t('Zorlandığın ritimleri gör ve onlarla alıştırma yap', 'See which rhythms you miss and play a custom round')),
         (Icons.military_tech_rounded, t('Rozet koleksiyonu', 'Badge collection'), t('İlerlemeni 15 rozetle topla ve sergile', 'Collect and show off 15 badges')),
       ];
 
@@ -148,7 +148,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
           const SizedBox(height: 6),
           Center(child: Text('${Cfg.appName} Pro', style: ts(34, 900, Colors.white, 1.1))),
           const SizedBox(height: 4),
-          Center(child: Text(t('EKG’yi gerçekten öğrenmek isteyenler için', 'For those who truly want to master the ECG'), style: ts(15, 700, const Color(0xB3FFFFFF)), textAlign: TextAlign.center)),
+          Center(child: Text(t('Derslere, saha notlarına ve alıştırmalara tam erişim', 'For those who truly want to master the ECG'), style: ts(15, 700, const Color(0xB3FFFFFF)), textAlign: TextAlign.center)),
           const SizedBox(height: 16),
           if (plans.isEmpty && s.loading)
             const Padding(
@@ -443,7 +443,7 @@ class WeakSpotsSection extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [Flexible(child: Text(t('Zayıf noktaların', 'Your weak spots'), style: Txt.h3)), const SizedBox(width: 8), const ProTag()]),
                 const SizedBox(height: 2),
-                Text(t('Hangi ritimde hata yaptığını gör, o ritimlerden özel tur çöz.', 'See which rhythms you miss and play a custom round on them.'), style: Txt.small),
+                Text(t('Zorlandığın ritimleri gör ve onlarla alıştırma yap.', 'See which rhythms you miss and play a custom round on them.'), style: Txt.small),
               ]),
             ),
           ]),
@@ -460,7 +460,7 @@ class WeakSpotsSection extends StatelessWidget {
         ]),
         const SizedBox(height: 12),
         if (weak.isEmpty)
-          Text(t('Henüz yeterli veri yok. Birkaç ders çözdükçe en çok zorlandığın ritimler burada görünür.', 'Not enough data yet. As you finish a few lessons, the rhythms you struggle with most will show up here.'), style: Txt.bodySoft)
+          Text(t('Birkaç ders bitir. En çok zorlandığın ritimler burada görünecek.', 'Not enough data yet. As you finish a few lessons, the rhythms you struggle with most will show up here.'), style: Txt.bodySoft)
         else ...[
           for (final e in weak)
             Padding(
