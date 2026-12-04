@@ -146,6 +146,23 @@ const _localizedAliases = <String, Map<String, String>>{
     'BAVT': 'AVB-3',
     'MP': 'PM',
   },
+  'zh-Hans': {
+    '窦律': 'NSR',
+    '窦缓': 'SB',
+    '窦速': 'ST',
+    '窦不齐': 'SA',
+    '房早': 'PAC',
+    '多源房速': 'MAT',
+    '房颤': 'AF',
+    '房扑': 'AFL',
+    '室上速': 'SVT',
+    '交界律': 'JR',
+    '室早': 'PVC',
+    '室速': 'VT',
+    '室颤': 'VF',
+    'Ⅰ°AVB': 'AVB-1',
+    'Ⅲ°AVB': 'AVB-3',
+  },
 };
 
 final _abbreviationsByLocale = <String, RegExp>{};
@@ -182,6 +199,8 @@ Iterable<RegExpMatch> rhythmAbbreviationMatches(
       'SA' => _node.hasMatch(after),
       'ST' => _segmentAfter.hasMatch(after) || _segmentBefore.hasMatch(before),
       'PM' => _clock.hasMatch(before),
+      '房颤' || '房扑' || '室颤' => after.startsWith('动'),
+      '房早' || '室早' => after.startsWith('期'),
       _ => false,
     };
     if (!exempt) yield match;
