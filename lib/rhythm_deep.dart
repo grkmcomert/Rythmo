@@ -534,10 +534,10 @@ const Map<String, RhythmDeep> kDeep = {
   // ───────────── AV BLOKLAR ─────────────
   'av1': RhythmDeep(
     how: [
-      'Uyarı AV nodda yavaşlar ama hiçbir atım kaybolmaz: her P’yi bir QRS izler.',
+      'Uyarı AV düğümünde yavaşlar ama hiçbir atım kaybolmaz: her P’yi bir QRS izler.',
       'PR aralığı 0,20 sn’den uzundur ve her atımda aynıdır.',
     ],
-    remember: 'Her P’yi QRS izler ama PR uzun: 5 küçük kareden fazla ve sabit.',
+    remember: 'Her P dalgasını bir QRS izler. PR aralığı sabittir ve 5 küçük kareden uzundur.',
     causes: [
       'Yüksek vagal tonus, sporcular.',
       'İlaçlar: beta bloker, kalsiyum kanal blokeri, digoksin, amiodaron.',

@@ -1368,7 +1368,7 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: normal sinüs ritmi. 1. derece blokta PR 0,20 sn’den uzun ve her atımda aynıdır.',
     field: FieldNote(
       'Genelde zararsız: izle ve ilaç öyküsünü sor.',
-      ['Belirti ve ilaç öyküsünü sor: beta bloker, digoksin, kalsiyum kanal blokeri.', 'Yeni gelişmişse ya da MI ile birlikteyse monitörde izle, ilerleyebilir.', 'Kararlıysa tedavi gerekmez.'],
+      ['Belirti ve ilaç öyküsünü sor: beta bloker, digoksin, kalsiyum kanal blokeri.', 'Yeni gelişmişse ya da miyokart enfarktüsü ile birlikteyse monitörde izle, ilerleyebilir.', 'Kararlıysa tedavi gerekmez.'],
       ['Atropin ya da pacing gerekiyormuş gibi davranma: belirti yoksa gereksiz.'],
     ),
     name: '1. Derece AV Blok',
@@ -1386,7 +1386,7 @@ final List<Rhythm> trRhythms = [
       'Hiçbir P dalgası düşmez.',
       'Genelde zararsız; beta bloker, digoksin ve yüksek vagal tonusla ilişkili.',
     ],
-    clinic: 'Genelde tedavi gerekmez. Yeni gelişmiş ya da MI ile birlikteyse izle, ilerleyebilir.',
+    clinic: 'Genelde tedavi gerekmez. Yeni gelişmiş ya da miyokart enfarktüsü ile birlikteyse izle, ilerleyebilir.',
     danger: Danger.safe,
     similar: ['mobitz1', 'mobitz2', 'nsr'],
     tf: [

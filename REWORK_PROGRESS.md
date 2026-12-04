@@ -110,7 +110,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] asystole
 - [x] pea
 - [x] agonal
-- [ ] av1
+- [x] av1
 - [ ] mobitz1
 - [ ] mobitz2
 - [ ] av2to1
