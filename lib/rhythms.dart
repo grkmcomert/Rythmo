@@ -791,8 +791,8 @@ final List<Rhythm> trRhythms = [
     id: 'accJunc',
     trap: 'En sık karıştığı: normal sinüs ritmi. Akselere junctional ritimde P yok ya da ters, hız 60-100 civarı.',
     field: FieldNote(
-      'Dijital toksisitesini ve inferior MI’yı düşün: ritmi değil nedeni tedavi et.',
-      ['Belirti ve ilaç öyküsü sor, özellikle dijital.', 'Nedeni ara: inferior MI, miyokardit, kalp cerrahisi sonrası, elektrolit.', 'Belirtisizse izle.', 'Hız 100’ü geçip hasta kararsızlaşırsa hekimle yönet.'],
+      'Dijital toksisitesini ve inferior miyokart enfarktüsünü düşün: ritmi değil nedeni tedavi et.',
+      ['Belirti ve ilaç öyküsü sor, özellikle dijital.', 'Nedeni ara: inferior miyokart enfarktüsü, miyokardit, kalp cerrahisi sonrası, elektrolit.', 'Belirtisizse izle.', 'Hız 100’ü geçip hasta kararsızlaşırsa hekimle yönet.'],
       ['Bu ritmi bastırmak için antiaritmik verme: nedeni düzeltmek yeterlidir.'],
     ),
     variants: [
@@ -808,12 +808,12 @@ final List<Rhythm> trRhythms = [
     pr: 'Yok ya da 0,12 sn’den kısa',
     qrs: 'Dar',
     window: 5,
-    summary: 'AV nod çevresi sinüsten daha hızlı ateşler: ritim düzenli ve dar, P yok ya da ters. Junctional ritimden farkı hızıdır.',
+    summary: 'AV düğümü çevresi sinüsten daha hızlı ateşler: ritim düzenli ve dar, P yok ya da ters. Junctional ritimden farkı hızıdır.',
     clue: 'Düzenli, dar QRS, hız 60-100, P yok ya da ters.',
     tips: [
       'Junctional ritim 40-60, akselere 60-100, junctional taşikardi 100’ün üstü.',
       'P yok ya da ters (QRS’in önünde ya da arkasında).',
-      'Nedenler: dijital toksisitesi, inferior MI, kalp cerrahisi sonrası, miyokardit.',
+      'Nedenler: dijital toksisitesi, inferior miyokart enfarktüsü, kalp cerrahisi sonrası, miyokardit.',
       'Normal sinüs ritmine çok benzer: P’nin yokluğuna ya da ters olmasına bak.',
     ],
     clinic: 'Ritmi değil nedeni tedavi et: dijital toksisitesi, iskemi, elektrolit. Belirtisizse izle.',

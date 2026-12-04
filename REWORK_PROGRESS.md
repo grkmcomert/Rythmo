@@ -96,7 +96,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] svt
 - [x] junctional
 - [x] pjc
-- [ ] accJunc
+- [x] accJunc
 - [ ] pvc
 - [ ] bigeminy
 - [ ] trigeminy

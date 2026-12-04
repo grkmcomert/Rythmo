@@ -281,13 +281,13 @@ const Map<String, RhythmDeep> kDeep = {
   'accJunc': RhythmDeep(
     how: [
       'Kavşak odağı kendi doğal hızından (40-60) daha hızlı ateşler: 60-100/dk.',
-      'SA nodun hızıyla yarışır ve ritmi ele geçirir. P dalgası yine yok, ters ya da QRS’in hemen arkasındadır.',
+      'Sinüs düğümünün hızıyla yarışır ve ritmi ele geçirir. P dalgası yine yok, ters ya da QRS’in hemen arkasındadır.',
     ],
-    remember: 'Junctional ritim ama normal hızda: 60-100/dk.',
+    remember: 'Junctional ritim görünümü var. Hız normal aralıkta, 60-100/dk.',
     causes: [
       'Digoksin toksisitesi klasik bir nedendir.',
       'İnferior miyokard infarktüsü, kalp ameliyatı sonrası, miyokardit.',
-      'Hipokalemi, katekolamin etkisi, KOAH.',
+      'Hipokalemi, katekolamin etkisi, kronik obstrüktif akciğer hastalığı.',
     ],
     patient: [
       'Hız normal aralıkta olduğu için çoğunlukla belirtisizdir.',
