@@ -35,9 +35,9 @@ class Reward {
       };
 
   String get desc => switch (kind) {
-        RewardKind.xp => jackpot ? t('BÜYÜK İKRAMİYE!', 'JACKPOT!') : t('Bonus XP hesabına eklendi.', 'Bonus XP added to your total.'),
-        RewardKind.freeze => t('Bir gün çalışamazsan serin donar, bozulmaz.', 'Miss a day and your streak freezes instead of breaking.'),
-        RewardKind.goldHeart => t('Kalplerin bitecekken devreye girer ve dersi kurtarır.', 'Kicks in when you run out of hearts and saves the lesson.'),
+        RewardKind.xp => jackpot ? t('BÜYÜK İKRAMİYE!', 'JACKPOT!') : t('Bonus XP kazandın.', 'Bonus XP added to your total.'),
+        RewardKind.freeze => t('Bir gün ara verirsen seri koruman devreye girer.', 'Miss a day and your streak freezes instead of breaking.'),
+        RewardKind.goldHeart => t('Kalplerin bittiğinde dersine devam etmeni sağlar.', 'Kicks in when you run out of hearts and saves the lesson.'),
       };
 
   IconData get icon => switch (kind) {
@@ -120,7 +120,7 @@ class Quest {
         'perfect' => t('Bir dersi kusursuz bitir', 'Finish a lesson flawlessly'),
         'lessons' => t('{0} ders bitir', 'Finish {0} lessons', [target]),
         'xp' => t('{0} XP kazan', 'Earn {0} XP', [target]),
-        'blitz' => t('Bir 60 saniye turu oyna', 'Play a 60-second round'),
+        'blitz' => t('60 saniyelik bir tur oyna', 'Play a 60-second round'),
         _ => key,
       };
 

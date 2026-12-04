@@ -196,7 +196,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] `lib/badges.dart`
 - [ ] `lib/config.dart`
 - [x] `lib/course.dart`
-- [ ] `lib/game.dart`
+- [x] `lib/game.dart`
 - [ ] `lib/lang_picker.dart`
 - [ ] `lib/main.dart`
 - [ ] `lib/mascot.dart`
