@@ -501,7 +501,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Monitörde elektriksel olarak düzenli bir ritim vardır ama kalp etkili kasılmaz ya da kan dolaşımını sağlayamaz; nabız yoktur.',
       'Şerit normal görünebilir. Hasta ise kalp durması hâlindedir.',
     ],
-    remember: 'Ritim var, nabız yok: kalp elektrik üretiyor ama pompalamıyor.',
+    remember: 'Ritim var, nabız yok. Kalp elektrik üretiyor ama kan pompalamıyor.',
     causes: [
       'H’ler: hipovolemi, hipoksi, hidrojen iyonu (asidoz), hipo ya da hiperkalemi, hipotermi.',
       'T’ler: tansiyon pnömotoraks, tamponad, toksinler, tromboz (pulmoner ya da koroner).',

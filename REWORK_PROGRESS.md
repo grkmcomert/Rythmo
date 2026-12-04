@@ -108,7 +108,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] torsades
 - [x] vf
 - [x] asystole
-- [ ] pea
+- [x] pea
 - [ ] agonal
 - [ ] av1
 - [ ] mobitz1
