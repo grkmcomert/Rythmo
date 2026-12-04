@@ -125,6 +125,27 @@ const _localizedAliases = <String, Map<String, String>>{
     'BAV-1': 'AVB-1',
     'BAV-3': 'AVB-3',
   },
+  'pt-BR': {
+    'RSN': 'NSR',
+    'BS': 'SB',
+    'TS': 'ST',
+    'AS': 'SA',
+    'ESA': 'PAC',
+    'TAM': 'MAT',
+    'FA': 'AF',
+    'FLA': 'AFL',
+    'TSV': 'SVT',
+    'RJ': 'JR',
+    'ESV': 'PVC',
+    'BV': 'VB',
+    'RIV': 'IVR',
+    'TV': 'VT',
+    'FV': 'VF',
+    'AESP': 'PEA',
+    'BAV-1': 'AVB-1',
+    'BAVT': 'AVB-3',
+    'MP': 'PM',
+  },
 };
 
 final _abbreviationsByLocale = <String, RegExp>{};

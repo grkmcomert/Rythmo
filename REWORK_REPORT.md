@@ -41,6 +41,10 @@ Fransızca dil varlığı ve karşılık gelen çalışma metinlerinde 75 girdi 
 
 İtalyanca dil varlığı ve karşılık gelen çalışma metinlerinde 90 girdi güncellendi. Yerel kısaltmalar da taranıyor. Saha ve vaka metinlerinin kapsamlı anadil ve klinik incelemesi açık.
 
+### Brezilya Portekizcesinde tam adlar
+
+Brezilya Portekizcesi dil varlığı ve karşılık gelen çalışma metinlerinde 80 girdi güncellendi. Yerel tekil ve çoğul kısaltmalar tam adlarla değiştirildi. Terminoloji denetimi bu dil için sıfır kısaltma bildirdi.
+
 ## Klinik inceleme gerekenler
 
 - Polimorfik ventriküler taşikardi ve Torsades de Pointes saha rehberindeki değişiklikleri klinik editör, özellikle devam eden atak ile kendiliğinden biten atak ayrımı ve Türkçe vaka seçenekleri için doğrulamalı. Başlangıç onarımı mevcut doz ve enerji değerlerine dokunmadı. [AHA 2025 yetişkin ileri yaşam desteği, bölüm 16](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support)
