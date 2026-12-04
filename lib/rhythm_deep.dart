@@ -65,10 +65,10 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'sinTachy': RhythmDeep(
     how: [
-      'SA nod, vücudun artan ihtiyacına yanıt olarak hızlanır: ağrı, ateş, kanama, korku.',
+      'Sinüs düğümü, vücudun artan ihtiyacına yanıt olarak hızlanır: ağrı, ateş, kanama, korku.',
       'Hız yavaş yavaş artar, neden ortadan kalkınca yine yavaş yavaş düşer. Ani başlayıp ani bitmez.',
     ],
-    remember: 'Sinüs taşikardisi bir belirtidir, hastalık değil: ritmi değil nedeni ara.',
+    remember: 'Sinüs taşikardisi bir belirti. Önce hız artışının nedenini ara.',
     causes: [
       'Ateş, ağrı, anksiyete, efor.',
       'Kanama, dehidratasyon, hipovolemi, şok.',

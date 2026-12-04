@@ -84,7 +84,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 
 - [x] nsr
 - [x] sinBrady
-- [ ] sinTachy
+- [x] sinTachy
 - [ ] sinArr
 - [ ] sinPause
 - [ ] pac
