@@ -516,7 +516,7 @@ class _LessonScreenState extends State<LessonScreen> {
       if (q.kind == QKind.strip) ...[
         EcgStrip(key: ValueKey('s$_i${q.retry}'), rhythmId: q.stripId!, seed: q.seed, height: 160),
         const SizedBox(height: 4),
-        Center(child: Text(t('Şeride dokun, yeniden çizilsin', 'Tap the strip to redraw it'), style: Txt.small)),
+        Center(child: Text(t('Şeridi yeniden çizmek için dokun', 'Tap the strip to redraw it'), style: Txt.small)),
         const SizedBox(height: 12),
       ],
       for (var i = 0; i < q.options.length; i++)
@@ -611,14 +611,14 @@ class _LessonScreenState extends State<LessonScreen> {
               ],
               if (!ok && _brokenCombo >= 3) ...[
                 const SizedBox(height: 6),
-                Text(t('{0} doğru yanıttan sonra seri sona erdi.','Your {0}-answer combo broke!', [_brokenCombo]), style: ts(15, 900, C.heartDark)),
+                Text(t('{0} doğru cevaptan sonra kombo bitti.','Your {0}-answer combo broke!', [_brokenCombo]), style: ts(15, 900, C.heartDark)),
               ],
               if (_goldSaved) ...[
                 const SizedBox(height: 6),
                 Row(children: [
                   const Icon(Icons.favorite_rounded, color: Color(0xFFE5A100), size: 20),
                   const SizedBox(width: 6),
-                  Expanded(child: Text(t('Altın kalp devreye girdi, ders kurtuldu!', 'Your golden heart kicked in and saved the lesson!'), style: ts(15, 900, const Color(0xFF8A6100)))),
+                  Expanded(child: Text(t('Altın kalbin devreye girdi. Derse devam edebilirsin!', 'Your golden heart kicked in and saved the lesson!'), style: ts(15, 900, const Color(0xFF8A6100)))),
                 ]),
               ],
               const SizedBox(height: 10),
@@ -1068,7 +1068,7 @@ class FailScreen extends StatelessWidget {
             const SizedBox(height: 12),
             Text(t('Kalpler bitti!', 'Out of hearts!'), style: Txt.h1),
             const SizedBox(height: 8),
-            Text(t('Sorun değil. Atlas’a göz at, ritimleri bir daha incele ve yeniden dene.', 'No worries. Check the Atlas, review the rhythms and try again.'), style: Txt.bodySoft, textAlign: TextAlign.center),
+            Text(t('Atlas’ta ritimlere yeniden göz at. Hazır olduğunda tekrar dene.', 'No worries. Check the Atlas, review the rhythms and try again.'), style: Txt.bodySoft, textAlign: TextAlign.center),
             const Spacer(),
             PuffButton(
               onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => LessonScreen(lesson: lesson))),

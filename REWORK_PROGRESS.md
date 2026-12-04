@@ -209,7 +209,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] `lib/screens_board.dart`
 - [x] `lib/screens_game.dart`
 - [x] `lib/screens_home.dart`
-- [ ] `lib/screens_lesson.dart`
+- [x] `lib/screens_lesson.dart`
 - [ ] `lib/screens_pro.dart`
 - [ ] `lib/screens_profile.dart`
 - [ ] `lib/sources.dart`
