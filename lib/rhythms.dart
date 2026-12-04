@@ -718,8 +718,8 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: sinüs bradikardisi. Junctional ritimde P yok, ters ya da QRS’in arkasında.',
     field: FieldNote(
       'Yavaş, dar ve P’siz ritim: önce belirti var mı ona bak.',
-      ['Belirtisiz ve nabız yeterliyse izle.', 'Nedeni ara: dijital toksisitesi, MI (özellikle inferior), beta bloker, kalsiyum kanal blokeri, hipoksi.', 'Belirtiliyse bradikardi algoritması: atropin, pacing hazırlığı.', 'İlaç öyküsünü mutlaka sor.'],
-      ['Kaçış ritmini bastırmaya çalışma: SA nod susmuş ve bu ritim kalbi ayakta tutuyor.'],
+      ['Belirtisiz ve nabız yeterliyse izle.', 'Nedeni ara: dijital toksisitesi, miyokart enfarktüsü (özellikle inferior), beta bloker, kalsiyum kanal blokeri, hipoksi.', 'Belirtiliyse bradikardi algoritması: atropin, pacing hazırlığı.', 'İlaç öyküsünü mutlaka sor.'],
+      ['Kaçış ritmini bastırmaya çalışma: sinüs düğümü susmuş ve bu ritim kalbi ayakta tutuyor.'],
     ),
     variants: [
       RhythmVariant('P QRS’in arkasında', 'Ters P, QRS’i hemen izler (retrograd iletim).'),
@@ -734,10 +734,10 @@ final List<Rhythm> trRhythms = [
     pr: 'Yok ya da 0,12 sn’den kısa',
     qrs: 'Dar',
     window: 6,
-    summary: 'AV nod ya da çevresi pacemaker görevini devralır: P yok ya da ters.',
+    summary: 'AV düğümü ya da çevresi pacemaker görevini devralır: P yok ya da ters.',
     clue: 'Yavaş ve düzenli, QRS dar, P yok ya da ters.',
     tips: [
-      'SA nod susunca AV nod devreye girer (kaçış ritmi).',
+      'Sinüs düğümü susunca AV düğümü devreye girer (kaçış ritmi).',
       'P dalgası ya yok, ya ters, ya da QRS’in hemen arkasında.',
       'Hız 40-60/dk. 60-100 ise akselere junctional, 100 üstüyse junctional taşikardi.',
       'QRS dar çünkü ventrikül normal yoldan aktive olur.',

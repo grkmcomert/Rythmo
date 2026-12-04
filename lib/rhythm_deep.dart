@@ -245,12 +245,12 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'junctional': RhythmDeep(
     how: [
-      'SA nod susunca ya da çok yavaşlayınca AV nod ve çevresi (kavşak) pacemaker görevini üstlenir. Buna kaçış ritmi denir; hız 40-60/dk’dır.',
+      'Sinüs düğümü susunca ya da çok yavaşlayınca AV düğümü ve çevresi (kavşak) pacemaker görevini üstlenir. Buna kaçış ritmi denir; hız 40-60/dk’dır.',
       'Uyarı hem atriyumlara geriye hem ventriküllere ileriye gider. Bu yüzden P dalgası yoktur, ters olur ya da QRS’in hemen arkasında görünür.',
     ],
-    remember: 'P yok ya da ters, QRS dar, hız 40-60: AV nod kurtarıyor.',
+    remember: 'Hız 40-60 ve QRS dar. P dalgası yok ya da ters. AV düğümü devrede.',
     causes: [
-      'SA nodu baskılayan ilaçlar: beta bloker, kalsiyum kanal blokeri, digoksin.',
+      'Sinüs düğümü baskılayan ilaçlar: beta bloker, kalsiyum kanal blokeri, digoksin.',
       'İnferior miyokard infarktüsü, kalp ameliyatı sonrası.',
       'Yüksek vagal tonus, hastalıklı sinüs sendromu.',
     ],
