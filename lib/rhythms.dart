@@ -1463,11 +1463,11 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: sinüs bradikardisi. İki P’den birini QRS izlemiyorsa P’leri arayın.',
     field: FieldNote(
       'Mobitz 1 mi 2 mi anlaşılmaz: QRS genişse ya da hasta kararsızsa Mobitz 2 gibi hareket et.',
-      ['Belirti ve bilinci değerlendir.', 'QRS darsa büyük olasılıkla AV nod düzeyindedir (Mobitz 1’e yakın): izle.', 'QRS genişse His-Purkinje düzeyini düşün: pedleri tak, pacing’e hazır ol.', 'Kararsızsa transkutanöz pacing. Atropin yalnızca dar QRS’te denenebilir.', 'Tam bloğa ilerleyebilir: sürekli monitör.'],
+      ['Belirti ve bilinci değerlendir.', 'QRS darsa büyük olasılıkla AV düğümü düzeyindedir (Mobitz 1’e yakın): izle.', 'QRS genişse His-Purkinje düzeyini düşün: pedleri tak, pacing’e hazır ol.', 'Kararsızsa transkutanöz pacing. Atropin yalnızca dar QRS’te denenebilir.', 'Tam bloğa ilerleyebilir: sürekli monitör.'],
       ['Atropini geniş QRS’li 2:1 blokta kurtarıcı sanma.'],
     ),
     variants: [
-      RhythmVariant('Dar QRS’li 2:1 blok', 'AV nod düzeyi düşündürür.'),
+      RhythmVariant('Dar QRS’li 2:1 blok', 'AV düğümü düzeyi düşündürür.'),
       RhythmVariant('Geniş QRS’li 2:1 blok', 'His-Purkinje düzeyi düşündürür, daha tehlikelidir.'),
     ],
     name: '2:1 AV Blok',
@@ -1483,7 +1483,7 @@ final List<Rhythm> trRhythms = [
     tips: [
       'İki P’den biri iletilir, biri bloke olur.',
       'PR sabit. Mobitz 1 mi 2 mi olduğu şeritten ayırt edilemez.',
-      'QRS darsa AV nod düzeyi (Mobitz 1’e yakın), genişse His-Purkinje düzeyi (Mobitz 2’ye yakın) düşünülür.',
+      'QRS darsa AV düğümü düzeyi (Mobitz 1’e yakın), genişse His-Purkinje düzeyi (Mobitz 2’ye yakın) düşünülür.',
       'Gizli kalan P’yi bulmak için T dalgasının tepesine ve inişine bak.',
     ],
     clinic: 'Belirtiye ve QRS genişliğine göre yönet. Geniş QRS ya da belirti varsa Mobitz 2 gibi: transkutanöz pacing hazırlığı, atropine güvenme. Dar QRS’te atropin denenebilir.',

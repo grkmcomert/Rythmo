@@ -590,13 +590,13 @@ const Map<String, RhythmDeep> kDeep = {
       'Her ikinci P iletilir: iki P için bir QRS vardır. İletilen atımlarda PR sabittir.',
       'Art arda iki iletilen atım olmadığı için PR’nin uzayıp uzamadığı görülemez: bloğun Mobitz 1 mi Mobitz 2 mi olduğu şeritten kesin ayırt edilemez.',
     ],
-    remember: 'İki P, bir QRS: P’lerin yarısı iletilmiyor.',
+    remember: 'İki P dalgasına bir QRS düşer. P dalgalarının yarısı iletilir.',
     causes: [
       'Mobitz 1 nedenleri: vagal tonus, ilaçlar, inferior infarkt.',
       'Mobitz 2 nedenleri: anterior infarkt, iletim sistemi hastalığı.',
     ],
     patient: [
-      'QRS darsa blok genellikle AV nod düzeyindedir. QRS genişse His-Purkinje düzeyi daha olasıdır ve daha tehlikelidir.',
+      'QRS darsa blok genellikle AV düğümü düzeyindedir. QRS genişse His-Purkinje düzeyi daha olasıdır ve daha tehlikelidir.',
       'Hız yavaşsa belirti oluşur: baş dönmesi, hipotansiyon, bilinç bulanıklığı.',
       'Tür belirsizse ve hasta kararsızsa pacing hazırlığı yap.',
     ],
