@@ -181,7 +181,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 Bubble(
                   child: Text(
                     _step == 0
-                        ? t('Selam! Ben Pulsi. Seni EKG ustası yapmaya geldim. Hazırsan başlayalım!', 'Hi! I’m Pulsi. I’m here to turn you into an ECG pro. Ready when you are!')
+                        ? t('Selam, ben Pulsi! EKG şeritlerini birlikte okuyacağız. Hazırsan başlayalım!', 'Hi! I’m Pulsi. I’m here to turn you into an ECG pro. Ready when you are!')
                         : kIsWeb ? t('Profilinde hangi adı kullanalım?', 'Which name should appear on your profile?')
                         : t('Önce seni tanıyayım. Adın ne? Sıralamada bu adla görüneceksin.', 'First, let me get to know you. What’s your name? It’s the name you’ll appear under on the leaderboard.'),
                     style: ts(18, 800, C.ink, 1.35),
@@ -940,7 +940,7 @@ class PracticePage extends StatelessWidget {
         Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
           const Pulsi(size: 96, mood: PulsiMood.cheer),
           const SizedBox(width: 6),
-          Expanded(child: Bubble(child: Text(t('Antrenman zamanı! Kasları değil, gözleri çalıştırıyoruz.', 'Training time! We’re working your eyes, not your muscles.'), style: ts(16, 800, C.ink, 1.3)))),
+          Expanded(child: Bubble(child: Text(t('Alıştırma zamanı! Şeritte öğrendiğin ipuçlarını ara.', 'Training time! We’re working your eyes, not your muscles.'), style: ts(16, 800, C.ink, 1.3)))),
         ]),
         const SizedBox(height: 20),
         const _BlitzCard(),
