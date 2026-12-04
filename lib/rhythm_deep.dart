@@ -518,7 +518,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Ölmekte olan kalp, çok yavaş, düzensiz, geniş ve şekli bozuk birkaç atım üretir.',
       'Bu atımlar etkili kasılma sağlamaz ve nabız vermez; ardından çoğunlukla asistoli gelir.',
     ],
-    remember: 'Yavaş, düzensiz, geniş atımlar ve nabız yok: son atımlar.',
+    remember: 'Yavaş, düzensiz ve geniş atımlar var. Nabız alınamıyor.',
     causes: [
       'Kalp durmasından sonra ilerleyen hipoksi ve asidoz.',
       'Ağır şok, zehirlenme, ağır hiperkalemi.',
