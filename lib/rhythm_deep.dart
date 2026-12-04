@@ -173,13 +173,13 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'at': RhythmDeep(
     how: [
-      'Atriyumda SA nod dışında tek bir odak hızlı ve düzenli ateşler (150-250/dk).',
+      'Atriyumda sinüs düğümü dışında tek bir odak hızlı ve düzenli ateşler (150-250/dk).',
       'P dalgası sinüsünkinden farklı görünür (ters ya da sivri). Hız çok yüksekse P, T dalgasının içine gömülebilir.',
     ],
-    remember: 'Hızlı, düzenli, P farklı: SA nod dışındaki tek bir atriyal odak.',
+    remember: 'Ritim hızlı ve düzenli. P dalgasının farklı şekli sinüs düğümü dışındaki tek odağı düşündürür.',
     causes: [
       'Digoksin toksisitesi, özellikle AV bloklu atriyal taşikardi.',
-      'Yapısal kalp hastalığı, kalp ameliyatı sonrası, KOAH.',
+      'Yapısal kalp hastalığı, kalp ameliyatı sonrası, kronik obstrüktif akciğer hastalığı.',
       'Elektrolit bozukluğu, uyarıcı maddeler, alkol.',
       'Bazı kişilerde belirgin bir neden yoktur.',
     ],

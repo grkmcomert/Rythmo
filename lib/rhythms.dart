@@ -531,7 +531,7 @@ final List<Rhythm> trRhythms = [
       [
         'KARARSIZ: senkronize kardiyoversiyon. SYNC açık, bilinçliyse sedasyon, protokol enerjisi, tuşu basılı tut.',
         'KARARLI: şok yok. Vagal manevra, olmazsa adenozin. Adenozin atriyal taşikardiyi sonlandırmayabilir, yalnızca yavaşlatıp P’leri gösterebilir.',
-        '12 derivasyonlu EKG çek, nedeni ara: dijital toksisitesi, KOAH, elektrolit, iskemi.',
+        '12 derivasyonlu EKG çek, nedeni ara: dijital toksisitesi, kronik obstrüktif akciğer hastalığı, elektrolit, iskemi.',
         'Hız kontrolü ve ileri tedavi hekim kararıdır.',
       ],
       [
@@ -554,7 +554,7 @@ final List<Rhythm> trRhythms = [
       'P dalgası var ama sinüs P’sinden farklı: ters ya da sivri.',
       'Genellikle ısınarak başlar: ilk atımlar yavaş, sonra hız oturur. Supraventriküler taşikardi aniden başlar.',
       'Hız 150-200 civarı, ritim düzenli, QRS dar.',
-      'Dijital toksisitesi, KOAH ve elektrolit bozuklukları ile ilişkilidir.',
+      'Dijital toksisitesi, kronik obstrüktif akciğer hastalığı ve elektrolit bozuklukları ile ilişkilidir.',
     ],
     clinic: 'Kararsızsa senkronize kardiyoversiyon. Kararlıysa supraventriküler taşikardi yaklaşımı: vagal manevra, adenozin. Adenozin atriyal taşikardiyi sonlandırmayabilir, yalnızca yavaşlatıp P’leri ortaya çıkarabilir. Nedeni araştır.',
     danger: Danger.watch,
