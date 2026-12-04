@@ -5,7 +5,29 @@ class Source {
   final String title, cite, doi;
 
   String get url => 'https://doi.org/$doi';
+
+  /// Kılavuzun adındaki yıl (ör. "2018 ACC/AHA/HRS Guideline" için 2018); adında yıl yoksa künyedeki yayın yılı.
+  String get year => (_yearRe.firstMatch(title) ?? _yearRe.firstMatch(cite))?.group(0) ?? '';
 }
+
+final _yearRe = RegExp(r'\b(?:19|20)\d{2}\b');
+
+/// Atlas kartında etiket olarak gösterilen kısa adlar (kılavuz + yıl). Yıl [Source.year] ile uyumlu olmalı.
+const kSourceShort = <String, String>{
+  'ahaAls': 'AHA ALS 2025',
+  'ercAls': 'ERC ALS 2021',
+  'ecgStd': 'AHA/ACC/HRS EKG 2007',
+  'ecgIvcd': 'AHA/ACCF/HRS EKG iletim 2009',
+  'brady': 'ACC/AHA/HRS Bradikardi 2018',
+  'svt': 'ACC/AHA/HRS SVT 2015',
+  'svtEsc': 'ESC SVT 2019',
+  'af': 'ACC/AHA AF 2023',
+  'afEsc': 'ESC AF 2024',
+  'va': 'AHA/ACC/HRS Ventriküler aritmi 2017',
+  'vaEsc': 'ESC Ventriküler aritmi 2022',
+  'tdp': 'AHA/ACCF Torsades 2010',
+  'revert': 'REVERT 2015',
+};
 
 const kSources = <String, Source>{
   'ahaAls': Source(
@@ -114,3 +136,24 @@ const kRhythmSources = <String, List<String>>{
 };
 
 List<Source> sourcesFor(String rhythmId) => [for (final k in kRhythmSources[rhythmId] ?? const ['ecgStd', 'ahaAls']) kSources[k]!];
+
+/// Ritim ölçütleri (hız, düzen, P, PR, QRS) ve ayırt etme ipuçları için dayanak kaynakları.
+/// EKG standardı yoksa (VF, asistoli, PEA gibi) ritmin tanımı kılavuzdan gelir ve tüm kaynaklar döner.
+List<String> criteriaKeysFor(String rhythmId) {
+  final all = kRhythmSources[rhythmId] ?? const ['ecgStd', 'ahaAls'];
+  final ecg = [for (final k in all) if (k == 'ecgStd' || k == 'ecgIvcd') k];
+  return ecg.isEmpty ? all : ecg;
+}
+
+/// "Sahada ne yapılır?" bilgisinin dayandığı tedavi kılavuzları (EKG standartları hariç).
+List<String> managementKeysFor(String rhythmId) {
+  final all = kRhythmSources[rhythmId] ?? const ['ecgStd', 'ahaAls'];
+  final rest = [for (final k in all) if (k != 'ecgStd' && k != 'ecgIvcd') k];
+  return rest.isEmpty ? all : rest;
+}
+
+/// Şok ve kardiyoversiyon bilgisinin dayandığı resüsitasyon kılavuzları.
+List<String> shockKeysFor(String rhythmId) => [for (final k in managementKeysFor(rhythmId)) if (k == 'ahaAls' || k == 'ercAls') k];
+
+/// Anahtar listesinin tek satırlık okunur hâli: "AHA ALS 2025 · ACC/AHA/HRS Bradikardi 2018".
+String shortLine(List<String> keys) => [for (final k in keys) kSourceShort[k] ?? kSources[k]?.title ?? k].join(' · ');

@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:flutter/foundation.dart' show kDebugMode;
+import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'ads.dart';
@@ -181,6 +181,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   child: Text(
                     _step == 0
                         ? t('Selam! Ben Pulsi. Seni EKG ustası yapmaya geldim. Hazırsan başlayalım!', 'Hi! I’m Pulsi. I’m here to turn you into an ECG pro. Ready when you are!')
+                        : kIsWeb ? t('Profilinde hangi adı kullanalım?', 'Which name should appear on your profile?')
                         : t('Önce seni tanıyayım. Adın ne? Sıralamada bu adla görüneceksin.', 'First, let me get to know you. What’s your name? It’s the name you’ll appear under on the leaderboard.'),
                     style: ts(18, 800, C.ink, 1.35),
                   ),
@@ -270,7 +271,7 @@ class _NavBar extends StatelessWidget {
         (Icons.school_rounded, t('Öğren', 'Learn')),
         (Icons.menu_book_rounded, 'Atlas'),
         (Icons.fitness_center_rounded, t('Alıştır', 'Practice')),
-        (Icons.leaderboard_rounded, t('Sıralama', 'Ranks')),
+        (Icons.leaderboard_rounded, kIsWeb ? t('İlerlemem', 'Progress') : t('Sıralama', 'Ranks')),
         (Icons.person_rounded, t('Profil', 'Profile')),
       ];
 
@@ -289,7 +290,7 @@ class _NavBar extends StatelessWidget {
                 child: _HoldFor(
                   // Gizli PIN (Pro aç/kapat): profil sekmesine 5 sn basılı tut.
                   // Release derlemede kapalı (kProPinEnabled).
-                  enabled: i == 4 && kProPinEnabled,
+                  enabled: !kIsWeb && i == 4 && kProPinEnabled,
                   onHeld: () => askProPin(context),
                   child: GestureDetector(
                   behavior: HitTestBehavior.opaque,

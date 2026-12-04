@@ -97,6 +97,18 @@ class Rhythm {
   final Danger danger;
   final List<(String, bool)> tf;
   final List<String> similar;
+  String get englishName => kEnglishNames[id] ?? name;
+  String get bilingualName => Lang.i.code == 'en' || name.toLowerCase() == englishName.toLowerCase()
+      ? name
+      : '$name\n$englishName';
+
+  Rhythm? get comparison {
+    for (final candidate in similar) {
+      final other = rhythmById(candidate);
+      if (other != null) return other;
+    }
+    return null;
+  }
   final Scenario? scenario;
   final bool identifiable;
   final double window;
@@ -116,6 +128,48 @@ class Rhythm {
 const kShockableIds = {'vf', 'vt', 'torsades', 'polyVT'};
 
 bool isShockable(String id) => kShockableIds.contains(id);
+
+/// Ritimlerin İngilizce tam adları. Birçok ritim İngilizce adıyla daha çok tanınır; Türkçe arayüzde
+/// Türkçe adın altında gösterilir. Kısaltma kullanılmaz.
+const kEnglishNames = <String, String>{
+  'nsr': 'Normal Sinus Rhythm',
+  'sinBrady': 'Sinus Bradycardia',
+  'sinTachy': 'Sinus Tachycardia',
+  'sinArr': 'Sinus Arrhythmia',
+  'sinPause': 'Sinus Pause (Sinus Arrest)',
+  'pac': 'Premature Atrial Contraction',
+  'wap': 'Wandering Atrial Pacemaker',
+  'mat': 'Multifocal Atrial Tachycardia',
+  'at': 'Atrial Tachycardia',
+  'af': 'Atrial Fibrillation',
+  'flutter': 'Atrial Flutter',
+  'svt': 'Supraventricular Tachycardia',
+  'junctional': 'Junctional (Nodal) Rhythm',
+  'pjc': 'Premature Junctional Contraction',
+  'accJunc': 'Accelerated Junctional Rhythm',
+  'pvc': 'Premature Ventricular Contraction',
+  'bigeminy': 'Ventricular Bigeminy',
+  'trigeminy': 'Ventricular Trigeminy',
+  'nsvt': 'Non-Sustained Ventricular Tachycardia',
+  'idio': 'Idioventricular Rhythm',
+  'aivr': 'Accelerated Idioventricular Rhythm',
+  'vt': 'Ventricular Tachycardia',
+  'polyVT': 'Polymorphic Ventricular Tachycardia',
+  'torsades': 'Torsades de Pointes',
+  'vf': 'Ventricular Fibrillation',
+  'asystole': 'Asystole',
+  'pea': 'Pulseless Electrical Activity',
+  'agonal': 'Agonal Rhythm',
+  'av1': 'First-Degree AV Block',
+  'mobitz1': 'Second-Degree AV Block, Mobitz Type I (Wenckebach)',
+  'mobitz2': 'Second-Degree AV Block, Mobitz Type II',
+  'av2to1': '2:1 AV Block',
+  'av3': 'Third-Degree (Complete) AV Block',
+  'paced': 'Paced Rhythm (Pacemaker Rhythm)',
+};
+
+/// Türkçe arayüzde gösterilecek İngilizce ad; diğer dillerde ad zaten İngilizce ya da çevrilmiştir, null döner.
+String? englishNameOf(Rhythm r) => Lang.i.code == 'tr' ? kEnglishNames[r.id] : null;
 
 /// Seçili dile göre ritim listesi. Türkçe ve İngilizce yazılmış içeriktir; diğer diller
 /// İngilizce içeriğin çevirisidir (assets/i18n). Aynı dilde aynı nesneler döner (soru seçenekleri karşılaştırılır).
@@ -872,7 +926,7 @@ final List<Rhythm> trRhythms = [
       RhythmVariant('Couplet ve triplet', 'İki ardışık PVC couplet, üç ardışık triplet. Üçlü NSVT ölçütünü karşılar.'),
       RhythmVariant('Uzun salvo', '10 atımlık salvo. Uzadıkça sürekli VT’ye yaklaşır.'),
     ],
-    name: 'Kısa VT Salvosu (NSVT)',
+    name: 'Kısa Ventriküler Taşikardi Salvosu',
     abbr: 'NSVT',
     group: 'Ventriküler',
     rate: 'Salvo içinde 100-250/dk',

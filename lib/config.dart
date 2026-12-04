@@ -38,6 +38,10 @@ class Cfg {
   /// Kendi gizlilik politikası adresini buraya yaz.
   static const privacyUrl = 'https://grkmcomert.github.io/rythmo/privacy.html';
 
+  /// Atlas içeriğini gözden geçiren hekim ya da sağlık çalışanı (ör. 'Uzm. Dr. Ad Soyad, Aralık 2026').
+  /// Boşsa atlasta hiçbir gözden geçirme iddiası gösterilmez. Yalnızca gerçekten bir inceleme yapıldıysa doldur.
+  static const clinicalReview = '';
+
   /// Apple'ın standart kullanım koşulları (kendi koşulların yoksa bu yeterli).
   static const termsUrl = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 }

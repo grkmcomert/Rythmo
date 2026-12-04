@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
@@ -6,6 +7,7 @@ import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 import 'l10n.dart';
 import 'state.dart';
+import 'browser_reminders_stub.dart' if (dart.library.js_interop) 'browser_reminders.dart' as browser;
 
 /// Günlük hatırlatma: her akşam 19:00'da, o gün henüz ders bitirilmediyse.
 /// Her gün farklı metin olsun diye 14 gün ileriye ayrı ayrı zamanlanır ve
@@ -15,6 +17,7 @@ class Reminders {
 
   static final _plugin = FlutterLocalNotificationsPlugin();
   static bool _ready = false;
+  static Timer? _browserTimer;
   static const _hour = 19;
   static const _days = 14;
   static const _baseId = 100;
@@ -22,7 +25,7 @@ class Reminders {
   static List<(String, String)> get _messages => [
         (t('Pulsi seni bekliyor 💓', 'Pulsi is waiting for you 💓'), t('Bugünkü dersin yalnızca birkaç dakika sürer.', 'Today’s lesson takes just a few minutes.')),
         (t('Bir ritim, birkaç dakika ⚡', 'One rhythm, a few minutes ⚡'), t('Kısa bir tur at, gözün monitöre alışsın.', 'Take a quick round and train your eye for the monitor.')),
-        (t('VF mi, VT mi? 🤔', 'VF or VT? 🤔'), t('Sahada saniyeler önemli. Bugün de biraz pratik yap.', 'Seconds matter in the field. Get a little practice in today.')),
+        (t('Ventriküler fibrilasyon mu, ventriküler taşikardi mi? 🤔', 'VF or VT? 🤔'), t('Sahada saniyeler önemli. Bugün de biraz pratik yap.', 'Seconds matter in the field. Get a little practice in today.')),
         (t('Monitör başına geç 🩺', 'Back to the monitor 🩺'), t('Yeni bir ritim öğrenmenin tam zamanı.', 'It’s the perfect time to learn a new rhythm.')),
         (t('Günlük hedefin seni bekliyor 🎯', 'Your daily goal is waiting 🎯'), t('Bugün de 50 XP hedefine ulaş.', 'Hit your 50 XP goal today too.')),
         (t('Sıralamada yerini koru 🏆', 'Hold your spot on the board 🏆'), t('Haftalık sıralamada bir ders fark yaratır.', 'One lesson can move you up the weekly board.')),
@@ -81,6 +84,7 @@ class Reminders {
   }
 
   static Future<void> setEnabled(bool on) async {
+    if (kIsWeb && on) on = await browser.requestPermission();
     await Progress.i.setFlag('reminders', on);
     if (on) {
       // Kullanıcı açıkça açtı: izin daha önce sorulduysa bile tekrar sor (iOS gerekirse sessizce geçer).
@@ -93,6 +97,22 @@ class Reminders {
   }
 
   static Future<void> schedule() async {
+    if (kIsWeb) {
+      _browserTimer?.cancel();
+      if (!enabled) return;
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day, _hour);
+      final next = today.isAfter(now) ? today : DateTime(now.year, now.month, now.day + 1, _hour);
+      _browserTimer = Timer(next.difference(now), () {
+        final p = Progress.i;
+        if (enabled && p.lastDay != p.today) {
+          final message = p.shownStreak > 0 ? _streakMessage : _messages[next.day % _messages.length];
+          browser.showReminder(message.$1, message.$2);
+        }
+        schedule();
+      });
+      return;
+    }
     if (!_ready) return;
     try {
       for (var i = 0; i < _days; i++) {

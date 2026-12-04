@@ -30,9 +30,9 @@ List<String> get _praise => [
     ];
 
 List<String> get _oops => [
-      t('Olmadı ama olur.', 'Not this time.'),
-      t('Yakındın!', 'So close!'),
-      t('Dikkat, tuzaktı!', 'Careful, tricky one!'),
+      t('Tekrar bakalım.', 'Not this time.'),
+      t('Bu kez olmadı.', 'So close!'),
+      t('Açıklamayı inceleyelim.', 'Careful, tricky one!'),
       t('Bir daha bakalım.', 'Let’s take another look.'),
     ];
 
@@ -46,7 +46,6 @@ class LessonScreen extends StatefulWidget {
 
 class _LessonScreenState extends State<LessonScreen> {
   late final List<Question> _queue;
-  late final int _total;
   late final Color _color, _dark;
   Rhythm? _rhythm;
   List<TeachPage> _teach = const [];
@@ -89,7 +88,6 @@ class _LessonScreenState extends State<LessonScreen> {
     final l = widget.lesson;
     _plan = rhythmPlan(l);
     _queue = _plan?.questions ?? buildQuestions(l);
-    _total = _queue.isEmpty ? 1 : _queue.length;
     if (l.kind == LessonKind.rhythm) {
       final plan = _plan;
       if (plan != null) {
@@ -401,7 +399,7 @@ class _LessonScreenState extends State<LessonScreen> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const Pulsi(size: 110, mood: PulsiMood.sad),
             const SizedBox(height: 8),
-            Text(t('Gitme, ritim yeni başladı!', 'Don’t go, the rhythm just started!'), style: Txt.h3, textAlign: TextAlign.center),
+            Text(t('Dersten çıkmak istiyor musun?', 'Don’t go, the rhythm just started!'), style: Txt.h3, textAlign: TextAlign.center),
             const SizedBox(height: 8),
             Text(t('Şimdi çıkarsan bu dersteki ilerlemen kaybolur.', 'If you leave now, your progress in this lesson will be lost.'), style: Txt.bodySoft, textAlign: TextAlign.center),
             const SizedBox(height: 18),
@@ -421,7 +419,9 @@ class _LessonScreenState extends State<LessonScreen> {
   @override
   Widget build(BuildContext context) {
     if (_queue.isEmpty) return const Scaffold(backgroundColor: Colors.white);
-    final frac = (_correct / _total).clamp(0.0, 1.0).toDouble();
+    final teachingPages = _rhythm == null ? _teach.length : 1;
+    final completed = _page + _i + (_checked ? 1 : 0);
+    final frac = completed / (teachingPages + _queue.length);
     // iOS'ta kenardan kaydırma ve Android geri tuşu dersi onaysız kapatmasın: önce "çıkılsın mı?" sorulur.
     return PopScope(
       canPop: false,
@@ -444,10 +444,11 @@ class _LessonScreenState extends State<LessonScreen> {
               IconButton(icon: const Icon(Icons.close_rounded, size: 30, color: C.inkSoft), onPressed: _confirmExit),
               Expanded(
                 child: LayoutBuilder(builder: (_, c) {
-                  final w = frac == 0 ? 0.0 : (c.maxWidth * frac).clamp(16.0, c.maxWidth).toDouble();
+                  final w = c.maxWidth * frac;
                   return Stack(children: [
                     Container(height: 16, decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(10))),
                     AnimatedContainer(
+                      key: const ValueKey('lesson-progress-fill'),
                       duration: const Duration(milliseconds: 350),
                       curve: Curves.easeOutCubic,
                       height: 16,
@@ -465,7 +466,6 @@ class _LessonScreenState extends State<LessonScreen> {
                   ]);
                 }),
               ),
-              if (_combo >= 2 && !_inIntro) ...[const SizedBox(width: 10), ComboFlame(combo: _combo)],
               const SizedBox(width: 14),
               GestureDetector(
                 onTap: _bonusHeart,
@@ -474,7 +474,7 @@ class _LessonScreenState extends State<LessonScreen> {
                   const HeartIcon(size: 28),
                   const SizedBox(width: 4),
                   _unlimited ? const Icon(Icons.all_inclusive_rounded, color: C.heart, size: 24) : Text('$_hearts', style: ts(19, 900, C.heart)),
-                  if (!_unlimited && _hearts < 5 && _hearts > 0) const Icon(Icons.add_circle_rounded, color: C.mint, size: 18),
+                  if (!_unlimited) Visibility(visible: _hearts < 5 && _hearts > 0, maintainSize: true, maintainAnimation: true, maintainState: true, child: const Icon(Icons.add_circle_rounded, color: C.mint, size: 18)),
                 ]),
               ),
             ]),
@@ -592,6 +592,7 @@ class _LessonScreenState extends State<LessonScreen> {
             ),
             const SizedBox(width: 10),
             Expanded(child: Text(ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length], style: ts(22, 900, ok ? C.mintDark : C.heartDark))),
+            if (ok && _combo >= 2) ...[ComboFlame(combo: _combo), const SizedBox(width: 6)],
             if (ok) Text('+${answerXp(_combo)} XP', style: ts(16, 900, C.sunDark)),
           ]),
           if (ok && _combo >= 3) ...[
@@ -605,7 +606,7 @@ class _LessonScreenState extends State<LessonScreen> {
           ],
           if (!ok && _brokenCombo >= 3) ...[
             const SizedBox(height: 6),
-            Text(t('Üst üste {0} doğru serin bozuldu!','Your {0}-answer combo broke!', [_brokenCombo]), style: ts(15, 900, C.heartDark)),
+            Text(t('{0} doğru yanıttan sonra seri sona erdi.','Your {0}-answer combo broke!', [_brokenCombo]), style: ts(15, 900, C.heartDark)),
           ],
           if (_goldSaved) ...[
             const SizedBox(height: 6),
@@ -764,7 +765,7 @@ class _ResultScreenState extends State<ResultScreen> {
         icon: Icons.trending_up_rounded,
         color: C.grape,
         title: t('Seviye {0}!', 'Level {0}!', [widget.levelUp]),
-        body: t('Seviye atladın. Gözün her gün biraz daha keskinleşiyor.', 'You levelled up. Your eye gets a little sharper every day.'),
+        body: t('Çözdüğün sorularla yeni bir seviyeye ulaştın.', 'You levelled up. Your eye gets a little sharper every day.'),
       );
     }
     if (!mounted) return;

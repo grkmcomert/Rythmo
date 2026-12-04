@@ -22,7 +22,7 @@ class Progress extends ChangeNotifier {
   int weekXp = 0;
   bool welcomed = false;
   /// Etkin Pro durumu: mağaza aboneliği ya da gizli PIN ile açılan Pro.
-  bool pro = false;
+  bool pro = kIsWeb;
 
   /// RevenueCat'ten gelen abonelik durumu.
   bool storePro = false;
@@ -99,11 +99,11 @@ class Progress extends ChangeNotifier {
     welcomed = p.getBool('welcomed') ?? false;
     storePro = p.getBool('pro') ?? false;
     pinPro = p.getBool('pinPro') ?? false;
-    pro = storePro || pinPro;
+    pro = kIsWeb || storePro || pinPro;
     sfx = p.getBool('sfx') ?? true;
     music = p.getBool('music') ?? true;
     haptics = p.getBool('haptics') ?? true;
-    reminders = p.getBool('reminders') ?? true;
+    reminders = p.getBool('reminders') ?? !kIsWeb;
     sfxVol = p.getDouble('sfxVol') ?? 0.6;
     musicVol = p.getDouble('musicVol') ?? 0.5;
     stars.clear();
@@ -354,7 +354,7 @@ class Progress extends ChangeNotifier {
   Future<void> setPro(bool v) async {
     if (storePro == v) return;
     storePro = v;
-    pro = storePro || pinPro;
+    pro = kIsWeb || storePro || pinPro;
     await _p?.setBool('pro', v);
     notifyListeners();
   }
@@ -362,7 +362,7 @@ class Progress extends ChangeNotifier {
   /// Gizli PIN: Pro'yu açar ya da kapatır. Yeni durumu döner.
   Future<bool> togglePinPro() async {
     pinPro = !pinPro;
-    pro = storePro || pinPro;
+    pro = kIsWeb || storePro || pinPro;
     await _p?.setBool('pinPro', pinPro);
     notifyListeners();
     return pinPro;

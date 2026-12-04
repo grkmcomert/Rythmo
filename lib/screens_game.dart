@@ -45,11 +45,12 @@ class Wiggle extends StatefulWidget {
 }
 
 class _WiggleState extends State<Wiggle> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+  late final AnimationController _c;
 
   @override
   void initState() {
     super.initState();
+    _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
     if (widget.active) _c.repeat();
   }
 

@@ -4,6 +4,7 @@ import 'config.dart';
 import 'course.dart';
 import 'l10n.dart';
 import 'mascot.dart';
+import 'rhythm_deep.dart';
 import 'rhythms.dart';
 import 'screens_pro.dart';
 import 'sources.dart';
@@ -163,14 +164,19 @@ class _AtlasTile extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(r.name, style: ts(15.5, 900, C.ink, 1.18), maxLines: 2, overflow: TextOverflow.ellipsis),
-              const SizedBox(height: 4),
-              Wrap(spacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              Text(r.name, style: ts(15.5, 900, C.ink, 1.18), maxLines: 3, overflow: TextOverflow.ellipsis),
+              if (englishNameOf(r) != null) ...[
+                const SizedBox(height: 2),
+                Text(englishNameOf(r)!, style: ts(12.5, 800, C.inkSoft, 1.2), maxLines: 2, overflow: TextOverflow.ellipsis),
+              ] else ...[
+                const SizedBox(height: 4),
                 Text(r.abbr, style: ts(13, 800, C.heart)),
+              ],
+              const SizedBox(height: 8),
+              Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                DangerChip(r.danger, label: harmlessLabel(r)),
                 if (isShockable(r.id)) const ShockBolt(),
               ]),
-              const SizedBox(height: 6),
-              DangerChip(r.danger, label: harmlessLabel(r)),
             ]),
           ),
           if (learned) const Padding(padding: EdgeInsets.only(left: 6), child: Icon(Icons.check_circle_rounded, color: C.mint, size: 22)),
@@ -237,7 +243,7 @@ class _RhythmDetailScreenState extends State<RhythmDetailScreen> {
         elevation: 0,
         leading: IconButton(icon: const Icon(Icons.close_rounded, size: 30, color: C.inkSoft), onPressed: () => Navigator.of(context).pop()),
         title: Row(mainAxisSize: MainAxisSize.min, children: [
-          Text(r.abbr, style: ts(20, 900, C.heart)),
+          Text(Lang.i.code == 'tr' ? 'Ritim kartı' : r.abbr, style: ts(20, 900, C.heart)),
           if (isShockable(r.id)) ...[const SizedBox(width: 6), const ShockBolt(size: 24)],
         ]),
       ),
@@ -246,96 +252,266 @@ class _RhythmDetailScreenState extends State<RhythmDetailScreen> {
   }
 }
 
-/// Ritmin tam kartı: canlı şerit, özellik tablosu, ipuçları ve saha notu.
+/// Ritmin tam kartı. Üstte şerit, ad ve özet; altında dört sekme: Tanı, Anla, Sahada, Kaynak.
+/// Türkçe arayüzde ritmin İngilizce tam adı da Türkçe adın altında gösterilir.
 /// [showClue] açıkken tek cümlelik tarif de gösterilir (derste sorulan her şey burada öğretilir).
-class RhythmCard extends StatelessWidget {
+class RhythmCard extends StatefulWidget {
   const RhythmCard({super.key, required this.r, this.showClue = false});
   final Rhythm r;
   final bool showClue;
 
   @override
+  State<RhythmCard> createState() => _RhythmCardState();
+}
+
+enum _CardTab { identify, understand, field, sources }
+
+class _RhythmCardState extends State<RhythmCard> {
+  _CardTab _tab = _CardTab.identify;
+
+  void _go(_CardTab tab) {
+    Audio.tap();
+    setState(() => _tab = tab);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = widget.r;
+    final en = englishNameOf(r);
+    return AnimatedBuilder(
+      animation: Progress.i,
+      builder: (context, _) {
+        // Ücretsiz bölümler bitene kadar Pro'yu hiç belli etme: Sahada sekmesi de o zamana kadar yok.
+        final showField = Progress.i.pro || proHintsVisible;
+        final hasDeep = Lang.i.code == 'tr' && kDeep.containsKey(r.id);
+        final tabs = <(_CardTab, String, IconData)>[
+          (_CardTab.identify, t('Tanı', 'Identify'), Icons.visibility_rounded),
+          if (hasDeep) (_CardTab.understand, t('Anla', 'Understand'), Icons.lightbulb_rounded),
+          if (showField) (_CardTab.field, t('Sahada', 'Field'), Icons.medical_services_rounded),
+          (_CardTab.sources, t('Kaynak', 'Sources'), Icons.verified_rounded),
+        ];
+        final cur = tabs.any((x) => x.$1 == _tab) ? _tab : _CardTab.identify;
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          EcgStrip(rhythmId: r.id, sweep: true, height: 176, seed: 2),
+          const SizedBox(height: 16),
+          if (en == null)
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(child: Text(r.name, style: Txt.h2)),
+              const SizedBox(width: 10),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(color: C.heartBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: C.heart, width: 2)),
+                child: Text(r.abbr, style: ts(14, 900, C.heart)),
+              ),
+            ])
+          else ...[
+            Text(r.name, style: Txt.h2),
+            const SizedBox(height: 3),
+            Text(en, style: ts(15.5, 800, C.inkSoft, 1.25)),
+          ],
+          const SizedBox(height: 10),
+          DangerChip(r.danger, label: harmlessLabel(r)),
+          const SizedBox(height: 12),
+          Text(r.summary, style: Txt.body),
+          if (widget.showClue) ...[
+            const SizedBox(height: 14),
+            _Callout(title: t('Tek cümlede', 'In one sentence'), text: r.clue),
+          ],
+          const SizedBox(height: 18),
+          _CardTabBar(tabs: tabs, current: cur, onTap: _go),
+          const SizedBox(height: 14),
+          if (cur == _CardTab.identify) ..._identify(r),
+          if (cur == _CardTab.understand) ..._understand(r),
+          if (cur == _CardTab.field) ..._field(r),
+          if (cur == _CardTab.sources) ..._sources(r),
+        ]);
+      },
+    );
+  }
+
+  List<Widget> _identify(Rhythm r) => [
+        _SectionCard(
+          title: t('Ölçütler', 'Criteria'),
+          icon: Icons.straighten_rounded,
+          child: Column(children: [
+            _Row(t('Hız', 'Rate'), r.rate),
+            _Row(t('Düzen', 'Regularity'), r.regular),
+            _Row(t('P dalgası', 'P wave'), r.pWave),
+            _Row(t('PR aralığı', 'PR interval'), r.pr),
+            _Row('QRS', r.qrs, last: true),
+          ]),
+        ),
+        const SizedBox(height: 12),
+        _SectionCard(title: t('Nasıl ayırt edersin?', 'How do you tell it apart?'), icon: Icons.visibility_rounded, child: _Bullets(r.tips)),
+        if (r.trap.isNotEmpty) ...[const SizedBox(height: 12), _Callout(title: 'Karıştırma!', text: r.trap)],
+        if (r.variants.length > 1) ...[const SizedBox(height: 12), _VariantsPanel(r: r)],
+        const SizedBox(height: 14),
+        _SourceNote(keys: criteriaKeysFor(r.id), onTap: () => _go(_CardTab.sources)),
+      ];
+
+  List<Widget> _understand(Rhythm r) {
+    final d = kDeep[r.id]!;
+    return [
+      _Callout(title: 'Aklında tut', text: d.remember, tone: _CalloutTone.mint),
+      const SizedBox(height: 12),
+      _SectionCard(title: 'Nasıl oluşur?', icon: Icons.account_tree_rounded, child: _Bullets(d.how)),
+      const SizedBox(height: 12),
+      _SectionCard(title: d.causesTitle, icon: Icons.help_outline_rounded, child: _Bullets(d.causes)),
+      const SizedBox(height: 12),
+      _SectionCard(title: 'Hastada ne görürsün?', icon: Icons.personal_injury_rounded, child: _Bullets(d.patient)),
+    ];
+  }
+
+  List<Widget> _field(Rhythm r) => [
+        FieldPanel(r: r),
+        const SizedBox(height: 14),
+        _SourceNote(keys: managementKeysFor(r.id), onTap: () => _go(_CardTab.sources)),
+      ];
+
+  List<Widget> _sources(Rhythm r) => [
+        VerifyPanel(r: r),
+        const SizedBox(height: 12),
+        SourcesPanel(sources: sourcesFor(r.id), initiallyOpen: true),
+      ];
+}
+
+/// Dört sekmeli, yuvarlak kaydırıcı: seçili sekme beyaz ve kenarlıklı görünür.
+class _CardTabBar extends StatelessWidget {
+  const _CardTabBar({required this.tabs, required this.current, required this.onTap});
+  final List<(_CardTab, String, IconData)> tabs;
+  final _CardTab current;
+  final ValueChanged<_CardTab> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(4),
+      decoration: BoxDecoration(color: C.line.withValues(alpha: .6), borderRadius: BorderRadius.circular(16)),
+      child: Row(children: [
+        for (final x in tabs)
+          Expanded(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => onTap(x.$1),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 160),
+                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
+                decoration: BoxDecoration(
+                  color: x.$1 == current ? Colors.white : Colors.transparent,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: x.$1 == current ? C.line : Colors.transparent, width: 2),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(x.$3, size: 17, color: x.$1 == current ? C.heart : C.inkSoft),
+                    const SizedBox(width: 5),
+                    Text(x.$2, style: ts(14, 900, x.$1 == current ? C.heart : C.inkSoft)),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+      ]),
+    );
+  }
+}
+
+/// Kartın bütün bölümlerinin ortak görünümü: beyaz kutu, solda küçük simge, başlık, madde işaretli içerik.
+class _SectionCard extends StatelessWidget {
+  const _SectionCard({required this.title, required this.icon, required this.child, this.trailing});
+  final String title;
+  final IconData icon;
+  final Widget child;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    return Panel(
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(color: C.heartBg, borderRadius: BorderRadius.circular(10)),
+            child: Icon(icon, color: C.heart, size: 18),
+          ),
+          const SizedBox(width: 10),
+          Flexible(child: Text(title, style: ts(16.5, 900, C.ink))),
+          if (trailing != null) ...[const SizedBox(width: 8), trailing!],
+        ]),
+        const SizedBox(height: 10),
+        child,
+      ]),
+    );
+  }
+}
+
+class _Bullets extends StatelessWidget {
+  const _Bullets(this.items);
+  final List<String> items;
+
+  @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      EcgStrip(rhythmId: r.id, sweep: true, height: 176, seed: 2),
-      const SizedBox(height: 16),
-      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Expanded(child: Text(r.name, style: Txt.h2)),
-        const SizedBox(width: 10),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(color: C.heartBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: C.heart, width: 2)),
-          child: Text(r.abbr, style: ts(14, 900, C.heart)),
-        ),
-      ]),
-      const SizedBox(height: 8),
-      DangerChip(r.danger, label: harmlessLabel(r)),
-      const SizedBox(height: 10),
-      Text(r.summary, style: Txt.body),
-      if (showClue) ...[
-        const SizedBox(height: 14),
-        Panel(
-          color: const Color(0xFFFFF3D1),
-          border: const Color(0xFFFFDC85),
-          padding: const EdgeInsets.all(14),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(t('Tek cümlede', 'In one sentence'), style: ts(14, 900, const Color(0xFF8A6100))),
-            const SizedBox(height: 4),
-            Text(r.clue, style: ts(15.5, 800, C.ink, 1.35)),
+      for (var i = 0; i < items.length; i++)
+        Padding(
+          padding: EdgeInsets.only(bottom: i == items.length - 1 ? 0 : 8),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Padding(padding: EdgeInsets.only(top: 8), child: Icon(Icons.circle, size: 6, color: C.heart)),
+            const SizedBox(width: 10),
+            Expanded(child: Text(items[i], style: Txt.body)),
           ]),
         ),
-      ],
-      const SizedBox(height: 16),
-      Panel(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-        child: Column(children: [
-          _Row(t('Hız', 'Rate'), r.rate),
-          _Row(t('Düzen', 'Regularity'), r.regular),
-          _Row(t('P dalgası', 'P wave'), r.pWave),
-          _Row(t('PR aralığı', 'PR interval'), r.pr),
-          _Row('QRS', r.qrs, last: true),
-        ]),
-      ),
-      const SizedBox(height: 16),
-      Panel(
-        color: C.skyBg,
-        border: const Color(0xFFBFE6F6),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            const Icon(Icons.visibility_rounded, color: C.skyDark, size: 22),
-            const SizedBox(width: 8),
-            Flexible(child: Text(t('Nasıl ayırt edersin?', 'How do you tell it apart?'), style: ts(17, 900, C.skyDark))),
-          ]),
-          const SizedBox(height: 10),
-          for (final tip in r.tips)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.check_circle_rounded, color: C.skyDark, size: 20)),
-                const SizedBox(width: 8),
-                Expanded(child: Text(tip, style: Txt.body)),
-              ]),
-            ),
-        ]),
-      ),
-      if (r.variants.length > 1) ...[const SizedBox(height: 16), _VariantsPanel(r: r)],
-      if (r.trap.isNotEmpty) ...[
-        const SizedBox(height: 16),
-        Panel(
-          color: const Color(0xFFFFF3D1),
-          border: const Color(0xFFFFDC85),
-          padding: const EdgeInsets.all(14),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Karıştırma!', style: ts(14, 900, const Color(0xFF8A6100))),
-            const SizedBox(height: 4),
-            Text(r.trap, style: ts(15.5, 800, C.ink, 1.35)),
-          ]),
-        ),
-      ],
-      const SizedBox(height: 16),
-      FieldPanel(r: r),
-      const SizedBox(height: 16),
-      SourcesPanel(sources: sourcesFor(r.id)),
     ]);
+  }
+}
+
+enum _CalloutTone { sun, mint }
+
+/// Dikkat çekilecek kısa not (karıştırma uyarısı, tek cümlelik tarif, akılda tutma ipucu).
+class _Callout extends StatelessWidget {
+  const _Callout({required this.title, required this.text, this.tone = _CalloutTone.sun});
+  final String title, text;
+  final _CalloutTone tone;
+
+  @override
+  Widget build(BuildContext context) {
+    final mint = tone == _CalloutTone.mint;
+    final dark = mint ? C.mintDark : const Color(0xFF8A6100);
+    return Panel(
+      color: mint ? C.mintBg : const Color(0xFFFFF3D1),
+      border: mint ? const Color(0xFFB7E8C5) : const Color(0xFFFFDC85),
+      padding: const EdgeInsets.all(14),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title, style: ts(13.5, 900, dark)),
+        const SizedBox(height: 4),
+        Text(text, style: ts(15.5, 800, C.ink, 1.35)),
+      ]),
+    );
+  }
+}
+
+/// Bölümün altında tek satırlık dayanak notu. Dokununca Kaynak sekmesine götürür.
+class _SourceNote extends StatelessWidget {
+  const _SourceNote({required this.keys, required this.onTap});
+  final List<String> keys;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    if (keys.isEmpty) return const SizedBox.shrink();
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onTap,
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Padding(padding: EdgeInsets.only(top: 1), child: Icon(Icons.verified_rounded, color: C.mintDark, size: 16)),
+        const SizedBox(width: 6),
+        Expanded(child: Text('${t('Dayanak', 'Based on')}: ${shortLine(keys)}', style: ts(12.5, 800, C.inkSoft, 1.3))),
+        const Icon(Icons.chevron_right_rounded, color: C.inkSoft, size: 18),
+      ]),
+    );
   }
 }
 
@@ -346,14 +522,10 @@ class _VariantsPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Panel(
+    return _SectionCard(
+      title: 'Farklı görünümler',
+      icon: Icons.auto_awesome_motion_rounded,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          const Icon(Icons.auto_awesome_motion_rounded, color: C.grapeDark, size: 22),
-          const SizedBox(width: 8),
-          Flexible(child: Text('Farklı görünümler', style: ts(17, 900, C.grapeDark))),
-        ]),
-        const SizedBox(height: 6),
         Text('Aynı ritim her zaman aynı görünmez.', style: Txt.small),
         for (var k = 0; k < r.variants.length; k++) ...[
           const SizedBox(height: 14),
@@ -394,13 +566,13 @@ class _SourcesPanelState extends State<SourcesPanel> {
             setState(() => _open = !_open);
           },
           child: Row(children: [
-            const Icon(Icons.menu_book_rounded, color: C.grapeDark, size: 22),
+            const Icon(Icons.menu_book_rounded, color: C.heart, size: 22),
             const SizedBox(width: 8),
-            Expanded(child: Text('${t('Kaynaklar', 'Sources')} (${sources.length})', style: ts(17, 900, C.grapeDark))),
+            Expanded(child: Text('${t('Kaynaklar', 'Sources')} (${sources.length})', style: ts(16.5, 900, C.ink))),
             AnimatedRotation(
               turns: _open ? .5 : 0,
               duration: const Duration(milliseconds: 200),
-              child: const Icon(Icons.expand_more_rounded, color: C.grapeDark, size: 26),
+              child: const Icon(Icons.expand_more_rounded, color: C.inkSoft, size: 26),
             ),
           ]),
         ),
@@ -451,6 +623,81 @@ class _SourceRow extends StatelessWidget {
           const Padding(padding: EdgeInsets.only(top: 2), child: Icon(Icons.open_in_new_rounded, color: C.skyDark, size: 18)),
         ]),
       ),
+    );
+  }
+}
+
+/// Bir bilginin dayandığı kılavuzları küçük etiketler olarak gösterir. Etikete dokununca kılavuz açılır.
+class SourceChips extends StatelessWidget {
+  const SourceChips({super.key, required this.keys, this.label});
+  final List<String> keys;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final valid = [for (final k in keys) if (kSources.containsKey(k)) k];
+    if (valid.isEmpty) return const SizedBox.shrink();
+    return Wrap(spacing: 6, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+      if (label != null) Text('$label:', style: ts(12.5, 800, C.inkSoft)),
+      for (final k in valid)
+        GestureDetector(
+          onTap: () {
+            Audio.tap();
+            openLink(kSources[k]!.url);
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10), border: Border.all(color: C.line, width: 2)),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.verified_rounded, color: C.mintDark, size: 15),
+              const SizedBox(width: 4),
+              Text(kSourceShort[k] ?? kSources[k]!.title, style: ts(12.5, 800, C.grapeDark)),
+            ]),
+          ),
+        ),
+    ]);
+  }
+}
+
+/// "Bilgi doğruluğu": kartın hangi bölümünün hangi kılavuza dayandığını tek bakışta gösterir.
+/// Hiçbir hekim onayı iddia etmez; yalnızca [Cfg.clinicalReview] doluysa gözden geçirme satırı çıkar.
+class VerifyPanel extends StatelessWidget {
+  const VerifyPanel({super.key, required this.r});
+  final Rhythm r;
+
+  @override
+  Widget build(BuildContext context) {
+    final f = r.field;
+    final shock = shockKeysFor(r.id);
+    final rows = <(String, List<String>)>[
+      (t('Ölçütler ve ayırt etme ipuçları', 'Criteria and recognition tips'), criteriaKeysFor(r.id)),
+      (t('Sahada ne yapılır?', 'What do you do in the field?'), managementKeysFor(r.id)),
+      if (f != null && f.shock.isNotEmpty && shock.isNotEmpty) (t('Şok ve kardiyoversiyon', 'Shock and cardioversion'), shock),
+    ];
+    return _SectionCard(
+      title: t('Bilgi doğruluğu', 'Where this information comes from'),
+      icon: Icons.verified_rounded,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(
+          t('Kartın her bölümü aşağıdaki kılavuzlara dayanır. Etikete dokun, kılavuz yayıncısının sayfasında açılsın.',
+              'Each part of this card is based on the guidelines below. Tap a label to open the guideline on the publisher’s page.'),
+          style: Txt.small,
+        ),
+        const SizedBox(height: 12),
+        for (var i = 0; i < rows.length; i++)
+          Padding(
+            padding: EdgeInsets.only(bottom: i == rows.length - 1 ? 0 : 12),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(rows[i].$1, style: ts(14, 900, C.ink)),
+              const SizedBox(height: 6),
+              SourceChips(keys: rows[i].$2),
+            ]),
+          ),
+        if (Cfg.clinicalReview.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Text('${t('Klinik gözden geçirme', 'Clinical review')}: ${Cfg.clinicalReview}', style: ts(13, 800, C.mintDark, 1.3)),
+        ],
+      ]),
     );
   }
 }
@@ -522,17 +769,11 @@ class FieldPanel extends StatelessWidget {
         if (!pro && !proHintsVisible) return const SizedBox.shrink();
         return GestureDetector(
           onTap: pro ? null : () => openPaywall(context),
-          child: Panel(
-            color: C.heartBg,
-            border: const Color(0xFFFFC3CF),
+          child: _SectionCard(
+            title: t('Sahada ne yapılır?', 'What do you do in the field?'),
+            icon: Icons.medical_services_rounded,
+            trailing: pro ? null : const ProTag(small: true),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                const Icon(Icons.medical_services_rounded, color: C.heartDark, size: 22),
-                const SizedBox(width: 8),
-                Flexible(child: Text(t('Sahada ne yapılır?', 'What do you do in the field?'), style: ts(17, 900, C.heartDark))),
-                if (!pro) ...[const SizedBox(width: 8), const ProTag(small: true)],
-              ]),
-              const SizedBox(height: 8),
               if (pro)
                 (r.field != null ? _FieldBody(f: r.field!) : Text(r.clinic, style: Txt.body))
               else
@@ -547,7 +788,7 @@ class FieldPanel extends StatelessWidget {
                     ),
                   ),
                 ]),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               Text(kClinicNote, style: ts(12.5, 700, C.inkSoft, 1.35)),
             ]),
           ),
@@ -568,7 +809,7 @@ class _FieldBody extends StatelessWidget {
       Container(
         width: double.infinity,
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFFFC3CF), width: 2)),
+        decoration: BoxDecoration(color: C.heartBg, borderRadius: BorderRadius.circular(14), border: Border.all(color: const Color(0xFFFFC3CF), width: 2)),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text('Kilit bilgi', style: ts(13, 900, C.heartDark)),
           const SizedBox(height: 4),

@@ -39,6 +39,36 @@ Set<String> lateIds() => {
     };
 
 void main() {
+  test('Türkçe ritim derslerinde başlıklar ve soru metinleri ritim adlarını açık yazar', () {
+    Lang.i.code = 'tr';
+    final shorthand = RegExp(r'\b(?:NSR|PAC|MAT|WAP|SVT|AF|AFL|PVC|PJC|VT|VF|NSVT|IVR|AIVR|PEA|PMVT)\b');
+    for (final lesson in kAllLessons.where((l) => l.kind == LessonKind.rhythm)) {
+      final r = rhythmById(lesson.rhythmIds.first)!;
+      expect(lesson.name, r.name);
+      final plan = rhythmPlan(lesson)!;
+      final texts = [
+        lesson.displayName,
+        for (final p in plan.pages) ...[p.title, p.lead, ...p.points, ...p.captions],
+        for (final q in plan.questions) ...[q.prompt, ...q.options, q.explain],
+      ];
+      for (final text in texts) {
+        expect(text, isNot(matches(shorthand)), reason: lesson.id);
+      }
+    }
+  });
+  test('Her ritmin İngilizce adı vardır ve İngilizce arayüzde ad tekrarlanmaz', () {
+    for (final code in ['tr', 'de', 'en']) {
+      Lang.i.code = code;
+      for (final r in kRhythms) {
+        expect(r.englishName, isNotEmpty, reason: r.id);
+        if (code == 'en' || r.name.toLowerCase() == r.englishName.toLowerCase()) {
+          expect(r.bilingualName, r.name);
+        } else {
+          expect(r.bilingualName, '${r.name}\n${r.englishName}');
+        }
+      }
+    }
+  });
   setUp(() {
     Lang.i.code = 'tr';
     Progress.i.pro = false;
@@ -127,6 +157,8 @@ void main() {
               if (plan.questions[i].kind == QKind.strip) expect(plan.questions[i].seed, lessThan(1000), reason: l.id);
             }
             final r = rhythmById(l.rhythmIds.first)!;
+            expect(r.comparison, isNotNull, reason: l.id);
+            expect(plan.pages.where((p) => p.visual == TeachVisual.compare).single.stripId, r.id);
             expect(plan.pages.any((p) => p.visual == TeachVisual.variants), r.variants.length > 1, reason: l.id);
             for (final p in plan.pages.where((p) => p.visual == TeachVisual.variants)) {
               for (var k = 0; k < p.seeds.length; k++) {
@@ -148,7 +180,7 @@ void main() {
 
   group('Şok mu, kardiyoversiyon mu?', () {
     test('Şok rehberi türleri doğru ritimlere atanmış ve rehber metinleri var', () {
-      const expectShock = {'vf': 'defib', 'vt': 'both', 'torsades': 'both', 'polyVT': 'both', 'af': 'cardio', 'flutter': 'cardio', 'svt': 'cardio', 'at': 'cardio', 'asystole': 'none', 'pea': 'none', 'agonal': 'none'};
+      const expectShock = {'vf': 'defib', 'vt': 'both', 'torsades': 'poly', 'polyVT': 'poly', 'af': 'cardio', 'flutter': 'cardio', 'svt': 'cardio', 'at': 'cardio', 'asystole': 'none', 'pea': 'none', 'agonal': 'none'};
       for (final r in trRhythms) {
         final k = r.field!.shock;
         expect(k, expectShock[r.id] ?? '', reason: r.id);
@@ -176,7 +208,7 @@ void main() {
             for (final q in sk) {
               final right = q.options[q.answer];
               if (k == 'cardio') expect(right, startsWith('Senkronize'), reason: l.id);
-              if (k == 'defib') expect(right, startsWith('Asenkron'), reason: l.id);
+              if (k == 'defib' || k == 'poly') expect(right, startsWith('Asenkron'), reason: l.id);
               if (k == 'none') expect(right, startsWith('Şok verme'), reason: l.id);
               if (k == 'both') {
                 final exp = (q.prompt.contains('Nabzı olmayan') || r.id != 'vt') ? 'Asenkron' : 'Senkronize';

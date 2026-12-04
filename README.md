@@ -49,6 +49,8 @@ Oyun döngüsü: kombo, sandık, günlük görevler ve lig kuralları `lib/game.
 | `lib/l10n.dart` | `t('Türkçe', 'English')` yardımcısı ve dil durumu |
 | `lib/rhythms.dart`, `rhythms_en.dart` | Ritim içerikleri (TR / EN) |
 | `lib/course.dart` | Bölümler, dersler, öğretici sayfalar, soru üretici |
+| `lib/rhythm_deep.dart` | Her ritim için "Nasıl oluşur?", "Neden olur?", "Hastada ne görürsün?" ders sayfaları (yalnızca Türkçe) |
+| `lib/sources.dart` | Kılavuz künyeleri; atlas kartındaki "Bilgi doğruluğu" bölümü ve etiketleri buradan beslenir |
 | `lib/teach.dart` | EKG kâğıdı ve kalp iletim diyagramları |
 | `lib/synth.dart`, `strip.dart` | Ritim dalgası üretimi ve monitör şeridi |
 | `lib/ads.dart` | AdMob: banner, ödüllü geçiş, onay formu |
@@ -82,6 +84,10 @@ Görselleri yenilemek: `flutter test tool/screenshots_test.dart` (çıktı `buil
 ## 7. Günlük hatırlatma
 
 `lib/reminders.dart`: her gün 19:00'da yerel bildirim (TR/EN, cihaz diline göre). O gün ders bitirildiyse o günün bildirimi atlanır. İzin ilk dersten sonra istenir; Profil > Ayarlar'dan kapatılabilir. Android ayarları (izin, alıcılar, desugaring, ikon) `tool/platform_setup.dart` tarafından yazılır.
+
+## Atlasta bilgi doğruluğu
+
+Her ritim kartında "Bilgi doğruluğu" bölümü, kartın hangi kısmının (ölçütler, ayırt etme ipuçları, sahada ne yapılır, şok) hangi kılavuza dayandığını gösterir. Etiketler `lib/sources.dart` içindeki `kRhythmSources` tablosundan gelir. Yeni kılavuz eklerken `kSources` ve `kSourceShort` içine aynı anahtarla ekle (`test/deep_test.dart` eşleşmeyi denetler). Bir hekim ya da sağlık çalışanı içeriği gözden geçirdiğinde adını `Cfg.clinicalReview` içine yaz: atlas kartında "Klinik gözden geçirme" satırı ancak o zaman görünür.
 
 ## Uyarı
 

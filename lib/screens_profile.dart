@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'audio.dart';
 import 'badges.dart';
@@ -49,7 +50,7 @@ class ProfilePage extends StatelessWidget {
         // Ad değiştirme Pro özelliği; Pro ipuçları gizliyken dokunulunca hiçbir şey olmayan kalem gösterilmez.
         final canEditName = p.pro || proHintsVisible;
         return ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 34), children: [
-          if (p.pro || proHintsVisible) ...[_ProCard(pro: p.pro), const SizedBox(height: 16)],
+          if (!kIsWeb && (p.pro || proHintsVisible)) ...[_ProCard(pro: p.pro), const SizedBox(height: 16)],
           Panel(
             padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
             child: Column(children: [
@@ -152,7 +153,7 @@ class ProfilePage extends StatelessWidget {
                   },
                 ),
               _Switch(t('Titreşim', 'Vibration'), Icons.vibration_rounded, p.haptics, (v) => p.setFlag('haptics', v)),
-              _Switch(t('Günlük hatırlatma (19:00)', 'Daily reminder (7 PM)'), Icons.notifications_active_rounded, p.reminders, (v) => Reminders.setEnabled(v), last: true),
+              _Switch(kIsWeb ? t('Sekme açıkken hatırlat (19:00)', 'Remind while this tab is open (7 PM)') : t('Günlük hatırlatma (19:00)', 'Daily reminder (7 PM)'), Icons.notifications_active_rounded, p.reminders, (v) => Reminders.setEnabled(v), last: true),
             ]),
           ),
           const SizedBox(height: 16),

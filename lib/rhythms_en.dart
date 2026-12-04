@@ -535,7 +535,7 @@ final List<Rhythm> enRhythms = [
   // ───────────── AV BLOCKS ─────────────
   const Rhythm(
     id: 'av1',
-    name: '1st-Degree AV Block',
+    name: '1st-Degree Atrioventricular Block',
     abbr: 'AVB-1',
     group: 'AV block',
     rate: 'Depends on the underlying rhythm (usually 60-100)',
@@ -561,7 +561,7 @@ final List<Rhythm> enRhythms = [
   ),
   const Rhythm(
     id: 'mobitz1',
-    name: '2nd-Degree AV Block Mobitz I (Wenckebach)',
+    name: '2nd-Degree Atrioventricular Block Mobitz I (Wenckebach)',
     abbr: 'Mobitz I',
     group: 'AV block',
     rate: 'Ventricular rate is slower than the atrial rate',
@@ -588,7 +588,7 @@ final List<Rhythm> enRhythms = [
   ),
   const Rhythm(
     id: 'mobitz2',
-    name: '2nd-Degree AV Block Mobitz II',
+    name: '2nd-Degree Atrioventricular Block Mobitz II',
     abbr: 'Mobitz II',
     group: 'AV block',
     rate: 'Ventricular rate is slower than the atrial rate',
@@ -615,7 +615,7 @@ final List<Rhythm> enRhythms = [
   ),
   const Rhythm(
     id: 'av3',
-    name: '3rd-Degree (Complete) AV Block',
+    name: '3rd-Degree (Complete) Atrioventricular Block',
     abbr: 'AVB-3',
     group: 'AV block',
     rate: 'Ventricles 20-60 bpm (usually 20-40 with a wide QRS), atria faster',

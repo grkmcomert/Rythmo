@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -81,6 +82,17 @@ class _RythmoAppState extends State<RythmoApp> with WidgetsBindingObserver {
         locale: Lang.i.current.locale,
         supportedLocales: [for (final l in kLangs) l.locale],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        builder: kIsWeb ? (context, child) {
+          final media = MediaQuery.of(context);
+          final width = media.size.width.clamp(0.0, 480.0).toDouble();
+          return ColoredBox(
+            color: C.bg,
+            child: Center(child: SizedBox(
+              width: width,
+              child: MediaQuery(data: media.copyWith(size: Size(width, media.size.height)), child: child!),
+            )),
+          );
+        } : null,
         home: const SplashScreen(),
       ),
     );

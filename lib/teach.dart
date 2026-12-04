@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'course.dart';
 import 'l10n.dart';
 import 'strip.dart';
+import 'rhythm_comparison.dart';
+import 'rhythms.dart';
 import 'synth.dart';
 import 'theme.dart';
 
@@ -216,6 +218,9 @@ class TeachView extends StatelessWidget {
           const SizedBox(height: 6),
           const EcgStrip(rhythmId: 'af', seed: 12, height: 110, label: false),
         ]);
+      case TeachVisual.compare:
+        final r = rhythmById(page.stripId)!;
+        return RhythmComparison(rhythm: r, other: r.comparison!);
       case TeachVisual.strip:
         return EcgStrip(key: ValueKey('ts${page.stripId}'), rhythmId: page.stripId, seed: page.seeds.isEmpty ? 2 : page.seeds.first, height: 150);
       case TeachVisual.variants:

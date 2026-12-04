@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'audio.dart';
 import 'cloud.dart';
@@ -39,7 +40,7 @@ class _BoardPageState extends State<BoardPage> {
   }
 
   Future<void> _load() async {
-    if (_loading) return;
+    if (kIsWeb || _loading) return;
     setState(() {
       _loading = true;
       _failed = false;
@@ -106,8 +107,8 @@ class _BoardPageState extends State<BoardPage> {
             padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
             children: [
               Row(children: [
-                Expanded(child: Text(t('Sıralama', 'Leaderboard'), style: Txt.h1)),
-                IconButton(
+                Expanded(child: Text(kIsWeb ? t('İlerlemem', 'My progress') : t('Sıralama', 'Leaderboard'), style: Txt.h1)),
+                if (!kIsWeb) IconButton(
                   onPressed: _loading ? null : _load,
                   icon: const Icon(Icons.refresh_rounded, color: C.inkSoft, size: 28),
                 ),
@@ -134,7 +135,7 @@ class _BoardPageState extends State<BoardPage> {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(p.name.isEmpty ? '-' : p.name, style: ts(17, 900, C.ink), maxLines: 1, overflow: TextOverflow.ellipsis),
                       Text(
-                        _myRank != null ? t('Sıran: {0}', 'Your rank: {0}', [_myRank]) : (mine <= 0 ? t('Henüz XP kazanmadın', 'No XP yet') : (_failed ? '-' : '...')),
+                        kIsWeb ? t('Bu tarayıcıda kazanılan XP', 'XP earned in this browser') : _myRank != null ? t('Sıran: {0}', 'Your rank: {0}', [_myRank]) : (mine <= 0 ? t('Henüz XP kazanmadın', 'No XP yet') : (_failed ? '-' : '...')),
                         style: ts(13.5, 800, C.heartDark),
                       ),
                     ]),
@@ -152,7 +153,9 @@ class _BoardPageState extends State<BoardPage> {
                 ]),
               ),
               const SizedBox(height: 14),
-              if (_loading && !_loadedOnce)
+              if (kIsWeb)
+                Text(t('İlerlemen bu tarayıcıda saklanır.', 'Your progress is saved in this browser.'), style: Txt.small)
+              else if (_loading && !_loadedOnce)
                 const Padding(padding: EdgeInsets.symmetric(vertical: 50), child: Center(child: CircularProgressIndicator(color: C.heart)))
               else if (_failed)
                 Padding(
@@ -180,7 +183,7 @@ class _BoardPageState extends State<BoardPage> {
                 )
               else
                 for (var i = 0; i < _rows.length; i++) _Row(rank: i + 1, e: _rows[i], me: _rows[i].uid == Cloud.uid),
-              if (_weekly) ...[
+              if (_weekly && !kIsWeb) ...[
                 const SizedBox(height: 10),
                 Text(t('Haftalık sıralama ve ligler her pazartesi sıfırlanır.', 'The weekly board and leagues reset every Monday.'), style: Txt.small, textAlign: TextAlign.center),
               ],

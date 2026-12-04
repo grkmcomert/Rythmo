@@ -20,9 +20,15 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
 
     // Anlatım sayfalarını geç.
-    for (var i = 0; i < 3; i++) {
+    double fillWidth() => tester.getSize(find.byKey(const ValueKey('lesson-progress-fill'))).width;
+    var lastWidth = fillWidth();
+    expect(lastWidth, 0);
+    for (var i = 0; i < conceptPages(lesson.id).length; i++) {
       await tester.tap(find.textContaining(RegExp('DEVAM|ANLADIM')).last);
+      await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
+      expect(fillWidth(), greaterThan(lastWidth));
+      lastWidth = fillWidth();
     }
     expect(find.text('5'), findsOneWidget);
 
@@ -31,7 +37,9 @@ void main() {
     await tester.tap(options.first);
     await tester.pump();
     await tester.tap(find.text('KONTROL ET'));
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
+    expect(fillWidth(), greaterThan(lastWidth));
     expect(find.text('4'), findsOneWidget);
     expect(find.byIcon(Icons.add_circle_rounded), findsOneWidget);
 
