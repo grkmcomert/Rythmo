@@ -607,7 +607,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Atriyum kendi hızında çalışır (P’ler), ventrikül kendi kaçış ritmini üretir (QRS’ler). İkisi birbirinden bağımsızdır, PR sabit değildir.',
       'P’ler QRS’lerin arasında rastgele gezinir: buna AV disosiyasyon denir.',
     ],
-    remember: 'P’ler kendi düzeninde, QRS’ler kendi düzeninde: aralarında ilişki yok.',
+    remember: 'P dalgaları ve QRS’ler kendi düzeninde ilerler. Birbirleriyle ilişkili değildir.',
     causes: [
       'İnferior ya da anterior miyokard infarktüsü.',
       'İletim sisteminin yaşa bağlı fibrozisi (en sık kronik neden).',
