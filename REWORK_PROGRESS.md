@@ -95,7 +95,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] flutter
 - [x] svt
 - [x] junctional
-- [ ] pjc
+- [x] pjc
 - [ ] accJunc
 - [ ] pvc
 - [ ] bigeminy

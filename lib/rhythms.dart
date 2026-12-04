@@ -771,7 +771,7 @@ final List<Rhythm> trRhythms = [
     pr: 'Yok ya da 0,12 sn’den kısa',
     qrs: 'Dar',
     window: 6,
-    summary: 'AV nodun çevresinden erken gelen fazladan atım: QRS dar, P yok, ters ya da QRS’in arkasında.',
+    summary: 'AV düğümünün çevresinden erken gelen fazladan atım: QRS dar, P yok, ters ya da QRS’in arkasında.',
     clue: 'Düzenli ritimde erken gelen dar QRS. P yok, ters ya da QRS’in hemen arkasında.',
     tips: [
       'Atım erken gelir, QRS dar kalır.',

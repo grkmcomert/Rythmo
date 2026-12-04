@@ -265,7 +265,7 @@ const Map<String, RhythmDeep> kDeep = {
       'AV kavşağında doğan tek bir atım, beklenenden erken gelir.',
       'Uyarı kavşaktan hem yukarı hem aşağı gittiği için P dalgası ters olur ya da hiç görünmez; QRS’in içinde ya da hemen arkasında yer alır. QRS dardır.',
     ],
-    remember: 'Erken gelen, dar QRS’li atım; P yok ya da ters.',
+    remember: 'Erken gelen atımın QRS’si dar. P dalgası yok ya da ters.',
     causes: [
       'Kafein, nikotin, stres.',
       'Digoksin toksisitesi ve diğer ilaçlar.',
