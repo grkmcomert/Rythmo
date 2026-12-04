@@ -201,7 +201,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [ ] `lib/main.dart`
 - [ ] `lib/mascot.dart`
 - [x] `lib/names.dart`
-- [ ] `lib/reminders.dart`
+- [x] `lib/reminders.dart`
 - [ ] `lib/rhythm_comparison.dart`
 - [ ] `lib/rhythm_deep.dart`
 - [ ] `lib/rhythms.dart`
