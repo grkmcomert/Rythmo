@@ -50,7 +50,7 @@ const rhythmAbbreviations = <String, (String, String)>{
 };
 
 final _abbreviation = RegExp(
-  '(?<![\\p{L}\\p{N}_])(${rhythmAbbreviations.keys.join('|')})(?![\\p{L}\\p{N}_])',
+  '(?<![\\p{Script=Latin}\\p{N}_])(${rhythmAbbreviations.keys.join('|')})(?=s?(?![\\p{Script=Latin}\\p{N}_]))',
   unicode: true,
 );
 final _node = RegExp(r'^[-\s]*(?:nod|düğüm)', caseSensitive: false);

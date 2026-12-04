@@ -3,6 +3,7 @@ import 'course.dart';
 import 'l10n.dart';
 import 'strip.dart';
 import 'rhythm_comparison.dart';
+import 'rhythm_name.dart';
 import 'rhythms.dart';
 import 'synth.dart';
 import 'theme.dart';
@@ -241,7 +242,7 @@ class TeachView extends StatelessWidget {
   Widget build(BuildContext context) {
     final hasVisual = page.visual != TeachVisual.none;
     return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
-      Text(page.title, style: Txt.h2),
+      RhythmNameText(page.title, rhythmId: page.titleRhythmId, style: Txt.h2),
       const SizedBox(height: 14),
       if (hasVisual) ...[_visual(), const SizedBox(height: 16)],
       if (page.lead.isNotEmpty) ...[

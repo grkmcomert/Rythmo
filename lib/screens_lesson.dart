@@ -12,6 +12,7 @@ import 'l10n.dart';
 import 'mascot.dart';
 import 'reminders.dart';
 import 'rhythms.dart';
+import 'rhythm_name.dart';
 import 'screens_atlas.dart';
 import 'screens_game.dart';
 import 'screens_pro.dart';
@@ -509,7 +510,7 @@ class _LessonScreenState extends State<LessonScreen> {
       Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
         Pulsi(size: 80, mood: _mood),
         const SizedBox(width: 4),
-        Expanded(child: Bubble(child: Text(q.prompt, style: ts(17, 800, C.ink, 1.35)))),
+        Expanded(child: Bubble(child: RhythmNameText(q.prompt, rhythmId: q.promptRhythmId, style: ts(17, 800, C.ink, 1.35)))),
       ]),
       const SizedBox(height: 16),
       if (q.kind == QKind.strip) ...[
@@ -528,7 +529,7 @@ class _LessonScreenState extends State<LessonScreen> {
                   padding: EdgeInsets.zero,
                   child: Stack(children: [
                     EcgStrip(rhythmId: q.pickIds[i], seed: q.pickSeeds[i], height: 104, animateIn: false, label: false, radius: 14),
-                    Positioned(left: 10, top: 10, child: _Badge(q.options[i], _stateOf(i))),
+                    PositionedDirectional(start: 10, top: 10, child: _Badge(q.options[i], _stateOf(i))),
                   ]),
                 )
               : _Opt(
@@ -537,7 +538,7 @@ class _LessonScreenState extends State<LessonScreen> {
                   child: Row(children: [
                     _Badge(String.fromCharCode(65 + i), _stateOf(i)),
                     const SizedBox(width: 12),
-                    Expanded(child: Text(q.options[i], style: ts(16.5, 800, C.ink, 1.3))),
+                    Expanded(child: RhythmNameText(q.options[i], rhythmId: q.optionRhythmId(i), style: ts(16.5, 800, C.ink, 1.3))),
                   ]),
                 ),
         ),
@@ -618,10 +619,10 @@ class _LessonScreenState extends State<LessonScreen> {
           ],
           const SizedBox(height: 10),
           if (!ok) ...[
-            Text(t('Doğru cevap: {0}', 'Correct answer: {0}', [right]), style: ts(15.5, 900, C.heartDark, 1.3)),
+            RhythmNameText(t('Doğru cevap: {0}', 'Correct answer: {0}', [right]), rhythmId: q.optionRhythmId(q.answer), style: ts(15.5, 900, C.heartDark, 1.3)),
             const SizedBox(height: 4),
           ],
-          Text(q.explain, style: ts(14.5, 700, ok ? C.mintDark : C.heartDark, 1.35)),
+          RhythmNameText(q.explain, rhythmId: ok || q.optionRhythmIds.isEmpty ? q.explanationRhythmId : null, style: ts(14.5, 700, ok ? C.mintDark : C.heartDark, 1.35)),
           const SizedBox(height: 14),
           PuffButton(color: ok ? C.mint : C.heart, shadow: ok ? C.mintDark : C.heartDark, onTap: _next, child: Text(t('DEVAM', 'CONTINUE'))),
         ]),
@@ -839,7 +840,7 @@ class _ResultScreenState extends State<ResultScreen> {
           onTap: () => showQuests(context),
         ),
       for (final r in widget.newRhythms)
-        NoticeBanner(icon: Icons.collections_bookmark_rounded, color: C.grape, text: t('Atlas koleksiyonuna eklendi: {0}', 'Added to your Atlas collection: {0}', [r.name])),
+        NoticeBanner(icon: Icons.collections_bookmark_rounded, color: C.grape, rhythmId: r.id, text: t('Atlas koleksiyonuna eklendi: {0}', 'Added to your Atlas collection: {0}', [r.name])),
       if (widget.unitLeft == 1)
         NoticeBanner(icon: Icons.flag_rounded, color: widget.dark, text: t('Bölümü bitirmene sadece 1 ders kaldı!', 'Just 1 lesson left to finish this unit!')),
     ];
@@ -876,7 +877,7 @@ class _ResultScreenState extends State<ResultScreen> {
               const SizedBox(height: 8),
               Text(widget.stars == 3 && widget.showStars ? t('Kusursuz!', 'Flawless!') : t('Ders tamam!', 'Lesson complete!'), style: Txt.h1),
               const SizedBox(height: 4),
-              Text(widget.lesson.name, style: Txt.bodySoft, textAlign: TextAlign.center),
+              RhythmNameText(widget.lesson.name, rhythmId: widget.lesson.rhythmId, style: Txt.bodySoft, textAlign: TextAlign.center),
               const SizedBox(height: 22),
               Row(children: [
                 _Stat(

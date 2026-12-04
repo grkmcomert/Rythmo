@@ -5,6 +5,7 @@ import 'course.dart';
 import 'l10n.dart';
 import 'mascot.dart';
 import 'rhythm_deep.dart';
+import 'rhythm_name.dart';
 import 'rhythms.dart';
 import 'screens_pro.dart';
 import 'sources.dart';
@@ -164,14 +165,7 @@ class _AtlasTile extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(r.name, style: ts(15.5, 900, C.ink, 1.18), maxLines: 3, overflow: TextOverflow.ellipsis),
-              if (englishNameOf(r) != null) ...[
-                const SizedBox(height: 2),
-                Text(englishNameOf(r)!, style: ts(12.5, 800, C.inkSoft, 1.2), maxLines: 2, overflow: TextOverflow.ellipsis),
-              ] else ...[
-                const SizedBox(height: 4),
-                Text(r.abbr, style: ts(13, 800, C.heart)),
-              ],
+              RhythmNameText.rhythm(r, style: ts(15.5, 900, C.ink, 1.18)),
               const SizedBox(height: 8),
               Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 DangerChip(r.danger, label: harmlessLabel(r)),
@@ -243,7 +237,7 @@ class _RhythmDetailScreenState extends State<RhythmDetailScreen> {
         elevation: 0,
         leading: IconButton(icon: const Icon(Icons.close_rounded, size: 30, color: C.inkSoft), onPressed: () => Navigator.of(context).pop()),
         title: Row(mainAxisSize: MainAxisSize.min, children: [
-          Text(Lang.i.code == 'tr' ? 'Ritim kartı' : r.abbr, style: ts(20, 900, C.heart)),
+          Flexible(child: Text(t('Ritim kartı', 'Rhythm card'), style: ts(20, 900, C.heart))),
           if (isShockable(r.id)) ...[const SizedBox(width: 6), const ShockBolt(size: 24)],
         ]),
       ),
@@ -277,7 +271,6 @@ class _RhythmCardState extends State<RhythmCard> {
   @override
   Widget build(BuildContext context) {
     final r = widget.r;
-    final en = englishNameOf(r);
     return AnimatedBuilder(
       animation: Progress.i,
       builder: (context, _) {
@@ -294,21 +287,7 @@ class _RhythmCardState extends State<RhythmCard> {
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           EcgStrip(rhythmId: r.id, sweep: true, height: 176, seed: 2),
           const SizedBox(height: 16),
-          if (en == null)
-            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Expanded(child: Text(r.name, style: Txt.h2)),
-              const SizedBox(width: 10),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                decoration: BoxDecoration(color: C.heartBg, borderRadius: BorderRadius.circular(12), border: Border.all(color: C.heart, width: 2)),
-                child: Text(r.abbr, style: ts(14, 900, C.heart)),
-              ),
-            ])
-          else ...[
-            Text(r.name, style: Txt.h2),
-            const SizedBox(height: 3),
-            Text(en, style: ts(15.5, 800, C.inkSoft, 1.25)),
-          ],
+          RhythmNameText.rhythm(r, style: Txt.h2),
           const SizedBox(height: 10),
           DangerChip(r.danger, label: harmlessLabel(r)),
           const SizedBox(height: 12),

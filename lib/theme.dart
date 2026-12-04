@@ -9,6 +9,7 @@ class C {
   static const bg = Color(0xFFFFF8F4);
   static const ink = Color(0xFF2D2640);
   static const inkSoft = Color(0xFF8A82A0);
+  static const englishName = Color(0xFF605673);
   static const line = Color(0xFFEBDFE3);
   static const heart = Color(0xFFFF4D6D);
   static const heartDark = Color(0xFFD72F55);

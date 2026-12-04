@@ -19,6 +19,14 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] Kısaltma ve çeviri denetimleri çalıştırıldı. Açık bulgular diğer aşamaların girdisidir.
 - [x] Hallmark ilkeleri mobil tasarıma uyarlandı. Kurulum denemesi ve varsayımlar kaydedildi.
 
+## B · Doğrulanan ortak işler
+
+- [x] Tam ad bileşeni Atlas, ders, 60 saniye turu, sonuç ve zayıf noktalar görünümünde kullanılıyor. Dar ekran ve sağdan sola metin sınandı.
+- [x] `Rhythm.abbr` kaldırıldı. 34 İngilizce ders başlığı tam ad sözlüğüyle eşleşiyor. Kaynak kodundaki kısaltma sayacı sıfır.
+- [x] Kaynak anahtarı değişen 61 metin, var olan 16 dilin çevirisini okumayı sürdürür. Yeni anahtar eklendiğinde ona öncelik verilir.
+- [ ] Üretimdeki 16 dilde yerel kısaltmaları yazıldığı cümleyle birlikte gözden geçir.
+- [ ] Dinamik başlıklar dışındaki cümle içi adları ve bildirimleri iki dilli sunum açısından denetle.
+
 ## B · Ritimler
 
 - [ ] nsr

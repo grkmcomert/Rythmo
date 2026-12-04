@@ -8,6 +8,7 @@ import 'game.dart';
 import 'l10n.dart';
 import 'mascot.dart';
 import 'reminders.dart';
+import 'rhythm_name.dart';
 import 'rhythms.dart';
 import 'state.dart';
 import 'strip.dart';
@@ -142,10 +143,11 @@ class AnswerFlash extends StatelessWidget {
 
 /// Renkli bilgi şeridi (sonuç ekranı, Atlas, yol).
 class NoticeBanner extends StatelessWidget {
-  const NoticeBanner({super.key, required this.icon, required this.color, required this.text, this.onTap});
+  const NoticeBanner({super.key, required this.icon, required this.color, required this.text, this.rhythmId, this.onTap});
   final IconData icon;
   final Color color;
   final String text;
+  final String? rhythmId;
   final VoidCallback? onTap;
 
   @override
@@ -159,7 +161,7 @@ class NoticeBanner extends StatelessWidget {
         child: Row(children: [
           Icon(icon, color: color, size: 26),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: ts(14.5, 800, Color.lerp(color, Colors.black, .35)!, 1.3))),
+          Expanded(child: RhythmNameText(text, rhythmId: rhythmId, style: ts(14.5, 800, Color.lerp(color, Colors.black, .35)!, 1.3))),
           if (onTap != null) Icon(Icons.chevron_right_rounded, color: color, size: 24),
         ]),
       ),
@@ -838,7 +840,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
         ],
       ]),
       const SizedBox(height: 10),
-      Text(q.prompt, style: ts(17, 800, C.ink, 1.3)),
+      RhythmNameText(q.prompt, rhythmId: q.promptRhythmId, style: ts(17, 800, C.ink, 1.3)),
       const SizedBox(height: 12),
       if (q.kind == QKind.strip) ...[
         EcgStrip(key: ValueKey('b$_qn'), rhythmId: q.stripId!, seed: q.seed, height: 150, animateIn: false),
@@ -849,6 +851,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
           padding: const EdgeInsets.only(bottom: 10),
           child: _BlitzOpt(
             text: q.options[i],
+            rhythmId: q.optionRhythmId(i),
             state: _picked == null ? 0 : (i == q.answer ? 2 : (i == _picked ? 3 : 4)),
             onTap: () => _answer(i),
           ),
@@ -910,8 +913,9 @@ class _Mini extends StatelessWidget {
 }
 
 class _BlitzOpt extends StatelessWidget {
-  const _BlitzOpt({required this.text, required this.state, required this.onTap});
+  const _BlitzOpt({required this.text, this.rhythmId, required this.state, required this.onTap});
   final String text;
+  final String? rhythmId;
   final int state; // 0 boş, 2 doğru, 3 yanlış, 4 soluk
   final VoidCallback onTap;
 
@@ -933,7 +937,7 @@ class _BlitzOpt extends StatelessWidget {
             border: Border.all(color: border, width: 2.4),
             boxShadow: [BoxShadow(color: border, offset: const Offset(0, 3))],
           ),
-          child: Text(text, style: ts(16, 800, C.ink, 1.25)),
+          child: RhythmNameText(text, rhythmId: rhythmId, style: ts(16, 800, C.ink, 1.25)),
         ),
       ),
     );

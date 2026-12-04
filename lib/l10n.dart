@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'l10n_ready.dart';
+import 'rework_source_aliases.dart';
 
 /// Uygulama dili. [code] App Store / iOS yerelleştirme kodudur (örn. pt-BR, zh-Hans).
 class AppLang {
@@ -217,7 +218,8 @@ class Lang extends ChangeNotifier {
 
   /// İngilizce kaynağın bu dildeki karşılığı (çoğul biçim seçilir). Yoksa null.
   String? lookup(String en, List<Object?> args) {
-    final v = _strings[keyOf(en)];
+    final key = keyOf(en);
+    final v = _strings[key] ?? _strings[kReworkSourceAliases[key]];
     if (v is String) return v.isEmpty ? null : v;
     if (v is Map) {
       final idx = v['_n'] is int ? v['_n'] as int : args.indexWhere((a) => a is int);

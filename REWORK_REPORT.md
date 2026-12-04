@@ -13,6 +13,14 @@
 
 Flutter 3.50.1 varsayılan analizinde kullanım ömrü bilgileri görünür. `flutter analyze --no-fatal-infos` hata ve uyarıları ayrı değerlendirir. Kısaltmaların ve çeviri bulgularının dil bazındaki sayıları `REWORK_INVENTORY.md` içinde. Ekran tasarımının denetim ölçütleri `DESIGN_PRINCIPLES.md` içinde.
 
+## B · Tam adların uygulamaya bağlanması
+
+34 İngilizce ders başlığı tam ad sözlüğüyle eşleştirildi ve `Rhythm.abbr` kaldırıldı. Paylaşılan bileşen ritim adlarını Atlas kartında, öğretim başlığında, seçeneklerde, sonuçlarda ve zayıf noktalarda satıra sığacak biçimde gösterir. İngilizce arayüz tek ad gösterir. Türkçe, Almanca ve Arapça ayrı ayrı sınandı. Şıklar karıştığında veya tekrar sorulduğunda doğru ritim kimliği korunur.
+
+Yeni kaynak anahtarı bulunan 61 metin, dil dosyasında yeni değer yoksa eski çevirisini okumayı sürdürür. Bu uyumluluk eşlemesi geçicidir. Canlı 16 dildeki eski cümleleri tam adlarla yeniden yazma işi açık. `flutter test tool/no_abbreviations_test.dart` bunu bağımsız olarak görünür kılar ve dil bulguları kalana kadar başarısız olur.
+
+Bu noktada normal Flutter paketi 71 testle yeşil. Ayrı tam ad denetiminde Dart kaynakları ve bağlam istisnaları geçiyor. Dil dosyası denetimi açık. Flutter analizinde 0 hata, 0 uyarı ve 34 kullanım ömrü bilgisi var.
+
 ## Klinik inceleme gerekenler
 
 - Polimorfik ventriküler taşikardi ve Torsades de Pointes saha rehberindeki değişiklikleri klinik editör, özellikle devam eden atak ile kendiliğinden biten atak ayrımı ve Türkçe vaka seçenekleri için doğrulamalı. Başlangıç onarımı mevcut doz ve enerji değerlerine dokunmadı. [AHA 2025 yetişkin ileri yaşam desteği, bölüm 16](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support)

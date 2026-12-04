@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'l10n.dart';
+import 'rhythm_name.dart';
 import 'rhythms.dart';
 import 'strip.dart';
 import 'theme.dart';
@@ -18,10 +19,10 @@ class RhythmComparison extends StatelessWidget {
           'Study both strips. Which finding changes your interpretation?'), style: Txt.body),
       if (!rhythm.identifiable || !other.identifiable)
         Text(t('Nabızsız elektriksel aktivite örneğinde hasta yanıtsızdır ve nabız alınamaz. Bu bilgiyi şeritle birlikte değerlendir.',
-            'In the PEA example the patient is unresponsive and has no pulse. Interpret the strip alongside this finding.'), style: Txt.small),
+            'In the pulseless electrical activity example the patient is unresponsive and has no pulse. Interpret the strip alongside this finding.'), style: Txt.small),
       for (final r in [rhythm, other]) ...[
         const SizedBox(height: 12),
-        Text(atlasDetail ? r.name : r.bilingualName, style: ts(15, 900, C.skyDark)),
+        RhythmNameText.rhythm(r, style: ts(15, 900, C.ink)),
         const SizedBox(height: 4),
         EcgStrip(rhythmId: r.id, seed: 2, window: 6, height: 110, label: false, animateIn: false),
         if (atlasDetail) Padding(padding: const EdgeInsets.only(top: 6), child: Text(r.clue, style: Txt.body)),
@@ -31,7 +32,7 @@ class RhythmComparison extends StatelessWidget {
         title: Text(t('Bulguları karşılaştır', 'Compare the findings'), style: Txt.h3),
         children: [
           for (final r in [rhythm, other])
-            ListTile(contentPadding: EdgeInsets.zero, title: Text(r.bilingualName), subtitle: Text(r.clue, style: Txt.body)),
+            ListTile(contentPadding: EdgeInsets.zero, title: RhythmNameText.rhythm(r), subtitle: Text(r.clue, style: Txt.body)),
         ],
       ),
     ]);

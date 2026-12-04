@@ -13,6 +13,7 @@ import 'lang_picker.dart';
 import 'mascot.dart';
 import 'names.dart';
 import 'rhythms.dart';
+import 'rhythm_name.dart';
 import 'screens_atlas.dart';
 import 'screens_board.dart';
 import 'screens_game.dart';
@@ -816,7 +817,7 @@ class _LessonSheet extends StatelessWidget {
             child: Icon(unlocked ? lesson.icon : Icons.lock_rounded, color: Colors.white, size: 28),
           ),
           const SizedBox(width: 14),
-          Expanded(child: Text(lesson.name, style: Txt.h2)),
+          Expanded(child: RhythmNameText(lesson.name, rhythmId: lesson.rhythmId, style: Txt.h2)),
         ]),
         const SizedBox(height: 14),
         Text(

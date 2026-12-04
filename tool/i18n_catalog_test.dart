@@ -149,7 +149,6 @@ void main() {
       final tr = trRhythms.firstWhere((x) => x.id == r.id);
       final c = 'rhythm ${r.id}';
       add(r.name, tr.name, '$c: name', 'rhythms');
-      add(r.abbr, tr.abbr, '$c: abbreviation', 'rhythms');
       add(r.group, tr.group, '$c: atlas group heading', 'rhythms');
       add(r.rate, tr.rate, '$c: rate', 'rhythms');
       add(r.regular, tr.regular, '$c: regularity', 'rhythms');

@@ -9,6 +9,7 @@ import 'course.dart';
 import 'l10n.dart';
 import 'mascot.dart';
 import 'rhythms.dart';
+import 'rhythm_name.dart';
 import 'screens_lesson.dart';
 import 'state.dart';
 import 'store.dart';
@@ -465,7 +466,7 @@ class WeakSpotsSection extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Row(children: [
-                Expanded(flex: 5, child: Text(rhythmById(e.key)?.name ?? e.key, style: ts(14, 800, C.ink, 1.2), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                Expanded(flex: 5, child: RhythmNameText(rhythmById(e.key)?.name ?? kEnglishNames[e.key] ?? e.key, rhythmId: e.key, style: ts(14, 800, C.ink, 1.2))),
                 const SizedBox(width: 8),
                 Expanded(
                   flex: 3,

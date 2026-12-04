@@ -64,6 +64,18 @@ void main() {
     expect(rhythmById('vt')!.name, enRhythms.firstWhere((r) => r.id == 'vt').name, reason: 'Eksik çeviri İngilizceye düşer');
   });
 
+  test('Tam ritim adıyla güncellenen kaynak eski çeviriyi bulur ve yeni çeviriye öncelik verir', () {
+    const previous = 'VF or VT? 🤔';
+    const current = 'Ventricular fibrillation or ventricular tachycardia? 🤔';
+    Lang.i.debugUse('de', {keyOf(previous): 'Gespeicherte Übersetzung'});
+    expect(tx(current), 'Gespeicherte Übersetzung');
+    Lang.i.debugUse('de', {
+      keyOf(previous): 'Gespeicherte Übersetzung',
+      keyOf(current): 'Neue Übersetzung',
+    });
+    expect(tx(current), 'Neue Übersetzung');
+  });
+
   test('Korece flutter sorusu yanlış atriyal hız değerini korur', () {
     final strings = jsonDecode(File('assets/i18n/ko.json').readAsStringSync()) as Map<String, dynamic>;
     Lang.i.debugUse('ko', strings);
