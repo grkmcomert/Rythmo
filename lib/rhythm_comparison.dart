@@ -15,10 +15,10 @@ class RhythmComparison extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (atlasDetail)
         Text(t('Benzer ritimle karşılaştırma', 'Similar rhythm comparison'), style: Txt.h3)
-      else Text(t('İki şeridi incele. Hangi bulgu kararını değiştirir?',
+      else Text(t('İki şeride bak. Hangi bulgu ritimleri birbirinden ayırıyor?',
           'Study both strips. Which finding changes your interpretation?'), style: Txt.body),
       if (!rhythm.identifiable || !other.identifiable)
-        RhythmNameText(t('Nabızsız elektriksel aktivite örneğinde hasta yanıtsızdır ve nabız alınamaz. Bu bilgiyi şeritle birlikte değerlendir.',
+        RhythmNameText(t('Nabızsız elektriksel aktivite örneğinde hasta yanıt vermiyor ve nabız alınamıyor. Şeridi bu bulgularla birlikte değerlendir.',
             'In the pulseless electrical activity example the patient is unresponsive and has no pulse. Interpret the strip alongside this finding.'), rhythmId: 'pea', style: Txt.small),
       for (final r in [rhythm, other]) ...[
         const SizedBox(height: 12),
