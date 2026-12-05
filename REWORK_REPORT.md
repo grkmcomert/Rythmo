@@ -182,7 +182,11 @@ Tarayıcı denemesinde mevcut yerelleştirme hatası ortaya çıktı. JavaScript
 
 1.046 yeni Lehçe çeviri eklendi, 61 eski çeviri güncel anahtara taşındı ve İngilizce kalan üç arayüz metni yerelleştirildi. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 katalog anahtarında eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 261 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Lehçe örnek incelemesi](i18n/work/pl/REWORK_REVIEW.md)
 
-16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 25.746'sına karşılık var. Arapça, Almanca, İspanyolca, Fransızca, Hintçe, Endonezce, İtalyanca, Japonca, Korece, Hollandaca ve Lehçe tamamlandı. Diğer 5 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
+### Brezilya Portekizcesi
+
+1.046 yeni Brezilya Portekizcesi çevirisi eklendi, 61 eski çeviri güncel anahtara taşındı ve İngilizce kalan üç metin yerelleştirildi. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 anahtarda eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. Eski doğrulayıcının tek uyarısı izin listesindeki Torsades de Pointes adıdır. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 270 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Brezilya Portekizcesi örnek incelemesi](i18n/work/pt-BR/REWORK_REVIEW.md)
+
+16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 26.792'sine karşılık var. Arapça, Almanca, İspanyolca, Fransızca, Hintçe, Endonezce, İtalyanca, Japonca, Korece, Hollandaca, Lehçe ve Brezilya Portekizcesi tamamlandı. Diğer 4 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
 
 ## E · Ekranlar ve erişilebilirlik
 

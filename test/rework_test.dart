@@ -221,6 +221,7 @@ void main() {
       ('ko', '2:1 방실차단', '어떻게 생길까요?', '경피 심박조율'),
       ('nl', '2:1-atrioventriculair blok', 'Hoe ontstaat het?', 'Transcutane pacing'),
       ('pl', 'Blok przedsionkowo-komorowy 2:1', 'Jak powstaje?', 'Stymulacja przezskórna'),
+      ('pt-BR', 'Bloqueio atrioventricular 2:1', 'Como esse ritmo surge?', 'Marca-passo transcutâneo'),
     ]) {
       test('Yerelleştirilmiş ritimler, derin içerik ve vaka seçenekleri ($locale)', () {
         final dictionary = (jsonDecode(File('assets/i18n/$locale.json').readAsStringSync()) as Map)

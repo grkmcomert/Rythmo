@@ -26,6 +26,7 @@ void main() {
     ('ko', ('이해하기', '처치', '출처', '구별하기')),
     ('nl', ('Begrijpen', 'Aanpak', 'Bronnen', 'Herkennen')),
     ('pl', ('Mechanizm', 'Postępowanie', 'Źródła', 'Rozpoznawanie')),
+    ('pt-BR', ('Entender', 'Conduta', 'Fontes', 'Identificar')),
   ]) {
     for (final (width, scale) in [
       for (final width in [320.0, 360.0, 430.0])
