@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
 import 'package:rythmo/expanded_locale_codes.dart';
 import 'package:rythmo/l10n.dart';
+import 'package:rythmo/l10n_ready.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/rhythms_en.dart';
 import 'package:rythmo/state.dart';
@@ -198,17 +199,21 @@ void main() {
       }
     });
 
-    test('İtalyanca sözlük genişletilmiş metinler hazır olana kadar önceki dersleri açar', () {
-      Lang.i.code = 'it';
-      final lessons = kAllLessons.where((l) => l.kind == LessonKind.rhythm);
-      expect(lessons, hasLength(23));
-      expect(lessons.every((l) => rhythmPlan(l) == null), isTrue);
+    test('Çevirisi süren diller önceki ders yolunu açar', () {
+      for (final code in kReadyLangCodes.where((code) =>
+          code != 'tr' && code != 'en' && !kExpandedLocaleCodes.contains(code))) {
+        Lang.i.code = code;
+        final lessons = kAllLessons.where((l) => l.kind == LessonKind.rhythm);
+        expect(lessons, hasLength(23), reason: code);
+        expect(lessons.every((l) => rhythmPlan(l) == null), isTrue, reason: code);
+      }
     });
 
     for (final (locale, name, mechanism, answer) in [
       ('de', '2:1-AV-Block', 'Wie entsteht der Rhythmus?', 'Transkutane Schrittmacherstimulation'),
       ('es', 'Bloqueo auriculoventricular 2:1', '¿Cómo se origina?', 'Estimulación transcutánea'),
       ('fr', 'Bloc atrioventriculaire 2:1', 'Comment ce rythme apparaît-il ?', 'Stimulation transcutanée'),
+      ('it', 'Blocco atrioventricolare 2:1', 'Come si genera il ritmo?', 'Stimolazione transcutanea'),
     ]) {
       test('Yerelleştirilmiş ritimler, derin içerik ve vaka seçenekleri ($locale)', () {
         final dictionary = (jsonDecode(File('assets/i18n/$locale.json').readAsStringSync()) as Map)
@@ -342,17 +347,17 @@ void main() {
       }
     }
 
-    for (final lang in ['tr', 'en', ...kExpandedLocaleCodes, 'it']) {
+    for (final lang in kReadyLangCodes) {
       for (final pro in [false, true]) {
         test('Hiçbir ders kilitli kalmaz, yeni ritimler sınavda sorulmaz ($lang, pro: $pro)', () {
           Lang.i.code = lang;
           Progress.i.pro = pro;
           legacyDone();
           expect(kAllLessons.where((l) => !isUnlocked(l)).map((l) => l.id).toList(), isEmpty);
-          if (lang == 'it') {
-            expect(currentLesson(), isNull);
-          } else {
+          if (lang == 'tr' || lang == 'en' || kExpandedLocaleCodes.contains(lang)) {
             expect(currentLesson()?.addedLater, isTrue);
+          } else {
+            expect(currentLesson(), isNull);
           }
           if (!pro) expect(proHintsVisible, isTrue);
           final late = lateIds();

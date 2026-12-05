@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
+import 'package:rythmo/expanded_locale_codes.dart';
 import 'package:rythmo/l10n.dart';
+import 'package:rythmo/l10n_ready.dart';
 import 'package:rythmo/rhythm_deep.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/rhythms_en.dart';
@@ -65,19 +67,12 @@ void main() {
     test('Genişletilmiş diller temel derslerde aynı ek uygulama sayfalarını kullanır', () {
       for (final id in ['c_dalga', 'c_kagit', 'c_okuma']) {
         final tr = conceptPages(id).length;
-        Lang.i.code = 'en';
-        final en = conceptPages(id).length;
-        Lang.i.code = 'de';
-        final de = conceptPages(id).length;
-        Lang.i.code = 'fr';
-        final fr = conceptPages(id).length;
-        Lang.i.code = 'it';
-        final it = conceptPages(id).length;
+        for (final code in kReadyLangCodes.where((code) => code != 'tr')) {
+          Lang.i.code = code;
+          final sameCourse = code == 'en' || kExpandedLocaleCodes.contains(code);
+          expect(conceptPages(id).length, sameCourse ? tr : lessThan(tr), reason: '$id ($code)');
+        }
         Lang.i.code = 'tr';
-        expect(tr, en, reason: id);
-        expect(tr, de, reason: id);
-        expect(tr, fr, reason: id);
-        expect(tr, greaterThan(it), reason: id);
       }
     });
   });
