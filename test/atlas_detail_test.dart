@@ -22,6 +22,7 @@ void main() {
     ('hi', ('समझें', 'देखभाल', 'स्रोत', 'पहचानें')),
     ('id', ('Pahami', 'Penanganan', 'Sumber', 'Kenali')),
     ('it', ('Capisci', 'Sul campo', 'Fonti', 'Riconosci')),
+    ('ja', ('しくみ', '対応', '出典', '見分け方')),
   ]) {
     for (final (width, scale) in [
       for (final width in [320.0, 360.0, 430.0])
