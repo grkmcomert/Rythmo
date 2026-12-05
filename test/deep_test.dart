@@ -62,16 +62,19 @@ void main() {
       });
     }
 
-    test('Türkçe ve İngilizce temel dersler aynı ek uygulama sayfalarını kullanır', () {
+    test('Genişletilmiş diller temel derslerde aynı ek uygulama sayfalarını kullanır', () {
       for (final id in ['c_dalga', 'c_kagit', 'c_okuma']) {
         final tr = conceptPages(id).length;
         Lang.i.code = 'en';
         final en = conceptPages(id).length;
         Lang.i.code = 'de';
         final de = conceptPages(id).length;
+        Lang.i.code = 'fr';
+        final fr = conceptPages(id).length;
         Lang.i.code = 'tr';
         expect(tr, en, reason: id);
-        expect(en, greaterThan(de), reason: id);
+        expect(tr, de, reason: id);
+        expect(tr, greaterThan(fr), reason: id);
       }
     });
   });

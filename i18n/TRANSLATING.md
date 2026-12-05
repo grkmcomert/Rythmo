@@ -7,6 +7,8 @@ students, paramedics/EMTs, anyone preparing for ACLS. The marketing message ever
 
 Source language is English (`en`). Turkish (`tr`) is given as a second reference written by the same author.
 
+The expanded course uses `i18n/rework_catalog.json`. Each entry carries its output file in the `part` field. Regenerate the catalogue for comparison with `flutter test tool/i18n_catalog_test.dart --dart-define=CATALOG_OUTPUT_DIR=build/rework-catalog`. The current course catalogue remains available to locales whose expanded translations are in progress. The expanded locale list selects which catalogue the validator and the app use.
+
 ## Files
 
 - Input: `i18n/source/ui.json`, `i18n/source/course.json`, `i18n/source/rhythms.json`.

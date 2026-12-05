@@ -23,6 +23,7 @@ const _unchangedWords = {
   'CPR',
   'IV',
   'Lead II',
+  'II   25 mm/s',
   'Atlas',
   'Torsades de Pointes',
   'Wenckebach',
@@ -55,7 +56,7 @@ bool _samePlaceholders(Map<String, int> required, String value) {
 }
 
 void main(List<String> args) {
-  var catalogPath = 'i18n/catalog.json';
+  var catalogPath = 'i18n/rework_catalog.json';
   String? selectedLanguage;
   for (final arg in args) {
     if (arg.startsWith('--catalog=')) {

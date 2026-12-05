@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rythmo/expanded_locale_codes.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/l10n_ready.dart';
 import 'package:rythmo/rhythm_deep_en.dart';
@@ -104,18 +105,23 @@ void main() {
     expect(falseStatements.single.$1, contains('60'));
   });
 
-  final catalog = File('i18n/catalog.json');
   final files = Directory('assets/i18n').existsSync()
       ? (Directory('assets/i18n').listSync().whereType<File>().where((f) => f.path.endsWith('.json')).toList()..sort((a, b) => a.path.compareTo(b.path)))
       : <File>[];
 
   test('Her dil dosyası katalogla eksiksiz eşleşir ve yer tutucuları korur', () {
-    final src = (jsonDecode(catalog.readAsStringSync()) as List).cast<Map<String, dynamic>>();
+    List<Map<String, dynamic>> readCatalog(String file) =>
+        (jsonDecode(File(file).readAsStringSync()) as List).cast<Map<String, dynamic>>();
+    final defaultCatalog = readCatalog('i18n/catalog.json');
+    final expandedCatalog = readCatalog('i18n/rework_catalog.json');
     final problems = <String>[];
     for (final f in files) {
       final code = f.uri.pathSegments.last.replaceAll('.json', '');
+      final isExpanded = kExpandedLocaleCodes.contains(code);
+      final src = isExpanded ? expandedCatalog : defaultCatalog;
       expect(kAllLangs.any((l) => l.code == code), isTrue, reason: '$code kLangs içinde yok');
       final m = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+      if (isExpanded) expect(m.length, expandedCatalog.length, reason: code);
       for (final e in src) {
         final v = m[e['k']];
         final want = _ph(e['en'] as String);

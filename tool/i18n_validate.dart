@@ -5,6 +5,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import '../lib/expanded_locale_codes.dart';
+
 const storeLimits = {'name': 30, 'subtitle': 30, 'keywords': 100, 'promotional_text': 170, 'description': 4000, 'release_notes': 4000};
 const pluralCats = {'zero', 'one', 'two', 'few', 'many', 'other', '_n'};
 
@@ -17,10 +19,15 @@ void main(List<String> args) {
   final errors = <String>[];
   final warnings = <String>[];
 
+  final expanded = kExpandedLocaleCodes.contains(code)
+      ? (jsonDecode(File('$root/i18n/rework_catalog.json').readAsStringSync()) as List)
+          .cast<Map<String, dynamic>>()
+      : null;
   final translations = <String, Object?>{};
   final sources = <Map<String, dynamic>>[];
   for (final part in ['ui', 'course', 'rhythms']) {
-    final src = (jsonDecode(File('$root/i18n/source/$part.json').readAsStringSync()) as List).cast<Map<String, dynamic>>();
+    final src = expanded?.where((entry) => entry['part'] == part).toList() ??
+        (jsonDecode(File('$root/i18n/source/$part.json').readAsStringSync()) as List).cast<Map<String, dynamic>>();
     sources.addAll(src);
     if (!finalMode) {
       final f = File('$root/i18n/work/$code/$part.json');

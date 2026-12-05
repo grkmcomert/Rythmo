@@ -136,6 +136,12 @@ Yeni katalog 1.936 anahtar içeriyor. Önceki 922 anahtarlık yayımlanmış kat
 
 İngilizce ve Türkçe şok rehberi, yetişkin algoritmasındaki bifazik başlangıç değerlerine göre güncellendi. Maddeler cihaz ve kurum protokolüne başvurmayı belirtir. Klinik editörün yeni İngilizce saha notlarını ve güncellenen Türkçe atriyal fibrilasyon, atriyal flutter ve supraventriküler taşikardi öğretimini incelemesi gerekiyor. [AHA 2025 elektriksel kardiyoversiyon algoritması](https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Electrical-Cardioversion-250514.pdf#page=1)
 
+### Almanca
+
+1.046 yeni Almanca çeviri eklendi ve 61 önceki çeviri güncel anahtara taşındı. Aynı kalan sekiz etiket yerelleştirildi. Almanca 34 ritim ve bütün yeni temel ders sayfalarını açıyor. Katalogdaki 1.936 anahtarın eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 rastgele örnek İngilizceye geri çevrilip karşılaştırıldı. Almanca taşma denetimi 320, 360 ve 430 dp'de hem 1,0 hem 1,5 yazı ölçeğinde geçti. Atlas'ın dört sekmesi Almanca doğrulandı ve 140 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Almanca örnek incelemesi](i18n/work/de/REWORK_REVIEW.md)
+
+16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 15.286'sına karşılık var. Almanca tamamlandı. Diğer 15 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
+
 ## E · Ekranlar ve erişilebilirlik
 
 Aralıklar, köşe yarıçapları ve 200 ms geçişler tema üzerinden paylaşılıyor. Ana öğrenme yolunun gövdesi ile alt gezinmenin yerleşimi eski sürümle aynı. Atlas ve ders başlıklarında metin dar ekran için satıra sarılıyor. Tarayıcıda yeni Atlas listesi ve normal sinüs ritmi kartı açıldı, hareketli şerit durduruldu.

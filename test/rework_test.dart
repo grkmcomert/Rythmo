@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
@@ -195,11 +197,28 @@ void main() {
       }
     });
 
-    test('Çeviri sözlüğü önceki ritim derslerini açmaya devam eder', () {
-      Lang.i.debugUse('de', const {});
+    test('Fransızca sözlük genişletilmiş metinler hazır olana kadar önceki dersleri açar', () {
+      Lang.i.code = 'fr';
       final lessons = kAllLessons.where((l) => l.kind == LessonKind.rhythm);
       expect(lessons, hasLength(23));
       expect(lessons.every((l) => rhythmPlan(l) == null), isTrue);
+    });
+
+    test('Almanca sözlük yeni ritimleri, derin içeriği ve yerelleştirilmiş vaka seçeneklerini açar', () {
+      final german = (jsonDecode(File('assets/i18n/de.json').readAsStringSync()) as Map)
+          .cast<String, Object?>();
+      // ignore: invalid_use_of_visible_for_testing_member
+      Lang.i.debugUse('de', german);
+      expect(kRhythms, hasLength(34));
+      expect(kAllLessons.where((l) => l.kind == LessonKind.rhythm), hasLength(34));
+      final lesson = kAllLessons.singleWhere((l) => l.id == 'r_av2to1');
+      final rhythm = rhythmById(lesson.rhythmId!)!;
+      final plan = rhythmPlan(lesson)!;
+      expect(rhythm.name, '2:1-AV-Block');
+      expect(rhythm.englishName, '2:1 Atrioventricular Block');
+      expect(plan.pages.map((page) => page.title), contains('Wie entsteht der Rhythmus?'));
+      expect(plan.questions.expand((question) => question.options),
+          contains('Transkutane Schrittmacherstimulation'));
     });
   });
 
@@ -317,14 +336,14 @@ void main() {
       }
     }
 
-    for (final lang in ['tr', 'en', 'de']) {
+    for (final lang in ['tr', 'en', 'de', 'fr']) {
       for (final pro in [false, true]) {
         test('Hiçbir ders kilitli kalmaz, yeni ritimler sınavda sorulmaz ($lang, pro: $pro)', () {
           Lang.i.code = lang;
           Progress.i.pro = pro;
           legacyDone();
           expect(kAllLessons.where((l) => !isUnlocked(l)).map((l) => l.id).toList(), isEmpty);
-          if (lang == 'de') {
+          if (lang == 'fr') {
             expect(currentLesson(), isNull);
           } else {
             expect(currentLesson()?.addedLater, isTrue);

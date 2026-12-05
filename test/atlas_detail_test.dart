@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/l10n.dart';
@@ -10,54 +13,67 @@ import 'package:rythmo/state.dart';
 import 'package:rythmo/strip.dart';
 
 void main() {
-  for (final width in [320.0, 360.0, 430.0]) {
-    for (final scale in [1.0, 1.5]) {
-      testWidgets('Atlas sekmeleri ve tam ad $width dp, $scale ölçeğe sığar', (
-        tester,
-      ) async {
-        Lang.i.code = 'tr';
-        Progress.i.pro = true;
-        addTearDown(() {
-          Lang.i.code = 'en';
-          Progress.i.pro = false;
-        });
-        tester.view.devicePixelRatio = 1;
-        tester.view.physicalSize = Size(width, 740);
-        addTearDown(tester.view.reset);
-        final r = rhythmById('af')!;
-        await tester.pumpWidget(
-          MaterialApp(
-            builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(
-                context,
-              ).copyWith(textScaler: TextScaler.linear(scale)),
-              child: child!,
+  for (final (locale, tabs) in [
+    ('tr', ('Anla', 'Sahada', 'Kaynak', 'Tanı')),
+    ('de', ('Verstehen', 'Einsatz', 'Quellen', 'Erkennen')),
+  ]) {
+    for (final (width, scale) in [
+      for (final width in [320.0, 360.0, 430.0])
+        for (final scale in [1.0, 1.5]) (width, scale),
+    ]) {
+      testWidgets(
+        'Atlas sekmeleri ve tam ad $locale, $width dp, $scale ölçeğe sığar',
+        (tester) async {
+          final dictionary = locale == 'tr'
+              ? const <String, Object?>{}
+              : (jsonDecode(File('assets/i18n/$locale.json').readAsStringSync())
+                        as Map)
+                    .cast<String, Object?>();
+          // ignore: invalid_use_of_visible_for_testing_member
+          Lang.i.debugUse(locale, dictionary);
+          Progress.i.pro = true;
+          addTearDown(() {
+            Lang.i.code = 'en';
+            Progress.i.pro = false;
+          });
+          tester.view.devicePixelRatio = 1;
+          tester.view.physicalSize = Size(width, 740);
+          addTearDown(tester.view.reset);
+          final r = rhythmById('af')!;
+          await tester.pumpWidget(
+            MaterialApp(
+              builder: (context, child) => MediaQuery(
+                data: MediaQuery.of(
+                  context,
+                ).copyWith(textScaler: TextScaler.linear(scale)),
+                child: child!,
+              ),
+              home: RhythmDetailScreen(r: r),
             ),
-            home: RhythmDetailScreen(r: r),
-          ),
-        );
-        expect(find.text(r.name), findsOneWidget);
-        final name = find.widgetWithText(RhythmNameText, r.name);
-        expect(
-          find.descendant(of: name, matching: find.text(r.englishName)),
-          findsOneWidget,
-        );
-        expect(find.text(r.variants.last.note), findsOneWidget);
-        for (final (tab, content) in [
-          ('Anla', kDeep[r.id]!.remember),
-          ('Sahada', r.field!.key),
-          ('Kaynak', sourcesFor(r.id).last.title),
-          ('Tanı', r.variants.last.note),
-        ]) {
-          final tabFinder = find.text(tab);
-          await tester.ensureVisible(tabFinder);
-          await tester.pump();
-          await tester.tap(tabFinder);
-          await tester.pump();
-          expect(find.text(content), findsWidgets, reason: tab);
-        }
-        expect(tester.takeException(), isNull);
-      });
+          );
+          expect(find.text(r.name), findsOneWidget);
+          final name = find.widgetWithText(RhythmNameText, r.name);
+          expect(
+            find.descendant(of: name, matching: find.text(r.englishName)),
+            findsOneWidget,
+          );
+          expect(find.text(r.variants.last.note), findsOneWidget);
+          for (final (tab, content) in [
+            (tabs.$1, rhythmDeepFor(r.id)!.remember),
+            (tabs.$2, r.field!.key),
+            (tabs.$3, sourcesFor(r.id).last.title),
+            (tabs.$4, r.variants.last.note),
+          ]) {
+            final tabFinder = find.text(tab);
+            await tester.ensureVisible(tabFinder);
+            await tester.pump();
+            await tester.tap(tabFinder);
+            await tester.pump();
+            expect(find.text(content), findsWidgets, reason: tab);
+          }
+          expect(tester.takeException(), isNull);
+        },
+      );
     }
   }
 

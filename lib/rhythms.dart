@@ -1,3 +1,4 @@
+import 'expanded_locale_codes.dart';
 import 'l10n.dart';
 import 'rhythm_field_en.dart';
 import 'rhythms_en.dart';
@@ -215,7 +216,8 @@ String _locCode = '';
 List<Rhythm> _localized() {
   if (_locCache != null && _locCode == Lang.i.code) return _locCache!;
   _locCode = Lang.i.code;
-  return _locCache = [for (final r in legacyEnglishRhythms) localizeRhythm(r)];
+  final source = kExpandedLocaleCodes.contains(_locCode) ? enRhythms : legacyEnglishRhythms;
+  return _locCache = [for (final r in source) localizeRhythm(r)];
 }
 
 /// İngilizce ritim kaydının etkin dildeki karşılığı.
