@@ -14,4 +14,5 @@ const kExpandedLocaleCodes = {
   'pt-BR',
   'ru',
   'sv',
+  'zh-Hans',
 };

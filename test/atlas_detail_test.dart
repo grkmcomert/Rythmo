@@ -156,6 +156,7 @@ void main() {
     ('pt-BR', ('Entender', 'Conduta', 'Fontes', 'Identificar')),
     ('ru', ('Понять', 'Тактика', 'Источники', 'Распознать')),
     ('sv', ('Förstå', 'Handläggning', 'Källor', 'Känn igen')),
+    ('zh-Hans', ('理解', '现场处理', '参考来源', '识别')),
   ]) {
     for (final (width, scale) in [
       for (final width in [320.0, 360.0, 430.0])

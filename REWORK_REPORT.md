@@ -194,7 +194,11 @@ Tarayıcı denemesinde mevcut yerelleştirme hatası ortaya çıktı. JavaScript
 
 1.046 yeni İsveççe çeviri eklendi, 61 eski çeviri güncel anahtara taşındı ve İngilizce kalan dokuz etiket yerelleştirildi. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 anahtarda eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 292 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [İsveççe örnek incelemesi](i18n/work/sv/REWORK_REVIEW.md)
 
-16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 28.884'üne karşılık var. Arapça, Almanca, İspanyolca, Fransızca, Hintçe, Endonezce, İtalyanca, Japonca, Korece, Hollandaca, Lehçe, Brezilya Portekizcesi, Rusça ve İsveççe tamamlandı. İki Çince sürümünde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
+### Basitleştirilmiş Çince
+
+1.046 yeni Basitleştirilmiş Çince çeviri eklendi, 61 eski çeviri güncel anahtara taşındı ve İngilizce kalan bir dil etiketi yerelleştirildi. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 anahtarda eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 301 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Basitleştirilmiş Çince örnek incelemesi](i18n/work/zh-Hans/REWORK_REVIEW.md)
+
+16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 29.930'una karşılık var. Geleneksel Çince için eski anahtar eşleşmeleri dahil 1.046 satır eksik.
 
 ## E · Ekranlar ve erişilebilirlik
 
