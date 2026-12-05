@@ -170,7 +170,11 @@ Tarayıcı denemesinde mevcut yerelleştirme hatası ortaya çıktı. JavaScript
 
 1.046 yeni Japonca çeviri eklendi ve 61 eski çeviri güncel anahtara taşındı. Önceki katalogda İngilizce kalan bir onay düğmesi yerelleştirildi. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 katalog anahtarında eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 234 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Japonca örnek incelemesi](i18n/work/ja/REWORK_REVIEW.md)
 
-16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 22.608'ine karşılık var. Arapça, Almanca, İspanyolca, Fransızca, Hintçe, Endonezce, İtalyanca ve Japonca tamamlandı. Diğer 8 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
+### Korece
+
+1.046 yeni Korece çeviri eklendi ve 61 eski çeviri güncel anahtara taşındı. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 katalog anahtarında eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 243 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Korece örnek incelemesi](i18n/work/ko/REWORK_REVIEW.md)
+
+16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 23.654'üne karşılık var. Arapça, Almanca, İspanyolca, Fransızca, Hintçe, Endonezce, İtalyanca, Japonca ve Korece tamamlandı. Diğer 7 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
 
 ## E · Ekranlar ve erişilebilirlik
 

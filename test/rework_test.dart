@@ -218,6 +218,7 @@ void main() {
       ('id', 'Blok Atrioventrikular 2:1', 'Bagaimana ini terjadi?', 'Pacu jantung transkutan'),
       ('it', 'Blocco atrioventricolare 2:1', 'Come si genera il ritmo?', 'Stimolazione transcutanea'),
       ('ja', '2:1房室ブロック', 'どんなしくみで起こる？', '経皮ペーシング'),
+      ('ko', '2:1 방실차단', '어떻게 생길까요?', '경피 심박조율'),
     ]) {
       test('Yerelleştirilmiş ritimler, derin içerik ve vaka seçenekleri ($locale)', () {
         final dictionary = (jsonDecode(File('assets/i18n/$locale.json').readAsStringSync()) as Map)
