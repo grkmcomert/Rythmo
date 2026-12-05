@@ -162,7 +162,11 @@ Tarayıcı denemesinde mevcut yerelleştirme hatası ortaya çıktı. JavaScript
 
 1.046 yeni Hintçe çeviri eklendi ve 61 eski çeviri güncel anahtara taşındı. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 katalog anahtarında eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 216 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Hintçe örnek incelemesi](i18n/work/hi/REWORK_REVIEW.md)
 
-16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 20.516'sına karşılık var. Arapça, Almanca, İspanyolca, Fransızca, Hintçe ve İtalyanca tamamlandı. Diğer 10 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
+### Endonezce
+
+1.046 yeni Endonezce çeviri eklendi ve 61 eski çeviri güncel anahtara taşındı. Önceki katalogda İngilizceyle aynı bırakılmış 11 girdi yerelleştirildi. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 katalog anahtarında eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. Doğrulayıcı, yerleşik ritim adı Torsades de Pointes için bir bilgi uyarısı verir. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 225 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Endonezce örnek incelemesi](i18n/work/id/REWORK_REVIEW.md)
+
+16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 21.562'sine karşılık var. Arapça, Almanca, İspanyolca, Fransızca, Hintçe, Endonezce ve İtalyanca tamamlandı. Diğer 9 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
 
 ## E · Ekranlar ve erişilebilirlik
 

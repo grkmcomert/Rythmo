@@ -20,6 +20,7 @@ void main() {
     ('es', ('Comprender', 'Actuación', 'Fuentes', 'Identificar')),
     ('fr', ('Comprendre', 'Sur le terrain', 'Références', 'Reconnaître')),
     ('hi', ('समझें', 'देखभाल', 'स्रोत', 'पहचानें')),
+    ('id', ('Pahami', 'Penanganan', 'Sumber', 'Kenali')),
     ('it', ('Capisci', 'Sul campo', 'Fonti', 'Riconosci')),
   ]) {
     for (final (width, scale) in [

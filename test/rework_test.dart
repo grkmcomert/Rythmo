@@ -215,6 +215,7 @@ void main() {
       ('es', 'Bloqueo auriculoventricular 2:1', '¿Cómo se origina?', 'Estimulación transcutánea'),
       ('fr', 'Bloc atrioventriculaire 2:1', 'Comment ce rythme apparaît-il ?', 'Stimulation transcutanée'),
       ('hi', '2:1 एट्रियोवेंट्रिकुलर ब्लॉक', 'यह कैसे होता है?', 'ट्रांसक्यूटेनियस पेसिंग'),
+      ('id', 'Blok Atrioventrikular 2:1', 'Bagaimana ini terjadi?', 'Pacu jantung transkutan'),
       ('it', 'Blocco atrioventricolare 2:1', 'Come si genera il ritmo?', 'Stimolazione transcutanea'),
     ]) {
       test('Yerelleştirilmiş ritimler, derin içerik ve vaka seçenekleri ($locale)', () {
