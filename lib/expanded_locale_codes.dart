@@ -12,4 +12,5 @@ const kExpandedLocaleCodes = {
   'nl',
   'pl',
   'pt-BR',
+  'ru',
 };
