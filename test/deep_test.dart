@@ -71,10 +71,13 @@ void main() {
         final de = conceptPages(id).length;
         Lang.i.code = 'fr';
         final fr = conceptPages(id).length;
+        Lang.i.code = 'it';
+        final it = conceptPages(id).length;
         Lang.i.code = 'tr';
         expect(tr, en, reason: id);
         expect(tr, de, reason: id);
-        expect(tr, greaterThan(fr), reason: id);
+        expect(tr, fr, reason: id);
+        expect(tr, greaterThan(it), reason: id);
       }
     });
   });

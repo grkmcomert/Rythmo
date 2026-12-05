@@ -146,7 +146,11 @@ Tarayıcı denemesinde mevcut yerelleştirme hatası ortaya çıktı. JavaScript
 
 1.046 yeni İspanyolca çeviri eklendi ve 61 önceki çeviri güncel anahtara taşındı. İngilizceyle aynı kalan dört ölçüt yerelleştirildi. 34 ritim ile yeni temel ders sayfaları, vaka soruları ve dört Atlas sekmesi erişilebilir. 1.936 katalog anahtarında eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Taşma denetimi 320, 360 ve 430 dp'de 1,0 ve 1,5 yazı ölçeğiyle geçti. Almanca ve İspanyolca soru üretimi, eski kullanıcı ilerlemesi ve dört Atlas sekmesi dahil 154 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [İspanyolca örnek incelemesi](i18n/work/es/REWORK_REVIEW.md)
 
-16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 16.332'sine karşılık var. Almanca ve İspanyolca tamamlandı. Diğer 14 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
+### Fransızca
+
+1.046 yeni Fransızca çeviri eklendi. 61 önceki çeviri güncel anahtara taşındı. Aynı kalan 14 etiket ve yanıt yerelleştirildi. Ölçüm ve birimden oluşan ifadeler izin listesinde korunuyor. 34 ritim, genişletilmiş temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 katalog anahtarında eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Altı ekran ve ölçek birleşiminde taşma görülmedi. Fransızca soru üretimi, eski kullanıcı ilerlemesi ve dört Atlas sekmesi dahil 165 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Fransızca örnek incelemesi](i18n/work/fr/REWORK_REVIEW.md)
+
+16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 17.378'ine karşılık var. Almanca, İspanyolca ve Fransızca tamamlandı. Diğer 13 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
 
 ## E · Ekranlar ve erişilebilirlik
 

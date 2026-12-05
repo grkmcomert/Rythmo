@@ -17,6 +17,7 @@ void main() {
     ('tr', ('Anla', 'Sahada', 'Kaynak', 'Tanı')),
     ('de', ('Verstehen', 'Einsatz', 'Quellen', 'Erkennen')),
     ('es', ('Comprender', 'Actuación', 'Fuentes', 'Identificar')),
+    ('fr', ('Comprendre', 'Sur le terrain', 'Références', 'Reconnaître')),
   ]) {
     for (final (width, scale) in [
       for (final width in [320.0, 360.0, 430.0])

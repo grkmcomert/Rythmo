@@ -198,8 +198,8 @@ void main() {
       }
     });
 
-    test('Fransızca sözlük genişletilmiş metinler hazır olana kadar önceki dersleri açar', () {
-      Lang.i.code = 'fr';
+    test('İtalyanca sözlük genişletilmiş metinler hazır olana kadar önceki dersleri açar', () {
+      Lang.i.code = 'it';
       final lessons = kAllLessons.where((l) => l.kind == LessonKind.rhythm);
       expect(lessons, hasLength(23));
       expect(lessons.every((l) => rhythmPlan(l) == null), isTrue);
@@ -208,6 +208,7 @@ void main() {
     for (final (locale, name, mechanism, answer) in [
       ('de', '2:1-AV-Block', 'Wie entsteht der Rhythmus?', 'Transkutane Schrittmacherstimulation'),
       ('es', 'Bloqueo auriculoventricular 2:1', '¿Cómo se origina?', 'Estimulación transcutánea'),
+      ('fr', 'Bloc atrioventriculaire 2:1', 'Comment ce rythme apparaît-il ?', 'Stimulation transcutanée'),
     ]) {
       test('Yerelleştirilmiş ritimler, derin içerik ve vaka seçenekleri ($locale)', () {
         final dictionary = (jsonDecode(File('assets/i18n/$locale.json').readAsStringSync()) as Map)
@@ -341,14 +342,14 @@ void main() {
       }
     }
 
-    for (final lang in ['tr', 'en', ...kExpandedLocaleCodes, 'fr']) {
+    for (final lang in ['tr', 'en', ...kExpandedLocaleCodes, 'it']) {
       for (final pro in [false, true]) {
         test('Hiçbir ders kilitli kalmaz, yeni ritimler sınavda sorulmaz ($lang, pro: $pro)', () {
           Lang.i.code = lang;
           Progress.i.pro = pro;
           legacyDone();
           expect(kAllLessons.where((l) => !isUnlocked(l)).map((l) => l.id).toList(), isEmpty);
-          if (lang == 'fr') {
+          if (lang == 'it') {
             expect(currentLesson(), isNull);
           } else {
             expect(currentLesson()?.addedLater, isTrue);

@@ -31,7 +31,7 @@ const _unchangedWords = {
 const _pluralCategories = {'zero', 'one', 'two', 'few', 'many', 'other'};
 final _placeholder = RegExp(r'\{\d+\}');
 final _quantities = RegExp(
-  r'^[\d\s.,%~≈<>≤≥=×+/:{}–—−-]+(?:\s+(?:mg|g|J|s|min|mm/s|mV))?$',
+  r'^[\d\s.,%~≈<>≤≥=×+/:{}–—−-]+(?:\s+(?:mg|g|J|s|min|bpm|mm/s|mV))?$',
 );
 
 String _language(File file) =>
