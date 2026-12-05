@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
+import 'package:rythmo/expanded_locale_codes.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/rhythms_en.dart';
@@ -204,22 +205,26 @@ void main() {
       expect(lessons.every((l) => rhythmPlan(l) == null), isTrue);
     });
 
-    test('Almanca sözlük yeni ritimleri, derin içeriği ve yerelleştirilmiş vaka seçeneklerini açar', () {
-      final german = (jsonDecode(File('assets/i18n/de.json').readAsStringSync()) as Map)
-          .cast<String, Object?>();
-      // ignore: invalid_use_of_visible_for_testing_member
-      Lang.i.debugUse('de', german);
-      expect(kRhythms, hasLength(34));
-      expect(kAllLessons.where((l) => l.kind == LessonKind.rhythm), hasLength(34));
-      final lesson = kAllLessons.singleWhere((l) => l.id == 'r_av2to1');
-      final rhythm = rhythmById(lesson.rhythmId!)!;
-      final plan = rhythmPlan(lesson)!;
-      expect(rhythm.name, '2:1-AV-Block');
-      expect(rhythm.englishName, '2:1 Atrioventricular Block');
-      expect(plan.pages.map((page) => page.title), contains('Wie entsteht der Rhythmus?'));
-      expect(plan.questions.expand((question) => question.options),
-          contains('Transkutane Schrittmacherstimulation'));
-    });
+    for (final (locale, name, mechanism, answer) in [
+      ('de', '2:1-AV-Block', 'Wie entsteht der Rhythmus?', 'Transkutane Schrittmacherstimulation'),
+      ('es', 'Bloqueo auriculoventricular 2:1', '¿Cómo se origina?', 'Estimulación transcutánea'),
+    ]) {
+      test('Yerelleştirilmiş ritimler, derin içerik ve vaka seçenekleri ($locale)', () {
+        final dictionary = (jsonDecode(File('assets/i18n/$locale.json').readAsStringSync()) as Map)
+            .cast<String, Object?>();
+        // ignore: invalid_use_of_visible_for_testing_member
+        Lang.i.debugUse(locale, dictionary);
+        expect(kRhythms, hasLength(34));
+        expect(kAllLessons.where((l) => l.kind == LessonKind.rhythm), hasLength(34));
+        final lesson = kAllLessons.singleWhere((l) => l.id == 'r_av2to1');
+        final rhythm = rhythmById(lesson.rhythmId!)!;
+        final plan = rhythmPlan(lesson)!;
+        expect(rhythm.name, name);
+        expect(rhythm.englishName, '2:1 Atrioventricular Block');
+        expect(plan.pages.map((page) => page.title), contains(mechanism));
+        expect(plan.questions.expand((question) => question.options), contains(answer));
+      });
+    }
   });
 
   group('Şok mu, kardiyoversiyon mu?', () {
@@ -336,7 +341,7 @@ void main() {
       }
     }
 
-    for (final lang in ['tr', 'en', 'de', 'fr']) {
+    for (final lang in ['tr', 'en', ...kExpandedLocaleCodes, 'fr']) {
       for (final pro in [false, true]) {
         test('Hiçbir ders kilitli kalmaz, yeni ritimler sınavda sorulmaz ($lang, pro: $pro)', () {
           Lang.i.code = lang;

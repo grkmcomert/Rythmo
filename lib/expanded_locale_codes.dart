@@ -1,2 +1,2 @@
 /// Locale assets checked against the expanded course catalog.
-const kExpandedLocaleCodes = {'de'};
+const kExpandedLocaleCodes = {'de', 'es'};

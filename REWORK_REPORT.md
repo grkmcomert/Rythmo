@@ -140,9 +140,13 @@ Yeni katalog 1.936 anahtar içeriyor. Önceki 922 anahtarlık yayımlanmış kat
 
 1.046 yeni Almanca çeviri eklendi ve 61 önceki çeviri güncel anahtara taşındı. Aynı kalan sekiz etiket yerelleştirildi. Almanca 34 ritim ve bütün yeni temel ders sayfalarını açıyor. Katalogdaki 1.936 anahtarın eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 rastgele örnek İngilizceye geri çevrilip karşılaştırıldı. Almanca taşma denetimi 320, 360 ve 430 dp'de hem 1,0 hem 1,5 yazı ölçeğinde geçti. Atlas'ın dört sekmesi Almanca doğrulandı ve 140 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Almanca örnek incelemesi](i18n/work/de/REWORK_REVIEW.md)
 
-16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 15.286'sına karşılık var. Almanca tamamlandı. Diğer 15 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
-
 Tarayıcı denemesinde mevcut yerelleştirme hatası ortaya çıktı. JavaScript'in sayı hassasiyeti çeviri anahtarını değiştiriyor ve dosya yüklense bile metin İngilizceye dönüyordu. Yerel uygulama, web ve çeviri araçları aynı anahtar hesabını paylaşıyor. Dört yayımlanmış anahtarın yerel Dart ve derlenmiş JavaScript çıktıları eşleşti. Gerçek tarayıcıda Almanca karşılama, ana menü, 34 ritimlik Atlas, Sinuspause kartı ve mekanizma sekmesi açıldı. 141 Flutter testi geçti.
+
+### İspanyolca
+
+1.046 yeni İspanyolca çeviri eklendi ve 61 önceki çeviri güncel anahtara taşındı. İngilizceyle aynı kalan dört ölçüt yerelleştirildi. 34 ritim ile yeni temel ders sayfaları, vaka soruları ve dört Atlas sekmesi erişilebilir. 1.936 katalog anahtarında eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Taşma denetimi 320, 360 ve 430 dp'de 1,0 ve 1,5 yazı ölçeğiyle geçti. Almanca ve İspanyolca soru üretimi, eski kullanıcı ilerlemesi ve dört Atlas sekmesi dahil 154 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [İspanyolca örnek incelemesi](i18n/work/es/REWORK_REVIEW.md)
+
+16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 16.332'sine karşılık var. Almanca ve İspanyolca tamamlandı. Diğer 14 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
 
 ## E · Ekranlar ve erişilebilirlik
 

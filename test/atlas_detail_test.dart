@@ -16,6 +16,7 @@ void main() {
   for (final (locale, tabs) in [
     ('tr', ('Anla', 'Sahada', 'Kaynak', 'Tanı')),
     ('de', ('Verstehen', 'Einsatz', 'Quellen', 'Erkennen')),
+    ('es', ('Comprender', 'Actuación', 'Fuentes', 'Identificar')),
   ]) {
     for (final (width, scale) in [
       for (final width in [320.0, 360.0, 430.0])

@@ -270,13 +270,13 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] Temel derslerdeki 5 ek öğretim sayfasının İngilizce metni.
 - [x] 34 saha notu ve karıştırma uyarısı, 15 şekil varyantı grubu ve 5 şok rehberi İngilizce kaynakta.
 - [x] İngilizce ders yolunda, sınav üreticisinde ve Atlas'ta 34 ritim açıldı. Ders görünürlüğü seçili dilin ritim verisine bağlı.
-- [ ] 1.936 anahtarlık yeni kataloğu 16 dil için tamamla. Katalog ve Almanca dil dosyası dalda.
+- [ ] 1.936 anahtarlık yeni kataloğu 16 dil için tamamla. Almanca ve İspanyolca dil dosyaları dalda.
 
 - [x] en (kaynak)
 - [ ] tr (kaynak)
 - [ ] ar
 - [x] de · 1.936 anahtar, 30 geri çeviri örneği ve altı ekran boyutu/yazı ölçeği kontrolü.
-- [ ] es
+- [x] es · 1.936 anahtar, 30 geri çeviri örneği ve altı ekran boyutu/yazı ölçeği kontrolü.
 - [ ] fr
 - [ ] hi
 - [ ] id

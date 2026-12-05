@@ -1,5 +1,9 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
+import 'package:rythmo/expanded_locale_codes.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/rhythms_en.dart';
@@ -106,10 +110,17 @@ void main() {
       }
     }
 
-    for (final lang in ['tr', 'en']) {
+    for (final lang in ['tr', 'en', ...kExpandedLocaleCodes]) {
       for (final pro in [false, true]) {
         test('Tüm dersler geçerli soru üretir ($lang, pro: $pro)', () {
-          Lang.i.code = lang;
+          if (kExpandedLocaleCodes.contains(lang)) {
+            final strings = (jsonDecode(File('assets/i18n/$lang.json').readAsStringSync()) as Map)
+                .cast<String, Object?>();
+            // ignore: invalid_use_of_visible_for_testing_member
+            Lang.i.debugUse(lang, strings);
+          } else {
+            Lang.i.code = lang;
+          }
           Progress.i.pro = pro;
           Progress.i.stars.clear();
           checkAll();
