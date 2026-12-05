@@ -19,6 +19,7 @@ void main() {
     ('de', ('Verstehen', 'Einsatz', 'Quellen', 'Erkennen')),
     ('es', ('Comprender', 'Actuación', 'Fuentes', 'Identificar')),
     ('fr', ('Comprendre', 'Sur le terrain', 'Références', 'Reconnaître')),
+    ('hi', ('समझें', 'देखभाल', 'स्रोत', 'पहचानें')),
     ('it', ('Capisci', 'Sul campo', 'Fonti', 'Riconosci')),
   ]) {
     for (final (width, scale) in [

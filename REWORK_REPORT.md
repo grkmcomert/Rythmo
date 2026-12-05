@@ -158,7 +158,11 @@ Tarayıcı denemesinde mevcut yerelleştirme hatası ortaya çıktı. JavaScript
 
 1.046 yeni Arapça çeviri eklendi ve 61 eski çeviri güncel anahtara taşındı. Önceki katalogdaki beş sayılı metin, sayının her durumda gösterilmesi için düzeltildi. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 katalog anahtarında eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Sağdan sola altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 207 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Arapça örnek incelemesi](i18n/work/ar/REWORK_REVIEW.md)
 
-16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 19.470'ine karşılık var. Arapça, Almanca, İspanyolca, Fransızca ve İtalyanca tamamlandı. Diğer 11 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
+### Hintçe
+
+1.046 yeni Hintçe çeviri eklendi ve 61 eski çeviri güncel anahtara taşındı. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 katalog anahtarında eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 216 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Hintçe örnek incelemesi](i18n/work/hi/REWORK_REVIEW.md)
+
+16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 20.516'sına karşılık var. Arapça, Almanca, İspanyolca, Fransızca, Hintçe ve İtalyanca tamamlandı. Diğer 10 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
 
 ## E · Ekranlar ve erişilebilirlik
 
