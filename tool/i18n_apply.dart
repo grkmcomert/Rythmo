@@ -7,6 +7,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import '../lib/l10n_key.dart';
+
 /// lib/l10n.dart > kAllLangs ile aynı sıra ve kodlar.
 const allLangs = [
   'en', 'tr', 'ar', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'es', 'fi', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', //
@@ -14,15 +16,6 @@ const allLangs = [
 ];
 
 const attEn = 'Used to show you more relevant ads in the free version; the app works the same if you decline.';
-
-String keyOf(String en) {
-  var h = 0x811c9dc5;
-  for (final c in en.codeUnits) {
-    h ^= c;
-    h = (h * 0x01000193) & 0xffffffff;
-  }
-  return h.toRadixString(16).padLeft(8, '0');
-}
 
 /// Xcode nesne kimliği: isimden türetilmiş, sabit 24 hex.
 String xid(String name) {

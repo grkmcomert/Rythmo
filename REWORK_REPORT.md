@@ -142,6 +142,8 @@ Yeni katalog 1.936 anahtar içeriyor. Önceki 922 anahtarlık yayımlanmış kat
 
 16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 15.286'sına karşılık var. Almanca tamamlandı. Diğer 15 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
 
+Tarayıcı denemesinde mevcut yerelleştirme hatası ortaya çıktı. JavaScript'in sayı hassasiyeti çeviri anahtarını değiştiriyor ve dosya yüklense bile metin İngilizceye dönüyordu. Yerel uygulama, web ve çeviri araçları aynı anahtar hesabını paylaşıyor. Dört yayımlanmış anahtarın yerel Dart ve derlenmiş JavaScript çıktıları eşleşti. Gerçek tarayıcıda Almanca karşılama, ana menü, 34 ritimlik Atlas, Sinuspause kartı ve mekanizma sekmesi açıldı. 141 Flutter testi geçti.
+
 ## E · Ekranlar ve erişilebilirlik
 
 Aralıklar, köşe yarıçapları ve 200 ms geçişler tema üzerinden paylaşılıyor. Ana öğrenme yolunun gövdesi ile alt gezinmenin yerleşimi eski sürümle aynı. Atlas ve ders başlıklarında metin dar ekran için satıra sarılıyor. Tarayıcıda yeni Atlas listesi ve normal sinüs ritmi kartı açıldı, hareketli şerit durduruldu.
