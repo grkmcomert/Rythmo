@@ -155,6 +155,7 @@ void main() {
     ('pl', ('Mechanizm', 'Postępowanie', 'Źródła', 'Rozpoznawanie')),
     ('pt-BR', ('Entender', 'Conduta', 'Fontes', 'Identificar')),
     ('ru', ('Понять', 'Тактика', 'Источники', 'Распознать')),
+    ('sv', ('Förstå', 'Handläggning', 'Källor', 'Känn igen')),
   ]) {
     for (final (width, scale) in [
       for (final width in [320.0, 360.0, 430.0])
