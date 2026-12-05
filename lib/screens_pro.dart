@@ -19,9 +19,9 @@ const _gold = Color(0xFFFFC53D);
 const _goldDark = Color(0xFFE5A100);
 const _goldInk = Color(0xFF3A2A00);
 
-void openPaywall(BuildContext context) {
+Future<void> openPaywall(BuildContext context) {
   Audio.tap();
-  Navigator.of(context).push(MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => const PaywallScreen()));
+  return Navigator.of(context).push(MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => const PaywallScreen()));
 }
 
 Future<void> openLink(String url) async {
@@ -152,7 +152,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
       ),
       Expanded(
         child: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md), children: [
-          const Center(child: Pulsi(size: 92, mood: PulsiMood.cheer)),
+          Center(child: Pulsi(size: 92, mood: PulsiMood.cheer, animate: !MediaQuery.disableAnimationsOf(context))),
           const SizedBox(height: 6),
           Center(child: Text('${Cfg.appName} Pro', style: Txt.h1.copyWith(color: Colors.white), textAlign: TextAlign.center)),
           const SizedBox(height: 4),

@@ -192,6 +192,8 @@ Tarayıcı denemesinde mevcut yerelleştirme hatası ortaya çıktı. JavaScript
 
 Aralıklar, köşe yarıçapları ve 200 ms geçişler tema üzerinden paylaşılıyor. Ana öğrenme yolunun gövdesi ile alt gezinmenin yerleşimi eski sürümle aynı. Atlas ve ders başlıklarında metin dar ekran için satıra sarılıyor. Tarayıcıda yeni Atlas listesi ve normal sinüs ritmi kartı açıldı, hareketli şerit durduruldu.
 
+Ücretsiz hesaplar Atlas'taki beş sinüs ritminin tüm kart sekmelerini açabilir. Diğer ritimler listede ad ve şerit önizlemesiyle görünür. Ücretsiz hesap bu kartlardan birine dokunduğunda Pro teklifi açılır. Üyelik etkinleşince teklif kapatıldığında seçilen karta geçilir. Ders içine yerleştirilen ritim referansları kendi öğretim akışlarından açılır.
+
 | Ekran | Önceki görünüm ve değişiklik |
 | --- | --- |
 | Ders kapağı | Kalın gölgeli simge yerine hafif renkli simge. Soru sayısı açılan dersle eşleşiyor. |

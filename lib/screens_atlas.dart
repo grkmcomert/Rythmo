@@ -21,6 +21,8 @@ String dangerLabel(Danger d) => d == Danger.safe ? t('Genelde zararsız', 'Usual
 /// emin olmadığımız ritimler (PAC, 1. derece AV blok) "Genelde zararsız" kalır.
 const kHarmlessIds = {'nsr', 'sinArr'};
 
+const _freeAtlasRhythms = {'nsr', 'sinBrady', 'sinTachy', 'sinArr', 'sinPause'};
+
 String? harmlessLabel(Rhythm r) => r.danger == Danger.safe && kHarmlessIds.contains(r.id) ? t('Zararsız', 'Harmless') : null;
 
 class DangerChip extends StatelessWidget {
@@ -149,7 +151,7 @@ class _AtlasTile extends StatelessWidget {
   const _AtlasTile({required this.r, this.learned = true});
   final Rhythm r;
 
-  /// Her kart başvuru için açılır. Koleksiyon durumunu metin ve simge bildirir.
+  /// Koleksiyon durumunu metin ve simge bildirir.
   final bool learned;
 
   @override
@@ -177,8 +179,13 @@ class _AtlasTile extends StatelessWidget {
       borderRadius: BorderRadius.circular(Corners.card),
       child: InkWell(
         borderRadius: BorderRadius.circular(Corners.card),
-        onTap: () {
-          Audio.tap();
+        onTap: () async {
+          if (!Progress.i.pro && !_freeAtlasRhythms.contains(r.id)) {
+            await openPaywall(context);
+            if (!context.mounted || !Progress.i.pro) return;
+          } else {
+            Audio.tap();
+          }
           Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => RhythmDetailScreen(r: r)));
         },
         child: Padding(
@@ -225,7 +232,10 @@ class _RhythmDetailScreenState extends State<RhythmDetailScreen> {
           if (isShockable(r.id)) ...[const SizedBox(width: Space.xs), const ShockBolt(size: 22)],
         ]),
       ),
-      body: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xs, Space.lg, Space.xl), children: [RhythmCard(r: r)]),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(Space.lg, Space.xs, Space.lg, Space.xl),
+        children: [RhythmCard(r: r, fieldIncluded: _freeAtlasRhythms.contains(r.id))],
+      ),
     );
   }
 }
@@ -234,9 +244,15 @@ class _RhythmDetailScreenState extends State<RhythmDetailScreen> {
 /// Türkçe arayüzde ritmin İngilizce tam adı da Türkçe adın altında gösterilir.
 /// [showClue] açıkken tek cümlelik tarif de gösterilir (derste sorulan her şey burada öğretilir).
 class RhythmCard extends StatefulWidget {
-  const RhythmCard({super.key, required this.r, this.showClue = false});
+  const RhythmCard({
+    super.key,
+    required this.r,
+    this.showClue = false,
+    this.fieldIncluded = false,
+  });
   final Rhythm r;
   final bool showClue;
+  final bool fieldIncluded;
 
   @override
   State<RhythmCard> createState() => _RhythmCardState();
@@ -258,8 +274,8 @@ class _RhythmCardState extends State<RhythmCard> {
     return AnimatedBuilder(
       animation: Progress.i,
       builder: (context, _) {
-        // Ücretsiz bölümler bitene kadar Pro'yu hiç belli etme: Sahada sekmesi de o zamana kadar yok.
-        final showField = Progress.i.pro || proHintsVisible;
+        final canReadField = widget.fieldIncluded || Progress.i.pro;
+        final showField = canReadField || proHintsVisible;
         final deep = r.field == null ? null : rhythmDeepFor(r.id);
         final tabs = <(_CardTab, String, IconData)>[
           (_CardTab.identify, t('Tanı', 'Identify'), Icons.visibility_rounded),
@@ -279,7 +295,7 @@ class _RhythmCardState extends State<RhythmCard> {
           const SizedBox(height: Space.lg),
           if (cur == _CardTab.identify) ..._identify(r),
           if (cur == _CardTab.understand && deep != null) ..._understand(deep),
-          if (cur == _CardTab.field) ..._field(r),
+          if (cur == _CardTab.field) ..._field(r, canRead: canReadField),
           if (cur == _CardTab.sources) ..._sources(r),
         ]);
       },
@@ -322,8 +338,8 @@ class _RhythmCardState extends State<RhythmCard> {
       _SectionCard(title: t('Hastada ne görürsün?', 'What might you see in the patient?'), icon: Icons.personal_injury_rounded, child: _Bullets(d.patient)),
     ];
 
-  List<Widget> _field(Rhythm r) => [
-        FieldPanel(r: r),
+  List<Widget> _field(Rhythm r, {required bool canRead}) => [
+        _FieldPanel(r: r, canRead: canRead),
         const SizedBox(height: 14),
         _SourceNote(keys: managementKeysFor(r.id), onTap: () => _go(_CardTab.sources)),
       ];
@@ -720,46 +736,39 @@ class SourcesScreen extends StatelessWidget {
   }
 }
 
-/// "Sahada ne yapılır?" kutusu. Tedavi bilgisi Rhythmo Pro içeriğidir.
-class FieldPanel extends StatelessWidget {
-  const FieldPanel({super.key, required this.r});
+/// "Sahada ne yapılır?" kutusu.
+class _FieldPanel extends StatelessWidget {
+  const _FieldPanel({required this.r, required this.canRead});
   final Rhythm r;
+  final bool canRead;
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: Progress.i,
-      builder: (context, _) {
-        final pro = Progress.i.pro;
-        // Ücretsiz bölümler bitene kadar Pro'yu hiç belli etme.
-        if (!pro && !proHintsVisible) return const SizedBox.shrink();
-        return GestureDetector(
-          onTap: pro ? null : () => openPaywall(context),
-          child: _SectionCard(
-            title: t('Sahada ne yapılır?', 'What do you do in the field?'),
-            icon: Icons.medical_services_rounded,
-            trailing: pro ? null : const ProTag(small: true),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              if (pro)
-                (r.field != null ? _FieldBody(f: r.field!) : RhythmNameText(r.clinic, findMentions: true, style: Txt.body))
-              else
-                Row(children: [
-                  const Icon(Icons.lock_rounded, color: C.heartDark, size: 20),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      t('Saha notlarını (ilaç, şok ve kalp uyarımı) ve vaka sorularını {0} Pro ile aç.',
-                          'How to manage this rhythm in the field (drugs, shocks, pacing) and the case questions unlock with {0} Pro.', [Cfg.appName]),
-                      style: ts(14.5, 800, C.heartDark, 1.35),
-                    ),
-                  ),
-                ]),
-              const SizedBox(height: 12),
-              Text(kClinicNote, style: ts(12.5, 700, C.inkSoft, 1.35)),
+    return GestureDetector(
+      onTap: canRead ? null : () => openPaywall(context),
+      child: _SectionCard(
+        title: t('Sahada ne yapılır?', 'What do you do in the field?'),
+        icon: Icons.medical_services_rounded,
+        trailing: canRead ? null : const ProTag(small: true),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          if (canRead)
+            (r.field != null ? _FieldBody(f: r.field!) : RhythmNameText(r.clinic, findMentions: true, style: Txt.body))
+          else
+            Row(children: [
+              const Icon(Icons.lock_rounded, color: C.heartDark, size: 20),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  t('Saha notlarını (ilaç, şok ve kalp uyarımı) ve vaka sorularını {0} Pro ile aç.',
+                      'How to manage this rhythm in the field (drugs, shocks, pacing) and the case questions unlock with {0} Pro.', [Cfg.appName]),
+                  style: ts(14.5, 800, C.heartDark, 1.35),
+                ),
+              ),
             ]),
-          ),
-        );
-      },
+          const SizedBox(height: 12),
+          Text(kClinicNote, style: ts(12.5, 700, C.inkSoft, 1.35)),
+        ]),
+      ),
     );
   }
 }
