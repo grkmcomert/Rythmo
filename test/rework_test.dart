@@ -210,6 +210,7 @@ void main() {
     });
 
     for (final (locale, name, mechanism, answer) in [
+      ('ar', 'إحصار التوصيل الأذيني البطيني بنسبة 2:1', 'كيف يحدث؟', 'تنظيم ضربات القلب عبر الجلد'),
       ('de', '2:1-AV-Block', 'Wie entsteht der Rhythmus?', 'Transkutane Schrittmacherstimulation'),
       ('es', 'Bloqueo auriculoventricular 2:1', '¿Cómo se origina?', 'Estimulación transcutánea'),
       ('fr', 'Bloc atrioventriculaire 2:1', 'Comment ce rythme apparaît-il ?', 'Stimulation transcutanée'),

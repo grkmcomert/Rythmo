@@ -15,6 +15,7 @@ import 'package:rythmo/strip.dart';
 void main() {
   for (final (locale, tabs) in [
     ('tr', ('Anla', 'Sahada', 'Kaynak', 'Tanı')),
+    ('ar', ('الفهم', 'التدبير الميداني', 'المصادر', 'التعرّف')),
     ('de', ('Verstehen', 'Einsatz', 'Quellen', 'Erkennen')),
     ('es', ('Comprender', 'Actuación', 'Fuentes', 'Identificar')),
     ('fr', ('Comprendre', 'Sur le terrain', 'Références', 'Reconnaître')),
@@ -49,7 +50,12 @@ void main() {
                 data: MediaQuery.of(
                   context,
                 ).copyWith(textScaler: TextScaler.linear(scale)),
-                child: child!,
+                child: Directionality(
+                  textDirection: Lang.i.rtl
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
+                  child: child!,
+                ),
               ),
               home: RhythmDetailScreen(r: r),
             ),
