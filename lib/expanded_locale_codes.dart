@@ -10,4 +10,5 @@ const kExpandedLocaleCodes = {
   'ja',
   'ko',
   'nl',
+  'pl',
 };

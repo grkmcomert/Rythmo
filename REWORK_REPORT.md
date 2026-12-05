@@ -178,7 +178,11 @@ Tarayıcı denemesinde mevcut yerelleştirme hatası ortaya çıktı. JavaScript
 
 1.046 yeni Hollandaca çeviri eklendi, 61 eski çeviri güncel anahtara taşındı ve İngilizce kalan 14 metin yerelleştirildi. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 katalog anahtarında eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 252 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Hollandaca örnek incelemesi](i18n/work/nl/REWORK_REVIEW.md)
 
-16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 24.700'üne karşılık var. Arapça, Almanca, İspanyolca, Fransızca, Hintçe, Endonezce, İtalyanca, Japonca, Korece ve Hollandaca tamamlandı. Diğer 6 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
+### Lehçe
+
+1.046 yeni Lehçe çeviri eklendi, 61 eski çeviri güncel anahtara taşındı ve İngilizce kalan üç arayüz metni yerelleştirildi. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 katalog anahtarında eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 261 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Lehçe örnek incelemesi](i18n/work/pl/REWORK_REVIEW.md)
+
+16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 25.746'sına karşılık var. Arapça, Almanca, İspanyolca, Fransızca, Hintçe, Endonezce, İtalyanca, Japonca, Korece, Hollandaca ve Lehçe tamamlandı. Diğer 5 dilde, eski anahtar eşleşmeleri dahil, dil başına 1.046 satır eksik.
 
 ## E · Ekranlar ve erişilebilirlik
 
