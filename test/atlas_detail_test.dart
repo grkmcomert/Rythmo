@@ -24,6 +24,7 @@ void main() {
     ('it', ('Capisci', 'Sul campo', 'Fonti', 'Riconosci')),
     ('ja', ('しくみ', '対応', '出典', '見分け方')),
     ('ko', ('이해하기', '처치', '출처', '구별하기')),
+    ('nl', ('Begrijpen', 'Aanpak', 'Bronnen', 'Herkennen')),
   ]) {
     for (final (width, scale) in [
       for (final width in [320.0, 360.0, 430.0])
