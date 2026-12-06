@@ -225,6 +225,7 @@ void main() {
       ('ru', 'Атриовентрикулярная блокада 2:1', 'Как возникает этот ритм?', 'Чрескожная электрокардиостимуляция'),
       ('sv', 'Atrioventrikulärt block 2:1', 'Hur uppstår rytmen?', 'Transkutan pacing'),
       ('zh-Hans', '2:1 房室传导阻滞', '这种心律是怎么产生的？', '经皮起搏'),
+      ('zh-Hant', '2:1 房室傳導阻滯', '這種心律怎麼形成？', '經皮心臟節律調節'),
     ]) {
       test('Yerelleştirilmiş ritimler, derin içerik ve vaka seçenekleri ($locale)', () {
         final dictionary = (jsonDecode(File('assets/i18n/$locale.json').readAsStringSync()) as Map)

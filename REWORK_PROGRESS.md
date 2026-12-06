@@ -9,7 +9,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] C · Türkçe metin
 - [ ] D · Ders akışı ve etkileşimler
 - [x] E · Arayüz ve erişilebilirlik
-- [ ] F · İngilizce kaynak ve 16 varlık dili
+- [x] F · Türkçe ve İngilizce kaynak ile 16 çeviri dili
 - [ ] G · Son doğrulama ve rapor
 
 ## A · Doğrulanan işler
@@ -270,10 +270,10 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] Temel derslerdeki 5 ek öğretim sayfasının İngilizce metni.
 - [x] 34 saha notu ve karıştırma uyarısı, 15 şekil varyantı grubu ve 5 şok rehberi İngilizce kaynakta.
 - [x] İngilizce ders yolunda, sınav üreticisinde ve Atlas'ta 34 ritim açıldı. Ders görünürlüğü seçili dilin ritim verisine bağlı.
-- [ ] 1.936 anahtarlık yeni kataloğu 16 dil için tamamla. Arapça, Almanca, İspanyolca, Fransızca, Hintçe, Endonezce, İtalyanca, Japonca, Korece, Hollandaca, Lehçe, Brezilya Portekizcesi, Rusça, İsveççe ve Basitleştirilmiş Çince tamamlandı.
+- [x] 1.936 anahtarlık yeni katalogda 16 çeviri dili tamamlandı.
 
 - [x] en (kaynak)
-- [ ] tr (kaynak)
+- [x] tr (kaynak)
 - [x] ar · 1.936 anahtar, 30 geri çeviri örneği ve sağdan sola altı ekran boyutu/yazı ölçeği kontrolü.
 - [x] de · 1.936 anahtar, 30 geri çeviri örneği ve altı ekran boyutu/yazı ölçeği kontrolü.
 - [x] es · 1.936 anahtar, 30 geri çeviri örneği ve altı ekran boyutu/yazı ölçeği kontrolü.
@@ -289,7 +289,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] ru · 1.936 anahtar, 30 geri çeviri örneği ve altı ekran boyutu/yazı ölçeği kontrolü.
 - [x] sv · 1.936 anahtar, 30 geri çeviri örneği ve altı ekran boyutu/yazı ölçeği kontrolü.
 - [x] zh-Hans · 1.936 anahtar, 30 geri çeviri örneği ve altı ekran boyutu/yazı ölçeği kontrolü.
-- [ ] zh-Hant
+- [x] zh-Hant · 1.936 anahtar, 30 geri çeviri örneği ve altı ekran boyutu/yazı ölçeği kontrolü.
 
 ## G · Doğrulamalar
 

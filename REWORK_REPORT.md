@@ -198,7 +198,11 @@ Tarayıcı denemesinde mevcut yerelleştirme hatası ortaya çıktı. JavaScript
 
 1.046 yeni Basitleştirilmiş Çince çeviri eklendi, 61 eski çeviri güncel anahtara taşındı ve İngilizce kalan bir dil etiketi yerelleştirildi. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 anahtarda eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 301 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Basitleştirilmiş Çince örnek incelemesi](i18n/work/zh-Hans/REWORK_REVIEW.md)
 
-16 ek dilde güncel katalogdaki 30.976 dil ve metin eşleşmesinin 29.930'una karşılık var. Geleneksel Çince için eski anahtar eşleşmeleri dahil 1.046 satır eksik.
+### Geleneksel Çince
+
+1.046 yeni Geleneksel Çince çeviri eklendi, 61 eski çeviri güncel anahtara taşındı ve beş ilaç etiketi yerelleştirildi. İlk taslağın ardından Tayvan klinik terminolojisi uygulandı, 198 satır yeniden yazıldı ve 1.046 satırın sayı dizileri kaynak taslakla doğrulandı. 34 ritim, yeni temel dersler ve dört Atlas sekmesi erişilebilir. 1.936 anahtarda eksik, yer tutucu, kısaltma ve izin listesi dışı İngilizce tekrar sayacı sıfır. 30 örnek geri çevrildi. Altı ekran ve yazı ölçeği birleşiminde taşma görülmedi. 310 Flutter testi geçti. Bağımsız anadil ve klinik incelemeleri açık. [Geleneksel Çince örnek incelemesi](i18n/work/zh-Hant/REWORK_REVIEW.md)
+
+16 çeviri dilinde güncel katalogdaki 30.976 dil ve metin eşleşmesinin tamamı mevcut. Katalogdaki 1.936 Türkçe ve 1.936 İngilizce kaynak alanının tamamı dolu.
 
 ## E · Ekranlar ve erişilebilirlik
 
