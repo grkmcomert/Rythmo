@@ -4823,13 +4823,6 @@
     "part": "ui"
   },
   {
-    "k": "c6d2f723",
-    "en": "No Pro membership was found to restore on this Apple ID.",
-    "tr": "Bu Apple hesabında geri yükleyebileceğin bir Pro üyeliği bulamadık.",
-    "ctx": "store.dart:126",
-    "part": "ui"
-  },
-  {
     "k": "7a029cf8",
     "en": "II   25 mm/s",
     "tr": "II   25 mm/sn",
@@ -15187,6 +15180,48 @@
     "en": "Every badge, a yellow PRO tag on the leaderboard and name changes",
     "tr": "Tüm rozetler, sıralamada sarı PRO etiketi ve ad değiştirme",
     "ctx": "screens_pro.dart paywall features",
+    "part": "ui"
+  },
+  {
+    "k": "42639a4a",
+    "en": "Correct, but it was a guess. I’ll ask you this again.",
+    "tr": "Doğru, ama tahmindi. Bunu sana tekrar soracağım.",
+    "ctx": "screens_lesson.dart:253",
+    "part": "ui"
+  },
+  {
+    "k": "2d3fc191",
+    "en": "Correct",
+    "tr": "Doğru",
+    "ctx": "screens_lesson.dart:828",
+    "part": "ui"
+  },
+  {
+    "k": "fe57480c",
+    "en": "Incorrect",
+    "tr": "Yanlış",
+    "ctx": "screens_lesson.dart:828",
+    "part": "ui"
+  },
+  {
+    "k": "71fdf32f",
+    "en": "Not sure, I’m guessing",
+    "tr": "Emin değilim, tahmin ediyorum",
+    "ctx": "screens_lesson.dart:864",
+    "part": "ui"
+  },
+  {
+    "k": "a62e2e62",
+    "en": "No Pro membership was found to restore on this store account.",
+    "tr": "Bu mağaza hesabında geri yükleyebileceğin bir Pro üyeliği bulamadık.",
+    "ctx": "store.dart:134",
+    "part": "ui"
+  },
+  {
+    "k": "7a830078",
+    "en": "ECG strip",
+    "tr": "EKG şeridi",
+    "ctx": "strip.dart:12",
     "part": "ui"
   }
 ]

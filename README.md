@@ -51,7 +51,7 @@ Oyun döngüsü: kombo, sandık, günlük görevler ve lig kuralları `lib/game.
 | `lib/l10n.dart` | `t('Türkçe', 'English')` yardımcısı ve dil durumu |
 | `lib/rhythms.dart`, `rhythms_en.dart` | Ritim içerikleri (TR / EN) |
 | `lib/course.dart` | Bölümler, dersler, öğretici sayfalar, soru üretici |
-| `lib/rhythm_deep.dart` | Her ritim için "Nasıl oluşur?", "Neden olur?", "Hastada ne görürsün?" ders sayfaları (yalnızca Türkçe) |
+| `lib/rhythm_deep.dart` | Her ritim için "Nasıl oluşur?", "Neden olur?", "Hastada ne görürsün?" ders sayfaları (Türkçe; İngilizcesi `rhythm_deep_en.dart`, diğer diller `assets/i18n` çevirileriyle) |
 | `lib/sources.dart` | Kılavuz künyeleri; atlas kartındaki "Bilgi doğruluğu" bölümü ve etiketleri buradan beslenir |
 | `lib/teach.dart` | EKG kâğıdı ve kalp iletim diyagramları |
 | `lib/synth.dart`, `strip.dart` | Ritim dalgası üretimi ve monitör şeridi |

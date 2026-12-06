@@ -5,6 +5,22 @@ import 'rhythms.dart';
 import 'synth.dart';
 import 'theme.dart';
 
+/// Ekran okuyucu için şeridin metin karşılığı: görenin şeritten okuduğu ölçütler.
+/// Ritmin adı verilmez; soru ekranında cevabı söylemeden aynı bilgiyi sunar.
+String stripSemanticsLabel(String rhythmId) {
+  final r = rhythmById(rhythmId);
+  final head = t('EKG şeridi', 'ECG strip');
+  if (r == null) return head;
+  return [
+    head,
+    t('Hız: {0}', 'Rate: {0}', [r.rate]),
+    t('Düzen: {0}', 'Regularity: {0}', [r.regular]),
+    t('P dalgası: {0}', 'P wave: {0}', [r.pWave]),
+    t('PR aralığı: {0}', 'PR interval: {0}', [r.pr]),
+    t('QRS: {0}', 'QRS: {0}', [r.qrs]),
+  ].join('. ');
+}
+
 /// Hastane monitörü gibi görünen EKG şeridi.
 /// Izgara gerçek ölçüde: büyük kare = 0,20 sn (25 mm/sn), küçük kare = 0,04 sn.
 class EcgStrip extends StatefulWidget {
@@ -113,7 +129,7 @@ class _EcgStripState extends State<EcgStrip> with SingleTickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    final strip = GestureDetector(
       onTap: widget.sweep || _reduceMotion || !widget.replayOnTap ? null : () => _c.forward(from: 0),
       child: Container(
         height: widget.height,
@@ -150,6 +166,14 @@ class _EcgStripState extends State<EcgStrip> with SingleTickerProviderStateMixin
           ]),
         ),
       ),
+    );
+    // Çizim ve "II 25 mm/sn" etiketi ekran okuyucuya tek bir görsel olarak, ölçütleriyle okunur.
+    // Duraklat düğmesi ayrı bir öğe olarak erişilebilir kalır.
+    return Semantics(
+      container: true,
+      image: true,
+      label: stripSemanticsLabel(widget.rhythmId),
+      child: strip,
     );
   }
 }

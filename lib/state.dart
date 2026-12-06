@@ -365,7 +365,18 @@ class Progress extends ChangeNotifier {
     } else {
       return;
     }
-    _p?.setStringList('review', [for (final e in review.entries) '${e.key}|${e.value.$1}|${e.value.$2}']);
+    _saveReview();
+  }
+
+  void _saveReview() =>
+      _p?.setStringList('review', [for (final e in review.entries) '${e.key}|${e.value.$1}|${e.value.$2}']);
+
+  /// Doğru ama "tahmin ediyorum" denmiş cevap: ritim bilinmiyor sayılır, yarın yeniden sorulur.
+  /// İstatistik (zayıf nokta analizi) doğru olarak kalır; yalnızca tekrar takvimi baştan başlar.
+  void noteGuess(String? rhythmId) {
+    if (rhythmId == null) return;
+    review[rhythmId] = (0, _dayPlus(1));
+    _saveReview();
   }
 
   /// Bugün tekrarı gelmiş ritimler (en eski önce).

@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'ads.dart';
@@ -77,6 +78,10 @@ class _LessonScreenState extends State<LessonScreen> {
   final _order = <int>[];
   bool _checked = false;
   bool _ok = false;
+
+  /// Pulsi ile eminlik: öğrenci cevabın tahmin olduğunu işaretler. Doğru tahmin bilinmiş sayılmaz:
+  /// soru dersin sonunda bir kez daha gelir ve ritim hata defterine girer. Kalp ve XP kuralı değişmez.
+  bool _guess = false;
   int _revives = 0;
   static const _maxRevives = 2;
   int _hearts = Progress.i.lessonHearts;
@@ -159,6 +164,9 @@ class _LessonScreenState extends State<LessonScreen> {
   @visibleForTesting
   QKind get debugQuestionKind => _q.kind;
 
+  @visibleForTesting
+  int get debugQueueLength => _queue.length;
+
   bool get _readyToCheck => _q.kind == QKind.order
       ? _order.length == _q.options.length
       : _sel != null;
@@ -192,7 +200,7 @@ class _LessonScreenState extends State<LessonScreen> {
       _checked = true;
       _ok = ok;
       _flash++;
-      _mood = ok ? PulsiMood.cheer : PulsiMood.sad;
+      _mood = ok ? (_guess ? PulsiMood.happy : PulsiMood.cheer) : PulsiMood.sad;
       _goldSaved = false;
       if (ok) {
         _correct++;
@@ -201,6 +209,7 @@ class _LessonScreenState extends State<LessonScreen> {
         if (_combo > _maxCombo) _maxCombo = _combo;
         _lastGain = answerXp(_combo);
         _answerXp += _lastGain;
+        if (_guess && !q.retry) _queue.add(q.asRetry(reorder: _plan != null));
       } else {
         _mistakes++;
         _brokenCombo = _combo;
@@ -219,6 +228,8 @@ class _LessonScreenState extends State<LessonScreen> {
       }
     });
     Progress.i.recordAnswer(q.tag, ok);
+    if (ok && _guess) Progress.i.noteGuess(q.tag);
+    _announceResult(q, ok);
     if (ok) {
       Progress.i.questAdd('correct', 1);
       Progress.i.noteCombo(_combo);
@@ -228,6 +239,24 @@ class _LessonScreenState extends State<LessonScreen> {
       if (gold) Future.delayed(const Duration(milliseconds: 350), Audio.chest);
     }
   }
+
+  /// Ekran okuyucuya sonucu söyler: geri bildirim paneli odak dışında açıldığı için duyulmayabilir.
+  void _announceResult(Question q, bool ok) {
+    final parts = <String>[
+      ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length],
+      if (ok && _guess) _guessNote,
+      if (!ok) t('Doğru cevap: {0}', 'Correct answer: {0}', [_rightText(q)]),
+    ];
+    SemanticsService.sendAnnouncement(View.of(context), parts.join(' '), Directionality.of(context));
+  }
+
+  String get _guessNote => t('Doğru, ama tahmindi. Bunu sana tekrar soracağım.', 'Correct, but it was a guess. I’ll ask you this again.');
+
+  String _rightText(Question q) => switch (q.kind) {
+        QKind.stripPick || QKind.comparison => t('Şerit {0}', 'Strip {0}', [q.options[q.answer]]),
+        QKind.order => q.correctOrder.map((index) => q.options[index]).join(' → '),
+        _ => q.options[q.answer],
+      };
 
   Future<void> _next() async {
     if (_busy) return;
@@ -336,6 +365,7 @@ class _LessonScreenState extends State<LessonScreen> {
       _sel = null;
       _order.clear();
       _checked = false;
+      _guess = false;
       _mood = PulsiMood.happy;
       // Sıradaki öğretim grubunun soru sırası geldiyse önce o sayfalar gösterilir.
       final plan = _plan;
@@ -679,15 +709,21 @@ class _LessonScreenState extends State<LessonScreen> {
       ));
     }
     if (!_checked) {
-      return _bar(PuffButton(color: _color, shadow: _dark, onTap: _readyToCheck ? _check : null, child: Text(t('KONTROL ET', 'CHECK'))));
+      return _bar(Column(mainAxisSize: MainAxisSize.min, children: [
+        _GuessToggle(
+          value: _guess,
+          onChanged: (v) {
+            Audio.tap();
+            setState(() => _guess = v);
+          },
+        ),
+        const SizedBox(height: Space.xs),
+        PuffButton(color: _color, shadow: _dark, onTap: _readyToCheck ? _check : null, child: Text(t('KONTROL ET', 'CHECK'))),
+      ]));
     }
     final q = _q;
     final ok = _ok;
-    final right = switch (q.kind) {
-      QKind.stripPick || QKind.comparison => t('Şerit {0}', 'Strip {0}', [q.options[q.answer]]),
-      QKind.order => q.correctOrder.map((index) => q.options[index]).join(' → '),
-      _ => q.options[q.answer],
-    };
+    final right = _rightText(q);
     return Container(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .55),
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
@@ -719,6 +755,14 @@ class _LessonScreenState extends State<LessonScreen> {
                     Text('+${answerXp(_combo)} XP', style: ts(16, 900, C.sunDark)),
                   ],
                 ),
+              ],
+              if (ok && _guess) ...[
+                const SizedBox(height: 6),
+                Row(children: [
+                  const ExcludeSemantics(child: Icon(Icons.psychology_alt_rounded, color: C.skyDark, size: 20)),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text(_guessNote, style: ts(15, 900, C.skyDark))),
+                ]),
               ],
               if (ok && _combo >= 3) ...[
                 const SizedBox(height: 6),
@@ -781,6 +825,7 @@ class _Opt extends StatelessWidget {
       button: true,
       selected: state == 1 || state == 3,
       enabled: onTap != null,
+      value: switch (state) { 2 => t('Doğru', 'Correct'), 3 => t('Yanlış', 'Incorrect'), _ => null },
       child: Material(
         color: bg,
         shape: shape,
@@ -788,6 +833,36 @@ class _Opt extends StatelessWidget {
           onTap: onTap,
           customBorder: shape,
           child: Padding(padding: padding, child: child),
+        ),
+      ),
+    );
+  }
+}
+
+/// "Tahmin ediyorum" anahtarı: kontrol düğmesinin üstünde, isteğe bağlı. Varsayılan kapalı,
+/// böylece cevap akışına adım eklemez.
+class _GuessToggle extends StatelessWidget {
+  const _GuessToggle({required this.value, required this.onChanged});
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      toggled: value,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Corners.card),
+        onTap: () => onChanged(!value),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            ExcludeSemantics(
+              child: Icon(value ? Icons.check_box_rounded : Icons.check_box_outline_blank_rounded,
+                  color: value ? C.skyDark : C.inkSoft, size: 24),
+            ),
+            const SizedBox(width: Space.sm),
+            Flexible(child: Text(t('Emin değilim, tahmin ediyorum', 'Not sure, I’m guessing'), style: ts(15, 800, value ? C.skyDark : C.inkSoft, 1.25))),
+          ]),
         ),
       ),
     );

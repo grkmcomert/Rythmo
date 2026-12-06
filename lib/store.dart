@@ -131,7 +131,7 @@ class Store extends ChangeNotifier {
     notifyListeners();
     try {
       _apply(await Purchases.restorePurchases());
-      if (!isPro) message = t('Bu Apple hesabında geri yükleyebileceğin bir Pro üyeliği bulamadık.', 'No Pro membership was found to restore on this Apple ID.');
+      if (!isPro) message = t('Bu mağaza hesabında geri yükleyebileceğin bir Pro üyeliği bulamadık.', 'No Pro membership was found to restore on this store account.');
     } on PlatformException catch (e) {
       message = _errorText(PurchasesErrorHelper.getErrorCode(e));
     } catch (_) {
