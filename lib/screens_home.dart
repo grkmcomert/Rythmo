@@ -8,11 +8,13 @@ import 'audio.dart';
 import 'cloud.dart';
 import 'config.dart';
 import 'course.dart';
+import 'extras.dart';
 import 'l10n.dart';
 import 'lang_picker.dart';
 import 'mascot.dart';
 import 'names.dart';
 import 'rhythms.dart';
+import 'rhythm_name.dart';
 import 'screens_atlas.dart';
 import 'screens_board.dart';
 import 'screens_game.dart';
@@ -78,7 +80,13 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Transform.scale(scale: pop, child: const Pulsi(size: 230, mood: PulsiMood.cheer)),
                 const SizedBox(height: 18),
-                Opacity(opacity: fade, child: Text(Cfg.appName, style: ts(54, 900, Colors.white, 1, 1))),
+                Opacity(
+                  opacity: fade,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(Cfg.appName, style: ts(54, 900, Colors.white, 1, 1))),
+                  ),
+                ),
                 const SizedBox(height: 4),
                 Opacity(opacity: fade, child: Text(t('Kalbin dilini öğren', 'Learn the language of the heart'), style: ts(17, 800, const Color(0xE6FFFFFF)))),
                 const SizedBox(height: 30),
@@ -180,7 +188,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 Bubble(
                   child: Text(
                     _step == 0
-                        ? t('Selam! Ben Pulsi. Seni EKG ustası yapmaya geldim. Hazırsan başlayalım!', 'Hi! I’m Pulsi. I’m here to turn you into an ECG pro. Ready when you are!')
+                        ? t('Selam, ben Pulsi! EKG şeritlerini birlikte okuyacağız. Hazırsan başlayalım!', 'Hi! I’m Pulsi. I’m here to turn you into an ECG pro. Ready when you are!')
                         : kIsWeb ? t('Profilinde hangi adı kullanalım?', 'Which name should appear on your profile?')
                         : t('Önce seni tanıyayım. Adın ne? Sıralamada bu adla görüneceksin.', 'First, let me get to know you. What’s your name? It’s the name you’ll appear under on the leaderboard.'),
                     style: ts(18, 800, C.ink, 1.35),
@@ -189,7 +197,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 const SizedBox(height: 14),
                 Pulsi(size: _step == 0 ? 250 : 190, mood: PulsiMood.cheer),
                 const SizedBox(height: 10),
-                Text(Cfg.appName, style: ts(40, 900, C.heart, 1, .5)),
+                FittedBox(fit: BoxFit.scaleDown, child: Text(Cfg.appName, style: ts(40, 900, C.heart, 1, .5))),
                 const SizedBox(height: 4),
                 Text(t('EKG ritimlerini oyun gibi öğren', 'Learn ECG rhythms like a game'), style: Txt.bodySoft),
                 const SizedBox(height: 22),
@@ -270,7 +278,7 @@ class _NavBar extends StatelessWidget {
   List<(IconData, String)> get _items => [
         (Icons.school_rounded, t('Öğren', 'Learn')),
         (Icons.menu_book_rounded, 'Atlas'),
-        (Icons.fitness_center_rounded, t('Alıştır', 'Practice')),
+        (Icons.fitness_center_rounded, t('Alıştırma', 'Practice')),
         (Icons.leaderboard_rounded, kIsWeb ? t('İlerlemem', 'Progress') : t('Sıralama', 'Ranks')),
         (Icons.person_rounded, t('Profil', 'Profile')),
       ];
@@ -516,6 +524,7 @@ class _PathPageState extends State<PathPage> {
         }
         return Column(children: [
           _TopBar(p: p),
+          const StreakRepairBanner(),
           Expanded(
             child: ListView(
               controller: _sc,
@@ -545,6 +554,10 @@ class _PathPageState extends State<PathPage> {
         },
         onStart: () {
           Navigator.of(ctx).pop();
+          if (l.kind == LessonKind.caseDrill) {
+            openCaseLesson(context, l);
+            return;
+          }
           Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => LessonScreen(lesson: l)));
         },
       ),
@@ -791,7 +804,6 @@ class _LessonSheet extends StatelessWidget {
   int get _qCount {
     switch (lesson.kind) {
       case LessonKind.concept:
-        return conceptQuestions(lesson.id).length;
       case LessonKind.rhythm:
         return buildQuestions(lesson).length;
       default:
@@ -812,27 +824,30 @@ class _LessonSheet extends StatelessWidget {
           Container(
             width: 56,
             height: 56,
-            decoration: BoxDecoration(color: unlocked ? unit.color : C.lock, shape: BoxShape.circle, boxShadow: [BoxShadow(color: unlocked ? unit.dark : C.lockDark, offset: const Offset(0, 4))]),
-            child: Icon(unlocked ? lesson.icon : Icons.lock_rounded, color: Colors.white, size: 28),
+            decoration: BoxDecoration(color: unlocked ? unit.color.withValues(alpha: .14) : C.lock, borderRadius: BorderRadius.circular(Corners.card)),
+            child: Icon(unlocked ? lesson.icon : Icons.lock_rounded, color: unlocked ? unit.dark : C.englishName, size: 28),
           ),
           const SizedBox(width: 14),
-          Expanded(child: Text(lesson.name, style: Txt.h2)),
+          Expanded(child: RhythmNameText(lesson.name, rhythmId: lesson.rhythmId, style: Txt.h2)),
         ]),
         const SizedBox(height: 14),
         Text(
           proLocked
               ? t('Bu bölüm {0} Pro ile açılır: {1}.', 'This unit unlocks with {0} Pro: {1}.', [Cfg.appName, unit.name])
               : (unlocked ? _desc : t('Bu dersi açmak için önceki dersi tamamla.', 'Finish the previous lesson to unlock this one.')),
-          style: Txt.bodySoft,
+          style: Txt.body.copyWith(color: C.englishName),
         ),
         const SizedBox(height: 14),
         if (unlocked && !proLocked)
-          Row(children: [
-            const Icon(Icons.quiz_rounded, size: 20, color: C.inkSoft),
-            const SizedBox(width: 6),
-            Text(t('{0} soru', '{0} questions', [_qCount]), style: Txt.small),
-            const SizedBox(width: 16),
-            for (var i = 0; i < 3; i++) Icon(Icons.star_rounded, size: 22, color: i < stars ? C.sun : C.line),
+          Wrap(spacing: Space.lg, runSpacing: Space.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.quiz_rounded, size: 20, color: C.englishName),
+              const SizedBox(width: Space.xs),
+              Text(lesson.kind == LessonKind.caseDrill ? t('{0} karar adımı', '{0} decision steps', [_qCount]) : t('{0} soru', '{0} questions', [_qCount]), style: Txt.small.copyWith(color: C.englishName)),
+            ]),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              for (var i = 0; i < 3; i++) Icon(Icons.star_rounded, size: 22, color: i < stars ? C.sun : C.line),
+            ]),
           ]),
         const SizedBox(height: 18),
         if (proLocked)
@@ -861,6 +876,10 @@ class _BlitzCard extends StatelessWidget {
     final best = Progress.i.blitzBest;
     return GestureDetector(
       onTap: () {
+        if (!Progress.i.pro) {
+          openPaywall(context);
+          return;
+        }
         Audio.tap();
         if (!ready) {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -904,13 +923,10 @@ class _BlitzCard extends StatelessWidget {
 class PracticePage extends StatelessWidget {
   const PracticePage({super.key});
 
-  static const _cols = [C.heart, C.orange, C.sky, C.teal, C.grape, C.sunDark, C.mint];
-  static const _darks = [C.heartDark, C.orangeDark, C.skyDark, C.tealDark, C.grapeDark, Color(0xFFB07E00), C.mintDark];
-
   void _open(BuildContext context, int i) {
     final l = kPractice[i];
-    // Pro turlar ilk günden kilitli görünür; dokununca paywall açılır.
-    if (i > 0 && !Progress.i.pro) {
+    // Alıştırma sekmesinin tamamı Pro; kilit gösterilmez, dokununca paywall açılır.
+    if (!Progress.i.pro) {
       openPaywall(context);
       return;
     }
@@ -935,50 +951,48 @@ class PracticePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedBuilder(
       animation: Progress.i,
-      builder: (context, _) => ListView(padding: const EdgeInsets.fromLTRB(20, 18, 20, 30), children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-          const Pulsi(size: 96, mood: PulsiMood.cheer),
-          const SizedBox(width: 6),
-          Expanded(child: Bubble(child: Text(t('Antrenman zamanı! Kasları değil, gözleri çalıştırıyoruz.', 'Training time! We’re working your eyes, not your muscles.'), style: ts(16, 800, C.ink, 1.3)))),
-        ]),
-        const SizedBox(height: 20),
+      builder: (context, _) => ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xl, Space.lg, Space.xl), children: [
+        Text(t('Alıştırma', 'Practice'), style: Txt.h1),
+        const SizedBox(height: Space.lg),
+        const DailyRhythmCard(),
+        const ReviewDeckCard(),
         const _BlitzCard(),
-        const SizedBox(height: 16),
-        // Pro içerik (zayıf noktalar ve turlar) ilk günden kilitli görünür: alıştırma sekmesi boş durmasın.
+        const SizedBox(height: Space.lg),
+        // Alıştırma sekmesi tamamen Pro ama etiket yok: kullanıcı dokununca paywall görür.
         const WeakSpotsSection(),
-        const SizedBox(height: 16),
+        const SizedBox(height: Space.lg),
+        const ProToolsSection(),
         for (var i = 0; i < kPractice.length; i++) ...[
           GestureDetector(
             onTap: () => _open(context, i),
             child: Panel(
-              padding: const EdgeInsets.all(14),
+              raised: false,
+              radius: Corners.card,
+              padding: const EdgeInsets.all(Space.md),
               child: Row(children: [
                 Container(
                   width: 56,
                   height: 56,
-                  decoration: BoxDecoration(color: _cols[i % _cols.length], borderRadius: BorderRadius.circular(18), boxShadow: [BoxShadow(color: _darks[i % _darks.length], offset: const Offset(0, 4))]),
-                  child: Icon(kPractice[i].icon, color: Colors.white, size: 30),
+                  decoration: BoxDecoration(color: C.heartBg, borderRadius: BorderRadius.circular(Corners.control)),
+                  child: Icon(kPractice[i].icon, color: C.heartDark, size: 26),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
                       Flexible(child: Text(kPractice[i].name, style: Txt.h3)),
-                      if (i > 0 && !Progress.i.pro) ...[const SizedBox(width: 8), const ProTag(small: true)],
                     ]),
                     const SizedBox(height: 2),
-                    Text(
-                      (i == 0 || Progress.i.pro) && !practiceReady(kPractice[i])
-                          ? (i == 0 ? t('2 ritim dersi bitirince açılır.', 'Unlocks after 2 rhythm lessons.') : t('Bu turdaki ritimlerden en az ikisini öğrenmen gerekiyor.', 'You need to have learned at least two of the rhythms in this round.'))
-                          : kPractice[i].desc,
-                      style: Txt.small,
-                    ),
+                    if (Progress.i.pro && !practiceReady(kPractice[i]))
+                      Text(i == 0 ? t('2 ritim dersi bitirince açılır.', 'Unlocks after 2 rhythm lessons.') : t('Bu turdaki ritimlerden en az ikisini öğrenmen gerekiyor.', 'You need to have learned at least two of the rhythms in this round.'), style: Txt.small)
+                    else
+                      RhythmNameText(kPractice[i].desc, additionalRhythmIds: kPractice[i].descriptionRhythmIds, style: Txt.small),
                   ]),
                 ),
                 Icon(
-                  (i > 0 && !Progress.i.pro) || !practiceReady(kPractice[i]) ? Icons.lock_rounded : Icons.chevron_right_rounded,
+                  Progress.i.pro && !practiceReady(kPractice[i]) ? Icons.lock_rounded : Icons.chevron_right_rounded,
                   color: C.inkSoft,
-                  size: (i > 0 && !Progress.i.pro) || !practiceReady(kPractice[i]) ? 26 : 30,
+                  size: Progress.i.pro && !practiceReady(kPractice[i]) ? 26 : 30,
                 ),
               ]),
             ),

@@ -21,10 +21,10 @@ L lang(String code) => langs.firstWhere((l) => l.code == code, orElse: () => thr
 
 List<Map<String, dynamic>> manifest() => (jsonDecode(manifestFile.readAsStringSync()) as List).cast<Map<String, dynamic>>();
 
-Map<String, Map<String, dynamic>> allSource() {
+Map<String, Map<String, dynamic>> allSource({String? code}) {
   final m = <String, Map<String, dynamic>>{};
   for (final p in parts) {
-    for (final e in readSource(p)) {
+    for (final e in readSource(p, code: code)) {
       m[e['k'] as String] = {...e, 'part': p};
     }
   }
@@ -62,7 +62,7 @@ String instructionTranslate() => '''
 ROLE AND CONTEXT
 You are a senior medical translator and software localizer, native-level in the target language that I will name in every message.
 
-The app is "Rythmo": a HEALTH and MEDICAL EDUCATION app that teaches ECG (EKG) rhythm recognition to nursing students, medical students, paramedics and emergency staff, in a fun game format. It contains clinical content (rhythm criteria, drugs, shocks, pacing, resuscitation steps), quiz questions and game text.
+The app is "Rhythmo": a HEALTH and MEDICAL EDUCATION app that teaches ECG (EKG) rhythm recognition to nursing students, medical students, paramedics and emergency staff, in a fun game format. It contains clinical content (rhythm criteria, drugs, shocks, pacing, resuscitation steps), quiz questions and game text.
 
 THIS IS A HEALTH APP. A wrong word, number or term can teach a dangerous clinical mistake. The translations must be FLAWLESS: medically exact, natural, and consistent. Quality matters far more than speed. Think carefully before answering. If you are unsure about a clinical term, use the term used in your language's official resuscitation guidelines (ERC/AHA translations) and medical education, never a literal word-for-word invention.
 
@@ -84,7 +84,7 @@ String instructionReview() => '''
 ROLE AND CONTEXT
 You are an independent senior reviewer: a clinician-educator (ACLS instructor, emergency medicine) who is a native speaker of the target language that I will name in every message, and an experienced app localizer.
 
-The app is "Rythmo": a HEALTH and MEDICAL EDUCATION app that teaches ECG (EKG) rhythm recognition to nursing students, medical students, paramedics and emergency staff, in a fun game format. Someone else translated it from English. Your job is to find and fix EVERY error. Assume some entries contain errors.
+The app is "Rhythmo": a HEALTH and MEDICAL EDUCATION app that teaches ECG (EKG) rhythm recognition to nursing students, medical students, paramedics and emergency staff, in a fun game format. Someone else translated it from English. Your job is to find and fix EVERY error. Assume some entries contain errors.
 
 THIS IS A HEALTH APP. A wrong word, number or term can teach a dangerous clinical mistake. Be strict. Think carefully.
 
@@ -102,7 +102,6 @@ String chunkPrompt(String code, String mode, int n, {bool template = false}) {
   final l = lang(code);
   final m = manifest();
   final N = total(code, mode);
-  final head = template ? 'LANGUAGE: <TARGET LANGUAGE NAME> (code "<CODE>")' : 'LANGUAGE: ${l.name} (code "${l.code}")';
   if (n > m.length) {
     final loc = template ? '<MARKET, e.g. de-DE>' : l.store[n - m.length - 1];
     final en = File('$root/i18n/store/en-US.json').readAsStringSync();
@@ -188,7 +187,12 @@ int accept(String code, String mode, int n, String replyPath, String msgPath) {
 int merge(String code, String mode) {
   final l = lang(code);
   final m = manifest();
-  final src = allSource();
+  final chunkKeys = {for (final chunk in m) ...(chunk['keys'] as List).cast<String>()};
+  final src = allSource(code: code);
+  if (chunkKeys.length != src.length || !chunkKeys.containsAll(src.keys)) {
+    stderr.writeln('Parça listesi $code için güncel çeviri kataloğuyla eşleşmiyor. i18n/TRANSLATING.md dosyasına bak.');
+    return 1;
+  }
   final missing = <int>[];
   for (var n = 1; n <= total(code, mode); n++) {
     if (!gelenFile(code, chunkName(code, mode, n)).existsSync()) missing.add(n);
@@ -208,7 +212,7 @@ int merge(String code, String mode) {
       }
     }
     for (final p in parts) {
-      final ordered = {for (final e in readSource(p)) e['k'] as String: byPart[p]![e['k']]};
+      final ordered = {for (final e in readSource(p, code: code)) e['k'] as String: byPart[p]![e['k']]};
       File('${dir.path}/$p.json').writeAsStringSync(_enc.convert(ordered));
       final stale = File('${dir.path}/.reviewed_$p');
       if (stale.existsSync()) stale.deleteSync();
@@ -240,7 +244,7 @@ int merge(String code, String mode) {
     }
   }
   for (final p in parts) {
-    final ordered = {for (final e in readSource(p)) e['k'] as String: tr[p]![e['k']]};
+    final ordered = {for (final e in readSource(p, code: code)) e['k'] as String: tr[p]![e['k']]};
     File('${dir.path}/$p.json').writeAsStringSync(_enc.convert(ordered));
     File('${dir.path}/.reviewed_$p').writeAsStringSync('chatgpt\n');
   }

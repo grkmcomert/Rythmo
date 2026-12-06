@@ -1,24 +1,25 @@
-Lerne mit ein paar Minuten Spiel am Tag, EKGs zu lesen. Starte mit einer kurzen Lektion und übe anschließend mit animierten EKG-Streifen und Fragen. Du bekommst sofort Rückmeldung, sammelst XP und gehst mit Pulsi zur nächsten Lektion.
+Auf dem Monitor läuft ein EKG-Streifen. Erkennst du den Rhythmus und kannst du sagen, woran? In Rhythmo liest du bewegte Kurven, löst Quizfragen und triffst Entscheidungen in simulierten Patientenfällen. Die kurzen Lektionen eignen sich für den Einstieg genauso wie zum Wiederholen vor Unterricht, Prüfung oder Einsatztraining.
 
-MIT DEN EKG-GRUNDLAGEN BEGINNEN
+EKG-STREIFEN SYSTEMATISCH LESEN
+• Lerne, wie das EKG-Raster und die Erregungsleitung zusammenhängen. Bestimme die Herzfrequenz und finde P-Welle, QRS-Komplex und T-Welle direkt auf dem Streifen.
+• Verwende fünf feste Kriterien für die Rhythmusbeurteilung. Prüfe Frequenz, Regelmäßigkeit, P-Wellen, PQ-Intervall und QRS-Breite. Bringe die Schritte in die richtige Reihenfolge und wende sie in Mess- und Erkennungsaufgaben an.
+• Lies nach jeder Antwort die Begründung. So erkennst du, welches Merkmal du übersehen hast, und kannst es beim nächsten Versuch gezielt suchen.
 
-- Lerne, das EKG-Raster zu lesen, die Herzfrequenz zu berechnen und P-Welle, QRS-Komplex und T-Welle zu erkennen.
-- Analysiere Rhythmusstreifen in fünf Schritten: Herzfrequenz, Regelmäßigkeit, P-Welle, PQ-Intervall und QRS-Dauer.
-- Beginne mit dem normalen Sinusrhythmus und lerne dann, Vorhofflimmern, SVT, ventrikuläre Tachykardien und AV-Blöcke zu unterscheiden.
+34 HERZRHYTHMEN IM ATLAS
+Übe Sinusrhythmen, atriale, junktionale und ventrikuläre Rhythmen, Herzstillstand, AV-Blöcke und Schrittmacherrhythmen. Sieh dir animierte Monitorstreifen mit 25 mm/s an und vergleiche ähnliche Muster direkt nebeneinander, etwa Vorhofflimmern und Vorhofflattern. Entdecke Varianten ausgewählter Rhythmen. Auf der Rhythmuskarte findest du Erkennungsmerkmale, Entstehung, mögliche Ursachen, Hinweise für den Einsatz und Quellen.
 
-JEDEN TAG EINE LEKTION, JEDE LEKTION EIN ZIEL
+SIEBEN INTERAKTIVE FALLTRAININGS
+Ein Patient bricht in einem Einkaufszentrum zusammen, klagt plötzlich über Herzrasen oder wird bewusstlos im Bett gefunden. Wähle deine nächste Handlung in simulierten Situationen, in denen sich Zustand und Monitorbild im Verlauf ändern. Die Fälle reichen von schockbaren und nicht schockbaren Herzstillständen bis zu schmalen und breiten Tachykardien, schnellem Vorhofflimmern, Torsade de pointes und symptomatischer Bradykardie. Nach jeder Entscheidung bekommst du eine Erklärung.
 
-- Mehrere richtige Antworten in Folge bringen dir Kombos, mehr XP und neue Level.
-- Halte deine Lernserie aufrecht, erledige Tagesaufgaben und öffne deine Belohnungstruhe.
-- Erkenne im 60-Sekunden-Modus die gelernten Rhythmen, bevor die Zeit abläuft. Schlage deinen Rekord und steig in den Wochenligen von Bronze bis Diamant auf.
+SO WIEDERHOLST DU GEZIELT
+• Wähle gemischte Fragen oder übe schnelle, langsame und unregelmäßige Rhythmen, AV-Blöcke, breite QRS-Komplexe und die Unterscheidung schockbarer Rhythmen.
+• Löse den Rhythmus des Tages. Wiederhole Fehler mit zeitlichem Abstand und nutze die Taschenkarte, um wichtige Kriterien schnell nachzuschlagen.
+• Bewältige im Prüfungsmodus 20 Fragen in 12 Minuten ohne Hinweise und sieh dir danach dein Ergebnis an.
 
-VERVOLLSTÄNDIGE DEINEN RHYTHMUSATLAS
+LERNEN ALS SPIEL
+Erkenne in 60 Sekunden möglichst viele Rhythmen, sammle Sterne und XP und steigere deine Kombos. Erledige Tagesaufgaben, öffne Belohnungstruhen und steige in der Wochenliga von Bronze Richtung Diamant auf. Mit abgeschlossenen Lektionen wächst deine Kartensammlung.
 
-Nach abgeschlossenen Rhythmuslektionen kommen neue Karten hinzu. Entdecke 23 Karten mit animierten Beispielstreifen bei 25 mm/s, Tipps zur Unterscheidung und Quellen. Wiederhole das Gelernte in gemischten Übungen.
-
-Rythmo eignet sich für den EKG-Einstieg und zum Üben der Rhythmusinterpretation: für Medizin- und Pflegestudierende, Auszubildende und Fachkräfte im Rettungsdienst sowie alle, die sich auf ein ACLS-Training vorbereiten.
-
-Rythmo dient der Ausbildung. Befolge bei klinischen Entscheidungen aktuelle Leitlinien, die Vorgaben deiner Einrichtung und die Anweisungen der zuständigen Ärztin oder des zuständigen Arztes.
+Für Studierende und Auszubildende in Medizin, Pflege und Rettungsdienst sowie alle, die EKG-Interpretation üben möchten. Rhythmo dient dem Lernen und der Simulation.
 
 Datenschutzerklärung: https://grkmcomert.github.io/rythmo/privacy.html
 Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

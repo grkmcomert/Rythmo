@@ -1,4 +1,4 @@
-# Rythmo – Glossar Deutsch (de)
+# Rhythmo – Glossar Deutsch (de)
 
 Anrede: durchgehend „du“ (Lernspiel). Zahlen mit Dezimalkomma (0,04 s). Frequenzen als „/min“.
 Leitlinienbasis: deutsche ERC/GRC-Übersetzung, AHA-Terminologie, deutsche Pflege-/Notfallsanitäter-Ausbildung.
@@ -91,4 +91,4 @@ Leitlinienbasis: deutsche ERC/GRC-Übersetzung, AHA-Terminologie, deutsche Pfleg
 | Atlas / collection | Atlas (Rhythmus-Atlas) / Sammlung |
 | practice | Training |
 | 60-second round | 60-Sekunden-Runde |
-| XP, Pro, Pulsi, Rythmo | unverändert |
+| XP, Pro, Pulsi, Rhythmo | unverändert |

@@ -1,4 +1,4 @@
-# Glosariusz pl (Rythmo)
+# Glosariusz pl (Rhythmo)
 
 Rejestr: nieformalne "ty", bez form rodzajowych w czasie przeszlym (formy bezosobowe).
 

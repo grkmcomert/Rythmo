@@ -1,4 +1,4 @@
-# Rythmo: EKG ritimlerini oyunla öğren
+# Rhythmo: EKG ritimlerini oyunla öğren
 
 Maskot **Pulsi**. Türkçe ve İngilizce (cihaz Türkçeyse Türkçe, değilse İngilizce; Profil > Dil'den değişir). Öğretici sayfalar, 23 ritim, canlı monitör şeritleri, quizler, sesler, müzik, XP/seri, haftalık ve tüm zamanlar sıralaması, rozetler, reklamlar ve Pro üyelik.
 
@@ -19,7 +19,7 @@ Sonra `flutter run`. Paket adı / bundle id: `com.grkmcomert.rythmo`. Android'de
 
 1. **Firebase konsolu**: Authentication > Sign-in method > **Anonymous** aç. Firestore Database oluştur, `firestore.rules` içeriğini Rules sekmesine yapıştırıp Publish et. Kurallar olmadan sıralama çalışmaz (varsayılan kurallar ya her şeyi açar ya her şeyi kapatır).
 2. **RevenueCat**: Entitlement tanımlayıcısı `ritmo_pro`. **Current** offering içinde `$rc_weekly` → `rythmo.weekly`, `$rc_monthly` → `rythmo.monthly`, `$rc_annual` → `rythmo.yearly` paketleri olmalı ve üç ürün de `ritmo_pro` entitlement'ına bağlanmalı. Fiyatlar ve ürün kimlikleri koda yazılmaz, SDK'dan gelir. Android için ayrı bir Google Play uygulaması ekleyip `goog_...` anahtarını `lib/config.dart` > `Cfg.rcGoogle` içine yaz. Boş kalırsa Android'de satın alma kapalıdır.
-3. **Mağaza ürünleri**: App Store Connect'te "Rythmo Pro" abonelik grubu ve üç ürün hazır (adlar ve açıklamalar TR/EN girildi). Kalan: her ürüne fiyat, inceleme ekran görüntüsü ve inceleme notu.
+3. **Mağaza ürünleri**: App Store Connect'te "Rhythmo Pro" abonelik grubu ve üç ürün hazır (adlar ve açıklamalar TR/EN girildi). Kalan: her ürüne fiyat, inceleme ekran görüntüsü ve inceleme notu.
 4. **Gizlilik politikası ve destek**: https://grkmcomert.github.io/rythmo/privacy.html ve https://grkmcomert.github.io/rythmo/ (kaynak: `grkmcomert.github.io` deposu, `rythmo/` klasörü). `Cfg.privacyUrl` ayarlı.
 5. **AdMob**: iOS ve Android uygulamalarını mağazaya yükledikten sonra AdMob'da mağaza listesine bağla. Avrupa için AdMob > Privacy & messaging bölümünden onay (GDPR) mesajını oluştur ve yayınla; yoksa AB'de reklam gelmez. iOS için aynı yerde izleme (ATT) mesajı da açabilirsin.
 6. **iOS**: Apple Developer'da App ID için In-App Purchase yeteneği açık olmalı. Xcode'da takımını seç.
@@ -29,8 +29,10 @@ Sonra `flutter run`. Paket adı / bundle id: `com.grkmcomert.rythmo`. Android'de
 ## 3. Pro neleri açar
 
 Ücretsiz: Bölüm 1-3, atlas (şerit, özellikler, ayırt etme ipuçları), "Her Şeyden Biraz" alıştırması, ilk 3 rozet, banner reklam (yalnızca ana sekmelerde, ders sırasında asla), kalpler bitince reklam izleyerek devam, ders sonunda reklamla çift XP.
-Pro: tüm bölümler ve final, **"Sahada ne yapılır?"** notları ve vaka soruları (ilaç, şok, pacing), sınırsız kalp, "Şok mu, Değil mi?" turu ve tüm alıştırmalar, zayıf nokta analizi, 15 rozet ve **hiç reklam yok** (banner ve ödüllü reklamlar yüklenmez bile).
+Pro: tüm bölümler ve final, **"Sahada ne yapılır?"** notları ve vaka soruları (ilaç, şok, pacing), sınırsız kalp, "Şok mu, Değil mi?" turu ve tüm alıştırmalar, zayıf nokta analizi, **Vaka Antrenmanları** (7 vaka: kalp durması, şoklanamayan arrest, torsades, dar ve geniş QRS'li taşikardi, hızlı atriyal fibrilasyon, tam blok; Usta Sınavı bölümünde finalden önce ders olarak, Alıştırma'da tekrar için), **Sınav Modu** (20 soru, 12 dakika, %80 geçer), **Cep Kartı**, 15 rozet ve **hiç reklam yok** (banner ve ödüllü reklamlar yüklenmez bile). Pro üyede bozulan seri reklamsız kurtarılır.
 Ücretsiz/Pro sınırı: `course.dart` > `kFreeUnits` (2: Temeller + Sinüs Ritimleri; Pro ipuçları `proHintsVisible` ile ücretsiz bölümler bitene kadar gizlenir); saha notu kilidi `screens_atlas.dart` > `FieldPanel`, vaka soruları `course.dart` > `QuizBuilder.scenario`.
+
+Elde tutma (`lib/extras.dart`): günün ritmi (tarihten türeyen tek soru, paylaşılabilir sonuç), hata defteri (yanlış ritim 1, 3, 7, 14 gün aralıkla tekrar sorulur), seri kurtarma (dün kaçırılan gün; ücretsizde reklamla, haftada bir), 60 saniye sonucunda arkadaşa meydan okuma, en zayıf ritmin adıyla kişisel hatırlatma. Profil > Resüsitasyon protokolü: AHA ya da ERC; kalp durması ilaç zamanlaması iki kılavuza göre de gösterilir.
 
 Oyun döngüsü: kombo, sandık, günlük görevler ve lig kuralları `lib/game.dart`; ekranları (sandık, görev listesi, kutlama, 60 saniye modu, lig kartı) `lib/screens_game.dart`; kalıcı sayaçlar (seri koruma, altın kalp, rekorlar, lig, görev ilerlemesi) `lib/state.dart`.
 
@@ -77,9 +79,17 @@ Repository secret'ları (Settings > Secrets and variables > Actions):
 
 ### Mağaza sayfası (metinler ve ekran görüntüleri)
 
-`.github/workflows/app-store-listing.yml`: GitHub > Actions > **App Store mağaza sayfası** > Run workflow. 21 dilde `fastlane/metadata/<yerel>/*.txt` metinlerini ve `fastlane/screenshots/<yerel>/*.jpg` ekran görüntülerini (6,7" iPhone, 1290×2796) App Store Connect'e yükler, var olan görselleri değiştirir. İncelemeye göndermez. Aynı API anahtarı secret'larını kullanır. Adımlar: `info` (ad, alt başlık), `text` (açıklama, anahtar kelimeler, tanıtım metni, sürüm notları), `shots` (görseller), `check` (yalnızca denetim). Boş bırakılırsa ilk üçü çalışır; önce yerel denetim yapılır, sorun varsa hiçbir şey yüklenmez.
+`.github/workflows/app-store-listing.yml`: GitHub > Actions > **App Store mağaza sayfası** > Run workflow. 23 mağaza yerelinde `fastlane/metadata/<yerel>/*.txt` metinlerini ve `fastlane/screenshots/<yerel>/*.jpg` ekran görüntülerini (1290×2796) App Store Connect’e yükler. Mevcut görselleri bu dosyalarla değiştirir. Aynı API anahtarı secret’larını kullanır. `info` ad ve alt başlığı, `text` açıklama ve diğer metinleri, `shots` görselleri günceller. `check` yerel dosyaları denetler. Alan boş bırakılırsa önce yerel denetim yapılır, ardından `info`, `text` ve `shots` çalışır. İncelemeye gönderim App Store Connect’ten başlatılır.
 
-Görselleri yenilemek: `flutter test tool/screenshots_test.dart` (çıktı `build/screenshots/<yerel>/1-5.png`), sonra JPEG'e çevirip `fastlane/screenshots/<yerel>/` altına koy (`ffmpeg -i 1.png -pix_fmt yuvj444p -q:v 3 1.jpg`).
+`flutter test tool/screenshots_test.dart` komutu `build/screenshots/<yerel>/` altında `1.png`–`9.png` dosyalarını üretir. Latin alfabesi dışındaki ekranlar için `lib/theme.dart` içindeki Noto yazı tiplerini `build/fonts/` altına koy. Görselleri JPEG’e çevirerek `fastlane/screenshots/<yerel>/` altına aynı sırayla aktar (`ffmpeg -i 1.png -pix_fmt yuvj444p -q:v 3 1.jpg`). Dördüncü görsel saha notlarını, beşinci görsel vaka antrenmanını gösterir. Vaka ekranı, vaka antrenmanlarının desteklendiği dillerde yerel dilde çekilir.
+
+## 6b. Shorebird (mağazaya gitmeden kod güncellemesi)
+
+1. Bir kez `shorebird_kur.bat` çalıştır: CLI'yı kurar, Shorebird hesabına girer, `shorebird init` ile `shorebird.yaml` oluşturup `pubspec.yaml` assets'e ekler ve CI anahtarı için konsolu açar. `shorebird.yaml` ile `pubspec.yaml` değişikliğini commit'le.
+2. Konsolda oluşturduğun servis hesabı anahtarını Codemagic'e koy: Global variables, grup `shorebird`, değişken `SHOREBIRD_TOKEN`, Secure.
+3. Mağaza sürümünü artık **Rhythmo - iOS Shorebird sürümü** iş akışıyla derle. Yama yalnızca bu şekilde yayınlanan sürümlere ulaşır.
+4. Hata düzeltmesini **Rhythmo - iOS Shorebird yaması** ile gönder (`RELEASE_VERSION`: boşsa `latest`).
+5. Yama yalnızca Dart kodunu taşır. `assets/i18n` çevirileri, ses, ikon, yerel (iOS) ayar ya da paket sürümü değiştiyse yama durur; o zaman yeni mağaza sürümü gerekir.
 
 ## 7. Günlük hatırlatma
 

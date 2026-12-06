@@ -1,1 +1,1 @@
-ecg,arrhythmie,herz,acls,pflege,sanitäter,notfall,monitor,streifen,kardiologie,defibrillation
+ecg,auswertung,interpretation,arrhythmie,vorhofflimmern,pflege,rettungsdienst,monitor,simulation

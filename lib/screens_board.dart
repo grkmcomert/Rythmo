@@ -7,6 +7,7 @@ import 'l10n.dart';
 import 'mascot.dart';
 import 'names.dart';
 import 'screens_game.dart';
+import 'screens_pro.dart';
 import 'state.dart';
 import 'theme.dart';
 
@@ -23,14 +24,24 @@ class _BoardPageState extends State<BoardPage> {
   bool _weekly = true;
   bool _loading = false;
   bool _failed = false;
-  bool _loadedOnce = false;
   List<BoardEntry> _rows = const [];
   int? _myRank;
+
+  /// Liste önbellekten (açılışta önden yüklenen ya da son bilinen) geldiyse hemen gösterilir.
+  bool get _loadedOnce => Cloud.cachedRows(_weekly) != null;
 
   @override
   void initState() {
     super.initState();
+    _fromCache();
+    Cloud.boardVersion.addListener(_onBoard);
     if (widget.active) _load();
+  }
+
+  @override
+  void dispose() {
+    Cloud.boardVersion.removeListener(_onBoard);
+    super.dispose();
   }
 
   @override
@@ -39,33 +50,37 @@ class _BoardPageState extends State<BoardPage> {
     if (widget.active && !old.active) _load();
   }
 
+  void _fromCache() {
+    _rows = Cloud.cachedRows(_weekly) ?? const [];
+    _myRank = Cloud.cachedRank(_weekly);
+  }
+
+  void _onBoard() {
+    if (!mounted) return;
+    setState(_fromCache);
+  }
+
   Future<void> _load() async {
     if (kIsWeb || _loading) return;
+    final weekly = _weekly;
     setState(() {
       _loading = true;
       _failed = false;
     });
+    // Önce kendi puanını yaz (kısa sürede bitmezse bekleme), sonra listeyi tazele.
     try {
-      await Cloud.sync();
-      final rows = await Cloud.top(weekly: _weekly);
-      int? rank;
-      try {
-        rank = await Cloud.myRank(weekly: _weekly);
-      } catch (_) {}
-      if (!mounted) return;
-      setState(() {
-        _rows = rows;
-        _myRank = rank;
-        _loading = false;
-        _loadedOnce = true;
-      });
-    } catch (_) {
-      if (!mounted) return;
-      setState(() {
-        _loading = false;
-        _failed = true;
-      });
+      await Cloud.sync().timeout(const Duration(seconds: 4));
+    } catch (_) {}
+    final ok = await Cloud.refreshBoard(weekly);
+    if (!mounted || weekly != _weekly) {
+      if (mounted) setState(() => _loading = false);
+      return;
     }
+    setState(() {
+      _fromCache();
+      _loading = false;
+      _failed = !ok;
+    });
   }
 
   void _pick(bool weekly) {
@@ -73,24 +88,28 @@ class _BoardPageState extends State<BoardPage> {
     Audio.tap();
     setState(() {
       _weekly = weekly;
-      _rows = const [];
-      _myRank = null;
+      _loading = false;
+      _failed = false;
+      _fromCache();
     });
     _load();
   }
 
   Widget _tab(String label, bool on, VoidCallback tap) => Expanded(
-        child: GestureDetector(
-          onTap: tap,
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 160),
-            padding: const EdgeInsets.symmetric(vertical: 11),
-            decoration: BoxDecoration(color: on ? C.heart : Colors.transparent, borderRadius: BorderRadius.circular(14)),
-            alignment: Alignment.center,
-            child: Text(label, style: ts(15, 900, on ? Colors.white : C.inkSoft)),
-          ),
+    child: Semantics(
+      selected: on,
+      child: TextButton(
+        onPressed: tap,
+        style: TextButton.styleFrom(
+          foregroundColor: on ? C.heartDark : C.englishName,
+          backgroundColor: on ? C.heartBg : Colors.white,
+          minimumSize: const Size(0, 48),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Corners.control)),
         ),
-      );
+        child: Text(label, textAlign: TextAlign.center),
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +123,7 @@ class _BoardPageState extends State<BoardPage> {
           onRefresh: _load,
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 30),
+            padding: const EdgeInsets.fromLTRB(Space.lg, Space.xl, Space.lg, Space.xl),
             children: [
               Row(children: [
                 Expanded(child: Text(kIsWeb ? t('İlerlemem', 'My progress') : t('Sıralama', 'Leaderboard'), style: Txt.h1)),
@@ -113,10 +132,10 @@ class _BoardPageState extends State<BoardPage> {
                   icon: const Icon(Icons.refresh_rounded, color: C.inkSoft, size: 28),
                 ),
               ]),
-              const SizedBox(height: 6),
+              const SizedBox(height: Space.sm),
               Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(18), border: Border.all(color: C.line, width: 2)),
+                padding: const EdgeInsets.all(Space.xs),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(Corners.card)),
                 child: Row(children: [
                   _tab(t('Bu hafta', 'This week'), _weekly, () => _pick(true)),
                   _tab(t('Tüm zamanlar', 'All time'), !_weekly, () => _pick(false)),
@@ -125,6 +144,8 @@ class _BoardPageState extends State<BoardPage> {
               const SizedBox(height: 14),
               if (_weekly) ...[const LeagueCard(), const SizedBox(height: 14)],
               Panel(
+                raised: false,
+                radius: Corners.card,
                 color: C.heartBg,
                 border: const Color(0xFFFFC3CF),
                 padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
@@ -157,14 +178,14 @@ class _BoardPageState extends State<BoardPage> {
                 Text(t('İlerlemen bu tarayıcıda saklanır.', 'Your progress is saved in this browser.'), style: Txt.small)
               else if (_loading && !_loadedOnce)
                 const Padding(padding: EdgeInsets.symmetric(vertical: 50), child: Center(child: CircularProgressIndicator(color: C.heart)))
-              else if (_failed)
+              else if (_failed && !_loadedOnce)
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 24),
                   child: Column(children: [
                     const Pulsi(size: 120, mood: PulsiMood.sad),
                     const SizedBox(height: 8),
                     Text(
-                      t('Sıralama yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.', 'The leaderboard could not be loaded. Check your connection and try again.'),
+                      t('Sıralama açılmadı. Bağlantını kontrol et ve tekrar dene.', 'The leaderboard could not be loaded. Check your connection and try again.'),
                       style: Txt.bodySoft,
                       textAlign: TextAlign.center,
                     ),
@@ -178,11 +199,21 @@ class _BoardPageState extends State<BoardPage> {
                   child: Column(children: [
                     const Pulsi(size: 120),
                     const SizedBox(height: 8),
-                    Text(t('Henüz kimse yok. İlk sen ol, bir ders bitir!', 'No one here yet. Finish a lesson and be the first!'), style: Txt.bodySoft, textAlign: TextAlign.center),
+                    Text(t('Sıralama henüz boş. Bir ders bitirip ilk sırayı al!', 'No one here yet. Finish a lesson and be the first!'), style: Txt.bodySoft, textAlign: TextAlign.center),
                   ]),
                 )
-              else
+              else ...[
+                if (_failed)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(children: [
+                      const Icon(Icons.cloud_off_rounded, size: 18, color: C.inkSoft),
+                      const SizedBox(width: 6),
+                      Expanded(child: Text(t('Çevrimdışısın. Son kaydedilen sıralama gösteriliyor.', 'You’re offline. Showing the last saved leaderboard.'), style: Txt.small)),
+                    ]),
+                  ),
                 for (var i = 0; i < _rows.length; i++) _Row(rank: i + 1, e: _rows[i], me: _rows[i].uid == Cloud.uid),
+              ],
               if (_weekly && !kIsWeb) ...[
                 const SizedBox(height: 10),
                 Text(t('Haftalık sıralama ve ligler her pazartesi sıfırlanır.', 'The weekly board and leagues reset every Monday.'), style: Txt.small, textAlign: TextAlign.center),
@@ -227,7 +258,10 @@ class _Row extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(e.name, style: ts(16.5, 900, C.ink, 1.15), maxLines: 1, overflow: TextOverflow.ellipsis),
+              Row(children: [
+                Flexible(child: Text(e.name, style: ts(16.5, 900, C.ink, 1.15), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                if (e.pro) ...[const SizedBox(width: 6), const ProTag(small: true)],
+              ]),
               if (e.streak > 0)
                 Row(children: [
                   const Icon(Icons.local_fire_department_rounded, color: C.orange, size: 16),

@@ -1,1 +1,1 @@
-ekg,arritmia,coração,acls,enfermagem,socorrista,urgência,traçado,cardiologia,desfibrilação
+ekg,eletrocardiograma,arritmia,cardiologia,enfermagem,emergência,traçado,monitor,simulador,acls

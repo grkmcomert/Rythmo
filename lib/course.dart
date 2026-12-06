@@ -1,7 +1,10 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'expanded_locale_codes.dart';
 import 'l10n.dart';
 import 'rhythm_deep.dart';
+import 'rhythm_lesson_cases.dart';
+import 'rhythm_lesson_hooks.dart';
 import 'rhythms.dart';
 import 'sources.dart';
 import 'state.dart';
@@ -10,7 +13,10 @@ import 'theme.dart';
 
 // ─────────────────────────── Ders yapısı ───────────────────────────
 
-enum LessonKind { concept, rhythm, review, practice, finalExam }
+enum LessonKind { concept, rhythm, review, practice, finalExam, caseDrill }
+
+/// Vaka antrenmanlarının çevirisi tamamlanmış diller.
+const kCaseLangs = {'tr', 'en', ...kExpandedLocaleCodes};
 
 class Lesson {
   const Lesson({
@@ -23,24 +29,32 @@ class Lesson {
     this.count = 8,
     this.blurb = '',
     this.blurbEn = '',
-    this.trOnly = false,
+    this.caseId = '',
     this.addedLater = false,
   });
   final String id, title, titleEn, blurb, blurbEn;
   final LessonKind kind;
   final IconData icon;
+
+  /// Vaka antrenmanı dersinin vakası (extras.dart'taki kCases kimliği).
+  final String caseId;
   final List<String> rhythmIds;
   final int count;
-
-  /// Yalnızca Türkçe içeriği hazır olan ders: diğer dillerde listede görünmez (içerik çevrilince kaldırılır).
-  final bool trOnly;
 
   /// İlk sürümden sonra eklenen ders. Ders zinciri kilidi ve Pro ipuçları, bunun yüzünden bütün dersleri
   /// bitirmiş eski kullanıcıları geri çevirmez (bkz. [isUnlocked], [proHintsVisible]).
   final bool addedLater;
 
-  String get name => t(title, titleEn);
+  String? get rhythmId => kind == LessonKind.rhythm ? rhythmIds.firstOrNull : null;
+  String get name => rhythmId == null ? t(title, titleEn) : rhythmById(rhythmId!)?.name ?? t(title, titleEn);
   String get desc => t(blurb, blurbEn);
+
+  List<String> get descriptionRhythmIds => switch (id) {
+    'p_arrest' => const ['vf', 'vt', 'asystole', 'pea', 'torsades'],
+    'p_irreg' => const ['af', 'flutter', 'mat', 'pac', 'sinArr'],
+    'p_wide' => const ['pvc', 'vt', 'torsades', 'idio', 'paced'],
+    _ => const [],
+  };
 }
 
 class Unit {
@@ -52,73 +66,86 @@ class Unit {
   final List<Lesson> allLessons;
 
   /// Seçili dilde görünen dersler.
-  List<Lesson> get lessons => Lang.i.code == 'tr' ? allLessons : [for (final l in allLessons) if (!l.trOnly) l];
+  List<Lesson> get lessons => [
+    for (final lesson in allLessons)
+      if ((lesson.rhythmId == null || rhythmById(lesson.rhythmId!) != null) &&
+          (lesson.kind != LessonKind.caseDrill || kCaseLangs.contains(Lang.i.code)))
+        lesson,
+  ];
 
   String get name => t(title, titleEn);
   String get sub => t(subtitle, subtitleEn);
 }
 
 const kUnits = <Unit>[
-  Unit('Temeller', 'The Basics', 'Kağıt, dalgalar, ritim okuma', 'Paper, waves, reading a rhythm', C.grape, C.grapeDark, [
-    // Sıra önemli: önce dalgaların adı (P, QRS, R...), sonra kağıt ve aralıklar, en son hız ve 5 adımlı okuma.
+  Unit('Temeller', 'The Basics', 'Kâğıt, dalgalar, ritim okuma', 'Paper, waves, reading a rhythm', C.grape, C.grapeDark, [
+    // Sıra önemli: önce dalgaların adı (P, QRS, R...), sonra kâğıt ve aralıklar, en son hız ve 5 adımlı okuma.
     // Hiçbir ders, henüz öğretilmemiş bir şeyi (ör. R dalgası) sormaz.
     Lesson(id: 'c_dalga', title: 'Bir Atımın Dalgaları', titleEn: 'The Waves of a Beat', kind: LessonKind.concept, icon: Icons.show_chart_rounded, blurb: 'P, QRS, T ve kalbin elektrik yolu', blurbEn: 'P, QRS, T and the heart’s wiring'),
-    Lesson(id: 'c_kagit', title: 'EKG Kağıdı', titleEn: 'The ECG Paper', kind: LessonKind.concept, icon: Icons.grid_on_rounded, blurb: 'Kareler, süre ve aralıklar', blurbEn: 'Squares, time and intervals'),
-    Lesson(id: 'c_okuma', title: '5 Adımlı Okuma', titleEn: '5-Step Reading', kind: LessonKind.concept, icon: Icons.checklist_rounded, blurb: 'Hız, düzen, P, PR, QRS', blurbEn: 'Rate, rhythm, P, PR, QRS'),
+    Lesson(id: 'c_kagit', title: 'EKG Kâğıdı', titleEn: 'The ECG Paper', kind: LessonKind.concept, icon: Icons.grid_on_rounded, blurb: 'Kareler, süre ve aralıklar', blurbEn: 'Squares, time and intervals'),
+    Lesson(id: 'c_okuma', title: '5 Adımlı Okuma', titleEn: '5-Step Reading', kind: LessonKind.concept, icon: Icons.checklist_rounded, blurb: 'Hız, düzen, P dalgası, PR aralığı ve QRS', blurbEn: 'Rate, rhythm, P, PR, QRS'),
   ]),
   Unit('Sinüs Ritimleri', 'Sinus Rhythms', 'Her şeyin başladığı yer', 'Where everything starts', C.mint, C.mintDark, [
-    Lesson(id: 'r_nsr', title: 'Normal Sinüs Ritmi', titleEn: 'Normal Sinus', kind: LessonKind.rhythm, icon: Icons.favorite_rounded, rhythmIds: ['nsr']),
+    Lesson(id: 'r_nsr', title: 'Normal Sinüs Ritmi', titleEn: 'Normal Sinus Rhythm', kind: LessonKind.rhythm, icon: Icons.favorite_rounded, rhythmIds: ['nsr']),
     Lesson(id: 'r_sinBrady', title: 'Sinüs Bradikardisi', titleEn: 'Sinus Bradycardia', kind: LessonKind.rhythm, icon: Icons.slow_motion_video_rounded, rhythmIds: ['sinBrady']),
     Lesson(id: 'r_sinTachy', title: 'Sinüs Taşikardisi', titleEn: 'Sinus Tachycardia', kind: LessonKind.rhythm, icon: Icons.bolt_rounded, rhythmIds: ['sinTachy']),
     Lesson(id: 'r_sinArr', title: 'Sinüs Aritmisi', titleEn: 'Sinus Arrhythmia', kind: LessonKind.rhythm, icon: Icons.air_rounded, rhythmIds: ['sinArr']),
-    Lesson(id: 'r_sinPause', title: 'Sinüs Durması (Duraklaması)', titleEn: 'Sinus Pause', kind: LessonKind.rhythm, icon: Icons.pause_circle_outline_rounded, rhythmIds: ['sinPause'], trOnly: true, addedLater: true),
+    Lesson(id: 'r_sinPause', title: 'Sinüs Durması (Duraklaması)', titleEn: 'Sinus Pause (Sinus Arrest)', kind: LessonKind.rhythm, icon: Icons.pause_circle_outline_rounded, rhythmIds: ['sinPause'], addedLater: true),
     Lesson(id: 'v_sinus', title: 'Sinüs Sınavı', titleEn: 'Sinus Quiz', kind: LessonKind.review, icon: Icons.emoji_events_rounded, rhythmIds: ['nsr', 'sinBrady', 'sinTachy', 'sinArr', 'sinPause'], count: 9),
   ]),
   Unit('Atriyal Ritimler', 'Atrial Rhythms', 'Düzensizliğin başladığı yer', 'Where the irregularity begins', C.sky, C.skyDark, [
-    Lesson(id: 'r_pac', title: 'Prematüre Atriyal Kontraksiyon', titleEn: 'PAC', kind: LessonKind.rhythm, icon: Icons.flash_on_rounded, rhythmIds: ['pac']),
-    Lesson(id: 'r_mat', title: 'Multifokal Atriyal Taşikardi', titleEn: 'MAT', kind: LessonKind.rhythm, icon: Icons.shuffle_rounded, rhythmIds: ['mat']),
-    Lesson(id: 'r_wap', title: 'Gezgin Atriyal Pacemaker', titleEn: 'Wandering Pacemaker', kind: LessonKind.rhythm, icon: Icons.explore_rounded, rhythmIds: ['wap'], trOnly: true, addedLater: true),
-    Lesson(id: 'r_at', title: 'Atriyal Taşikardi', titleEn: 'Atrial Tachycardia', kind: LessonKind.rhythm, icon: Icons.directions_run_rounded, rhythmIds: ['at'], trOnly: true, addedLater: true),
+    Lesson(id: 'r_pac', title: 'Prematüre Atriyal Kontraksiyon', titleEn: 'Premature Atrial Contraction', kind: LessonKind.rhythm, icon: Icons.flash_on_rounded, rhythmIds: ['pac']),
+    Lesson(id: 'r_mat', title: 'Multifokal Atriyal Taşikardi', titleEn: 'Multifocal Atrial Tachycardia', kind: LessonKind.rhythm, icon: Icons.shuffle_rounded, rhythmIds: ['mat']),
+    Lesson(id: 'r_wap', title: 'Gezgin Atriyal Pacemaker', titleEn: 'Wandering Atrial Pacemaker', kind: LessonKind.rhythm, icon: Icons.explore_rounded, rhythmIds: ['wap'], addedLater: true),
+    Lesson(id: 'r_at', title: 'Atriyal Taşikardi', titleEn: 'Atrial Tachycardia', kind: LessonKind.rhythm, icon: Icons.directions_run_rounded, rhythmIds: ['at'], addedLater: true),
     Lesson(id: 'r_af', title: 'Atriyal Fibrilasyon', titleEn: 'Atrial Fibrillation', kind: LessonKind.rhythm, icon: Icons.grain_rounded, rhythmIds: ['af']),
     Lesson(id: 'r_flutter', title: 'Atriyal Flutter', titleEn: 'Atrial Flutter', kind: LessonKind.rhythm, icon: Icons.signal_cellular_alt_rounded, rhythmIds: ['flutter']),
-    Lesson(id: 'v_atriyal', title: 'Atriyal Sınav', titleEn: 'Atrial Quiz', kind: LessonKind.review, icon: Icons.emoji_events_rounded, rhythmIds: ['pac', 'mat', 'wap', 'at', 'af', 'flutter', 'sinArr'], count: 10),
+    Lesson(id: 'v_atriyal', title: 'Atriyal Ritimler Sınavı', titleEn: 'Atrial Quiz', kind: LessonKind.review, icon: Icons.emoji_events_rounded, rhythmIds: ['pac', 'mat', 'wap', 'at', 'af', 'flutter', 'sinArr'], count: 10),
   ]),
-  Unit('Nodal Ritimler', 'Nodal Rhythms', 'AV nod ve çevresi', 'The AV node and around it', C.sun, C.sunDark, [
-    Lesson(id: 'r_svt', title: 'Supraventriküler Taşikardi', titleEn: 'SVT', kind: LessonKind.rhythm, icon: Icons.speed_rounded, rhythmIds: ['svt']),
-    Lesson(id: 'r_junctional', title: 'Junctional (Nodal) Ritim', titleEn: 'Junctional Rhythm', kind: LessonKind.rhythm, icon: Icons.hub_rounded, rhythmIds: ['junctional']),
-    Lesson(id: 'r_pjc', title: 'Prematüre Junctional Kontraksiyon', titleEn: 'PJC', kind: LessonKind.rhythm, icon: Icons.arrow_circle_right_rounded, rhythmIds: ['pjc'], trOnly: true, addedLater: true),
-    Lesson(id: 'r_accJunc', title: 'Akselere Junctional Ritim', titleEn: 'Accelerated Junctional', kind: LessonKind.rhythm, icon: Icons.fast_forward_rounded, rhythmIds: ['accJunc'], trOnly: true, addedLater: true),
-    Lesson(id: 'v_nodal', title: 'Nodal Sınav', titleEn: 'Nodal Quiz', kind: LessonKind.review, icon: Icons.emoji_events_rounded, rhythmIds: ['svt', 'junctional', 'pjc', 'accJunc', 'sinTachy', 'flutter'], count: 9),
+  Unit('Nodal Ritimler', 'Nodal Rhythms', 'AV düğümü ve çevresi', 'The AV node and around it', C.sun, C.sunDark, [
+    Lesson(id: 'r_svt', title: 'Supraventriküler Taşikardi', titleEn: 'Supraventricular Tachycardia', kind: LessonKind.rhythm, icon: Icons.speed_rounded, rhythmIds: ['svt']),
+    Lesson(id: 'r_junctional', title: 'Junctional (Nodal) Ritim', titleEn: 'Junctional (Nodal) Rhythm', kind: LessonKind.rhythm, icon: Icons.hub_rounded, rhythmIds: ['junctional']),
+    Lesson(id: 'r_pjc', title: 'Prematüre Junctional Kontraksiyon', titleEn: 'Premature Junctional Contraction', kind: LessonKind.rhythm, icon: Icons.arrow_circle_right_rounded, rhythmIds: ['pjc'], addedLater: true),
+    Lesson(id: 'r_accJunc', title: 'Akselere Junctional Ritim', titleEn: 'Accelerated Junctional Rhythm', kind: LessonKind.rhythm, icon: Icons.fast_forward_rounded, rhythmIds: ['accJunc'], addedLater: true),
+    Lesson(id: 'v_nodal', title: 'Nodal Ritimler Sınavı', titleEn: 'Nodal Quiz', kind: LessonKind.review, icon: Icons.emoji_events_rounded, rhythmIds: ['svt', 'junctional', 'pjc', 'accJunc', 'sinTachy', 'flutter'], count: 9),
   ]),
   Unit('Ventriküler Ritimler', 'Ventricular Rhythms', 'Geniş QRS bölgesi', 'The wide QRS zone', C.orange, C.orangeDark, [
-    Lesson(id: 'r_pvc', title: 'Prematüre Ventriküler Kontraksiyon', titleEn: 'PVC', kind: LessonKind.rhythm, icon: Icons.priority_high_rounded, rhythmIds: ['pvc']),
+    Lesson(id: 'r_pvc', title: 'Prematüre Ventriküler Kontraksiyon', titleEn: 'Premature Ventricular Contraction', kind: LessonKind.rhythm, icon: Icons.priority_high_rounded, rhythmIds: ['pvc']),
     Lesson(id: 'r_bigeminy', title: 'Ventriküler Bigemini', titleEn: 'Ventricular Bigeminy', kind: LessonKind.rhythm, icon: Icons.swap_horiz_rounded, rhythmIds: ['bigeminy']),
-    Lesson(id: 'r_trigeminy', title: 'Ventriküler Trigemini', titleEn: 'Ventricular Trigeminy', kind: LessonKind.rhythm, icon: Icons.filter_3_rounded, rhythmIds: ['trigeminy'], trOnly: true, addedLater: true),
-    Lesson(id: 'r_idio', title: 'İdyoventriküler Ritim', titleEn: 'Idioventricular', kind: LessonKind.rhythm, icon: Icons.hourglass_bottom_rounded, rhythmIds: ['idio']),
-    Lesson(id: 'r_aivr', title: 'Akselere İdyoventriküler Ritim', titleEn: 'Accelerated Idioventricular', kind: LessonKind.rhythm, icon: Icons.restore_rounded, rhythmIds: ['aivr'], trOnly: true, addedLater: true),
+    Lesson(id: 'r_trigeminy', title: 'Ventriküler Trigemini', titleEn: 'Ventricular Trigeminy', kind: LessonKind.rhythm, icon: Icons.filter_3_rounded, rhythmIds: ['trigeminy'], addedLater: true),
+    Lesson(id: 'r_idio', title: 'İdyoventriküler Ritim', titleEn: 'Idioventricular Rhythm', kind: LessonKind.rhythm, icon: Icons.hourglass_bottom_rounded, rhythmIds: ['idio']),
+    Lesson(id: 'r_aivr', title: 'Akselere İdyoventriküler Ritim', titleEn: 'Accelerated Idioventricular Rhythm', kind: LessonKind.rhythm, icon: Icons.restore_rounded, rhythmIds: ['aivr'], addedLater: true),
     Lesson(id: 'r_vt', title: 'Ventriküler Taşikardi', titleEn: 'Ventricular Tachycardia', kind: LessonKind.rhythm, icon: Icons.warning_amber_rounded, rhythmIds: ['vt']),
-    Lesson(id: 'r_nsvt', title: 'Kısa Ventriküler Taşikardi Salvosu', titleEn: 'Non-Sustained VT', kind: LessonKind.rhythm, icon: Icons.stacked_line_chart_rounded, rhythmIds: ['nsvt'], trOnly: true, addedLater: true),
+    Lesson(id: 'r_nsvt', title: 'Kısa Ventriküler Taşikardi Salvosu', titleEn: 'Non-Sustained Ventricular Tachycardia', kind: LessonKind.rhythm, icon: Icons.stacked_line_chart_rounded, rhythmIds: ['nsvt'], addedLater: true),
     Lesson(id: 'r_torsades', title: 'Torsades de Pointes', titleEn: 'Torsades de Pointes', kind: LessonKind.rhythm, icon: Icons.cyclone_rounded, rhythmIds: ['torsades']),
-    Lesson(id: 'r_polyVT', title: 'Polimorfik Ventriküler Taşikardi', titleEn: 'Polymorphic VT', kind: LessonKind.rhythm, icon: Icons.waves_rounded, rhythmIds: ['polyVT'], trOnly: true, addedLater: true),
-    Lesson(id: 'v_ventrikuler', title: 'Ventriküler Sınav', titleEn: 'Ventricular Quiz', kind: LessonKind.review, icon: Icons.emoji_events_rounded, rhythmIds: ['pvc', 'bigeminy', 'trigeminy', 'idio', 'aivr', 'vt', 'nsvt', 'torsades', 'polyVT'], count: 12),
+    Lesson(id: 'r_polyVT', title: 'Polimorfik Ventriküler Taşikardi', titleEn: 'Polymorphic Ventricular Tachycardia', kind: LessonKind.rhythm, icon: Icons.waves_rounded, rhythmIds: ['polyVT'], addedLater: true),
+    Lesson(id: 'v_ventrikuler', title: 'Ventriküler Ritimler Sınavı', titleEn: 'Ventricular Quiz', kind: LessonKind.review, icon: Icons.emoji_events_rounded, rhythmIds: ['pvc', 'bigeminy', 'trigeminy', 'idio', 'aivr', 'vt', 'nsvt', 'torsades', 'polyVT'], count: 12),
   ]),
   Unit('Kalp Durması', 'Cardiac Arrest', 'Hayat kurtaran ritimler', 'The life-saving trio', C.heart, C.heartDark, [
     Lesson(id: 'r_vf', title: 'Ventriküler Fibrilasyon', titleEn: 'Ventricular Fibrillation', kind: LessonKind.rhythm, icon: Icons.electric_bolt_rounded, rhythmIds: ['vf']),
     Lesson(id: 'r_asystole', title: 'Asistoli', titleEn: 'Asystole', kind: LessonKind.rhythm, icon: Icons.horizontal_rule_rounded, rhythmIds: ['asystole']),
-    Lesson(id: 'r_pea', title: 'Nabızsız Elektriksel Aktivite', titleEn: 'PEA', kind: LessonKind.rhythm, icon: Icons.monitor_heart_rounded, rhythmIds: ['pea']),
-    Lesson(id: 'r_agonal', title: 'Ağonal Ritim', titleEn: 'Agonal Rhythm', kind: LessonKind.rhythm, icon: Icons.heart_broken_rounded, rhythmIds: ['agonal'], trOnly: true, addedLater: true),
+    Lesson(id: 'r_pea', title: 'Nabızsız Elektriksel Aktivite', titleEn: 'Pulseless Electrical Activity', kind: LessonKind.rhythm, icon: Icons.monitor_heart_rounded, rhythmIds: ['pea']),
+    Lesson(id: 'r_agonal', title: 'Ağonal Ritim', titleEn: 'Agonal Rhythm', kind: LessonKind.rhythm, icon: Icons.heart_broken_rounded, rhythmIds: ['agonal'], addedLater: true),
     Lesson(id: 'v_arrest', title: 'Kalp Durması Sınavı', titleEn: 'Cardiac Arrest Quiz', kind: LessonKind.review, icon: Icons.emoji_events_rounded, rhythmIds: ['vf', 'asystole', 'pea', 'agonal', 'vt', 'torsades'], count: 11),
   ]),
   Unit('AV Bloklar ve Pacemaker', 'AV Blocks & Pacemaker', 'Atriyum ile ventrikül küs', 'When atria and ventricles stop talking', C.teal, C.tealDark, [
-    Lesson(id: 'r_av1', title: '1. Derece AV Blok', titleEn: '1st-Degree AV Block', kind: LessonKind.rhythm, icon: Icons.looks_one_rounded, rhythmIds: ['av1']),
-    Lesson(id: 'r_mobitz1', title: '2. Derece AV Blok Mobitz 1 (Wenckebach)', titleEn: 'Mobitz I (Wenckebach)', kind: LessonKind.rhythm, icon: Icons.trending_up_rounded, rhythmIds: ['mobitz1']),
-    Lesson(id: 'r_mobitz2', title: '2. Derece AV Blok Mobitz 2', titleEn: 'Mobitz II', kind: LessonKind.rhythm, icon: Icons.content_cut_rounded, rhythmIds: ['mobitz2']),
-    Lesson(id: 'r_av2to1', title: '2:1 AV Blok', titleEn: '2:1 AV Block', kind: LessonKind.rhythm, icon: Icons.looks_two_rounded, rhythmIds: ['av2to1'], trOnly: true, addedLater: true),
-    Lesson(id: 'r_av3', title: '3. Derece (Tam) AV Blok', titleEn: 'Complete AV Block', kind: LessonKind.rhythm, icon: Icons.link_off_rounded, rhythmIds: ['av3']),
+    Lesson(id: 'r_av1', title: '1. Derece AV Blok', titleEn: '1st-Degree Atrioventricular Block', kind: LessonKind.rhythm, icon: Icons.looks_one_rounded, rhythmIds: ['av1']),
+    Lesson(id: 'r_mobitz1', title: '2. Derece AV Blok Mobitz 1 (Wenckebach)', titleEn: '2nd-Degree Atrioventricular Block Mobitz I (Wenckebach)', kind: LessonKind.rhythm, icon: Icons.trending_up_rounded, rhythmIds: ['mobitz1']),
+    Lesson(id: 'r_mobitz2', title: '2. Derece AV Blok Mobitz 2', titleEn: '2nd-Degree Atrioventricular Block Mobitz II', kind: LessonKind.rhythm, icon: Icons.content_cut_rounded, rhythmIds: ['mobitz2']),
+    Lesson(id: 'r_av2to1', title: '2:1 AV Blok', titleEn: '2:1 Atrioventricular Block', kind: LessonKind.rhythm, icon: Icons.looks_two_rounded, rhythmIds: ['av2to1'], addedLater: true),
+    Lesson(id: 'r_av3', title: '3. Derece (Tam) AV Blok', titleEn: '3rd-Degree (Complete) Atrioventricular Block', kind: LessonKind.rhythm, icon: Icons.link_off_rounded, rhythmIds: ['av3']),
     Lesson(id: 'r_paced', title: 'Pacemaker Ritmi', titleEn: 'Paced Rhythm', kind: LessonKind.rhythm, icon: Icons.memory_rounded, rhythmIds: ['paced']),
     Lesson(id: 'v_blok', title: 'Blok Sınavı', titleEn: 'Block Quiz', kind: LessonKind.review, icon: Icons.emoji_events_rounded, rhythmIds: ['av1', 'mobitz1', 'mobitz2', 'av2to1', 'av3', 'paced'], count: 11),
   ]),
   Unit('Usta Sınavı', 'Master Exam', 'Hepsi bir arada', 'Everything in one', C.grape, C.grapeDark, [
+    // Vaka antrenmanları: monitör değişir, kararı kullanıcı verir (ekran: extras.dart CaseScreen).
+    Lesson(id: 'case_arrest', title: 'Vaka Antrenmanı 1', titleEn: 'Case Drill 1', kind: LessonKind.caseDrill, icon: Icons.electric_bolt_rounded, caseId: 'arrest', count: 5, blurb: 'Alışveriş merkezinde yığılan adam: kalp durması, şoklar ve dolaşımın geri dönüşü', blurbEn: 'Collapse at the shopping mall: cardiac arrest, shocks and return of circulation'),
+    Lesson(id: 'case_nonshock', title: 'Vaka Antrenmanı 2', titleEn: 'Case Drill 2', kind: LessonKind.caseDrill, icon: Icons.hotel_rounded, caseId: 'nonshock', count: 3, blurb: 'Yatağında yanıtsız bulunan hasta: şoklanamayan kalp durması', blurbEn: 'Found unresponsive in bed: non-shockable cardiac arrest'),
+    Lesson(id: 'case_torsades', title: 'Vaka Antrenmanı 3', titleEn: 'Case Drill 3', kind: LessonKind.caseDrill, icon: Icons.waves_rounded, caseId: 'torsades', count: 3, blurb: 'Kusma sonrası bayılan kadın: uzun QT ve torsades de pointes', blurbEn: 'Collapse after days of vomiting: long QT and torsades de pointes'),
+    Lesson(id: 'case_tachy', title: 'Vaka Antrenmanı 4', titleEn: 'Case Drill 4', kind: LessonKind.caseDrill, icon: Icons.speed_rounded, caseId: 'tachy', count: 4, blurb: 'Ani başlayan çarpıntı: kararlı ve kararsız dar QRS’li taşikardi', blurbEn: 'Sudden palpitations: stable and unstable narrow-complex tachycardia'),
+    Lesson(id: 'case_stableVt', title: 'Vaka Antrenmanı 5', titleEn: 'Case Drill 5', kind: LessonKind.caseDrill, icon: Icons.monitor_heart_rounded, caseId: 'stableVt', count: 3, blurb: 'Geniş QRS’li çarpıntı: kararlı ventriküler taşikardi kararsızlaşırsa', blurbEn: 'Wide-complex palpitations: stable ventricular tachycardia that turns unstable'),
+    Lesson(id: 'case_rapidAf', title: 'Vaka Antrenmanı 6', titleEn: 'Case Drill 6', kind: LessonKind.caseDrill, icon: Icons.shuffle_rounded, caseId: 'rapidAf', count: 3, blurb: 'Düzensiz hızlı nabız: hızlı atriyal fibrilasyon ve hız kontrolü', blurbEn: 'Fast, irregular pulse: rapid atrial fibrillation and rate control'),
+    Lesson(id: 'case_block', title: 'Vaka Antrenmanı 7', titleEn: 'Case Drill 7', kind: LessonKind.caseDrill, icon: Icons.link_off_rounded, caseId: 'block', count: 3, blurb: 'İki kez bayılan hasta: kararsız bradikardi ve kalp pili', blurbEn: 'Two fainting spells: unstable bradycardia and pacing'),
     Lesson(id: 'final', title: 'Büyük Final', titleEn: 'Grand Finale', kind: LessonKind.finalExam, icon: Icons.workspace_premium_rounded, count: 16, blurb: 'Tüm ritimlerden karışık sorular', blurbEn: 'Mixed questions from every rhythm'),
   ]),
 ];
@@ -126,11 +153,11 @@ const kUnits = <Unit>[
 /// Alıştırma turları. Yalnızca öğrenilmiş ritimlerden soru sorulur.
 const kPractice = <Lesson>[
   Lesson(id: 'p_mix', title: 'Her Şeyden Biraz', titleEn: 'A Bit of Everything', kind: LessonKind.practice, icon: Icons.casino_rounded, count: 10, blurb: 'Öğrendiğin tüm ritimlerden karışık 10 soru', blurbEn: '10 mixed questions from every rhythm you have learned'),
-  Lesson(id: 'p_arrest', title: 'Kalp Durması Turu', titleEn: 'Cardiac Arrest Round', kind: LessonKind.practice, icon: Icons.electric_bolt_rounded, count: 8, blurb: 'VF, VT, asistoli, PEA ve torsades', blurbEn: 'VF, VT, asystole, PEA and torsades', rhythmIds: ['vf', 'vt', 'asystole', 'pea', 'torsades', 'polyVT', 'agonal']),
+  Lesson(id: 'p_arrest', title: 'Kalp Durması Turu', titleEn: 'Cardiac Arrest Round', kind: LessonKind.practice, icon: Icons.electric_bolt_rounded, count: 8, blurb: 'Ventriküler fibrilasyon, ventriküler taşikardi, asistoli, nabızsız elektriksel aktivite ve Torsades de Pointes', blurbEn: 'Ventricular fibrillation, ventricular tachycardia, asystole, pulseless electrical activity and Torsades de Pointes', rhythmIds: ['vf', 'vt', 'asystole', 'pea', 'torsades', 'polyVT', 'agonal']),
   Lesson(id: 'p_tachy', title: 'Hızlı Ritimler', titleEn: 'Fast Rhythms', kind: LessonKind.practice, icon: Icons.speed_rounded, count: 8, blurb: 'Taşikardiler: kim hangisi?', blurbEn: 'Tachycardias: which is which?', rhythmIds: ['sinTachy', 'svt', 'flutter', 'af', 'mat', 'vt', 'at', 'polyVT']),
   Lesson(id: 'p_slow', title: 'Yavaş Ritimler ve Bloklar', titleEn: 'Slow Rhythms & Blocks', kind: LessonKind.practice, icon: Icons.slow_motion_video_rounded, count: 8, blurb: 'Bradikardi ve AV bloklar', blurbEn: 'Bradycardia and AV blocks', rhythmIds: ['sinBrady', 'junctional', 'idio', 'av1', 'mobitz1', 'mobitz2', 'av3', 'sinPause', 'av2to1']),
-  Lesson(id: 'p_irreg', title: 'Düzensizler', titleEn: 'The Irregulars', kind: LessonKind.practice, icon: Icons.shuffle_rounded, count: 8, blurb: 'AF, flutter, MAT, PAC ve sinüs aritmisi', blurbEn: 'AF, flutter, MAT, PAC and sinus arrhythmia', rhythmIds: ['af', 'flutter', 'mat', 'sinArr', 'pac', 'wap', 'pjc']),
-  Lesson(id: 'p_wide', title: 'Geniş QRS Avı', titleEn: 'Wide QRS Hunt', kind: LessonKind.practice, icon: Icons.track_changes_rounded, count: 8, blurb: 'PVC, VT, torsades, IVR ve pacemaker', blurbEn: 'PVC, VT, torsades, IVR and pacemaker', rhythmIds: ['pvc', 'bigeminy', 'vt', 'torsades', 'idio', 'paced', 'trigeminy', 'nsvt', 'aivr', 'polyVT']),
+  Lesson(id: 'p_irreg', title: 'Düzensizler', titleEn: 'The Irregulars', kind: LessonKind.practice, icon: Icons.shuffle_rounded, count: 8, blurb: 'Atriyal fibrilasyon, atriyal flutter, multifokal atriyal taşikardi, prematüre atriyal kontraksiyon ve sinüs aritmisi', blurbEn: 'Atrial fibrillation, atrial flutter, multifocal atrial tachycardia, premature atrial contraction and sinus arrhythmia', rhythmIds: ['af', 'flutter', 'mat', 'sinArr', 'pac', 'wap', 'pjc']),
+  Lesson(id: 'p_wide', title: 'Geniş QRS Avı', titleEn: 'Wide QRS Hunt', kind: LessonKind.practice, icon: Icons.track_changes_rounded, count: 8, blurb: 'Prematüre ventriküler kontraksiyon, ventriküler taşikardi, Torsades de Pointes, idyoventriküler ritim ve pacemaker ritmi', blurbEn: 'Premature ventricular contraction, ventricular tachycardia, Torsades de Pointes, idioventricular rhythm and paced rhythm', rhythmIds: ['pvc', 'bigeminy', 'vt', 'torsades', 'idio', 'paced', 'trigeminy', 'nsvt', 'aivr', 'polyVT']),
   Lesson(id: 'p_shock', title: 'Şok mu, Değil mi?', titleEn: 'Shock or No Shock?', kind: LessonKind.practice, icon: Icons.monitor_heart_rounded, count: 10, blurb: 'Nabızsız hastada hızlı karar: şoklanabilir ritmi tanı', blurbEn: 'Fast decisions in a pulseless patient: spot the shockable rhythm', rhythmIds: ['vf', 'vt', 'torsades', 'asystole', 'pea', 'idio', 'polyVT', 'agonal']),
 ];
 
@@ -151,7 +178,7 @@ bool isUnlocked(Lesson l) {
   return false;
 }
 
-/// İlk [kFreeUnits] bölüm (Temeller + Sinüs Ritimleri) ücretsiz, geri kalanı Rythmo Pro.
+/// İlk [kFreeUnits] bölüm (Temeller + Sinüs Ritimleri) ücretsiz, geri kalanı Rhythmo Pro.
 const kFreeUnits = 2;
 
 /// Pro ipuçları (PRO etiketi, kilit, paywall metinleri) ücretsiz bölümler bitene kadar kullanıcıya gösterilmez.
@@ -197,7 +224,7 @@ bool practiceReady(Lesson l) => practiceIds(l).length >= 2;
 
 // ─────────────────────────── Soru modeli ───────────────────────────
 
-enum QKind { text, strip, stripPick }
+enum QKind { text, strip, stripPick, order, trace, measure, comparison }
 
 class Question {
   const Question({
@@ -210,6 +237,11 @@ class Question {
     this.seed = 1,
     this.pickIds = const [],
     this.pickSeeds = const [],
+    this.optionRhythmIds = const [],
+    this.correctOrder = const [],
+    this.markedSquares = 0,
+    this.promptRhythmId,
+    this.explanationRhythmId,
     this.retry = false,
     this.tag,
   });
@@ -223,24 +255,116 @@ class Question {
   final int seed;
   final List<String> pickIds;
   final List<int> pickSeeds;
+  final List<String> optionRhythmIds;
+  final List<int> correctOrder;
+  final int markedSquares;
+  final String? promptRhythmId, explanationRhythmId;
   final bool retry;
 
   /// Sorunun ait olduğu ritim (zayıf nokta analizi için).
   final String? tag;
 
-  Question asRetry() => Question(
+  String? optionRhythmId(int index) => optionRhythmIds.isEmpty ? null : optionRhythmIds[index];
+
+  Question asRetry({bool reorder = false}) {
+    // A retry changes option positions while keeping their rhythm IDs and strips aligned.
+    // The three trace zones refer to physical positions on the reference beat.
+    final indices = List.generate(options.length, (index) => index);
+    final stripOptions = kind == QKind.stripPick || kind == QKind.comparison;
+    if (reorder && kind != QKind.trace) {
+      indices.add(indices.removeAt(0));
+    }
+    return Question(
         kind: kind,
         prompt: prompt,
-        options: options,
-        answer: answer,
+        options: stripOptions
+            ? options
+            : [for (final index in indices) options[index]],
+        answer: indices.indexOf(answer),
         explain: explain,
         stripId: stripId,
         seed: seed,
-        pickIds: pickIds,
-        pickSeeds: pickSeeds,
+        pickIds: stripOptions
+            ? [for (final index in indices) pickIds[index]]
+            : pickIds,
+        pickSeeds: stripOptions
+            ? [for (final index in indices) pickSeeds[index]]
+            : pickSeeds,
+        optionRhythmIds: optionRhythmIds.isEmpty
+            ? const []
+            : [for (final index in indices) optionRhythmIds[index]],
+        correctOrder: correctOrder.map(indices.indexOf).toList(),
+        markedSquares: markedSquares,
+        promptRhythmId: promptRhythmId,
+        explanationRhythmId: explanationRhythmId,
         retry: true,
         tag: tag,
       );
+  }
+}
+
+List<String> get _readingSteps => [
+  t('Hız', 'Rate'),
+  t('Düzen', 'Regularity'),
+  t('P dalgası', 'P wave'),
+  t('PR aralığı', 'PR interval'),
+  t('QRS genişliği', 'QRS width'),
+];
+
+Question _orderReadingSteps(Random random, {String? rhythmId}) {
+  final steps = _readingSteps;
+  final indices = List.generate(steps.length, (index) => index)..shuffle(random);
+  if (indices.indexOf(0) == 0 && indices.indexOf(1) == 1) {
+    indices.add(indices.removeAt(0));
+  }
+  return Question(
+    kind: QKind.order,
+    prompt: t('Ritim okumanın beş adımına sırayla dokun.',
+        'Tap the five rhythm-reading steps in order.'),
+    options: [for (final index in indices) steps[index]],
+    answer: indices.indexOf(0),
+    correctOrder: List.generate(steps.length, indices.indexOf),
+    explain: t('Önce hıza ve düzene bak. Sonra P dalgasını, PR aralığını ve QRS genişliğini incele.',
+        'Start with rate and regularity. Then look at the P wave, PR interval and QRS width.'),
+    tag: rhythmId,
+  );
+}
+
+Question _traceReference({required bool findP, String? rhythmId}) => Question(
+  kind: QKind.trace,
+  prompt: findP
+      ? t('Bu örnek atımda P dalgasının olduğu bölgeye dokun.',
+          'Tap the section that contains the P wave in this reference beat.')
+      : t('Bu örnek atımda QRS kompleksinin olduğu bölgeye dokun.',
+          'Tap the section that contains the QRS complex in this reference beat.'),
+  options: [
+    t('1. bölge', 'Section 1'),
+    t('2. bölge', 'Section 2'),
+    t('3. bölge', 'Section 3'),
+  ],
+  answer: findP ? 0 : 1,
+  explain: findP
+      ? t('Bu örnekte küçük P dalgası, sivri QRS kompleksinden önce gelir.',
+          'In this example, the small P wave comes before the sharp QRS complex.')
+      : t('Bu örnekte sivri tepe, QRS kompleksinin bir parçasıdır.',
+          'In this example, the sharp peak is part of the QRS complex.'),
+  tag: rhythmId,
+);
+
+Question _countReferenceSquares(Random random, {String? rhythmId}) {
+  final count = 3 + random.nextInt(3);
+  final options = [2, 3, 4, 5]..shuffle(random);
+  return Question(
+    kind: QKind.measure,
+    prompt: t('Örnek şeritte iki işaret arasında kaç küçük kare var?',
+        'How many small squares are between the two markers on the reference strip?'),
+    options: [for (final option in options) '$option'],
+    answer: options.indexOf(count),
+    markedSquares: count,
+    explain: t('İşaretler arasında {0} küçük kare var. Bu kâğıt hızında her küçük kare 0,04 saniye.',
+        'There are {0} small squares between the markers. At this paper speed, each small square is 0.04 seconds.', [count]),
+    tag: rhythmId,
+  );
 }
 
 // ─────────────────────────── Soru üretici ───────────────────────────
@@ -290,6 +414,8 @@ class QuizBuilder {
       stripId: r.id,
       seed: _seedFor(r),
       options: opts.map((x) => x.name).toList(),
+      optionRhythmIds: opts.map((x) => x.id).toList(),
+      explanationRhythmId: r.id,
       answer: opts.indexOf(r),
       explain: '${r.name}: ${r.summary}',
     );
@@ -301,6 +427,8 @@ class QuizBuilder {
       kind: QKind.stripPick,
       tag: r.id,
       prompt: t('Hangi şerit {0} ritmine ait?', 'Which strip belongs to {0}?', [r.name]),
+      promptRhythmId: r.id,
+      explanationRhythmId: r.id,
       options: List.generate(opts.length, (i) => String.fromCharCode(65 + i)),
       answer: opts.indexOf(r),
       pickIds: opts.map((x) => x.id).toList(),
@@ -316,54 +444,108 @@ class QuizBuilder {
       tag: r.id,
       prompt: t('Hangi ritim tarif ediliyor?', 'Which rhythm is being described?') + '\n\n${r.clue}',
       options: opts.map((x) => x.name).toList(),
+      optionRhythmIds: opts.map((x) => x.id).toList(),
+      explanationRhythmId: r.id,
       answer: opts.indexOf(r),
       explain: '${r.name}: ${r.summary}',
     );
   }
 
-  /// Şok türü sorusu (asenkron şok mu, senkronize kardiyoversiyon mu, şok yok mu). Saha sayfasında öğretildiği için
-  /// yalnızca Türkçe ve Pro derslerde sorulur.
+  Question compareFinding(Rhythm rhythm, Rhythm other) {
+    final pair = [rhythm, other]..shuffle(rnd);
+    return Question(
+      kind: QKind.comparison,
+      tag: rhythm.id,
+      prompt: t('Hangi şerit bu bulguyla eşleşiyor?', 'Which strip matches this finding?') +
+          '\n\n${rhythm.clue}',
+      options: const ['A', 'B'],
+      answer: pair.indexOf(rhythm),
+      pickIds: [for (final entry in pair) entry.id],
+      pickSeeds: const [2, 2],
+      explanationRhythmId: rhythm.id,
+      explain: rhythm.trap,
+    );
+  }
+
+  Question readingFinding(Rhythm rhythm, int step) {
+    List<String> features(Rhythm r) => [r.rate, r.regular, r.pWave, r.pr, r.qrs];
+    final correct = features(rhythm)[step];
+    final alternatives = {
+      for (final r in _others(rhythm, 15)) features(r)[step],
+    }..remove(correct);
+    final options = [correct, ...alternatives.take(2)]..shuffle(rnd);
+    final stepName = _readingSteps[step];
+    return Question(
+      kind: rhythm.identifiable ? QKind.strip : QKind.text,
+      tag: rhythm.id,
+      prompt: rhythm.identifiable
+          ? t('Bu örnekte hangi gözlem doğru? Ölçüt: {0}.',
+              'Which observation fits this example? Check: {0}.', [stepName])
+          : t('{0} hakkında hangi gözlem geçerli? Ölçüt: {1}.',
+              'Which finding applies to {0}? Check: {1}.', [rhythm.name, stepName]),
+      promptRhythmId: rhythm.identifiable ? null : rhythm.id,
+      options: options,
+      answer: options.indexOf(correct),
+      stripId: rhythm.identifiable ? rhythm.id : null,
+      seed: 2,
+      explain: correct,
+    );
+  }
+
+  /// Şok türü sorusu, saha sayfasında öğretilen seçenekleri karşılaştırır.
   Question shockKind(Rhythm r) {
-    const aSync = 'Asenkron şok: SYNC kapalı';
-    const sync = 'Senkronize kardiyoversiyon: SYNC açık';
-    const noShock = 'Şok verme: kaliteli CPR + adrenalin';
-    const watch = 'Şok verme, sadece izle';
+    final aSync = t('Asenkron şok: SYNC kapalı', 'Unsynchronized shock: SYNC off');
+    final sync = t('Senkronize kardiyoversiyon: SYNC açık', 'Synchronized cardioversion: SYNC on');
+    final noShock = t('Şok verme: kaliteli CPR + adrenalin', 'Give high-quality CPR and epinephrine without a shock');
+    final watch = t('Şok verme, sadece izle', 'Continue monitoring only');
+    final cprFirst = t('Önce 2 dk CPR yap', 'Start with two minutes of CPR');
     final kind = r.field!.shock;
     String prompt, correct, explain;
     List<String> others;
     // VT'de nabza göre cevap değişir; torsades ve polimorfik VT'de nabızsız da kararsız da asenkron.
-    final pulseless = kind == 'defib' || (kind == 'both' && rnd.nextBool());
+    final pulseless = kind == 'defib' || ((kind == 'both' || kind == 'poly') && rnd.nextBool());
     switch (kind) {
       case 'cardio':
-        prompt = 'Nabzı olan ama tansiyonu düşük ve bilinci bulanık hastada ${r.name}. Şoku nasıl verirsin?';
+        prompt = t('Nabzı olan ama tansiyonu düşük ve bilinci bulanık hastada {0}. Şoku nasıl verirsin?',
+            'A patient with {0} has a pulse, hypotension and altered consciousness. Which shock mode should you use?', [r.name]);
         correct = sync;
-        others = [aSync, watch, 'Önce 2 dk CPR yap'];
-        explain = 'Nabız var ama hasta kararsız: senkronize kardiyoversiyon. SYNC açık olmalı ve cihaz şoku R dalgasına denk getirir. SYNC kapalı şok T dalgasına denk gelip VF tetikleyebilir.';
+        others = [aSync, watch, cprFirst];
+        explain = t(
+            'Nabız var ama hasta kararsız: senkronize kardiyoversiyon. SYNC açık olmalı ve cihaz şoku R dalgasına denk getirir. SYNC kapalı şok T dalgasına denk gelip ventriküler fibrilasyon tetikleyebilir.',
+            'The tachycardia is causing instability and the patient has a pulse. Use synchronized cardioversion. Delivering the shock on the R wave helps avoid triggering ventricular fibrillation during the vulnerable part of the T wave.');
       case 'none':
-        prompt = 'Nabzı olmayan hastada monitörde ${r.name} var. Şok verilir mi?';
+        prompt = t('Nabzı olmayan hastada monitörde {0} var. Şok verilir mi?',
+            'The monitor shows {0} in a patient with no pulse. Should you shock this rhythm?', [r.name]);
         correct = noShock;
-        others = [aSync, sync, 'Adenozin 6 mg ver'];
-        explain = 'Bu ritimde şok yoktur: ne defibrilasyon ne kardiyoversiyon. Kaliteli CPR + adrenalin yapılır ve nedeni aranır.';
+        others = [aSync, sync, t('Adenozin 6 mg ver', 'Give 6 mg of adenosine')];
+        explain = t('Bu ritimde şok yoktur: ne defibrilasyon ne kardiyoversiyon. Kaliteli CPR + adrenalin yapılır ve nedeni aranır.',
+            'This cardiac arrest rhythm is nonshockable. Give high-quality CPR and epinephrine, and look for reversible causes.');
       default:
         if (pulseless) {
-          prompt = 'Nabzı olmayan hastada monitörde ${r.name} var. Şoku nasıl verirsin?';
+          prompt = t('Nabzı olmayan hastada monitörde {0} var. Şoku nasıl verirsin?',
+              'The monitor shows {0} in a patient with no pulse. Which shock mode should you use?', [r.name]);
           correct = aSync;
-          others = [sync, noShock, 'Önce adenozin, sonra şok'];
-          explain = 'Nabız yok: defibrilasyon. SYNC kapalı, cihaz hemen şok verir. Şoktan sonra hemen 2 dk CPR.';
+          others = [sync, noShock, t('Önce adenozin, sonra şok', 'Give adenosine before the shock')];
+          explain = t('Nabız yok: defibrilasyon. SYNC kapalı, cihaz hemen şok verir. Şoktan sonra hemen 2 dk CPR.',
+              'Turn SYNC off and defibrillate. Resume CPR immediately and reassess after the two-minute cycle.');
         } else if (r.id == 'vt') {
-          prompt = 'Nabzı olan ama tansiyonu düşük ve bilinci bulanık hastada VT var. Şoku nasıl verirsin?';
+          prompt = t('Nabzı olan ama tansiyonu düşük ve bilinci bulanık hastada monomorfik ventriküler taşikardi var. Şoku nasıl verirsin?',
+              'A patient with monomorphic ventricular tachycardia has a pulse, hypotension and altered consciousness. Which shock mode should you use?');
           correct = sync;
-          others = [aSync, watch, 'Önce 2 dk CPR yap'];
-          explain = 'Nabız var ama hasta kararsız: senkronize kardiyoversiyon, SYNC açık. Şekli sürekli değişen (polimorfik) VT olsaydı cihaz R dalgasına bağlanamazdı ve asenkron şok gerekirdi.';
+          others = [aSync, watch, cprFirst];
+          explain = t('Nabız var ama hasta kararsız: senkronize kardiyoversiyon, SYNC açık. Devam eden polimorfik ventriküler taşikardide değişken QRS şekli güvenilir senkronizasyonu engeller ve asenkron şok gerekir.',
+              'Use synchronized cardioversion for unstable monomorphic ventricular tachycardia with a pulse. Sustained polymorphic ventricular tachycardia requires an unsynchronized shock because the changing QRS shape prevents reliable synchronization.');
         } else {
-          prompt = 'Nabzı olan ama kararsız hastada ${r.name}. Şoku nasıl verirsin?';
+          prompt = t('Nabzı olan kararsız hastada {0} devam ediyor. Şoku nasıl verirsin?',
+              'The patient has a pulse and is unstable. The monitor still shows {0}. Which shock mode should you use?', [r.name]);
           correct = aSync;
-          others = [sync, watch, 'Sadece magnezyum ver'];
-          explain = 'Şekil sürekli değiştiği için cihaz R dalgasına bağlanamaz. Bu yüzden kararsız hastada nabız olsa bile asenkron şok verilir, senkron beklemek zaman kaybettirir.';
+          others = [sync, watch, t('Sadece magnezyum ver', 'Give magnesium alone')];
+          explain = t('Değişken QRS şekli güvenilir senkronizasyonu engeller. Ritim devam ediyorsa nabız olsa bile asenkron şoku geciktirme.',
+              'Changing QRS shapes prevent reliable synchronization. While the rhythm is sustained, give an immediate unsynchronized shock even when a pulse is present.');
         }
     }
     final opts = [correct, ...others]..shuffle(rnd);
-    return Question(kind: QKind.text, tag: r.id, prompt: prompt, options: opts, answer: opts.indexOf(correct), explain: explain);
+    return Question(kind: QKind.text, tag: r.id, prompt: prompt, promptRhythmId: r.id, options: opts, answer: opts.indexOf(correct), explain: explain);
   }
 
   /// Ritim başına rastgele kaydırma: ilk ifade hep doğru olan olmasın (kullanıcı "Doğru" diyerek kazanamasın).
@@ -378,15 +560,17 @@ class QuizBuilder {
       prompt: t('Doğru mu, yanlış mı?', 'True or false?') + '\n\n${f.$1}',
       options: [t('Doğru', 'True'), t('Yanlış', 'False')],
       answer: f.$2 ? 0 : 1,
+      explanationRhythmId: r.id,
       explain: '${f.$2 ? t('Doğru.', 'True.') : t('Yanlış.', 'False.')} ${r.name}: ${r.summary}',
     );
   }
 
-  /// Vaka (sahada ne yapılır) sorusu. Eski ders akışında yalnızca Pro'da sorulur; Türkçe yeni ders planı
+  /// Vaka (sahada ne yapılır) sorusu. Eski ders akışında yalnızca Pro'da sorulur; yapılandırılmış ders planı
   /// ([rhythmPlan]) herkese aynı dersi verdiği için [always] ile Pro'ya bakmadan sorar.
   Question? scenario(Rhythm r, {bool always = false}) {
-    final s = r.scenario;
-    if (s == null || (!always && !Progress.i.pro)) return null;
+    if (!always && !Progress.i.pro) return null;
+    final s = r.scenario ?? (always ? rhythmLessonCase(r.id) : null);
+    if (s == null) return null;
     final idx = List<int>.generate(s.options.length, (i) => i)..shuffle(rnd);
     return Question(
       kind: QKind.text,
@@ -421,14 +605,14 @@ class QuizBuilder {
   Question shock(Rhythm r) {
     final yes = kShockableIds.contains(r.id);
     final explain = switch (r.id) {
-      'vf' => t('VF şoklanabilir ritimdir: hemen asenkron şok, ardından 2 dk CPR.', 'VF is shockable: an immediate asynchronous shock, then 2 minutes of CPR.'),
-      'vt' => t('Nabızsız VT, VF gibi yönetilir: asenkron şok, ardından 2 dk CPR.', 'Pulseless VT is managed like VF: an asynchronous shock, then 2 minutes of CPR.'),
-      'torsades' => t('Nabızsız torsades şoklanır (asenkron), ardından 2 dk CPR.', 'Pulseless torsades is shocked (asynchronous), then 2 minutes of CPR.'),
-      'polyVT' => t('Nabızsız polimorfik VT, VF gibi yönetilir: asenkron şok, ardından 2 dk CPR.', 'Pulseless polymorphic VT is managed like VF: an asynchronous shock, then 2 minutes of CPR.'),
-      'agonal' => t('Ağonal ritim nabızsızsa PEA gibi yönetilir: şok yok, CPR + adrenalin.', 'A pulseless agonal rhythm is managed like PEA: no shock, CPR + epinephrine.'),
+      'vf' => t('Ventriküler fibrilasyon şoklanabilir ritimdir: hemen asenkron şok, ardından 2 dk CPR.', 'Ventricular fibrillation is shockable: an immediate asynchronous shock, then 2 minutes of CPR.'),
+      'vt' => t('Nabızsız ventriküler taşikardi, ventriküler fibrilasyon gibi yönetilir: asenkron şok, ardından 2 dk CPR.', 'Pulseless ventricular tachycardia is managed like ventricular fibrillation: an asynchronous shock, then 2 minutes of CPR.'),
+      'torsades' => t('Nabızsız Torsades de Pointes’ta asenkron şok uygulanır, ardından 2 dk CPR yapılır.', 'Pulseless Torsades de Pointes is shocked (asynchronous), then 2 minutes of CPR.'),
+      'polyVT' => t('Nabızsız polimorfik ventriküler taşikardi, ventriküler fibrilasyon gibi yönetilir: asenkron şok, ardından 2 dk CPR.', 'Pulseless polymorphic ventricular tachycardia is managed like ventricular fibrillation: an asynchronous shock, then 2 minutes of CPR.'),
+      'agonal' => t('Ağonal ritim nabızsızsa nabızsız elektriksel aktivite gibi yönetilir: şok yok, CPR + adrenalin.', 'A pulseless agonal rhythm is managed like pulseless electrical activity: no shock, CPR + epinephrine.'),
       'asystole' => t('Asistoli şoklanmaz: CPR + adrenalin. Kabloları, derivasyonu ve kazancı kontrol et.', 'Asystole is not shocked: CPR + epinephrine. Check the cables, lead and gain.'),
-      'pea' => t('Monitörde düzenli bir ritim var ama nabız yok: bu PEA’dır. Şok yok, CPR + adrenalin, H’ler ve T’ler.', 'There is an organized rhythm but no pulse: this is PEA. No shock, CPR + epinephrine, the H\'s and T\'s.'),
-      'idio' => t('Nabızsız yavaş, geniş bir ritim PEA olarak yönetilir: şok yok, CPR + adrenalin.', 'A slow, wide rhythm without a pulse is managed as PEA: no shock, CPR + epinephrine.'),
+      'pea' => t('Monitörde düzenli bir ritim var ama nabız yok: bu nabızsız elektriksel aktivite. Şok yok, CPR + adrenalin, H’ler ve T’ler.', 'There is an organized rhythm but no pulse: this is pulseless electrical activity. No shock, CPR + epinephrine, the H\'s and T\'s.'),
+      'idio' => t('Nabızsız yavaş, geniş bir ritim nabızsız elektriksel aktivite olarak yönetilir: şok yok, CPR + adrenalin.', 'A slow, wide rhythm without a pulse is managed as pulseless electrical activity: no shock, CPR + epinephrine.'),
       _ => '${r.name}: ${r.clinic}',
     };
     return Question(
@@ -543,7 +727,7 @@ List<Question> buildQuestions(Lesson l) {
   final learned = learnedRhythms();
   switch (l.kind) {
     case LessonKind.concept:
-      return conceptQuestions(l.id);
+      return conceptPlan(l)?.questions ?? conceptQuestions(l.id);
     case LessonKind.rhythm:
       final plan = rhythmPlan(l);
       if (plan != null) return plan.questions;
@@ -558,6 +742,9 @@ List<Question> buildQuestions(Lesson l) {
       final b = QuizBuilder(rs)..varyIds = _seenVariantIds();
       if (l.id == 'p_shock') return b.shockDrill(rs, l.count);
       return b.mix(rs, l.count);
+    case LessonKind.caseDrill:
+      // Vaka dersleri soru listesi kullanmaz; CaseScreen kendi adımlarını yürütür.
+      return const [];
     case LessonKind.review:
     case LessonKind.finalExam:
       var ids = l.rhythmIds.isEmpty ? kRhythms.map((r) => r.id).toList() : l.rhythmIds;
@@ -578,8 +765,11 @@ Set<String> _lateRhythmIds() => {
           if (l.kind == LessonKind.rhythm && l.addedLater) ...l.rhythmIds,
     };
 
-/// Şekil varyantları kullanıcıya gösterilmiş (öğretilmiş) ritimler. Yalnızca Türkçede varyant içeriği var.
-Set<String> _seenVariantIds() => Lang.i.code == 'tr' ? Progress.i.variantsSeen : const <String>{};
+/// Seçili dilde varyantı olan ve kullanıcıya gösterilmiş ritimler.
+Set<String> _seenVariantIds() => {
+  for (final rhythm in kRhythms)
+    if (rhythm.variants.isNotEmpty && Progress.i.variantsSeen.contains(rhythm.id)) rhythm.id,
+};
 
 /// Önceki sürümdeki bütün ritim derslerini bitirmiş mi? (Rozet ve göç kontrolü için; dile bakmaz.)
 bool legacyAtlasDone() {
@@ -591,7 +781,7 @@ bool legacyAtlasDone() {
   return true;
 }
 
-// ─────────────────────── Türkçe ritim dersi: öğretim sayfaları + sorular iç içe ───────────────────────
+// ─────────────────────── Ritim dersi: öğretim sayfaları + sorular iç içe ───────────────────────
 
 /// Bir ritim dersinin planı. Sayfalar [groups] boyutlu gruplara ayrılır; g. grup, [gates]\[g\]. sorudan
 /// hemen önce gösterilir. Böylece önce biraz öğretilir, 2 soru sorulur, yine öğretilir, yine sorulur.
@@ -603,31 +793,64 @@ class LessonPlan {
   final List<int> gates;
 }
 
-/// Yalnızca Türkçe ve yapılandırılmış içeriği olan ritimler için plan; diğer durumlarda null (eski akış).
+/// Yapılandırılmış içeriğe sahip ritimler için plan.
 LessonPlan? rhythmPlan(Lesson l) {
-  if (Lang.i.code != 'tr' || l.kind != LessonKind.rhythm || l.rhythmIds.isEmpty) return null;
+  if (l.kind != LessonKind.rhythm || l.rhythmIds.isEmpty) return null;
   final r = rhythmById(l.rhythmIds.first);
   if (r == null || r.field == null) return null;
   final learned = learnedRhythms();
   final pool = {...learned, r.id}.map(rhythmById).whereType<Rhythm>().toList();
   final b = QuizBuilder(pool);
   // Ücretsiz ve Pro kullanıcı aynı dersi alır: Pro sınırı ünite bazlıdır (sinüs ritimlerinden sonrası), ders içeriği değil.
-  final groups = rhythmTeachGroups(r, withField: true);
-  final pages = [for (final g in groups) ...g];
-
-  // 1. aşama (tanış + 5 adımda oku): yalnızca klasik görünüm, kolay sorular.
+  final content = rhythmTeachGroups(r, withField: true);
+  final opening = content[0], identification = content[1], field = content[2];
+  final pages = <TeachPage>[];
   final qs = <Question>[];
+  final groups = <int>[];
+  final gates = <int>[];
+  var measureOnBreak = true;
+  void teach(Iterable<TeachPage> authoredPages) {
+    // Keep a teaching section, its illustration and its explanations together.
+    final section = authoredPages.toList();
+    for (var start = 0; start < section.length; start += 2) {
+      final end = min(start + 2, section.length);
+      gates.add(qs.length);
+      groups.add(end - start);
+      pages.addAll(section.getRange(start, end));
+      if (end < section.length) {
+        qs.add(measureOnBreak
+            ? _countReferenceSquares(b.rnd, rhythmId: r.id)
+            : _traceReference(findP: false, rhythmId: r.id));
+        measureOnBreak = !measureOnBreak;
+      }
+    }
+  }
+
+  teach(opening.take(1));
+  qs.add(_traceReference(findP: true, rhythmId: r.id));
   qs.add(b.clue(r));
-  if (r.identifiable) qs.add(b.nameFromStrip(r));
-  final gateB = qs.length;
-
-  // 2. aşama (ayırt etme + farklı görünümler + tuzak): artık varyantlar öğretildi.
-  b.varyIds = {r.id};
+  teach(opening.skip(1).take(2));
+  qs.add(_orderReadingSteps(b.rnd, rhythmId: r.id));
+  for (var factor = 0; factor < _readingSteps.length; factor++) {
+    qs.add(b.readingFinding(r, factor));
+  }
+  teach(opening.skip(3));
+  qs.add(_traceReference(findP: false, rhythmId: r.id));
+  final comparison = identification.indexWhere((page) => page.visual == TeachVisual.compare);
+  teach(comparison < 0 ? identification : identification.take(comparison));
   qs.add(b.trueFalse(r, 0));
-  if (r.identifiable) qs.add(b.stripFromName(r));
-  final gateC = qs.length;
-
-  // 3. aşama (sahada ne yapılır): vaka sorusu, şok türü sorusu, kalan tekrarlar.
+  if (r.identifiable) {
+    b.varyIds = {r.id};
+    qs.add(b.nameFromStrip(r));
+  }
+  final other = r.comparison;
+  if (other != null) {
+    teach(identification.skip(comparison).take(1));
+    qs.add(b.compareFinding(r, other));
+    teach(identification.skip(comparison + 1));
+  }
+  qs.add(_countReferenceSquares(b.rnd, rhythmId: r.id));
+  teach(field);
   qs.add(b.scenario(r, always: true) ?? b.trueFalse(r, 1));
   if (r.field!.shock.isNotEmpty) qs.add(b.shockKind(r));
   if (r.identifiable) qs.add(b.nameFromStrip(r));
@@ -640,69 +863,109 @@ LessonPlan? rhythmPlan(Lesson l) {
     qs.add(b.stripFromName(r));
   }
 
-  final gates = <int>[0, gateB, if (groups.length > 2) gateC];
-  return LessonPlan(qs, pages, [for (final g in groups) g.length], gates);
+  return LessonPlan(qs, pages, groups, gates);
+}
+
+LessonPlan? conceptPlan(Lesson lesson) {
+  if (lesson.kind != LessonKind.concept) return null;
+  final rawPages = conceptPages(lesson.id);
+  final random = Random();
+  final questions = [
+    ...conceptQuestions(lesson.id),
+    switch (lesson.id) {
+      'c_dalga' => _traceReference(findP: true),
+      'c_kagit' => _countReferenceSquares(random),
+      _ => _orderReadingSteps(random),
+    },
+  ];
+  final pages = rawPages;
+  final groups = <int>[];
+  for (var start = 0; start < pages.length; start += 2) {
+    groups.add(min(2, pages.length - start));
+  }
+  while (questions.length < groups.length) {
+    questions.add(_countReferenceSquares(random));
+  }
+  return LessonPlan(questions, pages, groups, List.generate(groups.length, (index) => index));
 }
 
 /// Ritim için öğretim sayfaları, soru aralarında gösterilecek gruplar halinde.
 /// Grup 1: tanış ve 5 adımda oku. Grup 2: ayırt etme, farklı görünümler, tuzak. Grup 3: sahada ne yapılır (+ şok rehberi).
 List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
-  final deep = kDeep[r.id];
+  final deep = r.field == null ? null : rhythmDeepFor(r.id);
   final a = <TeachPage>[
-    TeachPage(r.name, [r.summary], visual: TeachVisual.strip, stripId: r.id, seeds: const [2], lead: r.clue, leadTitle: 'Tek cümlede'),
+    TeachPage(r.name, const [], titleRhythmId: r.id, visual: TeachVisual.strip, stripId: r.id, seeds: const [2], lead: rhythmLessonHook(r.id)),
+    TeachPage(t('Ritmi tanı', 'Meet the rhythm'), [r.summary]),
     TeachPage(
-      '5 adımda oku',
-      ['Hız: ${r.rate}', 'Düzen: ${r.regular}', 'P dalgası: ${r.pWave}', 'PR aralığı: ${r.pr}', 'QRS: ${r.qrs}'],
+      t('5 adımda oku', 'Read the rhythm in five steps'),
+      const [],
+      steps: [
+        t('Hız: {0}', 'Rate: {0}', [r.rate]),
+        t('Düzen: {0}', 'Regularity: {0}', [r.regular]),
+        t('P dalgası: {0}', 'P wave: {0}', [r.pWave]),
+        t('PR aralığı: {0}', 'PR interval: {0}', [r.pr]),
+        t('QRS: {0}', 'QRS: {0}', [r.qrs]),
+      ],
       visual: TeachVisual.strip,
       stripId: r.id,
       seeds: const [2],
     ),
     // Ritmin neden böyle göründüğü: ezberletmek yerine mekanizmayı anlat.
-    if (deep != null) TeachPage('Nasıl oluşur?', deep.how, lead: deep.remember, leadTitle: 'Aklında tut'),
+    if (deep != null) TeachPage(t('Nasıl oluşur?', 'How does it happen?'), deep.how,
+        lead: deep.remember, leadTitle: t('Aklında tut', 'Remember'), recall: true),
   ];
-  final bPages = <TeachPage>[TeachPage('Nasıl ayırt edersin?', r.tips)];
+  final bPages = <TeachPage>[TeachPage(t('Ayırt etme ipuçları', 'Recognition tips'), r.tips)];
   if (r.variants.length > 1) {
     bPages.add(TeachPage(
-      'Farklı görünümler',
+      t('Farklı görünümler', 'Rhythm variants'),
       [
-        'Aynı ritim her zaman aynı görünmez. Soruları çözerken bu şekillerin hepsiyle karşılaşabilirsin.',
-        for (final v in r.variants) '${v.name}: ${v.note}',
+        t('Aynı ritim her zaman aynı görünmez. Soruları çözerken bu şekillerin hepsiyle karşılaşabilirsin.',
+            'A rhythm can look different from one strip to the next. You can see these patterns in the questions.'),
       ],
       visual: TeachVisual.variants,
       stripId: r.id,
       seeds: [for (var k = 0; k < r.variants.length; k++) Synth.variantSeed(r.id, k)],
-      captions: [for (final v in r.variants) v.name],
+      variants: r.variants,
     ));
   }
   if (r.trap.isNotEmpty) {
     final sim = r.similar.map(rhythmById).whereType<Rhythm>().take(3).map((x) => x.name).toList();
-    bPages.add(TeachPage('Karıştırma!', [r.trap, if (sim.isNotEmpty) 'Sık karıştığı ritimler: ${sim.join(', ')}.']));
+    bPages.add(TeachPage(t('Karıştırma!', 'Avoid this mix-up'), [
+      r.trap,
+      if (sim.isNotEmpty) t('Kolay karışan ritimler: {0}.', 'Rhythms that look similar: {0}.', [sim.join(', ')]),
+    ]));
+  }
+  if (r.comparison != null) {
+    bPages.add(TeachPage(t('Şeritleri karşılaştır', 'Compare the strips'), const [], visual: TeachVisual.compare, stripId: r.id));
   }
   if (deep != null) {
     bPages.add(TeachPage(deep.causesTitle, deep.causes));
-    bPages.add(TeachPage('Hastada ne görürsün?', deep.patient));
+    bPages.add(TeachPage(t('Hastada ne görürsün?', 'What might you see in the patient?'), deep.patient));
   }
   final groups = [a, bPages];
   final f = r.field;
   if (withField && f != null) {
+    final guide = shockGuideFor(f.shock);
     groups.add([
       TeachPage(
-        'Sahada ne yapılır?',
+        t('Sahada ne yapılır?', 'What do you do in the field?'),
         [
-          for (var i = 0; i < f.steps.length; i++) '${i + 1}. ${f.steps[i]}',
-          for (final x in f.avoid) 'Dikkat: $x',
-          'Dayanak: ${shortLine(managementKeysFor(r.id))}.',
+          for (final x in f.avoid) t('Dikkat: {0}', 'Watch for this: {0}', [x]),
+        ],
+        steps: f.steps,
+        footnotes: [
+          t('Dayanak: {0}.', 'Sources: {0}.', [shortLine(managementKeysFor(r.id))]),
           kClinicNote,
         ],
         lead: f.key,
-        leadTitle: 'Kilit bilgi',
+        leadTitle: t('Kilit bilgi', 'Key point'),
       ),
-      if (kShockGuides[f.shock] != null)
+      if (guide != null)
         TeachPage(
-          f.shock == 'none' ? 'Bu ritimde şok var mı?' : 'Şok mu, kardiyoversiyon mu?',
-          kShockGuides[f.shock]!.points,
-          lead: kShockGuides[f.shock]!.rule,
-          leadTitle: 'Kural',
+          shockGuideTitle(f.shock),
+          guide.points,
+          lead: guide.rule,
+          leadTitle: t('Kural', 'Rule'),
         ),
     ]);
   }
@@ -719,94 +982,118 @@ class TeachPage {
     this.points, {
     this.visual = TeachVisual.none,
     this.rows = const [],
+    this.steps = const [],
+    this.footnotes = const [],
     this.stripId = '',
     this.seeds = const [],
-    this.captions = const [],
+    this.variants = const [],
     this.lead = '',
     this.leadTitle = '',
+    this.titleRhythmId,
+    this.recall = false,
   });
   final String title;
+  final String? titleRhythmId;
   final List<String> points;
+  final List<String> steps;
+  final List<String> footnotes;
   final TeachVisual visual;
 
-  /// [TeachVisual.strip] ve [TeachVisual.variants] için: çizilecek ritim, tohumlar ve her şeridin başlığı.
+  /// [TeachVisual.strip] ve [TeachVisual.variants] için: ritim, tohumlar ve örnek açıklamaları.
   final String stripId;
   final List<int> seeds;
-  final List<String> captions;
+  final List<RhythmVariant> variants;
 
   /// Sayfanın en üstünde vurgulanan kilit bilgi ([leadTitle] başlığıyla).
   final String lead, leadTitle;
+  final bool recall;
 
   /// "sol|sağ" biçiminde tablo satırları.
   final List<String> rows;
 }
 
-/// Temel dersler. Türkçede her dersin sonuna, öğrenileni şeritte uygulatan ek sayfalar eklenir
-/// (diğer dillerde çeviri hazır olana kadar eski sayfalar gösterilir).
-List<TeachPage> conceptPages(String id) => [..._conceptBase(id), if (Lang.i.code == 'tr') ..._conceptExtra(id)];
+/// Additional practice is available in the two source languages.
+List<TeachPage> conceptPages(String id) => [
+  ..._conceptBase(id),
+  if (kRhythms.any((r) => r.field != null)) ..._conceptExtra(id),
+];
 
 List<TeachPage> _conceptExtra(String id) {
   switch (id) {
     case 'c_dalga':
-      return const [
+      return [
         TeachPage(
-          'Şeritte bir atımı bul',
+          t('Şeritte bir atımı bul', 'Find one beat on the strip'),
           [
-            'Önce şeritteki en yüksek, sivri çizgiyi bul: bu R dalgasıdır, yani QRS’in tepesi.',
-            'Ondan hemen önce gelen küçük, yuvarlak tümsek P dalgasıdır.',
-            'R’dan sonra gelen daha geniş, yuvarlak tümsek T dalgasıdır.',
-            'Bir atımı bu üç işaretle (P, R, T) tanıyabiliyorsan ritim okumanın yarısı bitti.',
+            t('Önce şeritteki en yüksek, sivri çizgiyi bul: bu R dalgasıdır, yani QRS’in tepesi.',
+                'In this example the tallest sharp peak is the R wave, part of the QRS complex.'),
+            t('Ondan hemen önce gelen küçük, yuvarlak tümsek P dalgasıdır.',
+                'The small, rounded bump before it is the P wave.'),
+            t('R’dan sonra gelen daha geniş, yuvarlak tümsek T dalgasıdır.',
+                'The broader rounded bump after it is the T wave.'),
+            t('Bir atımı bu üç işaretle (P, R, T) tanıyabiliyorsan ritim okumanın yarısı bitti.',
+                'Use P, R and T to pick out the same landmarks on the next beat.'),
           ],
           visual: TeachVisual.strip,
           stripId: 'nsr',
           seeds: [2],
         ),
         TeachPage(
-          'EKG elektriği gösterir',
+          t('EKG elektriği gösterir', 'An ECG shows electrical activity'),
           [
-            'EKG, kalbin elektriksel aktivitesini çizer; kasılmayı değil.',
-            'Elektrik olması kalbin kan pompaladığı anlamına gelmez. Şeritte düzenli bir ritim görüp nabız bulamıyorsan bu nabızsız elektriksel aktivitedir.',
-            'Bu yüzden monitöre bakmadan önce ve baktıktan sonra hastaya ve nabza bak.',
+            t('EKG, kalbin elektriksel aktivitesini çizer; kasılmayı değil.',
+              'The ECG records electrical activity. Check mechanical contraction separately.'),
+            t('Elektrik olması kalbin kan pompaladığı anlamına gelmez. Şeritte düzenli bir ritim görüp nabız bulamıyorsan bu nabızsız elektriksel aktivitedir.',
+              'Organized electrical activity can be present without a palpable pulse. This is called pulseless electrical activity.'),
+            t('Bu yüzden monitöre bakmadan önce ve baktıktan sonra hastaya ve nabza bak.',
+              'Assess the patient and their pulse before and after interpreting the monitor.'),
           ],
         ),
       ];
     case 'c_kagit':
-      return const [
+      return [
         TeachPage(
-          'Şeritte ölç',
+          t('Şeritte ölç', 'Measure on the strip'),
           [
-            'Bir aralığı ölçerken dalganın başladığı yerden bittiği yere kadar küçük kareleri say.',
-            'Her küçük kare 0,04 sn: 3 kare 0,12 sn, 5 kare 0,20 sn eder.',
-            'Örnek: PR 4 küçük kare ise 4 × 0,04 = 0,16 sn. Bu normaldir (0,12-0,20 sn).',
-            'Örnek: QRS 4 küçük kare ise 0,16 sn. Bu geniş bir QRS’tir (0,12 sn ve üstü).',
-            'Kağıt standart olarak 25 mm/sn akar. Bazı cihazlar 50 mm/sn kullanır; o zaman her küçük kare 0,02 sn eder. Hesaplamadan önce kâğıt hızını kontrol et.',
+            t('Bir aralığı ölçerken dalganın başladığı yerden bittiği yere kadar küçük kareleri say.',
+                'Count the small squares between the start and end points of the interval.'),
+            t('Her küçük kare 0,04 sn: 3 kare 0,12 sn, 5 kare 0,20 sn eder.',
+                'At 25 mm/s each small square is 0.04 s. Three squares are 0.12 s and five are 0.20 s.'),
+            t('Örnek: PR 4 küçük kare ise 4 × 0,04 = 0,16 sn. Bu normaldir (0,12-0,20 sn).',
+                'Four small squares give a PR interval of 4 × 0.04 = 0.16 s, within the usual 0.12–0.20 s range.'),
+            t('Örnek: QRS 4 küçük kare ise 0,16 sn. Bu geniş bir QRS’tir (0,12 sn ve üstü).',
+                'Four small squares give a QRS duration of 0.16 s, which is wide (0.12 s or more).'),
+            t('Kâğıt standart olarak 25 mm/sn akar. Bazı cihazlar 50 mm/sn kullanır; o zaman her küçük kare 0,02 sn eder. Hesaplamadan önce kâğıt hızını kontrol et.',
+                'Check the paper speed before calculating. At 50 mm/s each small square is 0.02 s.'),
           ],
           visual: TeachVisual.paper,
         ),
       ];
     case 'c_okuma':
-      return const [
+      return [
         TeachPage(
-          'Örnek: baştan sona oku',
+          t('Örnek: baştan sona oku', 'Worked example: read the whole strip'),
           [
-            '1. Hız: iki R dalgası arası yaklaşık 4 büyük kare, 300-150-100-75: hız 75/dk, normal.',
-            '2. Düzen: R-R aralıkları eşit, ritim düzenli.',
-            '3. P dalgası: her QRS’den önce geliyor ve hep aynı şekilde.',
-            '4. PR aralığı: 3-5 küçük kare arasında, yani 0,12-0,20 sn: normal.',
-            '5. QRS: ince ve sivri, dar.',
-            'Sonuç: normal sinüs ritmi. Beş sorunun cevabı ritmin adını verdi.',
+            t('1. Hız: iki R dalgası arası yaklaşık 4 büyük kare, 300-150-100-75: hız 75/dk, normal.',
+                '1. Rate. There are about four large squares between R waves. Read 300, 150, 100, 75. The rate is about 75 bpm.'),
+            t('2. Düzen: R-R aralıkları eşit, ritim düzenli.', '2. Regularity. The R-R intervals are equal, so the rhythm is regular.'),
+            t('3. P dalgası: her QRS’den önce geliyor ve hep aynı şekilde.', '3. P wave. A P wave of the same shape precedes each QRS.'),
+            t('4. PR aralığı: 3-5 küçük kare arasında, yani 0,12-0,20 sn: normal.', '4. PR interval. It spans three to five small squares, or 0.12–0.20 s.'),
+            t('5. QRS: ince ve sivri, dar.', '5. QRS width. The complexes are sharp and narrow.'),
+            t('Sonuç: normal sinüs ritmi. Beş sorunun cevabı ritmin adını verdi.', 'Together, the five observations point to normal sinus rhythm.'),
           ],
           visual: TeachVisual.strip,
           stripId: 'nsr',
           seeds: [5],
         ),
         TeachPage(
-          'Sık yapılan hatalar',
+          t('Sık yapılan hatalar', 'Common mistakes'),
           [
-            'Yalnızca hıza bakıp ritme karar verme: hız tek başına ritmin adını koydurmaz.',
-            'Sırayı atlama. P dalgasını aramadan QRS’in dar olması ritmi açıklamaz.',
-            'Şeridin bir kısmına bakıp bırakma: bazı ritimlerde düzensizlik şeridin sadece bir yerinde ortaya çıkar.',
-            'Şerit hastayı değil elektriği anlatır: önce hasta, sonra monitör.',
+            t('Yalnızca hıza bakıp ritme karar verme: hız tek başına ritmin adını koydurmaz.', 'Use rate alongside the other findings when naming the rhythm.'),
+            t('Sırayı atlama. P dalgasını aramadan QRS’in dar olması ritmi açıklamaz.', 'Work through the steps. Check the P waves even when the QRS is narrow.'),
+            t('Şeridin bir kısmına bakıp bırakma: bazı ritimlerde düzensizlik şeridin sadece bir yerinde ortaya çıkar.',
+                'Review the whole strip. Some rhythms show an irregularity only in part of the recording.'),
+            t('Şerit hastayı değil elektriği anlatır: önce hasta, sonra monitör.', 'Start with the patient. Then interpret the electrical activity on the monitor.'),
           ],
         ),
       ];
@@ -842,27 +1129,27 @@ List<TeachPage> _conceptBase(String id) {
         TeachPage(
           t('Kalbin elektrik yolu', 'The heart’s wiring'),
           [
-            t('Uyarı SA nodda doğar ve atriyumlara yayılır: P dalgası.', 'The impulse is born in the SA node and spreads through the atria: the P wave.'),
-            t('AV nodda kısa bir süre bekler: P dalgası ile QRS arasındaki kısa düz çizgi bu beklemedir.', 'It pauses briefly in the AV node: the short flat line between the P wave and the QRS is this pause.'),
+            t('Uyarı sinüs düğümünde doğar ve atriyumlara yayılır: P dalgası.', 'The impulse is born in the SA node and spreads through the atria: the P wave.'),
+            t('AV düğümünde kısa bir süre bekler: P dalgası ile QRS arasındaki kısa düz çizgi bu beklemedir.', 'It pauses briefly in the AV node: the short flat line between the P wave and the QRS is this pause.'),
             t('His demeti, dal ve Purkinje lifleriyle ventriküllere iner: QRS kompleksi.', 'It travels down the bundle of His, the bundle branches and the Purkinje fibers to the ventricles: the QRS complex.'),
             t('Üstteki merkez susarsa alttaki devreye girer (kaçış ritmi). Aşağı indikçe hız düşer:', 'If the upper pacemaker goes silent, a lower one takes over (an escape rhythm). The lower it is, the slower it fires:'),
           ],
           rows: [
-            t('SA nod (normal pacemaker)|60-100/dk', 'SA node (normal pacemaker)|60-100 bpm'),
-            t('AV nod / kavşak (junctional)|40-60/dk', 'AV node / junction|40-60 bpm'),
+            t('Sinüs düğümü (normal pacemaker)|60-100/dk', 'SA node (normal pacemaker)|60-100 bpm'),
+            t('AV düğümü / kavşak (junctional)|40-60/dk', 'AV node / junction|40-60 bpm'),
             t('Ventriküller|20-40/dk', 'Ventricles|20-40 bpm'),
           ],
         ),
       ];
-    // 2. ders: kağıt. Dalgalar artık biliniyor, aralıklar kare cinsinden anlatılabilir.
+    // 2. ders: kâğıt. Dalgalar artık biliniyor, aralıklar kare cinsinden anlatılabilir.
     case 'c_kagit':
       return [
         TeachPage(
-          t('EKG kağıdı bir harita', 'The ECG paper is a map'),
+          t('EKG kâğıdı bir harita', 'The ECG paper is a map'),
           [
-            t('Soldan sağa zaman akar, aşağıdan yukarı elektrik gücü (voltaj) çıkar. Kalbin çizdiği yol bu haritada ilerler.', 'Time runs from left to right, electrical strength (voltage) goes up and down. The heart draws its path across this map.'),
-            t('Küçük kareler 5\'erli gruplanır. Kalın çizgili kareye büyük kare denir: 5 küçük = 1 büyük.', 'Small squares come in groups of 5. A square with thick edges is a large square: 5 small = 1 large.'),
-            t('Kağıt standart olarak 25 mm/sn hızla akar. Bunu ezberlemene gerek yok, karelerin süresi bir sonraki sayfada hazır.', 'The paper normally runs at 25 mm/s. No need to memorize it, the time of each square is ready on the next page.'),
+            t('Yatay eksen zamanı, dikey eksen voltajı gösterir.', 'Time runs from left to right, electrical strength (voltage) goes up and down. The heart draws its path across this map.'),
+            t('Beş küçük kare, bir büyük kareye eşittir.', 'Small squares come in groups of 5. A square with thick edges is a large square: 5 small = 1 large.'),
+            t('Standart kâğıt hızı 25 mm/sn. Karelerin süresine sıradaki bölümde bak.', 'The paper normally runs at 25 mm/s. No need to memorize it, the time of each square is ready on the next page.'),
           ],
           visual: TeachVisual.paper,
         ),
@@ -1003,20 +1290,20 @@ List<Question> conceptQuestions(String id) {
         _tq(t('QRS içindeki ilk pozitif (yukarı) sapma hangisidir?', 'Which is the first positive (upward) deflection in the QRS?'), t('R dalgası', 'R wave'),
             [t('Q dalgası', 'Q wave'), t('S dalgası', 'S wave'), t('P dalgası', 'P wave')],
             t('Q: ilk negatif sapma. R: ilk pozitif sapma. S: R’dan sonraki negatif sapma.', 'Q: first negative deflection. R: first positive deflection. S: negative deflection after the R.')),
-        _tq(t('Kalbin normal pacemaker’ı hangisidir?', 'What is the heart’s normal pacemaker?'), t('SA nod', 'SA node'),
-            [t('AV nod', 'AV node'), t('Purkinje lifleri', 'Purkinje fibers'), t('His demeti', 'Bundle of His')],
-            t('Uyarı normalde SA nodda doğar ve 60-100/dk hızında ateşler.', 'The impulse is normally born in the SA node, which fires at 60-100 bpm.')),
-        _tq(t('Uyarı kalpte hangi yolu izler?', 'Which path does the impulse take through the heart?'), t('SA nod → AV nod → His → Purkinje', 'SA node → AV node → His → Purkinje'),
-            [t('AV nod → SA nod → Purkinje → His', 'AV node → SA node → Purkinje → His'), t('Purkinje → His → AV nod → SA nod', 'Purkinje → His → AV node → SA node')],
-            t('Uyarı SA nodda doğar, AV nodda kısa bir süre bekler, sonra His demeti ve Purkinje lifleriyle ventriküllere iner.',
+        _tq(t('Kalbin normal pacemaker’ı hangisidir?', 'What is the heart’s normal pacemaker?'), t('Sinüs düğümü', 'SA node'),
+            [t('AV düğümü', 'AV node'), t('Purkinje lifleri', 'Purkinje fibers'), t('His demeti', 'Bundle of His')],
+            t('Uyarı normalde sinüs düğümünde doğar ve 60-100/dk hızında ateşler.', 'The impulse is normally born in the SA node, which fires at 60-100 bpm.')),
+        _tq(t('Uyarı kalpte hangi yolu izler?', 'Which path does the impulse take through the heart?'), t('Sinüs düğümü → AV düğümü → His → Purkinje', 'SA node → AV node → His → Purkinje'),
+            [t('AV düğümü → sinüs düğümü → Purkinje → His', 'AV node → SA node → Purkinje → His'), t('Purkinje → His → AV düğümü → sinüs düğümü', 'Purkinje → His → AV node → SA node')],
+            t('Uyarı sinüs düğümünde doğar, AV düğümünde kısa bir süre bekler, sonra His demeti ve Purkinje lifleriyle ventriküllere iner.',
                 'The impulse is born in the SA node, pauses briefly in the AV node, then travels down the bundle of His and the Purkinje fibers to the ventricles.')),
-        _tq(t('SA nod susarsa AV nod / kavşak kaçış ritmi yaklaşık hangi hızda çalışır?', 'If the SA node goes silent, at about what rate does an AV node / junctional escape rhythm fire?'), t('40-60/dk', '40-60 bpm'),
+        _tq(t('Sinüs düğümü susarsa AV düğümü / kavşak kaçış ritmi yaklaşık hangi hızda çalışır?', 'If the SA node goes silent, at about what rate does an AV node / junctional escape rhythm fire?'), t('40-60/dk', '40-60 bpm'),
             [t('60-100/dk', '60-100 bpm'), t('20-40/dk', '20-40 bpm'), t('150-250/dk', '150-250 bpm')],
-            t('Aşağı indikçe hız düşer: SA nod 60-100, kavşak 40-60, ventriküller 20-40.', 'The lower the pacemaker, the slower: SA node 60-100, junction 40-60, ventricles 20-40.')),
+            t('Aşağı indikçe hız düşer: sinüs düğümü 60-100, kavşak 40-60, ventriküller 20-40.', 'The lower the pacemaker, the slower: SA node 60-100, junction 40-60, ventricles 20-40.')),
       ];
     case 'c_kagit':
       return [
-        _tq(t('EKG kağıdında yatay eksende 1 küçük kare kaç saniyedir?', 'On the ECG paper, how many seconds is 1 small square on the horizontal axis?'), t('0,04 sn', '0.04 s'),
+        _tq(t('EKG kâğıdında yatay eksende 1 küçük kare kaç saniyedir?', 'On the ECG paper, how many seconds is 1 small square on the horizontal axis?'), t('0,04 sn', '0.04 s'),
             [t('0,20 sn', '0.20 s'), t('0,10 sn', '0.10 s'), t('1 sn', '1 s')], t('Standart hızda 1 küçük kare 0,04 saniyedir.', 'At the standard speed, 1 small square is 0.04 seconds.')),
         _tq(t('1 büyük kare (5 küçük kare) kaç saniyedir?', 'How many seconds is 1 large square (5 small squares)?'), t('0,20 sn', '0.20 s'),
             [t('0,04 sn', '0.04 s'), t('0,40 sn', '0.40 s'), t('1 sn', '1 s')], t('5 × 0,04 = 0,20 sn. 5 büyük kare tam 1 saniye eder.', '5 × 0.04 = 0.20 s. 5 large squares make exactly 1 second.')),
@@ -1036,7 +1323,7 @@ List<Question> conceptQuestions(String id) {
       ];
     case 'c_okuma':
       return [
-        _tq(t('5 adımlı ritim okumada doğru sıra hangisidir?', 'What is the correct order in 5-step rhythm reading?'), t('Hız, düzen, P, PR, QRS', 'Rate, regularity, P, PR, QRS'),
+        _tq(t('5 adımlı ritim okumada doğru sıra hangisidir?', 'What is the correct order in 5-step rhythm reading?'), t('Hız, düzen, P dalgası, PR aralığı ve QRS', 'Rate, regularity, P, PR, QRS'),
             [t('QRS, PR, P, düzen, hız', 'QRS, PR, P, regularity, rate'), t('P, QRS, hız, düzen, PR', 'P, QRS, rate, regularity, PR'), t('Düzen, PR, QRS, hız, P', 'Regularity, PR, QRS, rate, P')],
             t('Sıra: hız, düzen, P dalgası, PR aralığı, QRS genişliği.', 'The order: rate, regularity, P wave, PR interval, QRS width.')),
         _pick(t('Hangi şerit taşikardiyi (hızlı kalbi) gösteriyor?', 'Which strip shows tachycardia (a fast heart)?'), 'sinTachy', ['nsr', 'sinBrady'],
@@ -1058,7 +1345,7 @@ List<Question> conceptQuestions(String id) {
             [t('Tansiyon 75/40', 'Blood pressure 75/40'), t('Bilinç bulanıklığı', 'Altered consciousness'), t('İskemik göğüs ağrısı', 'Ischemic chest pain')],
             t('Kararsızlık: hipotansiyon, bilinç bulanıklığı, şok bulguları, iskemik göğüs ağrısı, akut kalp yetmezliği.', 'Instability: hypotension, altered consciousness, signs of shock, ischemic chest pain, acute heart failure.')),
         _tq(t('Monitörde bir ritim gördün. İlk yapacağın nedir?', 'You see a rhythm on the monitor. What do you do first?'), t('Hastaya bak: bilinç, solunum, nabız', 'Look at the patient: consciousness, breathing, pulse'),
-            [t('Ritmin adını koymak', 'Name the rhythm'), t('PR aralığını ölçmek', 'Measure the PR interval'), t('Kağıt hızını kontrol etmek', 'Check the paper speed')],
+            [t('Ritmin adını koymak', 'Name the rhythm'), t('PR aralığını ölçmek', 'Measure the PR interval'), t('Kâğıt hızını kontrol etmek', 'Check the paper speed')],
             t('Önce hasta, sonra monitör. Nabız yoksa kalp durmasıdır.', 'Patient first, then the monitor. No pulse means cardiac arrest.')),
       ];
   }

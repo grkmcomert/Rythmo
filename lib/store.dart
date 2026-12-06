@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
+import 'ads.dart';
 import 'config.dart';
 import 'l10n.dart';
 import 'state.dart';
@@ -64,6 +65,11 @@ class Store extends ChangeNotifier {
   /// Abonelik durumunu ve teklifleri yeniler (açılışta ve uygulama öne geldiğinde).
   Future<void> refresh() async {
     if (!await _configured()) return;
+    if (offering == null) {
+      // Paywall'daki "Tekrar dene" basınca bekleme göstergesi görünsün.
+      loading = true;
+      notifyListeners();
+    }
     try {
       _apply(await Purchases.getCustomerInfo());
     } catch (_) {}
@@ -79,15 +85,17 @@ class Store extends ChangeNotifier {
   void _apply(CustomerInfo info) {
     final active = info.entitlements.all[Cfg.entitlement]?.isActive == true;
     Progress.i.setPro(active);
+    // Açılışta önbellekteki Pro yüzünden reklamlar başlatılmamış olabilir; abonelik bittiyse şimdi başlat.
+    if (!Progress.i.pro) Ads.i.init();
   }
 
   String _errorText(PurchasesErrorCode code) => switch (code) {
         PurchasesErrorCode.networkError || PurchasesErrorCode.offlineConnectionError =>
-          t('İnternet bağlantısı yok. Bağlanıp tekrar dene.', 'No internet connection. Connect and try again.'),
+          t('İnternet bağlantını kontrol et ve tekrar dene.', 'No internet connection. Connect and try again.'),
         PurchasesErrorCode.purchaseNotAllowedError =>
           t('Bu cihazda satın alma izni kapalı (Ekran Süresi > İçerik Kısıtlamaları).', 'Purchases are not allowed on this device (Screen Time > Content Restrictions).'),
         PurchasesErrorCode.paymentPendingError =>
-          t('Ödeme onay bekliyor. Onaylanınca Pro otomatik açılır.', 'The payment is pending. Pro unlocks automatically once it is approved.'),
+          t('Ödeme onay bekliyor. Onay gelir gelmez Pro açılır.', 'The payment is pending. Pro unlocks automatically once it is approved.'),
         PurchasesErrorCode.productAlreadyPurchasedError =>
           t('Bu ürün zaten satın alınmış. "Satın alımları geri yükle"ye dokun.', 'You already own this. Tap "Restore purchases".'),
         PurchasesErrorCode.storeProblemError =>
@@ -123,7 +131,7 @@ class Store extends ChangeNotifier {
     notifyListeners();
     try {
       _apply(await Purchases.restorePurchases());
-      if (!isPro) message = t('Bu Apple hesabında geri yüklenecek bir Pro üyelik bulunamadı.', 'No Pro membership was found to restore on this Apple ID.');
+      if (!isPro) message = t('Bu Apple hesabında geri yükleyebileceğin bir Pro üyeliği bulamadık.', 'No Pro membership was found to restore on this Apple ID.');
     } on PlatformException catch (e) {
       message = _errorText(PurchasesErrorHelper.getErrorCode(e));
     } catch (_) {

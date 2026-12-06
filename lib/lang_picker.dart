@@ -28,14 +28,18 @@ class LangButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () async {
+    return TextButton(
+      onPressed: () async {
         if (await pickLanguage(context) != null) onChanged();
       },
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: compact ? 10 : 12, vertical: 8),
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14), border: Border.all(color: C.line, width: 2)),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
+      style: TextButton.styleFrom(
+        backgroundColor: Colors.white,
+        foregroundColor: C.ink,
+        minimumSize: const Size(48, 48),
+        padding: EdgeInsets.symmetric(horizontal: compact ? Space.sm : Space.md),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Corners.control), side: const BorderSide(color: C.line)),
+      ),
+      child: Row(mainAxisSize: MainAxisSize.min, children: [
           const Icon(Icons.language_rounded, color: C.heart, size: 20),
           const SizedBox(width: 6),
           ConstrainedBox(
@@ -43,8 +47,7 @@ class LangButton extends StatelessWidget {
             child: Text(Lang.i.current.native, style: ts(14, 900, C.ink), maxLines: 1, overflow: TextOverflow.ellipsis),
           ),
           const Icon(Icons.expand_more_rounded, color: C.inkSoft, size: 20),
-        ]),
-      ),
+      ]),
     );
   }
 }
@@ -65,12 +68,12 @@ class _LangSheetState extends State<_LangSheet> {
     final list = kLangs.where((l) => q.isEmpty || l.native.toLowerCase().contains(q) || l.code.toLowerCase().contains(q)).toList();
     return Container(
       height: MediaQuery.of(context).size.height * .82,
-      decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(Corners.pill))),
       child: Column(children: [
         const SizedBox(height: 12),
         Container(width: 44, height: 5, decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(3))),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
+          padding: const EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, Space.sm),
           child: Row(children: [
             const Icon(Icons.language_rounded, color: C.heart, size: 26),
             const SizedBox(width: 8),
@@ -78,18 +81,18 @@ class _LangSheetState extends State<_LangSheet> {
           ]),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+          padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.sm),
           child: TextField(
             onChanged: (v) => setState(() => _q = v),
             decoration: InputDecoration(
               prefixIcon: const Icon(Icons.search_rounded, color: C.inkSoft),
-              hintText: t('Ara', 'Search'),
+              labelText: t('Ara', 'Search'),
               filled: true,
               fillColor: C.bg,
               contentPadding: const EdgeInsets.symmetric(vertical: 10),
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: C.line, width: 2)),
               enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: C.line, width: 2)),
-              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: C.heart, width: 2)),
+              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(Corners.control), borderSide: const BorderSide(color: C.heartDark, width: 2)),
             ),
           ),
         ),

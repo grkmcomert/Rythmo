@@ -1,24 +1,25 @@
-Impara a leggere l’ECG giocando pochi minuti al giorno. Inizia con una breve lezione, poi esercitati con tracciati ECG animati e domande. Ricevi subito un riscontro, guadagna XP e passa alla lezione successiva con Pulsi.
+Guarda il tracciato scorrere sul monitor, scegli il ritmo e scopri quale dettaglio ti porta alla risposta. Rhythmo riunisce lezioni brevi di ECG, quiz con spiegazioni, un atlante di 34 ritmi e simulazioni in cui sei tu a decidere come proseguire.
 
-PARTI DALLE BASI DELL’ECG
+IMPARA A LEGGERE UNA STRISCIA IN CINQUE PASSAGGI
+• Parti dalla griglia e dalla conduzione elettrica del cuore. Calcola la frequenza e trova onda P, complesso QRS e onda T direttamente sul tracciato.
+• Fai sempre le stesse cinque verifiche. Osserva frequenza, regolarità, onde P, intervallo PR e durata del QRS. Metti in ordine i passaggi e prova a misurare e riconoscere i ritmi nei quiz.
+• Leggi la spiegazione dopo ogni risposta e torna sulle domande che ti hanno messo in difficoltà.
 
-- Impara a leggere la griglia dell’ECG, calcolare la frequenza cardiaca e riconoscere onda P, complesso QRS e onda T.
-- Analizza i tracciati in cinque passaggi: frequenza cardiaca, regolarità del ritmo, onda P, intervallo PR e durata del QRS.
-- Inizia dal ritmo sinusale normale e impara a distinguere fibrillazione atriale, TSV, tachicardia ventricolare e blocchi AV.
+UN ATLANTE DI 34 RITMI CARDIACI
+Riproduci tracciati simulati a 25 mm/s e affianca quelli che è facile confondere. Esplora ritmi sinusali, atriali, giunzionali e ventricolari, arresto cardiaco, blocchi atrioventricolari e ritmi da pacemaker. Confronta, per esempio, fibrillazione e flutter atriale e osserva le varianti di alcuni ritmi. Nelle schede trovi criteri, meccanismi, cause possibili, segni nel paziente, note sulla gestione e riferimenti.
 
-UNA LEZIONE AL GIORNO, UN OBIETTIVO PER LEZIONE
+SETTE CASI CLINICI INTERATTIVI
+Segui il paziente simulato mentre cambiano la situazione e il tracciato del monitor. Scegli il passo successivo nei casi di arresto con ritmi defibrillabili e non defibrillabili, tachicardie a QRS stretto e largo, fibrillazione atriale rapida, torsione di punta e bradicardia con blocco. Ogni decisione è accompagnata da una spiegazione.
 
-- Rispondi bene più volte di fila per creare combo, ottenere più XP e salire di livello.
-- Mantieni la serie giornaliera, completa le missioni e apri il forziere delle ricompense.
-- Nella modalità 60 secondi, riconosci i ritmi studiati prima che scada il tempo. Batti il tuo record e sali da Bronzo a Diamante nelle leghe settimanali.
+SCEGLI COME ALLENARTI
+• Alterna domande miste a sessioni su ritmi rapidi, lenti e irregolari, blocchi, QRS largo e ritmi defibrillabili.
+• Prova il ritmo del giorno con un solo tracciato. Ripassa gli errori a intervalli e consulta la scheda tascabile per ritrovare i criteri principali.
+• Nella modalità esame rispondi a 20 domande in 12 minuti senza suggerimenti, poi controlla il punteggio.
 
-COMPLETA IL TUO ATLANTE DEI RITMI
+ALLENATI GIOCANDO
+Riconosci più ritmi possibile in 60 secondi, concatena risposte corrette e raccogli XP, stelle e badge. Completa le sfide quotidiane per aprire il forziere, continua la tua serie e avanza da Bronzo a Diamante nelle leghe settimanali. Ogni lezione completata arricchisce la raccolta di schede.
 
-Aggiungi nuove schede alla collezione quando completi le lezioni. Esplora 23 schede con tracciati animati a 25 mm/s, indizi per distinguere i ritmi e riferimenti. Ripassa con esercizi misti.
-
-Rythmo è pensato per chi si avvicina all’ECG e per chi vuole esercitarsi a interpretare i ritmi. È adatto a studenti di medicina, infermieristica e soccorso sanitario, a soccorritori e a chi si prepara a un corso ACLS.
-
-Rythmo ha finalità didattiche. Per le decisioni cliniche segui le linee guida aggiornate, i protocolli della struttura e le istruzioni del medico responsabile.
+Per chi studia medicina, infermieristica o soccorso e vuole esercitarsi nella lettura dell’elettrocardiogramma. Rhythmo è pensato per l’apprendimento e la simulazione.
 
 Informativa sulla privacy: https://grkmcomert.github.io/rythmo/privacy.html
 Condizioni d’uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

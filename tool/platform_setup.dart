@@ -1,4 +1,4 @@
-// Rythmo platform ayarları. `flutter create` sonrası bir kez çalıştırılır:
+// Rhythmo platform ayarları. `flutter create` sonrası bir kez çalıştırılır:
 //   dart tool/platform_setup.dart
 // Yaptıkları:
 //  Android: uygulama adı, INTERNET + AD_ID izni, AdMob uygulama kimliği, minSdk 24, url_launcher sorgusu, R8 keep kuralları
@@ -6,7 +6,7 @@
 // Tekrar çalıştırmak güvenlidir (zaten yapılmış değişikliği ikinci kez yapmaz).
 import 'dart:io';
 
-const appName = 'Rythmo';
+const appName = 'Rhythmo';
 const admobAndroid = 'ca-app-pub-7480771330660307~5800771297';
 const admobIos = 'ca-app-pub-7480771330660307~9740016301';
 
@@ -229,7 +229,7 @@ void iosTarget() {
 }
 
 void main() {
-  stdout.writeln('Rythmo platform ayarları uygulanıyor...');
+  stdout.writeln('Rhythmo platform ayarları uygulanıyor...');
   stdout.writeln('Android');
   androidManifest();
   androidGradle();

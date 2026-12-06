@@ -1,4 +1,4 @@
-# Rythmo 日本語 (ja) 用語集
+# Rhythmo 日本語 (ja) 用語集
 
 方針: 丁寧語 (です・ます調) で、親しみやすくゲームらしいトーン。医学用語は日本蘇生協議会 (JRC) 蘇生ガイドライン、AHA ACLS 日本語版、日本循環器学会の用語に準拠。
 臨床の略語は日本の現場でそのまま使われる英語略語を維持 (AF, VT, VF, PEA, PVC, PAC, SVT, MAT, TdP など)。
@@ -92,4 +92,4 @@
 | collection | コレクション |
 | practice | 練習 |
 | 60-second round | 60秒チャレンジ |
-| XP / Pro / Pulsi / Rythmo | 翻訳しない |
+| XP / Pro / Pulsi / Rhythmo | 翻訳しない |

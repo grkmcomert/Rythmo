@@ -1,4 +1,4 @@
-# Rythmo çeviri kontrolü · 22 Kasım 2026
+# Rhythmo çeviri kontrolü · 22 Kasım 2026
 
 Türkçe ve İngilizce kaynak diller. Kalan 31 dilin her birinde 335 arayüz, 281 ders ve 347 ritim metni var. Bu turda 29.853 metin, 33 hedef mağaza listesi ve mevcut 21 Fastlane yerelleştirmesi kontrol edildi.
 

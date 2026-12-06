@@ -9,6 +9,7 @@ import 'course.dart';
 import 'l10n.dart';
 import 'mascot.dart';
 import 'rhythms.dart';
+import 'rhythm_name.dart';
 import 'screens_lesson.dart';
 import 'state.dart';
 import 'store.dart';
@@ -18,9 +19,9 @@ const _gold = Color(0xFFFFC53D);
 const _goldDark = Color(0xFFE5A100);
 const _goldInk = Color(0xFF3A2A00);
 
-void openPaywall(BuildContext context) {
+Future<void> openPaywall(BuildContext context) {
   Audio.tap();
-  Navigator.of(context).push(MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => const PaywallScreen()));
+  return Navigator.of(context).push(MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => const PaywallScreen()));
 }
 
 Future<void> openLink(String url) async {
@@ -85,14 +86,18 @@ class _PaywallScreenState extends State<PaywallScreen> {
         _ => '',
       };
 
+  /// Paywall'daki Pro avantajları. Yeni bir Pro özelliği eklenince buraya da eklenmeli.
+  /// Kısa tutmak için birbirine yakın özellikler tek satırda toplanır.
   List<(IconData, String, String)> get _features => [
-        (Icons.medical_services_rounded, t('Sahada ne yapılır?', 'What to do in the field'), t('Her ritim için ilaç, şok ve pacing yaklaşımı ile vaka soruları', 'Drug, shock and pacing approach for every rhythm, plus case questions')),
-        (Icons.lock_open_rounded, t('Tüm bölümler', 'All units'), t('Nodal, ventriküler, kalp durması, bloklar ve büyük final', 'Nodal, ventricular, cardiac arrest, blocks and the grand finale')),
-        (Icons.block_rounded, t('Reklamsız', 'No ads'), t('Banner ve ödüllü reklamların hepsi kalkar', 'Every banner and rewarded ad is removed')),
-        (Icons.all_inclusive_rounded, t('Sınırsız kalp', 'Unlimited hearts'), t('Hata yapınca ders bitmez, istediğin kadar dene', 'Mistakes never end a lesson, keep trying as long as you like')),
-        (Icons.bolt_rounded, t('Şok mu, değil mi?', 'Shock or no shock?'), t('Nabızsız hastada hızlı karar turu ve tüm alıştırmalar', 'A fast-decision round for pulseless patients and every practice round')),
-        (Icons.insights_rounded, t('Zayıf nokta analizi', 'Weak spot analysis'), t('Hangi ritimde hata yaptığını gör, özel tur çöz', 'See which rhythms you miss and play a custom round')),
-        (Icons.military_tech_rounded, t('Rozet koleksiyonu', 'Badge collection'), t('İlerlemeni 15 rozetle topla ve sergile', 'Collect and show off 15 badges')),
+        (Icons.lock_open_rounded, t('Tüm bölümler ve Atlas', 'All units and the Atlas'), t('Nodal, ventriküler, kalp durması, bloklar, büyük final ve atlastaki tüm ritimler', 'Nodal, ventricular, cardiac arrest, blocks, the grand finale and every rhythm in the Atlas')),
+        (Icons.medical_services_rounded, t('Sahada ne yapılır?', 'What to do in the field'), t('Ritimlere göre ilaç, şok ve kalp uyarımı notları. Vaka soruları da dahil.', 'Drug, shock and pacing approach for every rhythm, plus case questions')),
+        if (kCaseLangs.contains(Lang.i.code))
+          (Icons.monitor_heart_rounded, t('Vaka Antrenmanları', 'Case Drills'), t('Monitör değişir, kararı sen verirsin: kalp durması, taşikardi ve blok vakaları.', 'The monitor changes and you make the call: cardiac arrest, tachycardia and block cases.')),
+        (Icons.all_inclusive_rounded, t('Reklamsız, sınırsız kalp', 'No ads, unlimited hearts'), t('Reklam yok, hata yapınca ders bitmez', 'No ads, and mistakes never end a lesson')),
+        (Icons.bolt_rounded, t('Tüm alıştırmalar', 'Every practice mode'), t('Kalp durması, hızlı ve yavaş ritim turları, 60 saniye turu ve Günün Ritmi', 'Cardiac arrest, fast and slow rhythm rounds, the 60-second round and Rhythm of the Day')),
+        (Icons.insights_rounded, t('Kişisel tekrar', 'Personal review'), t('Hata Defteri zamanı gelen ritimleri yeniden sorar, zayıf nokta analizi zorlandıklarını gösterir', 'Mistake Review brings rhythms back when they are due; weak spot analysis shows where you slip')),
+        (Icons.assignment_turned_in_rounded, t('Sınav Modu ve Cep Kartı', 'Exam Mode and Pocket Card'), t('20 soruluk süreli sınav ve öğrendiğin ritimlerin özeti tek ekranda', 'A timed 20-question exam and a one-screen summary of the rhythms you learned')),
+        (Icons.military_tech_rounded, t('Rozetler ve PRO etiketi', 'Badges and the PRO tag'), t('Tüm rozetler, sıralamada sarı PRO etiketi ve ad değiştirme', 'Every badge, a yellow PRO tag on the leaderboard and name changes')),
       ];
 
   @override
@@ -114,15 +119,23 @@ class _PaywallScreenState extends State<PaywallScreen> {
 
   Widget _thanks(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(Space.xl),
       child: Column(children: [
-        const Spacer(),
-        const Pulsi(size: 230, mood: PulsiMood.cheer),
-        const SizedBox(height: 10),
-        Text(t('Pro aktif!', 'Pro is active!'), style: ts(34, 900, Colors.white)),
-        const SizedBox(height: 8),
-        Text(t('Tüm bölümler, saha notları, alıştırmalar, rozetler ve analizler açıldı, reklamlar kalktı. İyi çalışmalar.', 'All units, field notes, practice rounds, badges and analytics are unlocked and ads are gone. Happy studying.'), style: ts(16, 700, const Color(0xCCFFFFFF), 1.4), textAlign: TextAlign.center),
-        const Spacer(),
+        Expanded(
+          child: LayoutBuilder(builder: (context, constraints) => SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Pulsi(size: 172, mood: PulsiMood.cheer, animate: !MediaQuery.disableAnimationsOf(context)),
+                const SizedBox(height: Space.lg),
+                Text(t('Pro aktif!', 'Pro is active!'), style: Txt.h1.copyWith(color: Colors.white), textAlign: TextAlign.center),
+                const SizedBox(height: Space.sm),
+                Text(t('Tüm bölümler, saha notları, alıştırmalar, rozetler ve analizler açıldı, reklamlar kalktı. İyi çalışmalar.', 'All units, field notes, practice rounds, badges and analytics are unlocked and ads are gone. Happy studying.'), style: Txt.body.copyWith(color: Colors.white70), textAlign: TextAlign.center),
+                const SizedBox(height: Space.lg),
+              ]),
+            ),
+          )),
+        ),
         PuffButton(color: _gold, shadow: _goldDark, onTap: () => Navigator.of(context).pop(), child: Text(t('DEVAM', 'CONTINUE'), style: Txt.btn.copyWith(color: _goldInk))),
       ]),
     );
@@ -138,16 +151,16 @@ class _PaywallScreenState extends State<PaywallScreen> {
     final pkg = selected == null ? null : s.package(selected);
     return Column(children: [
       Align(
-        alignment: Alignment.centerRight,
+        alignment: AlignmentDirectional.centerEnd,
         child: IconButton(icon: const Icon(Icons.close_rounded, color: Color(0x99FFFFFF), size: 28), onPressed: () => Navigator.of(context).pop()),
       ),
       Expanded(
-        child: ListView(padding: const EdgeInsets.fromLTRB(22, 0, 22, 12), children: [
-          const Center(child: Pulsi(size: 92, mood: PulsiMood.cheer)),
+        child: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md), children: [
+          Center(child: Pulsi(size: 92, mood: PulsiMood.cheer, animate: !MediaQuery.disableAnimationsOf(context))),
           const SizedBox(height: 6),
-          Center(child: Text('${Cfg.appName} Pro', style: ts(34, 900, Colors.white, 1.1))),
+          Center(child: Text('${Cfg.appName} Pro', style: Txt.h1.copyWith(color: Colors.white), textAlign: TextAlign.center)),
           const SizedBox(height: 4),
-          Center(child: Text(t('EKG’yi gerçekten öğrenmek isteyenler için', 'For those who truly want to master the ECG'), style: ts(15, 700, const Color(0xB3FFFFFF)), textAlign: TextAlign.center)),
+          Center(child: Text(t('Derslere, saha notlarına ve alıştırmalara tam erişim', 'For those who truly want to master the ECG'), style: ts(15, 700, const Color(0xB3FFFFFF)), textAlign: TextAlign.center)),
           const SizedBox(height: 16),
           if (plans.isEmpty && s.loading)
             const Padding(
@@ -276,11 +289,11 @@ class _PlanCard extends StatelessWidget {
         onTap();
       },
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
+        duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : studyTransition,
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
         decoration: BoxDecoration(
           color: selected ? const Color(0x26FFC53D) : const Color(0x14FFFFFF),
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(Corners.card),
           border: Border.all(color: selected ? _gold : const Color(0x33FFFFFF), width: 2.2),
         ),
         child: Row(children: [
@@ -334,7 +347,7 @@ class BadgesScreen extends StatelessWidget {
             leading: IconButton(icon: const Icon(Icons.arrow_back_rounded, size: 28, color: C.inkSoft), onPressed: () => Navigator.of(context).pop()),
             title: Text(t('Rozetler', 'Badges'), style: ts(21, 900, C.ink)),
           ),
-          body: ListView(padding: const EdgeInsets.fromLTRB(20, 4, 20, 30), children: [
+          body: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xs, Space.lg, Space.xl), children: [
             Text(t('{0}/{1} kazanıldı', '{0}/{1} earned', [visibleEarned, visibleTotal]), style: Txt.bodySoft),
             const SizedBox(height: 14),
             if (!p.pro && hints)
@@ -359,31 +372,29 @@ class BadgesScreen extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 16),
-            GridView.count(
-              crossAxisCount: 3,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              mainAxisSpacing: 18,
-              crossAxisSpacing: 8,
-              childAspectRatio: .78,
-              children: [
-                for (final m in shownMedals)
-                  GestureDetector(
-                    onTap: () => _open(context, m, earned.contains(m.id), !p.pro && !m.teaser),
-                    child: Column(children: [
-                      MedalView(medal: m, earned: earned.contains(m.id), locked: !p.pro && !m.teaser),
-                      const SizedBox(height: 8),
-                      Text(
-                        (!p.pro && !m.teaser) ? t('Pro rozeti', 'Pro badge') : m.title,
-                        style: ts(12.5, 800, earned.contains(m.id) || (!p.pro && !m.teaser) ? C.ink : C.inkSoft, 1.2),
-                        textAlign: TextAlign.center,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
+            for (final medal in shownMedals)
+              Padding(
+                padding: const EdgeInsets.only(bottom: Space.sm),
+                child: Panel(
+                  raised: false,
+                  radius: Corners.card,
+                  padding: EdgeInsets.zero,
+                  child: Material(
+                    color: Colors.transparent,
+                    child: ListTile(
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Corners.card)),
+                      leading: MedalView(medal: medal, earned: earned.contains(medal.id), locked: !p.pro && !medal.teaser, size: 46),
+                      title: Text(!p.pro && !medal.teaser ? t('Pro rozeti', 'Pro badge') : medal.title, style: Txt.body),
+                      trailing: Icon(
+                        !p.pro && !medal.teaser ? Icons.lock_rounded
+                            : earned.contains(medal.id) ? Icons.check_circle_rounded : Icons.chevron_right_rounded,
+                        color: C.englishName,
                       ),
-                    ]),
+                      onTap: () => _open(context, medal, earned.contains(medal.id), !p.pro && !medal.teaser),
+                    ),
                   ),
-              ],
-            ),
+                ),
+              ),
           ]),
         );
       },
@@ -435,14 +446,16 @@ class WeakSpotsSection extends StatelessWidget {
       return GestureDetector(
         onTap: () => openPaywall(context),
         child: Panel(
+          raised: false,
+          radius: Corners.card,
           child: Row(children: [
-            const Icon(Icons.insights_rounded, color: C.inkSoft, size: 30),
+            const Icon(Icons.insights_rounded, color: C.heart, size: 30),
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Row(children: [Flexible(child: Text(t('Zayıf noktaların', 'Your weak spots'), style: Txt.h3)), const SizedBox(width: 8), const ProTag()]),
+                Text(t('Zayıf noktaların', 'Your weak spots'), style: Txt.h3),
                 const SizedBox(height: 2),
-                Text(t('Hangi ritimde hata yaptığını gör, o ritimlerden özel tur çöz.', 'See which rhythms you miss and play a custom round on them.'), style: Txt.small),
+                Text(t('Zorlandığın ritimleri gör ve onlarla alıştırma yap.', 'See which rhythms you miss and play a custom round on them.'), style: Txt.small),
               ]),
             ),
           ]),
@@ -451,21 +464,23 @@ class WeakSpotsSection extends StatelessWidget {
     }
     final weak = p.weakSpots().take(5).toList();
     return Panel(
+      raised: false,
+      radius: Corners.card,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           const Icon(Icons.insights_rounded, color: C.heart, size: 26),
           const SizedBox(width: 8),
-          Text(t('Zayıf noktaların', 'Your weak spots'), style: Txt.h3),
+          Expanded(child: Text(t('Zayıf noktaların', 'Your weak spots'), style: Txt.h3)),
         ]),
         const SizedBox(height: 12),
         if (weak.isEmpty)
-          Text(t('Henüz yeterli veri yok. Birkaç ders çözdükçe en çok zorlandığın ritimler burada görünür.', 'Not enough data yet. As you finish a few lessons, the rhythms you struggle with most will show up here.'), style: Txt.bodySoft)
+          Text(t('Birkaç ders bitir. En çok zorlandığın ritimler burada görünecek.', 'Not enough data yet. As you finish a few lessons, the rhythms you struggle with most will show up here.'), style: Txt.bodySoft)
         else ...[
           for (final e in weak)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Row(children: [
-                Expanded(flex: 5, child: Text(rhythmById(e.key)?.name ?? e.key, style: ts(14, 800, C.ink, 1.2), maxLines: 1, overflow: TextOverflow.ellipsis)),
+                Expanded(flex: 5, child: RhythmNameText(rhythmById(e.key)?.name ?? kEnglishNames[e.key] ?? e.key, rhythmId: e.key, style: ts(14, 800, C.ink, 1.2))),
                 const SizedBox(width: 8),
                 Expanded(
                   flex: 3,

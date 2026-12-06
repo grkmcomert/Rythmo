@@ -1,4 +1,4 @@
-# Rythmo glossary: Spanish (es)
+# Rhythmo glossary: Spanish (es)
 
 Register: informal "tú" throughout (learning game). Neutral international Spanish, understandable in Spain and
 Latin America (avoid vosotros, avoid strong regionalisms). Decimal separator: comma (0,20 s). bpm -> lpm.
@@ -94,4 +94,4 @@ Latin America (avoid vosotros, avoid strong regionalisms). Decimal separator: co
 | practice | práctica |
 | 60-second round | ronda de 60 segundos |
 | record | récord |
-| Pro, XP, Pulsi, Rythmo | unchanged |
+| Pro, XP, Pulsi, Rhythmo | unchanged |

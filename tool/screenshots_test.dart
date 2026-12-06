@@ -2,11 +2,13 @@
 // App Store ekran görüntülerini uygulamanın gerçek ekranlarından üretir (iPhone 6.9", 1290×2796), her mağaza dili için:
 //   flutter test tool/screenshots_test.dart
 //   flutter test tool/screenshots_test.dart --dart-define=LOCALES=de-DE,ja     (yalnızca seçilenler)
-// Başlıklar: i18n/store/<yerel>.json > captions. Ekranlar o dilde çizilir (assets/i18n).
+// Başlıklar: i18n/store_screenshot_captions.json.
+// Ekranlar o dilde çizilir (assets/i18n).
 // Latin dışı yazılar için Noto yazı tipleri build/fonts/ altında olmalı (README > Yerelleştirme).
 // Çıktı: build/screenshots/<yerel>/<n>.png
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -15,17 +17,22 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/cloud.dart';
 import 'package:rythmo/course.dart';
+import 'package:rythmo/extras.dart';
+import 'package:rythmo/game.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/screens_atlas.dart';
+import 'package:rythmo/screens_game.dart';
 import 'package:rythmo/screens_home.dart';
 import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
 import 'package:rythmo/screens_lesson.dart';
 import 'package:rythmo/screens_pro.dart';
 import 'package:rythmo/store.dart';
 import 'package:rythmo/state.dart';
+import 'package:rythmo/strip.dart';
 import 'package:rythmo/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'lesson_demo_steps.dart';
 
 const _w = 1290.0, _h = 2796.0;
 
@@ -52,8 +59,18 @@ List<String> _names(String lang) => switch (lang.split('-').first) {
       _ => ['Alex', 'Emma', 'Leo', 'Sara', 'Noah', 'Mia', 'Lucas', 'Nora'],
     };
 
-Future<void> _fonts() async {
-  await (FontLoader('Nunito')..addFont(rootBundle.load('assets/fonts/Nunito.ttf'))).load();
+Future<void> _fonts(String lang) async {
+  final chineseFont = switch (lang) {
+    'zh-Hans' => 'NotoSansSC',
+    'zh-Hant' => 'NotoSansTC',
+    _ => null,
+  };
+  // The Windows test engine can replace some Han glyphs with boxes when CJK
+  // is only a fallback. Use the regional face as the primary font in captures.
+  final primary = chineseFont == null
+      ? rootBundle.load('assets/fonts/Nunito.ttf')
+      : File('build/fonts/$chineseFont.ttf').readAsBytes().then(ByteData.sublistView);
+  await (FontLoader('Nunito')..addFont(primary)).load();
   final root = Platform.environment['FLUTTER_ROOT'] ?? '${Platform.environment['USERPROFILE']}/dev/flutter';
   final icons = File('$root/bin/cache/artifacts/material_fonts/materialicons-regular.otf');
   await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())))).load();
@@ -67,11 +84,15 @@ Future<void> _fonts() async {
   }
 }
 
+void _setLanguage(String lang) {
+  final strings = lang == 'tr' || lang == 'en' ? <String, Object?>{} : (jsonDecode(File('assets/i18n/$lang.json').readAsStringSync()) as Map).cast<String, Object?>();
+  Lang.i.debugUse(lang, strings);
+}
+
 Future<void> _state(String lang) async {
   SharedPreferences.setMockInitialValues({});
   await Progress.i.load();
-  final strings = lang == 'tr' || lang == 'en' ? <String, Object?>{} : (jsonDecode(File('assets/i18n/$lang.json').readAsStringSync()) as Map).cast<String, Object?>();
-  Lang.i.debugUse(lang, strings);
+  _setLanguage(lang);
   final names = _names(lang);
   final p = Progress.i;
   p
@@ -157,35 +178,56 @@ Future<void> _compose(ui.Image shot, (String, String) caption, String path, {req
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const only = String.fromEnvironment('LOCALES');
+  final captionsByLocale = jsonDecode(File('i18n/store_screenshot_captions.json').readAsStringSync()) as Map<String, dynamic>;
   final stores = Directory('i18n/store').listSync().whereType<File>().where((f) => f.path.endsWith('.json')).map((f) => f.uri.pathSegments.last.replaceAll('.json', '')).toList()..sort();
   final wanted = only.isEmpty ? stores : only.split(',').where(stores.contains).toList();
+  final captureOrder = [if (wanted.contains('en-US')) 'en-US', ...wanted.where((store) => store != 'en-US')];
+  Uint8List? englishCase;
 
-  for (final store in wanted) {
+  for (final store in captureOrder) {
     final lang = appLangOf(store);
     testWidgets('ekran görüntüleri ($store)', (tester) async {
       if (lang != 'en' && lang != 'tr' && !File('assets/i18n/$lang.json').existsSync()) {
         markTestSkipped('assets/i18n/$lang.json yok');
         return;
       }
-      await tester.runAsync(_fonts);
+      await tester.runAsync(() => _fonts(lang));
       await tester.runAsync(() => _state(lang));
-      final meta = jsonDecode(File('i18n/store/$store.json').readAsStringSync()) as Map<String, dynamic>;
-      final captions = [for (final c in (meta['captions'] as List).cast<List>()) (c[0] as String, c[1] as String)];
+      final localized = captionsByLocale[store.startsWith('en-') ? 'en-US' : store] as Map<String, dynamic>;
+      (String, String) caption(String key) {
+        final pair = (localized[key] as List).cast<String>();
+        return (pair[0], pair[1]);
+      }
+
       tester.view.physicalSize = const Size(_w, _h);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
 
       final key = GlobalKey();
-      final shots = <ui.Image>[];
-      Future<void> show(Widget home, {Future<void> Function()? then}) async {
+      Future<ui.Image> show(Widget home, {Future<void> Function()? then, double textScale = 1, double topInset = 0}) async {
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump();
+        final theme = buildTheme();
+        final fonts = kFontFallback;
         await tester.pumpWidget(RepaintBoundary(
           key: key,
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
-            theme: buildTheme(),
+            theme: theme.copyWith(
+              textTheme: theme.textTheme.apply(fontFamilyFallback: fonts),
+              primaryTextTheme: theme.primaryTextTheme.apply(fontFamilyFallback: fonts),
+            ),
             locale: Lang.i.current.locale,
             supportedLocales: [for (final l in kAllLangs) l.locale],
             localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler: TextScaler.linear(textScale),
+                padding: EdgeInsets.only(top: topInset),
+                viewPadding: EdgeInsets.only(top: topInset),
+              ),
+              child: child!,
+            ),
             home: home,
           ),
         ));
@@ -193,32 +235,117 @@ void main() {
         await tester.pump(const Duration(seconds: 2));
         if (then != null) await then();
         await tester.pump(const Duration(seconds: 2));
-        shots.add(await _shoot(tester, key));
+        return _shoot(tester, key);
       }
 
-      // 1. Öğrenme yolu
-      await show(const HomeShell());
-      // 2. Ritim kartı (canlı şerit)
-      await show(RhythmDetailScreen(r: rhythmById('vt')!));
-      // 3. Doğru cevaplanmış şerit sorusu
-      final lesson = kAllLessons.firstWhere((l) => l.id == 'r_vt');
-      await show(LessonScreen(lesson: lesson), then: () async {
-        await tester.tap(find.text(t('ANLADIM, BAŞLAYALIM', 'GOT IT, LET’S GO')));
-        await tester.pump(const Duration(seconds: 2));
-        await tester.tap(find.text(rhythmById('vt')!.name).first);
+      Future<void> save(int position, (String, String) caption, ui.Image shot) async {
+        try {
+          await tester.runAsync(() => _compose(shot, caption, 'build/screenshots/$store/$position.png', rtl: Lang.i.rtl));
+        } finally {
+          shot.dispose();
+        }
+      }
+
+      final progress = Progress.i;
+      final sampleStars = Map.of(progress.stars);
+      progress.stars.clear();
+      for (final lesson in kUnits.take(4).expand((unit) => unit.lessons)) {
+        progress.stars[lesson.id] = 3;
+      }
+      progress.stars[kUnits[4].lessons.first.id] = 2;
+      await save(1, caption('learn'), await show(const HomeShell()));
+      progress.stars
+        ..clear()
+        ..addAll(sampleStars);
+
+      await save(2, caption('monitor'), await show(RhythmDetailScreen(r: rhythmById('vt')!), textScale: 0.88));
+
+      final flutterLesson = kAllLessons.firstWhere((l) => l.id == 'r_flutter');
+      final flutterName = rhythmById('flutter')!.name;
+      Future<void> checkAnswer() async {
+        await selectDemoAnswer(tester);
         await tester.pump(const Duration(milliseconds: 300));
-        await tester.tap(find.text(t('KONTROL ET', 'CHECK')));
-        await tester.pump(const Duration(seconds: 1));
-      });
-      // 4. Ders sonu
-      final u = unitOf(lesson);
-      await show(ResultScreen(lesson: lesson, stars: 3, xp: 36, accuracy: 100, color: u.color, dark: u.dark, showStars: true));
-      // 5. Sıralama
-      await show(const HomeShell(initialTab: 3));
-
-      for (var i = 0; i < shots.length; i++) {
-        await tester.runAsync(() => _compose(shots[i], captions[i], 'build/screenshots/$store/${i + 1}.png', rtl: Lang.i.rtl));
+        await tester.tap(find.text(t('KONTROL ET', 'CHECK')).hitTestable());
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
       }
+      final quiz = await show(LessonScreen(lesson: flutterLesson), then: () async {
+        await advanceDemoTeaching(tester);
+        final state = tester.state(find.byType(LessonScreen)) as dynamic;
+        bool isTarget() => state.debugQuestionKind == QKind.strip && state.debugAnswerText == flutterName;
+        for (var attempt = 0; !isTarget() && attempt < 24; attempt++) {
+          await checkAnswer();
+          await tester.tap(find.text(t('DEVAM', 'CONTINUE')).hitTestable());
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 400));
+          await advanceDemoTeaching(tester);
+        }
+        expect(isTarget(), isTrue);
+        expect(find.byWidgetPredicate((widget) => widget is EcgStrip && widget.rhythmId == 'flutter'), findsOneWidget);
+        await checkAnswer();
+        expect(find.text(t('DEVAM', 'CONTINUE')).hitTestable(), findsOneWidget);
+      });
+      await save(3, caption('quiz'), quiz);
+
+      final field = await show(RhythmDetailScreen(r: rhythmById('vf')!), textScale: 0.88, topInset: 30, then: () async {
+        await tester.tap(find.text(t('Sahada', 'Field')).hitTestable());
+        await tester.pump();
+        expect(find.text(t('Sahada ne yapılır?', 'What do you do in the field?')).hitTestable(), findsOneWidget);
+      });
+      await save(4, caption('field'), field);
+
+      // The listing caption explains the language availability for stores without case drills.
+      Future<ui.Image> captureCase() async {
+        final study = caseById('tachy')!;
+        return show(CaseScreen(study: study), then: () async {
+          final first = study.stages.first;
+          expect(find.text(first.question).hitTestable(), findsOneWidget);
+          for (final option in first.options) {
+            expect(find.text(option), findsOneWidget);
+          }
+          await tester.tap(find.text(first.options.first).hitTestable());
+          await tester.pump();
+          await tester.tap(find.text(t('KARARIMI VER', 'MAKE THE CALL')).hitTestable());
+          await tester.pump();
+          expect(find.text(t('DEVAM', 'CONTINUE')).hitTestable(), findsOneWidget);
+        });
+      }
+
+      if (lang != 'tr' && englishCase == null) {
+        if (lang != 'en') _setLanguage('en');
+        try {
+          final shot = await captureCase();
+          try {
+            final png = await tester.runAsync(() => shot.toByteData(format: ui.ImageByteFormat.png));
+            englishCase = png!.buffer.asUint8List();
+          } finally {
+            shot.dispose();
+          }
+        } finally {
+          if (lang != 'en') _setLanguage(lang);
+        }
+      }
+      final caseShot = lang == 'tr'
+          ? await captureCase()
+          : (await tester.runAsync(() => decodeImageFromList(englishCase!)))!;
+      await save(5, caption('cases'), caseShot);
+      await save(6, caption('atlas'), await show(const HomeShell(initialTab: 1)));
+
+      final lesson = kAllLessons.firstWhere((l) => l.id == 'r_vt');
+      final u = unitOf(lesson);
+      await save(7, caption('rewards'), await show(ResultScreen(lesson: lesson, stars: 3, xp: 36, accuracy: 100, color: u.color, dark: u.dark, showStars: true)));
+
+      for (final quest in todayQuests) {
+        progress.questAdd(quest.key, quest.target);
+      }
+      final quests = await show(const HomeShell(), then: () async {
+        await tester.tap(find.byType(QuestButton).hitTestable());
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+        expect(find.text(t('Günlük görevler', 'Daily quests')).hitTestable(), findsOneWidget);
+      });
+      await save(8, caption('quests'), quests);
+      await save(9, caption('ranks'), await show(const HomeShell(initialTab: 3)));
 
       // Abonelik incelemesi için Pro ekranı (ham, çerçevesiz): yalnızca en-US ve tr. Fiyatlar örnek; mağazada SDK'dan gelir.
       if (store == 'en-US' || store == 'tr') {
@@ -234,8 +361,9 @@ void main() {
             pkg(r'$rc_annual', PackageType.annual, 'rythmo.yearly', 29.99, 'P1Y'),
           ])
           ..loading = false;
-        await show(const PaywallScreen());
-        final bytes = await tester.runAsync(() => shots.last.toByteData(format: ui.ImageByteFormat.png));
+        final shot = await show(const PaywallScreen());
+        final bytes = await tester.runAsync(() => shot.toByteData(format: ui.ImageByteFormat.png));
+        shot.dispose();
         File('build/screenshots/review_paywall_$lang.png').writeAsBytesSync(bytes!.buffer.asUint8List());
       }
       await tester.pumpWidget(const SizedBox());

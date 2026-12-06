@@ -1,24 +1,25 @@
-Aprenda a ler ECG jogando alguns minutos por dia. Comece com uma aula curta e pratique com tiras de ECG animadas e perguntas. Receba feedback na hora, ganhe XP e passe para a próxima aula com Pulsi.
+Olhe o traçado em movimento, identifique o ritmo e descubra qual detalhe aponta para a resposta. O Rhythmo reúne lições curtas, quizzes de ECG, um atlas de ritmos e simulações de casos clínicos. Comece pelo básico ou volte aos traçados que você tem mais dificuldade de diferenciar.
 
-COMECE PELO BÁSICO DO ECG
+LEIA UMA TIRA DE ECG EM CINCO PASSOS
+• Aprenda a usar a grade, calcular a frequência cardíaca e localizar a onda P, o complexo QRS e a onda T no próprio traçado.
+• Confira frequência, regularidade, ondas P, intervalo PR e largura do QRS. Organize as etapas, faça medições na tira e coloque o método em prática nas perguntas.
+• Receba uma explicação após cada resposta e entenda qual pista vale observar na próxima vez.
 
-- Aprenda a ler a grade do ECG, calcular a frequência cardíaca e identificar a onda P, o complexo QRS e a onda T.
-- Analise as tiras de ritmo em cinco passos: frequência cardíaca, regularidade, onda P, intervalo PR e duração do QRS.
-- Comece pelo ritmo sinusal normal e aprenda a distinguir fibrilação atrial, TSV, taquicardia ventricular e bloqueios AV.
+ATLAS COM 34 RITMOS CARDÍACOS
+Veja traçados simulados que se movem a 25 mm/s. Coloque padrões parecidos lado a lado e observe as variantes de alguns ritmos. O percurso vai dos ritmos sinusais, atriais, juncionais e ventriculares à parada cardíaca, aos bloqueios AV e aos ritmos de marca-passo. Compare exemplos de fibrilação atrial, flutter atrial e taquicardia ventricular. As fichas reúnem critérios, mecanismos, possíveis causas, achados no paciente, notas sobre conduta e referências.
 
-UMA AULA POR DIA, UMA META POR AULA
+SETE CASOS CLÍNICOS INTERATIVOS
+O quadro do paciente simulado evolui e o traçado do monitor também. Escolha o próximo passo em casos de parada cardíaca com ritmo chocável ou não chocável, taquicardia de QRS estreito ou largo, fibrilação atrial rápida, torsades de pointes e bradicardia com bloqueio. Leia a explicação depois de cada decisão.
 
-- Acerte várias questões seguidas para fazer combos, ganhar mais XP e subir de nível.
-- Mantenha sua sequência diária, conclua missões e abra o baú de recompensas.
-- No modo de 60 segundos, identifique os ritmos estudados antes que o tempo acabe. Bata seu recorde e suba do Bronze ao Diamante nas ligas semanais.
+ESCOLHA O TIPO DE TREINO
+• Faça rodadas mistas ou pratique ritmos rápidos, lentos e irregulares, bloqueios, QRS largo e identificação de ritmos chocáveis.
+• Resolva o ritmo do dia com um único traçado. Reveja os erros por repetição espaçada e consulte o cartão de bolso para lembrar os critérios dos ritmos estudados.
+• No modo prova, responda a 20 questões em 12 minutos sem dicas e confira seu resultado no fim.
 
-COMPLETE SEU ATLAS DE RITMOS
+REVISE JOGANDO
+Identifique o máximo de ritmos em 60 segundos. Faça combos de acertos, ganhe XP, estrelas e medalhas e conclua os desafios do dia para abrir o baú. Mantenha a sequência de estudo e avance do Bronze ao Diamante nas ligas semanais. A coleção de cartões cresce conforme você conclui as lições.
 
-Adicione novas cartas à coleção ao concluir as aulas. Explore 23 cartas com tiras animadas a 25 mm/s, dicas para distinguir os ritmos e referências. Revise com exercícios que combinam diferentes ritmos.
-
-Rythmo é voltado a quem está começando no ECG ou quer praticar a interpretação de ritmos. É indicado para estudantes de medicina, enfermagem e atendimento pré-hospitalar, socorristas e quem se prepara para um curso de ACLS.
-
-Rythmo tem fins educativos. Para decisões clínicas, siga as diretrizes atuais, os protocolos da instituição e as orientações do médico responsável.
+Para estudantes de medicina e enfermagem, profissionais do atendimento pré-hospitalar e quem quer praticar a interpretação do ECG. Rhythmo é voltado à aprendizagem e à simulação.
 
 Política de Privacidade: https://grkmcomert.github.io/rythmo/privacy.html
 Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -1,7 +1,7 @@
-"""Codemagic: anahtarlıktaki dağıtım sertifikasıyla Rythmo App Store profilini hazırlar.
+"""Codemagic: anahtarlıktaki dağıtım sertifikasıyla Rhythmo App Store profilini hazırlar.
 
 Codemagic'in ios_signing adımı ekipte kayıtlı dağıtım sertifikasını (özel anahtarıyla) anahtarlığa kurar.
-Bu betik o sertifikanın App Store Connect'teki karşılığını SHA-1 parmak iziyle bulur, Rythmo için bu
+Bu betik o sertifikanın App Store Connect'teki karşılığını SHA-1 parmak iziyle bulur, Rhythmo için bu
 sertifikayı içeren etkin bir App Store profili varsa onu, yoksa yenisini oluşturur ve profili
 ~/Library/MobileDevice/Provisioning Profiles altına kaydeder. Ardından `xcode-project use-profiles`.
 Yeni sertifika oluşturmaz (Apple'daki dağıtım sertifikası sınırı dolu).
@@ -48,7 +48,7 @@ def main():
             print(f"Var olan profil kullanılıyor: {a.get('name')}")
             break
     if profile is None:
-        name = f"Rythmo App Store {time.strftime('%Y%m%d%H%M')}"
+        name = f"Rhythmo App Store {time.strftime('%Y%m%d%H%M')}"
         profile = call("POST", "/v1/profiles", {"data": {"type": "profiles",
                        "attributes": {"name": name, "profileType": "IOS_APP_STORE"},
                        "relationships": {

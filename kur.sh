@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rythmo kurulum: android/ios klasörlerini üretir, ayarlarını yapar. lib/ ve pubspec.yaml'a dokunmaz.
+# Rhythmo kurulum: android/ios klasörlerini üretir, ayarlarını yapar. lib/ ve pubspec.yaml'a dokunmaz.
 set -e
 cd "$(dirname "$0")"
 ORG="com.grkmcomert"

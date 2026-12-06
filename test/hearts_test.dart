@@ -23,7 +23,7 @@ void main() {
     double fillWidth() => tester.getSize(find.byKey(const ValueKey('lesson-progress-fill'))).width;
     var lastWidth = fillWidth();
     expect(lastWidth, 0);
-    for (var i = 0; i < conceptPages(lesson.id).length; i++) {
+    for (var i = 0; i < conceptPlan(lesson)!.groups.first; i++) {
       await tester.tap(find.textContaining(RegExp('DEVAM|ANLADIM')).last);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));

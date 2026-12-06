@@ -3,8 +3,11 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rythmo/expanded_locale_codes.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/l10n_ready.dart';
+import 'package:rythmo/rhythm_deep_en.dart';
+import 'package:rythmo/rhythm_field_en.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/rhythms_en.dart';
 
@@ -12,6 +15,25 @@ Set<String> _ph(String s) => RegExp(r'\{\d+\}').allMatches(s).map((m) => m[0]!).
 
 void main() {
   tearDown(() => Lang.i.debugUse('en', const {}));
+
+  test('English source has definitions and learning notes for all 34 rhythm IDs', () {
+    expect(enRhythms.map((r) => r.id), orderedEquals(trRhythms.map((r) => r.id)));
+    expect(englishDeep.keys, unorderedEquals(kEnglishNames.keys));
+    expect(englishShockGuides.keys, unorderedEquals(kShockGuides.keys));
+    for (final rhythm in enRhythms) {
+      expect(rhythm.name, kEnglishNames[rhythm.id]);
+      final notes = englishDeep[rhythm.id]!;
+      expect([notes.how, notes.causes, notes.patient], everyElement(isNotEmpty), reason: rhythm.id);
+      expect(notes.remember, isNotEmpty, reason: rhythm.id);
+      final reference = trRhythms.singleWhere((entry) => entry.id == rhythm.id);
+      expect(rhythm.scenario != null, reference.scenario != null, reason: rhythm.id);
+      expect(rhythm.field?.shock, reference.field?.shock, reason: rhythm.id);
+      expect(rhythm.field!.steps, isNotEmpty, reason: rhythm.id);
+      expect(rhythm.field!.avoid, isNotEmpty, reason: rhythm.id);
+      expect(rhythm.trap, isNotEmpty, reason: rhythm.id);
+      expect(rhythm.variants.length, reference.variants.length, reason: rhythm.id);
+    }
+  });
 
   test('Cihaz dili eşleşmesi: bölge/yazı varyantları ve İngilizce yedek', () {
     expect(matchLocale(const Locale('tr', 'TR'), among: kAllLangs), 'tr');
@@ -64,6 +86,18 @@ void main() {
     expect(rhythmById('vt')!.name, enRhythms.firstWhere((r) => r.id == 'vt').name, reason: 'Eksik çeviri İngilizceye düşer');
   });
 
+  test('Tam ritim adıyla güncellenen kaynak eski çeviriyi bulur ve yeni çeviriye öncelik verir', () {
+    const previous = 'VF or VT? 🤔';
+    const current = 'Ventricular fibrillation or ventricular tachycardia? 🤔';
+    Lang.i.debugUse('de', {keyOf(previous): 'Gespeicherte Übersetzung'});
+    expect(tx(current), 'Gespeicherte Übersetzung');
+    Lang.i.debugUse('de', {
+      keyOf(previous): 'Gespeicherte Übersetzung',
+      keyOf(current): 'Neue Übersetzung',
+    });
+    expect(tx(current), 'Neue Übersetzung');
+  });
+
   test('Korece flutter sorusu yanlış atriyal hız değerini korur', () {
     final strings = jsonDecode(File('assets/i18n/ko.json').readAsStringSync()) as Map<String, dynamic>;
     Lang.i.debugUse('ko', strings);
@@ -71,18 +105,23 @@ void main() {
     expect(falseStatements.single.$1, contains('60'));
   });
 
-  final catalog = File('i18n/catalog.json');
   final files = Directory('assets/i18n').existsSync()
       ? (Directory('assets/i18n').listSync().whereType<File>().where((f) => f.path.endsWith('.json')).toList()..sort((a, b) => a.path.compareTo(b.path)))
       : <File>[];
 
   test('Her dil dosyası katalogla eksiksiz eşleşir ve yer tutucuları korur', () {
-    final src = (jsonDecode(catalog.readAsStringSync()) as List).cast<Map<String, dynamic>>();
+    List<Map<String, dynamic>> readCatalog(String file) =>
+        (jsonDecode(File(file).readAsStringSync()) as List).cast<Map<String, dynamic>>();
+    final defaultCatalog = readCatalog('i18n/catalog.json');
+    final expandedCatalog = readCatalog('i18n/rework_catalog.json');
     final problems = <String>[];
     for (final f in files) {
       final code = f.uri.pathSegments.last.replaceAll('.json', '');
+      final isExpanded = kExpandedLocaleCodes.contains(code);
+      final src = isExpanded ? expandedCatalog : defaultCatalog;
       expect(kAllLangs.any((l) => l.code == code), isTrue, reason: '$code kLangs içinde yok');
       final m = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
+      if (isExpanded) expect(m.length, expandedCatalog.length, reason: code);
       for (final e in src) {
         final v = m[e['k']];
         final want = _ph(e['en'] as String);

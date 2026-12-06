@@ -1,24 +1,25 @@
-Leer ecg’s lezen door elke dag een paar minuten te spelen. Begin met een korte les en oefen daarna met bewegende ecg-stroken en vragen. Krijg direct feedback, verdien XP en ga met Pulsi naar de volgende les.
+Welk hartritme zie je op de monitor, en aan welk kenmerk herken je het? Met Rhythmo leer je ecg’s lezen in korte lessen, op bewegende stroken en met quizzen die je antwoord uitleggen. Vergelijk ritmes die op elkaar lijken en breng je kennis in praktijk met gesimuleerde patiëntencasussen.
 
-BEGIN MET DE BASIS VAN HET ECG
+LEES EEN ECG-STROOK IN VIJF STAPPEN
+• Leer het raster en de elektrische geleiding kennen, bereken de hartfrequentie en zoek de P-top, het QRS-complex en de T-top op de strook.
+• Bekijk de frequentie, de regelmaat, de P-toppen, het PR-interval en de QRS-breedte. Zet de leesstappen in de juiste volgorde en gebruik ze bij meetvragen en ritmequizzen.
+• Lees na je antwoord meteen de uitleg. Zo weet je welk kenmerk je de volgende keer helpt.
 
-- Leer het ecg-raster lezen, de hartfrequentie berekenen en de P-top, het QRS-complex en de T-top herkennen.
-- Bekijk ritmestroken in vijf stappen: hartfrequentie, regelmaat, P-top, PR-interval en QRS-duur.
-- Begin met het normale sinusritme en leer vervolgens atriumfibrilleren, SVT, ventriculaire tachycardie en AV-blokken onderscheiden.
+EEN ATLAS MET 34 HARTRITMES
+Bekijk gesimuleerde monitorstroken die op 25 mm/s bewegen. Leg vergelijkbare ritmes naast elkaar en bekijk verschillende vormen van geselecteerde ritmes. Leer onder meer sinusritmes, atriumfibrilleren, atriumflutter, ventriculaire tachycardie, hartstilstand, AV-blokkades en pacemakerritmes herkennen. De ritmekaarten tonen de criteria, het ontstaan, mogelijke oorzaken, klinische aandachtspunten en bronnen.
 
-ELKE DAG EEN LES, ELKE LES EEN DOEL
+NEEM BESLISSINGEN IN ZEVEN KLINISCHE CASUSSEN
+De toestand van de gesimuleerde patiënt verandert en de monitor toont een nieuwe strook. Kies bij elke stap wat er volgt en lees de uitleg. De casussen gaan onder andere over schokbare en niet-schokbare hartstilstand, smal- en breedcomplextachycardie, snel atriumfibrilleren, torsade de pointes en bradycardie met een geleidingsblok.
 
-- Geef meerdere goede antwoorden achter elkaar voor combo’s, extra XP en hogere niveaus.
-- Houd je dagelijkse reeks vol, voltooi opdrachten en open je beloningskist.
-- Herken in de 60-secondenmodus de geleerde ritmes voordat de tijd om is. Verbreek je record en klim van Brons naar Diamant in de weekcompetities.
+KIES JE MANIER VAN OEFENEN
+• Doe een gemengde ronde of oefen gericht op snelle, trage en onregelmatige ritmes, blokken, brede QRS-complexen of schokbare ritmes.
+• Los het ritme van de dag op aan de hand van één strook. Herhaal fouten met tussenpozen en gebruik de zakkaart om de belangrijkste kenmerken snel op te zoeken.
+• Beantwoord in de examenmodus 20 vragen in 12 minuten zonder hints en bekijk achteraf je score.
 
-MAAK JE RITMEATLAS COMPLEET
+MAAK ER EEN SPEL VAN
+Herken zoveel mogelijk ritmes in 60 seconden, geef meerdere goede antwoorden op rij en verzamel XP, sterren en badges. Rond de dagelijkse opdrachten af om de schatkist te openen. Houd je reeks vol, groei van Brons naar Diamant in de weekcompetities en vul je verzameling ritmekaarten aan.
 
-Verzamel nieuwe kaarten na elke afgeronde ritmeles. Ontdek 23 kaarten met bewegende voorbeeldstroken op 25 mm/s, herkenningstips en bronnen. Herhaal de stof met gemengde oefeningen.
-
-Rythmo is bedoeld voor beginners en iedereen die ritme-interpretatie wil oefenen: studenten geneeskunde, verpleegkunde en acute zorg, ambulanceprofessionals en deelnemers die zich voorbereiden op ACLS-training.
-
-Rythmo is bedoeld voor onderwijs. Volg bij klinische beslissingen de geldende richtlijnen, de protocollen van je instelling en de aanwijzingen van de verantwoordelijke arts.
+Voor studenten geneeskunde en verpleegkunde, zorgverleners in de acute zorg en iedereen die ecg-interpretatie wil oefenen. Voor onderwijs en simulatie.
 
 Privacybeleid: https://grkmcomert.github.io/rythmo/privacy.html
 Gebruiksvoorwaarden (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

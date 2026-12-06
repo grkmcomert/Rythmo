@@ -1,8 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
+import 'package:rythmo/expanded_locale_codes.dart';
 import 'package:rythmo/l10n.dart';
+import 'package:rythmo/l10n_ready.dart';
 import 'package:rythmo/rhythm_deep.dart';
 import 'package:rythmo/rhythms.dart';
+import 'package:rythmo/rhythms_en.dart';
 import 'package:rythmo/sources.dart';
 import 'package:rythmo/state.dart';
 
@@ -56,18 +59,21 @@ void main() {
           expect(groups[1].length, greaterThanOrEqualTo(4), reason: l.id);
           // Saha sayfası dayanak satırını taşır.
           final field = groups.last.firstWhere((p) => p.title == 'Sahada ne yapılır?');
-          expect(field.points.any((x) => x.startsWith('Dayanak: ')), isTrue, reason: l.id);
+          expect(field.steps, equals(r.field!.steps), reason: l.id);
+          expect(field.footnotes.any((x) => x.startsWith('Dayanak: ')), isTrue, reason: l.id);
         }
       });
     }
 
-    test('Temel derslerde Türkçe ek sayfalar var, diğer dillerde eski sayfalar kalır', () {
+    test('Genişletilmiş diller temel derslerde aynı ek uygulama sayfalarını kullanır', () {
       for (final id in ['c_dalga', 'c_kagit', 'c_okuma']) {
         final tr = conceptPages(id).length;
-        Lang.i.code = 'en';
-        final en = conceptPages(id).length;
+        for (final code in kReadyLangCodes.where((code) => code != 'tr')) {
+          Lang.i.code = code;
+          final sameCourse = code == 'en' || kExpandedLocaleCodes.contains(code);
+          expect(conceptPages(id).length, sameCourse ? tr : lessThan(tr), reason: '$id ($code)');
+        }
         Lang.i.code = 'tr';
-        expect(tr, greaterThan(en), reason: id);
       }
     });
   });

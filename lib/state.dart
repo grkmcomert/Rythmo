@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'course.dart';
@@ -29,6 +30,23 @@ class Progress extends ChangeNotifier {
 
   /// Profil sekmesine uzun basıp PIN ile açılan Pro (mağazadan bağımsız, aynı PIN'le kapanır).
   bool pinPro = false;
+
+  /// Firebase konsolundan elle verilen Pro (grants/{uid} belgesi). Çevrimdışı açılışlar için saklanır.
+  bool grantPro = false;
+
+  // ── Firebase'den elle yönetilen kalıcı ayarlar (grants/{uid}); çevrimdışı açılışlar için saklanır ──
+  /// Derse başlarken kalp sayısı. 0: varsayılan (5).
+  int adminHearts = 0;
+
+  /// Pro olmadan sınırsız kalp.
+  bool adminUnlimitedHearts = false;
+
+  /// Sıralamadan gizli (kayıtları silinir, yeni puan yazılmaz).
+  bool boardHidden = false;
+
+  static const defaultHearts = 5;
+  int get lessonHearts => adminHearts > 0 ? adminHearts : defaultHearts;
+  bool get unlimitedHearts => pro || adminUnlimitedHearts;
   bool sfx = true;
   bool music = true;
   bool haptics = true;
@@ -84,6 +102,22 @@ class Progress extends ChangeNotifier {
   /// "Tam Atlas" rozeti bir kez kazanıldıysa, sonradan yeni ritim eklense de kalır.
   bool atlasEver = false;
 
+  // ── Hata defteri (aralıklı tekrar): ritim id -> (seviye, tekrar günü) ──
+  /// Yanlış cevaplanan ritim ertesi gün tekrar sorulur; her doğru tekrarda aralık uzar (1, 3, 7, 14 gün),
+  /// dördüncü başarılı tekrardan sonra defterden çıkar.
+  static const reviewDays = [1, 3, 7, 14];
+  final Map<String, (int, String)> review = {};
+
+  /// Son seri onarımının günü (en fazla haftada bir).
+  String repairDate = '';
+
+  /// Günün ritmi: son çözülen gün ve sonucu.
+  String dailyDate = '';
+  bool dailyOk = false;
+
+  /// Resüsitasyon protokolü: 'aha' ya da 'erc'. Boşsa cihaz bölgesinden tahmin edilir.
+  String protocol = '';
+
   Future<void> load() async {
     final p = await SharedPreferences.getInstance();
     _p = p;
@@ -99,7 +133,11 @@ class Progress extends ChangeNotifier {
     welcomed = p.getBool('welcomed') ?? false;
     storePro = p.getBool('pro') ?? false;
     pinPro = p.getBool('pinPro') ?? false;
-    pro = kIsWeb || storePro || pinPro;
+    grantPro = p.getBool('grantPro') ?? false;
+    adminHearts = p.getInt('adminHearts') ?? 0;
+    adminUnlimitedHearts = p.getBool('adminUnlimitedHearts') ?? false;
+    boardHidden = p.getBool('boardHidden') ?? false;
+    pro = kIsWeb || storePro || pinPro || grantPro;
     sfx = p.getBool('sfx') ?? true;
     music = p.getBool('music') ?? true;
     haptics = p.getBool('haptics') ?? true;
@@ -136,6 +174,15 @@ class Progress extends ChangeNotifier {
       final k = s.lastIndexOf(':');
       if (k > 0) quest[s.substring(0, k)] = int.tryParse(s.substring(k + 1)) ?? 0;
     }
+    review.clear();
+    for (final s in p.getStringList('review') ?? const <String>[]) {
+      final parts = s.split('|');
+      if (parts.length == 3) review[parts[0]] = (int.tryParse(parts[1]) ?? 0, parts[2]);
+    }
+    repairDate = p.getString('repairDate') ?? '';
+    dailyDate = p.getString('dailyDate') ?? '';
+    dailyOk = p.getBool('dailyOk') ?? false;
+    protocol = p.getString('protocol') ?? '';
     freezeUsed = 0;
     final before = '$lastDay|$weekId|$league';
     _applyFreezes();
@@ -163,7 +210,7 @@ class Progress extends ChangeNotifier {
     if (last == null) return;
     final n = DateTime.now();
     final today0 = DateTime(n.year, n.month, n.day);
-    final missed = today0.difference(DateTime(last.year, last.month, last.day)).inDays - 1;
+    final missed = daysBetween(last, n) - 1;
     if (missed <= 0 || missed > freezes) return;
     freezes -= missed;
     freezeUsed += missed;
@@ -257,12 +304,17 @@ class Progress extends ChangeNotifier {
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
   /// ISO-8601 hafta kimliği, örn. 2026-W43. Haftalık sıralama bununla gruplanır.
+  /// UTC ile hesaplanır: yerel saatle yaz saati geçişindeki 23 saatlik gün hafta numarasını bir geri kaydırıyordu.
   static String weekOf(DateTime d) {
-    final day = DateTime(d.year, d.month, d.day);
+    final day = DateTime.utc(d.year, d.month, d.day);
     final thursday = day.add(Duration(days: 4 - day.weekday));
-    final week = (thursday.difference(DateTime(thursday.year, 1, 1)).inDays ~/ 7) + 1;
+    final week = (thursday.difference(DateTime.utc(thursday.year, 1, 1)).inDays ~/ 7) + 1;
     return '${thursday.year}-W${week.toString().padLeft(2, '0')}';
   }
+
+  /// İki tarih arasındaki takvim günü farkı (yaz saati geçişinden etkilenmez).
+  static int daysBetween(DateTime from, DateTime to) =>
+      DateTime.utc(to.year, to.month, to.day).difference(DateTime.utc(from.year, from.month, from.day)).inDays;
 
   String get today => _fmt(DateTime.now());
   String get currentWeek => weekOf(DateTime.now());
@@ -273,8 +325,7 @@ class Progress extends ChangeNotifier {
     if (lastDay.isEmpty) return 0;
     final last = DateTime.tryParse(lastDay);
     if (last == null) return 0;
-    final n = DateTime.now();
-    final diff = DateTime(n.year, n.month, n.day).difference(DateTime(last.year, last.month, last.day)).inDays;
+    final diff = daysBetween(last, DateTime.now());
     return diff <= 1 ? streak : 0;
   }
 
@@ -291,6 +342,75 @@ class Progress extends ChangeNotifier {
     if (rhythmId == null) return;
     final s = stats.putIfAbsent(rhythmId, () => [0, 0]);
     s[ok ? 0 : 1]++;
+    _reviewNote(rhythmId, ok);
+  }
+
+  // ── Hata defteri ──
+  String _dayPlus(int days) {
+    final n = DateTime.now();
+    return _fmt(DateTime(n.year, n.month, n.day + days));
+  }
+
+  void _reviewNote(String id, bool ok) {
+    final cur = review[id];
+    if (!ok) {
+      review[id] = (0, _dayPlus(1));
+    } else if (cur != null && cur.$2.compareTo(today) <= 0) {
+      final level = cur.$1 + 1;
+      if (level >= reviewDays.length) {
+        review.remove(id);
+      } else {
+        review[id] = (level, _dayPlus(reviewDays[level]));
+      }
+    } else {
+      return;
+    }
+    _p?.setStringList('review', [for (final e in review.entries) '${e.key}|${e.value.$1}|${e.value.$2}']);
+  }
+
+  /// Bugün tekrarı gelmiş ritimler (en eski önce).
+  List<String> get reviewDue {
+    final out = [for (final e in review.entries) if (e.value.$2.compareTo(today) <= 0) e];
+    out.sort((a, b) => a.value.$2.compareTo(b.value.$2));
+    return [for (final e in out) e.key];
+  }
+
+  // ── Seri onarma ──
+  /// Dün kaçırılan bir günle bozulan seri, bugün ve haftada bir kez kurtarılabilir. Kurtarılabilecek seri ya da 0.
+  int get repairableStreak {
+    if (streak < 2 || lastDay.isEmpty || lastDay == today) return 0;
+    if (lastDay != _dayPlus(-2)) return 0;
+    final last = DateTime.tryParse(repairDate);
+    if (last != null && daysBetween(last, DateTime.now()) < 7) return 0;
+    return streak;
+  }
+
+  Future<void> repairStreak() async {
+    if (repairableStreak == 0) return;
+    lastDay = _dayPlus(-1);
+    repairDate = today;
+    await _p?.setString('repairDate', repairDate);
+    await _save();
+    notifyListeners();
+  }
+
+  // ── Günün ritmi ──
+  bool get dailyDone => dailyDate == today;
+
+  Future<void> finishDaily(bool ok, int gained) async {
+    dailyDate = today;
+    dailyOk = ok;
+    await _p?.setString('dailyDate', dailyDate);
+    await _p?.setBool('dailyOk', ok);
+    if (gained > 0) _addXp(gained);
+    await _save();
+    notifyListeners();
+  }
+
+  Future<void> setProtocol(String v) async {
+    protocol = v;
+    await _p?.setString('protocol', v);
+    notifyListeners();
   }
 
   /// En az [minTries] denemesi olan ritimler, hata oranına göre en kötüden iyiye.
@@ -354,15 +474,103 @@ class Progress extends ChangeNotifier {
   Future<void> setPro(bool v) async {
     if (storePro == v) return;
     storePro = v;
-    pro = kIsWeb || storePro || pinPro;
+    pro = kIsWeb || storePro || pinPro || grantPro;
     await _p?.setBool('pro', v);
+    notifyListeners();
+  }
+
+  /// Firebase'den elle verilen Pro. Konsolda kaldırılınca bir sonraki eşitlemede kapanır.
+  Future<void> setGrantPro(bool v) async {
+    if (grantPro == v) return;
+    grantPro = v;
+    pro = kIsWeb || storePro || pinPro || grantPro;
+    await _p?.setBool('grantPro', v);
+    notifyListeners();
+  }
+
+  /// Firebase'den gelen kalıcı ayarlar (her eşitlemede okunur).
+  Future<void> setAdminLive({required int hearts, required bool unlimitedHearts, required bool hidden}) async {
+    final h = hearts.clamp(0, 99).toInt();
+    if (adminHearts == h && adminUnlimitedHearts == unlimitedHearts && boardHidden == hidden) return;
+    adminHearts = h;
+    adminUnlimitedHearts = unlimitedHearts;
+    boardHidden = hidden;
+    await _p?.setInt('adminHearts', h);
+    await _p?.setBool('adminUnlimitedHearts', unlimitedHearts);
+    await _p?.setBool('boardHidden', hidden);
+    notifyListeners();
+  }
+
+  /// Firebase'den elle yapılan tek seferlik düzenleme (grants/{uid} belgesindeki `set` haritası).
+  /// Yalnızca verilen alanlar değişir; bilinmeyen alanlar yok sayılır.
+  Future<void> adminApply(Map<String, dynamic> m) async {
+    int? intOf(String k) {
+      final v = m[k];
+      return v is num ? math.max(0, v.toInt()) : null;
+    }
+
+    if (m['resetProgress'] == true) await reset();
+    final x = intOf('xp');
+    if (x != null) xp = x;
+    final wx = intOf('weekXp');
+    if (wx != null) {
+      weekId = currentWeek;
+      weekXp = wx;
+    }
+    final dx = intOf('todayXp');
+    if (dx != null) {
+      dayXpDate = today;
+      dayXp = dx;
+    }
+    final st = intOf('streak');
+    if (st != null) {
+      streak = st;
+      // Seri bugün çalışılmış sayılır; ekranda hemen görünür ve gece yarısı bozulmaz.
+      lastDay = st > 0 ? today : '';
+      if (streak > bestStreak) bestStreak = streak;
+    }
+    final bs = intOf('bestStreak');
+    if (bs != null) bestStreak = math.max(bs, streak);
+    final fr = intOf('freezes');
+    if (fr != null) freezes = fr;
+    final gh = intOf('goldHearts');
+    if (gh != null) goldHearts = gh;
+    final lg = intOf('league');
+    if (lg != null) league = lg.clamp(0, promoteXp.length - 1).toInt();
+    final bb = intOf('blitzBest');
+    if (bb != null) blitzBest = bb;
+    final bc = intOf('bestCombo');
+    if (bc != null) bestCombo = bc;
+    final n = m['name'];
+    if (n is String && n.trim().length >= 2) {
+      name = n.trim();
+      await _p?.setString('name', name);
+    }
+    if (m['unlockAll'] == true) {
+      for (final l in kAllLessons) {
+        stars.putIfAbsent(l.id, () => 3);
+      }
+    }
+    final done = m['completeLessons'];
+    if (done is List) {
+      for (final id in done.whereType<String>()) {
+        if ((stars[id] ?? 0) < 3) stars[id] = 3;
+      }
+    }
+    final undo = m['removeLessons'];
+    if (undo is List) {
+      for (final id in undo.whereType<String>()) {
+        stars.remove(id);
+      }
+    }
+    await _save();
     notifyListeners();
   }
 
   /// Gizli PIN: Pro'yu açar ya da kapatır. Yeni durumu döner.
   Future<bool> togglePinPro() async {
     pinPro = !pinPro;
-    pro = kIsWeb || storePro || pinPro;
+    pro = kIsWeb || storePro || pinPro || grantPro;
     await _p?.setBool('pinPro', pinPro);
     notifyListeners();
     return pinPro;
@@ -399,6 +607,11 @@ class Progress extends ChangeNotifier {
 
   /// İlerlemeyi siler. Pro üyelik, ad ve ayarlar silinmez.
   Future<void> reset() async {
+    review.clear();
+    repairDate = '';
+    dailyDate = '';
+    dailyOk = false;
+    await _p?.setStringList('review', const <String>[]);
     xp = 0;
     streak = 0;
     bestStreak = 0;

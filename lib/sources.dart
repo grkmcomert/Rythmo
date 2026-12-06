@@ -15,14 +15,14 @@ final _yearRe = RegExp(r'\b(?:19|20)\d{2}\b');
 /// Atlas kartında etiket olarak gösterilen kısa adlar (kılavuz + yıl). Yıl [Source.year] ile uyumlu olmalı.
 const kSourceShort = <String, String>{
   'ahaAls': 'AHA ALS 2025',
-  'ercAls': 'ERC ALS 2021',
+  'ercAls': 'ERC ALS 2025',
   'ecgStd': 'AHA/ACC/HRS EKG 2007',
   'ecgIvcd': 'AHA/ACCF/HRS EKG iletim 2009',
   'brady': 'ACC/AHA/HRS Bradikardi 2018',
-  'svt': 'ACC/AHA/HRS SVT 2015',
-  'svtEsc': 'ESC SVT 2019',
-  'af': 'ACC/AHA AF 2023',
-  'afEsc': 'ESC AF 2024',
+  'svt': 'ACC/AHA/HRS Supraventricular Tachycardia 2015',
+  'svtEsc': 'ESC Supraventricular Tachycardia 2019',
+  'af': 'ACC/AHA Atrial Fibrillation 2023',
+  'afEsc': 'ESC Atrial Fibrillation 2024',
   'va': 'AHA/ACC/HRS Ventriküler aritmi 2017',
   'vaEsc': 'ESC Ventriküler aritmi 2022',
   'tdp': 'AHA/ACCF Torsades 2010',
@@ -36,9 +36,9 @@ const kSources = <String, Source>{
     '10.1161/CIR.0000000000001376',
   ),
   'ercAls': Source(
-    'European Resuscitation Council Guidelines 2021: Adult advanced life support',
-    'Soar J, et al. Resuscitation. 2021;161:115-151.',
-    '10.1016/j.resuscitation.2021.02.010',
+    'European Resuscitation Council Guidelines 2025: Adult Advanced Life Support',
+    'Soar J, et al. Resuscitation. 2025;215(Suppl 1):110769.',
+    '10.1016/j.resuscitation.2025.110769',
   ),
   'ecgStd': Source(
     'Recommendations for the Standardization and Interpretation of the Electrocardiogram (AHA/ACC/HRS, Part I)',
@@ -100,7 +100,7 @@ const kSources = <String, Source>{
 /// Her ritmin kartında gösterilen kaynaklar. ECG ölçütleri her kartta, tedavi kılavuzları ritme göre.
 const kRhythmSources = <String, List<String>>{
   'nsr': ['ecgStd', 'ahaAls'],
-  'sinBrady': ['ecgStd', 'brady', 'ahaAls'],
+  'sinBrady': ['ecgStd', 'brady', 'ahaAls', 'ercAls'],
   'sinTachy': ['ecgStd', 'svt', 'ahaAls'],
   'sinArr': ['ecgStd', 'brady'],
   'pac': ['ecgStd', 'svtEsc'],

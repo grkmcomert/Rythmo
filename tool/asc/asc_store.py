@@ -1,4 +1,4 @@
-"""Rythmo: App Store Connect mağaza sayfasını günceller (App Store Connect API).
+"""Rhythmo: App Store Connect mağaza sayfasını günceller (App Store Connect API).
 
 fastlane/metadata/<yerel>/*.txt  -> ad, alt başlık, açıklama, anahtar kelimeler, tanıtım metni,
                                     sürüm notları, destek / pazarlama / gizlilik bağlantıları

@@ -21,7 +21,7 @@ class Medal {
 bool _done(Progress p, String id) => p.isDone(id);
 
 final List<Medal> kMedals = [
-  Medal('first', 'İlk Atış', 'First Beat', 'İlk dersini tamamla.', 'Complete your first lesson.', Icons.favorite_rounded, C.heart, C.heartDark, (p) => p.doneCount >= 1, teaser: true),
+  Medal('first', 'İlk Atım', 'First Beat', 'İlk dersini tamamla.', 'Complete your first lesson.', Icons.favorite_rounded, C.heart, C.heartDark, (p) => p.doneCount >= 1, teaser: true),
   Medal('streak3', 'Isınma Turu', 'Warm-Up', '3 gün üst üste çalış.', 'Study 3 days in a row.', Icons.local_fire_department_rounded, C.orange, C.orangeDark, (p) => p.bestStreak >= 3, teaser: true),
   Medal('perfect1', 'Kusursuz', 'Flawless', 'Bir dersi hiç hata yapmadan bitir.', 'Finish a lesson without a single mistake.', Icons.star_rounded, C.sun, C.sunDark, (p) => p.perfectCount >= 1, teaser: true),
   Medal('streak7', 'Haftalık Ritim', 'Weekly Rhythm', '7 gün üst üste çalış.', 'Study 7 days in a row.', Icons.calendar_month_rounded, C.sky, C.skyDark, (p) => p.bestStreak >= 7),
@@ -30,8 +30,8 @@ final List<Medal> kMedals = [
   Medal('xp500', 'Yarım Bin', 'Half a Thousand', 'Toplam 500 XP topla.', 'Earn 500 XP in total.', Icons.bolt_rounded, C.sun, C.sunDark, (p) => p.xp >= 500),
   Medal('xp2000', 'Çalışkan Arı', 'Busy Bee', 'Toplam 2000 XP topla.', 'Earn 2000 XP in total.', Icons.rocket_launch_rounded, C.orange, C.orangeDark, (p) => p.xp >= 2000),
   Medal('sinus', 'Sinüs Ustası', 'Sinus Master', 'Sinüs sınavını geç.', 'Pass the sinus quiz.', Icons.waves_rounded, C.mint, C.mintDark, (p) => _done(p, 'v_sinus')),
-  Medal('atrial', 'Atriyal Avcı', 'Atrial Hunter', 'Atriyal sınavı geç.', 'Pass the atrial quiz.', Icons.grain_rounded, C.sky, C.skyDark, (p) => _done(p, 'v_atriyal')),
-  Medal('ventr', 'Geniş QRS Avcısı', 'Wide QRS Hunter', 'Ventriküler sınavı geç.', 'Pass the ventricular quiz.', Icons.track_changes_rounded, C.orange, C.orangeDark, (p) => _done(p, 'v_ventrikuler')),
+  Medal('atrial', 'Atriyal Avcı', 'Atrial Hunter', 'Atriyal ritimler sınavını geç.', 'Pass the atrial quiz.', Icons.grain_rounded, C.sky, C.skyDark, (p) => _done(p, 'v_atriyal')),
+  Medal('ventr', 'Geniş QRS Avcısı', 'Wide QRS Hunter', 'Ventriküler ritimler sınavını geç.', 'Pass the ventricular quiz.', Icons.track_changes_rounded, C.orange, C.orangeDark, (p) => _done(p, 'v_ventrikuler')),
   Medal('arrest', 'Kalp Durması Kahramanı', 'Arrest Hero', 'Kalp durması sınavını geç.', 'Pass the cardiac arrest quiz.', Icons.electric_bolt_rounded, C.heart, C.heartDark, (p) => _done(p, 'v_arrest')),
   Medal('blocks', 'Blok Bilgesi', 'Block Sage', 'Blok sınavını geç.', 'Pass the block quiz.', Icons.link_off_rounded, C.teal, C.tealDark, (p) => _done(p, 'v_blok')),
   Medal('atlas', 'Tam Atlas', 'Full Atlas', 'Tüm ritim derslerini bitir.', 'Finish every rhythm lesson.', Icons.menu_book_rounded, C.grape, C.grapeDark, (p) => p.atlasEver || learnedRhythms().length >= kRhythms.length),

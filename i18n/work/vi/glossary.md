@@ -1,4 +1,4 @@
-# Rythmo vi glossary
+# Rhythmo vi glossary
 
 Register: informal "bạn". Abbreviations: English clinical abbreviations kept (AF, VT, VF, SVT, PVC, PAC, PEA, MAT), as used by Vietnamese clinicians. Decimal comma. bpm = lần/phút.
 

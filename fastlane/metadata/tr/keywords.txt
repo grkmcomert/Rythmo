@@ -1,1 +1,1 @@
-ecg,aritmi,ritim,kalp,acls,hemşire,paramedik,acil,tıp,monitör,şerit,kardiyoloji,defibrilasyon
+ecg,aritmi,elektrokardiyogram,şerit,hemşire,paramedik,acls,fibrilasyon,taşikardi,bradikardi,quiz

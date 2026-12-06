@@ -8,12 +8,18 @@ service cloud.firestore {
         && request.resource.data.name.size() <= 16;
     }
 
+    // Sıralamadaki PRO rozeti: varsa bool olmalı.
+    function validPro() {
+      return !('pro' in request.resource.data) || request.resource.data.pro is bool;
+    }
+
     // Tüm zamanlar sıralaması
     match /users/{uid} {
       allow read: if request.auth != null;
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && validName()
+        && validPro()
         && request.resource.data.xp is int
         && request.resource.data.xp >= 0
         && request.resource.data.xp <= 2000000
@@ -27,11 +33,24 @@ service cloud.firestore {
       allow create, update: if request.auth != null
         && request.auth.uid == uid
         && validName()
+        && validPro()
         && request.resource.data.xp is int
         && request.resource.data.xp >= 0
         && request.resource.data.xp <= 100000
         && (resource == null || request.resource.data.xp >= resource.data.xp);
       allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Oyuncu özeti: uygulama yazar, yalnızca sahibi okur. Konsoldan bakmak içindir (ADMIN.md).
+    match /players/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Elle yönetim (Pro, kalpler, gizleme, tek seferlik düzenleme): yalnızca Firebase konsolundan
+    // (ya da Admin SDK ile) yazılır. Kullanıcı sadece kendi belgesini okuyabilir. Alanlar: ADMIN.md.
+    match /grants/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
     }
   }
 }

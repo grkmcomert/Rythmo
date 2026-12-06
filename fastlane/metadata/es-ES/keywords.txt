@@ -1,1 +1,1 @@
-ekg,arritmia,corazón,acls,enfermería,tes,urgencias,monitor,tira,cardiología,desfibrilación
+electrocardiograma,ekg,arritmia,cardiología,enfermería,urgencias,tira,tsv,simulador,reanimación

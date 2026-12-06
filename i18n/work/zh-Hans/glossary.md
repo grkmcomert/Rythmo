@@ -1,7 +1,7 @@
-# Rythmo glossary: Simplified Chinese (zh-Hans)
+# Rhythmo glossary: Simplified Chinese (zh-Hans)
 
 Register: informal 你, friendly game tone. Decimal point "."; ranges keep "-" (60-100). Seconds: 秒 (0.04 秒). bpm: 次/分.
-Do not translate: Rythmo, Pulsi, Pro, XP, lead "II", URLs, ×2.
+Do not translate: Rhythmo, Pulsi, Pro, XP, lead "II", URLs, ×2.
 
 ## Clinical
 

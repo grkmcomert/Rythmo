@@ -4,10 +4,12 @@ import 'package:flutter/material.dart';
 import 'audio.dart';
 import 'cloud.dart';
 import 'course.dart';
+import 'extras.dart';
 import 'game.dart';
 import 'l10n.dart';
 import 'mascot.dart';
 import 'reminders.dart';
+import 'rhythm_name.dart';
 import 'rhythms.dart';
 import 'state.dart';
 import 'strip.dart';
@@ -140,12 +142,85 @@ class AnswerFlash extends StatelessWidget {
   }
 }
 
+/// Doğru cevapta ekranın ortasından yukarı süzülen "+N XP". Her yeni [id]'de yeniden oynar; [id] 0 ise görünmez.
+class XpPop extends StatelessWidget {
+  const XpPop({super.key, required this.id, required this.xp, this.multiplier = 1});
+  final int id, xp, multiplier;
+
+  @override
+  Widget build(BuildContext context) {
+    if (id == 0 || xp <= 0) return const SizedBox.shrink();
+    final hot = multiplier > 1;
+    return IgnorePointer(
+      child: Align(
+        alignment: const Alignment(0, -.15),
+        child: TweenAnimationBuilder<double>(
+          key: ValueKey(id),
+          tween: Tween(begin: 0, end: 1),
+          duration: const Duration(milliseconds: 950),
+          curve: Curves.easeOutCubic,
+          builder: (_, v, child) {
+            final pop = Curves.elasticOut.transform((v * 2.2).clamp(0.0, 1.0).toDouble());
+            final fade = v < .65 ? 1.0 : (1 - (v - .65) / .35).clamp(0.0, 1.0).toDouble();
+            return Opacity(
+              opacity: fade,
+              child: Transform.translate(
+                offset: Offset(0, -70 * v),
+                child: Transform.scale(scale: .5 + .6 * pop, child: child),
+              ),
+            );
+          },
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+            decoration: BoxDecoration(
+              color: hot ? C.orange : C.sun,
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: [BoxShadow(color: hot ? C.orangeDark : C.sunDark, offset: const Offset(0, 4))],
+            ),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.bolt_rounded, color: Colors.white, size: 22),
+              Text('+$xp XP', style: ts(20, 900, Colors.white, 1)),
+              if (hot) ...[const SizedBox(width: 6), Text('×$multiplier', style: ts(15, 900, Colors.white, 1))],
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Çocuğunu kısa bir an sağa sola sallar ve büyütür (kalp kaybı). Her yeni [id]'de yeniden oynar.
+class HitShake extends StatelessWidget {
+  const HitShake({super.key, required this.id, required this.child});
+  final int id;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    if (id == 0 || MediaQuery.disableAnimationsOf(context)) return child;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(id),
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 520),
+      builder: (_, v, c) {
+        final damp = 1 - v;
+        return Transform.translate(
+          offset: Offset(sin(v * pi * 7) * 9 * damp, 0),
+          child: Transform.scale(scale: 1 + .25 * sin(v * pi) * damp, child: c),
+        );
+      },
+      child: child,
+    );
+  }
+}
+
 /// Renkli bilgi şeridi (sonuç ekranı, Atlas, yol).
 class NoticeBanner extends StatelessWidget {
-  const NoticeBanner({super.key, required this.icon, required this.color, required this.text, this.onTap});
+  const NoticeBanner({super.key, required this.icon, required this.color, required this.text, this.rhythmId, this.onTap});
   final IconData icon;
   final Color color;
   final String text;
+  final String? rhythmId;
   final VoidCallback? onTap;
 
   @override
@@ -159,7 +234,7 @@ class NoticeBanner extends StatelessWidget {
         child: Row(children: [
           Icon(icon, color: color, size: 26),
           const SizedBox(width: 10),
-          Expanded(child: Text(text, style: ts(14.5, 800, Color.lerp(color, Colors.black, .35)!, 1.3))),
+          Expanded(child: RhythmNameText(text, rhythmId: rhythmId, style: ts(14.5, 800, Color.lerp(color, Colors.black, .35)!, 1.3))),
           if (onTap != null) Icon(Icons.chevron_right_rounded, color: color, size: 24),
         ]),
       ),
@@ -246,7 +321,7 @@ class ChestCardState extends State<ChestCard> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(t('Sürpriz sandık!', 'Surprise chest!'), style: ts(18, 900, const Color(0xFF8A6100), 1.1)),
-              Text(t('İçinde ne var? Açmak için dokun.', 'What’s inside? Tap to open.'), style: ts(13.5, 800, const Color(0xFF8A6100), 1.25)),
+              Text(t('Ödülünü görmek için sandığa dokun.', 'What’s inside? Tap to open.'), style: ts(13.5, 800, const Color(0xFF8A6100), 1.25)),
             ]),
           ),
         ]),
@@ -264,18 +339,20 @@ Future<void> celebrate(BuildContext context, {required IconData icon, required C
   } else {
     Audio.tap();
   }
+  final reduceMotion = MediaQuery.disableAnimationsOf(context);
+  final duration = reduceMotion ? Duration.zero : studyTransition;
   return showGeneralDialog<void>(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'celebrate',
     barrierColor: const Color(0x99140F22),
-    transitionDuration: const Duration(milliseconds: 380),
+    transitionDuration: duration,
     transitionBuilder: (_, a, __, child) => FadeTransition(
       opacity: a,
-      child: ScaleTransition(scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack), child: child),
+      child: child,
     ),
     pageBuilder: (ctx, _, __) => Stack(children: [
-      if (confetti) const Positioned.fill(child: Confetti()),
+      if (confetti && !reduceMotion) const Positioned.fill(child: Confetti()),
       Center(
         child: Material(
           color: Colors.transparent,
@@ -286,8 +363,8 @@ Future<void> celebrate(BuildContext context, {required IconData icon, required C
             child: Column(mainAxisSize: MainAxisSize.min, children: [
               TweenAnimationBuilder<double>(
                 tween: Tween(begin: 0, end: 1),
-                duration: const Duration(milliseconds: 900),
-                curve: Curves.elasticOut,
+                duration: duration,
+                curve: Curves.easeOut,
                 builder: (_, v, child) => Transform.scale(scale: v, child: child),
                 child: Container(
                   width: 110,
@@ -425,8 +502,8 @@ class _QuestSheetState extends State<_QuestSheet> {
         final ready = questChestReady;
         final claimed = Progress.i.questDate == Progress.i.today && Progress.i.questClaimed;
         return Container(
-          padding: EdgeInsets.fromLTRB(22, 14, 22, 22 + MediaQuery.of(context).padding.bottom),
-          decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+          padding: EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, Space.lg + MediaQuery.paddingOf(context).bottom),
+          decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(Corners.pill))),
           // Büyük yazı boyutunda küçük ekrana sığmazsa kaydırılır (taşmaz).
           child: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -434,9 +511,9 @@ class _QuestSheetState extends State<_QuestSheet> {
             const SizedBox(height: 16),
             Row(children: [
               Expanded(child: Text(t('Günlük görevler', 'Daily quests'), style: Txt.h2)),
-              const Icon(Icons.schedule_rounded, size: 18, color: C.inkSoft),
-              const SizedBox(width: 4),
-              Text(_untilMidnight(), style: Txt.small),
+              const Icon(Icons.schedule_rounded, size: 18, color: C.englishName),
+              const SizedBox(width: Space.xs),
+              Text(_untilMidnight(), style: Txt.small.copyWith(color: C.englishName)),
             ]),
             const SizedBox(height: 4),
             Text(t('Üçünü de bitir, günlük sandığı aç.', 'Finish all three to open the daily chest.'), style: Txt.bodySoft),
@@ -447,6 +524,7 @@ class _QuestSheetState extends State<_QuestSheet> {
               for (var i = 0; i < _opened!.length; i++) ...[RewardTile(reward: _opened![i], delay: i * 250), const SizedBox(height: 8)],
             ] else if (ready)
               Wiggle(
+                active: !MediaQuery.disableAnimationsOf(context),
                 child: PuffButton(
                   color: C.sun,
                   shadow: C.sunDark,
@@ -746,11 +824,12 @@ class _BlitzScreenState extends State<BlitzScreen> {
   @override
   Widget build(BuildContext context) {
     final frac = (_left / _len).clamp(0.0, 1.0).toDouble();
-    final barColor = _left > 20 ? C.mint : (_left > 10 ? C.sun : C.heart);
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
+    final barColor = _left <= 10 && _phase == 1 ? C.heartDark : C.heart;
     return Scaffold(
       backgroundColor: Colors.white,
       body: Stack(children: [
-        if (_phase == 2 && _record) const Positioned.fill(child: Confetti()),
+        if (_phase == 2 && _record && !reduceMotion) const Positioned.fill(child: Confetti()),
         SafeArea(
           child: Column(children: [
             Padding(
@@ -765,20 +844,23 @@ class _BlitzScreenState extends State<BlitzScreen> {
                 ),
                 Expanded(
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
-                    child: LinearProgressIndicator(value: _phase == 0 ? 1 : frac, minHeight: 16, backgroundColor: C.line, valueColor: AlwaysStoppedAnimation(barColor)),
+                    borderRadius: BorderRadius.circular(Corners.control),
+                    child: LinearProgressIndicator(value: _phase == 0 ? 1 : frac, minHeight: Space.sm, backgroundColor: C.line, valueColor: AlwaysStoppedAnimation(barColor)),
                   ),
                 ),
                 const SizedBox(width: 12),
                 const Icon(Icons.timer_rounded, color: C.inkSoft, size: 24),
                 const SizedBox(width: 2),
-                SizedBox(width: 30, child: Text('${_left.ceil().clamp(0, 99)}', style: ts(19, 900, _left <= 10 && _phase == 1 ? C.heart : C.ink))),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minWidth: 36),
+                  child: Text('${_left.ceil().clamp(0, 99)}', style: ts(19, 900, _left <= 10 && _phase == 1 ? C.heartDark : C.ink)),
+                ),
               ]),
             ),
             Expanded(child: switch (_phase) { 0 => _intro(), 1 => _game(), _ => _result() }),
           ]),
         ),
-        if (_phase == 1) Positioned.fill(child: AnswerFlash(id: _flash, ok: _flashOk)),
+        if (_phase == 1 && !reduceMotion) Positioned.fill(child: AnswerFlash(id: _flash, ok: _flashOk)),
       ]),
     );
   }
@@ -791,7 +873,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
         Expanded(
           child: Bubble(
             child: Text(
-              t('60 saniyede tanıyabildiğin kadar ritmi tanı! Yanlış cevap 3 saniye götürür, kombo yap!', 'Name as many rhythms as you can in 60 seconds! A wrong answer costs 3 seconds, so build combos!'),
+              t('60 saniyede olabildiğince çok ritim tanı. Yanlış cevap 3 saniye götürür. Üst üste doğru cevaplarla kombo yap.', 'Name as many rhythms as you can in 60 seconds! A wrong answer costs 3 seconds, so build combos!'),
               style: ts(16, 800, C.ink, 1.3),
             ),
           ),
@@ -809,7 +891,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
         ]),
       ),
       const SizedBox(height: 12),
-      Text(t('{0} öğrendiğin ritimden sorular gelir. Ne kadar çok ders, o kadar zor tur!', 'Questions come from the {0} rhythms you have learned. More lessons, tougher rounds!', [_pool.length]), style: Txt.bodySoft),
+      Text(t('Sorular öğrendiğin {0} ritimden geliyor. Yeni ritimler öğrendikçe tur çeşitlenir.', 'Questions come from the {0} rhythms you have learned. More lessons, tougher rounds!', [_pool.length]), style: Txt.bodySoft),
       const SizedBox(height: 24),
       PuffButton(color: C.heart, shadow: C.heartDark, onTap: _start, child: Text(t('BAŞLA', 'START'))),
     ]);
@@ -825,8 +907,8 @@ class _BlitzScreenState extends State<BlitzScreen> {
         TweenAnimationBuilder<double>(
           key: ValueKey(_score),
           tween: Tween(begin: 1.4, end: 1),
-          duration: const Duration(milliseconds: 400),
-          curve: Curves.elasticOut,
+          duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : studyTransition,
+          curve: Curves.easeOut,
           builder: (_, s, child) => Transform.scale(scale: s, child: child),
           child: Text('$_score', style: ts(30, 900, C.heart, 1)),
         ),
@@ -838,7 +920,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
         ],
       ]),
       const SizedBox(height: 10),
-      Text(q.prompt, style: ts(17, 800, C.ink, 1.3)),
+      RhythmNameText(q.prompt, rhythmId: q.promptRhythmId, findMentions: true, style: ts(17, 800, C.ink, 1.3)),
       const SizedBox(height: 12),
       if (q.kind == QKind.strip) ...[
         EcgStrip(key: ValueKey('b$_qn'), rhythmId: q.stripId!, seed: q.seed, height: 150, animateIn: false),
@@ -849,6 +931,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
           padding: const EdgeInsets.only(bottom: 10),
           child: _BlitzOpt(
             text: q.options[i],
+            rhythmId: q.optionRhythmId(i),
             state: _picked == null ? 0 : (i == q.answer ? 2 : (i == _picked ? 3 : 4)),
             onTap: () => _answer(i),
           ),
@@ -858,13 +941,13 @@ class _BlitzScreenState extends State<BlitzScreen> {
 
   Widget _result() {
     return ListView(padding: const EdgeInsets.fromLTRB(24, 10, 24, 24), children: [
-      Pulsi(size: 160, mood: _score > 0 ? PulsiMood.cheer : PulsiMood.sad),
+      Center(child: Pulsi(size: 160, mood: _score > 0 ? PulsiMood.cheer : PulsiMood.sad)),
       const SizedBox(height: 8),
       Text(_record ? t('YENİ REKOR!', 'NEW RECORD!') : t('Süre doldu!', 'Time’s up!'), style: Txt.h1, textAlign: TextAlign.center),
       const SizedBox(height: 4),
       Text(
         _record
-            ? t('Eski rekorun {0} idi. Şimdi çıta {1}!', 'Your old record was {0}. The bar is now {1}!', [_prevBest, _score])
+            ? t('Önceki rekorun {0}. Şimdi {1} puana ulaştın!', 'Your old record was {0}. The bar is now {1}!', [_prevBest, _score])
             : t('Rekorun {0}. {1} doğru daha ve yeni rekor senin!', 'Your record is {0}. {1} more and the record is yours!', [Progress.i.blitzBest, max(1, Progress.i.blitzBest - _score + 1)]),
         style: Txt.bodySoft,
         textAlign: TextAlign.center,
@@ -880,6 +963,15 @@ class _BlitzScreenState extends State<BlitzScreen> {
       if (_record) ...[const SizedBox(height: 14), const ChestCard()],
       const SizedBox(height: 22),
       PuffButton(color: C.heart, shadow: C.heartDark, onTap: _start, child: Text(t('BİR DAHA!', 'AGAIN!'))),
+      if (_score > 0) ...[
+        const SizedBox(height: 10),
+        PuffButton(
+          color: C.grape,
+          shadow: C.grapeDark,
+          onTap: () => copyShare(context, challengeText(_score)),
+          child: Text(t('ARKADAŞINA MEYDAN OKU', 'CHALLENGE A FRIEND')),
+        ),
+      ],
       const SizedBox(height: 6),
       TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(t('BİTİR', 'DONE'), style: ts(15, 900, C.inkSoft, 1, .8))),
     ]);
@@ -910,8 +1002,9 @@ class _Mini extends StatelessWidget {
 }
 
 class _BlitzOpt extends StatelessWidget {
-  const _BlitzOpt({required this.text, required this.state, required this.onTap});
+  const _BlitzOpt({required this.text, this.rhythmId, required this.state, required this.onTap});
   final String text;
+  final String? rhythmId;
   final int state; // 0 boş, 2 doğru, 3 yanlış, 4 soluk
   final VoidCallback onTap;
 
@@ -933,7 +1026,7 @@ class _BlitzOpt extends StatelessWidget {
             border: Border.all(color: border, width: 2.4),
             boxShadow: [BoxShadow(color: border, offset: const Offset(0, 3))],
           ),
-          child: Text(text, style: ts(16, 800, C.ink, 1.25)),
+          child: RhythmNameText(text, rhythmId: rhythmId, findMentions: true, style: ts(16, 800, C.ink, 1.25)),
         ),
       ),
     );

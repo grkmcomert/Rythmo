@@ -1,0 +1,762 @@
+{
+  "ar-SA": {
+    "learn": [
+      "تعلّم تخطيط القلب باللعب",
+      "تمارين قصيرة في ٥ دقائق يوميًا"
+    ],
+    "monitor": [
+      "تخطيط القلب كما يظهر على الشاشة",
+      "شريط متحرك بسرعة ٢٥ مم/ث"
+    ],
+    "quiz": [
+      "تعلّم ثم اختبر نفسك",
+      "اقرأ الشريط واختر نظم القلب الصحيح"
+    ],
+    "field": [
+      "ماذا تفعل في الميدان؟",
+      "اطّلع على إرشادات التعامل مع اضطرابات النظم"
+    ],
+    "cases": [
+      "محاكاة الحالات السريرية",
+      "المحاكاة متاحة بالإنجليزية والتركية"
+    ],
+    "atlas": [
+      "أكمل أطلس نظم القلب",
+      "افتح بطاقات جديدة كلما تقدّمت"
+    ],
+    "rewards": [
+      "اكسب نقاط الخبرة واجمع النجوم",
+      "واظب على التمرين وافتح شارات جديدة"
+    ],
+    "quests": [
+      "تحديات يومية",
+      "أكمل ثلاثة تحديات وافتح الصندوق"
+    ],
+    "ranks": [
+      "تقدّم في ترتيب المتصدرين",
+      "نافس بقية المتعلمين كل أسبوع"
+    ]
+  },
+  "de-DE": {
+    "learn": [
+      "Spielend EKG lernen",
+      "Kurze Lektionen in 5 Minuten am Tag"
+    ],
+    "monitor": [
+      "EKG wie am Monitor",
+      "Animierte Streifen bei 25 mm/s"
+    ],
+    "quiz": [
+      "Erst lernen, dann testen",
+      "EKG-Streifen lesen, Rhythmus erkennen"
+    ],
+    "field": [
+      "Was tun im Einsatz?",
+      "Hinweise für den Umgang mit Herzrhythmen"
+    ],
+    "cases": [
+      "Trainiere mit Fallbeispielen",
+      "Falltraining auf Englisch und Türkisch"
+    ],
+    "atlas": [
+      "Dein Rhythmusatlas",
+      "Schalte beim Lernen neue Karten frei"
+    ],
+    "rewards": [
+      "Sammle XP und Sterne",
+      "Bleib dran und schalte Abzeichen frei"
+    ],
+    "quests": [
+      "Tägliche Aufgaben",
+      "Drei Aufgaben, dann öffnet sich die Truhe"
+    ],
+    "ranks": [
+      "Klettere in der Bestenliste",
+      "Miss dich jede Woche mit anderen"
+    ]
+  },
+  "en-US": {
+    "learn": [
+      "Learn ECG by playing",
+      "Fun bite-sized lessons, 5 minutes a day"
+    ],
+    "monitor": [
+      "Real monitor strips",
+      "Animated ECG strips at 25 mm/s"
+    ],
+    "quiz": [
+      "Learn it, then ace the quiz",
+      "Every lesson teaches first, then asks"
+    ],
+    "field": [
+      "What to do in the field",
+      "Explore rhythm-specific care notes"
+    ],
+    "cases": [
+      "Take on case drills",
+      "Follow the monitor and make the call"
+    ],
+    "atlas": [
+      "Build your Atlas",
+      "Unlock rhythm cards as you learn"
+    ],
+    "rewards": [
+      "Earn XP, collect stars",
+      "Keep your streak, unlock badges"
+    ],
+    "quests": [
+      "Take on daily quests",
+      "Finish three quests to open the chest"
+    ],
+    "ranks": [
+      "Climb the leaderboard",
+      "A weekly race with fellow learners"
+    ]
+  },
+  "es-ES": {
+    "learn": [
+      "Aprende ECG jugando",
+      "Lecciones de 5 minutos al día"
+    ],
+    "monitor": [
+      "ECG como en el monitor",
+      "Tiras animadas a 25 mm/s"
+    ],
+    "quiz": [
+      "Aprende y ponte a prueba",
+      "Lee la tira de ECG e identifica el ritmo"
+    ],
+    "field": [
+      "Qué hacer en la práctica",
+      "Consulta cómo actuar ante cada ritmo"
+    ],
+    "cases": [
+      "Practica con casos clínicos",
+      "Casos disponibles en inglés y turco"
+    ],
+    "atlas": [
+      "Completa tu atlas de ritmos",
+      "Desbloquea fichas a medida que aprendes"
+    ],
+    "rewards": [
+      "Gana XP y estrellas",
+      "Mantén tu racha y desbloquea insignias"
+    ],
+    "quests": [
+      "Retos diarios",
+      "Supera tres retos para abrir el cofre"
+    ],
+    "ranks": [
+      "Sube en la clasificación",
+      "Compite cada semana con otros estudiantes"
+    ]
+  },
+  "es-MX": {
+    "learn": [
+      "Aprende ECG jugando",
+      "Lecciones cortas, 5 minutos al día"
+    ],
+    "monitor": [
+      "ECG como en el monitor",
+      "Tiras animadas a 25 mm/s"
+    ],
+    "quiz": [
+      "Aprende y prueba lo que sabes",
+      "Lee la tira de ECG e identifica el ritmo"
+    ],
+    "field": [
+      "Cómo actuar en campo",
+      "Consulta qué hacer ante cada ritmo"
+    ],
+    "cases": [
+      "Entrena con casos clínicos",
+      "Casos disponibles en inglés y turco"
+    ],
+    "atlas": [
+      "Completa tu atlas de ritmos",
+      "Desbloquea tarjetas conforme aprendes"
+    ],
+    "rewards": [
+      "Gana XP y junta estrellas",
+      "Mantén tu racha y desbloquea insignias"
+    ],
+    "quests": [
+      "Retos diarios",
+      "Completa tres retos y abre el cofre"
+    ],
+    "ranks": [
+      "Sube en la tabla de posiciones",
+      "Compite cada semana con otros estudiantes"
+    ]
+  },
+  "fr-CA": {
+    "learn": [
+      "Apprends l’ECG en jouant",
+      "Des leçons de 5 minutes par jour"
+    ],
+    "monitor": [
+      "Des tracés comme sur un moniteur",
+      "Tracés animés à 25 mm/s"
+    ],
+    "quiz": [
+      "Teste tes connaissances",
+      "Lis le tracé et reconnais le bon rythme"
+    ],
+    "field": [
+      "Comment intervenir sur le terrain",
+      "Des repères adaptés à chaque rythme"
+    ],
+    "cases": [
+      "Entraîne-toi sur des cas cliniques",
+      "Cas offerts en anglais et en turc"
+    ],
+    "atlas": [
+      "Complète ton atlas des rythmes",
+      "Débloque des fiches au fil des leçons"
+    ],
+    "rewards": [
+      "Gagne des XP et des étoiles",
+      "Poursuis ta série et débloque des badges"
+    ],
+    "quests": [
+      "Relève les défis du jour",
+      "Termine trois défis pour ouvrir le coffre"
+    ],
+    "ranks": [
+      "Grimpe au classement",
+      "Mesure-toi aux autres chaque semaine"
+    ]
+  },
+  "fr-FR": {
+    "learn": [
+      "Apprends l’ECG en jouant",
+      "Des leçons de 5 minutes par jour"
+    ],
+    "monitor": [
+      "L’ECG comme sur un moniteur",
+      "Tracés animés à 25 mm/s"
+    ],
+    "quiz": [
+      "Teste tes acquis",
+      "Lis le tracé et identifie le rythme"
+    ],
+    "field": [
+      "Que faire sur le terrain ?",
+      "Les réflexes à connaître pour chaque rythme"
+    ],
+    "cases": [
+      "Entraîne-toi sur des cas cliniques",
+      "Cas disponibles en anglais et en turc"
+    ],
+    "atlas": [
+      "Complète ton atlas des rythmes",
+      "Débloque des fiches au fil des leçons"
+    ],
+    "rewards": [
+      "Gagne de l’XP et des étoiles",
+      "Garde ta série et débloque des badges"
+    ],
+    "quests": [
+      "Relève les défis du jour",
+      "Termine trois défis pour ouvrir le coffre"
+    ],
+    "ranks": [
+      "Grimpe au classement",
+      "Défie les autres chaque semaine"
+    ]
+  },
+  "hi": {
+    "learn": [
+      "खेल-खेल में ECG सीखें",
+      "रोज़ ५ मिनट के छोटे पाठ"
+    ],
+    "monitor": [
+      "मॉनिटर जैसा ECG",
+      "२५ मिमी/सेकंड की रफ़्तार से चलती स्ट्रिप"
+    ],
+    "quiz": [
+      "सीखें, फिर खुद को परखें",
+      "ECG स्ट्रिप देखकर सही रिदम पहचानें"
+    ],
+    "field": [
+      "मौके पर क्या करें?",
+      "हर रिदम के लिए ज़रूरी बातें जानें"
+    ],
+    "cases": [
+      "क्लिनिकल केस पर अभ्यास",
+      "केस अंग्रेज़ी और तुर्की में उपलब्ध हैं"
+    ],
+    "atlas": [
+      "अपना रिदम एटलस पूरा करें",
+      "सीखते जाएँ, नए रिदम कार्ड खोलें"
+    ],
+    "rewards": [
+      "XP कमाएँ और सितारे जुटाएँ",
+      "रोज़ सीखते रहें और नए बैज पाएँ"
+    ],
+    "quests": [
+      "रोज़ की चुनौतियाँ",
+      "तीन चुनौतियाँ पूरी करें और संदूक खोलें"
+    ],
+    "ranks": [
+      "रैंकिंग में आगे बढ़ें",
+      "हर हफ़्ते दूसरे खिलाड़ियों से मुकाबला करें"
+    ]
+  },
+  "id": {
+    "learn": [
+      "Belajar EKG sambil main",
+      "Cukup 5 menit sehari"
+    ],
+    "monitor": [
+      "EKG seperti di monitor",
+      "Strip bergerak dengan laju 25 mm/detik"
+    ],
+    "quiz": [
+      "Belajar, lalu uji kemampuanmu",
+      "Baca strip EKG dan kenali ritmenya"
+    ],
+    "field": [
+      "Apa yang dilakukan di lapangan?",
+      "Pelajari penanganan untuk tiap ritme"
+    ],
+    "cases": [
+      "Latihan kasus klinis",
+      "Tersedia dalam bahasa Inggris dan Turki"
+    ],
+    "atlas": [
+      "Lengkapi atlas ritmemu",
+      "Buka kartu baru seiring kamu belajar"
+    ],
+    "rewards": [
+      "Raih XP dan kumpulkan bintang",
+      "Jaga rutinitas belajarmu dan buka lencana baru"
+    ],
+    "quests": [
+      "Tantangan harian",
+      "Tuntaskan tiga tantangan untuk membuka peti"
+    ],
+    "ranks": [
+      "Naik di papan peringkat",
+      "Bersaing dengan pemain lain setiap minggu"
+    ]
+  },
+  "it": {
+    "learn": [
+      "Impara l’ECG giocando",
+      "Bastano 5 minuti al giorno"
+    ],
+    "monitor": [
+      "L’ECG come sul monitor",
+      "Tracciati animati a 25 mm/s"
+    ],
+    "quiz": [
+      "Impara e mettiti alla prova",
+      "Leggi il tracciato e riconosci il ritmo"
+    ],
+    "field": [
+      "Cosa fare sul campo",
+      "Indicazioni per gestire i diversi ritmi"
+    ],
+    "cases": [
+      "Allenati con casi clinici",
+      "Casi disponibili in inglese e turco"
+    ],
+    "atlas": [
+      "Completa il tuo atlante",
+      "Sblocca nuove schede man mano che impari"
+    ],
+    "rewards": [
+      "Guadagna XP e raccogli stelle",
+      "Mantieni la serie e sblocca i badge"
+    ],
+    "quests": [
+      "Sfide del giorno",
+      "Completa tre sfide per aprire il forziere"
+    ],
+    "ranks": [
+      "Scala la classifica",
+      "Sfida gli altri ogni settimana"
+    ]
+  },
+  "ja": {
+    "learn": [
+      "遊びながら心電図を学ぶ",
+      "1日5分の短いレッスン"
+    ],
+    "monitor": [
+      "モニターに流れる心電図",
+      "25 mm/秒で流れる心電図"
+    ],
+    "quiz": [
+      "学んだらクイズで確認",
+      "波形を見て、どのリズムか当てよう"
+    ],
+    "field": [
+      "現場ではどう対応する？",
+      "不整脈ごとの対応のポイント"
+    ],
+    "cases": [
+      "症例シミュレーション",
+      "症例演習は英語・トルコ語に対応"
+    ],
+    "atlas": [
+      "心電図アトラスを集めよう",
+      "レッスンを進めてカードを集める"
+    ],
+    "rewards": [
+      "XPと星を集めよう",
+      "毎日続けてバッジを手に入れよう"
+    ],
+    "quests": [
+      "毎日のミッション",
+      "3つクリアして宝箱を開けよう"
+    ],
+    "ranks": [
+      "ランキングに挑戦",
+      "毎週、ほかのプレイヤーと競おう"
+    ]
+  },
+  "ko": {
+    "learn": [
+      "게임으로 배우는 심전도",
+      "하루 5분이면 충분해요"
+    ],
+    "monitor": [
+      "모니터처럼 흐르는 심전도",
+      "초당 25 mm로 움직이는 심전도 파형"
+    ],
+    "quiz": [
+      "배운 내용은 퀴즈로 확인",
+      "심전도 파형을 보고 리듬을 맞혀 보세요"
+    ],
+    "field": [
+      "현장에선 어떻게 대응할까?",
+      "리듬에 따른 대응 요령을 확인하세요"
+    ],
+    "cases": [
+      "임상 사례로 연습하기",
+      "사례 훈련은 영어와 튀르키예어로 제공돼요"
+    ],
+    "atlas": [
+      "나만의 리듬 도감 만들기",
+      "레슨을 진행하며 카드를 모아 보세요"
+    ],
+    "rewards": [
+      "XP를 얻고 별을 모아요",
+      "매일 학습하고 배지를 모아 보세요"
+    ],
+    "quests": [
+      "오늘의 미션에 도전",
+      "미션 세 개를 완료하면 보물 상자가 열려요"
+    ],
+    "ranks": [
+      "순위표에 도전하세요",
+      "매주 다른 학습자와 실력을 겨뤄 보세요"
+    ]
+  },
+  "nl-NL": {
+    "learn": [
+      "Leer spelenderwijs ecg lezen",
+      "Korte lessen van 5 minuten per dag"
+    ],
+    "monitor": [
+      "Ecg zoals op de monitor",
+      "Bewegende ecg-stroken op 25 mm/s"
+    ],
+    "quiz": [
+      "Leer en test jezelf",
+      "Lees de ecg-strook en herken het ritme"
+    ],
+    "field": [
+      "Wat doe je in de praktijk?",
+      "Bekijk de aanpak per hartritme"
+    ],
+    "cases": [
+      "Oefen met klinische casussen",
+      "Casussen in het Engels en Turks"
+    ],
+    "atlas": [
+      "Vul je ritmeatlas aan",
+      "Speel nieuwe ritmekaarten vrij"
+    ],
+    "rewards": [
+      "Verdien XP en verzamel sterren",
+      "Houd je reeks vol en speel badges vrij"
+    ],
+    "quests": [
+      "Dagelijkse opdrachten",
+      "Rond er drie af en open de schatkist"
+    ],
+    "ranks": [
+      "Klim op de ranglijst",
+      "Neem het elke week op tegen anderen"
+    ]
+  },
+  "pl": {
+    "learn": [
+      "Ucz się EKG przez zabawę",
+      "Krótkie lekcje, 5 minut dziennie"
+    ],
+    "monitor": [
+      "EKG jak na monitorze",
+      "Ruchomy zapis w tempie 25 mm/s"
+    ],
+    "quiz": [
+      "Ucz się i sprawdzaj wiedzę",
+      "Przeczytaj zapis EKG i rozpoznaj rytm"
+    ],
+    "field": [
+      "Jak postąpić w praktyce?",
+      "Wskazówki do poszczególnych rytmów"
+    ],
+    "cases": [
+      "Przećwicz przypadki kliniczne",
+      "Przypadki po angielsku i turecku"
+    ],
+    "atlas": [
+      "Uzupełnij atlas rytmów",
+      "Odblokowuj karty w trakcie nauki"
+    ],
+    "rewards": [
+      "Zdobywaj XP i gwiazdki",
+      "Utrzymuj serię i odblokuj odznaki"
+    ],
+    "quests": [
+      "Codzienne wyzwania",
+      "Ukończ trzy wyzwania, by otworzyć skrzynię"
+    ],
+    "ranks": [
+      "Wspinaj się w rankingu",
+      "Co tydzień rywalizuj z innymi"
+    ]
+  },
+  "pt-BR": {
+    "learn": [
+      "Aprenda ECG jogando",
+      "Lições curtas, 5 minutos por dia"
+    ],
+    "monitor": [
+      "ECG como no monitor",
+      "Traçados animados a 25 mm/s"
+    ],
+    "quiz": [
+      "Aprenda e faça o teste",
+      "Leia o traçado e identifique o ritmo"
+    ],
+    "field": [
+      "Como agir no atendimento",
+      "Veja as orientações para cada ritmo"
+    ],
+    "cases": [
+      "Treine com casos clínicos",
+      "Casos disponíveis em inglês e turco"
+    ],
+    "atlas": [
+      "Complete seu atlas de ritmos",
+      "Desbloqueie fichas à medida que aprende"
+    ],
+    "rewards": [
+      "Ganhe XP e junte estrelas",
+      "Mantenha sua sequência e ganhe medalhas"
+    ],
+    "quests": [
+      "Desafios diários",
+      "Complete três desafios para abrir o baú"
+    ],
+    "ranks": [
+      "Suba no ranking",
+      "Dispute posições com outros alunos toda semana"
+    ]
+  },
+  "ru": {
+    "learn": [
+      "Изучай ЭКГ играючи",
+      "Короткие уроки по 5 минут в день"
+    ],
+    "monitor": [
+      "ЭКГ как на мониторе",
+      "Запись движется со скоростью 25 мм/с"
+    ],
+    "quiz": [
+      "Учись и проверяй себя",
+      "Посмотри на ленту ЭКГ и определи ритм"
+    ],
+    "field": [
+      "Что делать на вызове?",
+      "Тактика действий при разных ритмах"
+    ],
+    "cases": [
+      "Разбирай клинические случаи",
+      "Сценарии на английском и турецком"
+    ],
+    "atlas": [
+      "Собери атлас ритмов",
+      "Открывай новые карточки по ходу обучения"
+    ],
+    "rewards": [
+      "Копи XP и собирай звёзды",
+      "Занимайся каждый день и получай значки"
+    ],
+    "quests": [
+      "Ежедневные задания",
+      "Выполни три задания и открой сундук"
+    ],
+    "ranks": [
+      "Поднимайся в рейтинге",
+      "Соревнуйся с другими каждую неделю"
+    ]
+  },
+  "sv": {
+    "learn": [
+      "Lär dig EKG genom att spela",
+      "Korta lektioner på 5 minuter om dagen"
+    ],
+    "monitor": [
+      "EKG som på en monitor",
+      "Animerade EKG-remsor i 25 mm/s"
+    ],
+    "quiz": [
+      "Lär dig och testa dig själv",
+      "Läs EKG-remsan och känn igen rytmen"
+    ],
+    "field": [
+      "Vad gör du på plats?",
+      "Se hur olika hjärtrytmer hanteras"
+    ],
+    "cases": [
+      "Öva med kliniska fall",
+      "Fallövningar på engelska och turkiska"
+    ],
+    "atlas": [
+      "Bygg upp din rytmatlas",
+      "Lås upp nya kort medan du lär dig"
+    ],
+    "rewards": [
+      "Tjäna XP och samla stjärnor",
+      "Håll i din svit och lås upp märken"
+    ],
+    "quests": [
+      "Dagens uppdrag",
+      "Klara tre uppdrag så öppnas kistan"
+    ],
+    "ranks": [
+      "Klättra på topplistan",
+      "Tävla mot andra varje vecka"
+    ]
+  },
+  "tr": {
+    "learn": [
+      "Oynayarak EKG öğren",
+      "Her gün 5 dakikalık kısa dersler"
+    ],
+    "monitor": [
+      "Hareketli EKG şeritleri",
+      "25 mm/sn ölçeğinde canlı çizim"
+    ],
+    "quiz": [
+      "Öğren, sonra kendini dene",
+      "EKG şeridine bak, ritmi bul"
+    ],
+    "field": [
+      "Sahada ne yapılır?",
+      "Her ritim için sahada izlenecek adımlar"
+    ],
+    "cases": [
+      "Vaka Antrenmanları",
+      "Monitör değiştikçe sıradaki kararı sen ver"
+    ],
+    "atlas": [
+      "Ritim Atlası’nı tamamla",
+      "Dersleri bitirdikçe yeni kartlar aç"
+    ],
+    "rewards": [
+      "XP kazan, yıldız topla",
+      "Serini koru, yeni rozetler aç"
+    ],
+    "quests": [
+      "Günlük görevleri tamamla",
+      "Üç görevi bitir, sandığı aç"
+    ],
+    "ranks": [
+      "Sıralamada yüksel",
+      "Her hafta diğer oyuncularla yarış"
+    ]
+  },
+  "zh-Hans": {
+    "learn": [
+      "边玩边学心电图",
+      "每天 5 分钟，轻松练习"
+    ],
+    "monitor": [
+      "像监护仪一样显示心电图",
+      "以 25 毫米/秒滚动显示"
+    ],
+    "quiz": [
+      "学完就来测一测",
+      "看心电图，选出正确的心律"
+    ],
+    "field": [
+      "现场该怎么处理？",
+      "查看不同心律的处置要点"
+    ],
+    "cases": [
+      "临床病例模拟",
+      "病例练习支持英语和土耳其语"
+    ],
+    "atlas": [
+      "集齐你的心律图鉴",
+      "跟着课程解锁更多心律卡片"
+    ],
+    "rewards": [
+      "赚经验，集星星",
+      "坚持练习，解锁新徽章"
+    ],
+    "quests": [
+      "完成每日任务",
+      "做完三项任务就能开宝箱"
+    ],
+    "ranks": [
+      "冲上排行榜",
+      "每周和其他学习者比一比"
+    ]
+  },
+  "zh-Hant": {
+    "learn": [
+      "邊玩邊學心電圖",
+      "每天 5 分鐘，練習看波形"
+    ],
+    "monitor": [
+      "像監視器一樣顯示心電圖",
+      "以 25 毫米／秒滾動顯示"
+    ],
+    "quiz": [
+      "學完就來試試看",
+      "看心電圖，選出正確的心律"
+    ],
+    "field": [
+      "現場該怎麼處置？",
+      "掌握各種心律的處置要點"
+    ],
+    "cases": [
+      "臨床病例模擬",
+      "病例練習提供英語和土耳其語"
+    ],
+    "atlas": [
+      "收集你的心律圖鑑",
+      "跟著課程解鎖更多心律卡片"
+    ],
+    "rewards": [
+      "賺經驗值，集星星",
+      "持續練習，解鎖新徽章"
+    ],
+    "quests": [
+      "挑戰每日任務",
+      "完成三項任務就能開寶箱"
+    ],
+    "ranks": [
+      "挑戰排行榜",
+      "每週和其他學習者比一比"
+    ]
+  }
+}

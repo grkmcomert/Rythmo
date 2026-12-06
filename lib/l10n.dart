@@ -3,7 +3,11 @@ import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'l10n_key.dart';
 import 'l10n_ready.dart';
+import 'rework_source_aliases.dart';
+
+export 'l10n_key.dart' show keyOf;
 
 /// Uygulama dili. [code] App Store / iOS yerelleştirme kodudur (örn. pt-BR, zh-Hans).
 class AppLang {
@@ -20,7 +24,7 @@ class AppLang {
   }
 }
 
-/// Rythmo’nun hedeflenen uygulama dilleri.
+/// Rhythmo’nun hedeflenen uygulama dilleri.
 /// Türkçe ve İngilizce kaynak dillerdir; diğerleri assets/i18n/<kod>.json dosyasından yüklenir.
 /// Kullanıcıya yalnızca incelemeden geçip yayınlananlar ([kLangs]) gösterilir.
 const kAllLangs = <AppLang>[
@@ -94,16 +98,6 @@ String? _rawMatch(Locale l, List<AppLang> list) {
     if (x.code == lc) return x.code;
   }
   return null;
-}
-
-/// Metin anahtarı: İngilizce kaynak metnin FNV-1a 32 bit özeti (8 hex). Katalog aracı da aynısını kullanır.
-String keyOf(String en) {
-  var h = 0x811c9dc5;
-  for (final c in en.codeUnits) {
-    h ^= c;
-    h = (h * 0x01000193) & 0xffffffff;
-  }
-  return h.toRadixString(16).padLeft(8, '0');
 }
 
 /// CLDR çoğul kategorisi (tam sayılar için).
@@ -217,7 +211,8 @@ class Lang extends ChangeNotifier {
 
   /// İngilizce kaynağın bu dildeki karşılığı (çoğul biçim seçilir). Yoksa null.
   String? lookup(String en, List<Object?> args) {
-    final v = _strings[keyOf(en)];
+    final key = keyOf(en);
+    final v = _strings[key] ?? _strings[kReworkSourceAliases[key]];
     if (v is String) return v.isEmpty ? null : v;
     if (v is Map) {
       final idx = v['_n'] is int ? v['_n'] as int : args.indexWhere((a) => a is int);

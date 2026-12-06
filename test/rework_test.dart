@@ -1,7 +1,11 @@
+import 'dart:convert';
+import 'dart:io';
 import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
+import 'package:rythmo/expanded_locale_codes.dart';
 import 'package:rythmo/l10n.dart';
+import 'package:rythmo/l10n_ready.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/rhythms_en.dart';
 import 'package:rythmo/state.dart';
@@ -47,8 +51,15 @@ void main() {
       expect(lesson.name, r.name);
       final plan = rhythmPlan(lesson)!;
       final texts = [
-        lesson.displayName,
-        for (final p in plan.pages) ...[p.title, p.lead, ...p.points, ...p.captions],
+        lesson.name,
+        for (final p in plan.pages) ...[
+          p.title,
+          p.lead,
+          ...p.steps,
+          ...p.points,
+          ...p.footnotes,
+          for (final variant in p.variants) ...[variant.name, variant.note],
+        ],
         for (final q in plan.questions) ...[q.prompt, ...q.options, q.explain],
       ];
       for (final text in texts) {
@@ -145,7 +156,8 @@ void main() {
           for (var round = 0; round < 10; round++) {
             final plan = rhythmPlan(l)!;
             expect(plan.groups.length, plan.gates.length, reason: l.id);
-            expect(plan.groups.length, 3, reason: l.id);
+            expect(plan.groups.length, greaterThanOrEqualTo(3), reason: l.id);
+            expect(plan.groups, everyElement(inInclusiveRange(1, 2)), reason: l.id);
             expect(plan.groups.fold<int>(0, (a, b) => a + b), plan.pages.length, reason: l.id);
             expect(plan.gates.first, 0, reason: l.id);
             for (var i = 1; i < plan.gates.length; i++) {
@@ -153,8 +165,19 @@ void main() {
               expect(plan.gates[i], lessThan(plan.questions.length), reason: l.id);
             }
             // Varyantlar öğretilmeden önce yalnızca klasik görünüm sorulur.
-            for (var i = 0; i < plan.gates[1]; i++) {
-              if (plan.questions[i].kind == QKind.strip) expect(plan.questions[i].seed, lessThan(1000), reason: l.id);
+            final variantPage = plan.pages.indexWhere((page) => page.visual == TeachVisual.variants);
+            if (variantPage >= 0) {
+              var pagesShown = 0;
+              for (var index = 0; index < plan.groups.length; index++) {
+                pagesShown += plan.groups[index];
+                if (pagesShown > variantPage) {
+                  for (final question in plan.questions.take(plan.gates[index])) {
+                    expect(question.seed, lessThan(1000), reason: l.id);
+                    expect(question.pickSeeds, everyElement(lessThan(1000)), reason: l.id);
+                  }
+                  break;
+                }
+              }
             }
             final r = rhythmById(l.rhythmIds.first)!;
             expect(r.comparison, isNotNull, reason: l.id);
@@ -170,12 +193,63 @@ void main() {
       });
     }
 
-    test('İngilizcede yeni dersler gizli ve plan yok (eski akış)', () {
+    test('İngilizcede 34 ritim, öğretim sayfaları ve vaka soruları görünür', () {
       Lang.i.code = 'en';
-      expect(kAllLessons.every((l) => !l.trOnly), isTrue);
-      expect(kAllLessons.where((l) => l.kind == LessonKind.rhythm).every((l) => rhythmPlan(l) == null), isTrue);
-      expect(enRhythms.length, 23);
+      final lessons = kAllLessons.where((l) => l.kind == LessonKind.rhythm);
+      expect(lessons, hasLength(34));
+      expect(lessons.map((l) => l.rhythmId), unorderedEquals(enRhythms.map((r) => r.id)));
+      for (final lesson in lessons) {
+        final plan = rhythmPlan(lesson)!;
+        expect(plan.pages.any((p) => p.title == 'What do you do in the field?'), isTrue, reason: lesson.id);
+        expect(plan.pages.any((p) => p.title == 'How does it happen?'), isTrue, reason: lesson.id);
+        expect(plan.questions.map((q) => q.kind).toSet().length, greaterThanOrEqualTo(4), reason: lesson.id);
+      }
     });
+
+    test('Çevirisi süren diller önceki ders yolunu açar', () {
+      for (final code in kReadyLangCodes.where((code) =>
+          code != 'tr' && code != 'en' && !kExpandedLocaleCodes.contains(code))) {
+        Lang.i.code = code;
+        final lessons = kAllLessons.where((l) => l.kind == LessonKind.rhythm);
+        expect(lessons, hasLength(23), reason: code);
+        expect(lessons.every((l) => rhythmPlan(l) == null), isTrue, reason: code);
+      }
+    });
+
+    for (final (locale, name, mechanism, answer) in [
+      ('ar', 'إحصار التوصيل الأذيني البطيني بنسبة 2:1', 'كيف يحدث؟', 'تنظيم ضربات القلب عبر الجلد'),
+      ('de', '2:1-AV-Block', 'Wie entsteht der Rhythmus?', 'Transkutane Schrittmacherstimulation'),
+      ('es', 'Bloqueo auriculoventricular 2:1', '¿Cómo se origina?', 'Estimulación transcutánea'),
+      ('fr', 'Bloc atrioventriculaire 2:1', 'Comment ce rythme apparaît-il ?', 'Stimulation transcutanée'),
+      ('hi', '2:1 एट्रियोवेंट्रिकुलर ब्लॉक', 'यह कैसे होता है?', 'ट्रांसक्यूटेनियस पेसिंग'),
+      ('id', 'Blok Atrioventrikular 2:1', 'Bagaimana ini terjadi?', 'Pacu jantung transkutan'),
+      ('it', 'Blocco atrioventricolare 2:1', 'Come si genera il ritmo?', 'Stimolazione transcutanea'),
+      ('ja', '2:1房室ブロック', 'どんなしくみで起こる？', '経皮ペーシング'),
+      ('ko', '2:1 방실차단', '어떻게 생길까요?', '경피 심박조율'),
+      ('nl', '2:1-atrioventriculair blok', 'Hoe ontstaat het?', 'Transcutane pacing'),
+      ('pl', 'Blok przedsionkowo-komorowy 2:1', 'Jak powstaje?', 'Stymulacja przezskórna'),
+      ('pt-BR', 'Bloqueio atrioventricular 2:1', 'Como esse ritmo surge?', 'Marca-passo transcutâneo'),
+      ('ru', 'Атриовентрикулярная блокада 2:1', 'Как возникает этот ритм?', 'Чрескожная электрокардиостимуляция'),
+      ('sv', 'Atrioventrikulärt block 2:1', 'Hur uppstår rytmen?', 'Transkutan pacing'),
+      ('zh-Hans', '2:1 房室传导阻滞', '这种心律是怎么产生的？', '经皮起搏'),
+      ('zh-Hant', '2:1 房室傳導阻滯', '這種心律怎麼形成？', '經皮心臟節律調節'),
+    ]) {
+      test('Yerelleştirilmiş ritimler, derin içerik ve vaka seçenekleri ($locale)', () {
+        final dictionary = (jsonDecode(File('assets/i18n/$locale.json').readAsStringSync()) as Map)
+            .cast<String, Object?>();
+        // ignore: invalid_use_of_visible_for_testing_member
+        Lang.i.debugUse(locale, dictionary);
+        expect(kRhythms, hasLength(34));
+        expect(kAllLessons.where((l) => l.kind == LessonKind.rhythm), hasLength(34));
+        final lesson = kAllLessons.singleWhere((l) => l.id == 'r_av2to1');
+        final rhythm = rhythmById(lesson.rhythmId!)!;
+        final plan = rhythmPlan(lesson)!;
+        expect(rhythm.name, name);
+        expect(rhythm.englishName, '2:1 Atrioventricular Block');
+        expect(plan.pages.map((page) => page.title), contains(mechanism));
+        expect(plan.questions.expand((question) => question.options), contains(answer));
+      });
+    }
   });
 
   group('Şok mu, kardiyoversiyon mu?', () {
@@ -201,7 +275,9 @@ void main() {
             Progress.i.pro = pro;
             final plan = rhythmPlan(l)!;
             structure.add('${plan.groups}${plan.gates}${plan.pages.map((p) => p.title).toList()}');
-            expect(plan.groups.last, k.isNotEmpty ? 2 : 1, reason: l.id);
+            expect(plan.pages.any((p) => p.title == 'Sahada ne yapılır?'), isTrue, reason: l.id);
+            expect(plan.pages.any((p) => p.title == 'Şok mu, kardiyoversiyon mu?' || p.title == 'Bu ritimde şok var mı?'),
+                k.isNotEmpty, reason: l.id);
             if (r.scenario != null) expect(plan.questions.any((q) => q.prompt == r.scenario!.prompt), isTrue, reason: l.id);
             final sk = plan.questions.where((q) => q.prompt.contains('Şoku nasıl') || q.prompt.contains('Şok verilir mi')).toList();
             expect(sk.length, k.isNotEmpty ? 1 : 0, reason: l.id);
@@ -290,14 +366,14 @@ void main() {
       }
     }
 
-    for (final lang in ['tr', 'en']) {
+    for (final lang in kReadyLangCodes) {
       for (final pro in [false, true]) {
         test('Hiçbir ders kilitli kalmaz, yeni ritimler sınavda sorulmaz ($lang, pro: $pro)', () {
           Lang.i.code = lang;
           Progress.i.pro = pro;
           legacyDone();
           expect(kAllLessons.where((l) => !isUnlocked(l)).map((l) => l.id).toList(), isEmpty);
-          if (lang == 'tr') {
+          if (lang == 'tr' || lang == 'en' || kExpandedLocaleCodes.contains(lang)) {
             expect(currentLesson()?.addedLater, isTrue);
           } else {
             expect(currentLesson(), isNull);

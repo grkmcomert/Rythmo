@@ -1,4 +1,4 @@
-# Rythmo nl glossary (register: informal "je")
+# Rhythmo nl glossary (register: informal "je")
 
 ECG = ECG | rhythm strip = ritmestrook | small/large square = klein/groot hokje | heart rate = hartfrequentie | bpm = /min
 regular / irregular / irregularly irregular = regelmatig / onregelmatig / onregelmatig onregelmatig

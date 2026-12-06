@@ -1,4 +1,4 @@
-# Rythmo 한국어(ko) 용어집
+# Rhythmo 한국어(ko) 용어집
 
 Register: 해요체 (polite-informal), friendly game tone. Pulsi speaks 해요체 too.
 Decimal separator: dot (0.20초). Seconds: 초. bpm: 회/분. Paper speed keeps "mm/s" (international unit, as in Korean ECG textbooks).

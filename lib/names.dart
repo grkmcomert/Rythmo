@@ -10,18 +10,19 @@ import 'theme.dart';
 /// Kullanıcı adı denetimi. Geçerliyse null, değilse kullanıcıya gösterilecek hata metni.
 String? nameError(String raw) {
   final n = raw.trim();
-  if (n.length < 2) return t('En az 2 karakter olmalı.', 'It must be at least 2 characters.');
-  if (n.length > 16) return t('En çok 16 karakter olabilir.', 'It can be at most 16 characters.');
-  if (!RegExp(r'^[\p{L}\p{N} _.\-]+$', unicode: true).hasMatch(n)) {
+  if (n.length < 2) return t('Adın en az 2 karakter olsun.', 'It must be at least 2 characters.');
+  if (n.length > 16) return t('Adın en çok 16 karakter olsun.', 'It can be at most 16 characters.');
+  // \p{M}: Hintçe, Arapça gibi dillerdeki birleşik işaretler (ör. Devanagari ünlü işaretleri) olmadan bu adlar reddediliyordu.
+  if (!RegExp(r'^[\p{L}\p{M}\p{N} _.\-]+$', unicode: true).hasMatch(n)) {
     return t('Sadece harf, rakam, boşluk, nokta, tire ve alt çizgi kullan.', 'Use only letters, numbers, spaces, dots, dashes and underscores.');
   }
   final flat = n.toLowerCase().replaceAll(RegExp(r'[^a-zçğıöşü0-9]'), '');
   const longBad = ['fuck', 'shit', 'bitch', 'nigg', 'orospu', 'yarrak', 'yarak', 'sikik', 'sikerim', 'amcik', 'amcık', 'götveren', 'piç', 'fasist', 'nazi', 'hitler'];
   const exactBad = ['amk', 'aq', 'sik', 'göt', 'oç', 'mk'];
   for (final w in longBad) {
-    if (flat.contains(w)) return t('Bu ad uygun değil, başka bir ad seç.', 'This name is not allowed, please pick another.');
+    if (flat.contains(w)) return t('Başka bir ad seç.', 'This name is not allowed, please pick another.');
   }
-  if (exactBad.contains(flat)) return t('Bu ad uygun değil, başka bir ad seç.', 'This name is not allowed, please pick another.');
+  if (exactBad.contains(flat)) return t('Başka bir ad seç.', 'This name is not allowed, please pick another.');
   return null;
 }
 
@@ -34,7 +35,7 @@ class NameField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    OutlineInputBorder b(Color c) => OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide(color: c, width: 2.2));
+    OutlineInputBorder b(Color c) => OutlineInputBorder(borderRadius: BorderRadius.circular(Corners.control), borderSide: BorderSide(color: c, width: 2));
     return TextField(
       controller: controller,
       autofocus: autofocus,
@@ -46,15 +47,15 @@ class NameField extends StatelessWidget {
         counterText: '',
         filled: true,
         fillColor: Colors.white,
-        hintText: t('Adın', 'Your name'),
-        hintStyle: ts(18, 700, C.inkSoft),
+        labelText: t('Adın', 'Your name'),
+        labelStyle: Txt.body.copyWith(color: C.englishName),
         errorText: error,
         errorStyle: ts(13, 800, C.heartDark),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        contentPadding: const EdgeInsets.all(Space.lg),
         enabledBorder: b(C.line),
-        focusedBorder: b(C.heart),
-        errorBorder: b(C.heart),
-        focusedErrorBorder: b(C.heart),
+        focusedBorder: b(C.heartDark),
+        errorBorder: b(C.heartDark),
+        focusedErrorBorder: b(C.heartDark),
       ),
     );
   }
@@ -120,16 +121,16 @@ class _NameDialogState extends State<_NameDialog> {
       canPop: widget.canCancel,
       child: Dialog(
         backgroundColor: C.bg,
-        insetPadding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+        insetPadding: const EdgeInsets.all(Space.xl),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Corners.pill)),
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(22, 20, 22, 18 + MediaQuery.of(context).viewInsets.bottom * 0),
+          padding: const EdgeInsets.all(Space.xl),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Pulsi(size: 96, mood: PulsiMood.cheer),
-            const SizedBox(height: 6),
+            Pulsi(size: 76, mood: PulsiMood.cheer, animate: !MediaQuery.disableAnimationsOf(context)),
+            const SizedBox(height: Space.sm),
             Text(t('Adın ne?', 'What is your name?'), style: Txt.h2),
             const SizedBox(height: 6),
-            Text(t('Sıralamada bu adla görüneceksin.', 'This is the name shown on the leaderboard.'), style: Txt.bodySoft, textAlign: TextAlign.center),
+            Text(t('Sıralamada bu adla görüneceksin.', 'This is the name shown on the leaderboard.'), style: Txt.bodySoft.copyWith(color: C.englishName), textAlign: TextAlign.center),
             const SizedBox(height: 16),
             NameField(
               controller: _c,

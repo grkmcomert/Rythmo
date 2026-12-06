@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 class Cfg {
   Cfg._();
 
-  static const appName = 'Rythmo';
+  static const appName = 'Rhythmo';
 
   // ── RevenueCat ──────────────────────────────────────────────
   /// iOS public API key.

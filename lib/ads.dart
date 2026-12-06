@@ -7,21 +7,50 @@ import 'config.dart';
 import 'state.dart';
 
 /// AdMob: banner (alt çubuğun üstünde) ve ödüllü geçiş reklamı (kullanıcı onayıyla).
-/// Rythmo Pro üyelerine hiçbir reklam gösterilmez ve yüklenmez.
+/// Rhythmo Pro üyelerine hiçbir reklam gösterilmez ve yüklenmez.
 class Ads extends ChangeNotifier {
   Ads._();
   static final Ads i = Ads._();
 
   bool _inited = false;
+  bool _starting = false;
   RewardedInterstitialAd? _rw;
   bool _loading = false;
 
   bool get rewardedReady => _rw != null && !Progress.i.pro;
 
+  /// Onay (UMP) + ATT + SDK başlatma bitti ve reklam istenebilir. Banner bunu bekler.
+  bool get ready => _inited && !Progress.i.pro;
+
+  /// AB/İngiltere gibi bölgelerde Google, kullanıcının reklam onayını sonradan değiştirebileceği
+  /// bir giriş noktası ister (UMP "privacy options"). Gerekliyse Profil'de düğme görünür.
+  bool privacyOptionsRequired = false;
+
+  Future<void> _refreshPrivacyOptions() async {
+    try {
+      final s = await ConsentInformation.instance.getPrivacyOptionsRequirementStatus();
+      privacyOptionsRequired = s == PrivacyOptionsRequirementStatus.required;
+      notifyListeners();
+    } catch (_) {}
+  }
+
+  /// Reklam onayı formunu yeniden açar (Profil > Reklam gizlilik tercihleri).
+  Future<void> showPrivacyOptions() async {
+    final done = Completer<void>();
+    try {
+      ConsentForm.showPrivacyOptionsForm((FormError? e) {
+        if (!done.isCompleted) done.complete();
+      });
+      await done.future.timeout(const Duration(minutes: 5), onTimeout: () {});
+    } catch (_) {}
+    await _refreshPrivacyOptions();
+  }
+
   /// Önce AB kullanıcıları için onay formu (UMP), iOS'ta izleme izni (ATT), sonra reklam SDK'sı.
   /// Pro üye reklam görmediği için hiçbir izin sorulmaz.
   Future<void> init() async {
-    if (kIsWeb || _inited || Progress.i.pro) return;
+    if (kIsWeb || _inited || _starting || Progress.i.pro) return;
+    _starting = true;
     try {
       final done = Completer<void>();
       ConsentInformation.instance.requestConsentInfoUpdate(
@@ -37,12 +66,18 @@ class Ads extends ChangeNotifier {
       );
       await done.future.timeout(const Duration(seconds: 12), onTimeout: () {});
     } catch (_) {}
+    await _refreshPrivacyOptions();
     await _askTracking();
     try {
-      await MobileAds.instance.initialize();
-      _inited = true;
-      loadRewarded();
+      // Onay alınmadan (ör. AB'de ilk açılış çevrimdışı) reklam istenmez; uygulama öne gelince tekrar denenir.
+      if (await ConsentInformation.instance.canRequestAds()) {
+        await MobileAds.instance.initialize();
+        _inited = true;
+        loadRewarded();
+        notifyListeners();
+      }
     } catch (_) {}
+    _starting = false;
   }
 
   /// iOS izleme izni. App Privacy'de reklam kimliği "tracking" olarak bildirildiği için sorulması zorunlu.
@@ -118,15 +153,23 @@ class BannerSlot extends StatefulWidget {
 class _BannerSlotState extends State<BannerSlot> {
   BannerAd? _ad;
   bool _loaded = false;
-  bool _requested = false;
+  bool _requesting = false;
+  Timer? _retry;
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_requested && !Progress.i.pro && !kIsWeb) {
-      _requested = true;
-      _load();
-    }
+  void initState() {
+    super.initState();
+    Ads.i.addListener(_maybeLoad);
+    Progress.i.addListener(_maybeLoad);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _maybeLoad());
+  }
+
+  /// Banner yalnızca onay ve SDK hazır olunca yüklenir (önceden istemek AB onayı ve ATT kurallarına aykırı).
+  void _maybeLoad() {
+    if (!mounted || kIsWeb || _ad != null || _requesting || _retry != null) return;
+    if (!Ads.i.ready) return;
+    _requesting = true;
+    _load().catchError((Object _) {}).whenComplete(() => _requesting = false);
   }
 
   Future<void> _load() async {
@@ -143,7 +186,16 @@ class _BannerSlotState extends State<BannerSlot> {
         },
         onAdFailedToLoad: (a, e) {
           a.dispose();
-          if (mounted) setState(() => _ad = null);
+          if (!mounted) return;
+          setState(() {
+            _ad = null;
+            _loaded = false;
+          });
+          // Çevrimdışı ya da envanter yoksa bir dakika sonra yeniden dene.
+          _retry = Timer(const Duration(seconds: 60), () {
+            _retry = null;
+            _maybeLoad();
+          });
         },
       ),
     );
@@ -153,6 +205,9 @@ class _BannerSlotState extends State<BannerSlot> {
 
   @override
   void dispose() {
+    Ads.i.removeListener(_maybeLoad);
+    Progress.i.removeListener(_maybeLoad);
+    _retry?.cancel();
     _ad?.dispose();
     super.dispose();
   }

@@ -1,10 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'ads.dart';
 import 'audio.dart';
 import 'badges.dart';
 import 'cloud.dart';
 import 'config.dart';
 import 'course.dart';
+import 'extras.dart';
 import 'l10n.dart';
 import 'lang_picker.dart';
 import 'mascot.dart';
@@ -49,13 +51,15 @@ class ProfilePage extends StatelessWidget {
         final medalTotal = p.pro ? kMedals.length : kMedals.where((m) => m.teaser).length;
         // Ad değiştirme Pro özelliği; Pro ipuçları gizliyken dokunulunca hiçbir şey olmayan kalem gösterilmez.
         final canEditName = p.pro || proHintsVisible;
-        return ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 34), children: [
+        return ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xl, Space.lg, Space.xl), children: [
           if (!kIsWeb && (p.pro || proHintsVisible)) ...[_ProCard(pro: p.pro), const SizedBox(height: 16)],
           Panel(
-            padding: const EdgeInsets.fromLTRB(18, 18, 18, 20),
+            raised: false,
+            radius: Corners.card,
+            padding: const EdgeInsets.all(Space.lg),
             child: Column(children: [
-              const Pulsi(size: 140, mood: PulsiMood.cheer),
-              const SizedBox(height: 4),
+              Pulsi(size: 96, mood: PulsiMood.cheer, animate: !MediaQuery.disableAnimationsOf(context)),
+              const SizedBox(height: Space.sm),
               GestureDetector(
                 onTap: !canEditName
                     ? null
@@ -70,15 +74,16 @@ class ProfilePage extends StatelessWidget {
                   ],
                 ]),
               ),
+              if (p.pro && !kIsWeb) ...[const SizedBox(height: 6), const ProTag()],
               const SizedBox(height: 2),
-              Text('$title  ·  ${t('Seviye', 'Level')} ${p.level}', style: Txt.bodySoft),
+              Text('$title  ·  ${t('Seviye', 'Level')} ${p.level}', style: Txt.bodySoft.copyWith(color: C.englishName), textAlign: TextAlign.center),
               const SizedBox(height: 14),
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: LinearProgressIndicator(value: p.levelXp / 120, minHeight: 12, backgroundColor: C.line, valueColor: const AlwaysStoppedAnimation(C.heart)),
               ),
               const SizedBox(height: 6),
-              Text(t('{0}/120 XP ile sonraki seviye', '{0}/120 XP to the next level', [p.levelXp]), style: Txt.small),
+              Text(t('{0}/120 XP ile sonraki seviye', '{0}/120 XP to the next level', [p.levelXp]), style: Txt.small.copyWith(color: C.englishName), textAlign: TextAlign.center),
             ]),
           ),
           const SizedBox(height: 16),
@@ -112,12 +117,17 @@ class ProfilePage extends StatelessWidget {
               Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const BadgesScreen()));
             },
             child: Panel(
+              raised: false,
+              radius: Corners.card,
               child: Row(children: [
                 const Icon(Icons.military_tech_rounded, color: C.sunDark, size: 32),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Row(children: [Text(t('Rozetler', 'Badges'), style: Txt.h3), if (proHintsVisible) ...[const SizedBox(width: 8), const ProTag()]]),
+                    Wrap(spacing: Space.sm, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                      Text(t('Rozetler', 'Badges'), style: Txt.h3),
+                      if (proHintsVisible) const ProTag(),
+                    ]),
                     Text((p.pro || !proHintsVisible) ? t('{0}/{1} kazanıldı', '{0}/{1} earned', [shown, medalTotal]) : t('Koleksiyon Pro ile açılır', 'The collection unlocks with Pro'), style: Txt.small),
                   ]),
                 ),
@@ -129,7 +139,9 @@ class ProfilePage extends StatelessWidget {
           Text(t('Ayarlar', 'Settings'), style: Txt.h3),
           const SizedBox(height: 10),
           Panel(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            raised: false,
+            radius: Corners.card,
+            padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.md),
             child: Row(children: [
               const Icon(Icons.language_rounded, color: C.inkSoft, size: 26),
               const SizedBox(width: 12),
@@ -139,7 +151,9 @@ class ProfilePage extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Panel(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            raised: false,
+            radius: Corners.card,
+            padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.sm),
             child: Column(children: [
               _Switch(t('Ses efektleri', 'Sound effects'), Icons.volume_up_rounded, p.sfx, (v) => p.setFlag('sfx', v)),
               if (p.sfx) _Slide(value: p.sfxVol, onChanged: (v) => p.setVolume('sfxVol', v), onEnd: (_) => Audio.tap()),
@@ -156,16 +170,49 @@ class ProfilePage extends StatelessWidget {
               _Switch(kIsWeb ? t('Sekme açıkken hatırlat (19:00)', 'Remind while this tab is open (7 PM)') : t('Günlük hatırlatma (19:00)', 'Daily reminder (7 PM)'), Icons.notifications_active_rounded, p.reminders, (v) => Reminders.setEnabled(v), last: true),
             ]),
           ),
+          const SizedBox(height: 12),
+          GestureDetector(
+            onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ProtocolScreen())),
+            child: Panel(
+              raised: false,
+              radius: Corners.card,
+              padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.md),
+              child: Row(children: [
+                const Icon(Icons.rule_rounded, color: C.inkSoft, size: 26),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(t('Resüsitasyon protokolü', 'Resuscitation protocol'), style: Txt.body),
+                    Text(protocolName(currentProtocol), style: Txt.small),
+                  ]),
+                ),
+                const Icon(Icons.chevron_right_rounded, color: C.inkSoft, size: 28),
+              ]),
+            ),
+          ),
           const SizedBox(height: 16),
           Center(child: TextButton(onPressed: () => openSources(context), child: Text(t('Kaynaklar ve tıbbi referanslar', 'Sources and medical references'), style: ts(14, 800, C.inkSoft)))),
           if (Cfg.privacyUrl.isNotEmpty)
             Center(child: TextButton(onPressed: () => openLink(Cfg.privacyUrl), child: Text(t('Gizlilik Politikası', 'Privacy Policy'), style: ts(14, 800, C.inkSoft)))),
+          AnimatedBuilder(
+            animation: Ads.i,
+            builder: (_, __) => Ads.i.privacyOptionsRequired && !p.pro
+                ? Center(child: TextButton(onPressed: Ads.i.showPrivacyOptions, child: Text(t('Reklam gizlilik tercihleri', 'Ad privacy choices'), style: ts(14, 800, C.inkSoft))))
+                : const SizedBox.shrink(),
+          ),
           Center(
             child: TextButton(
               onPressed: () => _confirmReset(context),
               child: Text(t('İLERLEMEYİ VE SIRALAMA KAYDIMI SİL', 'DELETE MY PROGRESS AND LEADERBOARD ENTRY'), style: ts(13, 900, C.heart, 1, .6), textAlign: TextAlign.center),
             ),
           ),
+          if (Cloud.uid != null)
+            Center(
+              child: TextButton(
+                onPressed: () => copyShare(context, Cloud.uid!),
+                child: Text('${t('Destek kimliği', 'Support ID')}: ${Cloud.uid!.substring(0, 8)}…', style: ts(12.5, 800, C.inkSoft)),
+              ),
+            ),
           const SizedBox(height: 6),
           Text(kClinicNote, style: ts(12.5, 700, C.inkSoft, 1.4), textAlign: TextAlign.center),
         ]);
@@ -187,7 +234,7 @@ class ProfilePage extends StatelessWidget {
             Text(t('Her şey silinsin mi?', 'Delete everything?'), style: Txt.h3),
             const SizedBox(height: 8),
             Text(
-              t('XP, seri, tamamlanan dersler ve sıralamadaki kaydın silinir. Geri dönüş yok. Pro üyeliğin etkilenmez.', 'Your XP, streak, finished lessons and leaderboard entry are deleted. There is no undo. Your Pro membership is not affected.'),
+              t('XP’n, serin, tamamladığın dersler ve sıralama kaydın silinecek. Bu işlem geri alınamaz. Pro üyeliğin devam eder.', 'Your XP, streak, finished lessons and leaderboard entry are deleted. There is no undo. Your Pro membership is not affected.'),
               style: Txt.bodySoft,
               textAlign: TextAlign.center,
             ),
@@ -299,11 +346,14 @@ class _ProCard extends StatelessWidget {
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [Text('${Cfg.appName} Pro', style: ts(21, 900, Colors.white)), const SizedBox(width: 8), const ProTag()]),
+              Wrap(spacing: Space.sm, runSpacing: Space.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                Text('${Cfg.appName} Pro', style: ts(21, 900, Colors.white)),
+                const ProTag(),
+              ]),
               const SizedBox(height: 4),
               Text(
                 pro
-                    ? t('Üyeliğin aktif. Tüm içerik açık, reklam yok.', 'Your membership is active. Everything is unlocked, no ads.')
+                    ? t('Pro üyeliğin açık. Tüm içeriğe reklamsız erişebilirsin.', 'Your membership is active. Everything is unlocked, no ads.')
                     : t('Saha notları, tüm bölümler, sınırsız kalp ve reklamsız deneyim.', 'Field notes, all units, unlimited hearts and no ads.'),
                 style: ts(13.5, 700, const Color(0xCCFFFFFF), 1.3),
               ),

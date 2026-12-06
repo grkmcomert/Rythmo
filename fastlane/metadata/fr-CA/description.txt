@@ -1,24 +1,25 @@
-Apprends à lire un ECG en jouant quelques minutes par jour. Commence par une courte leçon, puis entraîne-toi avec des tracés ECG animés et des questions. Obtiens une correction immédiate, gagne de l’XP et passe à la leçon suivante avec Pulsi.
+Regarde le tracé au moniteur, choisis le rythme et découvre l’indice qui t’a permis de le reconnaître. Rhythmo rassemble des leçons courtes, des exercices de lecture, un atlas et des cas cliniques à faire entre les cours ou pour te préparer à un stage.
 
-COMMENCE PAR LES BASES DE L’ECG
+LES BASES DU TRACÉ, EN CINQ ÉTAPES
+• Apprends à te repérer sur le quadrillage, à calculer la fréquence et à retrouver l’onde P, le complexe QRS et l’onde T directement sur le tracé.
+• Analyse toujours la bande dans le même ordre. Vérifie la fréquence, la régularité, les ondes P, l’intervalle PR et la largeur du QRS. Remets les étapes dans l’ordre, fais tes mesures sur le tracé et applique la méthode aux questions.
+• Lis l’explication après chaque réponse et repère l’indice à rechercher la prochaine fois.
 
-- Apprends à lire le quadrillage de l’ECG, à calculer la fréquence cardiaque et à reconnaître l’onde P, le complexe QRS et l’onde T.
-- Analyse les tracés en cinq étapes : fréquence cardiaque, régularité du rythme, onde P, intervalle PR et durée du QRS.
-- Commence par le rythme sinusal normal, puis apprends à distinguer la fibrillation auriculaire, la TSV, la tachycardie ventriculaire et les blocs AV.
+34 RYTHMES À EXPLORER DANS L’ATLAS
+Observe des tracés de moniteur simulés à 25 mm/s. Compare côte à côte des rythmes qui se ressemblent et examine les variantes de certains d’entre eux. Le parcours va des rythmes sinusaux à l’arrêt cardiaque et aux rythmes stimulés, en passant par la fibrillation auriculaire et le flutter auriculaire, les tachycardies ventriculaires et les blocs AV. Les fiches détaillent les critères, le mécanisme, les causes possibles, les signes chez le patient et les références. Tu y retrouves aussi des notes sur la conduite à tenir.
 
-UNE LEÇON PAR JOUR, UN OBJECTIF PAR LEÇON
+SEPT CAS CLINIQUES OÙ TU PRENDS LES DÉCISIONS
+Suis des patients simulés dont l’état et le tracé changent au fil des étapes. Entraîne-toi sur des arrêts cardiaques avec ou sans rythme choquable, des tachycardies à QRS fins ou larges, une fibrillation auriculaire rapide, une torsade de pointes et une bradycardie avec bloc. Chaque décision est suivie d’une explication.
 
-- Enchaîne les bonnes réponses pour faire des combos, gagner plus d’XP et monter de niveau.
-- Poursuis ta série quotidienne, termine les missions et ouvre ton coffre de récompenses.
-- En mode 60 secondes, reconnais les rythmes appris avant la fin du temps imparti. Bats ton record et passe de Bronze à Diamant dans les ligues hebdomadaires.
+PLUSIEURS FAÇONS DE RÉVISER
+• Choisis des séries mixtes ou concentre-toi sur les rythmes rapides, lents ou irréguliers, les blocs, les QRS larges ou les rythmes choquables.
+• Essaie le rythme du jour sur une seule bande. Revois tes erreurs à intervalles réguliers et consulte l’aide-mémoire de poche pour retrouver les critères des rythmes étudiés.
+• En mode examen, réponds à 20 questions en 12 minutes sans indice, puis consulte ton résultat.
 
-COMPLÈTE TON ATLAS DES RYTHMES
+DES DÉFIS POUR GARDER LE RYTHME
+Identifie un maximum de rythmes en 60 secondes. Enchaîne les bonnes réponses, gagne de l’XP, des étoiles et des badges, ouvre le coffre des défis du jour et grimpe dans les ligues hebdomadaires, de Bronze à Diamant. Ta collection de cartes s’agrandit au fil des leçons.
 
-Ajoute des cartes à ta collection à chaque leçon de rythme terminée. Découvre 23 cartes avec des tracés animés à 25 mm/s, des repères pour distinguer les rythmes et des références. Révise avec des exercices qui mélangent les rythmes.
-
-Rythmo s’adresse aux personnes qui découvrent l’ECG ou souhaitent s’exercer à interpréter les rythmes. Il convient aux étudiants en médecine, en soins infirmiers et en soins d’urgence, aux paramédics et aux techniciens ambulanciers et aux personnes qui préparent une formation ACLS.
-
-Rythmo est destiné à la formation. Pour les décisions cliniques, suis les recommandations en vigueur, les protocoles de ton établissement et les consignes du médecin responsable.
+Pour les étudiants en médecine et en soins infirmiers, les paramédics et les personnes qui veulent pratiquer la lecture de l’ECG. Rhythmo est une application d’apprentissage et de simulation.
 
 Politique de confidentialité: https://grkmcomert.github.io/rythmo/privacy.html
 Conditions d’utilisation (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

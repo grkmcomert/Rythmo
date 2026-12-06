@@ -1,4 +1,5 @@
 import 'dart:math';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/material.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,9 +10,11 @@ import 'cloud.dart';
 import 'course.dart';
 import 'game.dart';
 import 'l10n.dart';
+import 'lesson_interactions.dart';
 import 'mascot.dart';
 import 'reminders.dart';
 import 'rhythms.dart';
+import 'rhythm_name.dart';
 import 'screens_atlas.dart';
 import 'screens_game.dart';
 import 'screens_pro.dart';
@@ -27,6 +30,12 @@ List<String> get _praise => [
       t('Ritmi yakaladın!', 'You caught the rhythm!'),
       t('Bravo!', 'Well done!'),
       t('Ustalaşıyorsun!', 'You’re getting the hang of it!'),
+      t('Pulsi’den bir alkış!', 'A round of applause from Pulsi!'),
+      t('İyi gözlem!', 'Good observation!'),
+      t('O ayrıntıyı kaçırmadın.', 'You caught that detail.'),
+      t('Şerit senden kaçmaz!', 'That strip didn’t get past you!'),
+      t('Bir bulgu daha cebinde.', 'One more finding under your belt.'),
+      t('Bu yanıtın ritmi yerinde.', 'That answer hit the right beat.'),
     ];
 
 List<String> get _oops => [
@@ -34,6 +43,14 @@ List<String> get _oops => [
       t('Bu kez olmadı.', 'So close!'),
       t('Açıklamayı inceleyelim.', 'Careful, tricky one!'),
       t('Bir daha bakalım.', 'Let’s take another look.'),
+      t('Pulsi de burada durup düşündü.', 'Pulsi paused on this one too.'),
+      t('Bir bulgu gözden kaçmış olabilir.', 'A finding may have slipped by.'),
+      t('Doğru yanıtın izini sürelim.', 'Let’s follow the clue to the answer.'),
+      t('Bu soruda acelemiz yok.', 'There’s no rush on this one.'),
+      t('Küçük bir ayrıntıya bakalım.', 'Let’s look at one small detail.'),
+      t('Bir ipucu işi kolaylaştırabilir.', 'A clue might make this easier.'),
+      t('Pulsi bir açıklama getirdi.', 'Pulsi brought an explanation.'),
+      t('Bu yanıtı birlikte inceleyelim.', 'Let’s work through this answer together.'),
     ];
 
 class LessonScreen extends StatefulWidget {
@@ -50,18 +67,19 @@ class _LessonScreenState extends State<LessonScreen> {
   Rhythm? _rhythm;
   List<TeachPage> _teach = const [];
 
-  /// Türkçe ritim dersi planı: öğretim sayfaları soruların arasına serpiştirilir. Diğer derslerde null.
+  /// Yapılandırılmış derslerde öğretim sayfaları ve sorular sırayla gösterilir.
   LessonPlan? _plan;
   int _group = 1; // sıradaki öğretim grubu (0. grup dersin başında gösterilir)
   int _pages = 0; // şimdiye kadar gösterilmesi gereken öğretim sayfası sayısı
   int _page = 0;
   int _i = 0;
   int? _sel;
+  final _order = <int>[];
   bool _checked = false;
   bool _ok = false;
   int _revives = 0;
   static const _maxRevives = 2;
-  int _hearts = 5;
+  int _hearts = Progress.i.lessonHearts;
   int _correct = 0;
   int _mistakes = 0;
   PulsiMood _mood = PulsiMood.happy;
@@ -72,6 +90,10 @@ class _LessonScreenState extends State<LessonScreen> {
   int _brokenCombo = 0;
   int _answerXp = 0;
   int _flash = 0;
+
+  /// Animasyonlar: son doğru cevabın XP'si ("+N XP" uçuşu) ve kalp kaybı sayacı (kalp sallanması).
+  int _lastGain = 0;
+  int _heartHits = 0;
   bool _goldSaved = false;
 
   /// Ders sonu / kalp bitişi işlenirken ikinci dokunuş yok sayılır (çift XP, çift pencere olmasın).
@@ -86,20 +108,15 @@ class _LessonScreenState extends State<LessonScreen> {
   void initState() {
     super.initState();
     final l = widget.lesson;
-    _plan = rhythmPlan(l);
+    _plan = rhythmPlan(l) ?? conceptPlan(l);
     _queue = _plan?.questions ?? buildQuestions(l);
-    if (l.kind == LessonKind.rhythm) {
-      final plan = _plan;
-      if (plan != null) {
-        _teach = plan.pages;
-        _pages = plan.groups.first;
-      } else {
-        _rhythm = rhythmById(l.rhythmIds.first);
-        _pages = _rhythm != null ? 1 : 0;
-      }
-    } else if (l.kind == LessonKind.concept) {
-      _teach = conceptPages(l.id);
-      _pages = _teach.length;
+    final plan = _plan;
+    if (plan != null) {
+      _teach = plan.pages;
+      _pages = plan.groups.isEmpty ? 0 : plan.groups.first;
+    } else if (l.kind == LessonKind.rhythm) {
+      _rhythm = rhythmById(l.rhythmIds.first);
+      _pages = _rhythm != null ? 1 : 0;
     }
     if (l.kind == LessonKind.practice) {
       _color = C.heart;
@@ -124,24 +141,52 @@ class _LessonScreenState extends State<LessonScreen> {
     super.dispose();
   }
 
-  /// Pro üyede kalp sınırı yok.
-  bool get _unlimited => Progress.i.pro;
+  /// Pro üyede (ya da Firebase'den sınırsız kalp verilen kullanıcıda) kalp sınırı yok.
+  bool get _unlimited => Progress.i.unlimitedHearts;
+  int get _maxHearts => Progress.i.lessonHearts;
 
   Question get _q => _queue[_i];
 
   /// Yalnızca testler/tanıtım videosu için: sorunun doğru cevabının ekranda görünen metni.
   @visibleForTesting
-  String get debugAnswerText => _q.kind == QKind.stripPick ? String.fromCharCode(65 + _q.answer) : _q.options[_q.answer];
+  String get debugAnswerText => _q.kind == QKind.order
+      ? _q.correctOrder.map((index) => _q.options[index]).join(' → ')
+      : _q.options[_q.answer];
+
+  @visibleForTesting
+  int get debugAnswerIndex => _q.answer;
+
+  @visibleForTesting
+  QKind get debugQuestionKind => _q.kind;
+
+  bool get _readyToCheck => _q.kind == QKind.order
+      ? _order.length == _q.options.length
+      : _sel != null;
 
   void _select(int i) {
     if (_checked) return;
     Audio.tap();
-    setState(() => _sel = i);
+    setState(() {
+      if (_q.kind == QKind.order) {
+        _order.add(i);
+      } else {
+        _sel = i;
+      }
+    });
+  }
+
+  void _undoOrder() {
+    if (_checked || _order.isEmpty) return;
+    Audio.tap();
+    setState(_order.removeLast);
   }
 
   void _check() {
+    if (_checked || !_readyToCheck) return;
     final q = _q;
-    final ok = _sel == q.answer;
+    final ok = q.kind == QKind.order
+        ? listEquals(_order, q.correctOrder)
+        : _sel == q.answer;
     var gold = false;
     setState(() {
       _checked = true;
@@ -154,19 +199,23 @@ class _LessonScreenState extends State<LessonScreen> {
         _combo++;
         _brokenCombo = 0;
         if (_combo > _maxCombo) _maxCombo = _combo;
-        _answerXp += answerXp(_combo);
+        _lastGain = answerXp(_combo);
+        _answerXp += _lastGain;
       } else {
         _mistakes++;
         _brokenCombo = _combo;
         _combo = 0;
-        if (!_unlimited) _hearts--;
+        if (!_unlimited) {
+          _hearts--;
+          _heartHits++;
+        }
         // Altın kalp: son kalp giderken devreye girer.
         if (!_unlimited && _hearts <= 0 && Progress.i.useGoldHeart()) {
           _hearts = 1;
           gold = true;
           _goldSaved = true;
         }
-        if (!q.retry) _queue.add(q.asRetry());
+        if (!q.retry) _queue.add(q.asRetry(reorder: _plan != null));
       }
     });
     Progress.i.recordAnswer(q.tag, ok);
@@ -222,9 +271,9 @@ class _LessonScreenState extends State<LessonScreen> {
     return Ads.i.rewardedReady;
   }
 
-  /// Kalp sayacına dokununca: kısa bir reklamla +1 kalp (en çok 5).
+  /// Kalp sayacına dokununca: kısa bir reklamla +1 kalp (en çok başlangıç kalbi kadar).
   Future<void> _bonusHeart() async {
-    if (_unlimited || _hearts >= 5 || _hearts <= 0 || _inIntro) return;
+    if (_unlimited || _hearts >= _maxHearts || _hearts <= 0 || _inIntro) return;
     Audio.tap();
     final ready = Ads.i.rewardedReady;
     if (!ready) Ads.i.loadRewarded();
@@ -272,7 +321,7 @@ class _LessonScreenState extends State<LessonScreen> {
     if (watch != true) return;
     final earned = await Ads.i.showRewarded();
     if (earned && mounted) {
-      setState(() => _hearts = (_hearts + 1).clamp(0, 5).toInt());
+      setState(() => _hearts = (_hearts + 1).clamp(0, _maxHearts).toInt());
       Audio.correct();
     }
   }
@@ -285,6 +334,7 @@ class _LessonScreenState extends State<LessonScreen> {
     setState(() {
       _i++;
       _sel = null;
+      _order.clear();
       _checked = false;
       _mood = PulsiMood.happy;
       // Sıradaki öğretim grubunun soru sırası geldiyse önce o sayfalar gösterilir.
@@ -383,6 +433,7 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   void _fail() {
+    if (!mounted) return;
     Audio.fail();
     Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => FailScreen(lesson: widget.lesson)));
   }
@@ -433,6 +484,7 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   Widget _scaffold(double frac) {
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -470,23 +522,27 @@ class _LessonScreenState extends State<LessonScreen> {
               GestureDetector(
                 onTap: _bonusHeart,
                 behavior: HitTestBehavior.opaque,
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  const HeartIcon(size: 28),
-                  const SizedBox(width: 4),
-                  _unlimited ? const Icon(Icons.all_inclusive_rounded, color: C.heart, size: 24) : Text('$_hearts', style: ts(19, 900, C.heart)),
-                  if (!_unlimited) Visibility(visible: _hearts < 5 && _hearts > 0, maintainSize: true, maintainAnimation: true, maintainState: true, child: const Icon(Icons.add_circle_rounded, color: C.mint, size: 18)),
-                ]),
+                child: HitShake(
+                  id: _heartHits,
+                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    const HeartIcon(size: 28),
+                    const SizedBox(width: 4),
+                    _unlimited ? const Icon(Icons.all_inclusive_rounded, color: C.heart, size: 24) : Text('$_hearts', style: ts(19, 900, C.heart)),
+                    if (!_unlimited) Visibility(visible: _hearts < _maxHearts && _hearts > 0, maintainSize: true, maintainAnimation: true, maintainState: true, child: const Icon(Icons.add_circle_rounded, color: C.mint, size: 18)),
+                  ]),
+                ),
               ),
             ]),
           ),
           Expanded(
             child: Stack(children: [
               Positioned.fill(child: _inIntro ? _introBody() : _body()),
-              if (!_inIntro) Positioned.fill(child: AnswerFlash(id: _flash, ok: _ok)),
+              if (!_inIntro && !reduceMotion) Positioned.fill(child: AnswerFlash(id: _flash, ok: _ok)),
+              if (!_inIntro && !reduceMotion && _checked && _ok) Positioned.fill(child: XpPop(id: _flash, xp: _lastGain, multiplier: comboMultiplier(_combo))),
             ]),
           ),
           AnimatedSwitcher(
-            duration: const Duration(milliseconds: 220),
+            duration: reduceMotion ? Duration.zero : studyTransition,
             transitionBuilder: (child, a) => SlideTransition(
               position: Tween<Offset>(begin: const Offset(0, .35), end: Offset.zero).animate(CurvedAnimation(parent: a, curve: Curves.easeOut)),
               child: FadeTransition(opacity: a, child: child),
@@ -505,43 +561,90 @@ class _LessonScreenState extends State<LessonScreen> {
 
   Widget _body() {
     final q = _q;
-    return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 20), children: [
+    return ListView(key: ValueKey(_i), padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.xl), children: [
+      if (q.retry && _plan != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: Space.sm),
+          child: Text(t('Son tur · Bir kez daha', 'Review · One more try'), style: Txt.small.copyWith(color: C.englishName)),
+        ),
       Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-        Pulsi(size: 80, mood: _mood),
-        const SizedBox(width: 4),
-        Expanded(child: Bubble(child: Text(q.prompt, style: ts(17, 800, C.ink, 1.35)))),
+        Pulsi(size: 64, mood: _mood, animate: !MediaQuery.disableAnimationsOf(context)),
+        const SizedBox(width: Space.sm),
+        Expanded(child: Bubble(child: RhythmNameText(q.prompt, rhythmId: q.promptRhythmId, findMentions: true, style: ts(17, 800, C.ink, 1.35)))),
       ]),
-      const SizedBox(height: 16),
+      const SizedBox(height: Space.lg),
       if (q.kind == QKind.strip) ...[
         EcgStrip(key: ValueKey('s$_i${q.retry}'), rhythmId: q.stripId!, seed: q.seed, height: 160),
         const SizedBox(height: 4),
-        Center(child: Text(t('Şeride dokun, yeniden çizilsin', 'Tap the strip to redraw it'), style: Txt.small)),
+        Center(child: Text(t('Şeridi yeniden çizmek için dokun', 'Tap the strip to redraw it'), style: Txt.small)),
         const SizedBox(height: 12),
       ],
-      for (var i = 0; i < q.options.length; i++)
+      if (q.kind == QKind.order)
+        ReadingOrderChoices(
+          choices: q.options, order: _order, checked: _checked,
+          onSelect: _select, onUndo: _undoOrder,
+        ),
+      if (q.kind == QKind.trace)
+        ReferenceTraceChoices(
+          choices: q.options, selected: _sel, revealed: _checked ? q.answer : null,
+          onSelect: _select,
+        ),
+      if (q.kind == QKind.measure) ...[
+        ReferenceMeasureStrip(squares: q.markedSquares),
+        const SizedBox(height: 16),
+      ],
+      if (q.kind == QKind.comparison)
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: _stripOption(q, 0, comparison: true)),
+          const SizedBox(width: Space.sm),
+          Expanded(child: _stripOption(q, 1, comparison: true)),
+        ]),
+      if (q.kind != QKind.order && q.kind != QKind.trace && q.kind != QKind.comparison)
+        for (var i = 0; i < q.options.length; i++)
         Padding(
-          padding: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.only(bottom: Space.md),
           child: q.kind == QKind.stripPick
-              ? _Opt(
-                  state: _stateOf(i),
-                  onTap: () => _select(i),
-                  padding: EdgeInsets.zero,
-                  child: Stack(children: [
-                    EcgStrip(rhythmId: q.pickIds[i], seed: q.pickSeeds[i], height: 104, animateIn: false, label: false, radius: 14),
-                    Positioned(left: 10, top: 10, child: _Badge(q.options[i], _stateOf(i))),
-                  ]),
-                )
+              ? _stripOption(q, i)
               : _Opt(
+                  key: ValueKey('lesson-option-$i'),
                   state: _stateOf(i),
-                  onTap: () => _select(i),
+                  onTap: _checked ? null : () => _select(i),
                   child: Row(children: [
                     _Badge(String.fromCharCode(65 + i), _stateOf(i)),
                     const SizedBox(width: 12),
-                    Expanded(child: Text(q.options[i], style: ts(16.5, 800, C.ink, 1.3))),
+                    Expanded(child: RhythmNameText(q.options[i], rhythmId: q.optionRhythmId(i), findMentions: true, style: ts(16.5, 800, C.ink, 1.3))),
                   ]),
                 ),
         ),
     ]);
+  }
+
+  Widget _stripOption(Question q, int index, {bool comparison = false}) {
+    final id = q.pickIds[index];
+    final state = _stateOf(index);
+    final showPulse = comparison && q.pickIds.contains('pea');
+    final hasPulse = !const {'pea', 'asystole', 'vf', 'agonal'}.contains(id);
+    return _Opt(
+      key: ValueKey('lesson-option-$index'),
+      state: state,
+      onTap: _checked ? null : () => _select(index),
+      padding: EdgeInsets.zero,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Stack(children: [
+          EcgStrip(rhythmId: id, seed: q.pickSeeds[index], height: 104, window: comparison ? 5 : null,
+              animateIn: false, label: false, radius: 14, replayOnTap: false),
+          PositionedDirectional(start: 10, top: 10, child: _Badge(q.options[index], state)),
+        ]),
+        if (showPulse)
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Text(
+              hasPulse ? t('Nabız var', 'Pulse present') : t('Nabız yok', 'No pulse'),
+              style: Txt.small,
+            ),
+          ),
+      ]),
+    );
   }
 
   int _stateOf(int i) {
@@ -568,60 +671,89 @@ class _LessonScreenState extends State<LessonScreen> {
           if (_page < _teach.length && _teach[_page].visual == TeachVisual.variants) Progress.i.markVariantsSeen(_teach[_page].stripId);
           setState(() => _page++);
         },
-        child: Text(last ? (_plan != null ? 'SORULARA GEÇ' : t('ANLADIM, BAŞLAYALIM', 'GOT IT, LET’S GO')) : t('DEVAM', 'CONTINUE')),
+        child: Text(last
+            ? (_plan != null && widget.lesson.kind == LessonKind.rhythm
+                ? t('SORULARA GEÇ', 'CONTINUE TO QUESTIONS')
+                : t('ANLADIM, BAŞLAYALIM', 'GOT IT, LET’S GO'))
+            : t('DEVAM', 'CONTINUE')),
       ));
     }
     if (!_checked) {
-      return _bar(PuffButton(color: _color, shadow: _dark, onTap: _sel == null ? null : _check, child: Text(t('KONTROL ET', 'CHECK'))));
+      return _bar(PuffButton(color: _color, shadow: _dark, onTap: _readyToCheck ? _check : null, child: Text(t('KONTROL ET', 'CHECK'))));
     }
     final q = _q;
     final ok = _ok;
-    final right = q.kind == QKind.stripPick ? t('Şerit {0}', 'Strip {0}', [q.options[q.answer]]) : q.options[q.answer];
+    final right = switch (q.kind) {
+      QKind.stripPick || QKind.comparison => t('Şerit {0}', 'Strip {0}', [q.options[q.answer]]),
+      QKind.order => q.correctOrder.map((index) => q.options[index]).join(' → '),
+      _ => q.options[q.answer],
+    };
     return Container(
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .55),
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 6),
       color: ok ? C.mintBg : C.heartBg,
       child: SafeArea(
         top: false,
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
-            Container(
-              width: 34,
-              height: 34,
-              decoration: BoxDecoration(color: ok ? C.mint : C.heart, shape: BoxShape.circle),
-              child: Icon(ok ? Icons.check_rounded : Icons.close_rounded, color: Colors.white, size: 24),
-            ),
-            const SizedBox(width: 10),
-            Expanded(child: Text(ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length], style: ts(22, 900, ok ? C.mintDark : C.heartDark))),
-            if (ok && _combo >= 2) ...[ComboFlame(combo: _combo), const SizedBox(width: 6)],
-            if (ok) Text('+${answerXp(_combo)} XP', style: ts(16, 900, C.sunDark)),
-          ]),
-          if (ok && _combo >= 3) ...[
-            const SizedBox(height: 6),
-            Text(
-              _combo == 3 || _combo == 5 || _combo == 8
-                  ? t('Üst üste {0} doğru! XP artık ×{1}', '{0} in a row! XP is now ×{1}', [_combo, comboMultiplier(_combo)])
-                  : t('Üst üste {0} doğru, böyle devam!', '{0} in a row, keep going!', [_combo]),
-              style: ts(15, 900, C.orangeDark),
-            ),
-          ],
-          if (!ok && _brokenCombo >= 3) ...[
-            const SizedBox(height: 6),
-            Text(t('{0} doğru yanıttan sonra seri sona erdi.','Your {0}-answer combo broke!', [_brokenCombo]), style: ts(15, 900, C.heartDark)),
-          ],
-          if (_goldSaved) ...[
-            const SizedBox(height: 6),
-            Row(children: [
-              const Icon(Icons.favorite_rounded, color: Color(0xFFE5A100), size: 20),
-              const SizedBox(width: 6),
-              Expanded(child: Text(t('Altın kalp devreye girdi, ders kurtuldu!', 'Your golden heart kicked in and saved the lesson!'), style: ts(15, 900, const Color(0xFF8A6100)))),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Flexible(child: SingleChildScrollView(
+            primary: false,
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Container(
+                  width: 34,
+                  height: 34,
+                  decoration: BoxDecoration(color: ok ? C.mint : C.heart, shape: BoxShape.circle),
+                  child: Icon(ok ? Icons.check_rounded : Icons.close_rounded, color: Colors.white, size: 24),
+                ),
+                const SizedBox(width: 10),
+                Expanded(child: Text(ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length], style: ts(22, 900, ok ? C.mintDark : C.heartDark))),
+              ]),
+              if (ok) ...[
+                const SizedBox(height: Space.sm),
+                Wrap(
+                  spacing: Space.sm,
+                  runSpacing: Space.xs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    if (_combo >= 2) ComboFlame(combo: _combo),
+                    Text('+${answerXp(_combo)} XP', style: ts(16, 900, C.sunDark)),
+                  ],
+                ),
+              ],
+              if (ok && _combo >= 3) ...[
+                const SizedBox(height: 6),
+                Text(
+                  _combo == 3 || _combo == 5 || _combo == 8
+                      ? t('Üst üste {0} doğru! XP artık ×{1}', '{0} in a row! XP is now ×{1}', [_combo, comboMultiplier(_combo)])
+                      : t('Üst üste {0} doğru, böyle devam!', '{0} in a row, keep going!', [_combo]),
+                  style: ts(15, 900, C.orangeDark),
+                ),
+              ],
+              if (!ok && _brokenCombo >= 3) ...[
+                const SizedBox(height: 6),
+                Text(t('{0} doğru cevaptan sonra kombo bitti.','Your {0}-answer combo broke!', [_brokenCombo]), style: ts(15, 900, C.heartDark)),
+              ],
+              if (_goldSaved) ...[
+                const SizedBox(height: 6),
+                Row(children: [
+                  const Icon(Icons.favorite_rounded, color: Color(0xFFE5A100), size: 20),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text(t('Altın kalbin devreye girdi. Derse devam edebilirsin!', 'Your golden heart kicked in and saved the lesson!'), style: ts(15, 900, const Color(0xFF8A6100)))),
+                ]),
+              ],
+              const SizedBox(height: 10),
+              if (!ok) ...[
+                RhythmNameText(t('Doğru cevap: {0}', 'Correct answer: {0}', [right]), rhythmId: q.optionRhythmId(q.answer), findMentions: true, style: ts(15.5, 900, C.heartDark, 1.3)),
+                const SizedBox(height: 4),
+                if (q.kind == QKind.order)
+                  Text(t('İlk farklı adım: {0}.', 'First step out of place: {0}.', [
+                    1 + List.generate(_order.length, (index) => index)
+                        .firstWhere((index) => _order[index] != q.correctOrder[index]),
+                  ]), style: Txt.small),
+              ],
+              RhythmNameText(q.explain, rhythmId: ok || q.optionRhythmIds.isEmpty ? q.explanationRhythmId : null, findMentions: ok || q.optionRhythmIds.isEmpty, style: ts(14.5, 700, ok ? C.mintDark : C.heartDark, 1.35)),
             ]),
-          ],
-          const SizedBox(height: 10),
-          if (!ok) ...[
-            Text(t('Doğru cevap: {0}', 'Correct answer: {0}', [right]), style: ts(15.5, 900, C.heartDark, 1.3)),
-            const SizedBox(height: 4),
-          ],
-          Text(q.explain, style: ts(14.5, 700, ok ? C.mintDark : C.heartDark, 1.35)),
+          )),
           const SizedBox(height: 14),
           PuffButton(color: ok ? C.mint : C.heart, shadow: ok ? C.mintDark : C.heartDark, onTap: _next, child: Text(t('DEVAM', 'CONTINUE'))),
         ]),
@@ -631,31 +763,31 @@ class _LessonScreenState extends State<LessonScreen> {
 }
 
 class _Opt extends StatelessWidget {
-  const _Opt({required this.child, required this.state, required this.onTap, this.padding = const EdgeInsets.all(14)});
+  const _Opt({super.key, required this.child, required this.state, required this.onTap, this.padding = const EdgeInsets.all(Space.md)});
   final Widget child;
   final int state; // 0 boş, 1 seçili, 2 doğru, 3 yanlış, 4 soluk
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) {
-    final border = switch (state) { 1 => C.sky, 2 => C.mint, 3 => C.heart, _ => C.line };
+    final border = switch (state) { 1 => C.skyDark, 2 => C.mintDark, 3 => C.heartDark, _ => C.line };
     final bg = switch (state) { 1 => C.skyBg, 2 => C.mintBg, 3 => C.heartBg, _ => Colors.white };
-    return GestureDetector(
-      onTap: onTap,
-      behavior: HitTestBehavior.opaque,
-      child: AnimatedOpacity(
-        duration: const Duration(milliseconds: 150),
-        opacity: state == 4 ? .55 : 1,
-        child: Container(
-          padding: padding,
-          decoration: BoxDecoration(
-            color: bg,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: border, width: 2.4),
-            boxShadow: [BoxShadow(color: border, offset: const Offset(0, 3))],
-          ),
-          child: child,
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(Corners.card),
+      side: BorderSide(color: border, width: state == 0 ? 1 : 2),
+    );
+    return Semantics(
+      button: true,
+      selected: state == 1 || state == 3,
+      enabled: onTap != null,
+      child: Material(
+        color: bg,
+        shape: shape,
+        child: InkWell(
+          onTap: onTap,
+          customBorder: shape,
+          child: Padding(padding: padding, child: child),
         ),
       ),
     );
@@ -823,6 +955,7 @@ class _ResultScreenState extends State<ResultScreen> {
   @override
   Widget build(BuildContext context) {
     final p = Progress.i;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final extras = (widget.newMedals.isNotEmpty ? 1 : 0) +
         (widget.chest ? 1 : 0) +
         (widget.newRhythms.isNotEmpty ? 1 : 0) +
@@ -839,13 +972,13 @@ class _ResultScreenState extends State<ResultScreen> {
           onTap: () => showQuests(context),
         ),
       for (final r in widget.newRhythms)
-        NoticeBanner(icon: Icons.collections_bookmark_rounded, color: C.grape, text: t('Atlas koleksiyonuna eklendi: {0}', 'Added to your Atlas collection: {0}', [r.name])),
+        NoticeBanner(icon: Icons.collections_bookmark_rounded, color: C.grape, rhythmId: r.id, text: t('Atlas koleksiyonuna eklendi: {0}', 'Added to your Atlas collection: {0}', [r.name])),
       if (widget.unitLeft == 1)
         NoticeBanner(icon: Icons.flag_rounded, color: widget.dark, text: t('Bölümü bitirmene sadece 1 ders kaldı!', 'Just 1 lesson left to finish this unit!')),
     ];
     return Scaffold(
       body: Stack(children: [
-        const Positioned.fill(child: Confetti()),
+        if (!reduceMotion) const Positioned.fill(child: Confetti()),
         // DEVAM düğmesi alta sabit: küçük ekranda bildirimler çoğalınca kaydırmanın altında kaybolmasın.
         SafeArea(
           child: Column(children: [
@@ -863,8 +996,8 @@ class _ResultScreenState extends State<ResultScreen> {
                   for (var i = 0; i < 3; i++)
                     TweenAnimationBuilder<double>(
                       tween: Tween(begin: 0, end: 1),
-                      duration: Duration(milliseconds: 500 + i * 280),
-                      curve: Curves.elasticOut,
+                      duration: reduceMotion ? Duration.zero : studyTransition,
+                      curve: Curves.easeOut,
                       builder: (_, v, __) => Transform.scale(
                         scale: v,
                         child: Icon(Icons.star_rounded, size: i == 1 ? 78 : 62, color: i < widget.stars ? C.sun : C.line),
@@ -872,11 +1005,11 @@ class _ResultScreenState extends State<ResultScreen> {
                     ),
                 ]),
               const SizedBox(height: 8),
-              Pulsi(size: extras >= 2 ? 110 : (compact ? 140 : 190), mood: PulsiMood.cheer),
+              Pulsi(size: compact ? 104 : 146, mood: PulsiMood.cheer, animate: !reduceMotion),
               const SizedBox(height: 8),
-              Text(widget.stars == 3 && widget.showStars ? t('Kusursuz!', 'Flawless!') : t('Ders tamam!', 'Lesson complete!'), style: Txt.h1),
+              Text(widget.stars == 3 && widget.showStars ? t('Kusursuz!', 'Flawless!') : t('Ders tamam!', 'Lesson complete!'), style: Txt.h1, textAlign: TextAlign.center),
               const SizedBox(height: 4),
-              Text(widget.lesson.name, style: Txt.bodySoft, textAlign: TextAlign.center),
+              RhythmNameText(widget.lesson.name, rhythmId: widget.lesson.rhythmId, style: Txt.bodySoft, textAlign: TextAlign.center),
               const SizedBox(height: 22),
               Row(children: [
                 _Stat(
@@ -916,7 +1049,7 @@ class _ResultScreenState extends State<ResultScreen> {
               ],
               for (final n in notices) ...[const SizedBox(height: 12), n],
               if (widget.newMedals.isNotEmpty) ...[
-                const SizedBox(height: 14),
+                const SizedBox(height: Space.lg),
                 _NewMedals(medals: widget.newMedals),
               ],
               AnimatedBuilder(
@@ -1054,15 +1187,23 @@ class FailScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(24, 10, 24, 20),
+          padding: const EdgeInsets.fromLTRB(Space.xl, Space.md, Space.xl, Space.lg),
           child: Column(children: [
-            const Spacer(),
-            const Pulsi(size: 220, mood: PulsiMood.sad),
-            const SizedBox(height: 12),
-            Text(t('Kalpler bitti!', 'Out of hearts!'), style: Txt.h1),
-            const SizedBox(height: 8),
-            Text(t('Sorun değil. Atlas’a göz at, ritimleri bir daha incele ve yeniden dene.', 'No worries. Check the Atlas, review the rhythms and try again.'), style: Txt.bodySoft, textAlign: TextAlign.center),
-            const Spacer(),
+            Expanded(
+              child: LayoutBuilder(builder: (context, constraints) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Pulsi(size: 172, mood: PulsiMood.sad, animate: !MediaQuery.disableAnimationsOf(context)),
+                    const SizedBox(height: Space.lg),
+                    Text(t('Kalpler bitti!', 'Out of hearts!'), style: Txt.h1, textAlign: TextAlign.center),
+                    const SizedBox(height: Space.sm),
+                    Text(t('Atlas’ta ritimlere yeniden göz at. Hazır olduğunda tekrar dene.', 'No worries. Check the Atlas, review the rhythms and try again.'), style: Txt.bodySoft.copyWith(color: C.englishName), textAlign: TextAlign.center),
+                    const SizedBox(height: Space.lg),
+                  ]),
+                ),
+              )),
+            ),
             PuffButton(
               onTap: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => LessonScreen(lesson: lesson))),
               child: Text(t('TEKRAR DENE', 'TRY AGAIN')),

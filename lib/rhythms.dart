@@ -1,4 +1,6 @@
+import 'expanded_locale_codes.dart';
 import 'l10n.dart';
+import 'rhythm_field_en.dart';
 import 'rhythms_en.dart';
 
 enum Danger { safe, watch, critical }
@@ -23,7 +25,7 @@ class FieldNote {
   final String key;
   final List<String> steps, avoid;
 
-  /// Şok rehberi türü ([kShockGuides] anahtarı): 'defib', 'cardio', 'both' ya da 'none'. Boşsa rehber yok.
+  /// [kShockGuides] anahtarı. Boşsa rehber yok.
   final String shock;
 }
 
@@ -37,32 +39,38 @@ class ShockGuide {
 /// Defibrilasyon (asenkron şok) ile senkronize kardiyoversiyonun karıştırılmaması için ortak rehberler.
 const Map<String, ShockGuide> kShockGuides = {
   'defib': ShockGuide('Nabız yok = asenkron şok (defibrilasyon), SYNC kapalı.', [
-    'Ne zaman: nabız yok ve ritim VF ya da nabızsız VT.',
+    'Ne zaman: nabız yok ve ritim ventriküler fibrilasyon ya da nabızsız ventriküler taşikardi.',
     'Cihaz: SYNC KAPALI. Şok tuşuna basınca şok hemen çıkar.',
-    'Neden senkron değil: VF’de düzenli QRS yoktur, cihazın bağlanacağı R dalgası bulunamaz.',
+    'Neden senkron değil: ventriküler fibrilasyonda düzenli QRS yoktur, cihazın bağlanacağı R dalgası bulunamaz.',
     'Enerji: bifazik cihazda üreticinin önerdiği enerji (genelde 120-200 J).',
-    'Şoktan hemen sonra nabıza bakmadan 2 dk CPR.',
+    'Şoktan hemen sonra nabza bakmadan 2 dk CPR yap.',
   ]),
   'cardio': ShockGuide('Nabız var ama hasta kararsız = senkronize kardiyoversiyon, SYNC açık.', [
     'Ne zaman: nabız var, ritim hızlı ve hasta kararsız (hipotansiyon, bilinç bozukluğu, göğüs ağrısı, şok bulguları, akut kalp yetmezliği). Kararlı hastaya şok yok.',
-    'Cihaz: SYNC AÇIK. Monitörde her R dalgasının üstünde bir işaret görmelisin.',
+    'SYNC’i aç. Monitörde her R dalgasının üstünde bir işaret görmelisin.',
     'Tuşu basılı tut: cihaz şoku bir sonraki R dalgasında verir, bu yüzden şok anında çıkmaz. Elini hemen çekme.',
-    'Neden senkron: şok T dalgasına denk gelirse VF tetikleyebilir.',
+    'Neden senkron: şok T dalgasına denk gelirse ventriküler fibrilasyon tetikleyebilir.',
     'Hasta bilinçliyse sedasyon ve analjezi (hekim talimatıyla).',
-    'Her şoktan sonra SYNC’in hâlâ açık olduğunu kontrol et, bazı cihazlarda kendiliğinden kapanır.',
-    'Başlangıç enerjisi (bifazik, kılavuz): dar düzenli ritim ve flutter 50-100 J, AF 120-200 J, nabızlı monomorfik VT 100 J. Kendi protokolüne bak.',
+    'Her şoktan sonra SYNC’i kontrol et. Bazı cihazlarda kendiliğinden kapanır.',
+    'Ritime ve cihaza uygun güncel protokolü izle. Amerikan Kalp Derneğinin 2025 yetişkin algoritmasında bifazik başlangıç enerjisi atriyal fibrilasyon ve atriyal flutter için 200 J, dar kompleks taşikardi ve monomorfik ventriküler taşikardi için 100 J.',
   ]),
   'both': ShockGuide('Önce nabız: yok = asenkron şok (SYNC kapalı). Var ve kararsız = senkronize (SYNC açık).', [
     'Nabız YOK: defibrilasyon. SYNC kapalı, asenkron şok, sonra 2 dk CPR.',
     'Nabız VAR ve hasta kararsız: senkronize kardiyoversiyon. SYNC açık, R dalgası işaretini gör, tuşu basılı tut.',
     'Nabız VAR ve hasta kararlı: şok yok. Monitör, IV yol, 12 derivasyonlu EKG, uzman desteği.',
-    'İstisna: şekli sürekli değişen (polimorfik) VT ve torsades’te cihaz R dalgasına bağlanamaz. Hasta kararsızsa nabızlı olsa bile asenkron şok ver, senkron bekleyip zaman kaybetme.',
-    'SYNC açıkken ritim VF’ye dönerse şok çıkmaz: SYNC’i kapatıp asenkron şok ver.',
+    'Devam eden polimorfik ventriküler taşikardide asenkron şoku geciktirme. Değişken QRS şekli güvenilir senkronizasyonu engeller.',
+    'SYNC açıkken ritim ventriküler fibrilasyona dönerse şok çıkmaz: SYNC’i kapatıp asenkron şok ver.',
+  ]),
+  // AHA 2025 yetişkin ileri yaşam desteği, bölüm 16 (sources.dart: ahaAls).
+  'poly': ShockGuide('Devam eden polimorfik ventriküler taşikardide asenkron şok uygula.', [
+    'Nabız yoksa CPR’a başla ve asenkron şok uygula (SYNC kapalı).',
+    'Nabız olsa da devam eden ritimde asenkron şoku geciktirme. Değişken QRS şekli güvenilir senkronizasyonu engeller.',
+    'Atak bittiyse uzamış QT olup olmadığını değerlendir. Uzamış QT ile tekrarlayan ataklarda magnezyum düşünülebilir.',
   ]),
   'none': ShockGuide('Bu ritimde şok YOK: ne defibrilasyon ne kardiyoversiyon.', [
     'Elektrik şoku, düzenli elektriksel aktivitesi olan ya da hiç aktivitesi olmayan kalbi düzeltmez.',
     'Yapılacak: kaliteli CPR + adrenalin, nedeni (H’ler ve T’ler) ara.',
-    'Ritim VF ya da nabızsız VT’ye dönerse o zaman asenkron şok.',
+    'Ritim ventriküler fibrilasyon ya da nabızsız ventriküler taşikardiye dönerse o zaman asenkron şok.',
   ]),
 };
 
@@ -70,7 +78,6 @@ class Rhythm {
   const Rhythm({
     required this.id,
     required this.name,
-    required this.abbr,
     required this.group,
     required this.rate,
     required this.regular,
@@ -92,7 +99,7 @@ class Rhythm {
     this.variants = const [],
   });
 
-  final String id, name, abbr, group, rate, regular, pWave, pr, qrs, summary, clue, clinic;
+  final String id, name, group, rate, regular, pWave, pr, qrs, summary, clue, clinic;
   final List<String> tips;
   final Danger danger;
   final List<(String, bool)> tf;
@@ -113,13 +120,13 @@ class Rhythm {
   final bool identifiable;
   final double window;
 
-  /// En sık karıştığı ritim ve aradaki fark (yalnızca Türkçe içerikte dolu).
+  /// En sık karıştığı ritim ve aradaki fark.
   final String trap;
 
-  /// Yapılandırılmış saha notu (yalnızca Türkçe içerikte dolu; yoksa [clinic] gösterilir).
+  /// Yapılandırılmış saha notu (yoksa [clinic] gösterilir).
   final FieldNote? field;
 
-  /// Ritmin farklı şekilleri (yalnızca Türkçe içerikte dolu; sırası Synth varyant sırasıdır).
+  /// Ritmin farklı şekilleri, Synth varyant sırasıyla.
   final List<RhythmVariant> variants;
 }
 
@@ -160,16 +167,44 @@ const kEnglishNames = <String, String>{
   'asystole': 'Asystole',
   'pea': 'Pulseless Electrical Activity',
   'agonal': 'Agonal Rhythm',
-  'av1': 'First-Degree AV Block',
-  'mobitz1': 'Second-Degree AV Block, Mobitz Type I (Wenckebach)',
-  'mobitz2': 'Second-Degree AV Block, Mobitz Type II',
-  'av2to1': '2:1 AV Block',
-  'av3': 'Third-Degree (Complete) AV Block',
-  'paced': 'Paced Rhythm (Pacemaker Rhythm)',
+  'av1': '1st-Degree Atrioventricular Block',
+  'mobitz1': '2nd-Degree Atrioventricular Block Mobitz I (Wenckebach)',
+  'mobitz2': '2nd-Degree Atrioventricular Block Mobitz II',
+  'av2to1': '2:1 Atrioventricular Block',
+  'av3': '3rd-Degree (Complete) Atrioventricular Block',
+  'paced': 'Paced Rhythm',
 };
 
-/// Türkçe arayüzde gösterilecek İngilizce ad; diğer dillerde ad zaten İngilizce ya da çevrilmiştir, null döner.
-String? englishNameOf(Rhythm r) => Lang.i.code == 'tr' ? kEnglishNames[r.id] : null;
+/// İngilizce dışındaki arayüzler ritmin İngilizce adını da gösterebilir.
+String? englishNameOf(Rhythm r) => Lang.i.code == 'en' ? null : kEnglishNames[r.id];
+
+String englishRhythmNames(Iterable<String> ids, {String visibleText = ''}) {
+  if (Lang.i.code == 'en') return '';
+  final visible = visibleText.toLowerCase();
+  return ids.map((id) => kEnglishNames[id]).whereType<String>()
+      .where((name) => !visible.contains(name.toLowerCase())).toSet().join(', ');
+}
+
+/// Identify only names already printed in the text. Longer names take priority
+/// so an explanation of polymorphic tachycardia does not also label its parent.
+Iterable<String> rhythmIdsNamedIn(String text) sync* {
+  final rhythms = [...kRhythms]..sort((a, b) => b.name.length.compareTo(a.name.length));
+  String normalize(String value) {
+    if (Lang.i.code == 'tr') value = value.replaceAll('I', 'ı').replaceAll('İ', 'i');
+    return value.toLowerCase();
+  }
+  var remaining = normalize(text);
+  final matches = <(int, String)>[];
+  for (final rhythm in rhythms) {
+    final name = normalize(rhythm.name);
+    final index = remaining.indexOf(name);
+    if (index == -1) continue;
+    matches.add((index, rhythm.id));
+    remaining = remaining.replaceAll(name, ' ' * name.length);
+  }
+  matches.sort((a, b) => a.$1.compareTo(b.$1));
+  yield* matches.map((match) => match.$2);
+}
 
 /// Seçili dile göre ritim listesi. Türkçe ve İngilizce yazılmış içeriktir; diğer diller
 /// İngilizce içeriğin çevirisidir (assets/i18n). Aynı dilde aynı nesneler döner (soru seçenekleri karşılaştırılır).
@@ -181,16 +216,17 @@ String _locCode = '';
 List<Rhythm> _localized() {
   if (_locCache != null && _locCode == Lang.i.code) return _locCache!;
   _locCode = Lang.i.code;
-  return _locCache = [for (final r in enRhythms) localizeRhythm(r)];
+  final source = kExpandedLocaleCodes.contains(_locCode) ? enRhythms : legacyEnglishRhythms;
+  return _locCache = [for (final r in source) localizeRhythm(r)];
 }
 
 /// İngilizce ritim kaydının etkin dildeki karşılığı.
 Rhythm localizeRhythm(Rhythm r) {
   final s = r.scenario;
+  final f = r.field;
   return Rhythm(
     id: r.id,
     name: tx(r.name),
-    abbr: tx(r.abbr),
     group: tx(r.group),
     rate: tx(r.rate),
     regular: tx(r.regular),
@@ -207,8 +243,24 @@ Rhythm localizeRhythm(Rhythm r) {
     scenario: s == null ? null : Scenario(tx(s.prompt), [for (final o in s.options) tx(o)], tx(s.explain)),
     identifiable: r.identifiable,
     window: r.window,
+    trap: tx(r.trap),
+    field: f == null ? null : FieldNote(
+      tx(f.key), f.steps.map(tx).toList(), f.avoid.map(tx).toList(), shock: f.shock,
+    ),
+    variants: [for (final v in r.variants) RhythmVariant(tx(v.name), tx(v.note))],
   );
 }
+
+ShockGuide? shockGuideFor(String kind) {
+  if (Lang.i.code == 'tr') return kShockGuides[kind];
+  final guide = englishShockGuides[kind];
+  if (guide == null || Lang.i.code == 'en') return guide;
+  return ShockGuide(tx(guide.rule), guide.points.map(tx).toList());
+}
+
+String shockGuideTitle(String kind) => kind == 'none'
+    ? t('Bu ritimde şok var mı?', 'Should you shock this rhythm?')
+    : t('Şok mu, kardiyoversiyon mu?', 'Defibrillation or synchronized cardioversion?');
 
 Rhythm? rhythmById(String id) {
   for (final r in kRhythms) {
@@ -218,8 +270,8 @@ Rhythm? rhythmById(String id) {
 }
 
 String get kClinicNote => t(
-    'Rythmo eğitim amaçlıdır. Gerçek hastada karar ve uygulama için güncel ACLS ve ulusal kılavuzlar ile yetkili hekim talimatı esastır.',
-    'Rythmo is for education only. In real patients, decisions and treatment follow current ACLS and national guidelines and the responsible physician.');
+    'Rhythmo eğitim amaçlıdır. Gerçek hastada karar ve uygulama için güncel ACLS ve ulusal kılavuzlar ile yetkili hekim talimatı esastır.',
+    'Rhythmo is for education only. In real patients, decisions and treatment follow current ACLS and national guidelines and the responsible physician.');
 
 final List<Rhythm> trRhythms = [
   // ───────────── SİNÜS ─────────────
@@ -229,17 +281,16 @@ final List<Rhythm> trRhythms = [
     field: FieldNote(
       'Normal ritim, ama monitör kalbin elektriğini gösterir, hastayı değil: nabzı elinle kontrol et.',
       ['Hastayı değerlendir: şikâyet, bilinç, solunum, tansiyon.', 'Nabzı elle say ve monitördeki hızla uyuşup uyuşmadığına bak.', 'Hasta kötüyse nedeni ritimde değil başka yerde ara: solunum, kanama, kan şekeri.'],
-      ['Monitörde normal ritim gördün diye hastayı sağlam sayma. Nabız yoksa bu PEA olabilir.'],
+      ['Monitörde normal ritim gördün diye hastayı sağlam sayma. Nabız yoksa bu nabızsız elektriksel aktivite olabilir.'],
     ),
     name: 'Normal Sinüs Ritmi',
-    abbr: 'NSR',
     group: 'Sinüs',
     rate: '60-100/dk',
     regular: 'Düzenli',
     pWave: 'Var, her QRS’den önce, dik',
     pr: '0,12-0,20 sn',
     qrs: 'Dar (0,12 sn’den kısa)',
-    summary: 'Kalbin normal elektrik düzeni: SA nod ateşler, uyarı doğru yoldan iner.',
+    summary: 'Kalbin normal elektrik düzeni: sinüs düğümü ateşler, uyarı doğru yoldan iner.',
     clue: 'Hız 60-100, ritim düzenli, her QRS’den önce bir P var, QRS dar.',
     tips: [
       'Her P dalgasını bir QRS, her QRS’yi bir T izler.',
@@ -247,7 +298,7 @@ final List<Rhythm> trRhythms = [
       'P dalgası DII derivasyonunda yukarı bakar.',
       'Diğer tüm ritimleri bununla kıyaslarsın, ezberle.',
     ],
-    clinic: 'Tedavi gerekmez. Ama monitörde normal ritim görmek nabız olduğu anlamına gelmez, PEA’yı unutma.',
+    clinic: 'Tedavi gerekmez. Ama monitörde normal ritim görmek nabız olduğu anlamına gelmez, nabızsız elektriksel aktiviteyi unutma.',
     danger: Danger.safe,
     similar: ['sinBrady', 'sinTachy', 'sinArr'],
     tf: [
@@ -260,11 +311,10 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: junctional ritim. Sinüs bradikardisinde her QRS’in önünde dik bir P var, junctional ritimde yok ya da ters.',
     field: FieldNote(
       'Hız yavaş ama asıl soru hastada belirti var mı: belirti yoksa tedavi yok.',
-      ['Belirtilere bak: baş dönmesi, bayılma, göğüs ağrısı, hipotansiyon, bilinç bulanıklığı.', 'Belirti yoksa izle. Sporcuda ve uykuda yavaş nabız normal olabilir.', 'Belirti varsa (kararsız): hava yolu, oksijen, IV yol, atropin (erişkinde 1 mg IV).', 'Atropin yetmezse transkutanöz pacing ya da adrenalin/dopamin infüzyonu (hekim talimatıyla).', 'Nedeni ara: beta bloker, kalsiyum kanal blokeri, digoksin, hipotermi, hipoksi, MI.'],
+      ['Belirtilere bak: baş dönmesi, bayılma, göğüs ağrısı, hipotansiyon, bilinç bulanıklığı.', 'Belirti yoksa izle. Sporcuda ve uykuda yavaş nabız normal olabilir.', 'Belirti varsa (kararsız): hava yolu, oksijen, IV yol, atropin IV (AHA: 1 mg, 3-5 dk’da bir; ERC/Avrupa ve Türkiye: 0,5 mg; ikisinde de en fazla 3 mg). Kurumunun protokolüne uy.', 'Atropin yetmezse transkutanöz pacing ya da adrenalin/dopamin infüzyonu (hekim talimatıyla).', 'Nedeni ara: beta bloker, kalsiyum kanal blokeri, digoksin, hipotermi, hipoksi, miyokart enfarktüsü.'],
       ['Yavaş nabzı tek başına tedavi etme; önce belirti var mı bak.', 'Atropin yanıt vermezse vakit kaybetmeden pacing’e geç.'],
     ),
     name: 'Sinüs Bradikardisi',
-    abbr: 'SB',
     group: 'Sinüs',
     rate: '60/dk’nın altı',
     regular: 'Düzenli',
@@ -295,14 +345,13 @@ final List<Rhythm> trRhythms = [
   ),
   const Rhythm(
     id: 'sinTachy',
-    trap: 'En sık karıştığı: SVT. Sinüs taşikardisi yavaş yavaş hızlanır ve nadiren 150’yi aşar. SVT aniden başlar, 150-250’dir ve çok düzenlidir.',
+    trap: 'En sık karıştığı: supraventriküler taşikardi. Sinüs taşikardisi yavaş yavaş hızlanır ve nadiren 150’yi aşar. Supraventriküler taşikardi aniden başlar, 150-250’dir ve çok düzenlidir.',
     field: FieldNote(
       'Ritmi değil nedeni tedavi et: hız bir sonuçtur.',
-      ['Nedenleri tara: ateş, ağrı, kanama, hipovolemi, hipoksi, anksiyete, hipoglisemi, ilaç ve madde, pulmoner emboli.', 'Nedene yönelik uygula: oksijen, sıvı, ağrı kontrolü, ateş düşürme.', 'Hızı düşürmeye çalışma; neden düzelince hız kendiliğinden iner.', 'Hız 150’yi aşıyorsa ya da ani başladıysa SVT veya flutter olabilir, yeniden değerlendir.'],
+      ['Nedenleri tara: ateş, ağrı, kanama, hipovolemi, hipoksi, anksiyete, hipoglisemi, ilaç ve madde, pulmoner emboli.', 'Nedene yönelik uygula: oksijen, sıvı, ağrı kontrolü, ateş düşürme.', 'Hızı düşürmeye çalışma; neden düzelince hız kendiliğinden iner.', 'Hız 150’yi aşıyorsa ya da ani başladıysa supraventriküler taşikardi veya flutter olabilir, yeniden değerlendir.'],
       ['Adenozin ya da vagal manevra ile hızı düşürmeye çalışma: sinüs taşikardisi buna yanıt vermez.', 'Kanamalı hastada taşikardiyi bastırmak şokun belirtisini gizler.'],
     ),
     name: 'Sinüs Taşikardisi',
-    abbr: 'ST',
     group: 'Sinüs',
     rate: '100-150/dk',
     regular: 'Düzenli',
@@ -327,14 +376,13 @@ final List<Rhythm> trRhythms = [
   ),
   const Rhythm(
     id: 'sinArr',
-    trap: 'En sık karıştığı: AF. Sinüs aritmisinde P dalgaları var ve düzensizlik nefesle döngüsel. AF’de P yok ve düzensizlik rastgele.',
+    trap: 'En sık karıştığı: atriyal fibrilasyon. Sinüs aritmisinde P dalgaları var ve düzensizlik nefesle döngüsel. Atriyal fibrilasyonda P yok ve düzensizlik rastgele.',
     field: FieldNote(
       'Normal bir varyant: tedavi gerekmez.',
       ['Hasta kararlıysa sadece not et.', 'Nefesle bağlantıya bak: nefes alırken hızlanıyor, verirken yavaşlıyor mu?', 'P dalgaları hep aynı ve QRS darsa başka bir şey arama.'],
-      ['AF sanıp tedavi başlatma.', 'Belirtisiz sinüs aritmisine ilaç verme.'],
+      ['Atriyal fibrilasyon sanıp tedavi başlatma.', 'Belirtisiz sinüs aritmisine ilaç verme.'],
     ),
     name: 'Sinüs Aritmisi',
-    abbr: 'SA',
     group: 'Sinüs',
     rate: '60-100/dk',
     regular: 'Hafif düzensiz (nefesle değişir)',
@@ -347,7 +395,7 @@ final List<Rhythm> trRhythms = [
       'Düzensizlik döngüsel: yavaşla, hızlan, yavaşla.',
       'P dalgası hep aynı şekilde ve her QRS’nin önünde.',
       'Düzensiz görünse de hastalık değil, solunumla ilişkili.',
-      'AF’den farkı: P dalgaları var ve düzensizlik rastgele değil.',
+      'Atriyal fibrilasyondan farkı: P dalgaları var ve düzensizlik rastgele değil.',
     ],
     clinic: 'Tedavi gerekmez. Çocuk ve genç erişkinlerde sık görülen normal bir varyanttır.',
     danger: Danger.safe,
@@ -370,7 +418,6 @@ final List<Rhythm> trRhythms = [
       RhythmVariant('Kaçış atımlı duraklama', 'Duraklamayı P’siz bir kavşak kaçış atımı keser, sinüs sonra devam eder.'),
     ],
     name: 'Sinüs Durması (Duraklaması)',
-    abbr: 'SP',
     group: 'Sinüs',
     rate: 'Altta yatan ritme bağlı (duraklamada yok)',
     regular: 'Düzensiz (ani uzun duraklama)',
@@ -378,7 +425,7 @@ final List<Rhythm> trRhythms = [
     pr: 'Normal',
     qrs: 'Dar',
     window: 8,
-    summary: 'SA nod bir süre uyarı üretmez: normal sinüs atımları arasında P ve QRS’siz düz bir duraklama olur. Duraklama normal P-P aralığının tam katı değildir.',
+    summary: 'Sinüs düğümü bir süre uyarı üretmez: normal sinüs atımları arasında P ve QRS’siz düz bir duraklama olur. Duraklama normal P-P aralığının tam katı değildir.',
     clue: 'Normal sinüs ritmi, ortada ani ve uzun bir düz çizgi: duraklamada ne P ne QRS var, sonra ritim yeniden başlıyor.',
     tips: [
       'Duraklama sırasında P dalgası da yok, QRS de.',
@@ -403,14 +450,13 @@ final List<Rhythm> trRhythms = [
   // ───────────── ATRİYAL ─────────────
   const Rhythm(
     id: 'pac',
-    trap: 'En sık karıştığı: PVC. PAC’ın QRS’i dar, PVC’nin geniş ve garip.',
+    trap: 'En sık karıştığı: prematüre ventriküler kontraksiyon. Prematüre atriyal kontraksiyonun QRS’i dar, prematüre ventriküler kontraksiyonun geniş ve garip.',
     field: FieldNote(
-      'Tek tük PAC zararsızdır; iş tetikleyiciyi bulmaktır.',
-      ['Belirti sor: çarpıntı, baş dönmesi.', 'Tetikleyicileri tara: kafein, sigara, stres, uykusuzluk, hipoksi, elektrolit bozukluğu.', 'Sık PAC varsa 12 derivasyonlu EKG çektir: AF ya da SVT habercisi olabilir.', 'Kararsızlık yoksa tedavi gerekmez.'],
-      ['Erken gelen atımın QRS’ine bakmadan PAC deme: geniş ve garipse PVC’dir.'],
+      'Tek tük prematüre atriyal kontraksiyon zararsızdır; iş tetikleyiciyi bulmaktır.',
+      ['Belirti sor: çarpıntı, baş dönmesi.', 'Tetikleyicileri tara: kafein, sigara, stres, uykusuzluk, hipoksi, elektrolit bozukluğu.', 'Sık prematüre atriyal kontraksiyon varsa 12 derivasyonlu EKG çektir: atriyal fibrilasyon ya da supraventriküler taşikardi habercisi olabilir.', 'Kararsızlık yoksa tedavi gerekmez.'],
+      ['Erken gelen atımın QRS’ine bakmadan prematüre atriyal kontraksiyon deme: geniş ve garipse prematüre ventriküler kontraksiyondur.'],
     ),
     name: 'Prematüre Atriyal Kontraksiyon',
-    abbr: 'PAC',
     group: 'Atriyal',
     rate: 'Altta yatan ritme bağlı',
     regular: 'Düzensiz (erken atım)',
@@ -421,29 +467,28 @@ final List<Rhythm> trRhythms = [
     summary: 'Atriyumdan erken gelen fazladan bir atım. Dar QRS, öncesinde farklı şekilli bir P.',
     clue: 'Düzenli bir ritmin içinde erken gelen dar QRS, öncesinde farklı şekilli bir P.',
     tips: [
-      'Atım erken gelir, ardından genellikle tam telafi edici olmayan (PVC’dekinden kısa) bir duraklama olur.',
+      'Atım erken gelir, ardından genellikle tam telafi edici olmayan (prematüre ventriküler kontraksiyondakından kısa) bir duraklama olur.',
       'QRS dardır, çünkü uyarı ventriküle normal yoldan iner.',
       'P dalgası diğerlerinden farklı görünür.',
       'Kafein, stres ve uykusuzlukla artabilir.',
     ],
-    clinic: 'Genelde zararsızdır. Sık PAC’ler AF ya da SVT habercisi olabilir; tetikleyicilere ve belirtilere bak.',
+    clinic: 'Genelde zararsızdır. Sık prematüre atriyal kontraksiyonlar atriyal fibrilasyon ya da supraventriküler taşikardi habercisi olabilir; tetikleyicilere ve belirtilere bak.',
     danger: Danger.safe,
     similar: ['pvc', 'sinArr', 'af', 'pjc', 'wap'],
     tf: [
-      ('PAC’de erken gelen atımın QRS’si genellikle dardır.', true),
-      ('PAC’de erken atımın QRS’si geniş ve garip şekillidir.', false),
+      ('Prematüre atriyal kontraksiyonda erken gelen atımın QRS’si genellikle dardır.', true),
+      ('Prematüre atriyal kontraksiyonda erken atımın QRS’si geniş ve garip şekillidir.', false),
     ],
   ),
   const Rhythm(
     id: 'wap',
-    trap: 'En sık karıştığı: MAT. WAP’ta hız 100’ün altındadır, MAT’ta üstünde.',
+    trap: 'En sık karıştığı: multifokal atriyal taşikardi. Gezgin atriyal pacemakerda hız 100’ün altındadır, multifokal atriyal taşikardide üstünde.',
     field: FieldNote(
       'Hız 100’ün altında, P’leri değişen ritim: genellikle tedavi gerekmez.',
-      ['Hasta kararlıysa izle.', 'Zemini ara: KOAH, hipoksi, ilaç etkisi.', 'Hız 100’ü geçerse MAT’a dönmüş say ve oksijenasyona odaklan.'],
+      ['Hasta kararlıysa izle.', 'Zemini ara: kronik obstrüktif akciğer hastalığı, hipoksi, ilaç etkisi.', 'Hız 100’ü geçerse multifokal atriyal taşikardiye dönmüş say ve oksijenasyona odaklan.'],
       ['Kardiyoversiyon ya da antiaritmik verme, gerekmez.', 'Hız normal diye nedeni araştırmayı atlama.'],
     ),
     name: 'Gezgin Atriyal Pacemaker',
-    abbr: 'WAP',
     group: 'Atriyal',
     rate: '100/dk’nın altı',
     regular: 'Hafif düzensiz',
@@ -451,73 +496,71 @@ final List<Rhythm> trRhythms = [
     pr: 'Değişken (hafifçe oynar)',
     qrs: 'Dar',
     window: 6,
-    summary: 'Uyarının doğduğu yer SA nod ile atriyumdaki diğer odaklar arasında gezer: P dalgalarının şekli yavaş yavaş değişir, hız normaldir.',
+    summary: 'Uyarının doğduğu yer sinüs düğümü ile atriyumdaki diğer odaklar arasında gezer: P dalgalarının şekli yavaş yavaş değişir, hız normaldir.',
     clue: 'Hız 100’ün altında, ritim hafif düzensiz, P dalgalarının şekli atımdan atıma değişiyor, QRS dar.',
     tips: [
       'En az 3 farklı P şekli ara. Şekil bir anda değil, yavaş yavaş değişir.',
-      'Hız 100’ün altı. 100’ü geçerse MAT olur.',
+      'Hız 100’ün altı. 100’ü geçerse multifokal atriyal taşikardi olur.',
       'PR aralığı P’nin şekline göre hafifçe değişir.',
-      'Sporcuda, yaşlıda ve KOAH’ta görülebilir, çoğu zaman zararsızdır.',
+      'Sporcuda, yaşlıda ve kronik obstrüktif akciğer hastalığında görülebilir, çoğu zaman zararsızdır.',
     ],
-    clinic: 'Genellikle tedavi gerekmez. Zemindeki nedeni (KOAH, hipoksi, ilaç) düşün.',
+    clinic: 'Genellikle tedavi gerekmez. Zemindeki nedeni (kronik obstrüktif akciğer hastalığı, hipoksi, ilaç) düşün.',
     danger: Danger.safe,
     similar: ['mat', 'sinArr', 'pac'],
     tf: [
-      ('WAP’ta hız 100/dk’nın altındadır.', true),
-      ('WAP’ta P dalgaları hep aynı şekildedir.', false),
+      ('Gezgin atriyal pacemakerda hız 100/dk’nın altındadır.', true),
+      ('Gezgin atriyal pacemakerda P dalgaları hep aynı şekildedir.', false),
     ],
   ),
   const Rhythm(
     id: 'mat',
-    trap: 'En sık karıştığı: AF. MAT’ta P dalgaları var (en az 3 şekil), AF’de hiç yok.',
+    trap: 'En sık karıştığı: atriyal fibrilasyon. Multifokal atriyal taşikardide P dalgaları var (en az 3 şekil), atriyal fibrilasyonda hiç yok.',
     field: FieldNote(
       'Tedavi akciğerde ve oksijende: kardiyoversiyon işe yaramaz.',
-      ['Solunumu değerlendir: KOAH alevlenmesi, hipoksi.', 'Oksijen ver. KOAH’lıda aşırı oksijenden kaçın, hedef saturasyon yaklaşık %88-92.', 'Elektrolit bozukluğunu (magnezyum, potasyum) hastanede düzelttir.', 'Hızı düşürmek için ilaç kararı hekimindir; sahada nedeni düzeltmeye odaklan.'],
-      ['Kardiyoversiyon uygulama: ritim tek bir döngüden değil, birden çok odaktan geliyor.', 'AF ile karıştırma: P dalgaları var.'],
+      ['Solunumu değerlendir: kronik obstrüktif akciğer hastalığı alevlenmesi, hipoksi.', 'Oksijen ver. kronik obstrüktif akciğer hastalığı olan kişide aşırı oksijenden kaçın, hedef satürasyon yaklaşık %88-92.', 'Elektrolit bozukluğunu (magnezyum, potasyum) hastanede düzelttir.', 'Hızı düşürmek için ilaç kararı hekimindir; sahada nedeni düzeltmeye odaklan.'],
+      ['Kardiyoversiyon uygulama: ritim tek bir döngüden değil, birden çok odaktan geliyor.', 'atriyal fibrilasyon ile karıştırma: P dalgaları var.'],
     ),
     name: 'Multifokal Atriyal Taşikardi',
-    abbr: 'MAT',
     group: 'Atriyal',
     rate: '100-180/dk',
     regular: 'Düzensiz düzensiz',
     pWave: 'En az 3 farklı şekilde P',
     pr: 'Değişken',
     qrs: 'Dar',
-    summary: 'Atriyumda birden fazla odak sırayla ateşliyor: P’lerin şekli değişiyor, ritim düzensiz. KOAH’lılarda klasiktir.',
+    summary: 'Atriyumda birden fazla odak sırayla ateşliyor: P’lerin şekli değişiyor, ritim düzensiz. kronik obstrüktif akciğer hastalığı olan kişilerde klasiktir.',
     clue: 'Düzensiz düzensiz, hız 100 üstü, en az üç farklı P şekli.',
     tips: [
       'En az 3 farklı P morfolojisi ara.',
       'PR aralığı atımdan atıma değişir.',
-      'KOAH ve hipoksik hastalarda sık görülür.',
-      'AF’den farkı: P dalgaları var, sadece her biri farklı.',
+      'kronik obstrüktif akciğer hastalığı ve hipoksik hastalarda sık görülür.',
+      'Atriyal fibrilasyondan farkı: P dalgaları var, sadece her biri farklı.',
     ],
-    clinic: 'Altta yatan nedeni düzelt (hipoksi, KOAH alevlenmesi, elektrolit bozukluğu). Kardiyoversiyon işe yaramaz.',
+    clinic: 'Altta yatan nedeni düzelt (hipoksi, kronik obstrüktif akciğer hastalığı alevlenmesi, elektrolit bozukluğu). Kardiyoversiyon işe yaramaz.',
     danger: Danger.watch,
     similar: ['af', 'sinTachy', 'pac', 'wap', 'at'],
     tf: [
-      ('MAT’ta en az üç farklı P dalgası şekli görülür.', true),
-      ('MAT’ta P dalgası hiç görülmez.', false),
+      ('Multifokal atriyal taşikardide en az üç farklı P dalgası şekli görülür.', true),
+      ('Multifokal atriyal taşikardide P dalgası hiç görülmez.', false),
     ],
   ),
   const Rhythm(
     id: 'at',
-    trap: 'En sık karıştığı: sinüs taşikardisi ve SVT. AT ısınarak başlar, P’si sinüs P’sinden farklıdır.',
+    trap: 'En sık karıştığı: sinüs taşikardisi ve supraventriküler taşikardi. Atriyal taşikardi ısınarak başlar, P’si sinüs P’sinden farklıdır.',
     field: FieldNote(
-      'SVT gibi görünür ama ısınarak başlar ve P’si farklıdır. Kararsızsa senkronize kardiyoversiyon (SYNC açık), kararlıysa SVT yaklaşımı.',
+      'Supraventriküler taşikardi gibi görünür ama ısınarak başlar ve P’si farklıdır. Kararsızsa senkronize kardiyoversiyon (SYNC açık), kararlıysa supraventriküler taşikardi yaklaşımı.',
       [
         'KARARSIZ: senkronize kardiyoversiyon. SYNC açık, bilinçliyse sedasyon, protokol enerjisi, tuşu basılı tut.',
-        'KARARLI: şok yok. Vagal manevra, olmazsa adenozin. Adenozin AT’yi sonlandırmayabilir, yalnızca yavaşlatıp P’leri gösterebilir.',
-        '12 derivasyonlu EKG çek, nedeni ara: dijital toksisitesi, KOAH, elektrolit, iskemi.',
+        'KARARLI: şok yok. Vagal manevra, olmazsa adenozin. Adenozin atriyal taşikardiyi sonlandırmayabilir, yalnızca yavaşlatıp P’leri gösterebilir.',
+        '12 derivasyonlu EKG çek, nedeni ara: dijital toksisitesi, kronik obstrüktif akciğer hastalığı, elektrolit, iskemi.',
         'Hız kontrolü ve ileri tedavi hekim kararıdır.',
       ],
       [
-        'Adenozin ritmi dönüştürmedi diye şaşırma: AT’nin tipik davranışıdır.',
-        'Digoksin kullanan hastada blokla giden AT’yi gördüysen dijital toksisitesini düşün.',
+        'Adenozin ritmi dönüştürmedi diye şaşırma: atriyal taşikardinin tipik davranışıdır.',
+        'Digoksin kullanan hastada blokla giden atriyal taşikardiyi gördüysen dijital toksisitesini düşün.',
       ],
       shock: 'cardio',
     ),
     name: 'Atriyal Taşikardi',
-    abbr: 'AT',
     group: 'Atriyal',
     rate: '150-250/dk (çoğunlukla 150-200)',
     regular: 'Düzenli',
@@ -529,11 +572,11 @@ final List<Rhythm> trRhythms = [
     clue: 'Hızlı ve düzenli dar QRS, her QRS’in önünde farklı şekilli bir P, ilk atımlar biraz daha yavaş.',
     tips: [
       'P dalgası var ama sinüs P’sinden farklı: ters ya da sivri.',
-      'Genellikle ısınarak başlar: ilk atımlar yavaş, sonra hız oturur. SVT aniden başlar.',
+      'Genellikle ısınarak başlar: ilk atımlar yavaş, sonra hız oturur. Supraventriküler taşikardi aniden başlar.',
       'Hız 150-200 civarı, ritim düzenli, QRS dar.',
-      'Dijital toksisitesi, KOAH ve elektrolit bozuklukları ile ilişkilidir.',
+      'Dijital toksisitesi, kronik obstrüktif akciğer hastalığı ve elektrolit bozuklukları ile ilişkilidir.',
     ],
-    clinic: 'Kararsızsa senkronize kardiyoversiyon. Kararlıysa SVT yaklaşımı: vagal manevra, adenozin. Adenozin AT’yi sonlandırmayabilir, yalnızca yavaşlatıp P’leri ortaya çıkarabilir. Nedeni araştır.',
+    clinic: 'Kararsızsa senkronize kardiyoversiyon. Kararlıysa supraventriküler taşikardi yaklaşımı: vagal manevra, adenozin. Adenozin atriyal taşikardiyi sonlandırmayabilir, yalnızca yavaşlatıp P’leri ortaya çıkarabilir. Nedeni araştır.',
     danger: Danger.watch,
     similar: ['svt', 'sinTachy', 'flutter'],
     tf: [
@@ -543,12 +586,12 @@ final List<Rhythm> trRhythms = [
   ),
   const Rhythm(
     id: 'af',
-    trap: 'En sık karıştığı: flutter ve MAT. AF’de düzensiz düzensiz ritim ve P yok. Flutter’da testere dişi ve genelde düzenli ritim. MAT’ta farklı şekilli P’ler var.',
+    trap: 'En sık karıştığı: flutter ve multifokal atriyal taşikardi. Atriyal fibrilasyonda düzensiz düzensiz ritim ve P yok. Flutter’da testere dişi ve genelde düzenli ritim. Multifokal atriyal taşikardide farklı şekilli P’ler var.',
     field: FieldNote(
       'Kararsızsa senkronize kardiyoversiyon (SYNC açık). Kararlıysa şok yok, acele etme.',
       [
         'Önce kararlı mı kararsız mı: bilinç, tansiyon, göğüs ağrısı, kalp yetmezliği bulguları (nefes darlığı, akciğerde ral, ödem).',
-        'KARARSIZ: senkronize kardiyoversiyon. SYNC açık, monitörde R dalgalarının üstünde işaret gör, bilinçliyse sedasyon. AF için kılavuz başlangıç enerjisi bifazikte 120-200 J (protokolüne bak). Tuşu basılı tut, şok R dalgasında çıkar.',
+        'Ritim hastayı kararsız hâle getiriyorsa senkronize kardiyoversiyon uygula. SYNC’i aç, R dalgası işaretlerini doğrula ve şok verilene kadar tuşu basılı tut. Gecikmeye yol açmadan sedasyon uygula ve enerji için güncel protokolü izle.',
         'Her şoktan sonra ritmi ve SYNC’in hâlâ açık olduğunu kontrol et.',
         'KARARLI: şok yok. Monitör, IV yol, 12 derivasyonlu EKG. Hız kontrolü kararını hekime bırak.',
         'Başlangıç zamanını sor: 48 saatten uzun ya da bilinmiyorsa pıhtı riski vardır, kardiyoversiyonu hekim değerlendirir.',
@@ -556,7 +599,7 @@ final List<Rhythm> trRhythms = [
       ],
       [
         'Kararlı hastaya aceleyle şok verme.',
-        'AF’de SYNC kapalı (asenkron) şok verme: R dalgasına denk gelmeyen şok VF tetikleyebilir.',
+        'Atriyal fibrilasyonda SYNC kapalı (asenkron) şok verme: R dalgasına denk gelmeyen şok ventriküler fibrilasyon tetikleyebilir.',
         'Bilekten sayılan nabız monitördeki hızdan düşük çıkabilir (nabız eksikliği). Monitörü esas al.',
       ],
       shock: 'cardio',
@@ -567,7 +610,6 @@ final List<Rhythm> trRhythms = [
       RhythmVariant('Yavaş ventrikül yanıtı', 'Hız 60’ın altı: digoksin, beta bloker ya da iletim hastalığı düşün.'),
     ],
     name: 'Atriyal Fibrilasyon',
-    abbr: 'AF',
     group: 'Atriyal',
     rate: 'Çok değişken (kontrolsüzse 100-180+)',
     regular: 'Düzensiz düzensiz',
@@ -580,46 +622,45 @@ final List<Rhythm> trRhythms = [
       'En güçlü ipucu düzensiz düzensiz ritim.',
       'P yok, yerine ince fibrilasyon dalgaları var.',
       'Atriyumda pıhtı oluşabilir, inme riski artar.',
-      'Hız kontrolsüzse buna hızlı ventrikül yanıtlı AF denir.',
+      'Hız kontrolsüzse buna hızlı ventrikül yanıtlı atriyal fibrilasyon denir.',
     ],
     clinic: 'Kararsızsa senkronize kardiyoversiyon, kararlıysa hız kontrolü. Pıhtı riski nedeniyle antikoagülasyon düşünülür.',
     danger: Danger.watch,
     similar: ['flutter', 'mat', 'sinArr'],
     tf: [
-      ('AF’de R-R aralıkları düzensiz düzensizdir.', true),
-      ('AF’de her QRS’den önce net bir P dalgası bulunur.', false),
+      ('Atriyal fibrilasyonda R-R aralıkları düzensiz düzensizdir.', true),
+      ('Atriyal fibrilasyonda her QRS’den önce net bir P dalgası bulunur.', false),
     ],
     scenario: Scenario(
-      'Nabız 150 ve düzensiz, tansiyon 75/40, göğüs ağrısı ve bilinç bulanıklığı var. Monitörde AF görüyorsun. Yaklaşımın?',
+      'Nabız 150 ve düzensiz, tansiyon 75/40, göğüs ağrısı ve bilinç bulanıklığı var. Monitörde atriyal fibrilasyon görüyorsun. Yaklaşımın?',
       ['Senkronize kardiyoversiyon', 'Sadece oral ilaç ve takip', 'Asenkron defibrilasyon', 'Adrenalin 1 mg'],
       'Bu vakada atriyal fibrilasyon hemodinamik instabiliteye neden oluyor. Doğru yanıt senkronize kardiyoversiyondur.',
     ),
   ),
   const Rhythm(
     id: 'flutter',
-    trap: 'En sık karıştığı: SVT. İki flutter dalgasına bir QRS düşünce (2:1) hız ~150 ve çok düzenli olur. Taban çizgisinde testere dişi ara.',
+    trap: 'En sık karıştığı: supraventriküler taşikardi. İki flutter dalgasına bir QRS düşünce (2:1) hız ~150 ve çok düzenli olur. Taban çizgisinde testere dişi ara.',
     field: FieldNote(
       '150 civarı, çok düzenli, dar taşikardide flutter 2:1’i düşün. Kararsızsa senkronize kardiyoversiyon (SYNC açık).',
       [
         'Önce kararlılığı değerlendir.',
-        'KARARSIZ: senkronize kardiyoversiyon. SYNC açık, bilinçliyse sedasyon. Flutter genelde düşük enerjiyle döner (dar düzenli ritim için kılavuz başlangıcı bifazikte 50-100 J). Tuşu basılı tut.',
+        'Ritim hastayı kararsız hâle getiriyorsa senkronize kardiyoversiyon uygula. SYNC’i aç ve R dalgası işaretlerini doğrula. Gecikmeye yol açmadan sedasyon uygula ve enerji için güncel protokolü izle.',
         'KARARLI: şok yok. Hız kontrolü ve antikoagülasyon kararını hekime bırak.',
         'Testere dişini II, III ve aVF derivasyonlarında ara, en net oralarda görünür.',
       ],
       [
         'Adenozin flutter’ı sonlandırmaz. Yalnızca iletimi geçici yavaşlatıp testere dişini ortaya çıkarabilir.',
-        '2:1 flutter’ı SVT sanıp vagal manevra ve adenozinle vakit kaybetme.',
+        '2:1 flutter’ı supraventriküler taşikardi sanıp vagal manevra ve adenozinle vakit kaybetme.',
         'Kararsız hastada SYNC kapalı şok verme.',
       ],
       shock: 'cardio',
     ),
     variants: [
       RhythmVariant('4:1 iletim', 'Her dört flutter dalgasında bir QRS: ventrikül ~75/dk ve düzenli.'),
-      RhythmVariant('2:1 iletim', 'Her iki flutter dalgasında bir QRS: ventrikül ~150/dk ve çok düzenli. SVT ile en çok karışan görünüm.'),
+      RhythmVariant('2:1 iletim', 'Her iki flutter dalgasında bir QRS: ventrikül ~150/dk ve çok düzenli. Supraventriküler taşikardi ile en çok karışan görünüm.'),
       RhythmVariant('Değişken iletim', 'İletim oranı değişir (2:1, 3:1, 4:1): R-R düzensiz görünür ama testere dişi sabit hızda gider.'),
     ],
     name: 'Atriyal Flutter',
-    abbr: 'AFL',
     group: 'Atriyal',
     rate: 'Atriyum ~300/dk, ventrikül genelde 75-150',
     regular: 'Genelde düzenli (sabit ileti oranı)',
@@ -632,7 +673,7 @@ final List<Rhythm> trRhythms = [
       'Testere dişi (F dalgaları) tek ve net ipucu.',
       'Atriyum yaklaşık 300/dk atar.',
       'Ventrikül genelde 2:1 ya da 4:1 iletimle yanıt verir.',
-      '2:1 iletimde ventrikül hızı ~150 olur ve SVT ile karışır.',
+      '2:1 iletimde ventrikül hızı ~150 olur ve supraventriküler taşikardi ile karışır.',
     ],
     clinic: 'Hemodinamik olarak kararsızsa senkronize kardiyoversiyon uygulanır. Kararlıysa hız kontrolü ve antikoagülasyon değerlendirilir.',
     danger: Danger.watch,
@@ -646,7 +687,7 @@ final List<Rhythm> trRhythms = [
   // ───────────── NODAL ─────────────
   const Rhythm(
     id: 'svt',
-    trap: 'En sık karıştığı: sinüs taşikardisi ve VT. SVT aniden başlar, çok düzenlidir ve QRS dardır. VT’de QRS geniştir.',
+    trap: 'En sık karıştığı: sinüs taşikardisi ve ventriküler taşikardi. Supraventriküler taşikardi aniden başlar, çok düzenlidir ve QRS dardır. Ventriküler taşikardide QRS geniştir.',
     field: FieldNote(
       'Kararlıysa vagal manevra, olmazsa adenozin. Kararsızsa senkronize kardiyoversiyon (SYNC açık).',
       [
@@ -654,17 +695,16 @@ final List<Rhythm> trRhythms = [
         'KARARLI: modifiye Valsalva. Yarı oturur pozisyonda 15 sn üfle, hemen sırtüstü yatır ve bacakları kaldır.',
         'Olmazsa adenozin 6 mg hızlı IV bolus, hemen ardından serum itmesi. Gerekirse 12 mg.',
         'Adenozini büyük bir damardan (dirsek) ve hızlı ver. Kısa süreli göğüste sıkışma ve birkaç saniyelik duraklama normaldir.',
-        'KARARSIZ: senkronize kardiyoversiyon. SYNC açık, zaman varsa sedasyon, dar düzenli taşikardi için kılavuz başlangıcı bifazikte 50-100 J. Tuşu basılı tut. Kararsız hastada şoku adenozin için geciktirme.',
+        'Ritim hastayı kararsız hâle getiriyorsa senkronize kardiyoversiyon uygula. SYNC’i aç ve R dalgası işaretlerini doğrula. Güncel enerji protokolünü izle. Acil kardiyoversiyonu adenozin veya sedasyon için geciktirme.',
       ],
       [
-        'Geniş QRS’li taşikardide adenozin ya da verapamil deneme: bu VT olabilir.',
+        'Geniş QRS’li taşikardide adenozin ya da verapamil deneme: bu ventriküler taşikardi olabilir.',
         'Karotis masajını sahada riskli kabul et, önce modifiye Valsalva.',
         'Kararsız hastada SYNC kapalı şok verme.',
       ],
       shock: 'cardio',
     ),
     name: 'Supraventriküler Taşikardi',
-    abbr: 'SVT',
     group: 'Nodal',
     rate: '150-250/dk',
     regular: 'Çok düzenli (cetvelle çizilmiş gibi)',
@@ -684,13 +724,13 @@ final List<Rhythm> trRhythms = [
     danger: Danger.watch,
     similar: ['sinTachy', 'flutter', 'vt', 'at'],
     tf: [
-      ('SVT ani başlar ve ani sonlanır.', true),
-      ('SVT’de ritim belirgin şekilde düzensizdir.', false),
+      ('Supraventriküler taşikardi ani başlar ve ani sonlanır.', true),
+      ('Supraventriküler taşikardide ritim belirgin şekilde düzensizdir.', false),
     ],
     scenario: Scenario(
       'Genç hasta, ani başlayan çarpıntı. Nabız 190 ve düzenli, tansiyon 110/70, bilinç açık. Monitörde dar QRS’li taşikardi. İlk adımın?',
       ['Vagal manevra', 'Asenkron defibrilasyon', 'Atropin 1 mg', 'Kalp masajı'],
-      'Kararlı SVT’de ilk adım vagal manevradır, olmazsa adenozin (hızlı IV bolus). Kararsızsa senkronize kardiyoversiyon.',
+      'Kararlı supraventriküler taşikardide ilk adım vagal manevradır, olmazsa adenozin (hızlı IV bolus). Kararsızsa senkronize kardiyoversiyon.',
     ),
   ),
   const Rhythm(
@@ -698,8 +738,8 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: sinüs bradikardisi. Junctional ritimde P yok, ters ya da QRS’in arkasında.',
     field: FieldNote(
       'Yavaş, dar ve P’siz ritim: önce belirti var mı ona bak.',
-      ['Belirtisiz ve nabız yeterliyse izle.', 'Nedeni ara: dijital toksisitesi, MI (özellikle inferior), beta bloker, kalsiyum kanal blokeri, hipoksi.', 'Belirtiliyse bradikardi algoritması: atropin, pacing hazırlığı.', 'İlaç öyküsünü mutlaka sor.'],
-      ['Kaçış ritmini bastırmaya çalışma: SA nod susmuş ve bu ritim kalbi ayakta tutuyor.'],
+      ['Belirtisiz ve nabız yeterliyse izle.', 'Nedeni ara: dijital toksisitesi, miyokart enfarktüsü (özellikle inferior), beta bloker, kalsiyum kanal blokeri, hipoksi.', 'Belirtiliyse bradikardi algoritması: atropin, pacing hazırlığı.', 'İlaç öyküsünü mutlaka sor.'],
+      ['Kaçış ritmini bastırmaya çalışma: sinüs düğümü susmuş ve bu ritim kalbi ayakta tutuyor.'],
     ),
     variants: [
       RhythmVariant('P QRS’in arkasında', 'Ters P, QRS’i hemen izler (retrograd iletim).'),
@@ -707,7 +747,6 @@ final List<Rhythm> trRhythms = [
       RhythmVariant('P görünmez', 'P, QRS’in içine gömülmüştür.'),
     ],
     name: 'Junctional (Nodal) Ritim',
-    abbr: 'JR',
     group: 'Nodal',
     rate: '40-60/dk',
     regular: 'Düzenli',
@@ -715,10 +754,10 @@ final List<Rhythm> trRhythms = [
     pr: 'Yok ya da 0,12 sn’den kısa',
     qrs: 'Dar',
     window: 6,
-    summary: 'AV nod ya da çevresi pacemaker görevini devralır: P yok ya da ters.',
+    summary: 'AV düğümü ya da çevresi pacemaker görevini devralır: P yok ya da ters.',
     clue: 'Yavaş ve düzenli, QRS dar, P yok ya da ters.',
     tips: [
-      'SA nod susunca AV nod devreye girer (kaçış ritmi).',
+      'Sinüs düğümü susunca AV düğümü devreye girer (kaçış ritmi).',
       'P dalgası ya yok, ya ters, ya da QRS’in hemen arkasında.',
       'Hız 40-60/dk. 60-100 ise akselere junctional, 100 üstüyse junctional taşikardi.',
       'QRS dar çünkü ventrikül normal yoldan aktive olur.',
@@ -733,11 +772,11 @@ final List<Rhythm> trRhythms = [
   ),
   const Rhythm(
     id: 'pjc',
-    trap: 'En sık karıştığı: PAC. PJC’de P yok, ters ya da QRS’in arkasındadır.',
+    trap: 'En sık karıştığı: prematüre atriyal kontraksiyon. Prematüre junctional kontraksiyonda P yok, ters ya da QRS’in arkasındadır.',
     field: FieldNote(
       'Zararsız erken atım: asıl iş tetikleyiciyi bulmak.',
-      ['Belirti sor.', 'Tetikleyicileri tara: dijital toksisitesi, kafein, iskemi, elektrolit.', 'Sık PJC’ler junctional ritme dönebilir, izle.', 'Tedavi gerekmez.'],
-      ['Geniş QRS’li erken atımla karıştırma: PJC’nin QRS’i dardır.'],
+      ['Belirti sor.', 'Tetikleyicileri tara: dijital toksisitesi, kafein, iskemi, elektrolit.', 'Sık prematüre junctional kontraksiyonlar junctional ritme dönebilir, izle.', 'Tedavi gerekmez.'],
+      ['Geniş QRS’li erken atımla karıştırma: prematüre junctional kontraksiyonun QRS’i dardır.'],
     ),
     variants: [
       RhythmVariant('P QRS’in arkasında', 'Ters P, erken QRS’i hemen izler.'),
@@ -745,7 +784,6 @@ final List<Rhythm> trRhythms = [
       RhythmVariant('P görünmez', 'P, QRS’in içine gömülmüştür.'),
     ],
     name: 'Prematüre Junctional Kontraksiyon',
-    abbr: 'PJC',
     group: 'Nodal',
     rate: 'Altta yatan ritme bağlı',
     regular: 'Düzensiz (erken atım)',
@@ -753,28 +791,28 @@ final List<Rhythm> trRhythms = [
     pr: 'Yok ya da 0,12 sn’den kısa',
     qrs: 'Dar',
     window: 6,
-    summary: 'AV nodun çevresinden erken gelen fazladan atım: QRS dar, P yok, ters ya da QRS’in arkasında.',
+    summary: 'AV düğümünün çevresinden erken gelen fazladan atım: QRS dar, P yok, ters ya da QRS’in arkasında.',
     clue: 'Düzenli ritimde erken gelen dar QRS. P yok, ters ya da QRS’in hemen arkasında.',
     tips: [
       'Atım erken gelir, QRS dar kalır.',
       'P dalgası yok, ters ya da QRS’in arkasında. PR varsa 0,12 sn’den kısa.',
       'Ardından kısa bir duraklama olur.',
-      'PAC’tan farkı P’nin yokluğu ya da ters olması.',
+      'Prematüre atriyal kontraksiyondan farkı P’nin yokluğu ya da ters olması.',
     ],
     clinic: 'Genellikle zararsızdır. Sık görülürse dijital toksisitesi, iskemi ve elektrolit bozukluklarını düşün.',
     danger: Danger.safe,
     similar: ['pac', 'pvc', 'junctional'],
     tf: [
-      ('PJC’de erken gelen atımın QRS’i dardır.', true),
-      ('PJC’de erken atımın önünde her zaman normal şekilli bir P bulunur.', false),
+      ('Prematüre junctional kontraksiyonda erken gelen atımın QRS’i dardır.', true),
+      ('Prematüre junctional kontraksiyonda erken atımın önünde her zaman normal şekilli bir P bulunur.', false),
     ],
   ),
   const Rhythm(
     id: 'accJunc',
     trap: 'En sık karıştığı: normal sinüs ritmi. Akselere junctional ritimde P yok ya da ters, hız 60-100 civarı.',
     field: FieldNote(
-      'Dijital toksisitesini ve inferior MI’yı düşün: ritmi değil nedeni tedavi et.',
-      ['Belirti ve ilaç öyküsü sor, özellikle dijital.', 'Nedeni ara: inferior MI, miyokardit, kalp cerrahisi sonrası, elektrolit.', 'Belirtisizse izle.', 'Hız 100’ü geçip hasta kararsızlaşırsa hekimle yönet.'],
+      'Dijital toksisitesini ve inferior miyokart enfarktüsünü düşün: ritmi değil nedeni tedavi et.',
+      ['Belirti ve ilaç öyküsü sor, özellikle dijital.', 'Nedeni ara: inferior miyokart enfarktüsü, miyokardit, kalp cerrahisi sonrası, elektrolit.', 'Belirtisizse izle.', 'Hız 100’ü geçip hasta kararsızlaşırsa hekimle yönet.'],
       ['Bu ritmi bastırmak için antiaritmik verme: nedeni düzeltmek yeterlidir.'],
     ),
     variants: [
@@ -783,7 +821,6 @@ final List<Rhythm> trRhythms = [
       RhythmVariant('Junctional taşikardi', 'Hız 100’ün üstü (~115/dk): ritim yine düzenli ve dar.'),
     ],
     name: 'Akselere Junctional Ritim',
-    abbr: 'AJR',
     group: 'Nodal',
     rate: '60-100/dk (100’ün üstü: junctional taşikardi)',
     regular: 'Düzenli',
@@ -791,12 +828,12 @@ final List<Rhythm> trRhythms = [
     pr: 'Yok ya da 0,12 sn’den kısa',
     qrs: 'Dar',
     window: 5,
-    summary: 'AV nod çevresi sinüsten daha hızlı ateşler: ritim düzenli ve dar, P yok ya da ters. Junctional ritimden farkı hızıdır.',
+    summary: 'AV düğümü çevresi sinüsten daha hızlı ateşler: ritim düzenli ve dar, P yok ya da ters. Junctional ritimden farkı hızıdır.',
     clue: 'Düzenli, dar QRS, hız 60-100, P yok ya da ters.',
     tips: [
       'Junctional ritim 40-60, akselere 60-100, junctional taşikardi 100’ün üstü.',
       'P yok ya da ters (QRS’in önünde ya da arkasında).',
-      'Nedenler: dijital toksisitesi, inferior MI, kalp cerrahisi sonrası, miyokardit.',
+      'Nedenler: dijital toksisitesi, inferior miyokart enfarktüsü, kalp cerrahisi sonrası, miyokardit.',
       'Normal sinüs ritmine çok benzer: P’nin yokluğuna ya da ters olmasına bak.',
     ],
     clinic: 'Ritmi değil nedeni tedavi et: dijital toksisitesi, iskemi, elektrolit. Belirtisizse izle.',
@@ -811,19 +848,18 @@ final List<Rhythm> trRhythms = [
   // ───────────── VENTRİKÜLER ─────────────
   const Rhythm(
     id: 'pvc',
-    trap: 'En sık karıştığı: PAC. PVC geniş ve garip, öncesinde P yok, T dalgası ters yönde.',
+    trap: 'En sık karıştığı: prematüre atriyal kontraksiyon. Prematüre ventriküler kontraksiyon geniş ve garip, öncesinde P yok, T dalgası ters yönde.',
     field: FieldNote(
-      'Tek tük PVC genelde zararsızdır; seri PVC ve MI’da uyarıdır.',
-      ['Belirti ve bağlama bak: göğüs ağrısı, MI, elektrolit, ilaç.', 'Arka arkaya 3 ya da daha fazla PVC VT sayılır: o başlığa geç.', 'Akut MI’da sık, çok odaklı ya da R üzerinde T PVC varsa defibrilatörü hazır tut.', 'Oksijen, monitör, IV yol. İlaç kararı hekimindir.'],
-      ['Tek tük PVC’yi sırf görüldü diye antiaritmikle bastırma.', 'Geniş erken atımı PAC sanma: önce QRS’in genişliğine bak.'],
+      'Tek tük prematüre ventriküler kontraksiyon genelde zararsızdır; seri prematüre ventriküler kontraksiyon ve miyokart enfarktüsünde uyarıdır.',
+      ['Belirti ve bağlama bak: göğüs ağrısı, miyokart enfarktüsü, elektrolit, ilaç.', 'Arka arkaya 3 ya da daha fazla prematüre ventriküler kontraksiyon ventriküler taşikardi sayılır: o başlığa geç.', 'Akut miyokart enfarktüsünde sık, çok odaklı ya da R üzerinde T prematüre ventriküler kontraksiyon varsa defibrilatörü hazır tut.', 'Oksijen, monitör, IV yol. İlaç kararı hekimindir.'],
+      ['Tek tük prematüre ventriküler kontraksiyonu sırf görüldü diye antiaritmikle bastırma.', 'Geniş erken atımı prematüre atriyal kontraksiyon sanma: önce QRS’in genişliğine bak.'],
     ),
     variants: [
-      RhythmVariant('Tek odaklı PVC', 'Hepsi birbirine benzeyen geniş ve garip QRS’ler.'),
-      RhythmVariant('Çok odaklı PVC', 'Farklı şekillerde PVC’ler: farklı odaklardan geliyor. İskemi ve elektrolit bozukluğunda daha endişe vericidir.'),
-      RhythmVariant('R üzerinde T', 'PVC bir önceki atımın T dalgasının üstüne biner. VT ve VF’yi tetikleyebilir, defibrilatörü hazır tut.'),
+      RhythmVariant('Tek odaklı prematüre ventriküler kontraksiyon', 'Hepsi birbirine benzeyen geniş ve garip QRS’ler.'),
+      RhythmVariant('Çok odaklı prematüre ventriküler kontraksiyon', 'Farklı şekillerde prematüre ventriküler kontraksiyonlar: farklı odaklardan geliyor. İskemi ve elektrolit bozukluğunda daha endişe vericidir.'),
+      RhythmVariant('R üzerinde T', 'prematüre ventriküler kontraksiyon bir önceki atımın T dalgasının üstüne biner. Ventriküler taşikardi ve ventriküler fibrilasyonu tetikleyebilir, defibrilatörü hazır tut.'),
     ],
     name: 'Prematüre Ventriküler Kontraksiyon',
-    abbr: 'PVC',
     group: 'Ventriküler',
     rate: 'Altta yatan ritme bağlı',
     regular: 'Düzensiz (erken atım)',
@@ -839,95 +875,92 @@ final List<Rhythm> trRhythms = [
       'T dalgası QRS’e ters yönde.',
       'Ardından genellikle tam telafi edici duraklama gelir.',
     ],
-    clinic: 'Tek tük PVC genelde zararsızdır. Arka arkaya 3 ve üstü PVC = VT. Akut MI’da sık PVC ve “R on T” fenomeni VT/VF riski taşır.',
+    clinic: 'Tek tük prematüre ventriküler kontraksiyon genelde zararsızdır. Arka arkaya 3 ve üstü prematüre ventriküler kontraksiyon = ventriküler taşikardi. Akut miyokart enfarktüsünde sık prematüre ventriküler kontraksiyon ve “R on T” fenomeni ventriküler taşikardi/ventriküler fibrilasyon riski taşır.',
     danger: Danger.watch,
     similar: ['pac', 'bigeminy', 'vt', 'pjc', 'trigeminy', 'nsvt'],
     tf: [
-      ('PVC’nin QRS’si geniştir.', true),
-      ('PVC’nin önünde her zaman normal bir P dalgası bulunur.', false),
+      ('Prematüre ventriküler kontraksiyonun QRS’si geniştir.', true),
+      ('Prematüre ventriküler kontraksiyonun önünde her zaman normal bir P dalgası bulunur.', false),
     ],
   ),
   const Rhythm(
     id: 'bigeminy',
-    trap: 'Nabız sayarken tuzak: monitör hızı normal görünür ama PVC’ler nabız olarak hissedilmez, elle sayılan nabız düşük çıkar.',
+    trap: 'Nabız sayarken tuzak: monitör hızı normal görünür ama prematüre ventriküler kontraksiyonlar nabız olarak hissedilmez, elle sayılan nabız düşük çıkar.',
     field: FieldNote(
       'Elle sayılan nabız monitörden düşük çıkabilir: ikisini karşılaştır.',
-      ['Nabzı elle say ve monitördeki hızla kıyasla.', 'Nedenleri tara: dijital toksisitesi, hipokalemi, hipomagnezemi, iskemi, kafein.', 'Belirti varsa hekimle konuş. Sık PVC salvoları VT’ye dönebilir.', 'Defibrilatörü yakın tut.'],
-      ['Düşük nabzı bradikardi sanıp bradikardi tedavisi başlatma: kayıp atımlar PVC’lerdir.'],
+      ['Nabzı elle say ve monitördeki hızla kıyasla.', 'Nedenleri tara: dijital toksisitesi, hipokalemi, hipomagnezemi, iskemi, kafein.', 'Belirti varsa hekimle konuş. Sık prematüre ventriküler kontraksiyon salvoları ventriküler taşikardiye dönebilir.', 'Defibrilatörü yakın tut.'],
+      ['Düşük nabzı bradikardi sanıp bradikardi tedavisi başlatma: kayıp atımlar prematüre ventriküler kontraksiyonlardır.'],
     ),
     name: 'Ventriküler Bigemini',
-    abbr: 'VB',
     group: 'Ventriküler',
     rate: 'Değişken',
-    regular: 'Düzenli düzensiz (normal, PVC, normal, PVC)',
+    regular: 'Düzenli düzensiz (normal, prematüre ventriküler kontraksiyon, normal, prematüre ventriküler kontraksiyon)',
     pWave: 'Normal atımlarda var',
     pr: 'Normal atımlarda normal',
     qrs: 'Dar ve geniş dönüşümlü',
     window: 6,
-    summary: 'Her normal atımı bir PVC izler: dar, geniş, dar, geniş.',
-    clue: 'Bir dar bir geniş QRS dönüşümlü gidiyor, her normal atımı bir PVC izliyor.',
+    summary: 'Her normal atımı bir prematüre ventriküler kontraksiyon izler: dar, geniş, dar, geniş.',
+    clue: 'Bir dar bir geniş QRS dönüşümlü gidiyor, her normal atımı bir prematüre ventriküler kontraksiyon izliyor.',
     tips: [
-      'Her ikinci atım bir PVC.',
-      'Her üç atımda bir PVC olursa buna trigemini denir.',
-      'İki PVC arka arkaya gelirse buna couplet denir.',
-      'PVC’ler nabız olarak hissedilmeyebilir: elle sayılan nabız monitördeki hızdan düşük çıkabilir.',
+      'Her ikinci atım bir prematüre ventriküler kontraksiyon.',
+      'Her üç atımda bir prematüre ventriküler kontraksiyon olursa buna trigemini denir.',
+      'İki prematüre ventriküler kontraksiyon arka arkaya gelirse buna couplet denir.',
+      'Prematüre ventriküler kontraksiyonlar nabız olarak hissedilmeyebilir: elle sayılan nabız monitördeki hızdan düşük çıkabilir.',
     ],
     clinic: 'Nedene bak: dijital toksisitesi, elektrolit bozukluğu, iskemi. Belirtiliyse tedavi gerekebilir.',
     danger: Danger.watch,
     similar: ['pvc', 'pac', 'vt', 'trigeminy'],
     tf: [
-      ('Ventriküler bigeminide her normal atımı bir PVC izler.', true),
+      ('Ventriküler bigeminide her normal atımı bir prematüre ventriküler kontraksiyon izler.', true),
       ('Ventriküler bigeminide tüm QRS’ler dardır.', false),
     ],
   ),
   const Rhythm(
     id: 'trigeminy',
-    trap: 'En sık karıştığı: bigemini. Trigeminide PVC her ikinci değil, her üçüncü atımdır.',
+    trap: 'En sık karıştığı: bigemini. Trigeminide prematüre ventriküler kontraksiyon her ikinci değil, her üçüncü atımdır.',
     field: FieldNote(
-      'Her üç atımda bir PVC: nabız monitörden düşük çıkabilir.',
+      'Her üç atımda bir prematüre ventriküler kontraksiyon: nabız monitörden düşük çıkabilir.',
       ['Nabzı elle say ve monitörle kıyasla.', 'Nedenleri tara: dijital toksisitesi, elektrolit bozukluğu, iskemi.', 'Belirti varsa hekimle değerlendir.', 'Defibrilatörü yakın tut.'],
-      ['Düşük nabzı bradikardi sanma: kayıp atımlar PVC’lerdir.'],
+      ['Düşük nabzı bradikardi sanma: kayıp atımlar prematüre ventriküler kontraksiyonlardır.'],
     ),
     name: 'Ventriküler Trigemini',
-    abbr: 'VTg',
     group: 'Ventriküler',
     rate: 'Değişken',
-    regular: 'Düzenli düzensiz (normal, normal, PVC)',
+    regular: 'Düzenli düzensiz (normal, normal, prematüre ventriküler kontraksiyon)',
     pWave: 'Normal atımlarda var',
     pr: 'Normal atımlarda normal',
     qrs: 'Dar, dar, geniş',
     window: 7,
-    summary: 'Her iki normal atımdan sonra bir PVC gelir: dar, dar, geniş, dar, dar, geniş.',
+    summary: 'Her iki normal atımdan sonra bir prematüre ventriküler kontraksiyon gelir: dar, dar, geniş, dar, dar, geniş.',
     clue: 'İki dar QRS, ardından bir geniş ve garip QRS. Bu üçlü tekrar ediyor.',
     tips: [
-      'Her üçüncü atım PVC.',
-      'Her ikinci atım PVC olsaydı bigemini olurdu.',
-      'PVC’ler nabız olarak hissedilmeyebilir: elle sayılan nabız monitörden düşük çıkabilir.',
+      'Her üçüncü atım prematüre ventriküler kontraksiyon.',
+      'Her ikinci atım prematüre ventriküler kontraksiyon olsaydı bigemini olurdu.',
+      'Prematüre ventriküler kontraksiyonlar nabız olarak hissedilmeyebilir: elle sayılan nabız monitörden düşük çıkabilir.',
       'Nedenler bigeminidekilerle aynı: dijital, elektrolit, iskemi.',
     ],
     clinic: 'Nedene bak: dijital toksisitesi, elektrolit bozukluğu, iskemi. Belirtiliyse hekimle değerlendir, defibrilatörü yakın tut.',
     danger: Danger.watch,
     similar: ['bigeminy', 'pvc', 'nsvt'],
     tf: [
-      ('Trigeminide her üçüncü atım bir PVC’dir.', true),
-      ('Trigeminide her ikinci atım bir PVC’dir.', false),
+      ('Trigeminide her üçüncü atım bir prematüre ventriküler kontraksiyondur.', true),
+      ('Trigeminide her ikinci atım bir prematüre ventriküler kontraksiyondur.', false),
     ],
   ),
   const Rhythm(
     id: 'nsvt',
-    trap: 'En sık karıştığı: sürekli VT ve VF. NSVT 30 saniyeden kısadır, kendiliğinden biter ve hasta kararlıdır.',
+    trap: 'En sık karıştığı: sürekli ventriküler taşikardi ve ventriküler fibrilasyon. Kısa ventriküler taşikardi salvosu 30 saniyeden kısadır, kendiliğinden biter ve hasta kararlıdır.',
     field: FieldNote(
-      'Kısa ve kendiliğinden biten VT salvosu: hastaya ve nedene bak, uzarsa VT gibi yönet.',
-      ['Belirtileri ve vital bulguları değerlendir.', 'Belirtisiz ve kısa salvoda izle, defibrilatörü hazır tut.', 'Nedeni ara: iskemi, MI, elektrolit (potasyum, magnezyum), ilaç, kalp yetmezliği.', '30 saniyeden uzarsa ya da hasta kararsızlaşırsa sürekli VT gibi yönet.'],
+      'Kısa ve kendiliğinden biten ventriküler taşikardi salvosu: hastaya ve nedene bak, uzarsa ventriküler taşikardi gibi yönet.',
+      ['Belirtileri ve vital bulguları değerlendir.', 'Belirtisiz ve kısa salvoda izle, defibrilatörü hazır tut.', 'Nedeni ara: iskemi, miyokart enfarktüsü, elektrolit (potasyum, magnezyum), ilaç, kalp yetmezliği.', '30 saniyeden uzarsa ya da hasta kararsızlaşırsa sürekli ventriküler taşikardi gibi yönet.'],
       ['Kısa salvoyu görüp şok verme: nabız var ve hasta kararlıysa şok gerekmez.'],
     ),
     variants: [
-      RhythmVariant('6 atımlık salvo', 'Üç sinüs atımından sonra erken gelen 6 atımlık VT salvosu.'),
-      RhythmVariant('Couplet ve triplet', 'İki ardışık PVC couplet, üç ardışık triplet. Üçlü NSVT ölçütünü karşılar.'),
-      RhythmVariant('Uzun salvo', '10 atımlık salvo. Uzadıkça sürekli VT’ye yaklaşır.'),
+      RhythmVariant('6 atımlık salvo', 'Üç sinüs atımından sonra erken gelen 6 atımlık ventriküler taşikardi salvosu.'),
+      RhythmVariant('Couplet ve triplet', 'İki ardışık prematüre ventriküler kontraksiyon couplet, üç ardışık triplet. Üçlü kısa ventriküler taşikardi salvosu ölçütünü karşılar.'),
+      RhythmVariant('Uzun salvo', '10 atımlık salvo. Uzadıkça sürekli ventriküler taşikardiye yaklaşır.'),
     ],
     name: 'Kısa Ventriküler Taşikardi Salvosu',
-    abbr: 'NSVT',
     group: 'Ventriküler',
     rate: 'Salvo içinde 100-250/dk',
     regular: 'Salvo düzenli, ritmin geneli düzensiz',
@@ -935,32 +968,31 @@ final List<Rhythm> trRhythms = [
     pr: 'Salvoda yok',
     qrs: 'Salvoda geniş',
     window: 8,
-    summary: 'Normal ritmin ortasında en az 3 ardışık geniş QRS’lik, 30 saniyeden kısa ve kendiliğinden biten bir VT salvosu. İki ardışık PVC couplet, üç ardışık triplet denir.',
+    summary: 'Normal ritmin ortasında en az 3 ardışık geniş QRS’lik, 30 saniyeden kısa ve kendiliğinden biten bir ventriküler taşikardi salvosu. İki ardışık prematüre ventriküler kontraksiyon couplet, üç ardışık triplet denir.',
     clue: 'Normal atımların arasında ani başlayan ve kendiliğinden biten, hızlı ve geniş QRS’li kısa bir seri.',
     tips: [
       'En az 3 ardışık geniş QRS ve hız 100’ün üstü, süre 30 saniyeden kısa.',
-      'İki ardışık PVC couplet, üç ardışık triplet.',
+      'İki ardışık prematüre ventriküler kontraksiyon couplet, üç ardışık triplet.',
       'Kendiliğinden biter, hasta çoğu zaman kararlıdır.',
-      'Sık ya da uzayan salvolar VT’ye ve VF’ye ilerleyebilir: iskemiyi ve elektrolit bozukluğunu ara.',
+      'Sık ya da uzayan salvolar ventriküler taşikardiye ve ventriküler fibrilasyona ilerleyebilir: iskemiyi ve elektrolit bozukluğunu ara.',
     ],
-    clinic: 'Belirtisiz kısa salvoda izle ve defibrilatörü hazır tut. Nedeni ara: iskemi, elektrolit (potasyum, magnezyum), ilaç. 30 saniyeden uzarsa ya da hasta kararsızlaşırsa sürekli VT gibi yönet.',
+    clinic: 'Belirtisiz kısa salvoda izle ve defibrilatörü hazır tut. Nedeni ara: iskemi, elektrolit (potasyum, magnezyum), ilaç. 30 saniyeden uzarsa ya da hasta kararsızlaşırsa sürekli ventriküler taşikardi gibi yönet.',
     danger: Danger.watch,
     similar: ['vt', 'pvc', 'trigeminy'],
     tf: [
-      ('NSVT kendiliğinden sonlanır ve 30 saniyeden kısa sürer.', true),
-      ('NSVT’de salvo her zaman 30 saniyeden uzun sürer.', false),
+      ('Kısa ventriküler taşikardi salvosu kendiliğinden sonlanır ve 30 saniyeden kısa sürer.', true),
+      ('Kısa ventriküler taşikardi salvosunda salvo her zaman 30 saniyeden uzun sürer.', false),
     ],
   ),
   const Rhythm(
     id: 'idio',
     trap: 'En sık karıştığı: junctional ritim ve tam AV blok. İdyoventriküler ritimde P yok ve QRS geniş. Tam blokta P var ama QRS’ten bağımsız.',
     field: FieldNote(
-      'Önce nabız: nabız yoksa PEA gibi, varsa bradikardi gibi yönet. Antiaritmik verme.',
+      'Önce nabız: nabız yoksa nabızsız elektriksel aktivite gibi, varsa bradikardi gibi yönet. Antiaritmik verme.',
       ['Hemen nabzı ve bilinci kontrol et.', 'Nabız yoksa: CPR + adrenalin, şok yok, H’leri ve T’leri ara.', 'Nabız var ve kararsızsa: bradikardi algoritması, atropin, transkutanöz pacing hazırlığı.', 'Sık nedenler: ağır iskemi, hiperkalemi, ilaç toksisitesi, kalp durması sonrası dönem.'],
       ['Lidokain ya da amiodaron verme: bu bir kaçış ritmi, bastırırsan kalbin son pacemaker’ını susturabilirsin.'],
     ),
     name: 'İdyoventriküler Ritim',
-    abbr: 'IVR',
     group: 'Ventriküler',
     rate: '20-40/dk',
     regular: 'Düzenli',
@@ -973,10 +1005,10 @@ final List<Rhythm> trRhythms = [
     tips: [
       'Son kurtarma (kaçış) ritmi.',
       'Hız 20-40/dk, geniş QRS, P yok.',
-      'Hız 40-100 olursa akselere idyoventriküler ritim (AIVR) denir.',
+      'Hız 40-100 olursa akselere idyoventriküler ritim denir.',
       'Kaçış ritmidir: antiaritmik ilaçla (lidokain, amiodaron) baskılanmaz, kalbin son pacemaker’ı susabilir.',
     ],
-    clinic: 'Önce nabız: nabız yoksa PEA gibi yönet (CPR + adrenalin, şok yok). Nabız var ve belirtiliyse bradikardi algoritması (atropin, transkutanöz pacing). Antiaritmik verme.',
+    clinic: 'Önce nabız: nabız yoksa nabızsız elektriksel aktivite gibi yönet (CPR + adrenalin, şok yok). Nabız var ve belirtiliyse bradikardi algoritması (atropin, transkutanöz pacing). Antiaritmik verme.',
     danger: Danger.critical,
     similar: ['junctional', 'av3', 'paced', 'aivr', 'agonal'],
     tf: [
@@ -986,14 +1018,13 @@ final List<Rhythm> trRhythms = [
   ),
   const Rhythm(
     id: 'aivr',
-    trap: 'En sık karıştığı: VT. AIVR yavaştır (40-100), düzenlidir ve genellikle hasta kararlıdır. VT’den daha yavaş.',
+    trap: 'En sık karıştığı: ventriküler taşikardi. Akselere idyoventriküler ritim yavaştır (40-100), düzenlidir ve genellikle hasta kararlıdır. Ventriküler taşikardiden daha yavaş.',
     field: FieldNote(
       'Çoğunlukla zararsız bir “reperfüzyon ritmi”: antiaritmikle bastırma.',
-      ['Nabız ve belirtileri kontrol et.', 'MI sonrası damar açıldıysa (trombolitik ya da PCI) beklenen bir bulgudur.', 'Belirtisiz ve kararlıysa tedavi gerekmez, izle.', 'Hemodinami bozulursa hekimle yönet.', 'VT’ye dönüşürse VT algoritmasına geç.'],
-      ['Lidokain ya da amiodaronla bastırma.', 'VT sanıp şok verme: hız düşük ve hasta kararlıysa gerekmez.'],
+      ['Nabız ve belirtileri kontrol et.', 'miyokart enfarktüsü sonrası damar açıldıysa (trombolitik ya da perkütan koroner girişim) beklenen bir bulgudur.', 'Belirtisiz ve kararlıysa tedavi gerekmez, izle.', 'Hemodinami bozulursa hekimle yönet.', 'Ventriküler taşikardiye dönüşürse ventriküler taşikardi algoritmasına geç.'],
+      ['Lidokain ya da amiodaronla bastırma.', 'ventriküler taşikardi sanıp şok verme: hız düşük ve hasta kararlıysa gerekmez.'],
     ),
     name: 'Akselere İdyoventriküler Ritim',
-    abbr: 'AIVR',
     group: 'Ventriküler',
     rate: '40-100/dk',
     regular: 'Düzenli',
@@ -1002,53 +1033,52 @@ final List<Rhythm> trRhythms = [
     qrs: 'Geniş',
     window: 6,
     summary: 'Ventrikül, kaçış hızından daha hızlı (40-100/dk) ateşler: düzenli, geniş QRS ve P yok. “Reperfüzyon ritmi” olarak da bilinir.',
-    clue: 'Düzenli, geniş QRS, hız 40-100, P yok. Çoğunlukla MI sonrası damar açıldıktan sonra görülür.',
+    clue: 'Düzenli, geniş QRS, hız 40-100, P yok. Çoğunlukla miyokart enfarktüsü sonrası damar açıldıktan sonra görülür.',
     tips: [
-      'Hız 40-100: idyoventriküler ritimden hızlı, VT’den yavaş.',
+      'Hız 40-100: idyoventriküler ritimden hızlı, ventriküler taşikardiden yavaş.',
       'Geniş QRS, P yok, ritim düzenli.',
-      'Trombolitik ya da PCI sonrası damar açılınca sık görülür (reperfüzyon ritmi).',
+      'Trombolitik ya da perkütan koroner girişim sonrası damar açılınca sık görülür (reperfüzyon ritmi).',
       'Çoğunlukla kısa sürer ve zararsızdır.',
     ],
-    clinic: 'Belirtisiz ve kararlıysa izle, antiaritmikle bastırma. Hemodinami bozulursa hekimle birlikte yönet. VT’ye dönüşürse VT algoritması.',
+    clinic: 'Belirtisiz ve kararlıysa izle, antiaritmikle bastırma. Hemodinami bozulursa hekimle birlikte yönet. Ventriküler taşikardiye dönüşürse ventriküler taşikardi algoritması.',
     danger: Danger.watch,
     similar: ['idio', 'vt', 'paced'],
     tf: [
-      ('AIVR çoğunlukla zararsız bir reperfüzyon ritmidir.', true),
-      ('AIVR’nin hızı 150-250/dk’dır.', false),
+      ('Akselere idyoventriküler ritim çoğunlukla zararsız bir reperfüzyon ritmidir.', true),
+      ('Akselere idyoventriküler ritimin hızı 150-250/dk’dır.', false),
     ],
     scenario: Scenario(
-      'MI hastasına PCI yapıldıktan sonra monitörde 75/dk, geniş ve düzenli bir ritim görülüyor. Hasta rahat, tansiyon 120/80. Yaklaşımın ne olur?',
+      'miyokart enfarktüsü hastasına perkütan koroner girişim yapıldıktan sonra monitörde 75/dk, geniş ve düzenli bir ritim görülüyor. Hasta rahat, tansiyon 120/80. Yaklaşımın ne olur?',
       ['İzle, antiaritmik verme', 'Hemen amiodaron yükle', 'Asenkron şok ver', 'Senkronize kardiyoversiyon uygula'],
-      'Hasta kararlıyken yavaş AIVR çoğunlukla zararsız bir reperfüzyon ritmidir: izlenir, antiaritmikle bastırılmaz.',
+      'Hasta kararlıyken yavaş akselere idyoventriküler ritim çoğunlukla zararsız bir reperfüzyon ritmidir: izlenir, antiaritmikle bastırılmaz.',
     ),
   ),
   const Rhythm(
     id: 'vt',
-    trap: 'En sık karıştığı: aberan SVT ve torsades. VT’de geniş QRS’ler birbirine benzer ve düzenlidir. Torsades’te genlik iğ gibi değişir.',
+    trap: 'En sık karıştığı: aberan supraventriküler taşikardi ve torsades. Ventriküler taşikardide geniş QRS’ler birbirine benzer ve düzenlidir. Torsades’te genlik iğ gibi değişir.',
     field: FieldNote(
       'Önce nabız: nabız yoksa asenkron şok (SYNC kapalı). Nabız var ama hasta kararsızsa senkronize kardiyoversiyon (SYNC açık).',
       [
         'Nabız ve bilinci kontrol et (10 sn). Karar üçe ayrılır: nabız YOK, nabız var ama KARARSIZ, nabız var ve KARARLI.',
-        'NABIZ YOK: kalp durması. CPR başlat, SYNC kapalı, asenkron şok (defibrilasyon), hemen 2 dk CPR. VF algoritmasıyla devam et.',
-        'NABIZ VAR + KARARSIZ (hipotansiyon, bilinç bozukluğu, göğüs ağrısı, akut kalp yetmezliği): senkronize kardiyoversiyon. SYNC açık, monitörde R dalgalarının üstünde işaret görmelisin. Bilinçliyse sedasyon ve analjezi, enerji protokole göre (nabızlı monomorfik VT için kılavuz başlangıcı 100 J). Tuşu basılı tut, şok bir sonraki R dalgasında çıkar.',
-        'Şekli sürekli değişen (polimorfik) VT’de cihaz R dalgasına bağlanamaz: kararsız hastada senkron bekleme, asenkron şok ver.',
+        'NABIZ YOK: kalp durması. CPR başlat, SYNC kapalı, asenkron şok (defibrilasyon), hemen 2 dk CPR. Ventriküler fibrilasyon algoritmasıyla devam et.',
+        'NABIZ VAR + KARARSIZ (hipotansiyon, bilinç bozukluğu, göğüs ağrısı, akut kalp yetmezliği): senkronize kardiyoversiyon. SYNC açık, monitörde R dalgalarının üstünde işaret görmelisin. Bilinçliyse sedasyon ve analjezi, enerji protokole göre (nabızlı monomorfik ventriküler taşikardi için kılavuz başlangıcı 100 J). Tuşu basılı tut, şok bir sonraki R dalgasında çıkar.',
+        'Şekli sürekli değişen (polimorfik) ventriküler taşikardide cihaz R dalgasına bağlanamaz: kararsız hastada senkron bekleme, asenkron şok ver.',
         'NABIZ VAR + KARARLI: şok yok. Oksijen, IV yol, 12 derivasyonlu EKG, uzman desteği. İlaç (ör. amiodaron) hekim kararıdır.',
-        'Geniş QRS’li düzenli taşikardiyi aksi ispatlanana kadar VT kabul et.',
+        'Geniş QRS’li düzenli taşikardiyi aksi ispatlanana kadar ventriküler taşikardi kabul et.',
       ],
       [
-        'Geniş kompleksli taşikardiyi SVT sanıp adenozin ya da verapamil yapma.',
+        'Geniş kompleksli taşikardiyi supraventriküler taşikardi sanıp adenozin ya da verapamil yapma.',
         'Nabızsız hastada senkron moda takılma: şok çıkmaz ve vakit kaybedersin. Nabız yoksa SYNC kapalı.',
         'Kararlı hastaya şok verme. Her şoktan sonra SYNC’in hâlâ açık olduğunu kontrol et, bazı cihazlarda kendiliğinden kapanır.',
       ],
       shock: 'both',
     ),
     variants: [
-      RhythmVariant('Sinüs dalgası görünümü', 'Hızlı VT (~170/dk): kompleksler birbirine karışıp sinüs dalgasına benzer.'),
-      RhythmVariant('Ayrık geniş kompleksler', 'Daha yavaş VT (~150/dk): tek tek seçilebilen geniş QRS’ler. Geniş olması VT demektir.'),
-      RhythmVariant('Çok hızlı VT', '~220/dk: tepeler birbirine çok yakın, VF’ye dönüş riski yüksek.'),
+      RhythmVariant('Sinüs dalgası görünümü', 'Hızlı ventriküler taşikardi (~170/dk): kompleksler birbirine karışıp sinüs dalgasına benzer.'),
+      RhythmVariant('Ayrık geniş kompleksler', 'Daha yavaş ventriküler taşikardi (~150/dk): tek tek seçilebilen geniş QRS’ler. Geniş olması ventriküler taşikardi demektir.'),
+      RhythmVariant('Çok hızlı ventriküler taşikardi', '~220/dk: tepeler birbirine çok yakın, ventriküler fibrilasyona dönüş riski yüksek.'),
     ],
     name: 'Ventriküler Taşikardi',
-    abbr: 'VT',
     group: 'Ventriküler',
     rate: '100-250/dk',
     regular: 'Genelde düzenli',
@@ -1059,44 +1089,43 @@ final List<Rhythm> trRhythms = [
     summary: 'Ventrikülden kaynaklanan hızlı, geniş ve düzenli ritim: birbirine benzeyen geniş QRS’ler arka arkaya dizilir.',
     clue: 'Çok hızlı, geniş QRS, genelde düzenli, P görünmüyor.',
     tips: [
-      'Arka arkaya 3 ya da daha fazla PVC ve hız 100 üstü = VT.',
-      'Geniş kompleksli taşikardiyi aksi ispatlanana kadar VT kabul et.',
+      'Arka arkaya 3 ya da daha fazla prematüre ventriküler kontraksiyon ve hız 100 üstü = ventriküler taşikardi.',
+      'Geniş kompleksli taşikardiyi aksi ispatlanana kadar ventriküler taşikardi kabul et.',
       'Nabızlı ya da nabızsız olabilir.',
-      'Nabızsız VT, VF gibi tedavi edilir: defibrilasyon.',
+      'Nabızsız ventriküler taşikardi, ventriküler fibrilasyon gibi tedavi edilir: defibrilasyon.',
     ],
-    clinic: 'Monomorfik VT’de nabız yoksa CPR’a başla ve defibrilasyon uygula. Nabız varsa ve hasta hemodinamik olarak kararsızsa senkronize kardiyoversiyon uygula. Kararlıysa ilaç tedavisini değerlendir ve uzman desteği al.',
+    clinic: 'Monomorfik ventriküler taşikardide nabız yoksa CPR’a başla ve defibrilasyon uygula. Nabız varsa ve hasta hemodinamik olarak kararsızsa senkronize kardiyoversiyon uygula. Kararlıysa ilaç tedavisini değerlendir ve uzman desteği al.',
     danger: Danger.critical,
     similar: ['svt', 'torsades', 'vf', 'polyVT', 'nsvt', 'aivr'],
     tf: [
-      ('Nabızsız VT’de asenkron defibrilasyon uygulanır.', true),
-      ('VT’de QRS’ler dardır.', false),
+      ('Nabızsız ventriküler taşikardide asenkron defibrilasyon uygulanır.', true),
+      ('Ventriküler taşikardide QRS’ler dardır.', false),
     ],
     scenario: Scenario(
-      'Hasta bilinçsiz, solunum yok, nabız alınamıyor. Monitörde hızlı, geniş ve düzenli bir ritim (VT) var. İlk yapacağın?',
+      'Hasta bilinçsiz, solunum yok, nabız alınamıyor. Monitörde hızlı, geniş ve düzenli bir ritim (ventriküler taşikardi) var. İlk yapacağın?',
       ['CPR başlat, defibrilatör hazır olunca şok ver', 'Senkronize kardiyoversiyon', 'Adenozin 6 mg', 'Atropin 1 mg'],
-      'Nabızsız VT, VF ile aynı yönetilir: kaliteli CPR ve asenkron defibrilasyon.',
+      'Nabızsız ventriküler taşikardi, ventriküler fibrilasyon ile aynı yönetilir: kaliteli CPR ve asenkron defibrilasyon.',
     ),
   ),
   const Rhythm(
     id: 'polyVT',
-    trap: 'En sık karıştığı: torsades. Polimorfik VT’de QT normaldir ve şekil düzensizce değişir. Torsades’te iğ görünümü ve uzun QT var.',
+    trap: 'En sık karıştığı: torsades. Polimorfik ventriküler taşikardide QT normaldir ve şekil düzensizce değişir. Torsades’te iğ görünümü ve uzun QT var.',
     field: FieldNote(
-      'Torsades değil, QT normal. Nabızsızsa ya da kararsızsa asenkron şok (SYNC kapalı), kararlıysa şok yok.',
+      'Bu örnekte QT normal. Ritim devam ediyorsa hemen asenkron şok uygula (SYNC kapalı).',
       [
         'Nabzı kontrol et.',
-        'NABIZ YOK ya da hasta kararsız: CPR + asenkron şok (SYNC kapalı). Şekil sürekli değiştiği için cihaz R dalgasına bağlanamaz, bu yüzden nabızlı ama kararsız polimorfik VT de VF gibi şoklanır.',
-        'NABIZ VAR ve kararlı: şok yok. Monitör, IV yol, 12 derivasyonlu EKG, hemen kardiyolojiye yönlendir.',
-        'Nedeni ara: akut iskemi ve MI en sık neden.',
+        'Nabız yoksa CPR’a başla. Ritim devam ediyorsa nabız olsa da asenkron şok uygula (SYNC kapalı).',
+        'Atak sonlandıysa monitör, IV yol, 12 derivasyonlu EKG ve acil kardiyoloji değerlendirmesi.',
+        'Nedeni ara: akut iskemi ve miyokart enfarktüsü en sık neden.',
         'QT uzun değilse magnezyumdan sınırlı fayda beklenir. QT uzunsa torsades yaklaşımı.',
       ],
       [
         'QT’ye bakmadan magnezyumla oyalanma.',
         'Nabızsız hastada ilaçla zaman kaybetme, önce CPR ve şok.',
       ],
-      shock: 'both',
+      shock: 'poly',
     ),
     name: 'Polimorfik Ventriküler Taşikardi',
-    abbr: 'PMVT',
     group: 'Ventriküler',
     rate: '150-250/dk',
     regular: 'Düzensiz',
@@ -1109,48 +1138,47 @@ final List<Rhythm> trRhythms = [
     tips: [
       'QRS’lerin şekli ve yönü sürekli değişir.',
       'Düzenli iğ (artıp azalan genlik) yok: torsades’ten ayıran ipucu bu.',
-      'QT normaldir. En sık neden akut iskemi ve MI.',
-      'VF’ye dönüşebilir, nabızsızsa şoklanır.',
+      'QT normaldir. En sık neden akut iskemi ve miyokart enfarktüsü.',
+      'Ventriküler fibrilasyona dönüşebilir, nabızsızsa şoklanır.',
     ],
-    clinic: 'Nabızsız ya da kararsızsa asenkron defibrilasyon + CPR. Nabızlıysa akut iskemiyi düşün ve acil kardiyolojiye yönlendir. QT uzun değilse magnezyumdan sınırlı fayda beklenir.',
+    clinic: 'Ritim devam ediyorsa hemen asenkron şok uygula. Nabız yoksa CPR’a başla. Atak sonlandıysa akut iskemiyi değerlendir ve acil kardiyoloji desteği al. QT uzun değilse magnezyumdan sınırlı fayda beklenir.',
     danger: Danger.critical,
     similar: ['torsades', 'vt', 'vf'],
     tf: [
-      ('Polimorfik VT’de QT aralığı genellikle normaldir.', true),
-      ('Polimorfik VT’de QRS’ler birbirinin aynısıdır.', false),
+      ('Polimorfik ventriküler taşikardide QT aralığı genellikle normaldir.', true),
+      ('Polimorfik ventriküler taşikardide QRS’ler birbirinin aynısıdır.', false),
     ],
     scenario: Scenario(
       'Nabızsız bir hastada monitörde şekli sürekli değişen hızlı ve geniş bir ritim var. İlk yapacağın ne olur?',
       ['CPR başlat ve asenkron şok ver', 'Magnezyum sülfat ile bekle', 'Adenozin 6 mg', 'Senkronize kardiyoversiyon uygula'],
-      'Nabızsız polimorfik VT, VF gibi yönetilir: kaliteli CPR ve asenkron defibrilasyon. İlaçla zaman kaybedilmez.',
+      'Nabızsız polimorfik ventriküler taşikardi, ventriküler fibrilasyon gibi yönetilir: kaliteli CPR ve asenkron defibrilasyon. İlaçla zaman kaybedilmez.',
     ),
   ),
   const Rhythm(
     id: 'torsades',
-    trap: 'En sık karıştığı: monomorfik VT ve polimorfik VT. Torsades’te genlik iğ gibi artıp azalır ve QT uzundur.',
+    trap: 'En sık karıştığı: monomorfik ventriküler taşikardi ve polimorfik ventriküler taşikardi. Torsades’te genlik iğ gibi artıp azalır ve QT uzundur.',
     field: FieldNote(
-      'Nabızsız ya da kararsızsa asenkron şok (SYNC kapalı). Kararlıysa şok yok, magnezyum ver.',
+      'Atak devam ediyorsa hemen asenkron şok uygula (SYNC kapalı). Uzamış QT ile tekrarlıyorsa magnezyumu değerlendir.',
       [
         'Nabzı kontrol et.',
-        'NABIZ YOK ya da hasta kararsız: CPR + asenkron şok (SYNC kapalı). Torsades’te şekil sürekli değiştiği için cihaz R dalgasına bağlanamaz, bu yüzden nabızlı ama kararsız hastada bile asenkron şok verilir.',
+        'Nabız yoksa CPR’a başla. Atak devam ediyorsa nabız olsa da asenkron şok uygula (SYNC kapalı).',
         'NABIZ VAR ve kararlı (atak kendiliğinden bitiyor): şok yok. IV magnezyum sülfat (1-2 g).',
         'QT uzatan ilaçları hekimle birlikte kes, potasyum ve magnezyumu düzelttir.',
         'Tekrarlayan ataklarda hızı artıran yaklaşımlar (pacing, isoproterenol) hekim kararıdır.',
       ],
       [
         'Amiodaron, prokainamid, sotalol gibi QT’yi daha da uzatan ilaçlardan kaçın.',
-        'Ritmi monomorfik VT sanıp amiodaron yükleme.',
+        'Ritmi monomorfik ventriküler taşikardi sanıp amiodaron yükleme.',
         'Kararsız hastada SYNC’i açıp şokun çıkmasını bekleme.',
       ],
-      shock: 'both',
+      shock: 'poly',
     ),
     variants: [
       RhythmVariant('Klasik iğ', 'Genlik iğ gibi artıp azalır, ortada kutup değiştirir. En tanınan görünümü.'),
-      RhythmVariant('Kısa, kendiliğinden biten atak', 'Sinüs atımları, R üzerinde T tipi bir PVC, kısa bir torsades atağı, sonra yine sinüs. Hasta bir an baygınlık hisseder. Ataklar tekrarlar ve sürekli VF’ye dönebilir.'),
+      RhythmVariant('Kısa, kendiliğinden biten atak', 'Sinüs atımları, R üzerinde T tipi bir prematüre ventriküler kontraksiyon, kısa bir torsades atağı, sonra yine sinüs. Hasta bir an baygınlık hisseder. Ataklar tekrarlar ve sürekli ventriküler fibrilasyona dönebilir.'),
       RhythmVariant('Yavaş, uzun iğler', 'İğler daha uzun ve daha seyrek, genlik değişimi daha belirgin. Hız ve sıkışıklık hastadan hastaya değişir.'),
     ],
     name: 'Torsades de Pointes',
-    abbr: 'TdP',
     group: 'Ventriküler',
     rate: '160-250/dk',
     regular: 'Düzensiz',
@@ -1164,7 +1192,7 @@ final List<Rhythm> trRhythms = [
       'İplik makarası (iğ) görünümü.',
       'Uzamış QT ile ilişkili.',
       'Hipomagnezemi, hipokalemi ve bazı ilaçlar tetikler.',
-      'VF’ye dönüşebilir.',
+      'Ventriküler fibrilasyona dönüşebilir.',
     ],
     clinic: 'Devam eden torsades’te hemen asenkron şok uygula. Nabız yoksa CPR’a başla. Uzamış QT ile tekrarlayan ataklarda IV magnezyum sülfatı değerlendir. Tetikleyici ilaçları kes ve elektrolitleri düzelt.',
     danger: Danger.critical,
@@ -1183,31 +1211,30 @@ final List<Rhythm> trRhythms = [
   // ───────────── KALP DURMASI ─────────────
   const Rhythm(
     id: 'vf',
-    trap: 'En sık karıştığı: ince VF ile asistoli. İri VF ise polimorfik VT ile karışabilir. VF’de hiçbir kompleks seçilmez.',
+    trap: 'En sık karıştığı: ince ventriküler fibrilasyon ile asistoli. İri ventriküler fibrilasyon ise polimorfik ventriküler taşikardi ile karışabilir. Ventriküler fibrilasyonda hiçbir kompleks seçilmez.',
     field: FieldNote(
       'Defibrilatör hazır olur olmaz asenkron şok ver (SYNC kapalı). Şoktan hemen sonra 2 dk CPR.',
       [
         'Yanıt, solunum ve nabzı en fazla 10 sn kontrol et. Hiçbiri yoksa hemen CPR başlat.',
-        'Defibrilatörü aç, pedleri tak ve ritmi analiz ettir. VF ya da nabızsız VT ise defibrilasyona hazırlan.',
+        'Defibrilatörü aç, pedleri tak ve ritmi analiz ettir. Ventriküler fibrilasyon ya da nabızsız ventriküler taşikardi ise defibrilasyona hazırlan.',
         'SYNC’in kapalı olduğunu doğrula ve şarj et. Şarj olurken CPR sürsün.',
         '“Herkes geri çekilsin”: kimse hastaya ya da sedyeye dokunmasın, oksijeni uzaklaştır, sonra şoku ver (bifazik cihazda üreticinin önerdiği enerji, genelde 120-200 J).',
-        'Şoktan hemen sonra nabıza bakmadan 2 dk CPR. Sonra ritim kontrolü.',
-        'IV/IO yol aç. İkinci şoktan sonra adrenalin 1 mg, 3-5 dk’da bir. VF sürerse amiodaron 300 mg (ya da lidokain). H’leri ve T’leri ara.',
+        'Şoktan hemen sonra nabza bakmadan 2 dk CPR. Sonra ritim kontrolü.',
+        'IV/IO yol aç. Adrenalin 1 mg, sonra 3-5 dk’da bir: AHA’ya göre 2. şoktan sonra, ERC’ye göre (Avrupa, Türkiye) 3. şoktan sonra başlanır. 3. şoktan sonra ventriküler fibrilasyon sürüyorsa amiodaron 300 mg (ya da lidokain), gerekirse 5. şoktan sonra amiodaron 150 mg. H’leri ve T’leri ara.',
       ],
       [
         'Şoklar arasında CPR’ı bırakma, kesinti süresini en aza indir.',
-        'VF’de SYNC’i açma: cihaz R dalgası bulamaz ve şok çıkmaz. VF’de SYNC her zaman kapalı.',
-        'İnce VF ile asistoliyi ayırt edemiyorsan asistoli gibi yönet: şok yok, kaliteli CPR. Önce kabloyu, derivasyonu ve kazancı kontrol et.',
+        'Ventriküler fibrilasyonda SYNC’i açma: cihaz R dalgası bulamaz ve şok çıkmaz. Ventriküler fibrilasyonda SYNC her zaman kapalı.',
+        'İnce ventriküler fibrilasyon ile asistoliyi ayırt edemiyorsan asistoli gibi yönet: şok yok, kaliteli CPR. Önce kabloyu, derivasyonu ve kazancı kontrol et.',
       ],
       shock: 'defib',
     ),
     variants: [
-      RhythmVariant('Orta VF', 'Kaotik, birbirinden farklı tepeler.'),
-      RhythmVariant('İri (coarse) VF', 'Büyük genlikli dalgalar. Defibrilasyona yanıt şansı daha yüksektir.'),
-      RhythmVariant('İnce (fine) VF', 'Çok küçük genlikli dalgalanma, asistoliye benzer. Kablo, derivasyon ve kazancı kontrol et.'),
+      RhythmVariant('Orta ventriküler fibrilasyon', 'Kaotik, birbirinden farklı tepeler.'),
+      RhythmVariant('İri (coarse) ventriküler fibrilasyon', 'Büyük genlikli dalgalar. Defibrilasyona yanıt şansı daha yüksektir.'),
+      RhythmVariant('İnce (fine) ventriküler fibrilasyon', 'Çok küçük genlikli dalgalanma, asistoliye benzer. Kablo, derivasyon ve kazancı kontrol et.'),
     ],
     name: 'Ventriküler Fibrilasyon',
-    abbr: 'VF',
     group: 'Kalp durması',
     rate: 'Ölçülemez',
     regular: 'Tamamen düzensiz (kaos)',
@@ -1219,16 +1246,16 @@ final List<Rhythm> trRhythms = [
     clue: 'Kaotik, düzensiz dalgalanma; P, QRS ve T ayırt edilemiyor.',
     tips: [
       'Organize hiçbir kompleks yok.',
-      'Kaba (coarse) ve ince (fine) VF olabilir.',
+      'Kaba (coarse) ve ince (fine) ventriküler fibrilasyon olabilir.',
       'Hasta bilinçsiz ve nabızsız.',
       'Şoklanabilir ritimdir.',
     ],
-    clinic: 'Hemen CPR + asenkron defibrilasyon. Her şoktan sonra 2 dk CPR, sonra ritim kontrolü. İkinci şoktan sonra adrenalin; VF sürerse amiodaron ya da lidokain.',
+    clinic: 'Hemen CPR + asenkron defibrilasyon. Her şoktan sonra 2 dk CPR, sonra ritim kontrolü. Adrenalin 2. (AHA) ya da 3. (ERC) şoktan sonra; 3. şoktan sonra ventriküler fibrilasyon sürerse amiodaron ya da lidokain.',
     danger: Danger.critical,
     similar: ['vt', 'torsades', 'asystole', 'polyVT'],
     tf: [
-      ('VF’de defibrilasyon (şok) endikedir.', true),
-      ('VF’de hasta genellikle nabızlıdır.', false),
+      ('Ventriküler fibrilasyonda defibrilasyon (şok) endikedir.', true),
+      ('Ventriküler fibrilasyonda hasta genellikle nabızlıdır.', false),
     ],
     scenario: Scenario(
       'Monitörde kaotik titreşim var, hasta yanıtsız ve nabızsız. Defibrilatör hazır. Yapacağın?',
@@ -1238,15 +1265,14 @@ final List<Rhythm> trRhythms = [
   ),
   const Rhythm(
     id: 'asystole',
-    trap: 'En sık karıştığı: ince VF. Önce kabloyu, derivasyonu ve kazancı kontrol et, ikinci bir derivasyondan bak.',
+    trap: 'En sık karıştığı: ince ventriküler fibrilasyon. Önce kabloyu, derivasyonu ve kazancı kontrol et, ikinci bir derivasyondan bak.',
     field: FieldNote(
       'Şok yok: kaliteli CPR + adrenalin. Önce düz çizgiyi doğrula.',
-      ['Kablo, elektrot, kazanç ve derivasyonu kontrol et. İkinci derivasyondan doğrula.', 'Kaliteli CPR: dakikada 100-120 bası, 5-6 cm derinlik, kesintiyi en aza indir.', 'Mümkün olan en kısa sürede IV/IO adrenalin 1 mg, 3-5 dk’da bir.', 'H’leri ve T’leri ara ve düzelt.', 'Her 2 dk’da ritim kontrolü. VF ya da nabızsız VT’ye dönerse şokla.'],
+      ['Kablo, elektrot, kazanç ve derivasyonu kontrol et. İkinci derivasyondan doğrula.', 'Kaliteli CPR: dakikada 100-120 bası, 5-6 cm derinlik, kesintiyi en aza indir.', 'Mümkün olan en kısa sürede IV/IO adrenalin 1 mg, 3-5 dk’da bir.', 'H’leri ve T’leri ara ve düzelt.', 'Her 2 dk’da ritim kontrolü. Ventriküler fibrilasyon ya da nabızsız ventriküler taşikardiye dönerse şokla.'],
       ['Asistolide şok verme.', 'Düz çizgi gördün diye CPR’ı bırakma: önce hastaya ve bağlantılara bak.'],
       shock: 'none',
     ),
     name: 'Asistoli',
-    abbr: 'ASYS',
     group: 'Kalp durması',
     rate: 'Yok',
     regular: 'Yok',
@@ -1276,7 +1302,7 @@ final List<Rhythm> trRhythms = [
   ),
   const Rhythm(
     id: 'pea',
-    trap: 'En sık tuzak: normal ritim sanmak. PEA’da tanıyı monitör değil nabız koydurur.',
+    trap: 'En sık tuzak: normal ritim sanmak. Nabızsız elektriksel aktivitede tanıyı monitör değil nabız koydurur.',
     field: FieldNote(
       'Monitörde ritim var ama nabız yok: şok yok, CPR + adrenalin, nedeni bul.',
       ['Nabzı en fazla 10 sn kontrol et.', 'CPR başlat, adrenalin mümkün olan en kısa sürede.', 'H’ler: hipovolemi, hipoksi, asidoz, hipo/hiperkalemi, hipotermi. T’ler: tansiyon pnömotoraksı, tamponad, toksinler, trombozlar.', 'Sahada en sık düzeltilebilenler: hipoksi (hava yolu, oksijen), hipovolemi (sıvı), tansiyon pnömotoraksı (dekompresyon, protokole göre).', 'Her 2 dk’da ritim kontrolü.'],
@@ -1284,11 +1310,10 @@ final List<Rhythm> trRhythms = [
       shock: 'none',
     ),
     variants: [
-      RhythmVariant('Dar QRS’li PEA', 'Düzenli, dar ama küçük kompleksler. Nabız yok.'),
-      RhythmVariant('Geniş ve yavaş PEA', 'Geniş QRS’li ve yavaş kompleksler. Hiperkalemi, ağır asidoz, toksinler ya da ağır hipoksi ve iskemiyi düşündürür.'),
+      RhythmVariant('Dar QRS’li nabızsız elektriksel aktivite', 'Düzenli, dar ama küçük kompleksler. Nabız yok.'),
+      RhythmVariant('Geniş ve yavaş nabızsız elektriksel aktivite', 'Geniş QRS’li ve yavaş kompleksler. Hiperkalemi, ağır asidoz, toksinler ya da ağır hipoksi ve iskemiyi düşündürür.'),
     ],
     name: 'Nabızsız Elektriksel Aktivite',
-    abbr: 'PEA',
     group: 'Kalp durması',
     rate: 'Değişken',
     regular: 'Değişken',
@@ -1309,26 +1334,25 @@ final List<Rhythm> trRhythms = [
     danger: Danger.critical,
     similar: ['nsr', 'idio', 'asystole', 'agonal'],
     tf: [
-      ('PEA’da monitörde organize ritim görülebilir ama nabız alınamaz.', true),
-      ('PEA şoklanabilir bir ritimdir.', false),
+      ('Nabızsız elektriksel aktivitede monitörde organize ritim görülebilir ama nabız alınamaz.', true),
+      ('Nabızsız elektriksel aktivite şoklanabilir bir ritimdir.', false),
     ],
     scenario: Scenario(
       'Monitörde düzenli QRS’ler var ama hasta yanıtsız ve karotis nabzı yok. Bu durum nedir?',
-      ['PEA', 'Normal sinüs ritmi, hasta stabil', 'VF', 'SVT'],
-      'Organize ritim + nabız yok = PEA. Monitörle birlikte her zaman hastaya ve nabza bak.',
+      ['Nabızsız elektriksel aktivite', 'Normal sinüs ritmi, hasta stabil', 'ventriküler fibrilasyon', 'supraventriküler taşikardi'],
+      'Organize ritim + nabız yok = nabızsız elektriksel aktivite. Monitörle birlikte her zaman hastaya ve nabza bak.',
     ),
   ),
   const Rhythm(
     id: 'agonal',
-    trap: 'En sık karıştığı: yavaş VT ve idyoventriküler ritim. Ağonal ritimde kompleksler bozuk, birbirine benzemez ve giderek seyrekleşir.',
+    trap: 'En sık karıştığı: yavaş ventriküler taşikardi ve idyoventriküler ritim. Ağonal ritimde kompleksler bozuk, birbirine benzemez ve giderek seyrekleşir.',
     field: FieldNote(
-      'Ölmekte olan kalbin ritmi: PEA ya da asistoli gibi yönet. CPR + adrenalin, şok yok.',
+      'Ölmekte olan kalbin ritmi: nabızsız elektriksel aktivite ya da asistoli gibi yönet. CPR + adrenalin, şok yok.',
       ['Nabız yoksa hemen CPR başlat.', 'Şok verme.', 'Adrenalin 1 mg mümkün olan en kısa sürede, 3-5 dk’da bir.', 'Hava yolu ve oksijenasyonu sağla, H’leri ve T’leri ara.'],
-      ['Geniş QRS’leri yavaş VT sanıp şok vermeye kalkma.', 'Agonal solukları normal solunum sanma.'],
+      ['Geniş QRS’leri yavaş ventriküler taşikardi sanıp şok vermeye kalkma.', 'Agonal solukları normal solunum sanma.'],
       shock: 'none',
     ),
     name: 'Ağonal Ritim',
-    abbr: 'AGON',
     group: 'Kalp durması',
     rate: '20/dk’nın altı ve giderek yavaşlar',
     regular: 'Düzensiz',
@@ -1344,7 +1368,7 @@ final List<Rhythm> trRhythms = [
       'Hasta yanıtsız ve nabızsızdır, bazen “nefes çekme” (agonal solunum) görülür.',
       'Asistoliye gider, hemen müdahale gerekir.',
     ],
-    clinic: 'Nabız yoksa PEA ve asistoli gibi yönet: kaliteli CPR + adrenalin, şok yok. H’leri ve T’leri ara. Agonal soluk alıp vermeyi normal solunum sanma.',
+    clinic: 'Nabız yoksa nabızsız elektriksel aktivite ve asistoli gibi yönet: kaliteli CPR + adrenalin, şok yok. H’leri ve T’leri ara. Agonal soluk alıp vermeyi normal solunum sanma.',
     danger: Danger.critical,
     similar: ['idio', 'asystole', 'pea'],
     tf: [
@@ -1354,7 +1378,7 @@ final List<Rhythm> trRhythms = [
     scenario: Scenario(
       'Hasta yanıtsız, solunum ve nabız yok. Monitörde çok yavaş, geniş ve bozuk kompleksler var. İlk yapacağın ne olur?',
       ['CPR başlat, adrenalin hazırla, şok verme', 'Asenkron şok ver', 'Senkronize kardiyoversiyon uygula', 'Sadece takip et'],
-      'Nabızsız ağonal ritim, PEA gibi yönetilir: kaliteli CPR ve adrenalin. Şok verilmez, H’ler ve T’ler aranır.',
+      'Nabızsız ağonal ritim, nabızsız elektriksel aktivite gibi yönetilir: kaliteli CPR ve adrenalin. Şok verilmez, H’ler ve T’ler aranır.',
     ),
   ),
 
@@ -1364,11 +1388,10 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: normal sinüs ritmi. 1. derece blokta PR 0,20 sn’den uzun ve her atımda aynıdır.',
     field: FieldNote(
       'Genelde zararsız: izle ve ilaç öyküsünü sor.',
-      ['Belirti ve ilaç öyküsünü sor: beta bloker, digoksin, kalsiyum kanal blokeri.', 'Yeni gelişmişse ya da MI ile birlikteyse monitörde izle, ilerleyebilir.', 'Kararlıysa tedavi gerekmez.'],
+      ['Belirti ve ilaç öyküsünü sor: beta bloker, digoksin, kalsiyum kanal blokeri.', 'Yeni gelişmişse ya da miyokart enfarktüsü ile birlikteyse monitörde izle, ilerleyebilir.', 'Kararlıysa tedavi gerekmez.'],
       ['Atropin ya da pacing gerekiyormuş gibi davranma: belirti yoksa gereksiz.'],
     ),
     name: '1. Derece AV Blok',
-    abbr: 'AVB-1',
     group: 'AV blok',
     rate: 'Altta yatan ritme bağlı (genelde 60-100)',
     regular: 'Düzenli',
@@ -1383,7 +1406,7 @@ final List<Rhythm> trRhythms = [
       'Hiçbir P dalgası düşmez.',
       'Genelde zararsız; beta bloker, digoksin ve yüksek vagal tonusla ilişkili.',
     ],
-    clinic: 'Genelde tedavi gerekmez. Yeni gelişmiş ya da MI ile birlikteyse izle, ilerleyebilir.',
+    clinic: 'Genelde tedavi gerekmez. Yeni gelişmiş ya da miyokart enfarktüsü ile birlikteyse izle, ilerleyebilir.',
     danger: Danger.safe,
     similar: ['mobitz1', 'mobitz2', 'nsr'],
     tf: [
@@ -1396,11 +1419,10 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: Mobitz 2. Wenckebach’ta PR düşen atıma kadar uzar. Mobitz 2’de PR sabittir ve QRS birden düşer.',
     field: FieldNote(
       'Genelde iyi huylu: belirti yoksa izle, belirti varsa atropin.',
-      ['Belirti ve MI bulgusu ara.', 'Belirtisizse izle.', 'Belirtili ya da kararsızsa bradikardi algoritması: atropin, gerekirse pacing.', 'Sık nedenler: inferior MI, beta bloker, yüksek vagal tonus.'],
+      ['Belirti ve miyokart enfarktüsü bulgusu ara.', 'Belirtisizse izle.', 'Belirtili ya da kararsızsa bradikardi algoritması: atropin, gerekirse pacing.', 'Sık nedenler: inferior miyokart enfarktüsü, beta bloker, yüksek vagal tonus.'],
       ['Mobitz 2 ile karıştırma: PR uzuyorsa Wenckebach, sabit kalıyorsa Mobitz 2.'],
     ),
     name: '2. Derece AV Blok Mobitz 1 (Wenckebach)',
-    abbr: 'Mobitz I',
     group: 'AV blok',
     rate: 'Ventrikül, atriyumdan yavaş',
     regular: 'Düzensiz (gruplar halinde)',
@@ -1413,7 +1435,7 @@ final List<Rhythm> trRhythms = [
     tips: [
       'PR uzar, uzar, uzar, sonra QRS düşer.',
       'Gruplar halinde atım (grouped beating) görürsün.',
-      'AV nod düzeyinde blok, genelde iyi huylu.',
+      'AV düğümü düzeyinde blok, genelde iyi huylu.',
       'Ezber: “Uzar, uzar, uzar, düşer: Wenckebach.”',
     ],
     clinic: 'Genelde zararsız ve belirtisiz. Belirtiliyse atropin; pacing nadiren gerekir.',
@@ -1433,7 +1455,6 @@ final List<Rhythm> trRhythms = [
       ['Atropini tek çare sanma: bu blok His-Purkinje düzeyinde.', 'Pacing’e başlamadan önce pedleri takmayı unutma.'],
     ),
     name: '2. Derece AV Blok Mobitz 2',
-    abbr: 'Mobitz II',
     group: 'AV blok',
     rate: 'Ventrikül, atriyumdan yavaş',
     regular: 'Ani QRS düşmeleri nedeniyle düzensiz',
@@ -1462,15 +1483,14 @@ final List<Rhythm> trRhythms = [
     trap: 'En sık karıştığı: sinüs bradikardisi. İki P’den birini QRS izlemiyorsa P’leri arayın.',
     field: FieldNote(
       'Mobitz 1 mi 2 mi anlaşılmaz: QRS genişse ya da hasta kararsızsa Mobitz 2 gibi hareket et.',
-      ['Belirti ve bilinci değerlendir.', 'QRS darsa büyük olasılıkla AV nod düzeyindedir (Mobitz 1’e yakın): izle.', 'QRS genişse His-Purkinje düzeyini düşün: pedleri tak, pacing’e hazır ol.', 'Kararsızsa transkutanöz pacing. Atropin yalnızca dar QRS’te denenebilir.', 'Tam bloğa ilerleyebilir: sürekli monitör.'],
+      ['Belirti ve bilinci değerlendir.', 'QRS darsa büyük olasılıkla AV düğümü düzeyindedir (Mobitz 1’e yakın): izle.', 'QRS genişse His-Purkinje düzeyini düşün: pedleri tak, pacing’e hazır ol.', 'Kararsızsa transkutanöz pacing. Atropin yalnızca dar QRS’te denenebilir.', 'Tam bloğa ilerleyebilir: sürekli monitör.'],
       ['Atropini geniş QRS’li 2:1 blokta kurtarıcı sanma.'],
     ),
     variants: [
-      RhythmVariant('Dar QRS’li 2:1 blok', 'AV nod düzeyi düşündürür.'),
+      RhythmVariant('Dar QRS’li 2:1 blok', 'AV düğümü düzeyi düşündürür.'),
       RhythmVariant('Geniş QRS’li 2:1 blok', 'His-Purkinje düzeyi düşündürür, daha tehlikelidir.'),
     ],
     name: '2:1 AV Blok',
-    abbr: 'AVB 2:1',
     group: 'AV blok',
     rate: 'Ventrikül atriyumun yarısı kadar (genelde 40-60)',
     regular: 'Düzenli (P-P ve R-R düzenli)',
@@ -1483,7 +1503,7 @@ final List<Rhythm> trRhythms = [
     tips: [
       'İki P’den biri iletilir, biri bloke olur.',
       'PR sabit. Mobitz 1 mi 2 mi olduğu şeritten ayırt edilemez.',
-      'QRS darsa AV nod düzeyi (Mobitz 1’e yakın), genişse His-Purkinje düzeyi (Mobitz 2’ye yakın) düşünülür.',
+      'QRS darsa AV düğümü düzeyi (Mobitz 1’e yakın), genişse His-Purkinje düzeyi (Mobitz 2’ye yakın) düşünülür.',
       'Gizli kalan P’yi bulmak için T dalgasının tepesine ve inişine bak.',
     ],
     clinic: 'Belirtiye ve QRS genişliğine göre yönet. Geniş QRS ya da belirti varsa Mobitz 2 gibi: transkutanöz pacing hazırlığı, atropine güvenme. Dar QRS’te atropin denenebilir.',
@@ -1512,7 +1532,6 @@ final List<Rhythm> trRhythms = [
       RhythmVariant('Dar QRS’li kaçış', 'Nodal kaçış: ~40-60/dk ve dar QRS. Daha güvenilir bir kaçıştır.'),
     ],
     name: '3. Derece (Tam) AV Blok',
-    abbr: 'AVB-3',
     group: 'AV blok',
     rate: 'Ventrikül 20-60/dk (geniş QRS’de genelde 20-40), atriyum daha hızlı',
     regular: 'P’ler düzenli, QRS’ler düzenli, ikisi birbirinden bağımsız',
@@ -1543,7 +1562,7 @@ final List<Rhythm> trRhythms = [
   ),
   const Rhythm(
     id: 'paced',
-    trap: 'En sık karıştığı: PVC. PVC’nin önünde spike yoktur, pacemaker ritminde vardır.',
+    trap: 'En sık karıştığı: prematüre ventriküler kontraksiyon. Prematüre ventriküler kontraksiyonun önünde spike yoktur, pacemaker ritminde vardır.',
     field: FieldNote(
       'Spike gördüysen hastada pacemaker vardır: spike’ı QRS izliyor mu diye bak.',
       ['Hastanın cihaz öyküsünü ve kartını sor.', 'Her spike’ı bir QRS izliyor mu? İzlemiyorsa yakalama kaybı var.', 'Spike’sız QRS’ler ya da düşük hız cihazın algılama ya da üretim sorununu düşündürür.', 'Hasta kararsızsa transkutanöz pacing hazırla ve cihaz kontrolüne yönlendir.', 'Defibrilasyonda pedleri cihazın jeneratöründen en az 8 cm uzağa yerleştir.'],
@@ -1555,7 +1574,6 @@ final List<Rhythm> trRhythms = [
       RhythmVariant('Çift odacıklı pacing', 'İki spike: biri P’den, biri geniş QRS’ten önce.'),
     ],
     name: 'Pacemaker Ritmi',
-    abbr: 'PM',
     group: 'AV blok',
     rate: 'Cihaz ayarına bağlı (genelde 60-80)',
     regular: 'Düzenli',

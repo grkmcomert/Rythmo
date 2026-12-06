@@ -32,6 +32,7 @@ Future<void> main() async {
   await _safe(Lang.i.load);
   runApp(const RythmoApp());
   // Ses ve ağ servisleri arka planda başlar; hata verirse uygulama yine çalışır.
+  // Cloud.init sıralamayı da açılış ekranı sürerken önden yükler (beklenmez, çevrimdışıysa atlanır).
   Audio.init();
   Store.i.init();
   Cloud.init();
@@ -63,7 +64,10 @@ class _RythmoAppState extends State<RythmoApp> with WidgetsBindingObserver {
     if (state == AppLifecycleState.resumed) {
       Audio.resumeMusic();
       Cloud.sync();
+      Cloud.prefetch();
       Store.i.refresh();
+      // Açılışta reklam onayı alınamadıysa (çevrimdışı) şimdi tekrar dene; Pro'da ya da başlatılmışsa hiçbir şey yapmaz.
+      Ads.i.init();
       Reminders.schedule();
     } else if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
       Audio.pauseMusic();

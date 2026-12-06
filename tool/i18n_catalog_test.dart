@@ -9,6 +9,9 @@ import 'package:rythmo/badges.dart';
 import 'package:rythmo/course.dart';
 import 'package:rythmo/game.dart';
 import 'package:rythmo/l10n.dart';
+import 'package:rythmo/rhythm_deep.dart';
+import 'package:rythmo/rhythm_deep_en.dart';
+import 'package:rythmo/rhythm_field_en.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/rhythms_en.dart';
 
@@ -127,7 +130,7 @@ void main() {
     for (final u in kUnits) {
       add(u.titleEn, u.title, 'course: unit title', 'course');
       add(u.subtitleEn, u.subtitle, 'course: unit subtitle', 'course');
-      for (final l in u.lessons) {
+      for (final l in u.allLessons) {
         add(l.titleEn, l.title, 'course: lesson title', 'course');
         add(l.blurbEn, l.blurb, 'course: lesson blurb', 'course');
       }
@@ -149,7 +152,6 @@ void main() {
       final tr = trRhythms.firstWhere((x) => x.id == r.id);
       final c = 'rhythm ${r.id}';
       add(r.name, tr.name, '$c: name', 'rhythms');
-      add(r.abbr, tr.abbr, '$c: abbreviation', 'rhythms');
       add(r.group, tr.group, '$c: atlas group heading', 'rhythms');
       add(r.rate, tr.rate, '$c: rate', 'rhythms');
       add(r.regular, tr.regular, '$c: regularity', 'rhythms');
@@ -162,6 +164,22 @@ void main() {
         add(r.tips[i], i < tr.tips.length ? tr.tips[i] : '', '$c: recognition tip', 'rhythms');
       }
       add(r.clinic, tr.clinic, '$c: field management (treatment)', 'rhythms');
+      add(r.trap, tr.trap, '$c: common mix-up', 'rhythms');
+      final field = r.field!, fieldTr = tr.field!;
+      add(field.key, fieldTr.key, '$c: clinical key point', 'rhythms');
+      for (final (label, english, turkish) in [
+        ('clinical action', field.steps, fieldTr.steps),
+        ('clinical precaution', field.avoid, fieldTr.avoid),
+      ]) {
+        for (var i = 0; i < english.length; i++) {
+          add(english[i], i < turkish.length ? turkish[i] : '', '$c: $label', 'rhythms');
+        }
+      }
+      for (var i = 0; i < r.variants.length; i++) {
+        final variant = r.variants[i], reference = tr.variants[i];
+        add(variant.name, reference.name, '$c: variant name', 'rhythms');
+        add(variant.note, reference.note, '$c: variant note', 'rhythms');
+      }
       for (var i = 0; i < r.tf.length; i++) {
         add(r.tf[i].$1, i < tr.tf.length ? tr.tf[i].$1 : '', '$c: true/false statement (answer: ${r.tf[i].$2})', 'rhythms');
       }
@@ -172,6 +190,27 @@ void main() {
           add(s.options[i], st != null && i < st.options.length ? st.options[i] : '', '$c: case option ${i == 0 ? '(CORRECT)' : '(wrong)'}', 'rhythms');
         }
         add(s.explain, st?.explain ?? '', '$c: case explanation', 'rhythms');
+      }
+      final deep = englishDeep[r.id]!;
+      final reference = kDeep[r.id]!;
+      add(deep.remember, reference.remember, '$c: recall clue', 'rhythms');
+      add(deep.causesTitle, reference.causesTitle, '$c: causes heading', 'rhythms');
+      for (final (name, english, turkish) in [
+        ('mechanism', deep.how, reference.how),
+        ('causes', deep.causes, reference.causes),
+        ('patient presentation', deep.patient, reference.patient),
+      ]) {
+        for (var i = 0; i < english.length; i++) {
+          add(english[i], i < turkish.length ? turkish[i] : '',
+              '$c: $name', 'rhythms');
+        }
+      }
+    }
+    for (final MapEntry(:key, :value) in englishShockGuides.entries) {
+      final reference = kShockGuides[key]!;
+      add(value.rule, reference.rule, '$key: shock guide rule', 'rhythms');
+      for (var i = 0; i < value.points.length; i++) {
+        add(value.points[i], reference.points[i], '$key: shock guide', 'rhythms');
       }
     }
 
@@ -188,11 +227,12 @@ void main() {
     }
 
     final all = entries.values.toList();
-    Directory('i18n/source').createSync(recursive: true);
+    const output = String.fromEnvironment('CATALOG_OUTPUT_DIR', defaultValue: 'i18n');
+    Directory('$output/source').createSync(recursive: true);
     const enc = JsonEncoder.withIndent('  ');
-    File('i18n/catalog.json').writeAsStringSync(enc.convert([for (final e in all) e.toJson()..['part'] = e.part]));
+    File('$output/catalog.json').writeAsStringSync(enc.convert([for (final e in all) e.toJson()..['part'] = e.part]));
     for (final part in ['ui', 'course', 'rhythms']) {
-      File('i18n/source/$part.json').writeAsStringSync(enc.convert([for (final e in all.where((e) => e.part == part)) e.toJson()]));
+      File('$output/source/$part.json').writeAsStringSync(enc.convert([for (final e in all.where((e) => e.part == part)) e.toJson()]));
     }
     final words = all.fold<int>(0, (n, e) => n + e.en.split(RegExp(r'\s+')).length);
     // ignore: avoid_print
