@@ -140,6 +140,8 @@ workflows:
           if [ -f shorebird.yaml ]; then
             echo "shorebird.yaml zaten var, init atlanıyor."
           else
+            # android/gradlew repoda yok; init Android flavor'larını okumak için ona ihtiyaç duyuyor.
+            [ -f android/gradlew ] || flutter build apk --config-only || flutter create --platforms=android --org com.grkmcomert --project-name rythmo .
             shorebird init --force --display-name Rhythmo --verbose < /dev/null
           fi
           cp shorebird.yaml pubspec.yaml shorebird_out/
