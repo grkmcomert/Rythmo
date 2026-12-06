@@ -244,6 +244,22 @@ Aralıklar, köşe yarıçapları ve 200 ms geçişler tema üzerinden paylaşı
 
 127 Flutter testi geçti. Türkçe, İngilizce, Arapça ve Almancada 320, 360 ve 430 dp genişlikler, 1,0 ve 1,5 yazı ölçeğiyle taşma denetiminden geçti. Atlas'ın dört sekmesi altı ekran ve yazı kombinasyonunda ayrıca açıldı. Web önizleme üretim derlemesi başarılı.
 
+## G · Son doğrulama
+
+| Denetim | Sonuç |
+| --- | --- |
+| Flutter testleri | 314 geçti |
+| Yerleşim | 18 dil × 6 boyut/ölçek birleşimi. 108 denetimde taşma yok. |
+| Çeviri ve ritim kısaltmaları | 16 dilde eksik, yer tutucu farkı, izin dışı İngilizce tekrar ve kısaltma sayıları sıfır. Dart kaynağında ritim kısaltması sıfır. |
+| Katalog | Yeniden üretimde 1.936 anahtar ve bölüm eşleşti. |
+| Varsayılan Flutter analizi | 0 hata, 0 uyarı, 38 kullanım ömrü bildirimi. Varsayılan komut bu yüzden 1 dönüyor. |
+
+Normal ve ücretsiz hesap web derlemeleri açıldı. Türkçe ilk karşılama, Arapça temel ders ve soru geri bildirimi, İngilizce dil geçişi ve dört Atlas sekmesi ile Almanca arayüz doğrulandı. Ayrı yerel test kayıtlarıyla Normal Sinüs Ritmi dersinde şerit sorusu yanıtlandı, Sinüs Sınavı ve 16 soruluk Büyük Final ders yolundan açıldı. Her iki sınavın bitişi ve yıldız yazımı Flutter testinde doğrulandı. Ücretsiz önizlemede Sinüs Durması kartının saha notları açıldı ve ilk atriyal karta dokununca Pro teklifi geldi. Tarayıcı önizlemesinde mağaza işlemleri devre dışı.
+
+Eski ders ve rozet kimlikleriyle ücretsiz ve Pro kayıtlar 18 dilde sınandı. Önceden öğrenilmemiş yeni ritimler eski kayıtların sınavlarına dahil edilmedi. Çeviri varlıkları güncel katalogla birleştirildi. Bir anahtarı eksik deneme dosyası mevcut çeviriyi değiştirmeden durdu. Eski parçalı çeviri paketinin de yeni dosyaların üzerine yazmadığı doğrulandı.
+
+Kararların özeti `REWORK_QUESTIONS.md` dosyasında. Hallmark ilkeleri Flutter ekranlarına uyarlandı. Ana menü ve ilerleme yoluna ait mevcut yapı ile kayıt anahtarları korundu. Flutter 3.50.1'in yerel paket çözümlemesi dalın kilit dosyasına alınmadı. Analiz bildirimlerinin 37'si Material ve yerelleştirme taşımasına, biri reklam SDK'sına ait. Son iki doğrulama konusu gerçek kullanıcılarla ders süresi ve bağımsız içerik incelemeleridir.
+
 ## Klinik inceleme gerekenler
 
 - Polimorfik ventriküler taşikardi ve Torsades de Pointes saha rehberindeki değişiklikleri klinik editör, özellikle devam eden atak ile kendiliğinden biten atak ayrımı ve Türkçe vaka seçenekleri için doğrulamalı. Başlangıç onarımı mevcut doz ve enerji değerlerine dokunmadı. [AHA 2025 yetişkin ileri yaşam desteği, bölüm 16](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support)

@@ -295,8 +295,10 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 
 ## G · Doğrulamalar
 
-- [ ] Varsayılan analiz, tüm Flutter testleri ve sıfır bulgulu denetim
-- [ ] Çalışan uygulamada ders, final, Atlas, dört sekme, dil ve Pro turu
+- [x] 314 Flutter testi geçti. Katalog yenilemesi aynı 1.936 anahtarı üretti. 16 çeviri dilinin tüm sayaçları sıfır.
+- [x] 18 dil, 320/360/430 dp ve 1,0/1,5 yazı ölçeklerinde taşma denetimini geçti.
+- [x] Web turu · İlk karşılama, temel ders ve ritim dersi, Sinüs Sınavı, Büyük Final, dört Atlas sekmesi, dil değişimi ve ücretsiz hesapta Pro teklifinin açılması.
+- [ ] Varsayılan Flutter analizinde sıfır ileti.
 - [x] Eski kayıt uyumluluğu · 18 dilde ücretsiz ve Pro kayıtlar, eski Atlas rozeti, yeni ritimlerin sınavlara katılma koşulu.
 - [x] Klinik ve anadil inceleme listeleri dahil rapor
 
