@@ -48,8 +48,12 @@ class Cloud {
 
   static String? get uid => ready ? FirebaseAuth.instance.currentUser?.uid : null;
 
+  /// Bağlantı yalnızca uygulama [init] ile başlatıldıysa kurulur (testlerde Firebase'e dokunulmaz).
+  static bool _started = false;
+
   static Future<void> init() async {
     if (kIsWeb) return;
+    _started = true;
     await _loadBoardCache();
     _watchProgress();
     if (await _ensure()) {
@@ -61,7 +65,7 @@ class Cloud {
 
   /// Firebase'i başlatır ve anonim oturum açar. Açılışta çevrimdışıysa sonradan (en çok 20 sn'de bir) yeniden dener.
   static Future<bool> _ensure() {
-    if (kIsWeb) return Future.value(false);
+    if (kIsWeb || !_started) return Future.value(false);
     if (ready) return Future.value(true);
     final running = _connecting;
     if (running != null) return running;
