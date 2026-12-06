@@ -1,11 +1,11 @@
-# Rythmo iOS: Codemagic'te imzalı IPA üretir ve TestFlight'a yükler; ayrıca App Store mağaza
+# Rhythmo iOS: Codemagic'te imzalı IPA üretir ve TestFlight'a yükler; ayrıca App Store mağaza
 # sayfasını (21 dilde metinler + ekran görüntüleri) günceller. İncelemeye göndermez.
 # İmzalama: Apple'daki dağıtım sertifikası sınırı dolu, yeni sertifika açılamıyor. Bu yüzden Codemagic
 # ekibinde kayıtlı dağıtım sertifikası kullanılır: ios_signing onu (Yol Ver profiliyle birlikte) anahtarlığa
-# kurar, tool/asc/make_profile.py aynı sertifikayla Rythmo App Store profilini bulur ya da oluşturur.
+# kurar, tool/asc/make_profile.py aynı sertifikayla Rhythmo App Store profilini bulur ya da oluşturur.
 workflows:
   rythmo-ios:
-    name: Rythmo - iOS TestFlight
+    name: Rhythmo - iOS TestFlight
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
@@ -53,7 +53,7 @@ workflows:
         submit_to_app_store: false
 
   rythmo-ios-review:
-    name: Rythmo - iOS TestFlight + İncelemeye gönder
+    name: Rhythmo - iOS TestFlight + İncelemeye gönder
     instance_type: mac_mini_m2
     max_build_duration: 60
     integrations:
@@ -110,8 +110,147 @@ workflows:
         submit_to_app_store: true
         cancel_previous_submissions: true
 
+  # ── Shorebird (kod itme) ─────────────────────────────────────────────────────────────
+  # Ön koşul: Codemagic'te (uygulama ayarları > Environment variables) "shorebird" grubunda gizli
+  # SHOREBIRD_TOKEN (Shorebird konsolu > Settings > Service accounts, rol: App Manager, API key).
+  # Sıra: 1) rythmo-shorebird-init (bir kez; shorebird.yaml üretir, repo'ya eklenir)
+  #       2) rythmo-ios-shorebird-release (mağaza/TestFlight sürümü)  3) rythmo-ios-shorebird-patch (yama)
+  # Yama yalnızca Shorebird ile yayınlanmış sürümlere ulaşır. Xcode release ve patch'te aynı olmalı (27.2 sabit).
+  rythmo-shorebird-init:
+    name: Rhythmo - Shorebird ilk kurulum (bir kez)
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      groups:
+        - shorebird
+      flutter: stable
+      xcode: "27.2"
+      cocoapods: default
+    scripts:
+      - name: Shorebird kur
+        script: |
+          curl -fsSL https://shorebird.dev/install.sh | bash
+          echo PATH="$HOME/.shorebird/bin:$PATH" >> $CM_ENV
+      - name: Flutter dependencies
+        script: flutter pub get
+      - name: shorebird init
+        script: |
+          set -euo pipefail
+          mkdir -p shorebird_out
+          if [ -f shorebird.yaml ]; then
+            echo "shorebird.yaml zaten var, init atlanıyor."
+          else
+            shorebird init --force --display-name Rhythmo --verbose < /dev/null
+          fi
+          cp shorebird.yaml pubspec.yaml shorebird_out/
+          echo "===== shorebird.yaml ====="
+          grep -v '^[[:space:]]*#' shorebird.yaml | sed '/^$/d'
+    artifacts:
+      - shorebird_out/*
+
+  rythmo-ios-shorebird-release:
+    name: Rhythmo - iOS Shorebird sürümü (TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: gow
+    environment:
+      groups:
+        - shorebird
+      flutter: stable
+      xcode: "27.2"
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.grkmcomert.ambulance
+      vars:
+        APP_STORE_APP_ID: "6826685675"
+        BUNDLE_ID: com.grkmcomert.rythmo
+    scripts:
+      - name: Shorebird kur
+        script: |
+          set -euo pipefail
+          test -f shorebird.yaml || { echo "shorebird.yaml yok: önce rythmo-shorebird-init iş akışını çalıştırıp çıkan dosyayı commit'le."; exit 1; }
+          curl -fsSL https://shorebird.dev/install.sh | bash
+          echo PATH="$HOME/.shorebird/bin:$PATH" >> $CM_ENV
+      - name: Flutter dependencies
+        script: flutter pub get
+      - name: CocoaPods / SPM
+        script: flutter build ios --config-only --release --no-codesign
+      - name: Code signing
+        script: |
+          set -euo pipefail
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests || python3 -m pip install --quiet pyjwt cryptography requests
+          python3 tool/asc/make_profile.py
+          xcode-project use-profiles
+      - name: Shorebird release
+        script: |
+          set -euo pipefail
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APP_ID" 2>/dev/null | tail -1 || echo 0)
+          [[ "$LATEST" =~ ^[0-9]+$ ]] || LATEST=0
+          NEXT=$((LATEST + 1))
+          NAME=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          echo "Shorebird sürümü: $NAME+$NEXT"
+          shorebird release ios \
+            --export-options-plist=/Users/builder/export_options.plist \
+            -- --build-name="$NAME" --build-number="$NEXT"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
+
+  rythmo-ios-shorebird-patch:
+    name: Rhythmo - iOS Shorebird yaması (mağazaya gitmeden)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    integrations:
+      app_store_connect: gow
+    environment:
+      groups:
+        - shorebird
+      flutter: stable
+      xcode: "27.2"
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.grkmcomert.ambulance
+      vars:
+        APP_STORE_APP_ID: "6826685675"
+        BUNDLE_ID: com.grkmcomert.rythmo
+        # Boş bırakılırsa en son Shorebird sürümüne yama çıkar. Belli bir sürüm için ör. 1.1.0+7 yaz.
+        RELEASE_VERSION: latest
+    scripts:
+      - name: Shorebird kur
+        script: |
+          set -euo pipefail
+          test -f shorebird.yaml || { echo "shorebird.yaml yok: önce rythmo-shorebird-init iş akışını çalıştırıp çıkan dosyayı commit'le."; exit 1; }
+          curl -fsSL https://shorebird.dev/install.sh | bash
+          echo PATH="$HOME/.shorebird/bin:$PATH" >> $CM_ENV
+      - name: Flutter dependencies
+        script: flutter pub get
+      - name: CocoaPods / SPM
+        script: flutter build ios --config-only --release --no-codesign
+      - name: Code signing
+        script: |
+          set -euo pipefail
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests || python3 -m pip install --quiet pyjwt cryptography requests
+          python3 tool/asc/make_profile.py
+          xcode-project use-profiles
+      - name: Shorebird patch
+        script: |
+          set -euo pipefail
+          # Yama yalnızca Dart kodunu taşır. Çeviri (assets/i18n) ya da ses gibi varlık değişikliği varsa Shorebird
+          # durur: bilerek --allow-asset-diffs vermiyoruz, çünkü yeni kod eski çevirilerle çalışır. O durumda yeni sürüm çıkar.
+          shorebird patch ios \
+            --release-version="${RELEASE_VERSION:-latest}" \
+            --export-options-plist=/Users/builder/export_options.plist
+
   rythmo-store-listing:
-    name: Rythmo - App Store mağaza sayfası
+    name: Rhythmo - App Store mağaza sayfası
     instance_type: mac_mini_m2
     max_build_duration: 30
     integrations:
