@@ -2,7 +2,8 @@
 
 fastlane/metadata/<yerel>/*.txt  -> ad, alt başlık, açıklama, anahtar kelimeler, tanıtım metni,
                                     sürüm notları, destek / pazarlama / gizlilik bağlantıları
-fastlane/screenshots/<yerel>/*.jpg -> 6,7" iPhone ekran görüntüleri (var olanların yerine)
+fastlane/screenshots/<yerel>/<n>.jpg      -> 6,9" iPhone ekran görüntüleri (1290×2796, var olanların yerine)
+fastlane/screenshots/<yerel>/ipad_<n>.jpg -> 13" iPad ekran görüntüleri (2048×2732, var olanların yerine)
 
 Tekrar çalıştırılabilir: var olanı günceller, eksik dili ekler. İncelemeye GÖNDERMEZ.
 Gizli değerler ortam değişkeninden okunur, ekrana yazılmaz.
@@ -25,7 +26,11 @@ META = ROOT / "fastlane/metadata"
 SHOTS = ROOT / "fastlane/screenshots"
 API = "https://api.appstoreconnect.apple.com"
 APP_ID = os.environ.get("APP_STORE_APP_ID", "6826685675")
-SHOT_TYPE = "APP_IPHONE_67"  # 1290×2796
+# Ekran görüntüsü türü -> dosya adı kalıbı. iPad'i destekleyen uygulamada 13" iPad görselleri zorunludur.
+SHOT_SETS = {
+    "APP_IPHONE_67": "[0-9]*.jpg",       # 1290×2796
+    "APP_IPAD_PRO_3GEN_129": "ipad_*.jpg",  # 2048×2732
+}
 LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "promotional_text": 170, "description": 4000, "release_notes": 4000}
 
 _token = {"value": "", "exp": 0}
@@ -38,6 +43,11 @@ def locales():
 def read(loc, key):
     f = META / loc / f"{key}.txt"
     return f.read_text(encoding="utf-8").strip() if f.exists() else ""
+
+
+def shot_files(loc, pattern):
+    d = SHOTS / loc
+    return sorted(d.glob(pattern), key=lambda f: int(re.sub(r"\D", "", f.stem) or 0)) if d.exists() else []
 
 
 def pubspec_version():
@@ -60,11 +70,14 @@ def check():
             elif len(v) > mx:
                 print(f"  ! {loc}: {key} {len(v)}/{mx} karakter")
                 bad += 1
-        shots = sorted((SHOTS / loc).glob("*.jpg")) if (SHOTS / loc).exists() else []
-        if not 1 <= len(shots) <= 10:
-            print(f"  ! {loc}: {len(shots)} ekran görüntüsü (1-10 olmalı)")
-            bad += 1
-        print(f"  {loc}: '{read(loc, 'name')}' · {len(shots)} görüntü")
+        counts = []
+        for kind, pattern in SHOT_SETS.items():
+            n = len(shot_files(loc, pattern))
+            if not 1 <= n <= 10:
+                print(f"  ! {loc}: {kind} {n} ekran görüntüsü (1-10 olmalı)")
+                bad += 1
+            counts.append(f"{kind} {n}")
+        print(f"  {loc}: '{read(loc, 'name')}' · {', '.join(counts)}")
     if bad:
         raise SystemExit(f"{bad} sorun var, yükleme yapılmadı.")
     print("  tamam")
@@ -251,33 +264,37 @@ def upload_shot(sid, f: Path):
 
 
 def setup_shots():
-    print("\n=== Ekran görüntüleri (6,7\" iPhone) ===", flush=True)
+    print("\n=== Ekran görüntüleri (iPhone 6,9\" + iPad 13\") ===", flush=True)
     v = editable_version()
     have = {l["attributes"]["locale"]: l for l in get_all(f"/v1/appStoreVersions/{v['id']}/appStoreVersionLocalizations")}
     for loc in locales():
-        files = sorted((SHOTS / loc).glob("*.jpg")) if (SHOTS / loc).exists() else []
-        if not files:
+        if not any(shot_files(loc, p) for p in SHOT_SETS.values()):
             continue
         if loc not in have:
             print(f"  ! {loc}: dil sürümde yok, önce 'text' adımı çalışmalı")
             continue
-        def run(loc=loc, files=files):
-            lid = have[loc]["id"]
-            sets = {s["attributes"]["screenshotDisplayType"]: s for s in
-                    get_all(f"/v1/appStoreVersionLocalizations/{lid}/appScreenshotSets")}
-            if SHOT_TYPE in sets:
-                sid = sets[SHOT_TYPE]["id"]
-                for old in get_all(f"/v1/appScreenshotSets/{sid}/appScreenshots"):
-                    call("DELETE", f"/v1/appScreenshots/{old['id']}")
-            else:
-                sid = call("POST", "/v1/appScreenshotSets", {"data": {"type": "appScreenshotSets",
-                           "attributes": {"screenshotDisplayType": SHOT_TYPE},
-                           "relationships": {"appStoreVersionLocalization": {"data": {
-                               "type": "appStoreVersionLocalizations", "id": lid}}}}})["data"]["id"]
-            for f in files:
-                upload_shot(sid, f)
-            print(f"  {loc}: {len(files)} görüntü")
-        soft(loc, run)
+        lid = have[loc]["id"]
+        sets = soft(loc, lambda lid=lid: {s["attributes"]["screenshotDisplayType"]: s for s in
+                    get_all(f"/v1/appStoreVersionLocalizations/{lid}/appScreenshotSets")}) or {}
+        for kind, pattern in SHOT_SETS.items():
+            files = shot_files(loc, pattern)
+            if files and soft(f"{loc} {kind}", lambda kind=kind, files=files, lid=lid: replace_set(lid, sets, kind, files) or True):
+                print(f"  {loc}: {kind} {len(files)} görüntü")
+
+
+def replace_set(lid, sets, kind, files):
+    """Bir dilin tek bir ekran görüntüsü setini (ör. iPad 13") verilen dosyalarla değiştirir."""
+    if kind in sets:
+        sid = sets[kind]["id"]
+        for old in get_all(f"/v1/appScreenshotSets/{sid}/appScreenshots"):
+            call("DELETE", f"/v1/appScreenshots/{old['id']}")
+    else:
+        sid = call("POST", "/v1/appScreenshotSets", {"data": {"type": "appScreenshotSets",
+                   "attributes": {"screenshotDisplayType": kind},
+                   "relationships": {"appStoreVersionLocalization": {"data": {
+                       "type": "appStoreVersionLocalizations", "id": lid}}}}})["data"]["id"]
+    for f in files:
+        upload_shot(sid, f)
 
 
 def setup_build():

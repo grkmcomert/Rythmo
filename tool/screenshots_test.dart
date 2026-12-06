@@ -1,11 +1,13 @@
 // ignore_for_file: invalid_use_of_visible_for_testing_member
-// App Store ekran görüntülerini uygulamanın gerçek ekranlarından üretir (iPhone 6.9", 1290×2796), her mağaza dili için:
-//   flutter test tool/screenshots_test.dart
+// App Store ekran görüntülerini uygulamanın gerçek ekranlarından üretir, her mağaza dili için:
+//   flutter test tool/screenshots_test.dart                              iPhone 6.9" (1290×2796)
+//   flutter test tool/screenshots_test.dart --dart-define=DEVICE=ipad    iPad 13"  (2048×2732)
 //   flutter test tool/screenshots_test.dart --dart-define=LOCALES=de-DE,ja     (yalnızca seçilenler)
 // Başlıklar: i18n/store_screenshot_captions.json.
 // Ekranlar o dilde çizilir (assets/i18n).
 // Latin dışı yazılar için Noto yazı tipleri build/fonts/ altında olmalı (README > Yerelleştirme).
-// Çıktı: build/screenshots/<yerel>/<n>.png
+// Çıktı: build/screenshots/<yerel>/<n>.png (iPad: ipad_<n>.png). JPEG'e çevirip fastlane/screenshots'a koymak için:
+//   powershell -File tool/screenshots_export.ps1
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -28,13 +30,20 @@ import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
 import 'package:rythmo/screens_lesson.dart';
 import 'package:rythmo/screens_pro.dart';
 import 'package:rythmo/store.dart';
+import 'package:rythmo/tablet.dart';
 import 'package:rythmo/state.dart';
 import 'package:rythmo/strip.dart';
 import 'package:rythmo/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'lesson_demo_steps.dart';
 
-const _w = 1290.0, _h = 2796.0;
+/// iPad: uygulama 1024×1366 noktalık (13") iPad ekranında, TabletFrame ile çizilir.
+const _ipad = String.fromEnvironment('DEVICE') == 'ipad';
+const _w = _ipad ? 2048.0 : 1290.0, _h = _ipad ? 2732.0 : 2796.0;
+const _dpr = _ipad ? 2.0 : 3.0;
+/// Yazı ve kenar ölçüleri iPhone karesine göre yazıldı; iPad'de genişlik oranında büyür.
+const _k = _w / 1290.0;
+const _prefix = _ipad ? 'ipad_' : '';
 
 /// Mağaza yereli -> uygulama dili.
 String appLangOf(String store) {
@@ -129,7 +138,7 @@ Future<void> _state(String lang) async {
 
 Future<ui.Image> _shoot(WidgetTester tester, GlobalKey key) async {
   final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-  return (await tester.runAsync(() => boundary.toImage(pixelRatio: 3)))!;
+  return (await tester.runAsync(() => boundary.toImage(pixelRatio: _dpr)))!;
 }
 
 /// Pazarlama karesi: üstte başlık, altta yuvarlatılmış köşeli uygulama ekranı.
@@ -148,21 +157,22 @@ Future<void> _compose(ui.Image shot, (String, String) caption, String path, {req
         textAlign: TextAlign.center,
         textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
         maxLines: 3,
-      )..layout(maxWidth: _w - 120);
-  final title = text(caption.$1, 100, 900, Colors.white);
-  final sub = text(caption.$2, 54, 800, const Color(0xEEFFFFFF));
-  title.paint(c, Offset((_w - title.width) / 2, 130));
-  final subTop = 130 + title.height + 24;
+      )..layout(maxWidth: _w - 120 * _k);
+  final title = text(caption.$1, 100 * _k, 900, Colors.white);
+  final sub = text(caption.$2, 54 * _k, 800, const Color(0xEEFFFFFF));
+  title.paint(c, Offset((_w - title.width) / 2, 130 * _k));
+  final subTop = 130 * _k + title.height + 24 * _k;
   sub.paint(c, Offset((_w - sub.width) / 2, subTop));
 
-  // Telefon metnin bittiği yerden başlar; başlık iki satıra taşsa da üst üste binmez.
-  final top = subTop + sub.height + 80;
-  final sh = _h - top - 60, scale = sh / _h;
+  // Cihaz metnin bittiği yerden başlar; başlık iki satıra taşsa da üst üste binmez.
+  final top = subTop + sub.height + 80 * _k;
+  final sh = _h - top - 60 * _k, scale = sh / _h;
   final sw = _w * scale;
   final rect = Rect.fromLTWH((_w - sw) / 2, top, sw, sh);
-  final rr = RRect.fromRectAndRadius(rect, const Radius.circular(72));
-  c.drawRRect(rr.shift(const Offset(0, 24)), Paint()..color = const Color(0x40000000)..maskFilter = const MaskFilter.blur(BlurStyle.normal, 40));
-  c.drawRRect(rr.inflate(14), Paint()..color = const Color(0xFF2A1A2E));
+  // iPad'in köşeleri daha az yuvarlak, çerçevesi daha kalın.
+  final rr = RRect.fromRectAndRadius(rect, Radius.circular(_ipad ? 56 : 72));
+  c.drawRRect(rr.shift(Offset(0, 24 * _k)), Paint()..color = const Color(0x40000000)..maskFilter = MaskFilter.blur(BlurStyle.normal, 40 * _k));
+  c.drawRRect(rr.inflate(_ipad ? 30 : 14), Paint()..color = const Color(0xFF2A1A2E));
   c.save();
   c.clipRRect(rr);
   c.drawImageRect(shot, Rect.fromLTWH(0, 0, shot.width.toDouble(), shot.height.toDouble()), rect, Paint()..filterQuality = FilterQuality.high);
@@ -200,7 +210,7 @@ void main() {
       }
 
       tester.view.physicalSize = const Size(_w, _h);
-      tester.view.devicePixelRatio = 3;
+      tester.view.devicePixelRatio = _dpr;
       addTearDown(tester.view.reset);
 
       final key = GlobalKey();
@@ -226,7 +236,7 @@ void main() {
                 padding: EdgeInsets.only(top: topInset),
                 viewPadding: EdgeInsets.only(top: topInset),
               ),
-              child: child!,
+              child: _ipad ? TabletFrame(child: child!) : child!,
             ),
             home: home,
           ),
@@ -240,7 +250,7 @@ void main() {
 
       Future<void> save(int position, (String, String) caption, ui.Image shot) async {
         try {
-          await tester.runAsync(() => _compose(shot, caption, 'build/screenshots/$store/$position.png', rtl: Lang.i.rtl));
+          await tester.runAsync(() => _compose(shot, caption, 'build/screenshots/$store/$_prefix$position.png', rtl: Lang.i.rtl));
         } finally {
           shot.dispose();
         }
@@ -348,7 +358,7 @@ void main() {
       await save(9, caption('ranks'), await show(const HomeShell(initialTab: 3)));
 
       // Abonelik incelemesi için Pro ekranı (ham, çerçevesiz): yalnızca en-US ve tr. Fiyatlar örnek; mağazada SDK'dan gelir.
-      if (store == 'en-US' || store == 'tr') {
+      if (!_ipad && (store == 'en-US' || store == 'tr')) {
         Progress.i.pro = false;
         PaywallScreen.hideDebug = true;
         const ctx = PresentedOfferingContext('default', null, null);

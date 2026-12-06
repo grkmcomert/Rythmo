@@ -11,6 +11,7 @@ import 'reminders.dart';
 import 'screens_home.dart';
 import 'state.dart';
 import 'store.dart';
+import 'tablet.dart';
 import 'theme.dart';
 
 /// Açılış adımı takılsa ya da hata verse bile runApp'e ulaşılır; yoksa ekran beyaz kalır.
@@ -22,7 +23,10 @@ Future<void> _safe(Future<void> Function() f) async {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await _safe(() => SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]));
+  // Telefon dikey kilitli. iPad her yöne döner (çoklu görev için Apple bunu ister); düzeni TabletFrame kurar.
+  final view = WidgetsBinding.instance.platformDispatcher.views.firstOrNull;
+  final tablet = view != null && TabletFrame.isTablet(view.physicalSize / view.devicePixelRatio);
+  if (!tablet) await _safe(() => SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]));
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
     statusBarIconBrightness: Brightness.dark,
@@ -96,7 +100,7 @@ class _RythmoAppState extends State<RythmoApp> with WidgetsBindingObserver {
               child: MediaQuery(data: media.copyWith(size: Size(width, media.size.height)), child: child!),
             )),
           );
-        } : null,
+        } : (context, child) => TabletFrame(child: child!),
         home: const SplashScreen(),
       ),
     );
