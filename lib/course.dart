@@ -877,7 +877,8 @@ List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
     TeachPage(t('Ritmi tanı', 'Meet the rhythm'), [r.summary]),
     TeachPage(
       t('5 adımda oku', 'Read the rhythm in five steps'),
-      [
+      const [],
+      steps: [
         t('Hız: {0}', 'Rate: {0}', [r.rate]),
         t('Düzen: {0}', 'Regularity: {0}', [r.regular]),
         t('P dalgası: {0}', 'P wave: {0}', [r.pWave]),
@@ -899,12 +900,11 @@ List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
       [
         t('Aynı ritim her zaman aynı görünmez. Soruları çözerken bu şekillerin hepsiyle karşılaşabilirsin.',
             'A rhythm can look different from one strip to the next. You can see these patterns in the questions.'),
-        for (final v in r.variants) '${v.name}: ${v.note}',
       ],
       visual: TeachVisual.variants,
       stripId: r.id,
       seeds: [for (var k = 0; k < r.variants.length; k++) Synth.variantSeed(r.id, k)],
-      captions: [for (final v in r.variants) v.name],
+      variants: r.variants,
     ));
   }
   if (r.trap.isNotEmpty) {
@@ -929,8 +929,10 @@ List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
       TeachPage(
         t('Sahada ne yapılır?', 'What do you do in the field?'),
         [
-          for (var i = 0; i < f.steps.length; i++) '${i + 1}. ${f.steps[i]}',
           for (final x in f.avoid) t('Dikkat: {0}', 'Watch for this: {0}', [x]),
+        ],
+        steps: f.steps,
+        footnotes: [
           t('Dayanak: {0}.', 'Sources: {0}.', [shortLine(managementKeysFor(r.id))]),
           kClinicNote,
         ],
@@ -959,9 +961,11 @@ class TeachPage {
     this.points, {
     this.visual = TeachVisual.none,
     this.rows = const [],
+    this.steps = const [],
+    this.footnotes = const [],
     this.stripId = '',
     this.seeds = const [],
-    this.captions = const [],
+    this.variants = const [],
     this.lead = '',
     this.leadTitle = '',
     this.titleRhythmId,
@@ -970,12 +974,14 @@ class TeachPage {
   final String title;
   final String? titleRhythmId;
   final List<String> points;
+  final List<String> steps;
+  final List<String> footnotes;
   final TeachVisual visual;
 
-  /// [TeachVisual.strip] ve [TeachVisual.variants] için: çizilecek ritim, tohumlar ve her şeridin başlığı.
+  /// [TeachVisual.strip] ve [TeachVisual.variants] için: ritim, tohumlar ve örnek açıklamaları.
   final String stripId;
   final List<int> seeds;
-  final List<String> captions;
+  final List<RhythmVariant> variants;
 
   /// Sayfanın en üstünde vurgulanan kilit bilgi ([leadTitle] başlığıyla).
   final String lead, leadTitle;

@@ -547,7 +547,7 @@ class _LessonScreenState extends State<LessonScreen> {
 
   Widget _body() {
     final q = _q;
-    return ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.xl), children: [
+    return ListView(key: ValueKey(_i), padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.xl), children: [
       if (q.retry && _plan != null)
         Padding(
           padding: const EdgeInsets.only(bottom: Space.sm),
@@ -693,9 +693,19 @@ class _LessonScreenState extends State<LessonScreen> {
                 ),
                 const SizedBox(width: 10),
                 Expanded(child: Text(ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length], style: ts(22, 900, ok ? C.mintDark : C.heartDark))),
-                if (ok && _combo >= 2) ...[ComboFlame(combo: _combo), const SizedBox(width: 6)],
-                if (ok) Text('+${answerXp(_combo)} XP', style: ts(16, 900, C.sunDark)),
               ]),
+              if (ok) ...[
+                const SizedBox(height: Space.sm),
+                Wrap(
+                  spacing: Space.sm,
+                  runSpacing: Space.xs,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    if (_combo >= 2) ComboFlame(combo: _combo),
+                    Text('+${answerXp(_combo)} XP', style: ts(16, 900, C.sunDark)),
+                  ],
+                ),
+              ],
               if (ok && _combo >= 3) ...[
                 const SizedBox(height: 6),
                 Text(

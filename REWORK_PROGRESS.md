@@ -231,6 +231,8 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] Son turda bir kez daha
 
 - [x] 34 Türkçe ritim ve 3 temel dersin akışı, soru sayısı ve bölüm bütünlüğü sınandı.
+- [x] Beş okuma adımı ve saha adımları aynı bölümde sıralı. Her dalga örneğinin açıklaması kendi şeridiyle birlikte.
+- [x] Sinüs Sınavı ve Büyük Final 320 dp, 1,5 yazı ölçeğinde tamamlandı. Yeni sorular üstten açılıyor ve yıldızlar kaydediliyor.
 - [ ] Gerçek kullanıcılarla 5–8 dakika hedefi ve uzun bölümlerin elle kısaltılması.
 
 ## E · Ekranlar
@@ -295,9 +297,9 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 
 - [ ] Varsayılan analiz, tüm Flutter testleri ve sıfır bulgulu denetim
 - [ ] Çalışan uygulamada ders, final, Atlas, dört sekme, dil ve Pro turu
-- [ ] Eski kayıt uyumluluğu
-- [ ] Klinik ve anadil inceleme listeleri dahil rapor
+- [x] Eski kayıt uyumluluğu · 18 dilde ücretsiz ve Pro kayıtlar, eski Atlas rozeti, yeni ritimlerin sınavlara katılma koşulu.
+- [x] Klinik ve anadil inceleme listeleri dahil rapor
 
 ## Engeller
 
-- Flutter 3.50.1 varsayılan analizi bilgi düzeyinde kullanım ömrü mesajları veriyor. Uyarı ve hata yok. Son aşamanın sıfır ileti şartı ayrıca açık.
+- Flutter 3.50.1 varsayılan analizi 38 kullanım ömrü bildirimi veriyor. 37 bildirim Material ve yerelleştirme geçişiyle, biri reklam SDK’sının mevcut API çağrısıyla ilgili. Uyarı ve hata yok. Sıfır ileti hedefi açık.

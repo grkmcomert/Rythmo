@@ -59,7 +59,8 @@ void main() {
           expect(groups[1].length, greaterThanOrEqualTo(4), reason: l.id);
           // Saha sayfası dayanak satırını taşır.
           final field = groups.last.firstWhere((p) => p.title == 'Sahada ne yapılır?');
-          expect(field.points.any((x) => x.startsWith('Dayanak: ')), isTrue, reason: l.id);
+          expect(field.steps, equals(r.field!.steps), reason: l.id);
+          expect(field.footnotes.any((x) => x.startsWith('Dayanak: ')), isTrue, reason: l.id);
         }
       });
     }

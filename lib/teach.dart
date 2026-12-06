@@ -240,14 +240,44 @@ class _TeachViewState extends State<TeachView> {
       case TeachVisual.strip:
         return EcgStrip(key: ValueKey('ts${page.stripId}'), rhythmId: page.stripId, seed: page.seeds.isEmpty ? 2 : page.seeds.first, height: 150);
       case TeachVisual.variants:
-        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          for (var k = 0; k < page.seeds.length; k++) ...[
-            Text(k < page.captions.length ? page.captions[k] : '', style: ts(14, 800, C.skyDark)),
-            const SizedBox(height: 6),
-            EcgStrip(key: ValueKey('tv${page.stripId}$k'), rhythmId: page.stripId, seed: page.seeds[k], height: 110, label: false),
-            const SizedBox(height: 14),
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (var index = 0; index < page.variants.length; index++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: Space.md),
+                child: Panel(
+                  raised: false,
+                  radius: Corners.card,
+                  padding: const EdgeInsets.all(Space.md),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      RhythmNameText(
+                        page.variants[index].name,
+                        findMentions: true,
+                        style: Txt.h3,
+                      ),
+                      const SizedBox(height: Space.sm),
+                      EcgStrip(
+                        key: ValueKey('tv${page.stripId}$index'),
+                        rhythmId: page.stripId,
+                        seed: page.seeds[index],
+                        height: 110,
+                        label: false,
+                      ),
+                      const SizedBox(height: Space.sm),
+                      RhythmNameText(
+                        page.variants[index].note,
+                        findMentions: true,
+                        style: Txt.body,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
           ],
-        ]);
+        );
       case TeachVisual.none:
         return const SizedBox.shrink();
     }
@@ -255,57 +285,114 @@ class _TeachViewState extends State<TeachView> {
 
   @override
   Widget build(BuildContext context) {
-    final hasVisual = page.visual != TeachVisual.none;
+    final hasVariants = page.visual == TeachVisual.variants;
+    final hasVisual = page.visual != TeachVisual.none && !hasVariants;
     return Scrollbar(
       controller: _scroll,
       thumbVisibility: true,
-      child: ListView(controller: _scroll, padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.xl), children: [
-      RhythmNameText(page.title, rhythmId: page.titleRhythmId, style: Txt.h2),
-      const SizedBox(height: Space.md),
-      if (hasVisual) ...[_visual(), const SizedBox(height: Space.lg)],
-      if (page.lead.isNotEmpty && !page.recall) ...[
-        _lead(),
-        const SizedBox(height: Space.lg),
-      ],
-      for (final p in page.points)
-        Padding(
-          padding: const EdgeInsets.only(bottom: Space.md),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      child: ListView(
+        controller: _scroll,
+        padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.xl),
+        children: [
+          RhythmNameText(page.title, rhythmId: page.titleRhythmId, style: Txt.h2),
+          const SizedBox(height: Space.md),
+          if (hasVisual) ...[_visual(), const SizedBox(height: Space.lg)],
+          if (page.lead.isNotEmpty && !page.recall) ...[_lead(), const SizedBox(height: Space.lg)],
+          for (var index = 0; index < page.steps.length; index++)
             Padding(
-              padding: const EdgeInsetsDirectional.only(top: Space.sm, end: Space.md),
-              child: Container(width: 6, height: 6, decoration: BoxDecoration(color: widget.color, shape: BoxShape.circle)),
-            ),
-            Expanded(child: RhythmNameText(p, findMentions: true, style: Txt.body)),
-          ]),
-        ),
-      if (page.recall)
-        ExpansionTile(
-          tilePadding: EdgeInsets.zero,
-          title: Text(t('İpucunu hatırla', 'Recall the clue'), style: Txt.h3),
-          subtitle: Text(t('Ayırt edici bulguyu söyle, sonra ipucunu aç.',
-              'Name the distinguishing finding, then reveal the clue.'), style: Txt.small.copyWith(color: C.englishName)),
-          children: [_lead()],
-        ),
-      if (page.rows.isNotEmpty) ...[
-        const SizedBox(height: 4),
-        Panel(
-          raised: false,
-          radius: Corners.card,
-          padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.xs),
-          child: Column(children: [
-            for (var i = 0; i < page.rows.length; i++)
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 11),
-                decoration: BoxDecoration(border: i == page.rows.length - 1 ? null : const Border(bottom: BorderSide(color: C.line, width: 1.5))),
-                child: Row(children: [
-                  Expanded(child: Text(page.rows[i].split('|').first, style: ts(15.5, 700, C.ink))),
-                  Flexible(child: Text(page.rows[i].split('|').last, style: ts(16.5, 900, C.ink), textAlign: TextAlign.end)),
-                ]),
+              padding: const EdgeInsets.only(bottom: Space.md),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.xs),
+                    decoration: BoxDecoration(
+                      color: widget.color.withValues(alpha: .1),
+                      borderRadius: BorderRadius.circular(Corners.card),
+                    ),
+                    child: Text('${index + 1}', style: Txt.small.copyWith(color: C.ink)),
+                  ),
+                  const SizedBox(width: Space.sm),
+                  Expanded(
+                    child: RhythmNameText(page.steps[index], findMentions: true, style: Txt.body),
+                  ),
+                ],
               ),
-          ]),
-        ),
-      ],
-      ]),
+            ),
+          for (final p in page.points)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Space.md),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(top: Space.sm, end: Space.md),
+                    child: Container(
+                      width: 6,
+                      height: 6,
+                      decoration: BoxDecoration(color: widget.color, shape: BoxShape.circle),
+                    ),
+                  ),
+                  Expanded(child: RhythmNameText(p, findMentions: true, style: Txt.body)),
+                ],
+              ),
+            ),
+          if (hasVariants) _visual(),
+          if (page.recall)
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(t('İpucunu hatırla', 'Recall the clue'), style: Txt.h3),
+              subtitle: Text(
+                t(
+                  'Ayırt edici bulguyu söyle, sonra ipucunu aç.',
+                  'Name the distinguishing finding, then reveal the clue.',
+                ),
+                style: Txt.small.copyWith(color: C.englishName),
+              ),
+              children: [_lead()],
+            ),
+          if (page.rows.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Panel(
+              raised: false,
+              radius: Corners.card,
+              padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.xs),
+              child: Column(
+                children: [
+                  for (var i = 0; i < page.rows.length; i++)
+                    Container(
+                      padding: const EdgeInsets.symmetric(vertical: 11),
+                      decoration: BoxDecoration(
+                        border: i == page.rows.length - 1
+                            ? null
+                            : const Border(bottom: BorderSide(color: C.line, width: 1.5)),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(page.rows[i].split('|').first, style: ts(15.5, 700, C.ink)),
+                          ),
+                          Flexible(
+                            child: Text(
+                              page.rows[i].split('|').last,
+                              style: ts(16.5, 900, C.ink),
+                              textAlign: TextAlign.end,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
+          for (final text in page.footnotes)
+            Padding(
+              padding: const EdgeInsets.only(bottom: Space.sm),
+              child: Text(text, style: Txt.small.copyWith(color: C.englishName)),
+            ),
+        ],
+      ),
     );
   }
 

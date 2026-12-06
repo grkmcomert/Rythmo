@@ -9,6 +9,7 @@ import 'package:rythmo/screens_lesson.dart';
 import 'package:rythmo/state.dart';
 import 'package:rythmo/strip.dart';
 import 'package:rythmo/teach.dart';
+import 'package:rythmo/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../tool/lesson_demo_steps.dart';
 
@@ -34,6 +35,10 @@ void main() {
       expect(plan.pages.first.titleRhythmId, rhythm.id);
       expect(plan.pages.first.lead, isNotEmpty);
       expect(plan.questions.first.kind, QKind.trace);
+      final checklist = plan.pages.singleWhere(
+        (page) => page.title == '5 adımda oku',
+      );
+      expect(checklist.steps, hasLength(5));
       expect(plan.pages.singleWhere((page) => page.recall).lead, isNotEmpty);
       expect(
         plan.pages.any((page) => page.title == 'Hastada ne görürsün?'),
@@ -156,6 +161,66 @@ void main() {
     expect(find.byIcon(Icons.check_rounded), findsOneWidget);
     expect(find.byIcon(Icons.close_rounded), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Each waveform example keeps its description beside its strip', (
+    tester,
+  ) async {
+    _smallViewport(tester);
+    final rhythm = rhythmById('vf')!;
+    final page = rhythmTeachGroups(rhythm, withField: true)
+        .expand((group) => group)
+        .singleWhere((page) => page.visual == TeachVisual.variants);
+    await _mountTeachingPage(tester, page);
+
+    expect(page.variants, hasLength(3));
+    for (final (index, variant) in page.variants.indexed) {
+      final note = find.text(variant.note);
+      await tester.scrollUntilVisible(
+        note,
+        100,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final card = find.ancestor(of: note, matching: find.byType(Panel));
+      final strip = find.descendant(of: card, matching: find.byType(EcgStrip));
+      expect(
+        find.descendant(of: card, matching: find.text(variant.name)),
+        findsOneWidget,
+      );
+      expect(tester.widget<EcgStrip>(strip).seed, page.seeds[index]);
+      expect(
+        tester.getTopLeft(note).dy,
+        greaterThan(tester.getBottomLeft(strip).dy),
+      );
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('Every field step and note remains under the field heading', (
+    tester,
+  ) async {
+    _smallViewport(tester);
+    final rhythm = rhythmById('sinPause')!;
+    final page = rhythmTeachGroups(
+      rhythm,
+      withField: true,
+    ).expand((group) => group).singleWhere((page) => page.footnotes.isNotEmpty);
+    await _mountTeachingPage(tester, page);
+
+    expect(page.steps, equals(rhythm.field!.steps));
+    for (final text in [...page.steps, ...page.points, ...page.footnotes]) {
+      final item = find.text(text);
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(item, 100, scrollable: scrollable);
+      await tester.pump();
+      expect(
+        tester.getRect(scrollable).contains(tester.getCenter(item)),
+        isTrue,
+        reason: text,
+      );
+      expect(tester.widget<TeachView>(find.byType(TeachView)).page, same(page));
+      expect(tester.takeException(), isNull);
+    }
   });
 
   testWidgets('Measurement markers align with the reference ECG grid', (
@@ -291,6 +356,45 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
     },
   );
+
+  for (final id in ['v_sinus', 'final']) {
+    testWidgets('$id awards and saves stars after the last answer', (
+      tester,
+    ) async {
+      _smallViewport(tester);
+      final previousLessons = [
+        for (final entry in kAllLessons.takeWhile((entry) => entry.id != id))
+          if (id != 'final' || !entry.addedLater) '${entry.id}:3',
+      ];
+      await _startLesson(
+        tester,
+        id,
+        textScale: 1.5,
+        savedLessons: previousLessons,
+      );
+      final lesson = kAllLessons.singleWhere((entry) => entry.id == id);
+      expect(isUnlocked(lesson), isTrue);
+      for (var answer = 0; answer < lesson.count; answer++) {
+        final questionScroll = tester.state<ScrollableState>(
+          find.byType(Scrollable).first,
+        );
+        expect(
+          questionScroll.position.pixels,
+          0,
+          reason: 'Question ${answer + 1}',
+        );
+        await _answerChoice(tester);
+        expect(tester.takeException(), isNull, reason: 'Answer ${answer + 1}');
+      }
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byType(ResultScreen), findsOneWidget);
+      expect(Progress.i.stars[id], 3);
+      final preferences = await SharedPreferences.getInstance();
+      expect(preferences.getStringList('done'), contains('$id:3'));
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump(const Duration(seconds: 3));
+    });
+  }
 }
 
 void _checkPacing(LessonPlan plan) {
@@ -308,12 +412,29 @@ void _smallViewport(WidgetTester tester) {
   addTearDown(tester.view.reset);
 }
 
+Future<void> _mountTeachingPage(WidgetTester tester, TeachPage page) {
+  return tester.pumpWidget(
+    MaterialApp(
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(1.5)),
+        child: child!,
+      ),
+      home: Scaffold(
+        body: TeachView(page: page, color: Colors.green),
+      ),
+    ),
+  );
+}
+
 Future<dynamic> _startLesson(
   WidgetTester tester,
   String id, {
   double textScale = 1,
+  List<String> savedLessons = const [],
 }) async {
-  SharedPreferences.setMockInitialValues({});
+  SharedPreferences.setMockInitialValues({'done': savedLessons});
   await tester.runAsync(Progress.i.load);
   Progress.i
     ..pro = true
@@ -362,10 +483,7 @@ Future<void> _answerChoice(WidgetTester tester) async {
   await _settleTransition(tester);
 }
 
-Future<void> _skipUntil(
-  WidgetTester tester,
-  Finder target,
-) async {
+Future<void> _skipUntil(WidgetTester tester, Finder target) async {
   for (var step = 0; step < 40 && target.evaluate().isEmpty; step++) {
     await _advanceTeaching(tester);
     if (target.evaluate().isEmpty) await _answerChoice(tester);

@@ -52,7 +52,14 @@ void main() {
       final plan = rhythmPlan(lesson)!;
       final texts = [
         lesson.name,
-        for (final p in plan.pages) ...[p.title, p.lead, ...p.points, ...p.captions],
+        for (final p in plan.pages) ...[
+          p.title,
+          p.lead,
+          ...p.steps,
+          ...p.points,
+          ...p.footnotes,
+          for (final variant in p.variants) ...[variant.name, variant.note],
+        ],
         for (final q in plan.questions) ...[q.prompt, ...q.options, q.explain],
       ];
       for (final text in texts) {
