@@ -231,7 +231,7 @@ Dal `rework/all-languages`. Başlangıç `main@9db8518`. Yönerge: `CODEX_REWORK
 - [x] Son turda bir kez daha
 
 - [x] 34 Türkçe ritim ve 3 temel dersin akışı, soru sayısı ve bölüm bütünlüğü sınandı.
-- [x] Beş okuma adımı ve saha adımları aynı bölümde sıralı. Her dalga örneğinin açıklaması kendi şeridiyle birlikte.
+- [x] Beş okuma adımı ve saha adımları aynı bölümde sıralı. Her dalga örneğinin açıklaması kendi şeridiyle birlikte. Kaydırırken bölüm başlığı görünür.
 - [x] Sinüs Sınavı ve Büyük Final 320 dp, 1,5 yazı ölçeğinde tamamlandı. Yeni sorular üstten açılıyor ve yıldızlar kaydediliyor.
 - [ ] Gerçek kullanıcılarla 5–8 dakika hedefi ve uzun bölümlerin elle kısaltılması.
 

@@ -109,6 +109,8 @@ void main() {
     await _startLesson(tester, 'c_kagit', textScale: 1.5);
     final section = find.byType(TeachView);
     final first = tester.widget<TeachView>(section).page;
+    final title = find.text(first.title);
+    final titleTop = tester.getTopLeft(title).dy;
     expect(first.points, hasLength(3));
     expect(find.byType(Scrollbar), findsOneWidget);
     for (final point in first.points) {
@@ -122,6 +124,11 @@ void main() {
       final viewport = tester.getRect(find.byType(Scrollable).first);
       expect(viewport.contains(tester.getCenter(text)), isTrue, reason: point);
       expect(tester.widget<TeachView>(section).page.title, first.title);
+      expect(tester.getTopLeft(title).dy, titleTop);
+      expect(
+        tester.getCenter(text).dy,
+        greaterThan(tester.getBottomLeft(title).dy),
+      );
       expect(tester.takeException(), isNull);
     }
     await tester.tap(_teachingButton);

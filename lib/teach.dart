@@ -287,110 +287,126 @@ class _TeachViewState extends State<TeachView> {
   Widget build(BuildContext context) {
     final hasVariants = page.visual == TeachVisual.variants;
     final hasVisual = page.visual != TeachVisual.none && !hasVariants;
+    final content = <Widget>[
+      if (hasVisual) ...[_visual(), const SizedBox(height: Space.lg)],
+      if (page.lead.isNotEmpty && !page.recall) ...[_lead(), const SizedBox(height: Space.lg)],
+      for (var index = 0; index < page.steps.length; index++)
+        Padding(
+          padding: const EdgeInsets.only(bottom: Space.md),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.xs),
+                decoration: BoxDecoration(
+                  color: widget.color.withValues(alpha: .1),
+                  borderRadius: BorderRadius.circular(Corners.card),
+                ),
+                child: Text('${index + 1}', style: Txt.small.copyWith(color: C.ink)),
+              ),
+              const SizedBox(width: Space.sm),
+              Expanded(
+                child: RhythmNameText(page.steps[index], findMentions: true, style: Txt.body),
+              ),
+            ],
+          ),
+        ),
+      for (final p in page.points)
+        Padding(
+          padding: const EdgeInsets.only(bottom: Space.md),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Padding(
+                padding: const EdgeInsetsDirectional.only(top: Space.sm, end: Space.md),
+                child: Container(
+                  width: 6,
+                  height: 6,
+                  decoration: BoxDecoration(color: widget.color, shape: BoxShape.circle),
+                ),
+              ),
+              Expanded(child: RhythmNameText(p, findMentions: true, style: Txt.body)),
+            ],
+          ),
+        ),
+      if (hasVariants) _visual(),
+      if (page.recall)
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: Text(t('İpucunu hatırla', 'Recall the clue'), style: Txt.h3),
+          subtitle: Text(
+            t(
+              'Ayırt edici bulguyu söyle, sonra ipucunu aç.',
+              'Name the distinguishing finding, then reveal the clue.',
+            ),
+            style: Txt.small.copyWith(color: C.englishName),
+          ),
+          children: [_lead()],
+        ),
+      if (page.rows.isNotEmpty) ...[
+        const SizedBox(height: 4),
+        Panel(
+          raised: false,
+          radius: Corners.card,
+          padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.xs),
+          child: Column(
+            children: [
+              for (var i = 0; i < page.rows.length; i++)
+                Container(
+                  padding: const EdgeInsets.symmetric(vertical: 11),
+                  decoration: BoxDecoration(
+                    border: i == page.rows.length - 1
+                        ? null
+                        : const Border(bottom: BorderSide(color: C.line, width: 1.5)),
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(page.rows[i].split('|').first, style: ts(15.5, 700, C.ink)),
+                      ),
+                      Flexible(
+                        child: Text(
+                          page.rows[i].split('|').last,
+                          style: ts(16.5, 900, C.ink),
+                          textAlign: TextAlign.end,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
+      for (final text in page.footnotes)
+        Padding(
+          padding: const EdgeInsets.only(bottom: Space.sm),
+          child: Text(text, style: Txt.small.copyWith(color: C.englishName)),
+        ),
+    ];
     return Scrollbar(
       controller: _scroll,
       thumbVisibility: true,
-      child: ListView(
+      child: CustomScrollView(
         controller: _scroll,
-        padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.xl),
-        children: [
-          RhythmNameText(page.title, rhythmId: page.titleRhythmId, style: Txt.h2),
-          const SizedBox(height: Space.md),
-          if (hasVisual) ...[_visual(), const SizedBox(height: Space.lg)],
-          if (page.lead.isNotEmpty && !page.recall) ...[_lead(), const SizedBox(height: Space.lg)],
-          for (var index = 0; index < page.steps.length; index++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: Space.md),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.xs),
-                    decoration: BoxDecoration(
-                      color: widget.color.withValues(alpha: .1),
-                      borderRadius: BorderRadius.circular(Corners.card),
-                    ),
-                    child: Text('${index + 1}', style: Txt.small.copyWith(color: C.ink)),
-                  ),
-                  const SizedBox(width: Space.sm),
-                  Expanded(
-                    child: RhythmNameText(page.steps[index], findMentions: true, style: Txt.body),
-                  ),
-                ],
-              ),
-            ),
-          for (final p in page.points)
-            Padding(
-              padding: const EdgeInsets.only(bottom: Space.md),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(top: Space.sm, end: Space.md),
-                    child: Container(
-                      width: 6,
-                      height: 6,
-                      decoration: BoxDecoration(color: widget.color, shape: BoxShape.circle),
-                    ),
-                  ),
-                  Expanded(child: RhythmNameText(p, findMentions: true, style: Txt.body)),
-                ],
-              ),
-            ),
-          if (hasVariants) _visual(),
-          if (page.recall)
-            ExpansionTile(
-              tilePadding: EdgeInsets.zero,
-              title: Text(t('İpucunu hatırla', 'Recall the clue'), style: Txt.h3),
-              subtitle: Text(
-                t(
-                  'Ayırt edici bulguyu söyle, sonra ipucunu aç.',
-                  'Name the distinguishing finding, then reveal the clue.',
+        semanticChildCount: content.length,
+        slivers: [
+          PinnedHeaderSliver(
+            child: ColoredBox(
+              color: Colors.white,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.md),
+                child: Semantics(
+                  header: true,
+                  child: RhythmNameText(page.title, rhythmId: page.titleRhythmId, style: Txt.h2),
                 ),
-                style: Txt.small.copyWith(color: C.englishName),
-              ),
-              children: [_lead()],
-            ),
-          if (page.rows.isNotEmpty) ...[
-            const SizedBox(height: 4),
-            Panel(
-              raised: false,
-              radius: Corners.card,
-              padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.xs),
-              child: Column(
-                children: [
-                  for (var i = 0; i < page.rows.length; i++)
-                    Container(
-                      padding: const EdgeInsets.symmetric(vertical: 11),
-                      decoration: BoxDecoration(
-                        border: i == page.rows.length - 1
-                            ? null
-                            : const Border(bottom: BorderSide(color: C.line, width: 1.5)),
-                      ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(page.rows[i].split('|').first, style: ts(15.5, 700, C.ink)),
-                          ),
-                          Flexible(
-                            child: Text(
-                              page.rows[i].split('|').last,
-                              style: ts(16.5, 900, C.ink),
-                              textAlign: TextAlign.end,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
               ),
             ),
-          ],
-          for (final text in page.footnotes)
-            Padding(
-              padding: const EdgeInsets.only(bottom: Space.sm),
-              child: Text(text, style: Txt.small.copyWith(color: C.englishName)),
-            ),
+          ),
+          SliverPadding(
+            padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.xl),
+            sliver: SliverList.list(children: content),
+          ),
         ],
       ),
     );
