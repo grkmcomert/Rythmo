@@ -1,5 +1,6 @@
 // Çevirileri uygulamaya ve mağazaya uygular (tekrar çalıştırılabilir, sonuç hep aynı):
 //   dart tool/i18n_apply.dart
+//   dart tool/i18n_apply.dart --app-only
 // 1) i18n/work/<kod>/{ui,course,rhythms}.json  -> assets/i18n/<kod>.json
 // 2) i18n/work/<kod>/store/<yerel>.json        -> i18n/store/<yerel>.json ve fastlane/metadata/<yerel>/*.txt
 // 3) iOS: <kod>.lproj/InfoPlist.strings, Xcode proje kaydı, knownRegions, CFBundleLocalizations
@@ -7,7 +8,9 @@
 import 'dart:convert';
 import 'dart:io';
 
+import '../lib/expanded_locale_codes.dart';
 import '../lib/l10n_key.dart';
+import '../lib/l10n_ready.dart';
 
 /// lib/l10n.dart > kAllLangs ile aynı sıra ve kodlar.
 const allLangs = [
@@ -31,12 +34,89 @@ String xid(String name) {
 
 String esc(String s) => s.replaceAll('\\', '\\\\').replaceAll('"', '\\"').replaceAll('\n', '\\n');
 
+const appParts = ['ui', 'course', 'rhythms'];
+
+Map<String, Object?> readAppTranslations(
+  String root,
+  String code,
+  Map<String, Set<String>> expandedKeys,
+) {
+  final out = <String, Object?>{};
+  for (final part in appParts) {
+    final file = File('$root/i18n/work/$code/$part.json');
+    final translations =
+        (jsonDecode(file.readAsStringSync()) as Map).cast<String, Object?>();
+    if (kExpandedLocaleCodes.contains(code)) {
+      final expected = expandedKeys[part]!;
+      final actual = translations.keys.toSet();
+      final missing = expected.difference(actual);
+      final extra = actual.difference(expected);
+      if (missing.isNotEmpty || extra.isNotEmpty) {
+        throw FormatException(
+          '$code/$part.json: ${missing.length} eksik, ${extra.length} beklenmeyen çeviri anahtarı.',
+          file.path,
+        );
+      }
+    }
+    out.addAll(translations);
+  }
+  return Map.fromEntries(
+    out.entries.toList()..sort((a, b) => a.key.compareTo(b.key)),
+  );
+}
+
+void writeAppAsset(File file, Map<String, Object?> translations) {
+  if (file.existsSync()) {
+    try {
+      final current = jsonDecode(file.readAsStringSync());
+      if (current is Map &&
+          current.length == translations.length &&
+          translations.entries.every(
+            (entry) =>
+                current.containsKey(entry.key) &&
+                jsonEncode(current[entry.key]) == jsonEncode(entry.value),
+          )) {
+        return;
+      }
+    } on FormatException {
+      // Replace a malformed generated asset using the validated source files.
+    }
+  }
+  file.writeAsStringSync(jsonEncode(translations));
+}
+
 void main(List<String> args) {
   final root = File.fromUri(Platform.script).parent.parent.path;
-  // Yalnızca "REVIEWED" işaretli (bağımsız incelemeden geçmiş) diller yayınlanır. --draft: taslakları da uygular (yalnızca yerel deneme için).
+  final appOnly = args.contains('--app-only');
+  // Mevcut diller korunur. Yeni diller REVIEWED işaretiyle veya yerel denemede --draft ile eklenir.
   final draft = args.contains("--draft");
-  bool complete(String c) => ["ui", "course", "rhythms"].every((p) => File("$root/i18n/work/$c/$p.json").existsSync());
-  final langs = <String>["en", "tr", for (final c in allLangs.skip(2)) if (complete(c) && (draft || File("$root/i18n/work/$c/REVIEWED").existsSync())) c];
+  bool complete(String c) => appParts.every((p) => File("$root/i18n/work/$c/$p.json").existsSync());
+  final langs = appOnly
+      ? kReadyLangCodes
+      : [
+          'en',
+          'tr',
+          for (final code in allLangs.skip(2))
+            if (kReadyLangCodes.contains(code) ||
+                (complete(code) && (draft || File('$root/i18n/work/$code/REVIEWED').existsSync())))
+              code,
+        ];
+  final catalog =
+      (jsonDecode(File('$root/i18n/rework_catalog.json').readAsStringSync()) as List)
+          .cast<Map<String, dynamic>>();
+  final expandedKeys = {
+    for (final part in appParts)
+      part: {for (final e in catalog.where((entry) => entry['part'] == part)) e['k'] as String},
+  };
+  final translations = {
+    for (final code in langs.skip(2)) code: readAppTranslations(root, code, expandedKeys),
+  };
+  for (final entry in translations.entries) {
+    writeAppAsset(File('$root/assets/i18n/${entry.key}.json'), entry.value);
+  }
+  stdout.writeln('uygulama dilleri birleştirildi: ${translations.keys.join(', ')}');
+  if (appOnly) return;
+
   final held = [for (final c in allLangs.skip(2)) if (!langs.contains(c)) c];
 
   // Yayınlanmayan dillerin kalıntılarını temizle: uygulamada, iOS'ta, mağaza dosyalarında görünmesinler.
@@ -65,33 +145,14 @@ void main(List<String> args) {
   stdout.writeln('yayınlanan diller (${langs.length}): ${langs.join(', ')}');
   stdout.writeln('bekletilen diller (${held.length}): ${held.join(', ')}');
   final enc = const JsonEncoder.withIndent('  ');
-  final catalog = (jsonDecode(File('$root/i18n/catalog.json').readAsStringSync()) as List).cast<Map<String, dynamic>>();
   final attTr = catalog.firstWhere((e) => e['en'] == attEn)['tr'] as String;
 
-  // 1) Uygulama metinleri.
+  // Takip izni metni uygulama çevirilerinden alınır.
   final att = <String, String>{'en': attEn, 'tr': attTr};
-  final merged = <String>[];
-  for (final code in langs.skip(2)) {
-    final dir = Directory('$root/i18n/work/$code');
-    if (!dir.existsSync()) continue;
-    final out = <String, Object?>{};
-    for (final part in ['ui', 'course', 'rhythms']) {
-      final f = File('${dir.path}/$part.json');
-      if (f.existsSync()) out.addAll(jsonDecode(f.readAsStringSync()) as Map<String, dynamic>);
-    }
-    if (out.isEmpty) continue;
-    final sorted = Map.fromEntries(out.entries.toList()..sort((x, y) => x.key.compareTo(y.key)));
-    File('$root/assets/i18n/$code.json').writeAsStringSync(jsonEncode(sorted));
-    merged.add(code);
+  for (final entry in translations.entries) {
+    final value = entry.value[keyOf(attEn)];
+    if (value is String && value.isNotEmpty) att[entry.key] = value;
   }
-  for (final code in langs.skip(2)) {
-    final f = File('$root/assets/i18n/$code.json');
-    if (!f.existsSync()) continue;
-    final m = jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
-    final v = m[keyOf(attEn)];
-    if (v is String && v.isNotEmpty) att[code] = v;
-  }
-  stdout.writeln('uygulama dilleri birleştirildi: ${merged.join(', ')}');
 
   // 2) Mağaza metinleri.
   for (final code in langs.skip(2)) {

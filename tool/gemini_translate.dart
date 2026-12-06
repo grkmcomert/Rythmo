@@ -11,6 +11,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import '../lib/expanded_locale_codes.dart';
+
 // ───────────── Diller ─────────────
 
 class L {
@@ -319,7 +321,13 @@ Map<String, dynamic> parseJson(String s) {
   return j.cast<String, dynamic>();
 }
 
-List<Map<String, dynamic>> readSource(String part) => (jsonDecode(File('$root/i18n/source_min/$part.json').readAsStringSync()) as List).cast<Map<String, dynamic>>();
+List<Map<String, dynamic>> readSource(String part, {String? code}) {
+  final expanded = kExpandedLocaleCodes.contains(code);
+  final path = expanded ? 'rework_catalog.json' : 'source_min/$part.json';
+  final entries = (jsonDecode(File('$root/i18n/$path').readAsStringSync()) as List)
+      .cast<Map<String, dynamic>>();
+  return expanded ? entries.where((entry) => entry['part'] == part).toList() : entries;
+}
 
 List<List<Map<String, dynamic>>> chunk(List<Map<String, dynamic>> all, int maxChars) {
   final out = <List<Map<String, dynamic>>>[];
@@ -366,7 +374,7 @@ Future<Map<String, dynamic>> makeGlossary(L l) async {
 
 Future<void> translatePart(L l, String part, Map<String, dynamic> glossary, {required bool force}) async {
   final file = File('$root/i18n/work/${l.code}/$part.json');
-  final src = readSource(part);
+  final src = readSource(part, code: l.code);
   Map<String, dynamic> have = {};
   if (file.existsSync()) have = (jsonDecode(file.readAsStringSync()) as Map).cast<String, dynamic>();
   final bad = <String, dynamic>{};
@@ -509,7 +517,7 @@ Future<int> reviewPart(L l, String part) async {
   final done = File('$root/i18n/work/${l.code}/.reviewed_$part');
   if (done.existsSync()) return 0;
   final tr = (jsonDecode(file.readAsStringSync()) as Map).cast<String, dynamic>();
-  final src = readSource(part);
+  final src = readSource(part, code: l.code);
   var fixes = 0;
   final chunks = chunk(src, part == 'ui' ? 16000 : 11000);
   var ci = 0;

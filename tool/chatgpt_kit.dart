@@ -21,10 +21,10 @@ L lang(String code) => langs.firstWhere((l) => l.code == code, orElse: () => thr
 
 List<Map<String, dynamic>> manifest() => (jsonDecode(manifestFile.readAsStringSync()) as List).cast<Map<String, dynamic>>();
 
-Map<String, Map<String, dynamic>> allSource() {
+Map<String, Map<String, dynamic>> allSource({String? code}) {
   final m = <String, Map<String, dynamic>>{};
   for (final p in parts) {
-    for (final e in readSource(p)) {
+    for (final e in readSource(p, code: code)) {
       m[e['k'] as String] = {...e, 'part': p};
     }
   }
@@ -187,7 +187,12 @@ int accept(String code, String mode, int n, String replyPath, String msgPath) {
 int merge(String code, String mode) {
   final l = lang(code);
   final m = manifest();
-  final src = allSource();
+  final chunkKeys = {for (final chunk in m) ...(chunk['keys'] as List).cast<String>()};
+  final src = allSource(code: code);
+  if (chunkKeys.length != src.length || !chunkKeys.containsAll(src.keys)) {
+    stderr.writeln('Parça listesi $code için güncel çeviri kataloğuyla eşleşmiyor. i18n/TRANSLATING.md dosyasına bak.');
+    return 1;
+  }
   final missing = <int>[];
   for (var n = 1; n <= total(code, mode); n++) {
     if (!gelenFile(code, chunkName(code, mode, n)).existsSync()) missing.add(n);
@@ -207,7 +212,7 @@ int merge(String code, String mode) {
       }
     }
     for (final p in parts) {
-      final ordered = {for (final e in readSource(p)) e['k'] as String: byPart[p]![e['k']]};
+      final ordered = {for (final e in readSource(p, code: code)) e['k'] as String: byPart[p]![e['k']]};
       File('${dir.path}/$p.json').writeAsStringSync(_enc.convert(ordered));
       final stale = File('${dir.path}/.reviewed_$p');
       if (stale.existsSync()) stale.deleteSync();
@@ -239,7 +244,7 @@ int merge(String code, String mode) {
     }
   }
   for (final p in parts) {
-    final ordered = {for (final e in readSource(p)) e['k'] as String: tr[p]![e['k']]};
+    final ordered = {for (final e in readSource(p, code: code)) e['k'] as String: tr[p]![e['k']]};
     File('${dir.path}/$p.json').writeAsStringSync(_enc.convert(ordered));
     File('${dir.path}/.reviewed_$p').writeAsStringSync('chatgpt\n');
   }
