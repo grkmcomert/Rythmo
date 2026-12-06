@@ -1,0 +1,38 @@
+# Rhythmo mağaza sayfası, fastlane ile (Codemagic'teki tool/asc/asc_store.py ile aynı dosyaları kullanır).
+#   fastlane ios listing          metinler + iPhone ve iPad ekran görüntüleri
+#   fastlane ios listing shots:false   yalnızca metinler
+# fastlane/screenshots/<yerel>/:  1.jpg–9.jpg     iPhone 6,9" (1290×2796)
+#                                 ipad_1.jpg–9.jpg iPad 13"   (2048×2732)
+# deliver cihaz türünü görselin boyutundan anlar; iPad ve iPhone setleri ayrı ayrı yüklenir.
+# Apple Silicon Mac'ler iPad setini gösterir, Mac için ayrı görsel gerekmez.
+# Anahtar: APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_PRIVATE_KEY.
+# İncelemeye GÖNDERMEZ.
+
+default_platform(:ios)
+
+platform :ios do
+  desc "App Store mağaza sayfası: metinler + iPhone ve iPad ekran görüntüleri"
+  lane :listing do |options|
+    shots = options.fetch(:shots, true)
+    api_key = app_store_connect_api_key(
+      key_id: ENV.fetch("APP_STORE_CONNECT_KEY_IDENTIFIER"),
+      issuer_id: ENV.fetch("APP_STORE_CONNECT_ISSUER_ID"),
+      key_content: ENV.fetch("APP_STORE_CONNECT_PRIVATE_KEY").gsub("\n", "\n"),
+    )
+    version = File.read(File.expand_path("../pubspec.yaml", __dir__))[/^version:\s*([0-9.]+)/, 1]
+    deliver(
+      api_key: api_key,
+      app_version: version,
+      platform: "ios",
+      skip_binary_upload: true,
+      skip_metadata: false,
+      skip_screenshots: !shots,
+      overwrite_screenshots: true,
+      submit_for_review: false,
+      automatic_release: false,
+      run_precheck_before_submit: false,
+      ignore_language_directory_validation: true,
+      force: true,
+    )
+  end
+end
