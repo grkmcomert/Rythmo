@@ -35,6 +35,7 @@ flutter:
   assets:
     - assets/audio/
     - assets/i18n/
+    - shorebird.yaml
   fonts:
     - family: Nunito
       fonts:
