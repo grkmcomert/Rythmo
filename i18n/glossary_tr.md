@@ -7,6 +7,11 @@
 - Birkaç, herhangi bir, art arda, yan yana, hâlâ. Kullanıcıya yönelik metinde gereksiz büyük harf ve uzun birleşik cümle kullanımını azalt. Uygulamanın eylem düğmelerindeki mevcut düzeni koru.
 - Türkçe ondalık ayırıcı virgül. Süreyi, ölçü birimini ve eşik işaretini kaynakla aynı tut. `0,12 sn`, `1 mg`, `200 J`. Kapalı aralıkları okunaklı yaz. Yazım düzeltmesi amacıyla doz, süre, enerji, doğru seçenek veya ölçüt değişmez.
 
+## Ek kuralları
+
+- Kısaltmanın ekini harflerin Türkçe okunuşuna göre getir: QRS’nin, QRS’si, QRS’yi, QRS’ye, QRS’den; R’den, R’ye; P’nin, T’nin.
+- Artı işaretini cümle içinde bağlaç gibi kullanma: “CPR ve adrenalin”.
+
 ## Uygulamada kullanılan karşılıklar
 
 | Kavram | Kullanım |
@@ -20,6 +25,15 @@
 | Sinoatrial node | Sinüs düğümü |
 | Atrioventricular node | AV düğümü |
 | Escape rhythm | Kaçış ritmi |
+| Premature atrial / ventricular / junctional contraction | Atriyal / ventriküler / nodal erken atım |
+| Junctional rhythm, accelerated junctional rhythm | Nodal (kavşak) ritim, hızlanmış nodal ritim |
+| Idioventricular rhythm, accelerated | İdiyoventriküler ritim, hızlanmış idiyoventriküler ritim |
+| Wandering atrial pacemaker | Gezici atriyal pacemaker |
+| Irregularly irregular | Tamamen düzensiz |
+| Pacing spike | Uyarı çizgisi (spike) |
+| Couplet, triplet | Çift (couplet), üçlü (triplet) |
+| Myocardial infarction | Miyokart enfarktüsü |
+| Fires (a node or focus) | Uyarı üretir |
 | Cardiac arrest | Kalp durması |
 | Pulseless | Nabızsız |
 | Tachycardia and bradycardia | Taşikardi ve bradikardi |

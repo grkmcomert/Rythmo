@@ -19,7 +19,7 @@ String rhythmLessonHook(String id) => switch (id) {
     'A beat comes earlier than expected. Can you see a P wave just before it?',
   ),
   'accJunc' => t(
-    'Bir kavşak ritmi gördüğünü düşün. Hızı, alıştığın kaçış hızına uyuyor mu?',
+    'Bir nodal ritim gördüğünü düşün. Hızı, bildiğin kaçış hızına uyuyor mu?',
     'Imagine you have spotted a junctional rhythm. Does its rate fit the usual escape rate?',
   ),
   'trigeminy' => t(
@@ -43,7 +43,7 @@ String rhythmLessonHook(String id) => switch (id) {
     'Find the sparse complexes. What do you still need to know about the patient’s pulse?',
   ),
   'av2to1' => t(
-    'Bir iletilen P dalgası bul, sonra bir sonraki P dalgasını izle.',
+    'İletilen bir P dalgası bul, sonra bir sonraki P dalgasını izle.',
     'Find a conducted P wave, then follow the next P wave.',
   ),
   'nsr' => t(
@@ -59,7 +59,7 @@ String rhythmLessonHook(String id) => switch (id) {
     'The beats are close together. Check where the P waves sit as well as how fast the beats come.',
   ),
   'sinArr' => t(
-    'Bir kısa aralıkla bir uzun aralık bul. Aralıkların nasıl değiştiğini izle.',
+    'Kısa bir aralıkla uzun bir aralık bul. Aralıkların nasıl değiştiğini izle.',
     'Find a short gap and a long gap. Watch how those intervals change.',
   ),
   'pac' => t(
@@ -111,7 +111,7 @@ String rhythmLessonHook(String id) => switch (id) {
     'The line is moving. Can you pick out a regular, recurring QRS complex?',
   ),
   'asystole' => t(
-    'Şeritte düzenli kompleks bulmak zor. Saha bölümünde bu görüntüyü nasıl doğruladığını göreceksin.',
+    'Şeritte düzenli bir kompleks bulmak zor. Bu görüntüyü nasıl doğrulayacağını saha bölümünde göreceksin.',
     'Regular complexes are hard to find. The field section covers how to verify this pattern.',
   ),
   'pea' => t(

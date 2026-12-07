@@ -203,7 +203,7 @@ class ProfilePage extends StatelessWidget {
           Center(
             child: TextButton(
               onPressed: () => _confirmReset(context),
-              child: Text(t('İLERLEMEYİ VE SIRALAMA KAYDIMI SİL', 'DELETE MY PROGRESS AND LEADERBOARD ENTRY'), style: ts(13, 900, C.heart, 1, .6), textAlign: TextAlign.center),
+              child: Text(t('İLERLEMEMİ VE SIRALAMA KAYDIMI SİL', 'DELETE MY PROGRESS AND LEADERBOARD ENTRY'), style: ts(13, 900, C.heart, 1, .6), textAlign: TextAlign.center),
             ),
           ),
           if (Cloud.uid != null)
@@ -353,7 +353,7 @@ class _ProCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 pro
-                    ? t('Pro üyeliğin açık. Tüm içeriğe reklamsız erişebilirsin.', 'Your membership is active. Everything is unlocked, no ads.')
+                    ? t('Pro üyeliğin aktif. Tüm içerik açık, reklam yok.', 'Your membership is active. Everything is unlocked, no ads.')
                     : t('Saha notları, tüm bölümler, sınırsız kalp ve reklamsız deneyim.', 'Field notes, all units, unlimited hearts and no ads.'),
                 style: ts(13.5, 700, const Color(0xCCFFFFFF), 1.3),
               ),

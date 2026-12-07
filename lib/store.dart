@@ -97,7 +97,7 @@ class Store extends ChangeNotifier {
         PurchasesErrorCode.paymentPendingError =>
           t('Ödeme onay bekliyor. Onay gelir gelmez Pro açılır.', 'The payment is pending. Pro unlocks automatically once it is approved.'),
         PurchasesErrorCode.productAlreadyPurchasedError =>
-          t('Bu ürün zaten satın alınmış. "Satın alımları geri yükle"ye dokun.', 'You already own this. Tap "Restore purchases".'),
+          t('Bu ürüne zaten sahipsin. "Satın alımları geri yükle"ye dokun.', 'You already own this. Tap "Restore purchases".'),
         PurchasesErrorCode.storeProblemError =>
           t('App Store şu an yanıt vermiyor. Biraz sonra tekrar dene.', 'The App Store is not responding right now. Please try again shortly.'),
         _ => t('İşlem tamamlanamadı. Tekrar dene.', 'The purchase could not be completed. Please try again.'),
@@ -131,7 +131,7 @@ class Store extends ChangeNotifier {
     notifyListeners();
     try {
       _apply(await Purchases.restorePurchases());
-      if (!isPro) message = t('Bu mağaza hesabında geri yükleyebileceğin bir Pro üyeliği bulamadık.', 'No Pro membership was found to restore on this store account.');
+      if (!isPro) message = t('Bu mağaza hesabında geri yüklenecek bir Pro üyeliği bulunamadı.', 'No Pro membership was found to restore on this store account.');
     } on PlatformException catch (e) {
       message = _errorText(PurchasesErrorHelper.getErrorCode(e));
     } catch (_) {

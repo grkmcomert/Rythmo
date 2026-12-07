@@ -64,7 +64,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
       'A patient feels an occasional early beat. Which part of the history helps you look for a trigger?',
     ),
     t(
-      'Belirtilerin kafein veya uykusuzlukla ilişkisi',
+      'Yakınmaların kafein ya da uykusuzlukla ilişkisi',
       'Whether symptoms follow caffeine or lack of sleep',
     ),
     t(
@@ -78,7 +78,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'wap' => _case(
     t(
-      'Hastanın şeridinde P dalgasının şekli değişiyor. Gezgin atriyal pacemaker ile multifokal atriyal taşikardiyi ayırmak için neyi kontrol edersin?',
+      'Hastanın şeridinde P dalgasının şekli değişiyor. Gezici atriyal pacemaker ile multifokal atriyal taşikardiyi ayırmak için neyi kontrol edersin?',
       'P-wave shapes vary on a patient’s strip. What do you check to distinguish a wandering atrial pacemaker from multifocal atrial tachycardia?',
     ),
     t('Ventrikül hızını', 'The ventricular rate'),
@@ -87,7 +87,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
       'The height of a single QRS complex',
     ),
     t(
-      'P şekli iki ritimde de değişebilir. Ayırımda hız bilgisi gerekir.',
+      'P dalgasının şekli iki ritimde de değişebilir. Ayırt etmek için hıza bakman gerekir.',
       'P-wave shape can vary in both rhythms. Rate helps tell them apart.',
     ),
   ),
@@ -138,7 +138,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'junctional' => _case(
     t(
-      'Yavaş bir kavşak ritmi görüyorsun. Bu bulgunun hastayı etkileyip etkilemediğini anlamak için neye bakarsın?',
+      'Yavaş bir nodal ritim görüyorsun. Bu ritmin hastayı etkileyip etkilemediğini anlamak için neye bakarsın?',
       'You see a slow junctional rhythm. What helps you assess whether it is affecting the patient?',
     ),
     t('Belirtilere ve dolaşım bulgularına', 'Symptoms and signs of perfusion'),
@@ -153,7 +153,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'pjc' => _case(
     t(
-      'Çarpıntısı olan bir hastada tek tük erken kavşak atımları görüyorsun. Öyküde neyi araştırırsın?',
+      'Çarpıntısı olan bir hastada ara sıra nodal erken atımlar görüyorsun. Öyküde neyi araştırırsın?',
       'A patient with palpitations has occasional premature junctional beats. What would you investigate in the history?',
     ),
     t(
@@ -171,7 +171,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'accJunc' => _case(
     t(
-      'Hızlanmış bir kavşak ritmi fark ettin. Ekip ilaç listesini inceliyor. Hangi bilgi öyküyü aydınlatır?',
+      'Hızlanmış bir nodal ritim fark ettin. Ekip ilaç listesini inceliyor. Hangi bilgi öyküyü aydınlatır?',
       'You notice an accelerated junctional rhythm. The team reviews the medication list. Which detail is useful?',
     ),
     t(
@@ -273,7 +273,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'av1' => _case(
     t(
-      'Belirti tariflemeyen bir hastanın PR aralığı uzamış. Mevcut ilaç öyküsünde neyi sorarsın?',
+      'Hiçbir yakınması olmayan bir hastada PR aralığı uzamış. İlaç öyküsünde neyi sorarsın?',
       'A patient reporting no symptoms has a prolonged PR interval. What do you ask about their medication history?',
     ),
     t(

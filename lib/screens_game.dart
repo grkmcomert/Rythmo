@@ -321,7 +321,7 @@ class ChestCardState extends State<ChestCard> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(t('Sürpriz sandık!', 'Surprise chest!'), style: ts(18, 900, const Color(0xFF8A6100), 1.1)),
-              Text(t('Ödülünü görmek için sandığa dokun.', 'What’s inside? Tap to open.'), style: ts(13.5, 800, const Color(0xFF8A6100), 1.25)),
+              Text(t('İçinde ne var? Açmak için dokun.', 'What’s inside? Tap to open.'), style: ts(13.5, 800, const Color(0xFF8A6100), 1.25)),
             ]),
           ),
         ]),
@@ -419,7 +419,7 @@ Future<void> showStartupNotices(BuildContext context) async {
       title: up ? t('{0}\'e yükseldin!', 'Promoted to {0}!', [lg.name]) : t('{0}\'e düştün', 'Dropped to {0}', [lg.name]),
       body: up
           ? t('Geçen hafta {0} XP topladın. Yeni ligde daha sıkı rakipler var!', 'You earned {0} XP last week. Tougher rivals await in your new league!', [p.lastWeekXp])
-          : t('Geçen hafta {0} XP topladın. Bu hafta biraz daha çalış, geri çık!', 'You earned {0} XP last week. Push a bit harder this week and climb back!', [p.lastWeekXp]),
+          : t('Geçen hafta {0} XP topladın. Bu hafta biraz daha gayret et, yeniden yüksel!', 'You earned {0} XP last week. Push a bit harder this week and climb back!', [p.lastWeekXp]),
       confetti: up,
     );
   }
@@ -947,8 +947,8 @@ class _BlitzScreenState extends State<BlitzScreen> {
       const SizedBox(height: 4),
       Text(
         _record
-            ? t('Önceki rekorun {0}. Şimdi {1} puana ulaştın!', 'Your old record was {0}. The bar is now {1}!', [_prevBest, _score])
-            : t('Rekorun {0}. {1} doğru daha ve yeni rekor senin!', 'Your record is {0}. {1} more and the record is yours!', [Progress.i.blitzBest, max(1, Progress.i.blitzBest - _score + 1)]),
+            ? t('Eski rekorun: {0}. Yeni rekorun: {1}!', 'Your old record was {0}. The bar is now {1}!', [_prevBest, _score])
+            : t('Rekorun {0}. {1} doğru daha yaparsan rekor senin!', 'Your record is {0}. {1} more and the record is yours!', [Progress.i.blitzBest, max(1, Progress.i.blitzBest - _score + 1)]),
         style: Txt.bodySoft,
         textAlign: TextAlign.center,
       ),

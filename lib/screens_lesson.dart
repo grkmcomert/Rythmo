@@ -33,25 +33,25 @@ List<String> get _praise => [
       t('Ustalaşıyorsun!', 'You’re getting the hang of it!'),
       t('Pulsi’den bir alkış!', 'A round of applause from Pulsi!'),
       t('İyi gözlem!', 'Good observation!'),
-      t('O ayrıntıyı kaçırmadın.', 'You caught that detail.'),
-      t('Şerit senden kaçmaz!', 'That strip didn’t get past you!'),
-      t('Bir bulgu daha cebinde.', 'One more finding under your belt.'),
-      t('Bu yanıtın ritmi yerinde.', 'That answer hit the right beat.'),
+      t('Gözünden hiçbir ayrıntı kaçmıyor.', 'You caught that detail.'),
+      t('Hiçbir şerit senden kaçamaz!', 'That strip didn’t get past you!'),
+      t('Bir ritim daha cebinde!', 'One more finding under your belt.'),
+      t('Tam on ikiden!', 'That answer hit the right beat.'),
     ];
 
 List<String> get _oops => [
-      t('Tekrar bakalım.', 'Not this time.'),
+      t('Bir daha bakalım.', 'Not this time.'),
       t('Bu kez olmadı.', 'So close!'),
-      t('Açıklamayı inceleyelim.', 'Careful, tricky one!'),
-      t('Bir daha bakalım.', 'Let’s take another look.'),
-      t('Pulsi de burada durup düşündü.', 'Pulsi paused on this one too.'),
-      t('Bir bulgu gözden kaçmış olabilir.', 'A finding may have slipped by.'),
-      t('Doğru yanıtın izini sürelim.', 'Let’s follow the clue to the answer.'),
-      t('Bu soruda acelemiz yok.', 'There’s no rush on this one.'),
+      t('Açıklamaya bir göz at.', 'Careful, tricky one!'),
+      t('Yaklaştın, bir daha bak.', 'Let’s take another look.'),
+      t('Bu soru Pulsi’yi de düşündürdü.', 'Pulsi paused on this one too.'),
+      t('Gözden kaçan küçük bir ayrıntı var.', 'A finding may have slipped by.'),
+      t('Doğru cevabın izini sürelim.', 'Let’s follow the clue to the answer.'),
+      t('Acele yok, birlikte bakalım.', 'There’s no rush on this one.'),
       t('Küçük bir ayrıntıya bakalım.', 'Let’s look at one small detail.'),
-      t('Bir ipucu işi kolaylaştırabilir.', 'A clue might make this easier.'),
-      t('Pulsi bir açıklama getirdi.', 'Pulsi brought an explanation.'),
-      t('Bu yanıtı birlikte inceleyelim.', 'Let’s work through this answer together.'),
+      t('Aşağıdaki ipucu işini kolaylaştıracak.', 'A clue might make this easier.'),
+      t('Pulsi açıklamayı getirdi.', 'Pulsi brought an explanation.'),
+      t('Bu soruyu birlikte inceleyelim.', 'Let’s work through this answer together.'),
     ];
 
 class LessonScreen extends StatefulWidget {
@@ -471,9 +471,9 @@ class _LessonScreenState extends State<LessonScreen> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const Pulsi(size: 110, mood: PulsiMood.sad),
             const SizedBox(height: 8),
-            Text(t('Dersten çıkmak istiyor musun?', 'Don’t go, the rhythm just started!'), style: Txt.h3, textAlign: TextAlign.center),
+            Text(t('Dersten çıkıyor musun?', 'Don’t go, the rhythm just started!'), style: Txt.h3, textAlign: TextAlign.center),
             const SizedBox(height: 8),
-            Text(t('Şimdi çıkarsan bu dersteki ilerlemen kaybolur.', 'If you leave now, your progress in this lesson will be lost.'), style: Txt.bodySoft, textAlign: TextAlign.center),
+            Text(t('Şimdi çıkarsan bu dersteki ilerlemen silinir.', 'If you leave now, your progress in this lesson will be lost.'), style: Txt.bodySoft, textAlign: TextAlign.center),
             const SizedBox(height: 18),
             PuffButton(color: _color, shadow: _dark, onTap: () => Navigator.of(ctx).pop(false), child: Text(t('DEVAM ET', 'KEEP GOING'))),
             const SizedBox(height: 6),
@@ -748,7 +748,7 @@ class _LessonScreenState extends State<LessonScreen> {
               ],
               if (!ok && _brokenCombo >= 3) ...[
                 const SizedBox(height: 6),
-                Text(t('{0} doğru cevaptan sonra kombo bitti.','Your {0}-answer combo broke!', [_brokenCombo]), style: ts(15, 900, C.heartDark)),
+                Text(t('Kombo bozuldu! Seri {0} doğru cevapta kaldı.','Your {0}-answer combo broke!', [_brokenCombo]), style: ts(15, 900, C.heartDark)),
               ],
               if (_goldSaved) ...[
                 const SizedBox(height: 6),
@@ -915,7 +915,7 @@ class _ResultScreenState extends State<ResultScreen> {
         icon: Icons.trending_up_rounded,
         color: C.grape,
         title: t('Seviye {0}!', 'Level {0}!', [widget.levelUp]),
-        body: t('Çözdüğün sorularla yeni bir seviyeye ulaştın.', 'You levelled up. Your eye gets a little sharper every day.'),
+        body: t('Seviye atladın! Gözün her gün biraz daha keskinleşiyor.', 'You levelled up. Your eye gets a little sharper every day.'),
       );
     }
     if (!mounted) return;
@@ -1216,7 +1216,7 @@ class FailScreen extends StatelessWidget {
                     const SizedBox(height: Space.lg),
                     Text(t('Kalpler bitti!', 'Out of hearts!'), style: Txt.h1, textAlign: TextAlign.center),
                     const SizedBox(height: Space.sm),
-                    Text(t('Atlas’ta ritimlere yeniden göz at. Hazır olduğunda tekrar dene.', 'No worries. Check the Atlas, review the rhythms and try again.'), style: Txt.bodySoft.copyWith(color: C.englishName), textAlign: TextAlign.center),
+                    Text(t('Dert etme. Atlas’ta ritimlere bir göz at, hazır olunca yeniden dene.', 'No worries. Check the Atlas, review the rhythms and try again.'), style: Txt.bodySoft.copyWith(color: C.englishName), textAlign: TextAlign.center),
                     const SizedBox(height: Space.lg),
                   ]),
                 ),

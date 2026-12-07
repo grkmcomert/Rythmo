@@ -14,15 +14,15 @@ String? nameError(String raw) {
   if (n.length > 16) return t('Adın en çok 16 karakter olsun.', 'It can be at most 16 characters.');
   // \p{M}: Hintçe, Arapça gibi dillerdeki birleşik işaretler (ör. Devanagari ünlü işaretleri) olmadan bu adlar reddediliyordu.
   if (!RegExp(r'^[\p{L}\p{M}\p{N} _.\-]+$', unicode: true).hasMatch(n)) {
-    return t('Sadece harf, rakam, boşluk, nokta, tire ve alt çizgi kullan.', 'Use only letters, numbers, spaces, dots, dashes and underscores.');
+    return t('Yalnızca harf, rakam, boşluk, nokta, tire ve alt çizgi kullanabilirsin.', 'Use only letters, numbers, spaces, dots, dashes and underscores.');
   }
   final flat = n.toLowerCase().replaceAll(RegExp(r'[^a-zçğıöşü0-9]'), '');
   const longBad = ['fuck', 'shit', 'bitch', 'nigg', 'orospu', 'yarrak', 'yarak', 'sikik', 'sikerim', 'amcik', 'amcık', 'götveren', 'piç', 'fasist', 'nazi', 'hitler'];
   const exactBad = ['amk', 'aq', 'sik', 'göt', 'oç', 'mk'];
   for (final w in longBad) {
-    if (flat.contains(w)) return t('Başka bir ad seç.', 'This name is not allowed, please pick another.');
+    if (flat.contains(w)) return t('Bu ad kullanılamaz, başka bir ad seç.', 'This name is not allowed, please pick another.');
   }
-  if (exactBad.contains(flat)) return t('Başka bir ad seç.', 'This name is not allowed, please pick another.');
+  if (exactBad.contains(flat)) return t('Bu ad kullanılamaz, başka bir ad seç.', 'This name is not allowed, please pick another.');
   return null;
 }
 

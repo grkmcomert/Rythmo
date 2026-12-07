@@ -185,7 +185,7 @@ class _BoardPageState extends State<BoardPage> {
                     const Pulsi(size: 120, mood: PulsiMood.sad),
                     const SizedBox(height: 8),
                     Text(
-                      t('Sıralama açılmadı. Bağlantını kontrol et ve tekrar dene.', 'The leaderboard could not be loaded. Check your connection and try again.'),
+                      t('Sıralama yüklenemedi. Bağlantını kontrol edip tekrar dene.', 'The leaderboard could not be loaded. Check your connection and try again.'),
                       style: Txt.bodySoft,
                       textAlign: TextAlign.center,
                     ),
@@ -216,7 +216,7 @@ class _BoardPageState extends State<BoardPage> {
               ],
               if (_weekly && !kIsWeb) ...[
                 const SizedBox(height: 10),
-                Text(t('Haftalık sıralama ve ligler her pazartesi sıfırlanır.', 'The weekly board and leagues reset every Monday.'), style: Txt.small, textAlign: TextAlign.center),
+                Text(t('Haftalık sıralama ve ligler her pazartesi yeniden başlar.', 'The weekly board and leagues reset every Monday.'), style: Txt.small, textAlign: TextAlign.center),
               ],
             ],
           ),

@@ -36,8 +36,8 @@ class Reward {
 
   String get desc => switch (kind) {
         RewardKind.xp => jackpot ? t('BÜYÜK İKRAMİYE!', 'JACKPOT!') : t('Bonus XP kazandın.', 'Bonus XP added to your total.'),
-        RewardKind.freeze => t('Bir gün ara verirsen seri koruman devreye girer.', 'Miss a day and your streak freezes instead of breaking.'),
-        RewardKind.goldHeart => t('Kalplerin bittiğinde dersine devam etmeni sağlar.', 'Kicks in when you run out of hearts and saves the lesson.'),
+        RewardKind.freeze => t('Bir gün ara verirsen serin bozulmaz, seri koruman devreye girer.', 'Miss a day and your streak freezes instead of breaking.'),
+        RewardKind.goldHeart => t('Kalplerin bitince devreye girer, dersin yarıda kalmaz.', 'Kicks in when you run out of hearts and saves the lesson.'),
       };
 
   IconData get icon => switch (kind) {

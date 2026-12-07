@@ -57,7 +57,7 @@ Oyun döngüsü: kombo, sandık, günlük görevler ve lig kuralları `lib/game.
 | `lib/synth.dart`, `strip.dart` | Ritim dalgası üretimi ve monitör şeridi |
 | `lib/ads.dart` | AdMob: banner, ödüllü geçiş, onay formu |
 | `lib/store.dart` | RevenueCat: tek merkez, `ritmo_pro`, satın alma ve geri yükleme |
-| `lib/reminders.dart` | Günlük hatırlatma bildirimleri |
+| `lib/reminders.dart`, `notif_text.dart` | Hatırlatma ve geri dönüş bildirimleri, dile göre metinler |
 | `lib/cloud.dart` | Firebase: anonim giriş, sıralama |
 | `lib/screens_*.dart` | Ekranlar |
 | `tool/platform_setup.dart` | Android/iOS ayarlarını yazar |
@@ -93,7 +93,7 @@ Repository secret'ları (Settings > Secrets and variables > Actions):
 
 ## 7. Günlük hatırlatma
 
-`lib/reminders.dart`: her gün 19:00'da yerel bildirim (TR/EN, cihaz diline göre). O gün ders bitirildiyse o günün bildirimi atlanır. İzin ilk dersten sonra istenir; Profil > Ayarlar'dan kapatılabilir. Android ayarları (izin, alıcılar, desugaring, ikon) `tool/platform_setup.dart` tarafından yazılır.
+`lib/reminders.dart`: her gün 19:00'da yerel bildirim, kullanıcının uygulama dilinde (18 dil; metinler `lib/notif_text.dart`). Seri tehlikedeyse 21:30'da "son şans" bildirimi, pazar günleri lig hatırlatması, uygulama açılmazsa 2., 5., 10., 21. ve 30. günde geri dönüş bildirimleri. O gün ders bitirildiyse o günün bildirimi atlanır; her açılışta ve dil değişince yeniden kurulur. İzin ilk dersten sonra istenir; Profil > Ayarlar'dan kapatılabilir. Android ayarları (izin, alıcılar, desugaring, ikon) `tool/platform_setup.dart` tarafından yazılır.
 
 ## Atlasta bilgi doğruluğu
 

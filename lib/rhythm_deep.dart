@@ -46,7 +46,7 @@ const Map<String, RhythmDeep> kDeep = {
   // ───────────── SİNÜS ─────────────
   'nsr': RhythmDeep(
     how: [
-      'Sinüs düğümü düzenli aralıklarla ateşler ve uyarı normal yoldan iner: atriyumlar, AV düğümü, His demeti, dallar, Purkinje lifleri.',
+      'Sinüs düğümü düzenli aralıklarla uyarı üretir ve uyarı normal yoldan iner: atriyumlar, AV düğümü, His demeti, dallar, Purkinje lifleri.',
       'Her basamak zamanında ve sırayla çalıştığı için şerit düzenli ve temizdir: P, ardından dar bir QRS, ardından T.',
     ],
     remember: 'Her P dalgasını bir QRS izler. Her QRS’nin önünde bir P dalgası vardır. Diğer bütün ritimler bunun bozulmuş hâlidir.',
@@ -63,7 +63,7 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'sinBrady': RhythmDeep(
     how: [
-      'Sinüs düğümü normalden yavaş ateşler (60/dk altı), ama uyarı yine doğru yoldan iner.',
+      'Sinüs düğümü normalden yavaş uyarı üretir (dakikada 60’tan az), ama uyarı yine doğru yoldan iner.',
       'Bu yüzden şerit normal sinüs ritmine benzer: P var, PR normal, QRS dar. Tek fark, atımlar arasındaki mesafenin uzun olmasıdır.',
     ],
     remember: 'Ritim yavaş ama düzenli. P dalgası var, PR normal ve QRS dar. Tek fark hız.',
@@ -71,7 +71,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Sporcular ve uyku: vagal tonus yüksektir.',
       'İlaçlar: beta bloker, kalsiyum kanal blokeri, digoksin.',
       'Hipotermi, hipotiroidi, kafa içi basınç artışı.',
-      'İnferior miyokard infarktüsü ve hastalıklı sinüs sendromu.',
+      'İnferior miyokart enfarktüsü ve hastalıklı sinüs sendromu.',
     ],
     patient: [
       'Belirti yoksa çoğu zaman tedavi gerekmez.',
@@ -125,19 +125,19 @@ const Map<String, RhythmDeep> kDeep = {
       'Hastalıklı sinüs sendromu, özellikle yaşlılarda.',
       'Aşırı vagal tonus: uyku, kusma, öksürük, sporcu.',
       'İlaçlar: beta bloker, kalsiyum kanal blokeri, digoksin, amiodaron.',
-      'İnferior miyokard infarktüsü, hipoksi, hiperkalemi.',
+      'İnferior miyokart enfarktüsü, hipoksi, hiperkalemi.',
     ],
     patient: [
       'Kısa duraklamalar belirtisiz olabilir.',
       'Uzun duraklamada baş dönmesi, göz kararması ve bayılma (senkop) görülür.',
-      'Tekrarlayan duraklama ya da belirtiler kalıcı pacemaker değerlendirmesi gerektirebilir.',
+      'Tekrarlayan duraklama ya da belirtiler kalıcı kalp pili değerlendirmesi gerektirebilir.',
     ],
   ),
 
   // ───────────── ATRİYAL ─────────────
   'pac': RhythmDeep(
     how: [
-      'Atriyumda sinüs düğümü dışında bir odak, sıradaki atımı beklenenden erken ateşler.',
+      'Atriyumda sinüs düğümü dışındaki bir odak, sıradaki atımı beklenenden erken başlatır.',
       'Bu P dalgası sinüs düğümününkinden farklı bir yoldan yayıldığı için şekli farklı görünür. QRS çoğunlukla normal yoldan indiği için dardır.',
     ],
     remember: 'P dalgası erken gelir ve şekli farklıdır. QRS genellikle dardır.',
@@ -155,13 +155,13 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'wap': RhythmDeep(
     how: [
-      'Pacemaker görevi atımdan atıma sinüs düğümü, atriyum ve AV düğümü arasında gezinir.',
+      'Uyarıyı üreten merkez atımdan atıma sinüs düğümü, atriyum ve AV düğümü arasında yer değiştirir.',
       'Her odağın P dalgası farklı şekildedir ve PR aralığı buna göre hafifçe oynar. Hız normaldir, 100’ün altındadır.',
     ],
-    remember: 'Gezgin atriyal pacemaker ritminde P dalgası en az üç farklı şekilde görünür. Hız 100’ün altındadır.',
+    remember: 'Gezici atriyal pacemaker ritminde P dalgası en az üç farklı şekilde görünür. Hız 100’ün altındadır.',
     causes: [
       'Yüksek vagal tonus: sporcular, uyku.',
-      'kronik obstrüktif akciğer hastalığı ve diğer akciğer hastalıkları.',
+      'Kronik obstrüktif akciğer hastalığı ve diğer akciğer hastalıkları.',
       'Sağlıklı genç kişilerde de görülebilir.',
     ],
     patient: [
@@ -172,7 +172,7 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'mat': RhythmDeep(
     how: [
-      'Atriyumda en az üç ayrı odak kontrolsüzce ateşler.',
+      'Atriyumdaki en az üç ayrı odak kontrolsüzce uyarı üretir.',
       'Bu yüzden P dalgaları birbirinden farklıdır, PR ve R-R aralıkları düzensizdir ve hız 100’ü aşar.',
     ],
     remember: 'Hız 100’ün üstünde ve ritim düzensiz. P dalgası en az üç farklı şekilde görünür.',
@@ -189,7 +189,7 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'at': RhythmDeep(
     how: [
-      'Atriyumda sinüs düğümü dışında tek bir odak hızlı ve düzenli ateşler (150-250/dk).',
+      'Atriyumda sinüs düğümü dışındaki tek bir odak hızlı ve düzenli uyarı üretir (150-250/dk).',
       'P dalgası sinüsünkinden farklı görünür (ters ya da sivri). Hız çok yüksekse P, T dalgasının içine gömülebilir.',
     ],
     remember: 'Ritim hızlı ve düzenli. P dalgasının farklı şekli sinüs düğümü dışındaki tek odağı düşündürür.',
@@ -208,7 +208,7 @@ const Map<String, RhythmDeep> kDeep = {
   'af': RhythmDeep(
     how: [
       'Atriyumlarda çok sayıda küçük uyarı dalgası aynı anda dolaşır: atriyum düzenli kasılamaz, titrer. Bu yüzden P dalgası yoktur.',
-      'AV düğümü bu uyarıların yalnızca bir kısmını ventriküllere geçirir ve geçiş rastgeledir: R-R aralıkları düzensiz düzensizdir.',
+      'AV düğümü bu uyarıların yalnızca bir kısmını ventriküllere geçirir ve geçiş rastgeledir: R-R aralıkları tamamen düzensizdir.',
     ],
     remember: 'Aralıklar rastgele, P dalgası yok ve taban çizgisi titrek.',
     causes: [
@@ -230,7 +230,7 @@ const Map<String, RhythmDeep> kDeep = {
     remember: 'Testere dişi görünümü ve yaklaşık 150’de sabit bir hız görürsen atriyal flutterı düşün.',
     causes: [
       'Yapısal kalp hastalığı, kalp yetmezliği, kapak hastalığı.',
-      'kronik obstrüktif akciğer hastalığı, pulmoner emboli.',
+      'Kronik obstrüktif akciğer hastalığı, pulmoner emboli.',
       'Hipertiroidi, kalp ameliyatı sonrası.',
       'Atriyal fibrilasyonla birlikte ya da dönüşümlü olarak görülebilir.',
     ],
@@ -245,7 +245,7 @@ const Map<String, RhythmDeep> kDeep = {
   'svt': RhythmDeep(
     how: [
       'AV düğümünün içinde ya da çevresinde dönen bir devre (re-entry) kalbi çok hızlı ve çok düzenli sürer.',
-      'Devre ani başlar, ani biter. P dalgaları çoğunlukla QRS’in içine ya da hemen arkasına gömülür, bu yüzden görünmez.',
+      'Devre ani başlar, ani biter. P dalgaları çoğunlukla QRS’nin içine ya da hemen arkasına gömülür, bu yüzden görünmez.',
     ],
     remember: 'Ani başlar ve ani biter. Ritim hızlı ve düzenli. QRS dar, P dalgası görünmüyor.',
     causes: [
@@ -261,13 +261,13 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'junctional': RhythmDeep(
     how: [
-      'Sinüs düğümü susunca ya da çok yavaşlayınca AV düğümü ve çevresi (kavşak) pacemaker görevini üstlenir. Buna kaçış ritmi denir; hız 40-60/dk’dır.',
-      'Uyarı hem atriyumlara geriye hem ventriküllere ileriye gider. Bu yüzden P dalgası yoktur, ters olur ya da QRS’in hemen arkasında görünür.',
+      'Sinüs düğümü susunca ya da çok yavaşlayınca uyarıyı AV düğümü ve çevresi üretmeye başlar. Buna kaçış ritmi denir; hız dakikada 40-60’tır.',
+      'Uyarı hem atriyumlara geriye hem ventriküllere ileriye gider. Bu yüzden P dalgası yoktur, ters olur ya da QRS’nin hemen arkasında görünür.',
     ],
     remember: 'Hız 40-60 ve QRS dar. P dalgası yok ya da ters. AV düğümü devrede.',
     causes: [
       'Sinüs düğümü baskılayan ilaçlar: beta bloker, kalsiyum kanal blokeri, digoksin.',
-      'İnferior miyokard infarktüsü, kalp ameliyatı sonrası.',
+      'İnferior miyokart enfarktüsü, kalp ameliyatı sonrası.',
       'Yüksek vagal tonus, hastalıklı sinüs sendromu.',
     ],
     patient: [
@@ -279,7 +279,7 @@ const Map<String, RhythmDeep> kDeep = {
   'pjc': RhythmDeep(
     how: [
       'AV kavşağında doğan tek bir atım, beklenenden erken gelir.',
-      'Uyarı kavşaktan hem yukarı hem aşağı gittiği için P dalgası ters olur ya da hiç görünmez; QRS’in içinde ya da hemen arkasında yer alır. QRS dardır.',
+      'Uyarı kavşaktan hem yukarı hem aşağı gittiği için P dalgası ters olur ya da hiç görünmez; QRS’nin içinde ya da hemen arkasında yer alır. QRS dardır.',
     ],
     remember: 'Erken gelen atımın QRS’si dar. P dalgası yok ya da ters.',
     causes: [
@@ -296,13 +296,13 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'accJunc': RhythmDeep(
     how: [
-      'Kavşak odağı kendi doğal hızından (40-60) daha hızlı ateşler: 60-100/dk.',
-      'Sinüs düğümünün hızıyla yarışır ve ritmi ele geçirir. P dalgası yine yok, ters ya da QRS’in hemen arkasındadır.',
+      'AV düğümü çevresindeki odak kendi doğal hızından (40-60) daha hızlı uyarı üretir: dakikada 60-100.',
+      'Sinüs düğümünün hızıyla yarışır ve ritmi ele geçirir. P dalgası yine yok, ters ya da QRS’nin hemen arkasındadır.',
     ],
-    remember: 'Junctional ritim görünümü var. Hız normal aralıkta, 60-100/dk.',
+    remember: 'Nodal ritim görünümü var. Hız normal aralıkta, 60-100/dk.',
     causes: [
       'Digoksin toksisitesi klasik bir nedendir.',
-      'İnferior miyokard infarktüsü, kalp ameliyatı sonrası, miyokardit.',
+      'İnferior miyokart enfarktüsü, kalp ameliyatı sonrası, miyokardit.',
       'Hipokalemi, katekolamin etkisi, kronik obstrüktif akciğer hastalığı.',
     ],
     patient: [
@@ -316,30 +316,30 @@ const Map<String, RhythmDeep> kDeep = {
   'pvc': RhythmDeep(
     how: [
       'Ventriküllerden biri, sinüs düğümünün beklemediği anda erken bir uyarı üretir.',
-      'Uyarı normal iletim yolunu kullanmadığı için kas içinde yavaş yayılır: QRS geniş ve garip şekillidir, T dalgası ters yöndedir ve önünde P yoktur.',
+      'Uyarı normal iletim yolunu kullanmadığı için kas içinde yavaş yayılır: QRS geniş ve bozuk şekillidir, T dalgası ters yöndedir ve önünde P yoktur.',
       'Ardından çoğunlukla bir duraklama gelir: kalp bir sonraki normal atım için dinlenir.',
     ],
     remember: 'QRS erken gelir, geniştir ve şekli farklıdır. Önünde P dalgası yok, ardından duraklama gelir.',
     causes: [
       'Kafein, alkol, nikotin, stres, uykusuzluk.',
       'Elektrolit bozukluğu: hipokalemi, hipomagnezemi.',
-      'İskemi, miyokard infarktüsü, kalp yetmezliği, kardiyomiyopati.',
+      'İskemi, miyokart enfarktüsü, kalp yetmezliği, kardiyomiyopati.',
       'Digoksin ve diğer ilaçlar, hipoksi.',
     ],
     patient: [
       'Çoğu kişide belirtisizdir ya da kalbin atlaması gibi hissedilir.',
       'Yapısal kalp hastalığı olmayan kişide çoğu zaman zararsızdır.',
-      'Akut infarkt ya da kalp hastalığı varken sık, çok odaklı, çift ya da art arda gelen prematüre ventriküler kontraksiyonlar ventriküler taşikardi ve fibrilasyon habercisi olabilir: elektrolitlere ve iskemiye bak.',
+      'Akut miyokart enfarktüsü ya da kalp hastalığı varken sık, çok odaklı, çift ya da art arda gelen ventriküler erken atımlar ventriküler taşikardi ve fibrilasyon habercisi olabilir: elektrolitlere ve iskemiye bak.',
     ],
   ),
   'bigeminy': RhythmDeep(
     how: [
-      'Her normal atımı erken gelen geniş bir atım (prematüre ventriküler kontraksiyon) izler: normal, erken, normal, erken.',
+      'Her normal atımı erken gelen geniş bir atım (ventriküler erken atım) izler: normal, erken, normal, erken.',
       'Erken gelen atımda kalp yeterince dolmaz; bu yüzden elle alınan nabız, monitördeki hızdan düşük çıkabilir.',
     ],
     remember: 'Bir normal atım, bir erken ve geniş atım. Bu ikili sıra tekrarlanır.',
     causes: [
-      'Prematüre ventriküler kontraksiyon nedenlerinin aynısı: kafein, elektrolit bozukluğu, iskemi.',
+      'Ventriküler erken atım nedenlerinin aynısı: kafein, elektrolit bozukluğu, iskemi.',
       'Digoksin toksisitesi klasik bir nedendir.',
       'Kalp yetmezliği, hipoksi.',
     ],
@@ -351,12 +351,12 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'trigeminy': RhythmDeep(
     how: [
-      'Her iki normal atımdan sonra erken gelen geniş bir atım (prematüre ventriküler kontraksiyon) gelir: normal, normal, erken.',
+      'Her iki normal atımdan sonra erken gelen geniş bir atım (ventriküler erken atım) gelir: normal, normal, erken.',
       'Desen üçlü gruplar hâlinde tekrarlar. Mekanizma bigemini ile aynıdır, yalnızca erken geniş atımlar daha seyrektir.',
     ],
     remember: 'İki normal atımı bir erken, geniş atım izler. Bu üçlü sıra tekrarlanır.',
     causes: [
-      'Prematüre ventriküler kontraksiyon nedenlerinin aynısı: kafein, elektrolit bozukluğu, iskemi.',
+      'Ventriküler erken atım nedenlerinin aynısı: kafein, elektrolit bozukluğu, iskemi.',
       'Digoksin toksisitesi, kalp yetmezliği, hipoksi.',
     ],
     patient: [
@@ -370,9 +370,9 @@ const Map<String, RhythmDeep> kDeep = {
       'Ventriküllerde art arda en az üç hızlı atım (üç ya da daha fazla erken geniş atım) bir salvo oluşturur.',
       'Salvo 30 saniyeden kısa sürer ve kendiliğinden biter. Şeritte geniş QRS’li kısa bir hız artışı görülür.',
     ],
-    remember: 'Arka arkaya en az üç geniş QRS görürsün. Kısa ventriküler taşikardi salvosu 30 saniyeden kısa sürer.',
+    remember: 'Art arda en az üç geniş QRS görürsün. Kısa ventriküler taşikardi salvosu 30 saniyeden kısa sürer.',
     causes: [
-      'İskemi, miyokard infarktüsü, kalp yetmezliği, kardiyomiyopati.',
+      'İskemi, miyokart enfarktüsü, kalp yetmezliği, kardiyomiyopati.',
       'Elektrolit bozukluğu: potasyum, magnezyum.',
       'İlaçlar ve uyarıcı maddeler.',
       'Yapısal olarak normal kalpte de görülebilir.',
@@ -391,7 +391,7 @@ const Map<String, RhythmDeep> kDeep = {
     remember: 'QRS geniş, P dalgası yok ve hız 20-40. Kalbin son yedek motoru devrede.',
     causes: [
       'Tam AV blok ve ağır bradikardi.',
-      'Ağır iskemi, miyokard infarktüsü, hiperkalemi.',
+      'Ağır iskemi, miyokart enfarktüsü, hiperkalemi.',
       'İlaç zehirlenmesi: beta bloker, kalsiyum kanal blokeri, digoksin.',
       'Ölmekte olan kalpte, ritim sonlanırken.',
     ],
@@ -403,12 +403,12 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'aivr': RhythmDeep(
     how: [
-      'Ventrikül odağı kendi doğal hızından (20-40) daha hızlı ateşler: 40-100/dk. Ventriküler taşikardiye göre yavaştır.',
+      'Ventriküldeki odak kendi doğal hızından (20-40) daha hızlı uyarı üretir: dakikada 40-100. Ventriküler taşikardiden yavaştır.',
       'Sinüs düğümü bu odaktan daha yavaşsa ritim ventriküle geçer; sinüs düğümü hızlanınca ritmi geri alır. Bu yüzden ritim kendiliğinden başlar ve biter.',
     ],
     remember: 'Ventriküler taşikardiye benzeyen geniş QRS’ler var. Hız 100 civarında ya da daha düşük.',
     causes: [
-      'Reperfüzyon: infarkt sonrası tıkalı damar açıldığında klasik bir işarettir.',
+      'Reperfüzyon: miyokart enfarktüsü sonrası tıkalı damar açıldığında klasik bir işarettir.',
       'Digoksin toksisitesi, kalp hastalığı.',
       'Sağlıklı kişide de görülebilir.',
     ],
@@ -420,12 +420,12 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'vt': RhythmDeep(
     how: [
-      'Ventrikülde bir odak ya da devre (re-entry) çok hızlı ve düzenli ateşler, genellikle 150-250/dk.',
+      'Ventriküldeki bir odak ya da kısır döngü (re-entry) çok hızlı ve düzenli uyarı üretir, genellikle dakikada 150-250.',
       'Uyarı kas içinde yavaş yayıldığı için QRS geniştir. Atriyum ritme uymaz; P dalgaları çoğunlukla görünmez, görünürse QRS ile ilişkisizdir.',
     ],
     remember: 'Hızlı ve düzenli bir ritimde geniş QRS görürsen aksi kanıtlanana kadar ventriküler taşikardiyi düşün.',
     causes: [
-      'Yaralı (skarlı) kalp kası: eski infarkt, kardiyomiyopati.',
+      'Yaralı (skarlı) kalp kası: eski miyokart enfarktüsü, kardiyomiyopati.',
       'Akut iskemi, elektrolit bozukluğu (potasyum, magnezyum).',
       'QT uzatan ilaçlar ve diğer ilaçlar.',
       'Kalıtsal kanal hastalıkları; bazen yapısal olarak normal kalpte.',
@@ -445,7 +445,7 @@ const Map<String, RhythmDeep> kDeep = {
     ],
     remember: 'Ritim hızlı ve QRS’nin şekli her atımda değişiyor. Polimorfik ventriküler taşikardiyi düşün.',
     causes: [
-      'Akut iskemi ya da miyokard infarktüsü (QT genellikle normal).',
+      'Akut iskemi ya da miyokart enfarktüsü (QT genellikle normal).',
       'Kalıtsal kanal hastalıkları, kardiyomiyopati.',
       'QT uzamışsa torsades nedenleri: QT uzatan ilaçlar, potasyum ve magnezyum düşüklüğü.',
     ],
@@ -483,7 +483,7 @@ const Map<String, RhythmDeep> kDeep = {
     ],
     remember: 'Şerit kaotik biçimde titreşiyor ve nabız yok. Şok ve CPR gerekir.',
     causes: [
-      'Akut miyokard infarktüsü ve iskemi (en sık neden).',
+      'Akut miyokart enfarktüsü ve iskemi (en sık neden).',
       'Kardiyomiyopati, kalp yetmezliği, kalıtsal kanal hastalıkları.',
       'Elektrik çarpması, boğulma, ilaç zehirlenmesi, elektrolit bozukluğu.',
       'Ventriküler taşikardinin ventriküler fibrilasyona dönmesi.',
@@ -557,13 +557,13 @@ const Map<String, RhythmDeep> kDeep = {
     causes: [
       'Yüksek vagal tonus, sporcular.',
       'İlaçlar: beta bloker, kalsiyum kanal blokeri, digoksin, amiodaron.',
-      'İnferior miyokard infarktüsü, miyokardit, Lyme hastalığı, kalp ameliyatı.',
+      'İnferior miyokart enfarktüsü, miyokardit, Lyme hastalığı, kalp ameliyatı.',
       'Yaşla birlikte iletim sisteminin yıpranması.',
     ],
     patient: [
       'Çoğu zaman belirtisizdir ve zararsızdır.',
       'Tek başına tedavi gerekmez; nedeni (ilaç, iskemi) bul.',
-      'Üst düzey bloğa ilerleyebilir: özellikle infarkt ya da geniş QRS ile birlikteyse yakından izlenir.',
+      'Üst düzey bloğa ilerleyebilir: özellikle miyokart enfarktüsü ya da geniş QRS ile birlikteyse yakından izlenir.',
     ],
   ),
   'mobitz1': RhythmDeep(
@@ -575,7 +575,7 @@ const Map<String, RhythmDeep> kDeep = {
     causes: [
       'Yüksek vagal tonus, uyku, sporcular.',
       'İlaçlar: beta bloker, kalsiyum kanal blokeri, digoksin.',
-      'İnferior miyokard infarktüsü.',
+      'İnferior miyokart enfarktüsü.',
       'Miyokardit, kalp ameliyatı sonrası.',
     ],
     patient: [
@@ -591,14 +591,14 @@ const Map<String, RhythmDeep> kDeep = {
     ],
     remember: 'PR aralığı sabit kalır. Bir QRS aniden düşer.',
     causes: [
-      'Anterior miyokard infarktüsü ve iletim sistemi hasarı.',
+      'Anterior miyokart enfarktüsü ve iletim sistemi hasarı.',
       'İletim sisteminin yaşa bağlı dejenerasyonu.',
       'Kalp ameliyatı, miyokardit, seyrek olarak ilaç etkisi.',
     ],
     patient: [
       'Her an tam bloğa ve asistoliye ilerleyebilir: tehlikeli bir bloktur.',
-      'Belirti varsa ya da hasta kararsızsa transkutanöz pacing hazırla. Atropin bu düzeyde etkisiz olabilir, bloğu kötüleştirebilir.',
-      'Çoğu zaman kalıcı pacemaker gerekir.',
+      'Belirti varsa ya da hasta kararsızsa transkutan pacing hazırla. Atropin bu düzeyde etkisiz olabilir, bloğu kötüleştirebilir.',
+      'Çoğu zaman kalıcı kalp pili gerekir.',
     ],
   ),
   'av2to1': RhythmDeep(
@@ -608,8 +608,8 @@ const Map<String, RhythmDeep> kDeep = {
     ],
     remember: 'İki P dalgasına bir QRS düşer. P dalgalarının yarısı iletilir.',
     causes: [
-      'Mobitz 1 nedenleri: vagal tonus, ilaçlar, inferior infarkt.',
-      'Mobitz 2 nedenleri: anterior infarkt, iletim sistemi hastalığı.',
+      'Mobitz 1 nedenleri: vagal tonus, ilaçlar, inferior miyokart enfarktüsü.',
+      'Mobitz 2 nedenleri: anterior miyokart enfarktüsü, iletim sistemi hastalığı.',
     ],
     patient: [
       'QRS darsa blok genellikle AV düğümü düzeyindedir. QRS genişse His-Purkinje düzeyi daha olasıdır ve daha tehlikelidir.',
@@ -625,7 +625,7 @@ const Map<String, RhythmDeep> kDeep = {
     ],
     remember: 'P dalgaları ve QRS’ler kendi düzeninde ilerler. Birbirleriyle ilişkili değildir.',
     causes: [
-      'İnferior ya da anterior miyokard infarktüsü.',
+      'İnferior ya da anterior miyokart enfarktüsü.',
       'İletim sisteminin yaşa bağlı fibrozisi (en sık kronik neden).',
       'İlaç zehirlenmesi: beta bloker, kalsiyum kanal blokeri, digoksin.',
       'Kalp ameliyatı, miyokardit, Lyme hastalığı, doğuştan.',
@@ -633,24 +633,24 @@ const Map<String, RhythmDeep> kDeep = {
     patient: [
       'Kaçış hızı düşük olduğu için hasta çoğunlukla belirtilidir: bayılma, hipotansiyon, nefes darlığı.',
       'Kaçış ritmi geniş ve yavaşsa kararsızlık riski yüksektir.',
-      'Belirti varsa transkutanöz pacing; atropin çoğu zaman etkisizdir.',
-      'Kalıcı pacemaker çoğu zaman gerekir.',
+      'Belirti varsa transkutan pacing; atropin çoğu zaman etkisizdir.',
+      'Kalıcı kalp pili çoğu zaman gerekir.',
     ],
   ),
   'paced': RhythmDeep(
     how: [
-      'Kalp pili ventriküle (ya da atriyuma) çok kısa bir elektrik darbesi gönderir. Şeritte bu darbe ince, dik bir çizgi olarak görülür: pacing spike.',
-      'Spike’ın ardından gelen QRS çoğu zaman geniştir, çünkü uyarı normal yoldan değil pil elektrotundan yayılır.',
+      'Kalp pili ventriküle (ya da atriyuma) çok kısa bir elektrik darbesi gönderir. Şeritte bu darbe ince, dik bir çizgi olarak görülür: uyarı çizgisi (spike).',
+      'Uyarı çizgisinin ardından gelen QRS çoğu zaman geniştir, çünkü uyarı normal yoldan değil pilin elektrotundan yayılır.',
     ],
     remember: 'Uyarı çizgisinden sonra QRS görünüyorsa yakalama var. QRS görünmüyorsa yakalama yok.',
     causes: [
       'Hastalıklı sinüs sendromu, tam AV blok ve diğer bradikardi nedenleri.',
-      'Geçici pacing: akut infarkt, kalp ameliyatı, ilaç zehirlenmesi.',
-      'Kalıcı pacemaker: yavaş nabız ya da iletim bozukluğu.',
+      'Geçici pacing: akut miyokart enfarktüsü, kalp ameliyatı, ilaç zehirlenmesi.',
+      'Kalıcı kalp pili: yavaş nabız ya da iletim bozukluğu.',
     ],
     patient: [
-      'Pil çalışıyorsa her spike’ı bir QRS izler (yakalama).',
-      'Spike var ama QRS yoksa yakalama kaybı var: pil enerjisi, elektrot ve kabloları kontrol et; hasta kararsızsa acil yaklaşım gerekir.',
+      'Pil düzgün çalışıyorsa her uyarı çizgisini bir QRS izler (yakalama).',
+      'Uyarı çizgisi var ama QRS yoksa yakalama kaybı vardır: pilin enerjisi, elektrot ve kablolar kontrol edilmeli; hasta kararsızsa acil müdahale gerekir.',
       'Elektriksel yakalama, mekanik yakalamayı garanti etmez: nabzı elle kontrol et.',
     ],
   ),

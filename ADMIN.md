@@ -4,10 +4,21 @@ Her kullanıcıyı Firebase konsolundan görebilir ve elle düzenleyebilirsin. �
 
 | Koleksiyon | Kim yazar | Ne işe yarar |
 |---|---|---|
-| `players/{uid}` | Uygulama | Kullanıcının tam özeti. **Sadece okumak için.** Burada değiştirdiğin her şey bir sonraki eşitlemede üzerine yazılır. |
+| `players/{uid}` | Uygulama + sen | Kullanıcının tam özeti. Aşağıdaki alanları **doğrudan burada değiştirebilirsin**; uygulama bir sonraki eşitlemede değişikliği cihaza uygular ve artık üzerine yazmaz. |
 | `grants/{uid}` | Sen (konsol) | Pro, kalpler, gizleme ve tek seferlik düzenlemeler. Uygulama bu belgeyi yazamaz, sadece okur. |
+| `users/{uid}` | Uygulama + sen | Tüm zamanlar sıralaması. Burada `name` ya da `xp` değiştirirsen o da cihaza uygulanır. |
 
 Uygulama bu belgeleri açılışta, öne gelince, ders/sınav bitince ve sıralama açılınca eşitler. Kullanıcı çevrimdışıysa değişiklik internete bağlandığı ilk anda uygulanır.
+
+## En kolay yol: `players/{uid}` belgesini doğrudan düzenle
+
+Uygulama `players` belgesine en son ne yazdığını cihazda saklar. Bir sonraki eşitlemede (açılış, öne gelme, ders bitişi) sunucudaki değer bundan farklıysa onu senin değiştirdiğini anlar: değeri cihaza uygular, sonra belgeyi yeniden yazar. Böylece kullanıcı uygulamayı açıp kapatınca senin yazdığın değer kaybolmaz.
+
+Değiştirebileceğin alanlar: `name`, `xp`, `weekXp`, `todayXp`, `streak`, `bestStreak`, `league`, `freezes`, `goldHearts`, `blitzBest`, `bestCombo`, `lessons` (`dersId:yıldız` listesi), `pro` (true/false), `lessonHearts`, `unlimitedHearts`, `boardHidden`.
+
+- `pro: true` konsoldan Pro verir; `false` konsol ve PIN Pro'sunu kapatır (mağaza aboneliği etkilenmez).
+- `grants/{uid}` belgesinde aynı ayar **yazılıysa** (örneğin `pro`), her eşitlemede `grants` kazanır.
+- Kullanıcının o güne kadar hiç başarılı eşitlemesi olmadıysa (uygulamanın bu sürümüyle ilk açılış), ilk eşitleme yalnızca yazar; düzenlemeyi ondan sonra yap.
 
 ## Kullanıcıyı bulmak
 
@@ -19,7 +30,7 @@ Uygulama bu belgeleri açılışta, öne gelince, ders/sınav bitince ve sırala
 
 ## Kalıcı ayarlar (`grants/{uid}`)
 
-Belge yoksa oluştur (Belge kimliği = uid). Bu alanlar her eşitlemede okunur; silersen ya da `false` yaparsan geri alınır.
+Belge yoksa oluştur (Belge kimliği = uid). Bu alanlar her eşitlemede okunur. Yalnızca belgede **yazılı olan** alanlar uygulanır; daha önce yazdığın bir alanı silersen varsayılana döner, `false` yaparsan kapanır.
 
 | Alan | Tür | Etki |
 |---|---|---|
@@ -36,7 +47,7 @@ XP, seri, altın kalp gibi kullanıcının oynadıkça değişen değerleri bir 
 1. `grants/{uid}` belgesine `set` adında **map** alanı ekle ve içine değiştirmek istediğin alanları yaz.
 2. `rev` adında **number** alanını bir artır (ilk seferde `1`, sonra `2`, `3`...).
 
-Cihaz `rev` değerini son uyguladığından büyük görünce `set`'i **bir kez** uygular. Aynı `rev` tekrar uygulanmaz. Uygulandığını `players/{uid}.adminRevApplied` ile görürsün.
+Cihaz `rev` değerini son uyguladığından büyük görünce `set`'i **bir kez** uygular. `rev`'i artırmayı unutsan da `set`'in içeriğini değiştirdiğinde yeni içerik bir kez uygulanır. Aynı içerik tekrar uygulanmaz. Uygulandığını `players/{uid}.adminRevApplied` ile görürsün.
 
 `set` içinde kullanılabilen alanlar (yazmadığın alan değişmez):
 

@@ -122,8 +122,8 @@ class _CollectionBar extends StatelessWidget {
           const SizedBox(height: Space.sm),
           Text(
             left == 0
-                ? t('Tam koleksiyon! Tüm ritimleri topladın.', 'Full collection! You have collected every rhythm.')
-                : enForm(t('Tam koleksiyona sadece {0} ritim kaldı!', 'Only {0} rhythms left for the full collection!', [left]), left,
+                ? t('Koleksiyon tamam! Bütün ritimleri topladın.', 'Full collection! You have collected every rhythm.')
+                : enForm(t('Koleksiyonu tamamlamana yalnızca {0} ritim kaldı!', 'Only {0} rhythms left for the full collection!', [left]), left,
                     one: 'Only 1 rhythm left for the full collection!'),
             style: Txt.small.copyWith(color: C.englishName),
           ),
@@ -662,7 +662,7 @@ class VerifyPanel extends StatelessWidget {
       icon: Icons.verified_rounded,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(
-          t('Her bölümün dayandığı kılavuzu burada bulabilirsin. Yayıncı sayfasını açmak için kılavuza dokun.',
+          t('Kartın her bölümü aşağıdaki kılavuzlara dayanır. Kılavuzun yayıncı sayfasını açmak için üzerine dokun.',
               'Each part of this card is based on the guidelines below. Tap a label to open the guideline on the publisher’s page.'),
           style: Txt.small,
         ),

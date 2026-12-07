@@ -1028,7 +1028,7 @@ List<CaseStudy> get kCases => [
           status: t('72 yaşında erkek, bugün iki kez bayılmış. Nabız dakikada 34, kan basıncı 78/44, soğuk ve terli.', 'A 72-year-old man fainted twice today. Heart rate 34 per minute, blood pressure 78/44, cold and sweaty.'),
           question: t('Monitördeki ritim ve önceliğin ne?', 'What is the rhythm and your priority?'),
           options: [
-            t('Tam AV blok, hasta kararsız: transkutanöz pacing hazırla, atropin bunu geciktirmesin', 'Complete AV block, unstable: prepare transcutaneous pacing and do not let atropine delay it'),
+            t('Tam AV blok, hasta kararsız: transkutan pacing hazırla, atropin bunu geciktirmesin', 'Complete AV block, unstable: prepare transcutaneous pacing and do not let atropine delay it'),
             t('Birinci derece AV blok: yalnızca izle', 'First-degree AV block: just observe'),
             t('Asenkron şok ver', 'Give an unsynchronized shock'),
             t('Adenozin 6 mg ver', 'Give adenosine 6 mg'),
@@ -1039,7 +1039,7 @@ List<CaseStudy> get kCases => [
         ),
         CaseStage(
           stripId: 'paced',
-          status: t('Transkutanöz pacing başladı. Her uyarı çizgisinin ardından geniş bir QRS görünüyor.', 'Transcutaneous pacing has started. A wide QRS follows every pacing spike.'),
+          status: t('Transkutan pacing başladı. Her uyarı çizgisinin ardından geniş bir QRS görünüyor.', 'Transcutaneous pacing has started. A wide QRS follows every pacing spike.'),
           question: t('Yakalamanın gerçek olduğunu nasıl doğrularsın?', 'How do you confirm real capture?'),
           options: [
             t('Femoral nabzı da kontrol et: elektriksel yakalamaya nabız eşlik etmeli', 'Also feel the femoral pulse: electrical capture must come with a pulse'),
@@ -1060,7 +1060,7 @@ List<CaseStudy> get kCases => [
             t('Asenkron şok ver', 'Give an unsynchronized shock'),
             t('Adenozin ver', 'Give adenosine'),
           ],
-          explain: t('Transkutanöz pacing ağrılıdır: analjezi ve sedasyon gerekir. Bu geçici bir köprüdür; transvenöz ya da kalıcı pil için uzman değerlendirmesi istenir.',
+          explain: t('Transkutan pacing ağrılıdır: analjezi ve sedasyon gerekir. Bu geçici bir köprüdür; transvenöz ya da kalıcı pil için uzman değerlendirmesi istenir.',
               'Transcutaneous pacing is painful and needs analgesia and sedation. It is a temporary bridge; arrange specialist review for transvenous or permanent pacing.'),
         ),
       ]),
@@ -1116,7 +1116,7 @@ List<CaseStudy> get kCases => [
             t('Önce amiodaron 300 mg', 'Amiodarone 300 mg first'),
             t('Adenozin 6 mg', 'Adenosine 6 mg'),
           ],
-          explain: t('Nabızsız polimorf ventriküler taşikardi, ventriküler fibrilasyon gibi tedavi edilir: hemen defibrilasyon. Sürekli değişen QRS’ye cihaz senkronize olamaz.',
+          explain: t('Nabızsız polimorfik ventriküler taşikardi, ventriküler fibrilasyon gibi tedavi edilir: hemen defibrilasyon. Sürekli değişen QRS’ye cihaz senkronize olamaz.',
               'Pulseless polymorphic ventricular tachycardia is treated like ventricular fibrillation: defibrillate at once. The device cannot synchronize to a constantly changing QRS.'),
         ),
         CaseStage(

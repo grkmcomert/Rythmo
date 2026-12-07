@@ -79,21 +79,21 @@
   {
     "k": "0f564701",
     "en": "Asystole is not shocked: CPR + epinephrine. Check the cables, lead and gain.",
-    "tr": "Asistoli şoklanmaz: CPR + adrenalin. Kabloları, derivasyonu ve kazancı kontrol et.",
+    "tr": "Asistoli şoklanmaz: CPR ve adrenalin. Kabloları, derivasyonu ve kazancı kontrol et.",
     "ctx": "course.dart:329",
     "part": "course"
   },
   {
     "k": "b2e7b090",
     "en": "There is an organized rhythm but no pulse: this is PEA. No shock, CPR + epinephrine, the H's and T's.",
-    "tr": "Monitörde düzenli bir ritim var ama nabız yok: bu PEA’dır. Şok yok, CPR + adrenalin, H’ler ve T’ler.",
+    "tr": "Monitörde düzenli bir ritim var ama nabız yok: bu PEA’dır. Şok yok, CPR ve adrenalin, H’ler ve T’ler.",
     "ctx": "course.dart:330",
     "part": "course"
   },
   {
     "k": "fa534865",
     "en": "A slow, wide rhythm without a pulse is managed as PEA: no shock, CPR + epinephrine.",
-    "tr": "Nabızsız yavaş, geniş bir ritim PEA olarak yönetilir: şok yok, CPR + adrenalin.",
+    "tr": "Nabızsız yavaş, geniş bir ritim PEA olarak yönetilir: şok yok, CPR ve adrenalin.",
     "ctx": "course.dart:331",
     "part": "course"
   },
@@ -114,7 +114,7 @@
   {
     "k": "42256751",
     "en": "No shock: CPR + epinephrine",
-    "tr": "Hayır, şok yok: CPR + adrenalin",
+    "tr": "Hayır, şok yok: CPR ve adrenalin",
     "ctx": "course.dart:341",
     "part": "course"
   },
@@ -156,7 +156,7 @@
   {
     "k": "60d18c6a",
     "en": "Read these four lines once. After that it all flows like a game.",
-    "tr": "Aşağıdaki dört satırı bir kez oku. Sonrası bir oyun gibi akıp gidiyor.",
+    "tr": "Bu dört satırı bir kez oku; gerisi oyun gibi akıp gidecek.",
     "ctx": "course.dart:476",
     "part": "course"
   },
@@ -191,7 +191,7 @@
   {
     "k": "7963ea4a",
     "en": "Irregular rhythm is even easier: count the QRS complexes in a 6-second strip and add a zero. 8 QRS → 80 bpm.",
-    "tr": "Düzensiz ritimde daha da kolay: 6 saniyelik şeritte kaç QRS var? Say, sonuna sıfır ekle. 8 QRS → 80/dk.",
+    "tr": "Ritim düzensizse daha da kolay: 6 saniyelik şeritteki QRS’leri say, sonuna sıfır ekle. 8 QRS → 80/dk.",
     "ctx": "course.dart:535",
     "part": "course"
   },
@@ -331,14 +331,14 @@
   {
     "k": "794204d8",
     "en": "The parts of the QRS",
-    "tr": "QRS’in parçaları",
+    "tr": "QRS’nin parçaları",
     "ctx": "course.dart:437",
     "part": "course"
   },
   {
     "k": "871b93b3",
     "en": "Q wave: the first negative (downward) deflection before the R.",
-    "tr": "Q dalgası: R’dan önceki ilk negatif (aşağı) sapma.",
+    "tr": "Q dalgası: R’den önceki ilk negatif (aşağı) sapma.",
     "ctx": "course.dart:439",
     "part": "course"
   },
@@ -352,7 +352,7 @@
   {
     "k": "5f73d071",
     "en": "S wave: the negative deflection after the R.",
-    "tr": "S dalgası: R’dan sonraki negatif sapma.",
+    "tr": "S dalgası: R’den sonraki negatif sapma.",
     "ctx": "course.dart:441",
     "part": "course"
   },
@@ -373,7 +373,7 @@
   {
     "k": "688fef2f",
     "en": "PR interval: from the start of the P wave to the start of the QRS. Normal is 0.12-0.20 s (3-5 small squares).",
-    "tr": "PR aralığı: P dalgasının başlangıcından QRS’in başlangıcına kadar. Normali 0,12-0,20 sn (3-5 küçük kare).",
+    "tr": "PR aralığı: P dalgasının başlangıcından QRS’nin başlangıcına kadar. Normali 0,12-0,20 sn (3-5 küçük kare).",
     "ctx": "course.dart:488",
     "part": "course"
   },
@@ -394,7 +394,7 @@
   {
     "k": "f4e58af6",
     "en": "QT interval: from the start of the QRS to the end of the T wave. It changes with heart rate; at normal rates it is roughly shorter than half the distance between two R waves. A long QT raises the risk of torsades de pointes.",
-    "tr": "QT aralığı: QRS’in başlangıcından T dalgasının sonuna kadar. Kalp hızıyla değişir; normal hızda kabaca iki R dalgası arasındaki mesafenin yarısından kısadır. Uzun QT, torsades de pointes riskini artırır.",
+    "tr": "QT aralığı: QRS’nin başlangıcından T dalgasının sonuna kadar. Kalp hızıyla değişir; normal hızda kabaca iki R dalgası arasındaki mesafenin yarısından kısadır. Uzun QT, torsades de pointes riskini artırır.",
     "ctx": "course.dart:491",
     "part": "course"
   },
@@ -471,7 +471,7 @@
   {
     "k": "8f929f72",
     "en": "If the intervals differ, it is irregular. If there is no pattern at all, it is called irregularly irregular.",
-    "tr": "Aralıklar birbirinden farklıysa düzensizdir. Hiçbir örüntü yoksa buna düzensiz düzensiz denir.",
+    "tr": "Aralıklar birbirinden farklıysa düzensizdir. Hiçbir örüntü yoksa buna tamamen düzensiz denir.",
     "ctx": "course.dart:534",
     "part": "course"
   },
@@ -506,7 +506,7 @@
   {
     "k": "354f911e",
     "en": "The answers to these five steps give you the name of the rhythm.",
-    "tr": "Bu beş adımın cevapları ritmin adını koydurur.",
+    "tr": "Bu beş sorunun cevabı ritmin adını verir.",
     "ctx": "course.dart:545",
     "part": "course"
   },
@@ -527,7 +527,7 @@
   {
     "k": "e6f607e6",
     "en": "No pulse means cardiac arrest; the rhythm only decides which path you take.",
-    "tr": "Nabız yoksa bu bir kalp durmasıdır; ritim yalnızca hangi yoldan gideceğini belirler.",
+    "tr": "Nabız yoksa bu bir kalp durmasıdır; ritim yalnızca hangi algoritmayı izleyeceğini belirler.",
     "ctx": "course.dart:552",
     "part": "course"
   },
@@ -548,7 +548,7 @@
   {
     "k": "2a8eb71d",
     "en": "The same rhythm can mean \"watch and wait\" in a stable patient and \"act now\" in an unstable one.",
-    "tr": "Aynı ritim kararlı hastada beklemeye, kararsız hastada acil müdahaleye karar verdirir.",
+    "tr": "Aynı ritim kararlı hastada izlemeyi, kararsız hastada acil müdahaleyi gerektirir.",
     "ctx": "course.dart:556",
     "part": "course"
   },
@@ -856,14 +856,14 @@
   {
     "k": "8fad5048",
     "en": "Q: first negative deflection. R: first positive deflection. S: negative deflection after the R.",
-    "tr": "Q: ilk negatif sapma. R: ilk pozitif sapma. S: R’dan sonraki negatif sapma.",
+    "tr": "Q: ilk negatif sapma. R: ilk pozitif sapma. S: R’den sonraki negatif sapma.",
     "ctx": "course.dart:609",
     "part": "course"
   },
   {
     "k": "f87a5e09",
     "en": "What is the heart’s normal pacemaker?",
-    "tr": "Kalbin normal pacemaker’ı hangisidir?",
+    "tr": "Kalbin doğal uyarı merkezi (pacemaker) hangisidir?",
     "ctx": "course.dart:610",
     "part": "course"
   },
@@ -905,7 +905,7 @@
   {
     "k": "9000ba8f",
     "en": "If the SA node goes silent, at about what rate does an AV node / junctional escape rhythm fire?",
-    "tr": "SA nod susarsa AV nod / kavşak kaçış ritmi yaklaşık hangi hızda çalışır?",
+    "tr": "SA nod susarsa AV nod / nodal kaçış ritmi yaklaşık hangi hızda çalışır?",
     "ctx": "course.dart:617",
     "part": "course"
   },
@@ -1003,7 +1003,7 @@
   {
     "k": "9fde763f",
     "en": "Which strip is irregularly irregular (random R-R intervals)?",
-    "tr": "Hangi şerit düzensiz düzensiz (R-R aralıkları rastgele)?",
+    "tr": "Hangi şerit tamamen düzensiz (R-R aralıkları rastgele)?",
     "ctx": "course.dart:656",
     "part": "course"
   },
@@ -1255,7 +1255,7 @@
   {
     "k": "50ba1ace",
     "en": "Use only letters, numbers, spaces, dots, dashes and underscores.",
-    "tr": "Sadece harf, rakam, boşluk, nokta, tire ve alt çizgi kullan.",
+    "tr": "Yalnızca harf, rakam, boşluk, nokta, tire ve alt çizgi kullanabilirsin.",
     "ctx": "names.dart:16",
     "part": "ui"
   },
@@ -1507,14 +1507,14 @@
   {
     "k": "dffc2874",
     "en": "Full collection! You have collected every rhythm.",
-    "tr": "Tam koleksiyon! Tüm ritimleri topladın.",
+    "tr": "Koleksiyon tamam! Bütün ritimleri topladın.",
     "ctx": "screens_atlas.dart:122",
     "part": "ui"
   },
   {
     "k": "d44ca331",
     "en": "Only {0} rhythms left for the full collection!",
-    "tr": "Tam koleksiyona sadece {0} ritim kaldı!",
+    "tr": "Koleksiyonu tamamlamana yalnızca {0} ritim kaldı!",
     "ctx": "screens_atlas.dart:124",
     "part": "ui"
   },
@@ -1689,7 +1689,7 @@
   {
     "k": "8d76106a",
     "en": "The weekly board and leagues reset every Monday.",
-    "tr": "Haftalık sıralama ve ligler her pazartesi sıfırlanır.",
+    "tr": "Haftalık sıralama ve ligler her pazartesi yeniden başlar.",
     "ctx": "screens_board.dart:185",
     "part": "ui"
   },
@@ -1759,7 +1759,7 @@
   {
     "k": "a989b25b",
     "en": "You earned {0} XP last week. Push a bit harder this week and climb back!",
-    "tr": "Geçen hafta {0} XP topladın. Bu hafta biraz daha çalış, geri çık!",
+    "tr": "Geçen hafta {0} XP topladın. Bu hafta biraz daha gayret et, yeniden yüksel!",
     "ctx": "screens_game.dart:344",
     "part": "ui"
   },
@@ -1906,7 +1906,7 @@
   {
     "k": "c070ff0f",
     "en": "Your record is {0}. {1} more and the record is yours!",
-    "tr": "Rekorun {0}. {1} doğru daha ve yeni rekor senin!",
+    "tr": "Rekorun {0}. {1} doğru daha yaparsan rekor senin!",
     "ctx": "screens_game.dart:867",
     "part": "ui"
   },
@@ -2235,7 +2235,7 @@
   {
     "k": "8ee7f9d1",
     "en": "Let’s take another look.",
-    "tr": "Bir daha bakalım.",
+    "tr": "Yaklaştın, bir daha bak.",
     "ctx": "screens_lesson.dart:36",
     "part": "ui"
   },
@@ -2333,7 +2333,7 @@
   {
     "k": "eb4f0682",
     "en": "If you leave now, your progress in this lesson will be lost.",
-    "tr": "Şimdi çıkarsan bu dersteki ilerlemen kaybolur.",
+    "tr": "Şimdi çıkarsan bu dersteki ilerlemen silinir.",
     "ctx": "screens_lesson.dart:389",
     "part": "ui"
   },
@@ -3061,7 +3061,7 @@
   {
     "k": "bd4fb32d",
     "en": "DELETE MY PROGRESS AND LEADERBOARD ENTRY",
-    "tr": "İLERLEMEYİ VE SIRALAMA KAYDIMI SİL",
+    "tr": "İLERLEMEMİ VE SIRALAMA KAYDIMI SİL",
     "ctx": "screens_profile.dart:165",
     "part": "ui"
   },
@@ -3124,7 +3124,7 @@
   {
     "k": "3f4c626d",
     "en": "You already own this. Tap \"Restore purchases\".",
-    "tr": "Bu ürün zaten satın alınmış. \"Satın alımları geri yükle\"ye dokun.",
+    "tr": "Bu ürüne zaten sahipsin. \"Satın alımları geri yükle\"ye dokun.",
     "ctx": "store.dart:92",
     "part": "ui"
   },
@@ -3208,7 +3208,7 @@
   {
     "k": "8110d040",
     "en": "Irregularly irregular: the intervals are random",
-    "tr": "Düzensiz düzensiz: aralıklar rastgele",
+    "tr": "Tamamen düzensiz: aralıklar rastgele",
     "ctx": "teach.dart:215",
     "part": "course"
   },
@@ -3411,7 +3411,7 @@
   {
     "k": "3e12f7a5",
     "en": "Idioventricular",
-    "tr": "İdyoventriküler",
+    "tr": "İdiyoventriküler",
     "ctx": "course: lesson title",
     "part": "course"
   },
@@ -4097,7 +4097,7 @@
   {
     "k": "769f3da4",
     "en": "You will compare every other rhythm to this one, so learn it well.",
-    "tr": "Diğer tüm ritimleri bununla kıyaslarsın, ezberle.",
+    "tr": "Diğer bütün ritimleri bununla kıyaslayacaksın; iyi öğren.",
     "ctx": "rhythm nsr: recognition tip",
     "part": "rhythms"
   },
@@ -4132,7 +4132,7 @@
   {
     "k": "b4098a14",
     "en": "Under 60 bpm",
-    "tr": "60/dk’nın altı",
+    "tr": "60/dk altı",
     "ctx": "rhythm sinBrady: rate",
     "part": "rhythms"
   },
@@ -4153,7 +4153,7 @@
   {
     "k": "a6e06f77",
     "en": "Everything looks like normal sinus rhythm, but the rate is under 60 bpm.",
-    "tr": "Her şey normal sinüs gibi ama hız 60/dk’nın altında.",
+    "tr": "Her şey normal sinüs gibi ama hız 60/dk altında.",
     "ctx": "rhythm sinBrady: one-sentence clue",
     "part": "rhythms"
   },
@@ -4188,7 +4188,7 @@
   {
     "k": "a0d2d755",
     "en": "No treatment is needed without symptoms. In symptomatic (unstable) bradycardia give atropine; if there is no response, use transcutaneous pacing or an infusion.",
-    "tr": "Belirti yoksa genelde tedavi gerekmez. Belirtili (kararsız) bradikardide atropin, yanıt yoksa transkutanöz pacing veya infüzyon desteği.",
+    "tr": "Belirti yoksa genelde tedavi gerekmez. Belirtili (kararsız) bradikardide atropin, yanıt yoksa transkutan pacing veya infüzyon desteği.",
     "ctx": "rhythm sinBrady: field management (treatment)",
     "part": "rhythms"
   },
@@ -4244,7 +4244,7 @@
   {
     "k": "5be81505",
     "en": "In symptomatic (unstable) bradycardia the first-line drug is atropine. If it does not work, transcutaneous pacing or a dopamine/epinephrine infusion follows.",
-    "tr": "Belirtili (kararsız) bradikardide ilk seçenek atropindir. Yanıt yoksa transkutanöz pacing ya da dopamin/adrenalin infüzyonu gündeme gelir.",
+    "tr": "Belirtili (kararsız) bradikardide ilk seçenek atropindir. Yanıt yoksa transkutan pacing ya da dopamin/adrenalin infüzyonu gündeme gelir.",
     "ctx": "rhythm sinBrady: case explanation",
     "part": "rhythms"
   },
@@ -4426,7 +4426,7 @@
   {
     "k": "614c8eeb",
     "en": "Premature Atrial Contraction",
-    "tr": "Prematüre Atriyal Kontraksiyon",
+    "tr": "Atriyal Erken Atım",
     "ctx": "rhythm pac: name",
     "part": "rhythms"
   },
@@ -4524,7 +4524,7 @@
   {
     "k": "27895a72",
     "en": "The early beat in a PAC has a wide, odd-shaped QRS.",
-    "tr": "PAC’de erken atımın QRS’si geniş ve garip şekillidir.",
+    "tr": "PAC’de erken atımın QRS’si geniş ve bozuk şekillidir.",
     "ctx": "rhythm pac: true/false statement (answer: false)",
     "part": "rhythms"
   },
@@ -4545,7 +4545,7 @@
   {
     "k": "b6f698cc",
     "en": "Irregularly irregular",
-    "tr": "Düzensiz düzensiz",
+    "tr": "Tamamen düzensiz",
     "ctx": "rhythm mat: regularity",
     "part": "rhythms"
   },
@@ -4573,7 +4573,7 @@
   {
     "k": "b2afe76b",
     "en": "Irregularly irregular, rate over 100, at least three different P wave shapes.",
-    "tr": "Düzensiz düzensiz, hız 100 üstü, en az üç farklı P şekli.",
+    "tr": "Tamamen düzensiz, hız 100 üstü, en az üç farklı P şekli.",
     "ctx": "rhythm mat: one-sentence clue",
     "part": "rhythms"
   },
@@ -4657,14 +4657,14 @@
   {
     "k": "4a6ac97c",
     "en": "Irregularly irregular rhythm, no P waves, a quivering baseline, narrow QRS.",
-    "tr": "Ritim düzensiz düzensiz, P dalgası yok, taban çizgisi titrek, QRS dar.",
+    "tr": "Ritim tamamen düzensiz, P dalgası yok, taban çizgisi titrek, QRS dar.",
     "ctx": "rhythm af: one-sentence clue",
     "part": "rhythms"
   },
   {
     "k": "8a840090",
     "en": "The strongest clue is the irregularly irregular rhythm.",
-    "tr": "En güçlü ipucu düzensiz düzensiz ritim.",
+    "tr": "En güçlü ipucu tamamen düzensiz ritim.",
     "ctx": "rhythm af: recognition tip",
     "part": "rhythms"
   },
@@ -4699,7 +4699,7 @@
   {
     "k": "6080657e",
     "en": "In AF the R-R intervals are irregularly irregular.",
-    "tr": "AF’de R-R aralıkları düzensiz düzensizdir.",
+    "tr": "AF’de R-R aralıkları tamamen düzensizdir.",
     "ctx": "rhythm af: true/false statement (answer: true)",
     "part": "rhythms"
   },
@@ -4832,14 +4832,14 @@
   {
     "k": "9eca02af",
     "en": "In atrial flutter the baseline has a sawtooth appearance.",
-    "tr": "Atriyal flutterde taban çizgisi testere dişi görünümündedir.",
+    "tr": "Atriyal flutter’da taban çizgisi testere dişi görünümündedir.",
     "ctx": "rhythm flutter: true/false statement (answer: true)",
     "part": "rhythms"
   },
   {
     "k": "b6b99eef",
     "en": "In atrial flutter the atrial rate is about 60 bpm.",
-    "tr": "Atriyal flutterde atriyum hızı yaklaşık 60/dk’dır.",
+    "tr": "Atriyal flutter’da atriyum hızı yaklaşık 60/dk’dır.",
     "ctx": "rhythm flutter: true/false statement (answer: false)",
     "part": "rhythms"
   },
@@ -4972,7 +4972,7 @@
   {
     "k": "e3be7981",
     "en": "Junctional (Nodal) Rhythm",
-    "tr": "Junctional (Nodal) Ritim",
+    "tr": "Nodal (Kavşak) Ritim",
     "ctx": "rhythm junctional: name",
     "part": "rhythms"
   },
@@ -4986,7 +4986,7 @@
   {
     "k": "8679e62d",
     "en": "Absent, inverted, or right behind the QRS",
-    "tr": "Yok, ters ya da QRS’in hemen arkasında",
+    "tr": "Yok, ters ya da QRS’nin hemen arkasında",
     "ctx": "rhythm junctional: P wave",
     "part": "rhythms"
   },
@@ -5021,14 +5021,14 @@
   {
     "k": "dcf913fc",
     "en": "The P wave is either absent, inverted, or right behind the QRS.",
-    "tr": "P dalgası ya yok, ya ters, ya da QRS’in hemen arkasında.",
+    "tr": "P dalgası ya yok, ya ters, ya da QRS’nin hemen arkasında.",
     "ctx": "rhythm junctional: recognition tip",
     "part": "rhythms"
   },
   {
     "k": "db07afb1",
     "en": "The rate is 40-60 bpm. At 60-100 it is accelerated junctional, above 100 it is junctional tachycardia.",
-    "tr": "Hız 40-60/dk. 60-100 ise akselere junctional, 100 üstüyse junctional taşikardi.",
+    "tr": "Hız 40-60/dk. 60-100 ise hızlanmış nodal, 100 üstüyse nodal taşikardi.",
     "ctx": "rhythm junctional: recognition tip",
     "part": "rhythms"
   },
@@ -5049,21 +5049,21 @@
   {
     "k": "d2d3085d",
     "en": "In a junctional rhythm the P wave may be inverted or not visible at all.",
-    "tr": "Junctional ritimde P dalgası ters olabilir ya da hiç görülmeyebilir.",
+    "tr": "Nodal ritimde P dalgası ters olabilir ya da hiç görülmeyebilir.",
     "ctx": "rhythm junctional: true/false statement (answer: true)",
     "part": "rhythms"
   },
   {
     "k": "41f1a1b2",
     "en": "The typical rate of a junctional rhythm is 100-150 bpm.",
-    "tr": "Junctional ritmin tipik hızı 100-150/dk’dır.",
+    "tr": "Nodal ritmin tipik hızı 100-150/dk’dır.",
     "ctx": "rhythm junctional: true/false statement (answer: false)",
     "part": "rhythms"
   },
   {
     "k": "8476548f",
     "en": "Premature Ventricular Contraction",
-    "tr": "Prematüre Ventriküler Kontraksiyon",
+    "tr": "Ventriküler Erken Atım",
     "ctx": "rhythm pvc: name",
     "part": "rhythms"
   },
@@ -5091,7 +5091,7 @@
   {
     "k": "637c257a",
     "en": "Wide and odd-shaped",
-    "tr": "Geniş ve garip şekilli",
+    "tr": "Geniş ve bozuk şekilli",
     "ctx": "rhythm pvc: QRS",
     "part": "rhythms"
   },
@@ -5105,14 +5105,14 @@
   {
     "k": "47a7dd0d",
     "en": "An early, wide, odd-shaped QRS. No P wave before it, the T wave points the opposite way, then a long pause.",
-    "tr": "Erken gelen, geniş ve garip şekilli QRS. Öncesinde P yok, T ters yönde, ardından uzun bir duraklama.",
+    "tr": "Erken gelen, geniş ve bozuk şekilli QRS. Öncesinde P yok, T ters yönde, ardından uzun bir duraklama.",
     "ctx": "rhythm pvc: one-sentence clue",
     "part": "rhythms"
   },
   {
     "k": "afe16c41",
     "en": "A wide and odd-shaped QRS.",
-    "tr": "Geniş ve garip şekilli QRS.",
+    "tr": "Geniş ve bozuk şekilli QRS.",
     "ctx": "rhythm pvc: recognition tip",
     "part": "rhythms"
   },
@@ -5126,7 +5126,7 @@
   {
     "k": "eccf535d",
     "en": "The T wave points opposite to the QRS.",
-    "tr": "T dalgası QRS’e ters yönde.",
+    "tr": "T dalgası QRS’ye ters yönde.",
     "ctx": "rhythm pvc: recognition tip",
     "part": "rhythms"
   },
@@ -5140,7 +5140,7 @@
   {
     "k": "5d3bb06a",
     "en": "An occasional PVC is usually harmless. Three or more in a row = VT. In acute MI, frequent PVCs and the \"R on T\" phenomenon carry a risk of VT/VF.",
-    "tr": "Tek tük PVC genelde zararsızdır. Arka arkaya 3 ve üstü PVC = VT. Akut MI’da sık PVC ve “R on T” fenomeni VT/VF riski taşır.",
+    "tr": "Ara sıra görülen PVC genelde zararsızdır. Art arda 3 ve üstü PVC = VT. Akut MI’da sık PVC ve “R on T” fenomeni VT/VF riski taşır.",
     "ctx": "rhythm pvc: field management (treatment)",
     "part": "rhythms"
   },
@@ -5168,7 +5168,7 @@
   {
     "k": "02148450",
     "en": "Regularly irregular (normal, PVC, normal, PVC)",
-    "tr": "Düzenli düzensiz (normal, PVC, normal, PVC)",
+    "tr": "Düzenli aralıklarla düzensiz (normal, PVC, normal, PVC)",
     "ctx": "rhythm bigeminy: regularity",
     "part": "rhythms"
   },
@@ -5224,7 +5224,7 @@
   {
     "k": "9c517493",
     "en": "Two PVCs in a row are called a couplet.",
-    "tr": "İki PVC arka arkaya gelirse buna couplet denir.",
+    "tr": "İki PVC art arda gelirse buna couplet denir.",
     "ctx": "rhythm bigeminy: recognition tip",
     "part": "rhythms"
   },
@@ -5259,7 +5259,7 @@
   {
     "k": "e47b5ae7",
     "en": "Idioventricular Rhythm",
-    "tr": "İdyoventriküler Ritim",
+    "tr": "İdiyoventriküler Ritim",
     "ctx": "rhythm idio: name",
     "part": "rhythms"
   },
@@ -5273,7 +5273,7 @@
   {
     "k": "f789915a",
     "en": "The ventricle is left on its own and becomes the pacemaker: slow, wide, no P waves. The last safety net.",
-    "tr": "Ventrikül tek başına kalıp pacemaker olur: yavaş, geniş, P yok. Son sigorta gibi.",
+    "tr": "Üstteki merkezler susunca uyarıyı ventrikül kendisi üretir: yavaş, geniş QRS’li, P’siz bir ritim. Kalbin son sigortası gibidir.",
     "ctx": "rhythm idio: summary",
     "part": "rhythms"
   },
@@ -5301,35 +5301,35 @@
   {
     "k": "09ca2821",
     "en": "At 40-100 bpm it is called accelerated idioventricular rhythm (AIVR).",
-    "tr": "Hız 40-100 olursa akselere idyoventriküler ritim (AIVR) denir.",
+    "tr": "Hız 40-100 olursa hızlanmış idiyoventriküler ritim (AIVR) denir.",
     "ctx": "rhythm idio: recognition tip",
     "part": "rhythms"
   },
   {
     "k": "92668776",
     "en": "It is an escape rhythm: do not suppress it with antiarrhythmics (lidocaine, amiodarone), the heart could lose its last pacemaker.",
-    "tr": "Kaçış ritmidir: antiaritmik ilaçla (lidokain, amiodaron) baskılanmaz, kalbin son pacemaker’ı susabilir.",
+    "tr": "Kaçış ritmidir: antiaritmik ilaçla (lidokain, amiodaron) bastırılmaz, yoksa kalbin son uyarı odağı susabilir.",
     "ctx": "rhythm idio: recognition tip",
     "part": "rhythms"
   },
   {
     "k": "2be3a727",
     "en": "Pulse first: if there is no pulse, manage it as PEA (CPR + epinephrine, no shock). With a pulse and symptoms, follow the bradycardia algorithm (atropine, transcutaneous pacing). Do not give antiarrhythmics.",
-    "tr": "Önce nabız: nabız yoksa PEA gibi yönet (CPR + adrenalin, şok yok). Nabız var ve belirtiliyse bradikardi algoritması (atropin, transkutanöz pacing). Antiaritmik verme.",
+    "tr": "Önce nabız: nabız yoksa PEA gibi yönet (CPR ve adrenalin, şok yok). Nabız var ve belirtiliyse bradikardi algoritması (atropin, transkutan pacing). Antiaritmik verme.",
     "ctx": "rhythm idio: field management (treatment)",
     "part": "rhythms"
   },
   {
     "k": "06f90f57",
     "en": "In idioventricular rhythm there is no P wave and the QRS is wide.",
-    "tr": "İdyoventriküler ritimde P dalgası yoktur ve QRS geniştir.",
+    "tr": "İdiyoventriküler ritimde P dalgası yoktur ve QRS geniştir.",
     "ctx": "rhythm idio: true/false statement (answer: true)",
     "part": "rhythms"
   },
   {
     "k": "6539a3a9",
     "en": "The rate of idioventricular rhythm is usually 60-100 bpm.",
-    "tr": "İdyoventriküler ritmin hızı genellikle 60-100/dk’dır.",
+    "tr": "İdiyoventriküler ritmin hızı genellikle 60-100/dk’dır.",
     "ctx": "rhythm idio: true/false statement (answer: false)",
     "part": "rhythms"
   },
@@ -5364,7 +5364,7 @@
   {
     "k": "11d7a5a5",
     "en": "A fast, wide and regular rhythm that starts in the ventricles: similar-looking wide QRS complexes follow one another.",
-    "tr": "Ventrikülden kaynaklanan hızlı, geniş ve düzenli ritim: birbirine benzeyen geniş QRS’ler arka arkaya dizilir.",
+    "tr": "Ventrikülden kaynaklanan hızlı, geniş ve düzenli ritim: birbirine benzeyen geniş QRS’ler art arda dizilir.",
     "ctx": "rhythm vt: summary",
     "part": "rhythms"
   },
@@ -5378,7 +5378,7 @@
   {
     "k": "30975492",
     "en": "3 or more PVCs in a row at a rate over 100 = VT.",
-    "tr": "Arka arkaya 3 ya da daha fazla PVC ve hız 100 üstü = VT.",
+    "tr": "Art arda 3 ya da daha fazla PVC ve hız 100 üstü = VT.",
     "ctx": "rhythm vt: recognition tip",
     "part": "rhythms"
   },
@@ -5483,7 +5483,7 @@
   {
     "k": "6aa6028f",
     "en": "\"Twisting of the points\": the QRS amplitude swells and shrinks as if the rhythm were twisting around an axis.",
-    "tr": "“Noktaların dönmesi”: QRS’lerin genliği artıp azalarak bir eksen etrafında dönüyormuş gibi görünür.",
+    "tr": "“Uçların burkulması”: QRS’lerin genliği artıp azalır, tepeler bir eksen etrafında dönüyormuş gibi görünür.",
     "ctx": "rhythm torsades: summary",
     "part": "rhythms"
   },
@@ -5497,7 +5497,7 @@
   {
     "k": "9fc51879",
     "en": "A spindle (bobbin) look.",
-    "tr": "İplik makarası (iğ) görünümü.",
+    "tr": "İğ (iplik makarası) görünümü.",
     "ctx": "rhythm torsades: recognition tip",
     "part": "rhythms"
   },
@@ -5525,7 +5525,7 @@
   {
     "k": "2340b5c9",
     "en": "Sustained torsades calls for an immediate unsynchronized shock. If there is no pulse, start CPR. For recurrences with long QT, consider IV magnesium sulfate. Stop triggering drugs and correct electrolytes.",
-    "tr": "Devam eden torsades’te hemen asenkron şok uygula. Nabız yoksa CPR’a başla. Uzamış QT ile tekrarlayan ataklarda IV magnezyum sülfatı değerlendir. Tetikleyici ilaçları kes ve elektrolitleri düzelt.",
+    "tr": "Devam eden torsades’ta hemen asenkron şok uygula. Nabız yoksa CPR’a başla. Uzamış QT ile tekrarlayan ataklarda IV magnezyum sülfatı değerlendir. Tetikleyici ilaçları kes ve elektrolitleri düzelt.",
     "ctx": "rhythm torsades: field management (treatment)",
     "part": "rhythms"
   },
@@ -5539,7 +5539,7 @@
   {
     "k": "eba2fc1d",
     "en": "In torsades de pointes the QRS amplitude always stays constant.",
-    "tr": "Torsades de pointes’te QRS’lerin genliği hep sabit kalır.",
+    "tr": "Torsades de pointes’ta QRS’lerin genliği hep sabit kalır.",
     "ctx": "rhythm torsades: true/false statement (answer: false)",
     "part": "rhythms"
   },
@@ -5658,7 +5658,7 @@
   {
     "k": "096f7d13",
     "en": "Immediate CPR + asynchronous defibrillation. After each shock, 2 minutes of CPR, then a rhythm check. Epinephrine after the second shock; amiodarone or lidocaine if VF persists.",
-    "tr": "Hemen CPR + asenkron defibrilasyon. Her şoktan sonra 2 dk CPR, sonra ritim kontrolü. İkinci şoktan sonra adrenalin; VF sürerse amiodaron ya da lidokain.",
+    "tr": "Hemen CPR ve asenkron defibrilasyon. Her şoktan sonra 2 dk CPR, sonra ritim kontrolü. İkinci şoktan sonra adrenalin; VF sürerse amiodaron ya da lidokain.",
     "ctx": "rhythm vf: field management (treatment)",
     "part": "rhythms"
   },
@@ -5875,7 +5875,7 @@
   {
     "k": "619c0703",
     "en": "CPR + epinephrine as soon as possible, no shock. H's: hypovolemia, hypoxia, acidosis, low/high potassium, hypothermia. T's: tension pneumothorax, tamponade, toxins, thrombosis.",
-    "tr": "CPR + mümkün olan en kısa sürede adrenalin, şok yok. H’ler: hipovolemi, hipoksi, asidoz, hipo/hiperkalemi, hipotermi. T’ler: tansiyon pnömotoraksı, tamponad, toksinler, trombozlar.",
+    "tr": "CPR ve mümkün olan en kısa sürede adrenalin, şok yok. H’ler: hipovolemi, hipoksi, asidoz, hipo/hiperkalemi, hipotermi. T’ler: tansiyon pnömotoraksı, tamponad, toksinler, trombozlar.",
     "ctx": "rhythm pea: field management (treatment)",
     "part": "rhythms"
   },
@@ -5910,7 +5910,7 @@
   {
     "k": "584b5e70",
     "en": "Organized rhythm + no pulse = PEA. Always look at the patient and check the pulse, not just the monitor.",
-    "tr": "Organize ritim + nabız yok = PEA. Monitörle birlikte her zaman hastaya ve nabza bak.",
+    "tr": "Organize ritim var, nabız yok = PEA. Monitörle birlikte her zaman hastaya ve nabza bak.",
     "ctx": "rhythm pea: case explanation",
     "part": "rhythms"
   },
@@ -6036,7 +6036,7 @@
   {
     "k": "d51f98f6",
     "en": "Irregular (in groups)",
-    "tr": "Düzensiz (gruplar halinde)",
+    "tr": "Düzensiz (gruplar hâlinde)",
     "ctx": "rhythm mobitz1: regularity",
     "part": "rhythms"
   },
@@ -6064,7 +6064,7 @@
   {
     "k": "4463b6b6",
     "en": "The PR keeps lengthening, finally a P is not followed by a QRS, and the rhythm comes in groups.",
-    "tr": "PR giderek uzuyor, sonunda bir P’yi QRS izlemiyor, ritim gruplar halinde.",
+    "tr": "PR giderek uzuyor, sonunda bir P’yi QRS izlemiyor, ritim gruplar hâlinde.",
     "ctx": "rhythm mobitz1: one-sentence clue",
     "part": "rhythms"
   },
@@ -6078,7 +6078,7 @@
   {
     "k": "1c26c821",
     "en": "You see grouped beating.",
-    "tr": "Gruplar halinde atım (grouped beating) görürsün.",
+    "tr": "Gruplar hâlinde atım (grouped beating) görürsün.",
     "ctx": "rhythm mobitz1: recognition tip",
     "part": "rhythms"
   },
@@ -6190,7 +6190,7 @@
   {
     "k": "24e776ab",
     "en": "It can progress to complete block; a permanent pacemaker is usually indicated. If unstable, transcutaneous pacing; atropine may not work.",
-    "tr": "Tam bloğa ilerleyebilir; çoğunlukla kalıcı pacemaker endikasyonu vardır. Kararsızsa transkutanöz pacing, atropin etkisiz kalabilir.",
+    "tr": "Tam bloğa ilerleyebilir; çoğunlukla kalıcı kalp pili endikasyonu vardır. Kararsızsa transkutan pacing, atropin etkisiz kalabilir.",
     "ctx": "rhythm mobitz2: field management (treatment)",
     "part": "rhythms"
   },
@@ -6295,7 +6295,7 @@
   {
     "k": "4d877725",
     "en": "If unstable, transcutaneous pacing; atropine may not work with a wide-QRS escape. A permanent pacemaker is usually needed.",
-    "tr": "Kararsızsa transkutanöz pacing; geniş QRS’li kaçışta atropin etkisiz olabilir. Çoğunlukla kalıcı pacemaker gerekir.",
+    "tr": "Kararsızsa transkutan pacing; geniş QRS’li kaçışta atropin etkisiz olabilir. Çoğunlukla kalıcı kalp pili gerekir.",
     "ctx": "rhythm av3: field management (treatment)",
     "part": "rhythms"
   },
@@ -6323,7 +6323,7 @@
   {
     "k": "4df1ee03",
     "en": "Prepare transcutaneous pacing",
-    "tr": "Transkutanöz pacing hazırlığı",
+    "tr": "Transkutan pacing hazırlığı",
     "ctx": "rhythm av3: case option (CORRECT)",
     "part": "rhythms"
   },
@@ -6344,7 +6344,7 @@
   {
     "k": "263653db",
     "en": "In unstable complete AV block, prepare transcutaneous pacing. Atropine may fail, and adenosine and shocks have no place here.",
-    "tr": "Kararsız tam AV blokta transkutanöz pacing hazırlanır. Atropin etkisiz kalabilir, adenozin ve şok yeri değildir.",
+    "tr": "Kararsız tam AV blokta transkutan pacing hazırlanır. Atropin etkisiz kalabilir, adenozin ve şok yeri değildir.",
     "ctx": "rhythm av3: case explanation",
     "part": "rhythms"
   },
@@ -6365,14 +6365,14 @@
   {
     "k": "735ff403",
     "en": "Absent or an atrial spike",
-    "tr": "Yok ya da atriyal spike",
+    "tr": "Yok ya da atriyal uyarı çizgisi",
     "ctx": "rhythm paced: P wave",
     "part": "rhythms"
   },
   {
     "k": "672452cf",
     "en": "Set by the device (QRS right after the spike)",
-    "tr": "Cihaz belirler (spike’ın hemen ardından QRS)",
+    "tr": "Cihaz belirler (uyarı çizgisinin hemen ardından QRS)",
     "ctx": "rhythm paced: PR interval",
     "part": "rhythms"
   },
@@ -6386,7 +6386,7 @@
   {
     "k": "5f08bdbb",
     "en": "A thin, sharp line sits in front of every wide QRS: the pacemaker spike.",
-    "tr": "Her geniş QRS’in önünde ince, dik bir çizgi var: pacemaker spike’ı.",
+    "tr": "Her geniş QRS’nin önünde ince, dik bir çizgi var: kalp pilinin uyarı çizgisi (spike).",
     "ctx": "rhythm paced: summary",
     "part": "rhythms"
   },
@@ -6400,14 +6400,14 @@
   {
     "k": "527029a8",
     "en": "The spike is the electrical impulse delivered by the device.",
-    "tr": "Spike, cihazın verdiği elektrik uyarısıdır.",
+    "tr": "Uyarı çizgisi, pilin verdiği elektrik uyarısıdır.",
     "ctx": "rhythm paced: recognition tip",
     "part": "rhythms"
   },
   {
     "k": "347a814f",
     "en": "If the spike is not followed by a QRS, it is called failure to capture.",
-    "tr": "Spike’ı bir QRS izlemiyorsa buna yakalama kaybı (failure to capture) denir.",
+    "tr": "Uyarı çizgisini bir QRS izlemiyorsa buna yakalama kaybı (failure to capture) denir.",
     "ctx": "rhythm paced: recognition tip",
     "part": "rhythms"
   },
@@ -6421,28 +6421,28 @@
   {
     "k": "db0b386d",
     "en": "If you see a spike, think the patient has a pacemaker.",
-    "tr": "Spike görürsen hastada pacemaker olduğunu düşün.",
+    "tr": "Uyarı çizgisi görürsen hastada kalp pili olduğunu düşün.",
     "ctx": "rhythm paced: recognition tip",
     "part": "rhythms"
   },
   {
     "k": "3fc3c31d",
     "en": "If there is failure to capture or a sensing problem, the device needs checking; if the patient is unstable, consider transcutaneous pacing.",
-    "tr": "Yakalama kaybı ya da algılama sorunu varsa cihaz kontrolü gerekir; hasta kararsızsa transkutanöz pacing düşünülür.",
+    "tr": "Yakalama kaybı ya da algılama sorunu varsa cihaz kontrolü gerekir; hasta kararsızsa transkutan pacing düşünülür.",
     "ctx": "rhythm paced: field management (treatment)",
     "part": "rhythms"
   },
   {
     "k": "f42af83d",
     "en": "In a paced rhythm a thin spike is seen before the QRS.",
-    "tr": "Pacemaker ritminde QRS’in önünde ince bir spike görülür.",
+    "tr": "Pacemaker ritminde QRS’nin önünde ince bir uyarı çizgisi görülür.",
     "ctx": "rhythm paced: true/false statement (answer: true)",
     "part": "rhythms"
   },
   {
     "k": "c7382266",
     "en": "A pacemaker spike always guarantees a QRS.",
-    "tr": "Pacemaker spike’ı her zaman bir QRS’i garanti eder.",
+    "tr": "Kalp pilinin her uyarı çizgisini mutlaka bir QRS izler.",
     "ctx": "rhythm paced: true/false statement (answer: false)",
     "part": "rhythms"
   },
