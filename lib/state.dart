@@ -578,6 +578,45 @@ class Progress extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Firebase konsolunda `players/{uid}` belgesinde elle değiştirilen alanlar. Yalnızca konsolda
+  /// değişen alanlar gelir (uygulamanın son yazdığından farklı olanlar); her biri yerel değerin önüne geçer.
+  Future<void> consoleEdit(Map<String, dynamic> m) async {
+    final rest = Map<String, dynamic>.from(m);
+    final pv = rest.remove('pro');
+    if (pv is bool) {
+      // true: konsoldan Pro verilir. false: konsol ve PIN Pro'su kapanır (mağaza aboneliği etkilenmez).
+      grantPro = pv;
+      if (!pv) pinPro = false;
+      pro = kIsWeb || storePro || pinPro || grantPro;
+      await _p?.setBool('grantPro', grantPro);
+      await _p?.setBool('pinPro', pinPro);
+    }
+    final lh = rest.remove('lessonHearts');
+    if (lh is num) {
+      adminHearts = lh.toInt() == defaultHearts ? 0 : lh.toInt().clamp(0, 99).toInt();
+      await _p?.setInt('adminHearts', adminHearts);
+    }
+    final uh = rest.remove('unlimitedHearts');
+    if (uh is bool) {
+      adminUnlimitedHearts = uh;
+      await _p?.setBool('adminUnlimitedHearts', uh);
+    }
+    final bh = rest.remove('boardHidden');
+    if (bh is bool) {
+      boardHidden = bh;
+      await _p?.setBool('boardHidden', bh);
+    }
+    final lessons = rest.remove('lessons');
+    if (lessons is List) {
+      stars.clear();
+      for (final s in lessons.whereType<String>()) {
+        final k = s.lastIndexOf(':');
+        if (k > 0) stars[s.substring(0, k)] = (int.tryParse(s.substring(k + 1)) ?? 1).clamp(1, 3).toInt();
+      }
+    }
+    await adminApply(rest);
+  }
+
   /// Gizli PIN: Pro'yu açar ya da kapatır. Yeni durumu döner.
   Future<bool> togglePinPro() async {
     pinPro = !pinPro;

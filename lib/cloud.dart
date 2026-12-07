@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -139,6 +140,7 @@ class Cloud {
     final id = uid;
     final p = Progress.i;
     if (id == null) return;
+    await _applyConsoleEdits(id);
     await _checkAdmin(id);
     await _writePlayer(id);
     if (p.boardHidden) {
@@ -150,8 +152,10 @@ class Cloud {
     // azalmasına izin vermediği için eski kayıt durdukça yeni (düşük) XP hiç yazılamaz.
     if (!await _flushPendingDelete(id)) return;
     if (p.name.length < 2 || p.xp <= 0) return;
+    final prefs = await SharedPreferences.getInstance();
     try {
       final db = FirebaseFirestore.instance;
+      await prefs.remove(_boardSnapKey);
       final writes = <Future<void>>[
         db.collection('users').doc(id).set({
           'name': p.name,
@@ -171,6 +175,7 @@ class Cloud {
       ];
       // Çevrimdışıyken yazmalar yerel kuyrukta kalır ve bağlantı gelince gider; burada sadece beklemeyi keseriz.
       await Future.wait(writes).timeout(_write);
+      await prefs.setString(_boardSnapKey, jsonEncode({'name': p.name, 'xp': p.xp}));
     } catch (_) {}
   }
 
@@ -184,6 +189,75 @@ class Cloud {
 
   static const _adminRevKey = 'adminRevApplied';
   static const _hiddenDoneKey = 'boardHiddenDone';
+  static const _grantFieldsKey = 'grantFields';
+  static const _adminSigKey = 'adminSetSig';
+  static const _playerSnapKey = 'playerLastWritten';
+  static const _boardSnapKey = 'boardLastWritten';
+
+  /// Haritayı anahtar sırasından bağımsız, karşılaştırılabilir bir metne çevirir.
+  static String _canon(Object? v) {
+    if (v is Map) {
+      final keys = v.keys.map((k) => '$k').toList()..sort();
+      return '{${keys.map((k) => '$k:${_canon(v[k])}').join(',')}}';
+    }
+    if (v is List) return '[${v.map(_canon).join(',')}]';
+    if (v is num) return v == v.roundToDouble() ? '${v.toInt()}' : '$v';
+    return '$v';
+  }
+
+  /// players/{uid} belgesinde konsoldan değiştirilebilen alanlar.
+  static const _editable = [
+    'name', 'xp', 'weekXp', 'todayXp', 'streak', 'bestStreak', 'league', 'freezes', 'goldHearts',
+    'blitzBest', 'bestCombo', 'lessons', 'pro', 'lessonHearts', 'unlimitedHearts', 'boardHidden',
+  ];
+
+  /// Konsolda players/{uid} belgesinde elle değiştirilen alanları cihaza uygular.
+  ///
+  /// Uygulama belgeye en son ne yazdığını cihazda saklar. Sunucudaki değer bundan farklıysa onu sen
+  /// değiştirmişsindir: o alan cihaza uygulanır ve bir sonraki yazmada korunur. Böylece uygulama açılıp
+  /// kapanınca senin yazdığının üzerine eski yerel değeri yazmaz.
+  static Future<void> _applyConsoleEdits(String id) async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final db = FirebaseFirestore.instance;
+      final p = Progress.i;
+      final edits = <String, dynamic>{};
+      // Sıralama belgesinde (users/{uid}) ad ya da XP elle değiştirildiyse o da uygulanır.
+      final boardRaw = prefs.getString(_boardSnapKey);
+      if (boardRaw != null) {
+        final b = jsonDecode(boardRaw) as Map<String, dynamic>;
+        final u = (await db.collection('users').doc(id).get(const GetOptions(source: Source.server)).timeout(_net)).data();
+        if (u != null) {
+          final n = u['name'], x = u['xp'];
+          if (n is String && n != b['name']) edits['name'] = n;
+          if (x is num && x.toInt() != b['xp']) edits['xp'] = x.toInt();
+        }
+      }
+      // Son yazma sunucuya ulaştığı doğrulanmadıysa (snap yok) karşılaştırma güvenli değildir.
+      final raw = prefs.getString(_playerSnapKey);
+      if (raw != null) {
+        final last = jsonDecode(raw) as Map<String, dynamic>;
+        final m = (await db.collection('players').doc(id).get(const GetOptions(source: Source.server)).timeout(_net)).data();
+        if (m != null) {
+          for (final k in _editable) {
+            if (!m.containsKey(k)) continue;
+            if (k == 'weekXp' && last['week'] != p.currentWeek) continue;
+            if (k == 'todayXp' && last['day'] != p.today) continue;
+            final v = m[k];
+            if (_canon(v) == _canon(last[k])) continue;
+            if (v is num || v is bool || v is String || v is List) edits[k] = v is num ? v.toInt() : v;
+          }
+        }
+      }
+      if (edits.isEmpty) return;
+      final xpBefore = p.xp, weekBefore = p.shownWeekXp;
+      await p.consoleEdit(edits);
+      if (p.xp < xpBefore || p.shownWeekXp < weekBefore) {
+        await prefs.setString(_pendingKey, p.currentWeek);
+      }
+    } catch (_) {}
+  }
+
 
   /// Bağlantı hatasında ya da yalnızca önbellekten okunabildiyse son bilinen durum korunur.
   static Future<void> _checkAdmin(String id) async {
@@ -192,29 +266,49 @@ class Cloud {
       if (doc.metadata.isFromCache) return;
       final m = doc.data() ?? const <String, dynamic>{};
       final p = Progress.i;
-      var on = m['pro'] == true;
-      final until = m['until'];
-      if (on && until is Timestamp && until.toDate().isBefore(DateTime.now())) on = false;
-      await p.setGrantPro(on);
+      final prefs = await SharedPreferences.getInstance();
+      // Yalnızca belgede YAZILI olan alanlar uygulanır. Alan silinirse (önceden vardıysa) varsayılana döner;
+      // hiç yazılmamış alan players/{uid} üzerinden yapılan düzenlemeyi bozmaz.
+      final had = (prefs.getStringList(_grantFieldsKey) ?? const <String>[]).toSet();
+      bool has(String k) => m.containsKey(k);
+      bool dropped(String k) => !has(k) && had.contains(k);
+      if (has('pro') || has('until')) {
+        var on = m['pro'] == true;
+        final until = m['until'];
+        if (on && until is Timestamp && until.toDate().isBefore(DateTime.now())) on = false;
+        await p.setGrantPro(on);
+      } else if (dropped('pro')) {
+        await p.setGrantPro(false);
+      }
       final hearts = m['hearts'];
       await p.setAdminLive(
-        hearts: hearts is num ? hearts.toInt() : 0,
-        unlimitedHearts: m['unlimitedHearts'] == true,
-        hidden: m['hidden'] == true,
+        hearts: has('hearts') ? (hearts is num ? hearts.toInt() : 0) : (dropped('hearts') ? 0 : p.adminHearts),
+        unlimitedHearts: has('unlimitedHearts')
+            ? m['unlimitedHearts'] == true
+            : (dropped('unlimitedHearts') ? false : p.adminUnlimitedHearts),
+        hidden: has('hidden') ? m['hidden'] == true : (dropped('hidden') ? false : p.boardHidden),
       );
+      await prefs.setStringList(_grantFieldsKey, [
+        for (final k in const ['pro', 'hearts', 'unlimitedHearts', 'hidden']) if (has(k)) k,
+      ]);
       final rev = m['rev'];
       final set = m['set'];
-      if (rev is num && set is Map) {
-        final prefs = await SharedPreferences.getInstance();
-        if (rev.toInt() > (prefs.getInt(_adminRevKey) ?? 0)) {
+      if (set is Map) {
+        // `set` bir kez uygulanır: `rev` artınca YA DA `set`in içeriği değişince (rev'i artırmayı unutsan da).
+        final sig = _canon(set);
+        final lastSig = prefs.getString(_adminSigKey);
+        final revUp = rev is num && rev.toInt() > (prefs.getInt(_adminRevKey) ?? 0);
+        final changed = lastSig != null && lastSig != sig;
+        if (revUp || changed) {
           final xpBefore = p.xp, weekBefore = p.shownWeekXp;
           await p.adminApply(Map<String, dynamic>.from(set));
-          await prefs.setInt(_adminRevKey, rev.toInt());
           // Kurallar sıralamada XP'nin düşmesine izin vermez: düştüyse eski kayıt silinip yeniden yazılır.
           if (p.xp < xpBefore || p.shownWeekXp < weekBefore || set['resetProgress'] == true) {
             await prefs.setString(_pendingKey, p.currentWeek);
           }
         }
+        if (rev is num && rev.toInt() > (prefs.getInt(_adminRevKey) ?? 0)) await prefs.setInt(_adminRevKey, rev.toInt());
+        await prefs.setString(_adminSigKey, sig);
       }
     } catch (_) {}
   }
@@ -224,7 +318,7 @@ class Cloud {
     try {
       final prefs = await SharedPreferences.getInstance();
       final lessons = p.stars.entries.map((e) => '${e.key}:${e.value}').toList()..sort();
-      await FirebaseFirestore.instance.collection('players').doc(id).set({
+      final data = <String, dynamic>{
         'name': p.name,
         'xp': p.xp,
         'level': p.level,
@@ -257,8 +351,21 @@ class Cloud {
         'platform': defaultTargetPlatform.name,
         'reminders': p.reminders,
         'protocol': p.protocol,
-        'lastSeen': FieldValue.serverTimestamp(),
-      }, SetOptions(merge: true)).timeout(_write);
+      };
+      final snap = jsonEncode({
+        for (final k in _editable) k: data[k],
+        'week': p.currentWeek,
+        'day': p.today,
+      });
+      // Yazma onaylanana kadar karşılaştırma kapalı: çevrimdışı kalan bir yazma, sunucudaki eski değeri
+      // "konsol düzenlemesi" sanmaya yol açmasın.
+      await prefs.remove(_playerSnapKey);
+      await FirebaseFirestore.instance
+          .collection('players')
+          .doc(id)
+          .set({...data, 'lastSeen': FieldValue.serverTimestamp()}, SetOptions(merge: true))
+          .timeout(_write);
+      await prefs.setString(_playerSnapKey, snap);
     } catch (_) {}
   }
 
