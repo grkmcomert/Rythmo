@@ -11,6 +11,15 @@ workflows:
     max_build_duration: 60
     integrations:
       app_store_connect: gow
+    # main dalına push gelince kendiliğinden başlar ve TestFlight'a yükler (incelemeye göndermez).
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: 'main'
+          include: true
+          source: true
+      cancel_previous_builds: true
     environment:
       flutter: stable
       xcode: latest
