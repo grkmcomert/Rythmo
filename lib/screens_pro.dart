@@ -201,12 +201,15 @@ class _PaywallScreenState extends State<PaywallScreen> {
       ),
       Expanded(
         child: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.md), children: [
-          Center(child: Pulsi(size: 92, mood: PulsiMood.cheer, animate: !MediaQuery.disableAnimationsOf(context))),
+          Center(child: Pulsi(size: 64, mood: PulsiMood.cheer, animate: !MediaQuery.disableAnimationsOf(context))),
           const SizedBox(height: 6),
           Center(child: Text('${Cfg.appName} Pro', style: Txt.h1.copyWith(color: Colors.white), textAlign: TextAlign.center)),
           const SizedBox(height: 4),
           Center(child: Text(t('Derslere, saha notlarına ve alıştırmalara tam erişim', 'For those who truly want to master the ECG'), style: ts(15, 700, const Color(0xB3FFFFFF)), textAlign: TextAlign.center)),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
+          // Avantajların kısa özeti ilk bakışta görünsün; ayrıntılı liste planların altında.
+          _FeatureGlance(items: [for (final f in _features.take(6)) f.$2]),
+          const SizedBox(height: 14),
           if (plans.isEmpty && s.loading)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 20),
@@ -324,6 +327,34 @@ int? introDiscountPercent(IntroductoryPrice intro, StoreProduct p, PackageType t
   return pct >= 5 && pct <= 100 ? pct : null;
 }
 
+/// Pro avantajlarının iki sütunlu kısa özeti (yalnızca başlıklar).
+class _FeatureGlance extends StatelessWidget {
+  const _FeatureGlance({required this.items});
+  final List<String> items;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget cell(String s) => Expanded(
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            const Padding(padding: EdgeInsets.only(top: 1), child: Icon(Icons.check_circle_rounded, color: _gold, size: 17)),
+            const SizedBox(width: 6),
+            Expanded(child: Text(s, style: ts(13, 800, Colors.white, 1.25))),
+          ]),
+        );
+    return Column(children: [
+      for (var i = 0; i < items.length; i += 2)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 7),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            cell(items[i]),
+            const SizedBox(width: 10),
+            if (i + 1 < items.length) cell(items[i + 1]) else const Spacer(),
+          ]),
+        ),
+    ]);
+  }
+}
+
 /// Paywall'ın en göze çarpan yeri: sınırlı süreli indirim ya da ücretsiz deneme.
 class _OfferBanner extends StatelessWidget {
   const _OfferBanner({required this.type, required this.pkg, required this.intro, required this.onTap});
@@ -403,9 +434,11 @@ class _PlanCard extends StatelessWidget {
       };
 
   /// Yıllık paketin aylığa göre tasarrufu, iki fiyat da mağazadan geldiyse.
+  /// İndirim varken gösterilmez: indirim yüzdesi yukarıdaki alanda yazar, iki ayrı yüzde karışıyordu.
   int? get _saving {
     final m = monthly?.storeProduct;
     if (type != PackageType.annual || m == null || m.price <= 0) return null;
+    if (intro != null) return null;
     final pct = ((1 - pkg.storeProduct.price / (m.price * 12)) * 100).round();
     return pct >= 5 ? pct : null;
   }
