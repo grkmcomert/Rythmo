@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -6,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 import 'l10n.dart';
+import 'protocols.dart';
 import 'state.dart';
 
 class BoardEntry {
@@ -58,8 +60,8 @@ class Cloud {
     _watchProgress();
     if (await _ensure()) {
       // Sıralama açılışta arka planda önden yüklenir; beklenmez, açılışı geciktirmez.
-      unawaited(prefetch());
       await sync();
+      unawaited(prefetch());
     }
   }
 
@@ -117,11 +119,15 @@ class Cloud {
   }
 
   static Future<void>? _syncing;
+  static bool _syncAgain = false;
 
   /// Yerel ilerlemeyi bulut sıralamasına yazar. Aynı anda ikinci çağrı birinciyi bekler.
   static Future<void> sync() {
     final running = _syncing;
-    if (running != null) return running;
+    if (running != null) {
+      _syncAgain = true;
+      return running;
+    }
     final f = _syncInner();
     _syncing = f;
     f.whenComplete(() => _syncing = null);
@@ -129,9 +135,12 @@ class Cloud {
   }
 
   static Future<void> _syncInner() async {
-    try {
-      await _syncBody();
-    } catch (_) {}
+    do {
+      _syncAgain = false;
+      try {
+        await _syncBody();
+      } catch (_) {}
+    } while (_syncAgain);
   }
 
   static Future<void> _syncBody() async {
@@ -139,8 +148,7 @@ class Cloud {
     final id = uid;
     final p = Progress.i;
     if (id == null) return;
-    await _checkAdmin(id);
-    await _writePlayer(id);
+    await _syncPlayer(id);
     if (p.boardHidden) {
       await _hideFromBoard(id);
       return;
@@ -174,10 +182,56 @@ class Cloud {
     } catch (_) {}
   }
 
+  static Future<void> _syncPlayer(String id) async {
+    final p = Progress.i;
+    final prefs = await SharedPreferences.getInstance();
+    final ref = FirebaseFirestore.instance.collection('players').doc(id);
+    final key = 'playerSync.$id';
+    final saved = prefs.getString(key);
+    var baseline = saved == null ? <String, dynamic>{} : jsonDecode(saved) as Map<String, dynamic>;
+    final doc = await ref.get(const GetOptions(source: Source.server)).timeout(_net);
+    Future<void> accept(Map<String, dynamic> fields) async {
+      final edits = playerEdits(fields, baseline, _editable(_playerData(prefs)));
+      if (edits.isNotEmpty) {
+        final xp = p.xp, weekly = p.shownWeekXp;
+        final language = edits.remove('lang');
+        if (language is String) await Lang.i.set(language);
+        final protocol = edits.remove('protocol');
+        if (protocol is String) await p.setProtocol(protocol);
+        if (edits.containsKey('lessons')) edits['lessons'] = jsonDecode(edits['lessons']);
+        if (edits.containsKey('rhythmStats')) edits['rhythmStats'] = jsonDecode(edits['rhythmStats']);
+        await p.adminApply(edits);
+        if (p.xp < xp || p.shownWeekXp < weekly) {
+          await prefs.setString(_pendingKey, p.currentWeek);
+        }
+      }
+      baseline = fields;
+      await prefs.setString(key, jsonEncode(fields));
+    }
+
+    await accept(_editable(doc.data()));
+    await _checkAdmin(id);
+    // Firestore retries this callback if the console edits the document mid-sync.
+    // Apply local changes only after the transaction has finished.
+    while (true) {
+      final data = _playerData(prefs);
+      final newer = await FirebaseFirestore.instance.runTransaction<Map<String, dynamic>?>((tx) async {
+        final live = _editable((await tx.get(ref)).data());
+        if (!mapEquals(live, baseline)) return live;
+        tx.set(ref, data, SetOptions(mergeFields: data.keys.toList()));
+        return null;
+      }, timeout: _net);
+      if (newer == null) {
+        await prefs.setString(key, jsonEncode(_editable(data)));
+        break;
+      }
+      await accept(newer);
+    }
+  }
+
   // ── Yönetim: oyuncu kaydı (players/{uid}) ve elle düzenleme (grants/{uid}) ── Ayrıntı: ADMIN.md
   //
-  // players/{uid}: uygulamanın yazdığı tam kullanıcı özeti. Konsolda okumak içindir; burada yapılan
-  //   değişiklik bir sonraki eşitlemede üzerine yazılır.
+  // players/{uid}: düzenlenebilir ilerleme alanları ve bunlardan hesaplanan özet.
   // grants/{uid}: yalnızca konsoldan yazılır. Kalıcı alanlar her eşitlemede uygulanır:
   //   pro (bool), until (timestamp), hearts (int), unlimitedHearts (bool), hidden (bool).
   //   Tek seferlik düzenleme: `set` haritası + `rev` sayısı. `rev` cihazda son uygulanandan büyükse `set` bir kez uygulanır.
@@ -219,47 +273,94 @@ class Cloud {
     } catch (_) {}
   }
 
-  static Future<void> _writePlayer(String id) async {
+  static const _numbers = {
+    'xp', 'weekXp', 'todayXp', 'streak', 'bestStreak', 'league', 'freezes',
+    'goldHearts', 'blitzBest', 'bestCombo', 'chestsOpened',
+  };
+
+  static Map<String, dynamic> _editable(Map<String, dynamic>? data) {
+    if (data == null) return {};
+    final lessons = data['lessons'];
+    final stats = data['rhythmStats'];
+    final sortedStats = stats is Map ? (stats.keys.whereType<String>().toList()..sort()) : <String>[];
+    return {
+      if (lessons is List && lessons.every((v) => v is String && RegExp(r'^.+:[1-3]$').hasMatch(v)))
+        'lessons': jsonEncode(lessons.cast<String>().toList()..sort()),
+      if (stats is Map && sortedStats.every((k) => stats[k] is Map && stats[k]['ok'] is int && stats[k]['wrong'] is int))
+        'rhythmStats': jsonEncode({for (final k in sortedStats) k: [stats[k]['ok'], stats[k]['wrong']]}),
+      if (kLangs.any((l) => l.code == data['lang'])) 'lang': data['lang'],
+      if (isProtocolValue(data['protocol'])) 'protocol': data['protocol'],
+      for (final k in _numbers)
+        if (data[k] is int && data[k] >= 0) k: data[k],
+      if (data['name'] is String && (data['name'] as String).trim().length >= 2) 'name': data['name'],
+      if (data['week'] is String) 'week': data['week'],
+      if (data['day'] is String) 'day': data['day'],
+      if (data['lastStudyDay'] is String) 'lastStudyDay': data['lastStudyDay'],
+    };
+  }
+
+  @visibleForTesting
+  static Map<String, dynamic> playerEdits(Map<String, dynamic> remote,
+      Map<String, dynamic> baseline, Map<String, dynamic> local) {
+    final edits = <String, dynamic>{
+      for (final k in [..._numbers, 'name', 'lessons', 'rhythmStats', 'lang', 'protocol'])
+        if (remote.containsKey(k) && remote[k] != baseline[k] && remote[k] != local[k]) k: remote[k],
+    };
+    if (remote['week'] != local['week']) {
+      edits.remove('weekXp');
+      if (baseline.isEmpty) edits.remove('league');
+    }
+    if (remote['day'] != local['day'] && (remote['day'] != null || remote['lastStudyDay'] != local['day'])) {
+      edits.remove('todayXp');
+    }
+    if (baseline.isEmpty && remote['lastStudyDay'] != null && remote['lastStudyDay'] != '' &&
+        local['streak'] == 0 && remote['lastStudyDay'] == local['lastStudyDay'] &&
+        (DateTime.tryParse(remote['lastStudyDay'])?.isBefore(DateTime.now().subtract(const Duration(days: 2))) ?? false)) {
+      // The legacy snapshot predates today's streak expiry or freeze consumption.
+      edits.remove('streak');
+    }
+    return edits;
+  }
+
+  static Map<String, dynamic> _playerData(SharedPreferences prefs) {
     final p = Progress.i;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      final lessons = p.stars.entries.map((e) => '${e.key}:${e.value}').toList()..sort();
-      await FirebaseFirestore.instance.collection('players').doc(id).set({
-        'name': p.name,
-        'xp': p.xp,
-        'level': p.level,
-        'weekXp': p.shownWeekXp,
-        'week': p.currentWeek,
-        'todayXp': p.todayXp,
-        'streak': p.shownStreak,
-        'bestStreak': p.bestStreak,
-        'lastStudyDay': p.lastDay,
-        'league': p.league,
-        'freezes': p.freezes,
-        'goldHearts': p.goldHearts,
-        'blitzBest': p.blitzBest,
-        'bestCombo': p.bestCombo,
-        'chestsOpened': p.chestsOpened,
-        'lessonsDone': p.doneCount,
-        'perfectLessons': p.perfectCount,
-        'lessons': lessons,
-        'rhythmStats': {
-          for (final e in p.stats.entries) e.key: {'ok': e.value[0], 'wrong': e.value[1]},
-        },
-        'reviewDue': p.reviewDue.length,
-        'pro': p.pro,
-        'proSource': {'store': p.storePro, 'grant': p.grantPro, 'pin': p.pinPro},
-        'lessonHearts': p.lessonHearts,
-        'unlimitedHearts': p.unlimitedHearts,
-        'boardHidden': p.boardHidden,
-        'adminRevApplied': prefs.getInt(_adminRevKey) ?? 0,
-        'lang': Lang.i.code,
-        'platform': defaultTargetPlatform.name,
-        'reminders': p.reminders,
-        'protocol': p.protocol,
-        'lastSeen': FieldValue.serverTimestamp(),
-      }, SetOptions(merge: true)).timeout(_write);
-    } catch (_) {}
+    final lessons = p.stars.entries.map((e) => '${e.key}:${e.value}').toList()..sort();
+    return {
+      'name': p.name,
+      'xp': p.xp,
+      'level': p.level,
+      'weekXp': p.shownWeekXp,
+      'week': p.currentWeek,
+      'day': p.today,
+      'todayXp': p.todayXp,
+      'streak': p.shownStreak,
+      'bestStreak': p.bestStreak,
+      'lastStudyDay': p.lastDay,
+      'league': p.league,
+      'freezes': p.freezes,
+      'goldHearts': p.goldHearts,
+      'blitzBest': p.blitzBest,
+      'bestCombo': p.bestCombo,
+      'chestsOpened': p.chestsOpened,
+      'lessonsDone': p.doneCount,
+      'perfectLessons': p.perfectCount,
+      'lessons': lessons,
+      'rhythmStats': {
+        for (final e in p.stats.entries) e.key: {'ok': e.value[0], 'wrong': e.value[1]},
+      },
+      'reviewDue': p.reviewDue.length,
+      'pro': p.pro,
+      'proSource': {'store': p.storePro, 'grant': p.grantPro, 'pin': p.pinPro},
+      'lessonHearts': p.lessonHearts,
+      'unlimitedHearts': p.unlimitedHearts,
+      'boardHidden': p.boardHidden,
+      'adminRevApplied': prefs.getInt(_adminRevKey) ?? 0,
+      'lang': Lang.i.code,
+      'platform': defaultTargetPlatform.name,
+      'reminders': p.reminders,
+      'protocol': p.protocol,
+      'lastSeen': FieldValue.serverTimestamp(),
+    };
   }
 
   static Future<void> _setHiddenDone(bool v) async {

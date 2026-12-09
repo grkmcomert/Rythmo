@@ -248,6 +248,9 @@ class _HomeShellState extends State<HomeShell> {
         await askName(context, dismissible: false);
         if (!mounted) return;
       }
+      // Cihaz ülkesinden resüsitasyon kılavuzu bulunamadıysa ülkesini bir kez sor.
+      await askProtocolCountry(context);
+      if (!mounted) return;
       // Seri koruma devreye girdiyse ya da lig değiştiyse haber ver.
       await showStartupNotices(context);
     });
@@ -798,7 +801,7 @@ class _LessonSheet extends StatelessWidget {
 
   String get _desc {
     if (lesson.kind == LessonKind.rhythm) return rhythmById(lesson.rhythmIds.first)?.summary ?? '';
-    return lesson.desc.isNotEmpty ? lesson.desc : t('Bu bölümdeki ritimlerden karışık sorular.', 'Mixed questions from the rhythms in this unit.');
+    return lesson.desc.isNotEmpty ? lesson.desc : t('Bu bölümde öğrendiğin ritimlerle ilgili karışık sorular.', 'Mixed questions from the rhythms in this unit.');
   }
 
   int get _qCount {
@@ -833,7 +836,7 @@ class _LessonSheet extends StatelessWidget {
         const SizedBox(height: 14),
         Text(
           proLocked
-              ? t('Bu bölüm {0} Pro ile açılır: {1}.', 'This unit unlocks with {0} Pro: {1}.', [Cfg.appName, unit.name])
+              ? t('{1} bölümünü {0} Pro ile açabilirsin.', 'This unit unlocks with {0} Pro: {1}.', [Cfg.appName, unit.name])
               : (unlocked ? _desc : t('Bu dersi açmak için önceki dersi tamamla.', 'Finish the previous lesson to unlock this one.')),
           style: Txt.body.copyWith(color: C.englishName),
         ),
@@ -907,7 +910,7 @@ class _BlitzCard extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 ready
-                    ? (best > 0 ? t('Rekorun {0}. Kırabilir misin?', 'Your record is {0}. Can you beat it?', [best]) : t('Zamana karşı ritim avı. İlk rekorunu kır!', 'A race against the clock. Set your first record!'))
+                    ? (best > 0 ? t('Rekorun {0}. Kırabilir misin?', 'Your record is {0}. Can you beat it?', [best]) : t('60 saniyede kaç ritim tanıyabilirsin?', 'A race against the clock. Set your first record!'))
                     : t('2 ritim dersi bitirince açılır.', 'Unlocks after 2 rhythm lessons.'),
                 style: ts(13.5, 800, const Color(0xE6FFFFFF), 1.3),
               ),
@@ -934,7 +937,7 @@ class PracticePage extends StatelessWidget {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
         content: Text(
           i == 0
-              ? t('Önce birkaç ritim dersi bitir. Alıştırma yalnızca öğrendiğin ritimlerden soru sorar.', 'Finish a few rhythm lessons first. Practice only asks about rhythms you have learned.')
+              ? t('Önce birkaç ritim dersi tamamla. Burada öğrendiğin ritimlerle alıştırma yapacaksın.', 'Finish a few rhythm lessons first. Practice only asks about rhythms you have learned.')
               : t('Bu turdaki ritimlerden en az ikisini öğrenmen gerekiyor.', 'You need to have learned at least two of the rhythms in this round.'),
           style: ts(14, 800, Colors.white),
         ),

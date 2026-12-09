@@ -11,6 +11,7 @@ import 'l10n.dart';
 import 'lang_picker.dart';
 import 'mascot.dart';
 import 'names.dart';
+import 'protocols.dart';
 import 'reminders.dart';
 import 'rhythms.dart';
 import 'screens_atlas.dart';
@@ -83,7 +84,7 @@ class ProfilePage extends StatelessWidget {
                 child: LinearProgressIndicator(value: p.levelXp / 120, minHeight: 12, backgroundColor: C.line, valueColor: const AlwaysStoppedAnimation(C.heart)),
               ),
               const SizedBox(height: 6),
-              Text(t('{0}/120 XP ile sonraki seviye', '{0}/120 XP to the next level', [p.levelXp]), style: Txt.small.copyWith(color: C.englishName), textAlign: TextAlign.center),
+              Text(t('Sonraki seviyeye doğru: {0}/120 XP', '{0}/120 XP to the next level', [p.levelXp]), style: Txt.small.copyWith(color: C.englishName), textAlign: TextAlign.center),
             ]),
           ),
           const SizedBox(height: 16),
@@ -102,7 +103,7 @@ class ProfilePage extends StatelessWidget {
           Row(children: [
             _Tile(Icons.whatshot_rounded, C.orangeDark, '${p.bestCombo}', t('En uzun kombo', 'Best combo')),
             const SizedBox(width: 12),
-            _Tile(Icons.timer_rounded, C.heartDark, '${p.blitzBest}', t('60 sn rekoru', '60s record')),
+            _Tile(Icons.timer_rounded, C.heartDark, '${p.blitzBest}', t('60 saniye rekoru', '60s record')),
           ]),
           const SizedBox(height: 12),
           Row(children: [
@@ -128,7 +129,7 @@ class ProfilePage extends StatelessWidget {
                       Text(t('Rozetler', 'Badges'), style: Txt.h3),
                       if (proHintsVisible) const ProTag(),
                     ]),
-                    Text((p.pro || !proHintsVisible) ? t('{0}/{1} kazanıldı', '{0}/{1} earned', [shown, medalTotal]) : t('Koleksiyon Pro ile açılır', 'The collection unlocks with Pro'), style: Txt.small),
+                    Text((p.pro || !proHintsVisible) ? t('Kazandığın rozetler: {0}/{1}', '{0}/{1} earned', [shown, medalTotal]) : t('Koleksiyon Pro ile açılır', 'The collection unlocks with Pro'), style: Txt.small),
                   ]),
                 ),
                 const Icon(Icons.chevron_right_rounded, color: C.inkSoft, size: 28),
@@ -183,7 +184,7 @@ class ProfilePage extends StatelessWidget {
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(t('Resüsitasyon protokolü', 'Resuscitation protocol'), style: Txt.body),
-                    Text(protocolName(currentProtocol), style: Txt.small),
+                    Text(protocolLabel, style: Txt.small),
                   ]),
                 ),
                 const Icon(Icons.chevron_right_rounded, color: C.inkSoft, size: 28),
@@ -231,7 +232,7 @@ class ProfilePage extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const Pulsi(size: 100, mood: PulsiMood.sad),
             const SizedBox(height: 8),
-            Text(t('Her şey silinsin mi?', 'Delete everything?'), style: Txt.h3),
+            Text(t('İlerlemeni silmek istiyor musun?', 'Delete everything?'), style: Txt.h3),
             const SizedBox(height: 8),
             Text(
               t('XP’n, serin, tamamladığın dersler ve sıralama kaydın silinecek. Bu işlem geri alınamaz. Pro üyeliğin devam eder.', 'Your XP, streak, finished lessons and leaderboard entry are deleted. There is no undo. Your Pro membership is not affected.'),
@@ -353,7 +354,7 @@ class _ProCard extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 pro
-                    ? t('Pro üyeliğin açık. Tüm içeriğe reklamsız erişebilirsin.', 'Your membership is active. Everything is unlocked, no ads.')
+                    ? t('Pro üyeliğin etkin. Tüm içeriği reklamsız kullanabilirsin.', 'Your membership is active. Everything is unlocked, no ads.')
                     : t('Saha notları, tüm bölümler, sınırsız kalp ve reklamsız deneyim.', 'Field notes, all units, unlimited hearts and no ads.'),
                 style: ts(13.5, 700, const Color(0xCCFFFFFF), 1.3),
               ),

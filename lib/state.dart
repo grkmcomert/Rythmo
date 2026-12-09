@@ -56,7 +56,7 @@ class Progress extends ChangeNotifier {
   int lessonsSinceAd = 0;
   final Map<String, int> stars = {};
 
-  // ── Oyun döngüsü: seri koruma, altın kalp, kombo, 60 sn rekoru, lig, günlük görevler ──
+  // ── Oyun döngüsü: seri koruma, altın kalp, kombo, 60 saniye rekoru, lig, günlük görevler ──
   static const maxFreezes = 2;
   static const maxGoldHearts = 3;
 
@@ -115,8 +115,12 @@ class Progress extends ChangeNotifier {
   String dailyDate = '';
   bool dailyOk = false;
 
-  /// Resüsitasyon protokolü: 'aha' ya da 'erc'. Boşsa cihaz bölgesinden tahmin edilir.
+  /// Resüsitasyon protokolü: bölge kimliği (lib/protocols.dart > kProtocolRegions) ya da eski sürümlerden kalan
+  /// 'aha'/'erc'. Boşsa cihaz ülkesinden tahmin edilir; tahmin edilemezse kullanıcıya ülkesi sorulur.
   String protocol = '';
+
+  /// Ülke sorusu bir kez gösterildi; kapatılırsa açılışta tekrar sorulmaz (Profil > protokolden seçilir).
+  bool protocolAsked = false;
 
   Future<void> load() async {
     final p = await SharedPreferences.getInstance();
@@ -183,6 +187,7 @@ class Progress extends ChangeNotifier {
     dailyDate = p.getString('dailyDate') ?? '';
     dailyOk = p.getBool('dailyOk') ?? false;
     protocol = p.getString('protocol') ?? '';
+    protocolAsked = p.getBool('protocolAsked') ?? false;
     freezeUsed = 0;
     final before = '$lastDay|$weekId|$league';
     _applyFreezes();
@@ -371,14 +376,6 @@ class Progress extends ChangeNotifier {
   void _saveReview() =>
       _p?.setStringList('review', [for (final e in review.entries) '${e.key}|${e.value.$1}|${e.value.$2}']);
 
-  /// Doğru ama "tahmin ediyorum" denmiş cevap: ritim bilinmiyor sayılır, yarın yeniden sorulur.
-  /// İstatistik (zayıf nokta analizi) doğru olarak kalır; yalnızca tekrar takvimi baştan başlar.
-  void noteGuess(String? rhythmId) {
-    if (rhythmId == null) return;
-    review[rhythmId] = (0, _dayPlus(1));
-    _saveReview();
-  }
-
   /// Bugün tekrarı gelmiş ritimler (en eski önce).
   List<String> get reviewDue {
     final out = [for (final e in review.entries) if (e.value.$2.compareTo(today) <= 0) e];
@@ -422,6 +419,11 @@ class Progress extends ChangeNotifier {
     protocol = v;
     await _p?.setString('protocol', v);
     notifyListeners();
+  }
+
+  Future<void> setProtocolAsked() async {
+    protocolAsked = true;
+    await _p?.setBool('protocolAsked', true);
   }
 
   /// En az [minTries] denemesi olan ritimler, hata oranına göre en kötüden iyiye.
@@ -550,12 +552,33 @@ class Progress extends ChangeNotifier {
     if (lg != null) league = lg.clamp(0, promoteXp.length - 1).toInt();
     final bb = intOf('blitzBest');
     if (bb != null) blitzBest = bb;
+    final chests = intOf('chestsOpened');
+    if (chests != null) chestsOpened = chests;
     final bc = intOf('bestCombo');
     if (bc != null) bestCombo = bc;
     final n = m['name'];
     if (n is String && n.trim().length >= 2) {
       name = n.trim();
       await _p?.setString('name', name);
+    }
+    final lessons = m['lessons'];
+    if (lessons is List) {
+      stars.clear();
+      for (final item in lessons.whereType<String>()) {
+        final i = item.lastIndexOf(':');
+        final count = i < 1 ? null : int.tryParse(item.substring(i + 1));
+        if (count != null && count >= 1 && count <= 3) stars[item.substring(0, i)] = count;
+      }
+    }
+    final rhythms = m['rhythmStats'];
+    if (rhythms is Map) {
+      stats.clear();
+      for (final entry in rhythms.entries) {
+        final counts = entry.value;
+        if (entry.key is String && counts is List && counts.length == 2 && counts.every((n) => n is int && n >= 0)) {
+          stats[entry.key as String] = counts.cast<int>();
+        }
+      }
     }
     if (m['unlockAll'] == true) {
       for (final l in kAllLessons) {

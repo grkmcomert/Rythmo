@@ -23,18 +23,7 @@ void main() {
     }
   });
 
-  test('Doğru tahmin ritmi yarın tekrar sorulacak şekilde hata defterine yazar', () async {
-    SharedPreferences.setMockInitialValues({});
-    await Progress.i.load();
-    Progress.i.review.clear();
-    Progress.i.recordAnswer('af', true);
-    expect(Progress.i.review.containsKey('af'), isFalse);
-    Progress.i.noteGuess('af');
-    expect(Progress.i.review['af']?.$1, 0);
-    expect(Progress.i.reviewDue, isNot(contains('af')), reason: 'bugün değil, yarın gelir');
-  });
-
-  testWidgets('"Tahmin ediyorum" ile doğru cevap: not gösterilir, soru sonda bir kez daha gelir', (tester) async {
+  testWidgets('Doğru cevap soruyu tekrar sırasına eklemez', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.runAsync(Progress.i.load);
     Lang.i.code = 'tr';
@@ -55,14 +44,12 @@ void main() {
     final state = tester.state(find.byType(LessonScreen)) as dynamic;
     await tester.tap(find.text(state.debugAnswerText as String).first);
     await tester.pump();
-    await tester.tap(find.text('Emin değilim, tahmin ediyorum'));
-    await tester.pump();
+    expect(find.text('Emin değilim, tahmin ediyorum'), findsNothing);
     await tester.tap(find.text('KONTROL ET'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
 
-    expect(find.text('Doğru, ama tahmindi. Bunu sana tekrar soracağım.'), findsOneWidget);
-    expect((state.debugQueueLength as int), total + 1);
+    expect((state.debugQueueLength as int), total);
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 2));

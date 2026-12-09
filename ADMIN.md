@@ -4,7 +4,7 @@ Her kullanıcıyı Firebase konsolundan görebilir ve elle düzenleyebilirsin. �
 
 | Koleksiyon | Kim yazar | Ne işe yarar |
 |---|---|---|
-| `players/{uid}` | Uygulama | Kullanıcının tam özeti. **Sadece okumak için.** Burada değiştirdiğin her şey bir sonraki eşitlemede üzerine yazılır. |
+| `players/{uid}` | Uygulama ve yönetici | Adı, ilerlemeyi, dili ve protokolü doğrudan düzenleyebilirsin. Uygulama eşitleme sırasında bu değişiklikleri cihaza kaydeder. |
 | `grants/{uid}` | Sen (konsol) | Pro, kalpler, gizleme ve tek seferlik düzenlemeler. Uygulama bu belgeyi yazamaz, sadece okur. |
 
 Uygulama bu belgeleri açılışta, öne gelince, ders/sınav bitince ve sıralama açılınca eşitler. Kullanıcı çevrimdışıysa değişiklik internete bağlandığı ilk anda uygulanır.
@@ -16,6 +16,12 @@ Uygulama bu belgeleri açılışta, öne gelince, ders/sınav bitince ve sırala
 3. Kullanıcı kendi kimliğini Profil > en alttaki **Destek kimliği** satırına dokunarak kopyalayıp sana gönderebilir.
 
 `players` belgesinde: ad, XP, seviye, haftalık/günlük XP, seri, en iyi seri, lig, seri koruma, altın kalp, 60 sn rekoru, en uzun kombo, açılan sandık, bitirilen dersler (`dersId:yıldız`), ritim bazında doğru/yanlış, Pro durumu ve kaynağı (mağaza / grant / PIN), ders kalbi, dil, platform, hatırlatma, protokol, son görülme ve uygulanan son düzenleme numarası (`adminRevApplied`).
+
+## Oyuncu belgesini düzenlemek
+
+`players/{uid}` belgesinde `name`, `xp`, `weekXp`, `todayXp`, `streak`, `bestStreak`, `league`, `freezes`, `goldHearts`, `blitzBest`, `bestCombo`, `chestsOpened`, `lessons`, `rhythmStats`, `lang` ve `protocol` alanlarını düzenleyebilirsin. Örneğin `xp` değerini 500 yaparsan kullanıcı uygulamayı internet bağlantısıyla yeniden açtığında 500 XP görür. Aynı alan iki tarafta da değiştiyse sunucudaki düzenleme önceliklidir. Diğer alanlardaki yerel ilerleme korunur. Haftalık ve günlük XP kendi döneminde geçerlidir. `protocol` değeri bir bölge kimliğidir (`tr`, `eu`, `jp`, `anz` … tam liste: `lib/protocols.dart`) ya da eski sürümlerden kalan `aha`/`erc`; boş bırakılırsa cihaz ülkesinden tahmin edilir, bulunamazsa uygulama ülkeyi sorar.
+
+Seviye, tamamlanan ders sayısı ve sıralama kayıtları ilerlemeden hesaplanır. Pro, ders kalpleri ve sıralamada gizlenme ayarları için aşağıdaki yönetim belgesini kullan.
 
 ## Kalıcı ayarlar (`grants/{uid}`)
 

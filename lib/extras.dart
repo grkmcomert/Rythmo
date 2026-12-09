@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:math';
-import 'dart:ui' show PlatformDispatcher;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +9,7 @@ import 'config.dart';
 import 'course.dart';
 import 'l10n.dart';
 import 'mascot.dart';
+import 'protocols.dart';
 import 'rhythm_name.dart';
 import 'rhythms.dart';
 import 'screens_lesson.dart';
@@ -233,7 +233,7 @@ class DailyRhythmCard extends StatelessWidget {
             bg: const Color(0xFFEDE7FF),
             title: t('Günün ritmi', 'Rhythm of the day'),
             body: done
-                ? (p.dailyOk ? t('Bugünkünü bildin! Yarın yeni bir şerit gelecek.', 'You got today’s right! A new strip arrives tomorrow.') : t('Bugünkü zordu. Yarın yeni bir şerit gelecek.', 'Today’s was a tough one. A new strip arrives tomorrow.'))
+                ? (p.dailyOk ? t('Bugünün ritmini doğru bildin! Yarın yeni bir şerit seni bekliyor.', 'You got today’s right! A new strip arrives tomorrow.') : t('Bugünün ritmi zordu. Yarın yeni bir şeritle tekrar dene.', 'Today’s was a tough one. A new strip arrives tomorrow.'))
                 : t('Tek şerit, tek soru. Herkes bugün aynı ritmi çözüyor.', 'One strip, one question. Everyone gets the same rhythm today.'),
             trailing: done
                 ? IconButton(
@@ -355,8 +355,8 @@ class ReviewDeckCard extends StatelessWidget {
             bg: const Color(0xFFFFE9D6),
             title: t('Hata Defteri', 'Mistake Review'),
             body: due.isEmpty
-                ? t('Defterdeki ritim: {0}. Tekrar zamanı gelince burada açılır.', 'In your notebook: {0}. They open here when they are due.', [waiting])
-                : t('Bugün tekrar edilecek: {0}. Aralıklı tekrar bilgiyi kalıcı yapar.', 'Due for review today: {0}. Spaced review makes it stick.', [due.length]),
+                ? t('Defterinde {0} ritim var. Tekrar günü geldiğinde burada alıştırma yapabilirsin.', 'In your notebook: {0}. They open here when they are due.', [waiting])
+                : t('Bugün tekrar edebileceğin {0} ritim var.', 'Due for review today: {0}. Spaced review makes it stick.', [due.length]),
             trailing: due.isEmpty
                 ? const Icon(Icons.schedule_rounded, color: C.inkSoft, size: 26)
                 : Container(
@@ -482,54 +482,130 @@ String challengeText(int score) => t(
     );
 
 // ───────────────────────────── Resüsitasyon protokolü ─────────────────────────────
+// Veriler ve ülke tespiti: lib/protocols.dart
 
-/// Kayıtlı seçim; yoksa cihaz bölgesine göre tahmin (Avrupa ve Türkiye ERC, diğerleri AHA).
-String get currentProtocol {
-  final saved = Progress.i.protocol;
-  if (saved == 'aha' || saved == 'erc') return saved;
-  // Ülke kodları küçük harfle: büyük harfli iki harfli dizgiler ritim kısaltması denetimine takılır.
-  final cc = (PlatformDispatcher.instance.locale.countryCode ?? '').toLowerCase();
-  const erc = {
-    'tr', 'gb', 'ie', 'de', 'at', 'ch', 'fr', 'be', 'nl', 'lu', 'es', 'pt', 'it', 'gr', 'cy', 'mt', 'dk', 'se', 'no', 'fi', 'is',
-    'pl', 'cz', 'sk', 'hu', 'ro', 'bg', 'hr', 'si', 'rs', 'ba', 'me', 'mk', 'al', 'ee', 'lv', 'lt', 'ua',
-  };
-  return erc.contains(cc) ? 'erc' : 'aha';
+/// Açılışta bir kez: cihaz ülkesinden kılavuz bulunamadıysa kullanıcıya ülkesini sorar.
+Future<void> askProtocolCountry(BuildContext context) async {
+  if (!needsProtocolCountry) return;
+  await Progress.i.setProtocolAsked();
+  if (!context.mounted) return;
+  await pickProtocolRegion(context, firstAsk: true);
 }
 
-String protocolName(String p) => p == 'erc' ? t('ERC (Avrupa, Türkiye)', 'ERC (Europe)') : t('AHA (ABD)', 'AHA (United States)');
-
-class ProtocolRow {
-  const ProtocolRow(this.topic, this.aha, this.erc);
-  final String topic, aha, erc;
+/// Ülke (bölge) seçim penceresi. Seçilirse kaydeder ve true döner.
+Future<bool> pickProtocolRegion(BuildContext context, {bool firstAsk = false}) async {
+  final id = await showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    backgroundColor: Colors.transparent,
+    builder: (_) => _RegionSheet(firstAsk: firstAsk),
+  );
+  if (id == null) return false;
+  await Progress.i.setProtocol(id);
+  return true;
 }
 
-List<ProtocolRow> get kProtocolRows => [
-      ProtocolRow(
-        t('Şoklanabilir ritimde adrenalin', 'Epinephrine in a shockable rhythm'),
-        t('1 mg, 2. şoktan sonra; sonra 3-5 dakikada bir', '1 mg after the 2nd shock, then every 3–5 minutes'),
-        t('1 mg, 3. şoktan sonra; sonra 3-5 dakikada bir', '1 mg after the 3rd shock, then every 3–5 minutes'),
-      ),
-      ProtocolRow(
-        t('Şoklanamayan ritimde adrenalin', 'Epinephrine in a non-shockable rhythm'),
-        t('1 mg, mümkün olan en kısa sürede', '1 mg as soon as possible'),
-        t('1 mg, mümkün olan en kısa sürede', '1 mg as soon as possible'),
-      ),
-      ProtocolRow(
-        t('Şoka dirençli ritimde amiodaron', 'Amiodarone for a shock-refractory rhythm'),
-        t('300 mg 3. şoktan sonra, gerekirse 150 mg', '300 mg after the 3rd shock, then 150 mg if needed'),
-        t('300 mg 3. şoktan sonra, 5. şoktan sonra 150 mg', '300 mg after the 3rd shock, 150 mg after the 5th'),
-      ),
-      ProtocolRow(
-        t('Belirtili bradikardide atropin', 'Atropine for symptomatic bradycardia'),
-        t('1 mg, 3-5 dakikada bir, en fazla 3 mg', '1 mg every 3–5 minutes, up to 3 mg'),
-        t('0,5 mg, tekrarlanabilir, en fazla 3 mg', '0.5 mg, repeatable, up to 3 mg'),
-      ),
-      ProtocolRow(
-        t('Göğüs basısı', 'Chest compressions'),
-        t('Dakikada 100-120, 5-6 cm, 30:2', '100–120 per minute, 5–6 cm, 30:2'),
-        t('Dakikada 100-120, 5-6 cm, 30:2', '100–120 per minute, 5–6 cm, 30:2'),
-      ),
-    ];
+class _RegionSheet extends StatelessWidget {
+  const _RegionSheet({required this.firstAsk});
+  final bool firstAsk;
+
+  @override
+  Widget build(BuildContext context) {
+    final cur = currentProtocolRegion?.id;
+    return Container(
+      height: MediaQuery.of(context).size.height * .86,
+      decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(Corners.pill))),
+      child: Column(children: [
+        const SizedBox(height: 12),
+        Container(width: 44, height: 5, decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(3))),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, Space.xs),
+          child: Row(children: [
+            const Icon(Icons.public_rounded, color: C.heart, size: 26),
+            const SizedBox(width: 8),
+            Expanded(child: Text(t('Hangi ülkede çalışıyorsun?', 'Which country do you work in?'), style: Txt.h2)),
+          ]),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.sm),
+          child: Text(
+            firstAsk
+                ? t('Ülkeni bulamadık. Kalp durması ilaçlarının zamanı ve dozları ülkenin kılavuzuna göre değişir; seçimini daha sonra Profil’den değiştirebilirsin.',
+                    'We couldn’t detect your country. The timing and doses of cardiac arrest drugs follow your country’s guideline; you can change this later in Profile.')
+                : t('Kalp durması ilaçlarının zamanı ve dozları ülkenin kılavuzuna göre değişir.', 'The timing and doses of cardiac arrest drugs follow your country’s guideline.'),
+            style: Txt.bodySoft,
+          ),
+        ),
+        Expanded(
+          child: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xs, Space.lg, Space.xl), children: [
+            for (final r in kProtocolRegions.where((r) => !r.isManual)) ...[
+              _regionChoice(context, r, r.name, cur),
+              const SizedBox(height: 8),
+            ],
+            // Ülkesi listede yoksa ya da ülkesinin kılavuzunu kullanmıyorsa kılavuzu kendisi seçer.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(2, Space.md, 2, Space.sm),
+              child: Text(t('Ülken listede yok mu? Kılavuzunu kendin seç', 'Country not listed? Choose your guideline'), style: Txt.h3),
+            ),
+            for (final r in kProtocolRegions.where((r) => r.isManual)) ...[
+              _regionChoice(context, r, guidelineFullName(r.guideline), cur),
+              const SizedBox(height: 8),
+            ],
+          ]),
+        ),
+      ]),
+    );
+  }
+
+  Widget _regionChoice(BuildContext context, ProtocolRegion r, String label, String? cur) => _Choice(
+        state: r.id == cur ? 2 : 0,
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        onTap: () {
+          Audio.tap();
+          Navigator.of(context).pop(r.id);
+        },
+        child: Row(children: [
+          RegionFlags(r.id),
+          const SizedBox(width: 12),
+          Expanded(child: Text(label, style: ts(15, 800, C.ink, 1.25))),
+          const SizedBox(width: 10),
+          _GuidelineTag(r.guideline, active: r.id == cur),
+        ]),
+      );
+}
+
+/// Bölgenin bayrakları (bir ya da iki), sabit genişlikte: liste satırlarındaki adlar hizalı kalır.
+class RegionFlags extends StatelessWidget {
+  const RegionFlags(this.regionId, {super.key, this.size = 22});
+  final String regionId;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: size * 2.5,
+        height: size * 1.3,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(protocolRegionFlags(regionId).map(flagEmoji).join(' '), style: TextStyle(fontSize: size, height: 1.1)),
+        ),
+      );
+}
+
+class _GuidelineTag extends StatelessWidget {
+  const _GuidelineTag(this.guideline, {this.active = false});
+  final String guideline;
+  final bool active;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        constraints: const BoxConstraints(minWidth: 64),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: active ? C.mint : C.line, borderRadius: BorderRadius.circular(8)),
+        child: Text(guidelineName(guideline), style: ts(12, 900, active ? Colors.white : C.inkSoft, 1)),
+      );
+}
 
 class ProtocolScreen extends StatelessWidget {
   const ProtocolScreen({super.key});
@@ -541,29 +617,33 @@ class ProtocolScreen extends StatelessWidget {
       body: AnimatedBuilder(
         animation: Progress.i,
         builder: (context, _) {
+          final region = currentProtocolRegion;
           final cur = currentProtocol;
+          // Etkin kılavuz en üstte, diğerleri karşılaştırma için altında.
+          final order = [cur, ...kGuidelines.where((g) => g != cur)];
           return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 28), children: [
             Text(
-              t('Kalp durması ilaçlarının zamanı ve bazı dozlar kılavuza göre değişir. Türkiye ve Avrupa ERC’yi, ABD AHA’yı izler. Çalıştığın kurumun protokolünü seç. Dersler iki kılavuzu da gösterir; seçtiğin burada öne çıkar.',
-                  'The timing of cardiac arrest drugs and some doses differ between guidelines. Europe follows the ERC and the United States follows the AHA. Pick the protocol your workplace uses. Lessons show both guidelines; your choice is highlighted here.'),
+              t('Kalp durması ilaçlarının zamanı ve bazı dozlar ülkenin izlediği kılavuza göre değişir. Çalıştığın ülkeyi seç: kılavuzun burada ve vaka alıştırmalarında öne çıkar. Dersler AHA ve ERC’yi gösterir.',
+                  'The timing of cardiac arrest drugs and some doses depend on the guideline your country follows. Pick the country you work in: your guideline is highlighted here and in case drills. Lessons show AHA and ERC.'),
               style: Txt.bodySoft,
             ),
             const SizedBox(height: 14),
-            Row(children: [
-              for (final p in const ['erc', 'aha']) ...[
+            _Choice(
+              state: 2,
+              onTap: () => pickProtocolRegion(context),
+              child: Row(children: [
+                if (region == null) const Icon(Icons.public_rounded, color: C.mintDark, size: 26) else RegionFlags(region.id, size: 24),
+                const SizedBox(width: 10),
                 Expanded(
-                  child: _Choice(
-                    state: cur == p ? 2 : 0,
-                    onTap: () {
-                      Audio.tap();
-                      Progress.i.setProtocol(p);
-                    },
-                    child: Text(protocolName(p), style: ts(15, 900, C.ink, 1.2), textAlign: TextAlign.center),
-                  ),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(region?.name ?? t('Ülke seçilmedi', 'No country selected'), style: ts(15, 900, C.ink, 1.25)),
+                    const SizedBox(height: 2),
+                    Text(t('Kılavuz: {0}', 'Guideline: {0}', [guidelineName(cur)]), style: ts(13, 700, C.inkSoft, 1.3)),
+                  ]),
                 ),
-                if (p == 'erc') const SizedBox(width: 10),
-              ],
-            ]),
+                Text(t('DEĞİŞTİR', 'CHANGE'), style: ts(13, 900, C.mintDark, 1)),
+              ]),
+            ),
             const SizedBox(height: 18),
             for (final r in kProtocolRows) ...[
               Panel(
@@ -571,10 +651,11 @@ class ProtocolScreen extends StatelessWidget {
                 radius: Corners.card,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(r.topic, style: Txt.h3),
-                  const SizedBox(height: 8),
-                  _protoLine('AHA', r.aha, cur == 'aha'),
-                  const SizedBox(height: 6),
-                  _protoLine('ERC', r.erc, cur == 'erc'),
+                  for (final g in order)
+                    if (g == cur || r.values[g] != null) ...[
+                      const SizedBox(height: 6),
+                      _protoLine(g, r.values[g] ?? protocolMissing(g), g == cur),
+                    ],
                 ]),
               ),
               const SizedBox(height: 10),
@@ -587,14 +668,8 @@ class ProtocolScreen extends StatelessWidget {
     );
   }
 
-  Widget _protoLine(String label, String text, bool active) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(
-          width: 48,
-          padding: const EdgeInsets.symmetric(vertical: 3),
-          alignment: Alignment.center,
-          decoration: BoxDecoration(color: active ? C.mint : C.line, borderRadius: BorderRadius.circular(8)),
-          child: Text(label, style: ts(12, 900, active ? Colors.white : C.inkSoft, 1)),
-        ),
+  Widget _protoLine(String guideline, String text, bool active) => Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        _GuidelineTag(guideline, active: active),
         const SizedBox(width: 10),
         Expanded(child: Text(text, style: ts(15, active ? 800 : 700, active ? C.ink : C.inkSoft, 1.35))),
       ]);
@@ -620,8 +695,8 @@ class ProToolsSection extends StatelessWidget {
           FeatureCard(
             icon: Icons.monitor_heart_rounded,
             pro: true,
-            title: t('Vaka Antrenmanları', 'Case Drills'),
-            body: t('Monitör değişir, kararı sen verirsin: kalp durması, taşikardi ve blok vakaları.', 'The monitor changes and you make the call: cardiac arrest, tachycardia and block cases.'),
+            title: t('Vaka Alıştırmaları', 'Case Drills'),
+            body: t('Kalp durması, taşikardi ve blok vakalarında monitörü izle ve bir sonraki adıma karar ver.', 'The monitor changes and you make the call: cardiac arrest, tachycardia and block cases.'),
             onTap: () => openProPage(context, const CaseListScreen()),
           ),
           const SizedBox(height: 14),
@@ -632,7 +707,7 @@ class ProToolsSection extends StatelessWidget {
           color: C.skyDark,
           bg: C.skyBg,
           title: t('Sınav Modu', 'Exam Mode'),
-          body: t('20 soru, 12 dakika, ipucu yok. %80 ile geç.', '20 questions, 12 minutes, no hints. Pass with 80%.'),
+          body: t('12 dakikada 20 soruyu ipucu kullanmadan yanıtla. Geçmek için en az %80 doğru cevap vermelisin.', '20 questions, 12 minutes, no hints. Pass with 80%.'),
           onTap: () {
             if (Progress.i.pro && _learnedIdentifiable().length < kExamMinRhythms) {
               _snack(context, t('Sınav {0} ritim dersinden sonra açılır.', 'The exam opens after {0} rhythm lessons.', [kExamMinRhythms]));
@@ -648,7 +723,7 @@ class ProToolsSection extends StatelessWidget {
           color: C.tealDark,
           bg: const Color(0xFFDDF6F4),
           title: t('Cep Kartı', 'Pocket Card'),
-          body: t('Öğrendiğin ritimlerin hız, düzen, P, PR, QRS ve kilit bilgisi tek ekranda.', 'Rate, regularity, P, PR, QRS and the key point of every rhythm you learned, on one screen.'),
+          body: t('Öğrendiğin ritimlerin hızını, düzenini, P dalgasını, PR aralığını, QRS kompleksini ve ayırt edici özelliklerini bir arada gör.', 'Rate, regularity, P, PR, QRS and the key point of every rhythm you learned, on one screen.'),
           onTap: () => openProPage(context, const PocketCardScreen()),
         ),
         const SizedBox(height: 14),
@@ -910,7 +985,7 @@ List<CaseStudy> get kCases => [
             t('Önce damar yolu aç ve adrenalin ver, sonra şok', 'Get IV access and give epinephrine first, then shock'),
             t('Nabız için 1 dakika daha bekle', 'Wait one more minute for a pulse'),
           ],
-          explain: t('Bu ventriküler fibrilasyon: şoklanabilir. Gecikmeden defibrilasyon yapılır, şoktan sonra nabıza bakmadan 2 dakika CPR sürer. Ventriküler fibrilasyonda cihaz R dalgası bulamadığı için SYNC kapalıdır.',
+          explain: t('Bu ventriküler fibrilasyon: şoklanabilir. Gecikmeden defibrilasyon yapılır, şoktan sonra nabzı kontrol etmeden 2 dakika CPR sürer. Ventriküler fibrilasyonda cihaz R dalgası bulamadığı için SYNC kapalıdır.',
               'This is ventricular fibrillation: shockable. Defibrillate without delay, then continue CPR for 2 minutes without a pulse check. SYNC stays off because the device cannot find an R wave in ventricular fibrillation.'),
         ),
         CaseStage(
@@ -930,7 +1005,7 @@ List<CaseStudy> get kCases => [
         CaseStage(
           stripId: 'vf',
           status: t('3. şok verildi, CPR sürüyor. Ventriküler fibrilasyon inatla devam ediyor.', 'The 3rd shock has been given and CPR continues. Ventricular fibrillation persists.'),
-          question: t('Hangi ilaç şimdi gündeme gelir?', 'Which drug now comes into play?'),
+          question: t('Bu aşamada hangi ilaç düşünülebilir?', 'Which drug now comes into play?'),
           options: [
             t('Amiodaron 300 mg (ya da lidokain)', 'Amiodarone 300 mg (or lidocaine)'),
             t('Atropin 1 mg', 'Atropine 1 mg'),
@@ -968,31 +1043,31 @@ List<CaseStudy> get kCases => [
               'Once circulation returns, arrest drugs stop. Aim for normal oxygen saturation without excess oxygen, support blood pressure and look for coronary occlusion on a 12-lead ECG.'),
         ),
       ]),
-      CaseStudy('tachy', t('Ani başlayan çarpıntı', 'Sudden palpitations'), t('Kararlı ve kararsız dar QRS’li taşikardi', 'Stable and unstable narrow-complex tachycardia'), Icons.speed_rounded, [
+      CaseStudy('tachy', t('Ani başlayan çarpıntı', 'Sudden palpitations'), t('Stabil ve instabil hastada dar QRS’li taşikardi', 'Stable and unstable narrow-complex tachycardia'), Icons.speed_rounded, [
         CaseStage(
           stripId: 'svt',
           status: t('28 yaşında kadın, ani başlayan çarpıntı. Bilinci açık, kan basıncı 118/76, göğüs ağrısı yok. Nabız dakikada 190, düzenli.', 'A 28-year-old woman with sudden palpitations. She is alert, blood pressure 118/76, no chest pain. Heart rate 190 per minute and regular.'),
-          question: t('Hasta kararlı. İlk ne denersin?', 'She is stable. What do you try first?'),
+          question: t('Hastanın durumu stabil. İlk ne denersin?', 'She is stable. What do you try first?'),
           options: [
             t('Modifiye Valsalva manevrası', 'Modified Valsalva maneuver'),
             t('Senkronize kardiyoversiyon', 'Synchronized cardioversion'),
             t('Asenkron şok', 'Unsynchronized shock'),
             t('Atropin 1 mg', 'Atropine 1 mg'),
           ],
-          explain: t('Kararlı, düzenli, dar QRS’li taşikardide önce vagal manevra denenir. Modifiye Valsalva: yarı oturur pozisyonda 15 saniye üfle, sonra hemen sırtüstü yatır ve bacakları kaldır.',
+          explain: t('Stabil hastada düzenli, dar QRS’li taşikardide önce vagal manevra denenir. Modifiye Valsalva: yarı oturur pozisyonda 15 saniye üfle, sonra hemen sırtüstü yatır ve bacakları kaldır.',
               'For a stable, regular, narrow-complex tachycardia, try a vagal maneuver first. Modified Valsalva: strain for 15 seconds semi-recumbent, then lie flat at once with the legs raised.'),
         ),
         CaseStage(
           stripId: 'svt',
-          status: t('Valsalva işe yaramadı. Ritim sürüyor, hasta hâlâ kararlı.', 'Valsalva did not work. The rhythm continues and she is still stable.'),
+          status: t('Valsalva işe yaramadı. Ritim sürüyor, hastanın durumu hâlâ stabil.', 'Valsalva did not work. The rhythm continues and she is still stable.'),
           question: t('Sıradaki adım?', 'Next step?'),
           options: [
-            t('Adenozin 6 mg hızlı damar içi bolus ve hemen ardından serum itmesi; gerekirse 12 mg', 'Adenosine 6 mg rapid IV push with an immediate flush; 12 mg if needed'),
+            t('6 mg adenozini damar yolundan hızla ver, hemen ardından hattı serum fizyolojikle yıka. Gerekirse 12 mg ver.', 'Adenosine 6 mg rapid IV push with an immediate flush; 12 mg if needed'),
             t('Amiodaron 300 mg hızlı bolus', 'Amiodarone 300 mg rapid push'),
             t('Adrenalin 1 mg', 'Epinephrine 1 mg'),
             t('Hemen asenkron şok', 'Immediate unsynchronized shock'),
           ],
-          explain: t('Adenozin büyük bir damardan hızlı verilir ve serumla itilir. Birkaç saniyelik duraklama ve göğüste sıkışma hissi beklenen etkilerdir; hastayı önceden uyar.',
+          explain: t('Adenozin geniş bir damardan hızla verilir, ardından damar yolu serum fizyolojikle yıkanır. Birkaç saniyelik duraklama ve göğüste sıkışma hissi beklenen etkilerdir; hastayı önceden uyar.',
               'Give adenosine fast through a large vein and flush it in. A pause of a few seconds and chest tightness are expected; warn the patient beforehand.'),
         ),
         CaseStage(
@@ -1005,7 +1080,7 @@ List<CaseStudy> get kCases => [
             t('Sadece sıvı verip izle', 'Give fluids only and observe'),
             t('Adenozinin etkisini 10 dakika bekle', 'Wait 10 minutes for adenosine to work'),
           ],
-          explain: t('Nabzı olan ama kararsız taşikardide senkronize kardiyoversiyon yapılır. SYNC kapalı şok T dalgasına denk gelip ventriküler fibrilasyon tetikleyebilir.',
+          explain: t('Nabızlı taşikardide hasta instabilse senkronize kardiyoversiyon yapılır. SYNC kapalı şok T dalgasına denk gelip ventriküler fibrilasyon tetikleyebilir.',
               'An unstable tachycardia with a pulse needs synchronized cardioversion. A shock with SYNC off can land on the T wave and trigger ventricular fibrillation.'),
         ),
         CaseStage(
@@ -1028,7 +1103,7 @@ List<CaseStudy> get kCases => [
           status: t('72 yaşında erkek, bugün iki kez bayılmış. Nabız dakikada 34, kan basıncı 78/44, soğuk ve terli.', 'A 72-year-old man fainted twice today. Heart rate 34 per minute, blood pressure 78/44, cold and sweaty.'),
           question: t('Monitördeki ritim ve önceliğin ne?', 'What is the rhythm and your priority?'),
           options: [
-            t('Tam AV blok, hasta kararsız: transkutanöz pacing hazırla, atropin bunu geciktirmesin', 'Complete AV block, unstable: prepare transcutaneous pacing and do not let atropine delay it'),
+            t('Tam AV blokta hasta instabilse transkutanöz pacing hazırla, atropin bunu geciktirmesin', 'Complete AV block, unstable: prepare transcutaneous pacing and do not let atropine delay it'),
             t('Birinci derece AV blok: yalnızca izle', 'First-degree AV block: just observe'),
             t('Asenkron şok ver', 'Give an unsynchronized shock'),
             t('Adenozin 6 mg ver', 'Give adenosine 6 mg'),
@@ -1146,11 +1221,11 @@ List<CaseStudy> get kCases => [
               'Low potassium and magnesium from vomiting, combined with two QT-prolonging drugs, triggered the torsades. Removing the triggers prevents a recurrence.'),
         ),
       ]),
-      CaseStudy('stableVt', t('Geniş QRS’li çarpıntı', 'Wide-complex palpitations'), t('Kararlı ventriküler taşikardi kararsızlaşırsa', 'Stable ventricular tachycardia that turns unstable'), Icons.monitor_heart_rounded, [
+      CaseStudy('stableVt', t('Geniş QRS’li çarpıntı', 'Wide-complex palpitations'), t('Ventriküler taşikardide hastanın durumu kötüleşirse', 'Stable ventricular tachycardia that turns unstable'), Icons.monitor_heart_rounded, [
         CaseStage(
           stripId: 'vt',
           status: t('62 yaşında erkek, eski kalp krizi öyküsü var. Çarpıntı tarifliyor; bilinci açık, kan basıncı 128/80. Nabız dakikada 160, düzenli, QRS geniş.', 'A 62-year-old man with a previous heart attack reports palpitations. He is alert, blood pressure 128/80. Heart rate 160 per minute, regular, with wide QRS complexes.'),
-          question: t('Hasta kararlı. En güvenli varsayım ve ilk adım ne?', 'He is stable. What is the safest assumption and first step?'),
+          question: t('Hastanın durumu stabil. En güvenli varsayım ve ilk adım ne?', 'He is stable. What is the safest assumption and first step?'),
           options: [
             t('Ventriküler taşikardi kabul et: 12 derivasyonlu EKG çek, uzman çağır, defibrilatörü hazır tut', 'Assume ventricular tachycardia: record a 12-lead ECG, call an expert, keep the defibrillator ready'),
             t('Supraventriküler kabul et ve verapamil ver', 'Assume a supraventricular rhythm and give verapamil'),
@@ -1162,7 +1237,7 @@ List<CaseStudy> get kCases => [
         ),
         CaseStage(
           stripId: 'vt',
-          status: t('Hasta hâlâ kararlı. Uzman ilaçla ritim kontrolüne karar veriyor.', 'He is still stable. The expert decides on drug treatment.'),
+          status: t('Hastanın durumu hâlâ stabil. Uzman ilaçla ritim kontrolüne karar veriyor.', 'He is still stable. The expert decides on drug treatment.'),
           question: t('Hangi seçenek uygundur?', 'Which option fits?'),
           options: [
             t('Amiodaron IV, yavaş infüzyonla', 'IV amiodarone as a slow infusion'),
@@ -1170,7 +1245,7 @@ List<CaseStudy> get kCases => [
             t('Verapamil 5 mg', 'Verapamil 5 mg'),
             t('Atropin 0,5 mg', 'Atropine 0.5 mg'),
           ],
-          explain: t('Kararlı ventriküler taşikardide amiodaron bolus değil infüzyonla verilir: AHA’ya göre 150 mg 10 dakikada, ERC’ye göre 300 mg 10-20 dakikada.',
+          explain: t('Stabil ventriküler taşikardide amiodaron bolus değil infüzyonla verilir: AHA’ya göre 150 mg 10 dakikada, ERC’ye göre 300 mg 10-20 dakikada.',
               'In stable ventricular tachycardia amiodarone is infused, not pushed: 150 mg over 10 minutes under AHA, 300 mg over 10–20 minutes under ERC.'),
         ),
         CaseStage(
@@ -1183,7 +1258,7 @@ List<CaseStudy> get kCases => [
             t('İnfüzyonun bitmesini bekle', 'Wait for the infusion to finish'),
             t('Adenozin 6 mg ver', 'Give adenosine 6 mg'),
           ],
-          explain: t('Nabzı olan ama kararsızlaşan taşikardide beklemeden senkronize kardiyoversiyon yapılır. Nabız kaybolursa artık kalp durması algoritmasına geçilir.',
+          explain: t('Nabızlı taşikardide hastanın durumu kötüleşirse beklemeden senkronize kardiyoversiyon yapılır. Nabız kaybolursa artık kalp durması algoritmasına geçilir.',
               'An unstable tachycardia with a pulse needs synchronized cardioversion without delay. If the pulse is lost, switch to the cardiac arrest algorithm.'),
         ),
       ]),
@@ -1191,14 +1266,14 @@ List<CaseStudy> get kCases => [
         CaseStage(
           stripId: 'af',
           status: t('70 yaşında kadın, iki gündür çarpıntı tarifliyor. Bilinci açık, kan basıncı 132/84. Nabız dakikada 150, tamamen düzensiz.', 'A 70-year-old woman has had palpitations for two days. She is alert, blood pressure 132/84. Heart rate 150 per minute and irregularly irregular.'),
-          question: t('Hasta kararlı. İlk hedef ne?', 'She is stable. What is the first goal?'),
+          question: t('Hastanın durumu stabil. İlk hedef ne?', 'She is stable. What is the first goal?'),
           options: [
             t('Hızı kontrol et (ör. beta bloker) ve inme riskine göre antikoagülasyonu planla', 'Control the rate (for example with a beta blocker) and plan anticoagulation by stroke risk'),
             t('Hemen senkronize kardiyoversiyon', 'Immediate synchronized cardioversion'),
             t('Adenozin 6 mg', 'Adenosine 6 mg'),
             t('Asenkron şok', 'Unsynchronized shock'),
           ],
-          explain: t('Kararlı hastada önce hız kontrolü yapılır. 48 saatten uzun süren ya da süresi bilinmeyen fibrilasyonda antikoagülasyon olmadan ritim çevirmek inme riski taşır.',
+          explain: t('Stabil hastada önce hız kontrolü yapılır. 48 saatten uzun süren ya da süresi bilinmeyen fibrilasyonda antikoagülasyon olmadan ritim çevirmek inme riski taşır.',
               'In a stable patient, control the rate first. Converting the rhythm without anticoagulation carries a stroke risk when fibrillation has lasted over 48 hours or for an unknown time.'),
         ),
         CaseStage(
@@ -1224,7 +1299,7 @@ List<CaseStudy> get kCases => [
             t('Diltiazem ver', 'Give diltiazem'),
             t('Adenozin 12 mg', 'Adenosine 12 mg'),
           ],
-          explain: t('Şok ve akciğer ödemiyle kararsızlaşan hızlı fibrilasyonda senkronize kardiyoversiyon gerekir. Antikoagülasyon mümkün olan en kısa sürede başlanır.',
+          explain: t('Hızlı fibrilasyonda şok ve akciğer ödemi gelişirse senkronize kardiyoversiyon gerekir. Antikoagülasyona mümkün olan en kısa sürede başlanır.',
               'Rapid fibrillation that turns unstable with shock and pulmonary edema needs synchronized cardioversion. Start anticoagulation as soon as possible.'),
         ),
       ]),
@@ -1248,10 +1323,6 @@ void openCaseLesson(BuildContext context, Lesson lesson) {
   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => CaseScreen(study: study, lesson: lesson)));
 }
 
-String _protocolNote() => currentProtocol == 'erc'
-    ? t('Senin protokolün ERC: adrenalin ve amiodaron 3. şoktan sonra başlar. Bradikardide atropin 0,5 mg.', 'Your protocol is ERC: epinephrine and amiodarone start after the 3rd shock. Atropine for bradycardia is 0.5 mg.')
-    : t('Senin protokolün AHA: adrenalin 2. şoktan sonra, amiodaron 3. şoktan sonra. Bradikardide atropin 1 mg.', 'Your protocol is AHA: epinephrine after the 2nd shock, amiodarone after the 3rd. Atropine for bradycardia is 1 mg.');
-
 class CaseListScreen extends StatelessWidget {
   const CaseListScreen({super.key});
 
@@ -1259,7 +1330,7 @@ class CaseListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final cases = kCases;
     return Scaffold(
-      appBar: AppBar(title: Text(t('Vaka Antrenmanları', 'Case Drills'), style: Txt.h3), backgroundColor: C.bg),
+      appBar: AppBar(title: Text(t('Vaka Alıştırmaları', 'Case Drills'), style: Txt.h3), backgroundColor: C.bg),
       body: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 28), children: [
         Text(t('Monitör vaka boyunca değişir. Her adımda tek karar ver, gerekçesini hemen gör.', 'The monitor changes during the case. Make one decision per step and see the reasoning right away.'), style: Txt.bodySoft),
         const SizedBox(height: 14),
@@ -1277,7 +1348,7 @@ class CaseListScreen extends StatelessWidget {
         ],
         TextButton(
           onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ProtocolScreen())),
-          child: Text(t('Protokol: {0}', 'Protocol: {0}', [protocolName(currentProtocol)]), style: ts(14, 800, C.inkSoft)),
+          child: Text(t('Protokol: {0}', 'Protocol: {0}', [protocolLabel]), style: ts(14, 800, C.inkSoft)),
         ),
       ]),
     );
@@ -1411,7 +1482,7 @@ class _CaseScreenState extends State<CaseScreen> {
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Icon(Icons.rule_rounded, color: C.skyDark, size: 20),
                 const SizedBox(width: 6),
-                Expanded(child: Text(_protocolNote(), style: ts(14, 800, C.skyDark, 1.35))),
+                Expanded(child: Text(protocolNote(), style: ts(14, 800, C.skyDark, 1.35))),
               ]),
             ],
           ],

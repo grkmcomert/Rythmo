@@ -399,7 +399,7 @@ Future<void> showStartupNotices(BuildContext context) async {
       color: C.sky,
       title: t('Serin kurtarıldı!', 'Streak saved!'),
       body: enForm(
-        t('Ara verdin ama {0} seri koruman devreye girdi. {1} günlük serin yaşıyor. Bugün de bir ders yap!',
+        t('Çalışmadığın günler için {0} seri koruma kullandın. {1} günlük serini sürdürmek için bugün bir ders tamamla.',
             'You missed a day, but {0} streak freeze kicked in. Your {1}-day streak lives on. Do a lesson today too!', [n, p.shownStreak]),
         n,
         other: 'You missed $n days, but $n streak freezes kicked in. Your ${p.shownStreak}-day streak lives on. Do a lesson today too!',
@@ -416,10 +416,10 @@ Future<void> showStartupNotices(BuildContext context) async {
       context,
       icon: up ? Icons.emoji_events_rounded : Icons.trending_down_rounded,
       color: up ? lg.color : C.inkSoft,
-      title: up ? t('{0}\'e yükseldin!', 'Promoted to {0}!', [lg.name]) : t('{0}\'e düştün', 'Dropped to {0}', [lg.name]),
+      title: up ? t('Bir üst lige çıktın: {0}!', 'Promoted to {0}!', [lg.name]) : t('Bu haftaki ligin: {0}', 'Dropped to {0}', [lg.name]),
       body: up
-          ? t('Geçen hafta {0} XP topladın. Yeni ligde daha sıkı rakipler var!', 'You earned {0} XP last week. Tougher rivals await in your new league!', [p.lastWeekXp])
-          : t('Geçen hafta {0} XP topladın. Bu hafta biraz daha çalış, geri çık!', 'You earned {0} XP last week. Push a bit harder this week and climb back!', [p.lastWeekXp]),
+          ? t('Geçen hafta {0} XP kazandın. Bu hafta daha güçlü rakiplerle yarışacaksın.', 'You earned {0} XP last week. Tougher rivals await in your new league!', [p.lastWeekXp])
+          : t('Geçen hafta {0} XP kazandın. Bu hafta puan toplayarak yeniden yükselebilirsin.', 'You earned {0} XP last week. Push a bit harder this week and climb back!', [p.lastWeekXp]),
       confetti: up,
     );
   }
@@ -516,7 +516,7 @@ class _QuestSheetState extends State<_QuestSheet> {
               Text(_untilMidnight(), style: Txt.small.copyWith(color: C.englishName)),
             ]),
             const SizedBox(height: 4),
-            Text(t('Üçünü de bitir, günlük sandığı aç.', 'Finish all three to open the daily chest.'), style: Txt.bodySoft),
+            Text(t('Günlük sandığı açmak için üç görevi de tamamla.', 'Finish all three to open the daily chest.'), style: Txt.bodySoft),
             const SizedBox(height: 14),
             for (final q in qs) ...[_QuestRow(q: q), const SizedBox(height: 10)],
             const SizedBox(height: 6),
@@ -619,9 +619,9 @@ class LeagueCard extends StatelessWidget {
         if (top) {
           msg = t('Zirvedesin! Elmas\'ta kalmak için haftayı en az {0} XP ile bitir.', 'You’re at the top! Finish the week with at least {0} XP to stay in Diamond.', [demote]);
         } else if (xp >= promote) {
-          msg = t('Terfi cebinde! Hafta bitince {0}\'e çıkıyorsun.', 'Promotion secured! You move up to {0} when the week ends.', [kLeagues[li + 1].name]);
+          msg = t('Üst lige çıkmayı garantiledin! Gelecek haftaki ligin: {0}.', 'Promotion secured! You move up to {0} when the week ends.', [kLeagues[li + 1].name]);
         } else {
-          msg = t('{1} için bu hafta {0} XP daha.', '{0} more XP this week for {1}.', [promote - xp, kLeagues[li + 1].name]);
+          msg = t('Sonraki lig: {1}. Yükselmek için bu hafta {0} XP daha kazan.', '{0} more XP this week for {1}.', [promote - xp, kLeagues[li + 1].name]);
         }
         final danger = li > 0 && xp < demote;
         return Panel(
@@ -670,7 +670,7 @@ class LeagueCard extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    t('Haftayı {0} XP altında bitirirsen {1}\'e düşersin.', 'Finish the week under {0} XP and you drop to {1}.', [demote, kLeagues[li - 1].name]),
+                    t('Haftayı {0} XP’nin altında bitirirsen bir alt lige düşersin. Alt lig: {1}.', 'Finish the week under {0} XP and you drop to {1}.', [demote, kLeagues[li - 1].name]),
                     style: ts(13, 900, C.heartDark, 1.3),
                   ),
                 ),
@@ -873,7 +873,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
         Expanded(
           child: Bubble(
             child: Text(
-              t('60 saniyede olabildiğince çok ritim tanı. Yanlış cevap 3 saniye götürür. Üst üste doğru cevaplarla kombo yap.', 'Name as many rhythms as you can in 60 seconds! A wrong answer costs 3 seconds, so build combos!'),
+              t('60 saniyede tanıyabildiğin kadar ritim tanı. Her yanlış cevapta süren 3 saniye kısalır. Art arda doğru cevap vererek kombo yapabilirsin.', 'Name as many rhythms as you can in 60 seconds! A wrong answer costs 3 seconds, so build combos!'),
               style: ts(16, 800, C.ink, 1.3),
             ),
           ),
@@ -891,7 +891,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
         ]),
       ),
       const SizedBox(height: 12),
-      Text(t('Sorular öğrendiğin {0} ritimden geliyor. Yeni ritimler öğrendikçe tur çeşitlenir.', 'Questions come from the {0} rhythms you have learned. More lessons, tougher rounds!', [_pool.length]), style: Txt.bodySoft),
+      Text(t('Bu turda öğrendiğin {0} ritimden sorular var. Yeni ritimler öğrendikçe onlar da tura eklenir.', 'Questions come from the {0} rhythms you have learned. More lessons, tougher rounds!', [_pool.length]), style: Txt.bodySoft),
       const SizedBox(height: 24),
       PuffButton(color: C.heart, shadow: C.heartDark, onTap: _start, child: Text(t('BAŞLA', 'START'))),
     ]);

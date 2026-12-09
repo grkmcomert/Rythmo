@@ -67,8 +67,7 @@ class _RythmoAppState extends State<RythmoApp> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       Audio.resumeMusic();
-      Cloud.sync();
-      Cloud.prefetch();
+      Cloud.sync().then((_) => Cloud.prefetch());
       Store.i.refresh();
       // Açılışta reklam onayı alınamadıysa (çevrimdışı) şimdi tekrar dene; Pro'da ya da başlatılmışsa hiçbir şey yapmaz.
       Ads.i.init();

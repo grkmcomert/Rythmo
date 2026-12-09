@@ -92,10 +92,10 @@ class _PaywallScreenState extends State<PaywallScreen> {
         (Icons.lock_open_rounded, t('Tüm bölümler ve Atlas', 'All units and the Atlas'), t('Nodal, ventriküler, kalp durması, bloklar, büyük final ve atlastaki tüm ritimler', 'Nodal, ventricular, cardiac arrest, blocks, the grand finale and every rhythm in the Atlas')),
         (Icons.medical_services_rounded, t('Sahada ne yapılır?', 'What to do in the field'), t('Ritimlere göre ilaç, şok ve kalp uyarımı notları. Vaka soruları da dahil.', 'Drug, shock and pacing approach for every rhythm, plus case questions')),
         if (kCaseLangs.contains(Lang.i.code))
-          (Icons.monitor_heart_rounded, t('Vaka Antrenmanları', 'Case Drills'), t('Monitör değişir, kararı sen verirsin: kalp durması, taşikardi ve blok vakaları.', 'The monitor changes and you make the call: cardiac arrest, tachycardia and block cases.')),
+          (Icons.monitor_heart_rounded, t('Vaka Alıştırmaları', 'Case Drills'), t('Kalp durması, taşikardi ve blok vakalarında monitörü izle ve bir sonraki adıma karar ver.', 'The monitor changes and you make the call: cardiac arrest, tachycardia and block cases.')),
         (Icons.all_inclusive_rounded, t('Reklamsız, sınırsız kalp', 'No ads, unlimited hearts'), t('Reklam yok, hata yapınca ders bitmez', 'No ads, and mistakes never end a lesson')),
         (Icons.bolt_rounded, t('Tüm alıştırmalar', 'Every practice mode'), t('Kalp durması, hızlı ve yavaş ritim turları, 60 saniye turu ve Günün Ritmi', 'Cardiac arrest, fast and slow rhythm rounds, the 60-second round and Rhythm of the Day')),
-        (Icons.insights_rounded, t('Kişisel tekrar', 'Personal review'), t('Hata Defteri zamanı gelen ritimleri yeniden sorar, zayıf nokta analizi zorlandıklarını gösterir', 'Mistake Review brings rhythms back when they are due; weak spot analysis shows where you slip')),
+        (Icons.insights_rounded, t('Kişisel tekrar', 'Personal review'), t('Hata defteri, tekrar zamanı gelen ritimleri hatırlatır. En çok hangi ritimlerde zorlandığını da görebilirsin.', 'Mistake Review brings rhythms back when they are due; weak spot analysis shows where you slip')),
         (Icons.assignment_turned_in_rounded, t('Sınav Modu ve Cep Kartı', 'Exam Mode and Pocket Card'), t('20 soruluk süreli sınav ve öğrendiğin ritimlerin özeti tek ekranda', 'A timed 20-question exam and a one-screen summary of the rhythms you learned')),
         (Icons.military_tech_rounded, t('Rozetler ve PRO etiketi', 'Badges and the PRO tag'), t('Tüm rozetler, sıralamada sarı PRO etiketi ve ad değiştirme', 'Every badge, a yellow PRO tag on the leaderboard and name changes')),
       ];
@@ -130,7 +130,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 const SizedBox(height: Space.lg),
                 Text(t('Pro aktif!', 'Pro is active!'), style: Txt.h1.copyWith(color: Colors.white), textAlign: TextAlign.center),
                 const SizedBox(height: Space.sm),
-                Text(t('Tüm bölümler, saha notları, alıştırmalar, rozetler ve analizler açıldı, reklamlar kalktı. İyi çalışmalar.', 'All units, field notes, practice rounds, badges and analytics are unlocked and ads are gone. Happy studying.'), style: Txt.body.copyWith(color: Colors.white70), textAlign: TextAlign.center),
+                Text(t('Artık tüm bölümlere, saha notlarına, alıştırmalara, rozetlere ve analizlere erişebilirsin. Uygulamayı reklamsız kullanabilirsin.', 'All units, field notes, practice rounds, badges and analytics are unlocked and ads are gone. Happy studying.'), style: Txt.body.copyWith(color: Colors.white70), textAlign: TextAlign.center),
                 const SizedBox(height: Space.lg),
               ]),
             ),
@@ -348,7 +348,7 @@ class BadgesScreen extends StatelessWidget {
             title: Text(t('Rozetler', 'Badges'), style: ts(21, 900, C.ink)),
           ),
           body: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xs, Space.lg, Space.xl), children: [
-            Text(t('{0}/{1} kazanıldı', '{0}/{1} earned', [visibleEarned, visibleTotal]), style: Txt.bodySoft),
+            Text(t('Kazandığın rozetler: {0}/{1}', '{0}/{1} earned', [visibleEarned, visibleTotal]), style: Txt.bodySoft),
             const SizedBox(height: 14),
             if (!p.pro && hints)
               GestureDetector(
@@ -455,7 +455,7 @@ class WeakSpotsSection extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(t('Zayıf noktaların', 'Your weak spots'), style: Txt.h3),
                 const SizedBox(height: 2),
-                Text(t('Zorlandığın ritimleri gör ve onlarla alıştırma yap.', 'See which rhythms you miss and play a custom round on them.'), style: Txt.small),
+                Text(t('En çok zorlandığın ritimleri gör ve bu ritimleri tekrar et.', 'See which rhythms you miss and play a custom round on them.'), style: Txt.small),
               ]),
             ),
           ]),

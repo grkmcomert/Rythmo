@@ -156,7 +156,7 @@ class _BoardPageState extends State<BoardPage> {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(p.name.isEmpty ? '-' : p.name, style: ts(17, 900, C.ink), maxLines: 1, overflow: TextOverflow.ellipsis),
                       Text(
-                        kIsWeb ? t('Bu tarayıcıda kazanılan XP', 'XP earned in this browser') : _myRank != null ? t('Sıran: {0}', 'Your rank: {0}', [_myRank]) : (mine <= 0 ? t('Henüz XP kazanmadın', 'No XP yet') : (_failed ? '-' : '...')),
+                        kIsWeb ? t('Bu tarayıcıda kazandığın XP', 'XP earned in this browser') : _myRank != null ? t('Sıran: {0}', 'Your rank: {0}', [_myRank]) : (mine <= 0 ? t('Henüz XP kazanmadın', 'No XP yet') : (_failed ? '-' : '...')),
                         style: ts(13.5, 800, C.heartDark),
                       ),
                     ]),
@@ -165,7 +165,7 @@ class _BoardPageState extends State<BoardPage> {
                   // Ücretsiz bölümler bitene kadar kilit simgesi gösterilmez (Pro belli edilmez).
                   if (p.pro || proHintsVisible)
                     IconButton(
-                      tooltip: t('Adı değiştir', 'Change name'),
+                      tooltip: t('Adını değiştir', 'Change name'),
                       onPressed: () async {
                         if (await changeName(context)) _load();
                       },
@@ -185,7 +185,7 @@ class _BoardPageState extends State<BoardPage> {
                     const Pulsi(size: 120, mood: PulsiMood.sad),
                     const SizedBox(height: 8),
                     Text(
-                      t('Sıralama açılmadı. Bağlantını kontrol et ve tekrar dene.', 'The leaderboard could not be loaded. Check your connection and try again.'),
+                      t('Sıralama yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.', 'The leaderboard could not be loaded. Check your connection and try again.'),
                       style: Txt.bodySoft,
                       textAlign: TextAlign.center,
                     ),
@@ -199,7 +199,7 @@ class _BoardPageState extends State<BoardPage> {
                   child: Column(children: [
                     const Pulsi(size: 120),
                     const SizedBox(height: 8),
-                    Text(t('Sıralama henüz boş. Bir ders bitirip ilk sırayı al!', 'No one here yet. Finish a lesson and be the first!'), style: Txt.bodySoft, textAlign: TextAlign.center),
+                    Text(t('Sıralamada henüz kimse yok. Bir ders tamamlayarak ilk sıraya yerleşebilirsin.', 'No one here yet. Finish a lesson and be the first!'), style: Txt.bodySoft, textAlign: TextAlign.center),
                   ]),
                 )
               else ...[

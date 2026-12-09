@@ -31,12 +31,12 @@ List<String> get _praise => [
       t('Ritmi yakaladın!', 'You caught the rhythm!'),
       t('Bravo!', 'Well done!'),
       t('Ustalaşıyorsun!', 'You’re getting the hang of it!'),
-      t('Pulsi’den bir alkış!', 'A round of applause from Pulsi!'),
-      t('İyi gözlem!', 'Good observation!'),
+      t('Bravo, doğru bildin!', 'A round of applause from Pulsi!'),
+      t('İyi yakaladın!', 'Good observation!'),
       t('O ayrıntıyı kaçırmadın.', 'You caught that detail.'),
-      t('Şerit senden kaçmaz!', 'That strip didn’t get past you!'),
-      t('Bir bulgu daha cebinde.', 'One more finding under your belt.'),
-      t('Bu yanıtın ritmi yerinde.', 'That answer hit the right beat.'),
+      t('Şeridi doğru okudun!', 'That strip didn’t get past you!'),
+      t('Bu bulguyu doğru tanıdın.', 'One more finding under your belt.'),
+      t('Evet, doğru cevap!', 'That answer hit the right beat.'),
     ];
 
 List<String> get _oops => [
@@ -46,11 +46,11 @@ List<String> get _oops => [
       t('Bir daha bakalım.', 'Let’s take another look.'),
       t('Pulsi de burada durup düşündü.', 'Pulsi paused on this one too.'),
       t('Bir bulgu gözden kaçmış olabilir.', 'A finding may have slipped by.'),
-      t('Doğru yanıtın izini sürelim.', 'Let’s follow the clue to the answer.'),
+      t('Doğru cevabı birlikte bulalım.', 'Let’s follow the clue to the answer.'),
       t('Bu soruda acelemiz yok.', 'There’s no rush on this one.'),
       t('Küçük bir ayrıntıya bakalım.', 'Let’s look at one small detail.'),
       t('Bir ipucu işi kolaylaştırabilir.', 'A clue might make this easier.'),
-      t('Pulsi bir açıklama getirdi.', 'Pulsi brought an explanation.'),
+      t('Nedenine birlikte bakalım.', 'Pulsi brought an explanation.'),
       t('Bu yanıtı birlikte inceleyelim.', 'Let’s work through this answer together.'),
     ];
 
@@ -79,9 +79,6 @@ class _LessonScreenState extends State<LessonScreen> {
   bool _checked = false;
   bool _ok = false;
 
-  /// Pulsi ile eminlik: öğrenci cevabın tahmin olduğunu işaretler. Doğru tahmin bilinmiş sayılmaz:
-  /// soru dersin sonunda bir kez daha gelir ve ritim hata defterine girer. Kalp ve XP kuralı değişmez.
-  bool _guess = false;
   int _revives = 0;
   static const _maxRevives = 2;
   int _hearts = Progress.i.lessonHearts;
@@ -200,7 +197,7 @@ class _LessonScreenState extends State<LessonScreen> {
       _checked = true;
       _ok = ok;
       _flash++;
-      _mood = ok ? (_guess ? PulsiMood.happy : PulsiMood.cheer) : PulsiMood.sad;
+      _mood = ok ? PulsiMood.cheer : PulsiMood.sad;
       _goldSaved = false;
       if (ok) {
         _correct++;
@@ -209,7 +206,6 @@ class _LessonScreenState extends State<LessonScreen> {
         if (_combo > _maxCombo) _maxCombo = _combo;
         _lastGain = answerXp(_combo);
         _answerXp += _lastGain;
-        if (_guess && !q.retry) _queue.add(q.asRetry(reorder: _plan != null));
       } else {
         _mistakes++;
         _brokenCombo = _combo;
@@ -228,7 +224,6 @@ class _LessonScreenState extends State<LessonScreen> {
       }
     });
     Progress.i.recordAnswer(q.tag, ok);
-    if (ok && _guess) Progress.i.noteGuess(q.tag);
     _announceResult(q, ok);
     if (ok) {
       Progress.i.questAdd('correct', 1);
@@ -244,13 +239,11 @@ class _LessonScreenState extends State<LessonScreen> {
   void _announceResult(Question q, bool ok) {
     final parts = <String>[
       ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length],
-      if (ok && _guess) _guessNote,
       if (!ok) t('Doğru cevap: {0}', 'Correct answer: {0}', [_rightText(q)]),
     ];
     SemanticsService.sendAnnouncement(View.of(context), parts.join(' '), Directionality.of(context));
   }
 
-  String get _guessNote => t('Doğru, ama tahmindi. Bunu sana tekrar soracağım.', 'Correct, but it was a guess. I’ll ask you this again.');
 
   String _rightText(Question q) => switch (q.kind) {
         QKind.stripPick || QKind.comparison => t('Şerit {0}', 'Strip {0}', [q.options[q.answer]]),
@@ -365,7 +358,6 @@ class _LessonScreenState extends State<LessonScreen> {
       _sel = null;
       _order.clear();
       _checked = false;
-      _guess = false;
       _mood = PulsiMood.happy;
       // Sıradaki öğretim grubunun soru sırası geldiyse önce o sayfalar gösterilir.
       final plan = _plan;
@@ -709,17 +701,7 @@ class _LessonScreenState extends State<LessonScreen> {
       ));
     }
     if (!_checked) {
-      return _bar(Column(mainAxisSize: MainAxisSize.min, children: [
-        _GuessToggle(
-          value: _guess,
-          onChanged: (v) {
-            Audio.tap();
-            setState(() => _guess = v);
-          },
-        ),
-        const SizedBox(height: Space.xs),
-        PuffButton(color: _color, shadow: _dark, onTap: _readyToCheck ? _check : null, child: Text(t('KONTROL ET', 'CHECK'))),
-      ]));
+      return _bar(PuffButton(color: _color, shadow: _dark, onTap: _readyToCheck ? _check : null, child: Text(t('KONTROL ET', 'CHECK'))));
     }
     final q = _q;
     final ok = _ok;
@@ -756,19 +738,11 @@ class _LessonScreenState extends State<LessonScreen> {
                   ],
                 ),
               ],
-              if (ok && _guess) ...[
-                const SizedBox(height: 6),
-                Row(children: [
-                  const ExcludeSemantics(child: Icon(Icons.psychology_alt_rounded, color: C.skyDark, size: 20)),
-                  const SizedBox(width: 6),
-                  Expanded(child: Text(_guessNote, style: ts(15, 900, C.skyDark))),
-                ]),
-              ],
               if (ok && _combo >= 3) ...[
                 const SizedBox(height: 6),
                 Text(
                   _combo == 3 || _combo == 5 || _combo == 8
-                      ? t('Üst üste {0} doğru! XP artık ×{1}', '{0} in a row! XP is now ×{1}', [_combo, comboMultiplier(_combo)])
+                      ? t('Üst üste {0} doğru! Artık {1} kat XP kazanıyorsun.', '{0} in a row! XP is now ×{1}', [_combo, comboMultiplier(_combo)])
                       : t('Üst üste {0} doğru, böyle devam!', '{0} in a row, keep going!', [_combo]),
                   style: ts(15, 900, C.orangeDark),
                 ),
@@ -833,36 +807,6 @@ class _Opt extends StatelessWidget {
           onTap: onTap,
           customBorder: shape,
           child: Padding(padding: padding, child: child),
-        ),
-      ),
-    );
-  }
-}
-
-/// "Tahmin ediyorum" anahtarı: kontrol düğmesinin üstünde, isteğe bağlı. Varsayılan kapalı,
-/// böylece cevap akışına adım eklemez.
-class _GuessToggle extends StatelessWidget {
-  const _GuessToggle({required this.value, required this.onChanged});
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      toggled: value,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(Corners.card),
-        onTap: () => onChanged(!value),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48),
-          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            ExcludeSemantics(
-              child: Icon(value ? Icons.check_box_rounded : Icons.check_box_outline_blank_rounded,
-                  color: value ? C.skyDark : C.inkSoft, size: 24),
-            ),
-            const SizedBox(width: Space.sm),
-            Flexible(child: Text(t('Emin değilim, tahmin ediyorum', 'Not sure, I’m guessing'), style: ts(15, 800, value ? C.skyDark : C.inkSoft, 1.25))),
-          ]),
         ),
       ),
     );
@@ -982,7 +926,7 @@ class _ResultScreenState extends State<ResultScreen> {
         icon: Icons.local_fire_department_rounded,
         color: C.orange,
         title: t('{0} günlük seri!', '{0}-day streak!', [widget.streakUp]),
-        body: t('{0} gündür her gün buradasın. Bu ateşi söndürme!', 'You’ve shown up {0} days in a row. Don’t let this fire go out!', [widget.streakUp]),
+        body: t('{0} gündür ara vermeden çalışıyorsun. Böyle devam!', 'You’ve shown up {0} days in a row. Don’t let this fire go out!', [widget.streakUp]),
       );
     }
   }
