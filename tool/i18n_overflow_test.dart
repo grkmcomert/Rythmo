@@ -47,6 +47,9 @@ void main() {
   final available = ['en', 'tr', ...kAllLangs.map((l) => l.code).where((c) => File('assets/i18n/$c.json').existsSync())];
   final langs = only.isEmpty ? available : only.split(',').where(available.contains).toList();
   final report = <String, List<String>>{};
+  // Çevrilmemiş görünen metinler: Türkçe harf, katalogdaki İngilizce kaynağın aynısı ya da Latin dışı dilde İngilizce kelime dizisi.
+  final untranslated = <String, Set<String>>{};
+  final catalog = (jsonDecode(File('i18n/rework_catalog.json').readAsStringSync()) as List).cast<Map<String, dynamic>>();
 
   tearDownAll(() {
     final bad = report.entries.where((e) => e.value.isNotEmpty).toList();
@@ -58,6 +61,14 @@ void main() {
     }
     Directory('build').createSync(recursive: true);
     File('build/i18n_overflow.json').writeAsStringSync(const JsonEncoder.withIndent('  ').convert({for (final e in report.entries) e.key: e.value.toSet().toList()}));
+    final leaks = untranslated.entries.where((e) => e.value.isNotEmpty).toList();
+    // ignore: avoid_print
+    print('\n=== Çevrilmemiş görünen metinler: ${leaks.length} dilde ===');
+    for (final e in leaks) {
+      // ignore: avoid_print
+      print('${e.key}:\n  ${e.value.join('\n  ')}');
+    }
+    File('build/i18n_untranslated.json').writeAsStringSync(const JsonEncoder.withIndent('  ').convert({for (final e in leaks) e.key: e.value.toList()}));
   });
 
   for (final code in langs) {
@@ -121,6 +132,27 @@ void main() {
       };
       addTearDown(() => FlutterError.onError = old);
 
+      final leaks = untranslated.putIfAbsent(code, () => {});
+      final englishOnly = {for (final e in catalog) if (strings[e['k']] is String && strings[e['k']] != e['en']) (e['en'] as String).trim()};
+      final nonLatin = const {'ar', 'hi', 'ja', 'ko', 'ru', 'zh-Hans', 'zh-Hant', 'he', 'el', 'th', 'uk', 'bn'}.contains(code);
+      // Ürün ve tıbbi kısaltmalar her dilde aynı kalır.
+      final keep = RegExp(r'^(Rhythmo|Pro|PRO|Atlas|ECG|EKG|QRS|AV|SVT|VT|VF|PEA|AED|ACLS|ERC|AHA|XP|Torsades de Pointes|mm/s|bpm|Wenckebach|Mobitz)$');
+      void scan(String screen) {
+        for (final el in find.byType(RichText).evaluate()) {
+          final s = (el.widget as RichText).text.toPlainText().trim();
+          if (s.isEmpty || keep.hasMatch(s)) continue;
+          String? why;
+          if (RegExp('[ğışĞİŞ]').hasMatch(s)) {
+            why = 'Türkçe';
+          } else if (englishOnly.contains(s)) {
+            why = 'İngilizce kaynak';
+          } else if (nonLatin && RegExp(r'\b[A-Za-z]{3,}\s+[a-z]{3,}\b').hasMatch(s)) {
+            why = 'İngilizce kelimeler';
+          }
+          if (why != null) leaks.add('$screen [$why]: ${s.length > 120 ? s.substring(0, 120) : s}');
+        }
+      }
+
       Future<void> show(String name, Widget home, {Future<void> Function()? then}) async {
         screen = name;
         await tester.pumpWidget(MaterialApp(
@@ -135,6 +167,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
         if (then != null) await then();
         await tester.pump(const Duration(seconds: 1));
+        if (code != 'en' && code != 'tr') scan(name);
       }
 
       Widget tab(Widget w) => Scaffold(body: SafeArea(child: w));
@@ -209,6 +242,18 @@ void main() {
         ..loading = false;
       PaywallScreen.hideDebug = true;
       await show('Pro', const PaywallScreen());
+      Store.i
+        ..offering = Offering('default', '', const {}, [
+          pkg(r'$rc_monthly', PackageType.monthly, 'rythmo.monthly', 199.99, 'P1M'),
+          Package(r'$rc_annual', PackageType.annual,
+              StoreProduct('rythmo.yearly', '', '', 1299.99, '₺1299.99', 'TRY', subscriptionPeriod: 'P1Y',
+                  introductoryPrice: const IntroductoryPrice(649.99, '₺649.99', 'P1Y', 1, PeriodUnit.year, 1)),
+              ctx),
+        ])
+        ..introEligible = {'rythmo.yearly'};
+      await show('Pro (indirim)', const PaywallScreen());
+      Store.i.introEligible = const {};
+      await show('ana sayfa', const HomeShell());
       await show('açılış', const SplashScreen());
       await show('karşılama', const WelcomeScreen());
       await tester.pumpWidget(const SizedBox());

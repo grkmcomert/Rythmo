@@ -120,6 +120,11 @@ void main() {
 
     test('Kısa adlardaki yıl kılavuzun adındaki yılla aynı', () {
       expect(kSourceShort.keys.toSet(), kSources.keys.toSet());
+      expect(kSourceShortEn.keys.toSet(), kSources.keys.toSet());
+      for (final e in kSourceShortEn.entries) {
+        expect(e.value, isNot(matches(RegExp('[çğıöşüÇĞİÖŞÜ]'))), reason: '${e.key}: Türkçe harf');
+        expect(e.value.contains(kSources[e.key]!.year), isTrue, reason: e.key);
+      }
       for (final e in kSources.entries) {
         expect(e.value.year, isNotEmpty, reason: e.key);
         expect(kSourceShort[e.key]!.contains(e.value.year), isTrue, reason: '${e.key}: ${kSourceShort[e.key]} / ${e.value.year}');

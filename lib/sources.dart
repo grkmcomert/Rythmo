@@ -1,3 +1,5 @@
+import 'l10n.dart';
+
 /// Atlastaki tıbbi bilginin dayandığı kılavuzlar ve makaleler (App Store 1.4.1 atıf şartı).
 /// Künyeler Crossref'ten doğrulandı; bağlantılar DOI üzerinden yayıncıya gider.
 class Source {
@@ -28,6 +30,27 @@ const kSourceShort = <String, String>{
   'tdp': 'AHA/ACCF Torsades 2010',
   'revert': 'REVERT 2015',
 };
+
+/// [kSourceShort]'un Türkçe dışındaki dillerde gösterilen karşılığı. Kılavuzların asıl adı İngilizce olduğu için
+/// çevrilmez; Türkçe kelimeler (iletim, Bradikardi, Ventriküler aritmi) başka dilde görünmesin diye ayrı tutulur.
+const kSourceShortEn = <String, String>{
+  'ahaAls': 'AHA ALS 2025',
+  'ercAls': 'ERC ALS 2025',
+  'ecgStd': 'AHA/ACC/HRS ECG 2007',
+  'ecgIvcd': 'AHA/ACCF/HRS ECG Conduction 2009',
+  'brady': 'ACC/AHA/HRS Bradycardia 2018',
+  'svt': 'ACC/AHA/HRS Supraventricular Tachycardia 2015',
+  'svtEsc': 'ESC Supraventricular Tachycardia 2019',
+  'af': 'ACC/AHA Atrial Fibrillation 2023',
+  'afEsc': 'ESC Atrial Fibrillation 2024',
+  'va': 'AHA/ACC/HRS Ventricular Arrhythmias 2017',
+  'vaEsc': 'ESC Ventricular Arrhythmias 2022',
+  'tdp': 'AHA/ACCF Torsades 2010',
+  'revert': 'REVERT 2015',
+};
+
+/// Kaynağın kısa adı, uygulama diline göre.
+String? sourceShort(String key) => (Lang.i.code == 'tr' ? kSourceShort : kSourceShortEn)[key];
 
 const kSources = <String, Source>{
   'ahaAls': Source(
@@ -156,4 +179,4 @@ List<String> managementKeysFor(String rhythmId) {
 List<String> shockKeysFor(String rhythmId) => [for (final k in managementKeysFor(rhythmId)) if (k == 'ahaAls' || k == 'ercAls') k];
 
 /// Anahtar listesinin tek satırlık okunur hâli: "AHA ALS 2025 · ACC/AHA/HRS Bradikardi 2018".
-String shortLine(List<String> keys) => [for (final k in keys) kSourceShort[k] ?? kSources[k]?.title ?? k].join(' · ');
+String shortLine(List<String> keys) => [for (final k in keys) sourceShort(k) ?? kSources[k]?.title ?? k].join(' · ');
