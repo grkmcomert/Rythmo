@@ -1,31 +1,47 @@
-# Rythmo iOS: imzalı IPA üretir ve (istenirse) TestFlight'a yükler.
-# İmzalama Codemagic'teki gibi App Store Connect API anahtarıyla otomatik yapılır
-# (codemagic-cli-tools): sertifika ve App Store profili yoksa oluşturulur.
+# Rhythmo → App Store Connect: tek iş, tek düğme.
+# GitHub > Actions > "App Store'a yükle" > Run workflow.
+#
+# Sırasıyla:
+#   1. Sürüm: App Store Connect'te en son çıkan sürüm + 0.0.1 (hiç yoksa 1.0.1). tool/asc/next_version.py
+#   2. İmzalı evrensel IPA (iPhone + iPad; Apple Silicon Mac'te "Designed for iPad") ve App Store Connect'e yükleme.
+#      SHOREBIRD_TOKEN secret'ı varsa derleme Shorebird sürümü olarak yapılır (sonradan kod yaması gönderilebilir).
+#   3. Mağaza sayfası: 21 dilde ad, alt başlık, açıklama, anahtar kelimeler (fastlane/metadata) ve
+#      iPhone 6,9" + iPad 13" ekran görüntüleri (fastlane/screenshots). tool/asc/asc_store.py
+#   4. İşlenen derleme aynı sürüme bağlanır (isteğe bağlı)
+# İncelemeye GÖNDERMEZ: gönderim App Store Connect'te senin onayınla yapılır.
 #
 # Gerekli repository secret'ları (Settings > Secrets and variables > Actions):
-#   APP_STORE_CONNECT_ISSUER_ID       App Store Connect > Users and Access > Integrations > Issuer ID
-#   APP_STORE_CONNECT_KEY_IDENTIFIER  API anahtarının Key ID'si (ör. HWH7MJD3M6)
-#   APP_STORE_CONNECT_PRIVATE_KEY     AuthKey_XXXX.p8 dosyasının tüm içeriği
-#   CERTIFICATE_PRIVATE_KEY           Dağıtım sertifikasının RSA özel anahtarı (PEM, "BEGIN RSA PRIVATE KEY")
-name: iOS IPA
+#   APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_PRIVATE_KEY (AuthKey_XXXX.p8 içeriği)
+#   CERTIFICATE_PRIVATE_KEY (dağıtım sertifikasının RSA özel anahtarı, PEM)
+#   İsteğe bağlı: SHOREBIRD_TOKEN
+
+name: "App Store'a yükle"
 
 on:
   workflow_dispatch:
     inputs:
-      upload_to_testflight:
-        description: "TestFlight'a yükle"
+      build:
+        description: "Derle ve App Store Connect'e yükle"
         type: boolean
         default: true
-      build_name:
-        description: "Sürüm (boş bırakılırsa pubspec.yaml)"
-        type: string
-        default: ""
+      listing:
+        description: "Mağaza metinlerini güncelle"
+        type: boolean
+        default: true
+      shots:
+        description: "Ekran görüntülerini yükle"
+        type: boolean
+        default: true
+      attach:
+        description: "İşlenen derlemeyi sürüme bağla (Apple'ın işlemesini bekler, 5-20 dk)"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: ios-release
+  group: app-store
   cancel-in-progress: false
 
 env:
@@ -33,97 +49,161 @@ env:
   APP_STORE_APP_ID: "6826685675"
 
 jobs:
-  ipa:
-    name: Build & sign IPA
+  app-store:
+    name: Derle, yükle, mağaza sayfası
     runs-on: macos-latest
-    timeout-minutes: 60
+    timeout-minutes: 100
     env:
       APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
       APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.APP_STORE_CONNECT_KEY_IDENTIFIER }}
       APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
       CERTIFICATE_PRIVATE_KEY: ${{ secrets.CERTIFICATE_PRIVATE_KEY }}
+      SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check secrets
+      - name: Secret denetimi
         run: |
+          need="APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_KEY_IDENTIFIER APP_STORE_CONNECT_PRIVATE_KEY"
+          [ "${{ inputs.build }}" = "true" ] && need="$need CERTIFICATE_PRIVATE_KEY"
           missing=0
-          for v in APP_STORE_CONNECT_ISSUER_ID APP_STORE_CONNECT_KEY_IDENTIFIER APP_STORE_CONNECT_PRIVATE_KEY CERTIFICATE_PRIVATE_KEY; do
+          for v in $need; do
             if [ -z "${!v}" ]; then echo "::error::$v secret eksik"; missing=1; fi
           done
           exit $missing
 
-      - name: Select latest Xcode
+      - name: Araçlar
+        run: |
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests codemagic-cli-tools \
+            || python3 -m pip install --quiet pyjwt cryptography requests codemagic-cli-tools
+
+      - name: Mağaza dosyalarını denetle
+        if: ${{ inputs.listing || inputs.shots }}
+        run: python3 tool/asc/asc_store.py check
+
+      - name: Sürüm (son çıkan + 0.0.1, hiç yoksa 1.0.1)
+        id: version
+        run: python3 tool/asc/next_version.py
+
+      - name: Xcode
+        if: ${{ inputs.build }}
         run: |
           XCODE_PATH=$(ls -d /Applications/Xcode*.app | sort -V | tail -1)
           echo "Xcode: $XCODE_PATH"
           sudo xcode-select -s "$XCODE_PATH/Contents/Developer"
           xcodebuild -version
 
-      - name: Setup Flutter
+      - name: Flutter
+        if: ${{ inputs.build }}
         uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
 
-      - name: Install codemagic-cli-tools
-        run: pip3 install --break-system-packages codemagic-cli-tools || pip3 install codemagic-cli-tools
+      - name: Shorebird
+        if: ${{ inputs.build && env.SHOREBIRD_TOKEN != '' }}
+        run: |
+          curl -fsSL https://shorebird.dev/install.sh | bash
+          echo "$HOME/.shorebird/bin" >> "$GITHUB_PATH"
 
-      - name: Flutter dependencies
+      - name: Bağımlılıklar
+        if: ${{ inputs.build }}
         run: |
           flutter --version
           flutter pub get
+          flutter build ios --config-only --release --no-codesign
 
-      - name: Code signing (App Store Connect API)
+      - name: iPhone + iPad denetimi
+        if: ${{ inputs.build }}
+        run: |
+          PBX=ios/Runner.xcodeproj/project.pbxproj
+          sed -i '' 's/TARGETED_DEVICE_FAMILY = 1;/TARGETED_DEVICE_FAMILY = "1,2";/' "$PBX"
+          grep -q 'TARGETED_DEVICE_FAMILY = "1,2"' "$PBX" || { echo "::error::iPad hedefi kapalı"; exit 1; }
+          for o in Portrait PortraitUpsideDown LandscapeLeft LandscapeRight; do
+            /usr/libexec/PlistBuddy -c 'Print :UISupportedInterfaceOrientations~ipad' ios/Runner/Info.plist | grep -q "UIInterfaceOrientation$o$" \
+              || { echo "::error::Info.plist: iPad için UIInterfaceOrientation$o eksik"; exit 1; }
+          done
+
+      - name: İmzalama (App Store Connect API)
+        if: ${{ inputs.build }}
         run: |
           keychain initialize
-          app-store-connect fetch-signing-files "$BUNDLE_ID" \
-            --type IOS_APP_STORE \
-            --create
+          app-store-connect fetch-signing-files "$BUNDLE_ID" --type IOS_APP_STORE --create
           keychain add-certificates
           xcode-project use-profiles
 
-      - name: Build number
-        id: version
+      - name: Derleme numarası
+        id: build
+        if: ${{ inputs.build }}
         run: |
-          # Henüz TestFlight derlemesi yoksa komut hata verir: ilk derleme 1 olur.
-          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APP_ID" 2>/dev/null | tail -1 || echo 0)
+          LATEST=$(app-store-connect get-latest-build-number "$APP_STORE_APP_ID" 2>/dev/null | tail -1 || true)
+          [[ "$LATEST" =~ ^[0-9]+$ ]] || LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APP_ID" 2>/dev/null | tail -1 || echo 0)
           [[ "$LATEST" =~ ^[0-9]+$ ]] || LATEST=0
-          NEXT=$((LATEST + 1))
-          NAME="${{ inputs.build_name }}"
-          [ -z "$NAME" ] && NAME=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
-          echo "Sürüm: $NAME ($NEXT), App Store'daki son derleme: $LATEST"
-          echo "build_number=$NEXT" >> "$GITHUB_OUTPUT"
-          echo "build_name=$NAME" >> "$GITHUB_OUTPUT"
+          echo "number=$((LATEST + 1))" >> "$GITHUB_OUTPUT"
+          echo "Sürüm ${{ steps.version.outputs.version }} ($((LATEST + 1))), önceki derleme: $LATEST"
 
-      - name: Build IPA
+      - name: IPA
+        if: ${{ inputs.build }}
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          NUMBER: ${{ steps.build.outputs.number }}
         run: |
-          flutter build ipa --release \
-            --build-name="${{ steps.version.outputs.build_name }}" \
-            --build-number="${{ steps.version.outputs.build_number }}" \
-            --export-options-plist="$HOME/export_options.plist"
-          ls -la build/ios/ipa
+          if [ -n "$SHOREBIRD_TOKEN" ]; then
+            echo "Shorebird sürümü olarak derleniyor"
+            shorebird release ios --export-options-plist="$HOME/export_options.plist" \
+              -- --build-name="$VERSION" --build-number="$NUMBER"
+          else
+            flutter build ipa --release --build-name="$VERSION" --build-number="$NUMBER" \
+              --export-options-plist="$HOME/export_options.plist"
+          fi
+          unzip -q -o build/ios/ipa/*.ipa -d build/ipa_check
+          APP=$(ls -d build/ipa_check/Payload/*.app)
+          V=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")
+          [ "$V" = "$VERSION" ] || { echo "::error::IPA sürümü $V, beklenen $VERSION"; exit 1; }
+          /usr/libexec/PlistBuddy -c 'Print :UIDeviceFamily' "$APP/Info.plist"
 
-      - name: Upload IPA artifact
+      - name: IPA'yı sakla
+        if: ${{ inputs.build }}
         uses: actions/upload-artifact@v4
         with:
-          name: rythmo-${{ steps.version.outputs.build_name }}-${{ steps.version.outputs.build_number }}-ipa
+          name: rythmo-${{ steps.version.outputs.version }}-${{ steps.build.outputs.number }}-ipa
           path: build/ios/ipa/*.ipa
           if-no-files-found: error
 
-      - name: Upload to TestFlight
-        if: ${{ inputs.upload_to_testflight }}
-        run: |
-          app-store-connect publish --path "$(ls build/ios/ipa/*.ipa | head -1)"
+      - name: App Store Connect'e yükle
+        if: ${{ inputs.build }}
+        run: app-store-connect publish --path "$(ls build/ios/ipa/*.ipa | head -1)"
 
-      - name: Summary
+      - name: Mağaza sayfası (metinler + görseller)
+        if: ${{ inputs.listing || inputs.shots }}
+        env:
+          APP_VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          steps=""
+          [ "${{ inputs.listing }}" = "true" ] && steps="info text"
+          # Görseller sürümün dil sayfalarına yüklenir; diller yoksa önce metin adımı onları açar.
+          [ "${{ inputs.shots }}" = "true" ] && { [ -n "$steps" ] || steps="text"; steps="$steps shots"; }
+          python3 tool/asc/asc_store.py $steps
+
+      - name: Derlemeyi sürüme bağla
+        if: ${{ inputs.build && inputs.attach }}
+        env:
+          APP_VERSION: ${{ steps.version.outputs.version }}
+          BUILD_NUMBER: ${{ steps.build.outputs.number }}
+        run: python3 tool/asc/attach_build.py
+
+      - name: Özet
         if: always()
         run: |
-          echo "### Rythmo ${{ steps.version.outputs.build_name }} (${{ steps.version.outputs.build_number }})" >> "$GITHUB_STEP_SUMMARY"
-          echo "Commit: $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
-          xcodebuild -version >> "$GITHUB_STEP_SUMMARY" || true
+          {
+            echo "### Rhythmo ${{ steps.version.outputs.version || 'sürüm belirlenemedi' }} (${{ steps.build.outputs.number || 'derleme yok' }})"
+            echo "- Derleme yüklendi: ${{ inputs.build }}"
+            echo "- Metinler: ${{ inputs.listing }} · Görseller: ${{ inputs.shots }}"
+            echo "- İncelemeye gönderilmedi. App Store Connect > Dağıtım > ${{ steps.version.outputs.version }} > İncelemeye Gönder"
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Clean up keychain
+      - name: Anahtarlığı temizle
         if: always()
-        run: keychain use-login || true
+        run: keychain use-login 2>/dev/null || true

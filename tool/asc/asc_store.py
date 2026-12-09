@@ -52,6 +52,9 @@ def shot_files(loc, pattern):
 
 
 def pubspec_version():
+    """Mağazaya gidecek sürüm. GitHub Actions bunu APP_VERSION ile verir (tool/asc/next_version.py: son çıkan + 0.0.1)."""
+    if os.environ.get("APP_VERSION"):
+        return os.environ["APP_VERSION"]
     m = re.search(r"^version:\s*([0-9.]+)", (ROOT / "pubspec.yaml").read_text(encoding="utf-8"), re.M)
     return m.group(1) if m else "1.0.0"
 

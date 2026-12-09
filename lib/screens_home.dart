@@ -303,35 +303,79 @@ class _NavBar extends StatelessWidget {
                   // Release derlemede kapalı (kProPinEnabled).
                   enabled: !kIsWeb && i == 4 && kProPinEnabled,
                   onHeld: () => askProPin(context),
-                  child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () {
-                    if (i != index) Audio.tap();
-                    onChanged(i);
-                  },
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    padding: const EdgeInsets.symmetric(vertical: 7),
-                    decoration: BoxDecoration(
-                      color: i == index ? C.heartBg : Colors.transparent,
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: i == index ? C.heart : Colors.transparent, width: 2),
-                    ),
-                    child: Column(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(items[i].$1, size: 26, color: i == index ? C.heart : C.inkSoft),
-                      const SizedBox(height: 2),
-                      Text(items[i].$2, style: ts(11.5, 800, i == index ? C.heart : C.inkSoft), maxLines: 1),
-                    ]),
+                  child: _NavItem(
+                    icon: items[i].$1,
+                    label: items[i].$2,
+                    on: i == index,
+                    onTap: () {
+                      if (i != index) Audio.tap();
+                      onChanged(i);
+                    },
                   ),
                 ),
-                ),
               ),
+            // En sağdaki Pro: sekme değil, paywall'ı açar. Web'de satın alma yok, gösterilmez.
+            if (!kIsWeb) const Expanded(child: _ProNavItem()),
           ]),
         ),
       ),
     );
   }
+}
+
+class _NavItem extends StatelessWidget {
+  const _NavItem({required this.icon, required this.label, required this.on, required this.onTap, this.idle = C.inkSoft});
+  final IconData icon;
+  final String label;
+  final bool on;
+  final VoidCallback onTap;
+  final Color idle;
+  static const color = C.heart, background = C.heartBg;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: on,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          margin: const EdgeInsets.symmetric(horizontal: 2),
+          padding: const EdgeInsets.symmetric(vertical: 7),
+          decoration: BoxDecoration(
+            color: on ? background : Colors.transparent,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: on ? color : Colors.transparent, width: 2),
+          ),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Icon(icon, size: 26, color: on ? color : idle),
+            const SizedBox(height: 2),
+            // Altı öğe dar telefonda da sığsın: uzun etiket küçülür, kesilmez.
+            FittedBox(fit: BoxFit.scaleDown, child: Text(label, style: ts(11.5, 800, on ? color : idle), maxLines: 1)),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+/// Alt menünün en sağındaki yıldızlı Pro düğmesi. Sekme değildir: Pro olmayan kullanıcıya paywall'ı,
+/// Pro kullanıcıya "Pro aktif" ekranını açar. Seçili sekmeyle karışmasın diye çerçevesiz, altın renkte.
+class _ProNavItem extends StatelessWidget {
+  const _ProNavItem();
+
+  @override
+  Widget build(BuildContext context) => _NavItem(
+        icon: Icons.star_rounded,
+        label: 'Pro',
+        on: false,
+        idle: const Color(0xFF9A6A00),
+        onTap: () => openPaywall(context),
+      );
 }
 
 /// Parmak [duration] boyunca kalkmadan basılı tutulursa [onHeld] çağrılır.

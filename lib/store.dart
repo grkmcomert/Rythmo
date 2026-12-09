@@ -15,6 +15,10 @@ class Store extends ChangeNotifier {
   static final Store i = Store._();
 
   Offering? offering;
+
+  /// Tanıtım teklifi (App Store'da indirimli ilk dönem ya da ücretsiz deneme) bu kullanıcıya uygulanacak ürünler.
+  /// Normal fiyat [StoreProduct.priceString]'dedir; indirim yalnızca [StoreProduct.introductoryPrice]'ta görünür.
+  Set<String> introEligible = const {};
   bool available = false;
   bool loading = true;
   bool busy = false;
@@ -77,10 +81,40 @@ class Store extends ChangeNotifier {
       final offerings = await Purchases.getOfferings();
       offering = offerings.current;
     } catch (_) {}
+    await _checkIntro();
     available = offering != null && offering!.availablePackages.isNotEmpty;
     loading = false;
     notifyListeners();
   }
+
+  /// Hangi ürünlerde indirimli ilk dönem gösterileceğini mağazaya sorar. Apple teklifi yalnızca ilk kez
+  /// abone olana verir; daha önce abone olmuş kullanıcıya indirimli fiyat gösterilmez (App Store 3.1.2).
+  /// Durum bilinemezse (henüz hiç satın alması olmayan yeni kullanıcı) teklif gösterilir: Apple da öyle uygular.
+  Future<void> _checkIntro() async {
+    final ids = [
+      for (final p in offering?.availablePackages ?? const <Package>[])
+        if (p.storeProduct.introductoryPrice != null) p.storeProduct.identifier
+    ];
+    if (ids.isEmpty) {
+      introEligible = const {};
+      return;
+    }
+    try {
+      final m = await Purchases.checkTrialOrIntroductoryPriceEligibility(ids);
+      introEligible = {
+        for (final id in ids)
+          if (m[id]?.status != IntroEligibilityStatus.introEligibilityStatusIneligible &&
+              m[id]?.status != IntroEligibilityStatus.introEligibilityStatusNoIntroOfferExists)
+            id
+      };
+    } catch (_) {
+      introEligible = ids.toSet();
+    }
+  }
+
+  /// Bu pakette kullanıcıya şimdi uygulanacak tanıtım teklifi; yoksa null.
+  IntroductoryPrice? introFor(Package p) =>
+      introEligible.contains(p.storeProduct.identifier) ? p.storeProduct.introductoryPrice : null;
 
   void _apply(CustomerInfo info) {
     final active = info.entitlements.all[Cfg.entitlement]?.isActive == true;

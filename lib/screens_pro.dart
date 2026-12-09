@@ -21,6 +21,8 @@ const _goldInk = Color(0xFF3A2A00);
 
 Future<void> openPaywall(BuildContext context) {
   Audio.tap();
+  // Fiyatlar her açılışta mağazadan tazelenir: App Store'da yapılan fiyat değişikliği ya da indirim hemen görünsün.
+  Store.i.refresh();
   return Navigator.of(context).push(MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => const PaywallScreen()));
 }
 
@@ -42,6 +44,40 @@ String priceLike(String priceString, double value, String currencyCode) {
   var s = value.toStringAsFixed(digits);
   if (dec != null && num[dec.start] == ',') s = s.replaceAll('.', ',');
   return priceString.replaceRange(m.start, m.start + num.length, s);
+}
+
+/// Faturalama dönemi ekleri (App Store 3.1.2: dönem fiyatın yanında açıkça yazılır).
+String perPackage(PackageType type) => switch (type) {
+      PackageType.annual => t(' / yıl', ' / year'),
+      PackageType.monthly => t(' / ay', ' / month'),
+      PackageType.weekly => t(' / hafta', ' / week'),
+      _ => '',
+    };
+
+String perUnit(PeriodUnit u) => switch (u) {
+      PeriodUnit.year => t(' / yıl', ' / year'),
+      PeriodUnit.month => t(' / ay', ' / month'),
+      PeriodUnit.week => t(' / hafta', ' / week'),
+      PeriodUnit.day => t(' / gün', ' / day'),
+      PeriodUnit.unknown => '',
+    };
+
+/// "3 ay", "1 hafta", "7 gün" gibi süre.
+String periodText(PeriodUnit u, int n) => switch (u) {
+      PeriodUnit.year => enForm(t('{0} yıl', '{0} years', [n]), n, one: '1 year'),
+      PeriodUnit.month => enForm(t('{0} ay', '{0} months', [n]), n, one: '1 month'),
+      PeriodUnit.week => enForm(t('{0} hafta', '{0} weeks', [n]), n, one: '1 week'),
+      _ => enForm(t('{0} gün', '{0} days', [n]), n, one: '1 day'),
+    };
+
+/// Tanıtım teklifinin koşulu: ne kadar süre, hangi fiyat, sonra hangi fiyattan yenilenir.
+/// Apple yenileme fiyatının da açıkça yazılmasını ister (3.1.2).
+String introTerms(IntroductoryPrice intro, StoreProduct p, PackageType type) {
+  final total = periodText(intro.periodUnit, intro.periodNumberOfUnits * (intro.cycles < 1 ? 1 : intro.cycles));
+  final then = '${p.priceString}${perPackage(type)}';
+  if (intro.price <= 0) return t('İlk {0} ücretsiz, sonra {1}', '{0} free, then {1}', [total, then]);
+  final first = intro.cycles > 1 ? '${intro.priceString}${perUnit(intro.periodUnit)}' : intro.priceString;
+  return t('İlk {0} {1}, sonra {2}', 'First {0} for {1}, then {2}', [total, first, then]);
 }
 
 /// Küçük altın "PRO" etiketi.
@@ -78,14 +114,6 @@ class PaywallScreen extends StatefulWidget {
 class _PaywallScreenState extends State<PaywallScreen> {
   PackageType? _plan;
 
-  /// Faturalama dönemi düğmede açıkça görünsün (App Store 3.1.2).
-  String _per(PackageType t0) => switch (t0) {
-        PackageType.annual => t(' / yıl', ' / year'),
-        PackageType.monthly => t(' / ay', ' / month'),
-        PackageType.weekly => t(' / hafta', ' / week'),
-        _ => '',
-      };
-
   /// Paywall'daki Pro avantajları. Yeni bir Pro özelliği eklenince buraya da eklenmeli.
   /// Kısa tutmak için birbirine yakın özellikler tek satırda toplanır.
   List<(IconData, String, String)> get _features => [
@@ -99,6 +127,23 @@ class _PaywallScreenState extends State<PaywallScreen> {
         (Icons.assignment_turned_in_rounded, t('Sınav Modu ve Cep Kartı', 'Exam Mode and Pocket Card'), t('20 soruluk süreli sınav ve öğrendiğin ritimlerin özeti tek ekranda', 'A timed 20-question exam and a one-screen summary of the rhythms you learned')),
         (Icons.military_tech_rounded, t('Rozetler ve PRO etiketi', 'Badges and the PRO tag'), t('Tüm rozetler, sıralamada sarı PRO etiketi ve ad değiştirme', 'Every badge, a yellow PRO tag on the leaderboard and name changes')),
       ];
+
+  PackageType? _offerType(Store s, List<PackageType> plans, PackageType? selected) {
+    if (selected != null && s.introFor(s.package(selected)!) != null) return selected;
+    for (final pt in plans) {
+      if (s.introFor(s.package(pt)!) != null) return pt;
+    }
+    return null;
+  }
+
+  String _buttonText(Store s, Package? pkg, PackageType? type) {
+    final go = t('PRO’YA GEÇ', 'GO PRO');
+    if (pkg == null || type == null) return go;
+    final intro = s.introFor(pkg);
+    if (intro == null) return '$go · ${pkg.storeProduct.priceString}${perPackage(type)}';
+    if (intro.price <= 0) return t('ÜCRETSİZ DENE', 'START FREE TRIAL');
+    return '$go · ${intro.priceString}${intro.cycles > 1 ? perUnit(intro.periodUnit) : ''}';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -179,8 +224,19 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 TextButton(onPressed: s.refresh, child: Text(t('Tekrar dene', 'Try again'), style: ts(14, 900, _gold))),
               ]),
             ),
+          // Sınırlı süreli indirim: planların üstünde ayrı, göze çarpan bir alan. Seçili planda indirim yoksa
+          // indirimli ilk plan gösterilir; dokununca o plan seçilir.
+          if (_offerType(s, plans, selected) case final ot?) ...[
+            _OfferBanner(
+              type: ot,
+              pkg: s.package(ot)!,
+              intro: s.introFor(s.package(ot)!)!,
+              onTap: () => setState(() => _plan = ot),
+            ),
+            const SizedBox(height: 12),
+          ],
           for (final pt in plans) ...[
-            _PlanCard(type: pt, pkg: s.package(pt)!, monthly: s.package(PackageType.monthly), selected: selected == pt, onTap: () => setState(() => _plan = pt)),
+            _PlanCard(type: pt, pkg: s.package(pt)!, intro: s.introFor(s.package(pt)!), monthly: s.package(PackageType.monthly), selected: selected == pt, onTap: () => setState(() => _plan = pt)),
             const SizedBox(height: 10),
           ],
           if (s.message != null) ...[
@@ -219,7 +275,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             onTap: (pkg == null || s.busy) ? null : () => s.buy(pkg),
             child: s.busy
                 ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 3, color: _goldInk))
-                : Text(pkg == null ? t('PRO’YA GEÇ', 'GO PRO') : '${t('PRO’YA GEÇ', 'GO PRO')} · ${pkg.storeProduct.priceString}${_per(selected!)}', style: Txt.btn.copyWith(color: _goldInk)),
+                : FittedBox(fit: BoxFit.scaleDown, child: Text(_buttonText(s, pkg, selected), style: Txt.btn.copyWith(color: _goldInk), maxLines: 1)),
           ),
           const SizedBox(height: 2),
           TextButton(onPressed: s.busy ? null : s.restore, child: Text(t('Satın alımları geri yükle', 'Restore purchases'), style: ts(14, 800, const Color(0xCCFFFFFF)))),
@@ -245,10 +301,96 @@ class _PaywallScreenState extends State<PaywallScreen> {
   }
 }
 
-class _PlanCard extends StatelessWidget {
-  const _PlanCard({required this.type, required this.pkg, required this.selected, required this.onTap, this.monthly});
+double _months(PeriodUnit u) => switch (u) {
+      PeriodUnit.year => 12,
+      PeriodUnit.month => 1,
+      PeriodUnit.week => 7 / 30,
+      PeriodUnit.day => 1 / 30,
+      PeriodUnit.unknown => 0,
+    };
+
+double _packageMonths(PackageType t0) => switch (t0) {
+      PackageType.annual => 12,
+      PackageType.monthly => 1,
+      PackageType.weekly => 7 / 30,
+      _ => 0,
+    };
+
+/// İndirimli dönemde aylık ödenenin normal aylık fiyata göre indirim yüzdesi; hesaplanamazsa null.
+int? introDiscountPercent(IntroductoryPrice intro, StoreProduct p, PackageType type) {
+  final regularMonths = _packageMonths(type), introMonths = _months(intro.periodUnit) * intro.periodNumberOfUnits;
+  if (regularMonths <= 0 || introMonths <= 0 || p.price <= 0) return null;
+  final pct = ((1 - (intro.price / introMonths) / (p.price / regularMonths)) * 100).round();
+  return pct >= 5 && pct <= 100 ? pct : null;
+}
+
+/// Paywall'ın en göze çarpan yeri: sınırlı süreli indirim ya da ücretsiz deneme.
+class _OfferBanner extends StatelessWidget {
+  const _OfferBanner({required this.type, required this.pkg, required this.intro, required this.onTap});
   final PackageType type;
   final Package pkg;
+  final IntroductoryPrice intro;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final free = intro.price <= 0;
+    final pct = free ? null : introDiscountPercent(intro, pkg.storeProduct, type);
+    final badge = free ? t('ÜCRETSİZ DENEME', 'FREE TRIAL') : pct != null ? t('%{0} İNDİRİM', '{0}% OFF', [pct]) : null;
+    return Semantics(
+      button: true,
+      child: GestureDetector(
+        onTap: () {
+          Audio.tap();
+          onTap();
+        },
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+          decoration: BoxDecoration(
+            gradient: const LinearGradient(colors: [Color(0xFFFF4D6D), Color(0xFFFF8A3D)]),
+            borderRadius: BorderRadius.circular(Corners.card),
+            border: Border.all(color: _gold, width: 2.2),
+            boxShadow: const [BoxShadow(color: Color(0x55FF4D6D), blurRadius: 18, offset: Offset(0, 6))],
+          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              const Icon(Icons.timer_rounded, color: Colors.white, size: 22),
+              const SizedBox(width: 6),
+              Expanded(child: Text(t('SINIRLI SÜRELİ İNDİRİM', 'LIMITED-TIME OFFER'), style: ts(15, 900, Colors.white, 1.15, .5))),
+              if (badge != null)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                  decoration: BoxDecoration(color: _gold, borderRadius: BorderRadius.circular(10)),
+                  child: Text(badge, style: ts(13, 900, _goldInk, 1, .4)),
+                ),
+            ]),
+            const SizedBox(height: 8),
+            Wrap(crossAxisAlignment: WrapCrossAlignment.end, spacing: 8, runSpacing: 2, children: [
+              Text(free ? t('Ücretsiz', 'Free') : '${intro.priceString}${intro.cycles > 1 ? perUnit(intro.periodUnit) : ''}', style: ts(26, 900, Colors.white, 1.1)),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 3),
+                child: Text('${pkg.storeProduct.priceString}${perPackage(type)}',
+                    style: ts(15, 800, const Color(0xCCFFFFFF)).copyWith(decoration: TextDecoration.lineThrough, decorationColor: Colors.white, decorationThickness: 2)),
+              ),
+            ]),
+            const SizedBox(height: 4),
+            Text(introTerms(intro, pkg.storeProduct, type), style: ts(13.5, 800, Colors.white, 1.3)),
+            const SizedBox(height: 2),
+            Text(t('Bu fiyat yalnızca yeni abonelere ve kısa bir süre için geçerli.', 'This price is for new subscribers only and for a limited time.'), style: ts(12, 700, const Color(0xE6FFFFFF), 1.3)),
+          ]),
+        ),
+      ),
+    );
+  }
+}
+
+class _PlanCard extends StatelessWidget {
+  const _PlanCard({required this.type, required this.pkg, required this.selected, required this.onTap, this.monthly, this.intro});
+  final PackageType type;
+  final Package pkg;
+
+  /// Bu kullanıcıya uygulanacak indirimli ilk dönem ya da ücretsiz deneme.
+  final IntroductoryPrice? intro;
   final Package? monthly;
   final bool selected;
   final VoidCallback onTap;
@@ -270,6 +412,7 @@ class _PlanCard extends StatelessWidget {
 
   String get _sub {
     final p = pkg.storeProduct;
+    if (intro != null) return introTerms(intro!, p, type);
     return switch (type) {
       // Aylık tutar mağazanın fiyat biçimiyle yazılır (₺41,67 gibi); {1} boş kalır, fazla boşluk temizlenir.
       PackageType.annual => t('Yılda bir yenilenir · ayda yaklaşık {0} {1}', 'Renews yearly · about {0} {1} a month', [priceLike(p.priceString, p.price / 12, p.currencyCode), ''])
@@ -314,7 +457,15 @@ class _PlanCard extends StatelessWidget {
               Text(_sub, style: ts(13, 700, const Color(0xB3FFFFFF))),
             ]),
           ),
-          Text(pkg.storeProduct.priceString, style: ts(17, 900, selected ? _gold : Colors.white)),
+          if (intro == null)
+            Text(pkg.storeProduct.priceString, style: ts(17, 900, selected ? _gold : Colors.white))
+          else
+            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
+              // Eski fiyat üstü çizili, indirimli ilk dönem fiyatı büyük.
+              Text(pkg.storeProduct.priceString,
+                  style: ts(13, 800, const Color(0x99FFFFFF)).copyWith(decoration: TextDecoration.lineThrough, decorationColor: const Color(0x99FFFFFF))),
+              Text(intro!.price <= 0 ? t('Ücretsiz', 'Free') : intro!.priceString, style: ts(17, 900, selected ? _gold : Colors.white)),
+            ]),
         ]),
       ),
     );
