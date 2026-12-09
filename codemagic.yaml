@@ -44,6 +44,8 @@ workflows:
           python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests || python3 -m pip install --quiet pyjwt cryptography requests
           python3 tool/asc/make_profile.py
           xcode-project use-profiles
+      - name: Sürüm denetimi
+        script: python3 tool/asc/asc_store.py version
       - name: Build IPA
         script: |
           set -euo pipefail
@@ -113,6 +115,8 @@ workflows:
           python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests || python3 -m pip install --quiet pyjwt cryptography requests
           python3 tool/asc/make_profile.py
           xcode-project use-profiles
+      - name: Sürüm denetimi
+        script: python3 tool/asc/asc_store.py version
       - name: Build IPA
         script: |
           set -euo pipefail
@@ -222,6 +226,8 @@ workflows:
           python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests || python3 -m pip install --quiet pyjwt cryptography requests
           python3 tool/asc/make_profile.py
           xcode-project use-profiles
+      - name: Sürüm denetimi
+        script: python3 tool/asc/asc_store.py version
       - name: Shorebird release
         script: |
           set -euo pipefail

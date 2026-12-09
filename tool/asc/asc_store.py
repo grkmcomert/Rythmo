@@ -11,6 +11,7 @@ Gizli değerler ortam değişkeninden okunur, ekrana yazılmaz.
 Kullanım (GitHub Actions > "App Store mağaza sayfası"):
   python tool/asc/asc_store.py [adım ...]      adımlar: check info text shots  (boşsa info text shots)
   python tool/asc/asc_store.py check           yalnızca yerel dosyaları denetler, API'ye dokunmaz
+  python tool/asc/asc_store.py version         pubspec sürümü App Store'daki onaylı sürümlerden büyük mü (build öncesi)
 """
 
 import hashlib
@@ -194,6 +195,39 @@ def is_first_release():
 
 # ── adımlar ────────────────────────────────────────────────────
 
+# Bu durumlardaki sürüm "kapalı" sayılır: Apple o sürüm numarasına yeni derleme yüklemeyi reddeder (hata 90062 / 90186).
+CLOSED_STATES = ("READY_FOR_SALE", "READY_FOR_DISTRIBUTION", "PENDING_DEVELOPER_RELEASE", "PENDING_APPLE_RELEASE",
+                 "PROCESSING_FOR_APP_STORE", "REPLACED_WITH_NEW_VERSION", "REMOVED_FROM_SALE", "DEVELOPER_REMOVED_FROM_SALE")
+
+
+def _ver_tuple(s):
+    return tuple(int(x) for x in re.findall(r"\d+", s))
+
+
+def version_guard():
+    """Derlemeden önce: pubspec sürümü, App Store'da onaylanmış en yüksek sürümden büyük olmalı.
+    Değilse 11 dakikalık derleme yüklemede patlamadan burada net bir mesajla durur.
+    API'ye ulaşılamazsa uyarır ama derlemeyi engellemez."""
+    print("\n=== Sürüm denetimi ===", flush=True)
+    ver = pubspec_version()
+    try:
+        vs = get_all(f"/v1/apps/{APP_ID}/appStoreVersions", {"filter[platform]": "IOS"})
+    except Exception as e:  # ağ ya da yetki sorunu derlemeyi durdurmasın
+        print(f"  ! App Store sürümleri okunamadı, denetim atlandı: {str(e)[:200]}")
+        return
+    closed = sorted(((_ver_tuple(v["attributes"]["versionString"]), v["attributes"]["versionString"])
+                     for v in vs if v["attributes"]["appStoreState"] in CLOSED_STATES), reverse=True)
+    if not closed:
+        print(f"  onaylı sürüm yok, {ver} uygun")
+        return
+    top_t, top = closed[0]
+    if _ver_tuple(ver) <= top_t:
+        nxt = ".".join(str(x) for x in (top_t + (0, 0, 0))[:2] + ((top_t + (0, 0, 0))[2] + 1,))
+        raise SystemExit(f"pubspec.yaml sürümü {ver}, ama App Store'da {top} zaten onaylı (kapalı). "
+                         f"pubspec.yaml'daki version satırını en az {nxt} yap, sonra yeniden derle.")
+    print(f"  tamam: pubspec {ver} > App Store'daki en yüksek onaylı sürüm {top}")
+
+
 
 def setup_info():
     print("\n=== Ad, alt başlık, gizlilik bağlantısı ===", flush=True)
@@ -367,7 +401,7 @@ def submit():
     print(f"  GÖNDERİLDİ: sürüm {v['attributes']['versionString']} incelemede")
 
 
-STEPS = {"check": check, "info": setup_info, "text": setup_text, "shots": setup_shots,
+STEPS = {"version": version_guard, "check": check, "info": setup_info, "text": setup_text, "shots": setup_shots,
          "build": setup_build, "contact": setup_contact, "submit": submit}
 
 if __name__ == "__main__":
@@ -375,7 +409,7 @@ if __name__ == "__main__":
     unknown = [s for s in chosen if s not in STEPS]
     if unknown:
         raise SystemExit(f"Bilinmeyen adım: {unknown}. Adımlar: {' '.join(STEPS)}")
-    if "check" not in chosen:
+    if "check" not in chosen and any(s in ("info", "text", "shots") for s in chosen):
         check()  # yerel dosyalarda sorun varsa hiçbir şey yüklenmez
     for s in chosen:
         STEPS[s]()
