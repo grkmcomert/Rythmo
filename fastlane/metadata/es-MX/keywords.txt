@@ -1,1 +1,1 @@
-electrocardiograma,ekg,arritmia,quiz,cardiología,enfermería,paramédico,urgencias,monitor,acls
+electrocardiograma,ekg,curso,arritmia,cardiaco,corazón,enfermería,paramédico,taquicardia,fibrilación

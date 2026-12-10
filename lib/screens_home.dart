@@ -88,7 +88,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   ),
                 ),
                 const SizedBox(height: 4),
-                Opacity(opacity: fade, child: Text(t('Kalbin dilini öğren', 'Learn the language of the heart'), style: ts(17, 800, const Color(0xE6FFFFFF)))),
+                Opacity(opacity: fade, child: Text(t('Kalbin Dilini Öğren', 'Learn the language of the heart'), style: ts(17, 800, const Color(0xE6FFFFFF)))),
                 const SizedBox(height: 30),
                 SizedBox(
                   width: 240,
@@ -199,7 +199,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                 const SizedBox(height: 10),
                 FittedBox(fit: BoxFit.scaleDown, child: Text(Cfg.appName, style: ts(40, 900, C.heart, 1, .5))),
                 const SizedBox(height: 4),
-                Text(t('EKG ritimlerini oyun gibi öğren', 'Learn ECG rhythms like a game'), style: Txt.bodySoft),
+                Text(t('Kalbin Dilini Öğren', 'Learn the language of the heart'), style: Txt.bodySoft),
                 const SizedBox(height: 22),
                 if (_step == 1) ...[
                   NameField(
@@ -273,6 +273,9 @@ class _HomeShellState extends State<HomeShell> {
   }
 }
 
+/// Alt menüdeki Pro düğmesi görünsün mü? Mağaza görsellerinde Pro hiç görünmesin diye kapatılır.
+bool showProNav = true;
+
 class _NavBar extends StatelessWidget {
   const _NavBar({required this.index, required this.onChanged});
   final int index;
@@ -315,7 +318,8 @@ class _NavBar extends StatelessWidget {
                 ),
               ),
             // En sağdaki Pro: sekme değil, paywall'ı açar. Web'de satın alma yok, gösterilmez.
-            if (!kIsWeb) const Expanded(child: _ProNavItem()),
+            // Mağaza görsellerinde de gizlenir (tool/screenshots_test.dart).
+            if (!kIsWeb && showProNav) const Expanded(child: _ProNavItem()),
           ]),
         ),
       ),

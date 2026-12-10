@@ -1,25 +1,31 @@
-¿Qué ritmo ves en el monitor? Aprende a interpretar tiras de ECG con lecciones breves, trazados en movimiento y preguntas que explican cada respuesta. Rhythmo también te permite comparar ritmos parecidos y tomar decisiones en casos clínicos simulados, desde los conceptos básicos hasta el modo examen.
+Rhythmo te enseña a leer el ECG desde cero, con lecciones cortas y fáciles de seguir. Cada tema se explica primero con ilustraciones y trazados que se mueven en el monitor, y justo después lo practicas con preguntas. No necesitas conocimientos previos: empiezas por cómo funciona el corazón y terminas leyendo con soltura los ritmos de parada cardiaca y los bloqueos AV.
 
-APRENDE A LEER UNA TIRA EN CINCO PASOS
-• Familiarízate con la cuadrícula del electrocardiograma y la conducción eléctrica del corazón. Calcula la frecuencia e identifica la onda P, el complejo QRS y la onda T en el trazado.
-• Sigue cinco comprobaciones en cada tira. Revisa la frecuencia, la regularidad, las ondas P, el intervalo PR y la anchura del QRS. Ordena los pasos, mide sobre la tira y aplica lo aprendido a las preguntas.
-• Después de responder, revisa la explicación y descubre en qué pista del ECG te conviene fijarte la próxima vez.
+CADA TEMA, EXPLICADO PASO A PASO
+• Tu primera lección es el propio corazón. Mira en una animación cómo circula la sangre por las cuatro cavidades y sigue el impulso eléctrico desde el nódulo sinusal hasta los ventrículos.
+• Aprende qué significan los cuadritos del papel de ECG, localiza la onda P, el complejo QRS y la onda T, y calcula la frecuencia cardiaca contando cuadros.
+• Cada ritmo tiene su propia lección: cómo se ve en el trazado, por qué aparece, qué puedes notar en el paciente y cómo distinguirlo de los que se le parecen.
+• Resúmenes breves, notas para recordar y escenas ilustradas con pacientes te ayudan a quedarte con lo importante.
 
-UN ATLAS CON 34 RITMOS CARDÍACOS
-Reproduce trazados animados a 25 mm/s y coloca dos ritmos parecidos uno junto al otro. Recorre ritmos sinusales, auriculares, de la unión y ventriculares, además del parada cardiaca, los bloqueos AV y los ritmos de marcapasos. Compara, por ejemplo, la fibrilación auricular y el aleteo auricular, o revisa variantes de algunos ritmos. Las fichas incluyen criterios, causas, hallazgos en el paciente, notas sobre cómo actuar y fuentes.
+PRIMERO LO ENTIENDES, LUEGO LO PRACTICAS
+• Después de cada explicación, ponte a prueba con trazados realistas en movimiento: identifica el ritmo, mide intervalos y ordena los pasos de lectura.
+• Cada respuesta viene con su explicación, así sabes no solo qué es correcto, sino por qué.
+• Lee cada trazado con los mismos cinco pasos: frecuencia, regularidad, onda P, intervalo PR y anchura del QRS.
 
-SIETE CASOS CLÍNICOS INTERACTIVOS
-En cada caso, el estado del paciente simulado y el monitor van cambiando. Decide el siguiente paso en escenarios de parada cardiaca con ritmos desfibrilables y no desfibrilables, taquicardias de QRS estrecho o ancho, fibrilación auricular rápida, torsades de pointes y bradicardia con bloqueo. Lee la explicación tras cada decisión.
+UN CURSO COMPLETO EN 8 UNIDADES
+Conceptos básicos, ritmos sinusales, auriculares, nodales y ventriculares, parada cardiaca, bloqueos AV y marcapasos, y un examen final. En el atlas de 34 ritmos puedes comparar lado a lado ritmos parecidos, como la fibrilación y el flutter auricular, a 25 mm/s.
 
-PRACTICA DE DISTINTAS FORMAS
-• Elige rondas mixtas o céntrate en ritmos rápidos, lentos o irregulares, bloqueos, QRS ancho y ritmos desfibrilables.
-• Resuelve el ritmo del día con una sola tira. Repasa tus errores con repetición espaciada y vuelve a la ficha de bolsillo para consultar criterios clave.
-• En el modo examen, responde 20 preguntas en 12 minutos sin pistas y comprueba tu resultado al terminar.
+CASOS CLÍNICOS
+En 7 casos simulados, el monitor y el estado del paciente cambian a medida que avanzas. Elige el siguiente paso y descubre por qué fue acertado o no: parada desfibrilable y no desfibrilable, taquicardia de QRS estrecho y ancho, FA rápida, torsade de pointes y bradicardia con bloqueo.
 
-CONVIERTE EL REPASO EN UN JUEGO
-Identifica todos los ritmos que puedas en 60 segundos. Encadena respuestas correctas, gana XP, desbloquea estrellas e insignias y completa los retos diarios para abrir el cofre. Mantén tu racha, colecciona tarjetas y sube de Bronce a Diamante en las ligas semanales.
+PRACTICA A TU MANERA
+• Rondas centradas en ritmos rápidos, lentos o irregulares, QRS ancho o «¿descarga o no?».
+• Ritmo del día, repaso de errores con repetición espaciada y una tarjeta de bolsillo para consultas rápidas.
+• Modo examen: 20 preguntas en 12 minutos, sin pistas.
 
-Para estudiantes de medicina y enfermería, profesionales de urgencias y cualquier persona que quiera practicar la interpretación del ECG. Rhythmo está pensado para el aprendizaje y la simulación.
+QUE NO DECAIGA LA MOTIVACIÓN
+Metas diarias, rachas, XP, estrellas, insignias, combos, una ronda rápida de 60 segundos y ligas semanales te animan a volver cada día. Pulsi, tu pequeño compañero corazón, te acompaña por el camino.
+
+Para estudiantes de medicina y enfermería, técnicos en emergencias sanitarias y cualquiera que quiera entender por fin el ECG. Rhythmo es una app educativa y no sustituye el juicio clínico.
 
 Política de privacidad: https://grkmcomert.github.io/rythmo/privacy.html
 Condiciones de uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

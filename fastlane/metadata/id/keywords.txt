@@ -1,1 +1,1 @@
-ecg,interpretasi,aritmia,elektrokardiogram,strip,monitor,keperawatan,paramedis,simulasi,resusitasi
+ecg,elektrokardiogram,ritme,aritmia,jantung,perawat,keperawatan,paramedis,takikardia,soal,kedokteran

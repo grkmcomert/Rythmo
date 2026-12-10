@@ -1,25 +1,31 @@
-Spójrz na przesuwający się zapis EKG, wskaż rytm i sprawdź, po czym można go rozpoznać. Rhythmo łączy krótkie lekcje, quizy z wyjaśnieniami i symulacje przypadków. Możesz zacząć od podstaw albo wrócić do rytmów, które najłatwiej pomylić.
+Rhythmo uczy czytania EKG od zera, w krótkich i przystępnych lekcjach. Każdy temat najpierw jest wyjaśniony na ilustracjach i zapisach przesuwających się na monitorze, a zaraz potem utrwalasz go pytaniami. Nie potrzebujesz żadnej wiedzy na start: zaczynasz od tego, jak działa serce, a kończysz, pewnie czytając rytmy zatrzymania krążenia i bloki AV.
 
-CZYTAJ EKG W PIĘCIU KROKACH
-• Poznaj siatkę EKG i przewodzenie impulsów w sercu. Oblicz częstość rytmu i znajdź na zapisie załamek P, zespół QRS i załamek T.
-• Sprawdź częstość, miarowość, załamki P, odstęp PQ i szerokość QRS. Ułóż kroki we właściwej kolejności, wykonaj pomiary na zapisie i sprawdź się w pytaniach o rytm.
-• Po odpowiedzi przeczytaj uzasadnienie i zobacz, który szczegół można wykorzystać przy kolejnej próbie.
+KAŻDY TEMAT WYJAŚNIONY KROK PO KROKU
+• Pierwsza lekcja to samo serce. Zobacz na animacji, jak krew płynie przez cztery jamy serca, i prześledź impuls elektryczny od węzła zatokowego aż do komór.
+• Dowiedz się, co oznaczają kratki na papierze EKG, znajdź załamek P, zespół QRS i załamek T, a potem policz częstość akcji serca.
+• Każdy rytm ma własną lekcję: jak wygląda w zapisie, skąd się bierze, co możesz zauważyć u pacjenta i jak odróżnić go od podobnych rytmów.
+• Krótkie podsumowania, notatki „Zapamiętaj” i ilustrowane sceny z pacjentami pomagają zapamiętać to, co najważniejsze.
 
-ATLAS 34 RYTMÓW
-Odtwarzaj symulowane zapisy z monitora w tempie 25 mm/s. Zestaw podobne rytmy obok siebie i zobacz odmiany wybranych zapisów. Przejdź od rytmów zatokowych przez arytmie przedsionkowe, węzłowe i komorowe aż do rytmów zatrzymania krążenia, bloków AV i rytmów stymulatorowych. W kartach znajdziesz kryteria rozpoznawania, mechanizmy, możliwe przyczyny, wskazówki dotyczące postępowania i źródła.
+NAJPIERW ZROZUM, POTEM ĆWICZ
+• Zaraz po wyjaśnieniu sprawdzasz się na realistycznych, ruchomych zapisach: rozpoznajesz rytm, mierzysz odstępy i układasz kroki oceny we właściwej kolejności.
+• Każda odpowiedź ma wyjaśnienie, więc wiesz nie tylko, co jest dobrze, ale też dlaczego.
+• Czytaj każdy zapis według tych samych pięciu kroków: częstość, miarowość, załamki P, odstęp PR i szerokość QRS.
 
-SIEDEM INTERAKTYWNYCH PRZYPADKÓW
-Stan symulowanego pacjenta i zapis na monitorze zmieniają się w trakcie przypadku. Zdecyduj, co zrobić dalej przy zatrzymaniu krążenia z rytmem do defibrylacji lub bez niego, częstoskurczu z wąskimi albo szerokimi zespołami QRS, szybkim migotaniu przedsionków, torsade de pointes lub bradykardii z blokiem. Każdy wybór ma wyjaśnienie.
+PEŁNY KURS W 8 DZIAŁACH
+Podstawy, rytmy zatokowe, przedsionkowe, węzłowe i komorowe, zatrzymanie krążenia, bloki AV i stymulator, a na koniec egzamin końcowy. W atlasie 34 rytmów porównasz obok siebie podobne zapisy, na przykład migotanie i trzepotanie przedsionków, przy 25 mm/s.
 
-ĆWICZ TAK, JAK POTRZEBUJESZ
-• Wybierz zestaw mieszany lub ćwicz szybkie, wolne i niemiarowe rytmy, bloki, szerokie QRS i rozpoznawanie rytmów do defibrylacji.
-• Rozwiąż zadanie z rytmem dnia. Wracaj do błędów w powtórkach rozłożonych w czasie i korzystaj z karty kieszonkowej, gdy chcesz szybko sprawdzić najważniejsze kryteria.
-• Sprawdź się w trybie egzaminu. Masz 12 minut na 20 pytań bez podpowiedzi, a na koniec zobaczysz wynik.
+PRZYPADKI KLINICZNE
+W 7 symulowanych przypadkach monitor i stan pacjenta zmieniają się w miarę twoich decyzji. Wybierz kolejny krok i sprawdź, dlaczego był trafny albo nie: zatrzymanie krążenia w rytmie do defibrylacji i nie do defibrylacji, częstoskurcz z wąskimi i szerokimi QRS, szybkie migotanie przedsionków, torsade de pointes i bradykardia z blokiem.
 
-UCZ SIĘ W FORMIE GRY
-Rozpoznaj jak najwięcej rytmów w 60 sekund, łącz poprawne odpowiedzi w serie i zbieraj XP, gwiazdki i odznaki. Wykonuj codzienne zadania, otwieraj skrzynie i awansuj od Brązu do Diamentu w cotygodniowych ligach. Z lekcji wracasz z kolejnymi kartami do kolekcji.
+ĆWICZ PO SWOJEMU
+• Rundy skupione na rytmach szybkich, wolnych lub niemiarowych, szerokich QRS albo „defibrylować czy nie?”.
+• Rytm dnia, powtórka błędów z powtórkami rozłożonymi w czasie i ściągawka do szybkiego sprawdzenia kryteriów.
+• Tryb egzaminu: 20 pytań w 12 minut, bez podpowiedzi.
 
-Dla studentów medycyny, pielęgniarstwa i ratownictwa medycznego oraz osób uczących się odczytu EKG. Rhythmo służy do nauki i symulacji.
+MOTYWACJA NIE SPADA
+Codzienne cele, serie, XP, gwiazdki, odznaki, kombosy, szybka runda 60 sekund i cotygodniowe ligi sprawiają, że chce się wracać. Pulsi, twój mały serduszkowy kumpel, kibicuje ci po drodze.
+
+Dla studentów medycyny i pielęgniarstwa, ratowników medycznych i wszystkich, którzy chcą wreszcie zrozumieć EKG. Rhythmo to aplikacja edukacyjna i nie zastępuje oceny klinicznej.
 
 Polityka prywatności: https://grkmcomert.github.io/rythmo/privacy.html
 Warunki użytkowania (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -1,1 +1,1 @@
-ecg,auswertung,interpretation,arrhythmie,vorhofflimmern,pflege,rettungsdienst,monitor,simulation
+ecg,herzrhythmus,rhythmus,arrhythmien,vorhofflimmern,pflege,rettungsdienst,tachykardien,herz,medizin

@@ -1,1 +1,1 @@
-EKG şeridini oku, ritmi seç, cevabın nedenini gör. Hareketli şeritlerle 34 ritmi öğren, kısa testler çöz ve simüle vakalarda sıradaki kararı ver.
+EKG’ye yeni mi başlıyorsun? Her konu görsellerle ve akan şeritlerle adım adım anlatılıyor, hemen ardından sorularla pekiştiriyorsun. İlk dersin: kalbini tanı.

@@ -1,1 +1,1 @@
-electrocardiograma,ekg,arritmia,cardiología,enfermería,urgencias,tira,tsv,simulador,reanimación
+electrocardiograma,ekg,curso,arritmia,cardio,corazón,enfermería,técnico,taquicardia,fibrilación,quiz

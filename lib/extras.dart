@@ -1447,6 +1447,23 @@ class _CaseScreenState extends State<CaseScreen> {
         child: ListView(padding: const EdgeInsets.fromLTRB(20, 14, 20, 20), children: [
           Text(t('Adım {0} / {1}', 'Step {0} of {1}', [_stage + 1, total]), style: Txt.small),
           const SizedBox(height: 8),
+          // Vakanın sahnesi: yalnızca ilk adımda, yazısız çizim.
+          if (_stage == 0) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(Corners.card),
+              child: AspectRatio(
+                aspectRatio: 16 / 9,
+                child: Image.asset(
+                  // Çarpıntı vakası (28 yaşında kadın) evde nabzını tutan genç kadın çizimini kullanır.
+                  lessonArt(widget.study.id == 'tachy' ? 'pt_fast' : 'case_${widget.study.id}'),
+                  fit: BoxFit.cover,
+                  excludeFromSemantics: true,
+                  errorBuilder: (context, error, stack) => const SizedBox.shrink(),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+          ],
           EcgStrip(key: ValueKey('case$_stage'), rhythmId: s.stripId, seed: 3 + _stage, height: 140, sweep: true),
           const SizedBox(height: 12),
           Panel(

@@ -1,27 +1,31 @@
-Got a few minutes between classes or shifts? Read a moving ECG strip, have a go at naming the rhythm and check the clue you spotted. Rhythmo puts short ECG lessons, waveform quizzes and simulated patient cases into a game you can dip into whenever you have time.
+Rhythmo teaches you to read ECG strips from scratch, one short lesson at a time. Every topic is explained first with clear illustrations and moving monitor strips, then you practise it straight away with questions. No background needed: you start with how the heart works and end up reading cardiac arrest rhythms and AV blocks with confidence.
 
-LEARN TO READ THE STRIP
-- Start with the ECG grid and the heart’s electrical pathway. Find the P wave, QRS complex and T wave on the strip, count the squares and work out the heart rate.
-- Use the same five checks every time. Look at rate, regularity, P waves, the PR interval and QRS width. Then put the steps in order and apply them to questions on moving waveforms.
-- Get an explanation after each answer. Go back over the clue you missed and try again when the question comes back.
+EVERY TOPIC EXPLAINED STEP BY STEP
+- Your first lesson is the heart itself. Watch blood flow through the four chambers in an animated diagram, then follow the electrical impulse from the SA node down to the ventricles.
+- Learn what the boxes on ECG paper mean, find the P wave, QRS complex and T wave, and work out the heart rate by counting squares.
+- Every rhythm gets its own lesson: what it looks like on the strip, why it happens, what you might notice in the patient and how to tell it apart from look-alikes.
+- Short summaries, "Remember" notes and illustrated patient scenes help the key points stick.
 
-EXPLORE THE 34-RHYTHM ATLAS
-- Follow the course from sinus rhythms through atrial, junctional and ventricular rhythms, cardiac arrest, AV blocks and paced rhythms.
-- Play simulated monitor strips at 25 mm/s. Compare similar patterns side by side and examine different forms of selected rhythms.
-- Open a rhythm card to see the identifying criteria, what causes the rhythm, what you might observe in a patient, field notes and references. Review examples such as atrial fibrillation, atrial flutter, ventricular tachycardia and torsades de pointes.
+LEARN IT, THEN PRACTISE IT
+- Right after each explanation, test yourself on realistic moving strips. Name the rhythm, measure intervals and put the reading steps in order.
+- Every answer comes with an explanation, so you learn why it's right, not just that it's right.
+- Read every strip with the same five checks: rate, regularity, P waves, PR interval and QRS width.
 
-MAKE THE NEXT DECISION IN 7 CASE DRILLS
-Follow a series of decisions as a simulated patient's condition and monitor strip change. Work through shockable and non-shockable cardiac arrest, narrow- and wide-complex tachycardia, rapid atrial fibrillation, long QT with torsades and bradycardia with heart block. Get an explanation after each decision.
+A COMPLETE COURSE IN 8 UNITS
+The basics, sinus rhythms, atrial rhythms, junctional rhythms, ventricular rhythms, cardiac arrest, AV blocks and pacemakers, and a final master exam. In the 34-rhythm atlas you can compare look-alikes such as atrial fibrillation and atrial flutter side by side at 25 mm/s.
 
-PICK A WAY TO PRACTISE
-- Choose mixed questions or focus on fast rhythms, slow rhythms and blocks, irregular rhythms, wide QRS or shock recognition.
-- Try Rhythm of the Day for a single-strip challenge. Revisit patterns you missed with spaced repetition in Mistake Review, or use the Pocket Card to refresh the key features of rhythms you’ve studied.
-- Try Exam Mode when you’re ready to work without hints. You have 12 minutes for 20 questions and can review your result afterwards.
+CASE DRILLS
+In 7 simulated patient cases, the monitor and the patient's condition change as you go. Choose the next step and read why it was the right or wrong call: shockable and non-shockable arrest, narrow- and broad-complex tachycardia, fast AF, torsades de pointes and bradycardia with heart block.
 
-KEEP COMING BACK
-See how many rhythms you can identify in 60 seconds, build combos with correct answers and earn XP, stars and badges. Finish the daily quests to open a reward chest, keep your study streak going and climb weekly leagues from Bronze to Diamond. Rhythm cards join your collection as you complete lessons.
+PRACTISE YOUR WAY
+- Focused rounds on fast, slow or irregular rhythms, broad QRS, or "shock or no shock?"
+- Rhythm of the Day, Mistake Review with spaced repetition, and a Pocket Card for quick look-ups.
+- Exam Mode: 20 questions in 12 minutes, no hints.
 
-For nursing and medical students, paramedic learners and anyone working on ECG rhythm recognition. Rhythmo is for education and simulation.
+STAY MOTIVATED
+Daily goals, streaks, XP, stars, badges, combos, a 60-second speed round and weekly leagues keep you coming back. Pulsi, your little heart buddy, cheers you on along the way.
+
+For nursing and medical students, paramedics, student paramedics and anyone who wants to finally understand ECGs. Rhythmo is an educational app and does not replace clinical judgement.
 
 Privacy Policy: https://grkmcomert.github.io/rythmo/privacy.html
 Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

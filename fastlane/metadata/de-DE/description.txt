@@ -1,25 +1,31 @@
-Auf dem Monitor läuft ein EKG-Streifen. Erkennst du den Rhythmus und kannst du sagen, woran? In Rhythmo liest du bewegte Kurven, löst Quizfragen und triffst Entscheidungen in simulierten Patientenfällen. Die kurzen Lektionen eignen sich für den Einstieg genauso wie zum Wiederholen vor Unterricht, Prüfung oder Einsatztraining.
+Rhythmo bringt dir das EKG-Lesen von Grund auf bei, in kurzen und verständlichen Lektionen. Jedes Thema wird zuerst mit Illustrationen und animierten Monitorstreifen erklärt, danach übst du es sofort mit Fragen. Vorwissen brauchst du nicht: Du startest beim Herzen selbst und liest am Ende Rhythmen beim Herzstillstand und AV-Blöcke sicher.
 
-EKG-STREIFEN SYSTEMATISCH LESEN
-• Lerne, wie das EKG-Raster und die Erregungsleitung zusammenhängen. Bestimme die Herzfrequenz und finde P-Welle, QRS-Komplex und T-Welle direkt auf dem Streifen.
-• Verwende fünf feste Kriterien für die Rhythmusbeurteilung. Prüfe Frequenz, Regelmäßigkeit, P-Wellen, PQ-Intervall und QRS-Breite. Bringe die Schritte in die richtige Reihenfolge und wende sie in Mess- und Erkennungsaufgaben an.
-• Lies nach jeder Antwort die Begründung. So erkennst du, welches Merkmal du übersehen hast, und kannst es beim nächsten Versuch gezielt suchen.
+JEDES THEMA SCHRITT FÜR SCHRITT ERKLÄRT
+• Deine erste Lektion ist das Herz. Verfolge in einer animierten Grafik, wie das Blut durch Vorhöfe und Kammern fließt, und sieh, wie die Erregung vom Sinusknoten bis in die Kammern läuft.
+• Lerne, was die Kästchen auf dem EKG-Papier bedeuten, finde P-Welle, QRS-Komplex und T-Welle und berechne die Herzfrequenz.
+• Jeder Rhythmus hat seine eigene Lektion: wie er aussieht, wie er entsteht, was dir beim Patienten auffallen kann und wie du ihn von ähnlichen Rhythmen unterscheidest.
+• Kurze Zusammenfassungen, Merksätze und illustrierte Patientenszenen helfen dir, das Wichtigste zu behalten.
 
-34 HERZRHYTHMEN IM ATLAS
-Übe Sinusrhythmen, atriale, junktionale und ventrikuläre Rhythmen, Herzstillstand, AV-Blöcke und Schrittmacherrhythmen. Sieh dir animierte Monitorstreifen mit 25 mm/s an und vergleiche ähnliche Muster direkt nebeneinander, etwa Vorhofflimmern und Vorhofflattern. Entdecke Varianten ausgewählter Rhythmen. Auf der Rhythmuskarte findest du Erkennungsmerkmale, Entstehung, mögliche Ursachen, Hinweise für den Einsatz und Quellen.
+ERST VERSTEHEN, DANN ÜBEN
+• Gleich nach der Erklärung testest du dich an realistischen, laufenden Streifen: Rhythmus erkennen, Intervalle messen, Schritte ordnen.
+• Zu jeder Antwort gibt es eine Begründung. So weißt du nicht nur, was richtig ist, sondern auch warum.
+• Lies jeden Streifen mit denselben fünf Fragen: Frequenz, Regelmäßigkeit, P-Wellen, PQ-Zeit und QRS-Breite.
 
-SIEBEN INTERAKTIVE FALLTRAININGS
-Ein Patient bricht in einem Einkaufszentrum zusammen, klagt plötzlich über Herzrasen oder wird bewusstlos im Bett gefunden. Wähle deine nächste Handlung in simulierten Situationen, in denen sich Zustand und Monitorbild im Verlauf ändern. Die Fälle reichen von schockbaren und nicht schockbaren Herzstillständen bis zu schmalen und breiten Tachykardien, schnellem Vorhofflimmern, Torsade de pointes und symptomatischer Bradykardie. Nach jeder Entscheidung bekommst du eine Erklärung.
+EIN KOMPLETTER KURS IN 8 KAPITELN
+Grundlagen, Sinusrhythmen, atriale, junktionale und ventrikuläre Rhythmen, Herzstillstand, AV-Blöcke und Schrittmacher und zum Schluss die Meisterprüfung. Im Atlas mit 34 Rhythmen vergleichst du ähnliche Muster wie Vorhofflimmern und Vorhofflattern direkt nebeneinander bei 25 mm/s.
 
-SO WIEDERHOLST DU GEZIELT
-• Wähle gemischte Fragen oder übe schnelle, langsame und unregelmäßige Rhythmen, AV-Blöcke, breite QRS-Komplexe und die Unterscheidung schockbarer Rhythmen.
-• Löse den Rhythmus des Tages. Wiederhole Fehler mit zeitlichem Abstand und nutze die Taschenkarte, um wichtige Kriterien schnell nachzuschlagen.
-• Bewältige im Prüfungsmodus 20 Fragen in 12 Minuten ohne Hinweise und sieh dir danach dein Ergebnis an.
+FALLTRAINING
+In 7 simulierten Patientenfällen ändern sich Zustand und Monitorbild mit jeder Entscheidung. Wähle den nächsten Schritt und lies, warum er richtig oder falsch war: schockbarer und nicht schockbarer Herzstillstand, Schmal- und Breitkomplextachykardie, schnelles Vorhofflimmern, Torsade de pointes und Bradykardie mit Block.
 
-LERNEN ALS SPIEL
-Erkenne in 60 Sekunden möglichst viele Rhythmen, sammle Sterne und XP und steigere deine Kombos. Erledige Tagesaufgaben, öffne Belohnungstruhen und steige in der Wochenliga von Bronze Richtung Diamant auf. Mit abgeschlossenen Lektionen wächst deine Kartensammlung.
+ÜBEN, WIE ES DIR PASST
+• Gezielte Runden zu schnellen, langsamen und unregelmäßigen Rhythmen, breiten QRS-Komplexen oder „Schock oder kein Schock?“.
+• Rhythmus des Tages, Fehlerwiederholung mit zeitlichem Abstand und die Taschenkarte zum schnellen Nachschlagen.
+• Prüfungsmodus: 20 Fragen in 12 Minuten, ohne Hinweise.
 
-Für Studierende und Auszubildende in Medizin, Pflege und Rettungsdienst sowie alle, die EKG-Interpretation üben möchten. Rhythmo dient dem Lernen und der Simulation.
+DRANBLEIBEN MACHT SPASS
+Tagesziele, Lernserien, XP, Sterne, Abzeichen, Kombos, eine 60-Sekunden-Runde und Wochenligen sorgen dafür, dass du gern wiederkommst. Pulsi, dein kleiner Herz-Kumpel, feuert dich dabei an.
+
+Für Studierende und Auszubildende in Medizin, Pflege und Rettungsdienst und alle, die das EKG endlich richtig verstehen wollen. Rhythmo ist eine Lern-App und ersetzt keine klinische Beurteilung.
 
 Datenschutzerklärung: https://grkmcomert.github.io/rythmo/privacy.html
 Nutzungsbedingungen (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

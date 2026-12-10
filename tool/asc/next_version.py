@@ -93,6 +93,13 @@ def main():
         print(f"Çıkmış sürüm yok -> {target}", file=sys.stderr)
     if editable:
         print(f"Düzenlenebilir sürüm {editable[0][0]} bu numaraya güncellenecek", file=sys.stderr)
+    # Etiket (v1.2.1) ya da elle girilen sürüm kuralın önüne geçer.
+    override = os.environ.get("VERSION_OVERRIDE", "").strip().lstrip("vV")
+    if override:
+        if not re.fullmatch(r"\d+\.\d+\.\d+", override):
+            raise SystemExit(f"::error::Geçersiz sürüm: {override}")
+        print(f"İstenen sürüm {override} kullanılıyor (kural: {target})", file=sys.stderr)
+        target = override
     out = os.environ.get("GITHUB_OUTPUT")
     if out:
         with open(out, "a", encoding="utf-8") as f:

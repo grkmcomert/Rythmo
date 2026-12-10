@@ -1,1 +1,1 @@
-ekg,électrocardiogramme,arythmie,rythme,cardiaque,soins,préhospitalier,monitorage,réanimation
+électrocardiogramme,ekg,secours,arythmie,cardiaque,cœur,infirmier,ifsi,ambulancier,tachycardie,cours

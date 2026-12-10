@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'course.dart';
+import 'heart_flow.dart';
 import 'l10n.dart';
 import 'strip.dart';
 import 'rhythm_comparison.dart';
@@ -216,6 +217,8 @@ class _TeachViewState extends State<TeachView> {
 
   Widget _visual() {
     switch (page.visual) {
+      case TeachVisual.heart:
+        return HeartFlow(key: ValueKey('hf${page.stripId}'), scene: page.stripId);
       case TeachVisual.paper:
         return const PaperDiagram();
       case TeachVisual.anatomy:
@@ -288,6 +291,7 @@ class _TeachViewState extends State<TeachView> {
     final hasVariants = page.visual == TeachVisual.variants;
     final hasVisual = page.visual != TeachVisual.none && !hasVariants;
     final content = <Widget>[
+      if (page.image.isNotEmpty) ...[_art(page.image), const SizedBox(height: Space.lg)],
       if (hasVisual) ...[_visual(), const SizedBox(height: Space.lg)],
       if (page.lead.isNotEmpty && !page.recall) ...[_lead(), const SizedBox(height: Space.lg)],
       for (var index = 0; index < page.steps.length; index++)
@@ -411,6 +415,20 @@ class _TeachViewState extends State<TeachView> {
       ),
     );
   }
+
+  /// Yazısız ders çizimi. Dosya yoksa yer kaplamaz.
+  Widget _art(String asset) => ClipRRect(
+        borderRadius: BorderRadius.circular(Corners.card),
+        child: AspectRatio(
+          aspectRatio: 16 / 9,
+          child: Image.asset(
+            asset,
+            fit: BoxFit.cover,
+            excludeFromSemantics: true,
+            errorBuilder: (context, error, stack) => const SizedBox.shrink(),
+          ),
+        ),
+      );
 
   Widget _lead() => Panel(
     color: C.heartBg,

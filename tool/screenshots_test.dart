@@ -70,6 +70,7 @@ List<String> _names(String lang) => switch (lang.split('-').first) {
 
 Future<void> _fonts(String lang) async {
   final chineseFont = switch (lang) {
+    'ja' => 'NotoSansJP',
     'zh-Hans' => 'NotoSansSC',
     'zh-Hant' => 'NotoSansTC',
     _ => null,
@@ -187,6 +188,8 @@ Future<void> _compose(ui.Image shot, (String, String) caption, String path, {req
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  // Mağaza görsellerinde Pro hiçbir yerde görünmez: alt menüdeki Pro düğmesi gizlenir.
+  showProNav = false;
   const only = String.fromEnvironment('LOCALES');
   final captionsByLocale = jsonDecode(File('i18n/store_screenshot_captions.json').readAsStringSync()) as Map<String, dynamic>;
   final stores = Directory('i18n/store').listSync().whereType<File>().where((f) => f.path.endsWith('.json')).map((f) => f.uri.pathSegments.last.replaceAll('.json', '')).toList()..sort();
@@ -244,6 +247,11 @@ void main() {
         await tester.pump(const Duration(milliseconds: 500));
         await tester.pump(const Duration(seconds: 2));
         if (then != null) await then();
+        // Ekrandaki ders görselleri çözülmeden çekim yapılmasın (yoksa boş kutu çıkıyor).
+        for (final e in find.byType(Image).evaluate()) {
+          final image = (e.widget as Image).image;
+          await tester.runAsync(() => precacheImage(image, e));
+        }
         await tester.pump(const Duration(seconds: 2));
         return _shoot(tester, key);
       }
@@ -259,16 +267,24 @@ void main() {
       final progress = Progress.i;
       final sampleStars = Map.of(progress.stars);
       progress.stars.clear();
-      for (final lesson in kUnits.take(4).expand((unit) => unit.lessons)) {
-        progress.stars[lesson.id] = 3;
-      }
-      progress.stars[kUnits[4].lessons.first.id] = 2;
-      await save(1, caption('learn'), await show(const HomeShell()));
+      // Yolun başı: kalp dersi bitmiş, sıradaki ders dalgalar (ünlemli ileri bölümler yerine ilk bölüm).
+      progress.stars['c_kalp'] = 3;
+      await save(1, caption('learn'), await show(const HomeShell(), then: () async {
+        // Bölüm başlığı yarım kesilmesin: yolu en başa kaydır.
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+        await tester.pump(const Duration(milliseconds: 800));
+      }));
       progress.stars
         ..clear()
         ..addAll(sampleStars);
 
-      await save(2, caption('monitor'), await show(RhythmDetailScreen(r: rhythmById('vt')!), textScale: 0.88));
+      // Yeni ilk ders: kanın kalpteki yolunu adım adım gösteren canlı çizim.
+      final heartLesson = kUnits.first.allLessons.firstWhere((l) => l.id == 'c_kalp');
+      await save(2, caption('heart'), await show(LessonScreen(lesson: heartLesson), then: () async {
+        await tester.pump(const Duration(seconds: 3));
+      }));
+
+      await save(3, caption('monitor'), await show(RhythmDetailScreen(r: rhythmById('vt')!), textScale: 0.88));
 
       final flutterLesson = kAllLessons.firstWhere((l) => l.id == 'r_flutter');
       final flutterName = rhythmById('flutter')!.name;
@@ -295,33 +311,36 @@ void main() {
         await checkAnswer();
         expect(find.text(t('DEVAM', 'CONTINUE')).hitTestable(), findsOneWidget);
       });
-      await save(3, caption('quiz'), quiz);
+      await save(4, caption('quiz'), quiz);
 
       final field = await show(RhythmDetailScreen(r: rhythmById('vf')!), textScale: 0.88, topInset: 30, then: () async {
         await tester.tap(find.text(t('Sahada', 'Field')).hitTestable());
         await tester.pump();
         expect(find.text(t('Sahada ne yapılır?', 'What do you do in the field?')).hitTestable(), findsOneWidget);
       });
-      await save(4, caption('field'), field);
+      await save(5, caption('field'), field);
 
-      // The listing caption explains the language availability for stores without case drills.
       Future<ui.Image> captureCase() async {
         final study = caseById('tachy')!;
         return show(CaseScreen(study: study), then: () async {
           final first = study.stages.first;
-          expect(find.text(first.question).hitTestable(), findsOneWidget);
-          for (final option in first.options) {
-            expect(find.text(option), findsOneWidget);
-          }
-          await tester.tap(find.text(first.options.first).hitTestable());
+          expect(find.text(first.question), findsOneWidget);
+          // Sahne görseli seçenekleri aşağı itiyor: seçeneğe kaydırıp seç, kararı ver, sonra başa dön.
+          final pick = find.text(first.options.first);
+          await tester.scrollUntilVisible(pick, 200,
+              scrollable: find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first);
+          await tester.pump();
+          await tester.tap(pick.hitTestable());
           await tester.pump();
           await tester.tap(find.text(t('KARARIMI VER', 'MAKE THE CALL')).hitTestable());
           await tester.pump();
           expect(find.text(t('DEVAM', 'CONTINUE')).hitTestable(), findsOneWidget);
+          await tester.drag(find.byType(ListView).first, const Offset(0, 3000));
+          await tester.pump(const Duration(milliseconds: 600));
         });
       }
 
-      if (lang != 'tr' && englishCase == null) {
+      if (!kCaseLangs.contains(lang) && englishCase == null) {
         if (lang != 'en') _setLanguage('en');
         try {
           final shot = await captureCase();
@@ -335,15 +354,16 @@ void main() {
           if (lang != 'en') _setLanguage(lang);
         }
       }
-      final caseShot = lang == 'tr'
+      // Vaka çalışmaları çevrilmiş dillerde ekran o dilde çekilir.
+      final caseShot = kCaseLangs.contains(lang)
           ? await captureCase()
           : (await tester.runAsync(() => decodeImageFromList(englishCase!)))!;
-      await save(5, caption('cases'), caseShot);
-      await save(6, caption('atlas'), await show(const HomeShell(initialTab: 1)));
+      await save(6, caption('cases'), caseShot);
+      await save(7, caption('atlas'), await show(const HomeShell(initialTab: 1)));
 
       final lesson = kAllLessons.firstWhere((l) => l.id == 'r_vt');
       final u = unitOf(lesson);
-      await save(7, caption('rewards'), await show(ResultScreen(lesson: lesson, stars: 3, xp: 36, accuracy: 100, color: u.color, dark: u.dark, showStars: true)));
+      await save(8, caption('rewards'), await show(ResultScreen(lesson: lesson, stars: 3, xp: 36, accuracy: 100, color: u.color, dark: u.dark, showStars: true)));
 
       for (final quest in todayQuests) {
         progress.questAdd(quest.key, quest.target);
@@ -354,8 +374,8 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
         expect(find.text(t('Günlük görevler', 'Daily quests')).hitTestable(), findsOneWidget);
       });
-      await save(8, caption('quests'), quests);
-      await save(9, caption('ranks'), await show(const HomeShell(initialTab: 3)));
+      await save(9, caption('quests'), quests);
+      await save(10, caption('ranks'), await show(const HomeShell(initialTab: 3)));
 
       // Abonelik incelemesi için Pro ekranı (ham, çerçevesiz): yalnızca en-US ve tr. Fiyatlar örnek; mağazada SDK'dan gelir.
       if (!_ipad && (store == 'en-US' || store == 'tr')) {

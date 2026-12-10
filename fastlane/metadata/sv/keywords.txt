@@ -1,1 +1,1 @@
-ecg,elektrokardiogram,arytmi,hjärta,omvårdnad,akutvård,rytmremsa,förmaksflimmer,simulator,hlr
+ecg,hjärtrytm,rytm,arytmi,förmaksflimmer,hjärta,sjuksköterska,ambulans,takykardi,kurs,plugg,tolkning

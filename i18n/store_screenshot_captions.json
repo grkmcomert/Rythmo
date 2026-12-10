@@ -4,6 +4,10 @@
       "تعلّم تخطيط القلب باللعب",
       "تمارين قصيرة في ٥ دقائق يوميًا"
     ],
+    "heart": [
+      "تعرّف على قلبك",
+      "تابع مسار الدم خطوة بخطوة"
+    ],
     "monitor": [
       "تخطيط القلب كما يظهر على الشاشة",
       "شريط متحرك بسرعة ٢٥ مم/ث"
@@ -18,7 +22,7 @@
     ],
     "cases": [
       "محاكاة الحالات السريرية",
-      "المحاكاة متاحة بالإنجليزية والتركية"
+      "تابع الشاشة واتخذ القرار"
     ],
     "atlas": [
       "أكمل أطلس نظم القلب",
@@ -42,6 +46,10 @@
       "Spielend EKG lernen",
       "Kurze Lektionen in 5 Minuten am Tag"
     ],
+    "heart": [
+      "Lerne dein Herz kennen",
+      "Sieh Schritt für Schritt, wie das Blut fließt"
+    ],
     "monitor": [
       "EKG wie am Monitor",
       "Animierte Streifen bei 25 mm/s"
@@ -56,7 +64,7 @@
     ],
     "cases": [
       "Trainiere mit Fallbeispielen",
-      "Falltraining auf Englisch und Türkisch"
+      "Behalte den Monitor im Blick und entscheide"
     ],
     "atlas": [
       "Dein Rhythmusatlas",
@@ -79,6 +87,10 @@
     "learn": [
       "Learn ECG by playing",
       "Fun bite-sized lessons, 5 minutes a day"
+    ],
+    "heart": [
+      "Meet your heart",
+      "Watch the blood flow, step by step"
     ],
     "monitor": [
       "Real monitor strips",
@@ -118,6 +130,10 @@
       "Aprende ECG jugando",
       "Lecciones de 5 minutos al día"
     ],
+    "heart": [
+      "Conoce tu corazón",
+      "Mira cómo fluye la sangre, paso a paso"
+    ],
     "monitor": [
       "ECG como en el monitor",
       "Tiras animadas a 25 mm/s"
@@ -132,7 +148,7 @@
     ],
     "cases": [
       "Practica con casos clínicos",
-      "Casos disponibles en inglés y turco"
+      "Sigue el monitor y toma la decisión"
     ],
     "atlas": [
       "Completa tu atlas de ritmos",
@@ -156,6 +172,10 @@
       "Aprende ECG jugando",
       "Lecciones cortas, 5 minutos al día"
     ],
+    "heart": [
+      "Conoce tu corazón",
+      "Mira cómo fluye la sangre, paso a paso"
+    ],
     "monitor": [
       "ECG como en el monitor",
       "Tiras animadas a 25 mm/s"
@@ -170,7 +190,7 @@
     ],
     "cases": [
       "Entrena con casos clínicos",
-      "Casos disponibles en inglés y turco"
+      "Sigue el monitor y toma la decisión"
     ],
     "atlas": [
       "Completa tu atlas de ritmos",
@@ -194,6 +214,10 @@
       "Apprends l’ECG en jouant",
       "Des leçons de 5 minutes par jour"
     ],
+    "heart": [
+      "Découvre ton cœur",
+      "Suis le trajet du sang, étape par étape"
+    ],
     "monitor": [
       "Des tracés comme sur un moniteur",
       "Tracés animés à 25 mm/s"
@@ -208,7 +232,7 @@
     ],
     "cases": [
       "Entraîne-toi sur des cas cliniques",
-      "Cas offerts en anglais et en turc"
+      "Suis le moniteur et prends la décision"
     ],
     "atlas": [
       "Complète ton atlas des rythmes",
@@ -232,6 +256,10 @@
       "Apprends l’ECG en jouant",
       "Des leçons de 5 minutes par jour"
     ],
+    "heart": [
+      "Découvre ton cœur",
+      "Suis le trajet du sang, étape par étape"
+    ],
     "monitor": [
       "L’ECG comme sur un moniteur",
       "Tracés animés à 25 mm/s"
@@ -246,7 +274,7 @@
     ],
     "cases": [
       "Entraîne-toi sur des cas cliniques",
-      "Cas disponibles en anglais et en turc"
+      "Suis le moniteur et prends la décision"
     ],
     "atlas": [
       "Complète ton atlas des rythmes",
@@ -270,6 +298,10 @@
       "खेल-खेल में ECG सीखें",
       "रोज़ ५ मिनट के छोटे पाठ"
     ],
+    "heart": [
+      "अपने दिल को जानें",
+      "खून का रास्ता कदम-दर-कदम देखें"
+    ],
     "monitor": [
       "मॉनिटर जैसा ECG",
       "२५ मिमी/सेकंड की रफ़्तार से चलती स्ट्रिप"
@@ -284,7 +316,7 @@
     ],
     "cases": [
       "क्लिनिकल केस पर अभ्यास",
-      "केस अंग्रेज़ी और तुर्की में उपलब्ध हैं"
+      "मॉनिटर देखें और सही फ़ैसला लें"
     ],
     "atlas": [
       "अपना रिदम एटलस पूरा करें",
@@ -308,6 +340,10 @@
       "Belajar EKG sambil main",
       "Cukup 5 menit sehari"
     ],
+    "heart": [
+      "Kenali jantungmu",
+      "Ikuti aliran darah langkah demi langkah"
+    ],
     "monitor": [
       "EKG seperti di monitor",
       "Strip bergerak dengan laju 25 mm/detik"
@@ -322,7 +358,7 @@
     ],
     "cases": [
       "Latihan kasus klinis",
-      "Tersedia dalam bahasa Inggris dan Turki"
+      "Pantau monitor dan ambil keputusan"
     ],
     "atlas": [
       "Lengkapi atlas ritmemu",
@@ -346,6 +382,10 @@
       "Impara l’ECG giocando",
       "Bastano 5 minuti al giorno"
     ],
+    "heart": [
+      "Conosci il tuo cuore",
+      "Segui il sangue passo dopo passo"
+    ],
     "monitor": [
       "L’ECG come sul monitor",
       "Tracciati animati a 25 mm/s"
@@ -360,7 +400,7 @@
     ],
     "cases": [
       "Allenati con casi clinici",
-      "Casi disponibili in inglese e turco"
+      "Segui il monitor e prendi la decisione"
     ],
     "atlas": [
       "Completa il tuo atlante",
@@ -384,6 +424,10 @@
       "遊びながら心電図を学ぶ",
       "1日5分の短いレッスン"
     ],
+    "heart": [
+      "心臓のしくみを見よう",
+      "血液の流れをステップごとに"
+    ],
     "monitor": [
       "モニターに流れる心電図",
       "25 mm/秒で流れる心電図"
@@ -398,7 +442,7 @@
     ],
     "cases": [
       "症例シミュレーション",
-      "症例演習は英語・トルコ語に対応"
+      "モニターを見て次の一手を決めよう"
     ],
     "atlas": [
       "心電図アトラスを集めよう",
@@ -422,6 +466,10 @@
       "게임으로 배우는 심전도",
       "하루 5분이면 충분해요"
     ],
+    "heart": [
+      "내 심장 알아보기",
+      "피가 흐르는 길을 한 단계씩"
+    ],
     "monitor": [
       "모니터처럼 흐르는 심전도",
       "초당 25 mm로 움직이는 심전도 파형"
@@ -436,7 +484,7 @@
     ],
     "cases": [
       "임상 사례로 연습하기",
-      "사례 훈련은 영어와 튀르키예어로 제공돼요"
+      "모니터를 보고 다음 결정을 내려요"
     ],
     "atlas": [
       "나만의 리듬 도감 만들기",
@@ -460,6 +508,10 @@
       "Leer spelenderwijs ecg lezen",
       "Korte lessen van 5 minuten per dag"
     ],
+    "heart": [
+      "Leer je hart kennen",
+      "Volg stap voor stap de weg van het bloed"
+    ],
     "monitor": [
       "Ecg zoals op de monitor",
       "Bewegende ecg-stroken op 25 mm/s"
@@ -474,7 +526,7 @@
     ],
     "cases": [
       "Oefen met klinische casussen",
-      "Casussen in het Engels en Turks"
+      "Volg de monitor en neem de beslissing"
     ],
     "atlas": [
       "Vul je ritmeatlas aan",
@@ -498,6 +550,10 @@
       "Ucz się EKG przez zabawę",
       "Krótkie lekcje, 5 minut dziennie"
     ],
+    "heart": [
+      "Poznaj swoje serce",
+      "Zobacz krok po kroku, jak płynie krew"
+    ],
     "monitor": [
       "EKG jak na monitorze",
       "Ruchomy zapis w tempie 25 mm/s"
@@ -512,7 +568,7 @@
     ],
     "cases": [
       "Przećwicz przypadki kliniczne",
-      "Przypadki po angielsku i turecku"
+      "Obserwuj monitor i podejmij decyzję"
     ],
     "atlas": [
       "Uzupełnij atlas rytmów",
@@ -536,6 +592,10 @@
       "Aprenda ECG jogando",
       "Lições curtas, 5 minutos por dia"
     ],
+    "heart": [
+      "Conheça seu coração",
+      "Veja o sangue correr, passo a passo"
+    ],
     "monitor": [
       "ECG como no monitor",
       "Traçados animados a 25 mm/s"
@@ -550,7 +610,7 @@
     ],
     "cases": [
       "Treine com casos clínicos",
-      "Casos disponíveis em inglês e turco"
+      "Acompanhe o monitor e tome a decisão"
     ],
     "atlas": [
       "Complete seu atlas de ritmos",
@@ -574,6 +634,10 @@
       "Изучай ЭКГ играючи",
       "Короткие уроки по 5 минут в день"
     ],
+    "heart": [
+      "Узнай своё сердце",
+      "Следи за током крови шаг за шагом"
+    ],
     "monitor": [
       "ЭКГ как на мониторе",
       "Запись движется со скоростью 25 мм/с"
@@ -588,7 +652,7 @@
     ],
     "cases": [
       "Разбирай клинические случаи",
-      "Сценарии на английском и турецком"
+      "Следи за монитором и принимай решение"
     ],
     "atlas": [
       "Собери атлас ритмов",
@@ -612,6 +676,10 @@
       "Lär dig EKG genom att spela",
       "Korta lektioner på 5 minuter om dagen"
     ],
+    "heart": [
+      "Lär känna ditt hjärta",
+      "Följ blodets väg steg för steg"
+    ],
     "monitor": [
       "EKG som på en monitor",
       "Animerade EKG-remsor i 25 mm/s"
@@ -626,7 +694,7 @@
     ],
     "cases": [
       "Öva med kliniska fall",
-      "Fallövningar på engelska och turkiska"
+      "Följ monitorn och fatta beslutet"
     ],
     "atlas": [
       "Bygg upp din rytmatlas",
@@ -649,6 +717,10 @@
     "learn": [
       "Oynayarak EKG öğren",
       "Her gün 5 dakikalık kısa dersler"
+    ],
+    "heart": [
+      "Kalbini tanı",
+      "Kanın yolunu adım adım izle"
     ],
     "monitor": [
       "Hareketli EKG şeritleri",
@@ -688,6 +760,10 @@
       "边玩边学心电图",
       "每天 5 分钟，轻松练习"
     ],
+    "heart": [
+      "认识你的心脏",
+      "一步步看清血液怎么流动"
+    ],
     "monitor": [
       "像监护仪一样显示心电图",
       "以 25 毫米/秒滚动显示"
@@ -702,7 +778,7 @@
     ],
     "cases": [
       "临床病例模拟",
-      "病例练习支持英语和土耳其语"
+      "盯着监护仪，做出下一步决定"
     ],
     "atlas": [
       "集齐你的心律图鉴",
@@ -726,6 +802,10 @@
       "邊玩邊學心電圖",
       "每天 5 分鐘，練習看波形"
     ],
+    "heart": [
+      "認識你的心臟",
+      "一步步看懂血液怎麼流動"
+    ],
     "monitor": [
       "像監視器一樣顯示心電圖",
       "以 25 毫米／秒滾動顯示"
@@ -740,7 +820,7 @@
     ],
     "cases": [
       "臨床病例模擬",
-      "病例練習提供英語和土耳其語"
+      "盯著監視器，做出下一步決定"
     ],
     "atlas": [
       "收集你的心律圖鑑",

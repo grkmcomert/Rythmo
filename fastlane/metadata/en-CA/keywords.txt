@@ -1,1 +1,1 @@
-ekg,arrhythmia,strip,cardiac,nursing,paramedic,acls,afib,tachycardia,monitor,simulation,emergency
+interpretation,arrhythmia,strip,cardiac,heart,nursing,paramedic,emt,acls,afib,tachycardia,ekg,course

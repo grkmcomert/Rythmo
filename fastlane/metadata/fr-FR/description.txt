@@ -1,25 +1,31 @@
-Lis un tracé ECG comme sur un moniteur. Identifie le rythme, mets deux bandes côte à côte ou décide de la suite dans un cas clinique simulé. Rhythmo combine des leçons courtes et des quiz commentés pour apprendre à interpréter un électrocardiogramme et mieux retenir ce qui distingue deux rythmes proches.
+Rhythmo t’apprend à lire un ECG en partant de zéro, avec des leçons courtes et faciles à suivre. Chaque notion est d’abord expliquée avec des illustrations et des tracés qui défilent sur le moniteur, puis tu la mets tout de suite en pratique avec des questions. Aucun prérequis : tu commences par le fonctionnement du cœur et tu finis par lire sans hésiter les rythmes de l’arrêt cardiaque et les blocs AV.
 
-LES BASES DU TRACÉ, EN CINQ ÉTAPES
-• Apprends à te repérer sur le quadrillage, à calculer la fréquence et à retrouver l’onde P, le complexe QRS et l’onde T directement sur le tracé.
-• Analyse toujours la bande dans le même ordre. Vérifie la fréquence, la régularité, les ondes P, l’intervalle PR et la largeur du QRS. Remets les étapes dans l’ordre, fais tes mesures sur le tracé et applique la méthode aux questions.
-• Lis l’explication après chaque réponse et repère l’indice à rechercher la prochaine fois.
+CHAQUE NOTION EXPLIQUÉE PAS À PAS
+• Ta première leçon, c’est le cœur lui-même. Regarde dans une animation comment le sang traverse les quatre cavités, puis suis l’influx électrique du nœud sinusal jusqu’aux ventricules.
+• Découvre ce que signifient les petits carreaux du papier ECG, repère l’onde P, le complexe QRS et l’onde T, et calcule la fréquence cardiaque en comptant les carreaux.
+• Chaque rythme a sa propre leçon : à quoi il ressemble sur le tracé, pourquoi il apparaît, ce que tu peux remarquer chez le patient et comment le distinguer des rythmes qui lui ressemblent.
+• Des résumés courts, des notes « À retenir » et des scènes illustrées avec des patients t’aident à garder l’essentiel en tête.
 
-34 RYTHMES À EXPLORER DANS L’ATLAS
-Observe des tracés de moniteur simulés à 25 mm/s. Compare côte à côte des rythmes qui se ressemblent et examine les variantes de certains d’entre eux. Le parcours va des rythmes sinusaux à l’arrêt cardiaque et aux rythmes stimulés, en passant par la fibrillation atriale et le flutter atrial, les tachycardies ventriculaires et les blocs AV. Les fiches détaillent les critères, le mécanisme, les causes possibles, les signes chez le patient et les références. Tu y retrouves aussi des notes sur la conduite à tenir.
+D’ABORD COMPRENDRE, ENSUITE PRATIQUER
+• Juste après chaque explication, teste-toi sur des tracés réalistes qui défilent : reconnais le rythme, mesure les intervalles, remets les étapes de lecture dans l’ordre.
+• Chaque réponse est accompagnée d’une explication : tu sais non seulement ce qui est juste, mais aussi pourquoi.
+• Lis chaque tracé avec les mêmes cinq repères : fréquence, régularité, ondes P, intervalle PR et largeur du QRS.
 
-SEPT CAS CLINIQUES OÙ TU PRENDS LES DÉCISIONS
-Suis des patients simulés dont l’état et le tracé changent au fil des étapes. Entraîne-toi sur des arrêts cardiaques avec ou sans rythme choquable, des tachycardies à QRS fins ou larges, une fibrillation atriale rapide, une torsade de pointes et une bradycardie avec bloc. Chaque décision est suivie d’une explication.
+UN COURS COMPLET EN 8 CHAPITRES
+Les bases, les rythmes sinusaux, auriculaires, jonctionnels et ventriculaires, l’arrêt cardiaque, les blocs AV et le pacemaker, puis un examen final. Dans l’atlas de 34 rythmes, compare côte à côte des tracés qui se ressemblent, comme la fibrillation et le flutter auriculaires, à 25 mm/s.
 
-PLUSIEURS FAÇONS DE RÉVISER
-• Choisis des séries mixtes ou concentre-toi sur les rythmes rapides, lents ou irréguliers, les blocs, les QRS larges ou les rythmes choquables.
-• Essaie le rythme du jour sur une seule bande. Revois tes erreurs à intervalles réguliers et consulte la fiche de poche pour retrouver les critères des rythmes étudiés.
-• En mode examen, réponds à 20 questions en 12 minutes sans indice, puis consulte ton résultat.
+CAS CLINIQUES
+Dans 7 cas simulés, le moniteur et l’état du patient évoluent au fil de tes choix. Choisis l’étape suivante et découvre pourquoi c’était la bonne décision ou non : arrêt choquable et non choquable, tachycardie à QRS fins et larges, FA rapide, torsade de pointes et bradycardie avec bloc.
 
-DES DÉFIS POUR GARDER LE RYTHME
-Identifie un maximum de rythmes en 60 secondes. Enchaîne les bonnes réponses, gagne de l’XP, des étoiles et des badges, ouvre le coffre des défis du jour et grimpe dans les ligues hebdomadaires, de Bronze à Diamant. Ta collection de cartes s’agrandit au fil des leçons.
+ENTRAÎNE-TOI COMME TU VEUX
+• Des séries ciblées : rythmes rapides, lents ou irréguliers, QRS larges, ou « choc ou pas choc ? ».
+• Le rythme du jour, la révision des erreurs avec répétition espacée et une fiche de poche pour vérifier un critère en un clin d’œil.
+• Mode examen : 20 questions en 12 minutes, sans indice.
 
-Pour les étudiants en médecine et en soins infirmiers, les équipes de secours et toutes les personnes qui veulent s’entraîner à lire l’ECG. Rhythmo est destiné à l’apprentissage et à la simulation.
+GARDE LA MOTIVATION
+Objectifs du jour, séries, XP, étoiles, badges, combos, une manche éclair de 60 secondes et des ligues hebdomadaires te donnent envie de revenir chaque jour. Pulsi, ton petit compagnon en forme de cœur, t’encourage tout au long du parcours.
+
+Pour les étudiants en médecine et en soins infirmiers, les ambulanciers, les secouristes et tous ceux qui veulent enfin comprendre l’ECG. Rhythmo est une application éducative et ne remplace pas le jugement clinique.
 
 Politique de confidentialité: https://grkmcomert.github.io/rythmo/privacy.html
 Conditions d’utilisation (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

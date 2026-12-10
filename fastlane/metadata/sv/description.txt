@@ -1,25 +1,31 @@
-Titta på EKG-remsan som rör sig över monitorn. Vilken rytm ser du, och vilken detalj avslöjar den? Rhythmo kombinerar korta lektioner med rörliga kurvor, quiz med förklaringar och simulerade patientfall där du fattar besluten.
+Rhythmo lär dig läsa EKG från grunden, i korta lektioner som är lätta att hänga med i. Varje ämne förklaras först med illustrationer och kurvor som rullar över monitorn, och direkt efteråt övar du med frågor. Du behöver inga förkunskaper: du börjar med hur hjärtat fungerar och slutar med att tryggt läsa rytmerna vid hjärtstopp och AV-block.
 
-LÄS EN EKG-REMSA I FEM STEG
-• Lär dig rutnätet och hjärtats retledningssystem. Beräkna hjärtfrekvensen och hitta P-vågen, QRS-komplexet och T-vågen på remsan.
-• Bedöm frekvens, regelbundenhet, P-vågor, PQ-tid och QRS-bredd. Ordna stegen, mät på remsan och använd metoden i quiz.
-• Läs förklaringen direkt efter svaret och se vilken ledtråd du kan leta efter nästa gång.
+VARJE ÄMNE FÖRKLARAT STEG FÖR STEG
+• Din första lektion handlar om själva hjärtat. Se i en animation hur blodet flödar genom förmak och kammare, och följ impulsen från sinusknutan ner till kamrarna.
+• Lär dig vad rutorna på EKG-papperet betyder, hitta P-våg, QRS-komplex och T-våg och räkna ut hjärtfrekvensen genom att räkna rutor.
+• Varje rytm har en egen lektion: hur den ser ut på kurvan, varför den uppstår, vad du kan märka hos patienten och hur du skiljer den från rytmer som liknar den.
+• Korta sammanfattningar, minneslappar och illustrerade patientscener hjälper dig att komma ihåg det viktigaste.
 
-34 RYTMER I ATLASEN
-Spela upp simulerade monitorremsor i 25 mm/s och lägg liknande mönster bredvid varandra. Gå från sinusrytmer till förmaksrytmer, junctionala rytmer, kammarrytmer, hjärtstopp, AV-block och pacemakerrytmer. Jämför exempelvis förmaksflimmer med förmaksfladder och titta på olika varianter av utvalda rytmer. Korten visar kännetecken, mekanismer, möjliga orsaker, fynd hos patienten, handläggningsanteckningar och källor.
+FÖRST FÖRSTÅ, SEN ÖVA
+• Direkt efter varje förklaring testar du dig själv på realistiska, rörliga kurvor: känn igen rytmen, mät intervall och sätt lässtegen i rätt ordning.
+• Varje svar får en förklaring, så du vet inte bara vad som är rätt utan också varför.
+• Läs varje kurva med samma fem steg: frekvens, regelbundenhet, P-vågor, PQ-tid och QRS-bredd.
 
-SJU INTERAKTIVA PATIENTFALL
-Följ en simulerad patient när tillståndet och monitorns kurva förändras. Välj nästa steg vid hjärtstopp med defibrillerbar eller icke-defibrillerbar rytm, takykardi med smala eller breda komplex, snabbt förmaksflimmer, torsade de pointes och bradykardi med block. Efter varje beslut får du en förklaring.
+EN KOMPLETT KURS I 8 KAPITEL
+Grunderna, sinusrytmer, förmaks-, nodala och ventrikulära rytmer, hjärtstopp, AV-block och pacemaker, och sist ett slutprov. I atlasen med 34 rytmer jämför du rytmer som liknar varandra, som förmaksflimmer och förmaksfladder, sida vid sida i 25 mm/s.
 
-VÄLJ VAD DU VILL ÖVA PÅ
-• Kör blandade frågor eller fokusera på snabba, långsamma och oregelbundna rytmer, AV-block, breda QRS eller defibrillerbara rytmer.
-• Lös dagens rytm på en enda remsa. Gå tillbaka till dina fel med repetition i intervall och slå snabbt upp rytmens viktigaste egenskaper på fickkortet.
-• Svara på 20 frågor på 12 minuter i provläget utan ledtrådar och se ditt resultat efteråt.
+PATIENTFALL
+I 7 simulerade fall ändras monitorn och patientens tillstånd allt eftersom du går vidare. Välj nästa steg och läs varför det var rätt eller fel beslut: defibrilleringsbart och icke defibrilleringsbart hjärtstopp, smal- och breddkomplex takykardi, snabbt förmaksflimmer, torsade de pointes och bradykardi med block.
 
-GÖR STUDIERNA TILL ETT SPEL
-Identifiera så många rytmer du kan på 60 sekunder. Svara rätt flera gånger i rad, samla XP, stjärnor och märken, klara dagens uppdrag och öppna en belöningskista. Håll din svit vid liv, ta dig från Brons till Diamant i veckoligorna och fyll på samlingen med rytmkort.
+ÖVA PÅ DITT SÄTT
+• Fokuserade rundor på snabba, långsamma eller oregelbundna rytmer, breda QRS eller ”defibrillera eller inte?”.
+• Dagens rytm, felrepetition med utspridd repetition och ett fickkort för snabba uppslag.
+• Provläge: 20 frågor på 12 minuter, utan ledtrådar.
 
-För läkar- och sjuksköterskestudenter, ambulanspersonal och alla som vill öva på EKG-tolkning. Rhythmo är till för utbildning och simulering.
+HÅLL MOTIVATIONEN UPPE
+Dagliga mål, streaks, XP, stjärnor, märken, kombos, en snabbrunda på 60 sekunder och veckoligor gör att du vill komma tillbaka. Pulsi, din lilla hjärtkompis, peppar dig hela vägen.
+
+För läkar- och sjuksköterskestudenter, ambulanspersonal och alla som äntligen vill förstå EKG. Rhythmo är en utbildningsapp och ersätter inte klinisk bedömning.
 
 Integritetspolicy: https://grkmcomert.github.io/rythmo/privacy.html
 Användarvillkor (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

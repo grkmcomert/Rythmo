@@ -1,1 +1,1 @@
-Build confidence reading ECGs with moving rhythm strips, short quizzes and a 34-rhythm atlas. Work through a simulated case and see what happens next.
+New to ECGs? Every topic is explained step by step with illustrations and moving strips, then you practise it straight away. Your first lesson: meet your heart.

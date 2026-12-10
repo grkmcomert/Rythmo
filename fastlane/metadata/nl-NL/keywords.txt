@@ -1,1 +1,1 @@
-ekg,interpretatie,elektrocardiogram,aritmie,verpleegkunde,spoedzorg,ritmestrook,monitor,simulatie
+ekg,hartritme,ritme,aritmieën,boezemfibrilleren,hart,verpleegkunde,ambulance,tachycardie,zorg,uitleg

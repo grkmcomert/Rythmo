@@ -395,6 +395,7 @@ void main() {
     test('Yeni dersi bitirince her şey yerinde kalır', () {
       Progress.i.pro = true;
       legacyDone();
+      Progress.i.stars['c_kalp'] = 3;
       Progress.i.stars['r_sinPause'] = 2;
       expect(kAllLessons.every(isUnlocked), isTrue);
       expect(learnedRhythms(), contains('sinPause'));

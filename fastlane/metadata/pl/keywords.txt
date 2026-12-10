@@ -1,1 +1,1 @@
-ecg,elektrokardiogram,arytmia,kardiologia,ratownik,pielęgniarstwo,migotanie,monitor,symulacja,test
+ecg,elektrokardiogram,rytm,arytmia,serce,migotanie,pielęgniarstwo,ratownictwo,tachykardia,kurs,nauka

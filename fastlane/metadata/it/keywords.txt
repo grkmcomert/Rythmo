@@ -1,1 +1,1 @@
-ekg,elettrocardiogramma,interpretazione,aritmia,cardiologia,infermieristica,tracciato,simulatore,als
+elettrocardiogramma,ekg,corso,aritmia,cardiaco,cuore,infermiere,paramedico,tachicardia,fibrillazione

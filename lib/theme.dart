@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'audio.dart';
 import 'l10n.dart';
+import 'swipe_back.dart';
 
 /// Rhythmo renk paleti: sıcak krem zemin, kalp pembesi vurgu, monitör koyusu.
 class C {
@@ -104,6 +105,7 @@ ThemeData buildTheme() => ThemeData(
       colorScheme: ColorScheme.fromSeed(seedColor: C.heart, brightness: Brightness.light).copyWith(surface: C.bg),
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
+      pageTransitionsTheme: buildPageTransitions(),
     );
 
 /// Duolingo tarzı "basılınca çöken" 3D buton.

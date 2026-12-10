@@ -18,6 +18,9 @@ enum LessonKind { concept, rhythm, review, practice, finalExam, caseDrill }
 /// Vaka antrenmanlarının çevirisi tamamlanmış diller.
 const kCaseLangs = {'tr', 'en', ...kExpandedLocaleCodes};
 
+/// "Kalp Nasıl Çalışır?" dersinin çevirisi tamamlanmış diller.
+const kHeartLessonLangs = {'tr', 'en', ...kExpandedLocaleCodes};
+
 class Lesson {
   const Lesson({
     required this.id,
@@ -69,7 +72,8 @@ class Unit {
   List<Lesson> get lessons => [
     for (final lesson in allLessons)
       if ((lesson.rhythmId == null || rhythmById(lesson.rhythmId!) != null) &&
-          (lesson.kind != LessonKind.caseDrill || kCaseLangs.contains(Lang.i.code)))
+          (lesson.kind != LessonKind.caseDrill || kCaseLangs.contains(Lang.i.code)) &&
+          (lesson.id != 'c_kalp' || kHeartLessonLangs.contains(Lang.i.code)))
         lesson,
   ];
 
@@ -81,6 +85,8 @@ const kUnits = <Unit>[
   Unit('Temeller', 'The Basics', 'Kâğıt, dalgalar, ritim okuma', 'Paper, waves, reading a rhythm', C.grape, C.grapeDark, [
     // Sıra önemli: önce dalgaların adı (P, QRS, R...), sonra kâğıt ve aralıklar, en son hız ve 5 adımlı okuma.
     // Hiçbir ders, henüz öğretilmemiş bir şeyi (ör. R dalgası) sormaz.
+    // En başta kalbin kendisi: odacıklar, kapaklar ve kanın yolu. Sonradan eklendi; eski kullanıcıları kilitlemez.
+    Lesson(id: 'c_kalp', title: 'Kalp Nasıl Çalışır?', titleEn: 'How the Heart Pumps', kind: LessonKind.concept, icon: Icons.water_drop_rounded, blurb: 'Odacıklar, kapaklar ve kanın yolu', blurbEn: 'Chambers, valves and the path of blood', addedLater: true),
     Lesson(id: 'c_dalga', title: 'Bir Atımın Dalgaları', titleEn: 'The Waves of a Beat', kind: LessonKind.concept, icon: Icons.show_chart_rounded, blurb: 'P, QRS, T ve kalbin elektrik yolu', blurbEn: 'P, QRS, T and the heart’s wiring'),
     Lesson(id: 'c_kagit', title: 'EKG Kâğıdı', titleEn: 'The ECG Paper', kind: LessonKind.concept, icon: Icons.grid_on_rounded, blurb: 'Kareler, süre ve aralıklar', blurbEn: 'Squares, time and intervals'),
     Lesson(id: 'c_okuma', title: '5 Adımlı Okuma', titleEn: '5-Step Reading', kind: LessonKind.concept, icon: Icons.checklist_rounded, blurb: 'Hız, düzen, P dalgası, PR aralığı ve QRS', blurbEn: 'Rate, rhythm, P, PR, QRS'),
@@ -110,7 +116,7 @@ const kUnits = <Unit>[
     Lesson(id: 'v_nodal', title: 'Nodal Ritimler Sınavı', titleEn: 'Nodal Quiz', kind: LessonKind.review, icon: Icons.emoji_events_rounded, rhythmIds: ['svt', 'junctional', 'pjc', 'accJunc', 'sinTachy', 'flutter'], count: 9),
   ]),
   Unit('Ventriküler Ritimler', 'Ventricular Rhythms', 'Geniş QRS bölgesi', 'The wide QRS zone', C.orange, C.orangeDark, [
-    Lesson(id: 'r_pvc', title: 'Prematüre Ventriküler Kontraksiyon', titleEn: 'Premature Ventricular Contraction', kind: LessonKind.rhythm, icon: Icons.priority_high_rounded, rhythmIds: ['pvc']),
+    Lesson(id: 'r_pvc', title: 'Prematüre Ventriküler Kontraksiyon', titleEn: 'Premature Ventricular Contraction', kind: LessonKind.rhythm, icon: Icons.skip_next_rounded, rhythmIds: ['pvc']),
     Lesson(id: 'r_bigeminy', title: 'Ventriküler Bigemini', titleEn: 'Ventricular Bigeminy', kind: LessonKind.rhythm, icon: Icons.swap_horiz_rounded, rhythmIds: ['bigeminy']),
     Lesson(id: 'r_trigeminy', title: 'Ventriküler Trigemini', titleEn: 'Ventricular Trigeminy', kind: LessonKind.rhythm, icon: Icons.filter_3_rounded, rhythmIds: ['trigeminy'], addedLater: true),
     Lesson(id: 'r_idio', title: 'İdyoventriküler Ritim', titleEn: 'Idioventricular Rhythm', kind: LessonKind.rhythm, icon: Icons.hourglass_bottom_rounded, rhythmIds: ['idio']),
@@ -327,6 +333,30 @@ Question _orderReadingSteps(Random random, {String? rhythmId}) {
     explain: t('Önce hıza ve düzene bak. Sonra P dalgasını, PR aralığını ve QRS genişliğini incele.',
         'Start with rate and regularity. Then look at the P wave, PR interval and QRS width.'),
     tag: rhythmId,
+  );
+}
+
+/// Kanın kalpteki yolu: vücuttan dönen kan nereden nereye gider, sırayla dokun.
+Question _orderBloodPath(Random random) {
+  final steps = [
+    t('Sağ atriyum', 'Right atrium'),
+    t('Sağ ventrikül', 'Right ventricle'),
+    t('Akciğerler', 'Lungs'),
+    t('Sol atriyum', 'Left atrium'),
+    t('Sol ventrikül', 'Left ventricle'),
+  ];
+  final indices = List.generate(steps.length, (index) => index)..shuffle(random);
+  if (indices.indexOf(0) == 0 && indices.indexOf(1) == 1) {
+    indices.add(indices.removeAt(0));
+  }
+  return Question(
+    kind: QKind.order,
+    prompt: t('Vücuttan dönen kanın yolunu sırayla dokun.', 'Tap the path of blood returning from the body, in order.'),
+    options: [for (final index in indices) steps[index]],
+    answer: indices.indexOf(0),
+    correctOrder: List.generate(steps.length, indices.indexOf),
+    explain: t('Vücut → sağ atriyum → sağ ventrikül → akciğerler → sol atriyum → sol ventrikül → aort → vücut.',
+        'Body → right atrium → right ventricle → lungs → left atrium → left ventricle → aorta → body.'),
   );
 }
 
@@ -873,6 +903,7 @@ LessonPlan? conceptPlan(Lesson lesson) {
   final questions = [
     ...conceptQuestions(lesson.id),
     switch (lesson.id) {
+      'c_kalp' => _orderBloodPath(random),
       'c_dalga' => _traceReference(findP: true),
       'c_kagit' => _countReferenceSquares(random),
       _ => _orderReadingSteps(random),
@@ -895,7 +926,7 @@ List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
   final deep = r.field == null ? null : rhythmDeepFor(r.id);
   final a = <TeachPage>[
     TeachPage(r.name, const [], titleRhythmId: r.id, visual: TeachVisual.strip, stripId: r.id, seeds: const [2], lead: rhythmLessonHook(r.id)),
-    TeachPage(t('Ritmi tanı', 'Meet the rhythm'), [r.summary]),
+    TeachPage(t('Ritmi tanı', 'Meet the rhythm'), [r.summary], image: _unitArt(r)),
     TeachPage(
       t('5 adımda oku', 'Read the rhythm in five steps'),
       const [],
@@ -912,9 +943,9 @@ List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
     ),
     // Ritmin neden böyle göründüğü: ezberletmek yerine mekanizmayı anlat.
     if (deep != null) TeachPage(t('Nasıl oluşur?', 'How does it happen?'), deep.how,
-        lead: deep.remember, leadTitle: t('Aklında tut', 'Remember'), recall: true),
+        lead: deep.remember, leadTitle: t('Aklında tut', 'Remember'), recall: true, image: lessonArt('conduction')),
   ];
-  final bPages = <TeachPage>[TeachPage(t('Ayırt etme ipuçları', 'Recognition tips'), r.tips)];
+  final bPages = <TeachPage>[TeachPage(t('Ayırt etme ipuçları', 'Recognition tips'), r.tips, image: lessonArt('look'))];
   if (r.variants.length > 1) {
     bPages.add(TeachPage(
       t('Farklı görünümler', 'Rhythm variants'),
@@ -933,14 +964,14 @@ List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
     bPages.add(TeachPage(t('Karıştırma!', 'Avoid this mix-up'), [
       r.trap,
       if (sim.isNotEmpty) t('Kolay karışan ritimler: {0}.', 'Rhythms that look similar: {0}.', [sim.join(', ')]),
-    ]));
+    ], image: lessonArt('twins')));
   }
   if (r.comparison != null) {
     bPages.add(TeachPage(t('Şeritleri karşılaştır', 'Compare the strips'), const [], visual: TeachVisual.compare, stripId: r.id));
   }
   if (deep != null) {
-    bPages.add(TeachPage(deep.causesTitle, deep.causes));
-    bPages.add(TeachPage(t('Hastada ne görürsün?', 'What might you see in the patient?'), deep.patient));
+    bPages.add(TeachPage(deep.causesTitle, deep.causes, image: _causesArt(r.id)));
+    bPages.add(TeachPage(t('Hastada ne görürsün?', 'What might you see in the patient?'), deep.patient, image: _patientArt(r.id)));
   }
   final groups = [a, bPages];
   final f = r.field;
@@ -959,6 +990,7 @@ List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
         ],
         lead: f.key,
         leadTitle: t('Kilit bilgi', 'Key point'),
+        image: _fieldArt(r.id),
       ),
       if (guide != null)
         TeachPage(
@@ -966,6 +998,7 @@ List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
           guide.points,
           lead: guide.rule,
           leadTitle: t('Kural', 'Rule'),
+          image: _shockArt(f.shock),
         ),
     ]);
   }
@@ -974,7 +1007,8 @@ List<List<TeachPage>> rhythmTeachGroups(Rhythm r, {required bool withField}) {
 
 // ─────────────────────────── Temel konular: öğretim sayfaları ───────────────────────────
 
-enum TeachVisual { none, paper, anatomy, regular, irregular, both, strip, variants, compare }
+/// [heart]: kanın yolunu gösteren animasyon (heart_flow.dart); sahne adı [TeachPage.stripId] içinde.
+enum TeachVisual { none, paper, anatomy, regular, irregular, both, strip, variants, compare, heart }
 
 class TeachPage {
   const TeachPage(
@@ -991,6 +1025,7 @@ class TeachPage {
     this.leadTitle = '',
     this.titleRhythmId,
     this.recall = false,
+    this.image = '',
   });
   final String title;
   final String? titleRhythmId;
@@ -1010,7 +1045,66 @@ class TeachPage {
 
   /// "sol|sağ" biçiminde tablo satırları.
   final List<String> rows;
+
+  /// Sayfanın başındaki yazısız çizim (assets/images/lesson/<ad>.webp). Boşsa çizim yok.
+  final String image;
 }
+
+/// Ders çizimi: yazısız olduğu için hiçbir dilde çeviri gerekmez.
+String lessonArt(String name) => 'assets/images/lesson/$name.webp';
+
+/// Ritmin bölümüne göre "Ritmi tanı" sayfasının çizimi.
+String _unitArt(Rhythm r) {
+  if (r.id == 'paced') return lessonArt('pacer');
+  final unit = kUnits.indexWhere((u) => u.allLessons.any((l) => l.kind == LessonKind.rhythm && l.rhythmIds.contains(r.id)));
+  return lessonArt(switch (unit) {
+    2 => 'atria',
+    3 => 'avnode',
+    4 => 'ventricles',
+    5 => 'cpr',
+    6 => 'block',
+    _ => 'conduction',
+  });
+}
+
+const _slowIds = {'sinBrady', 'junctional', 'idio', 'av1', 'mobitz1', 'mobitz2', 'av2to1', 'av3', 'sinPause'};
+const _fastIds = {'sinTachy', 'svt', 'at', 'vt', 'nsvt'};
+const _irregularIds = {'af', 'flutter', 'mat', 'pac', 'pvc', 'bigeminy', 'trigeminy', 'sinArr', 'wap', 'pjc'};
+const _arrestIds = {'vf', 'asystole', 'pea', 'agonal', 'torsades', 'polyVT'};
+
+/// "Hastada ne görürsün?" çizimi: yavaş, hızlı, düzensiz ritim ya da kalp durması.
+String _patientArt(String id) => lessonArt(_slowIds.contains(id)
+    ? 'pt_slow'
+    : _fastIds.contains(id)
+        ? 'pt_fast'
+        : _irregularIds.contains(id)
+            ? 'pt_irregular'
+            : _arrestIds.contains(id)
+                ? 'case_arrest'
+                : 'patient');
+
+/// "Sahada ne yapılır?" çizimi.
+String _fieldArt(String id) => lessonArt(_arrestIds.contains(id)
+    ? 'field'
+    : _slowIds.contains(id)
+        ? 'field_iv'
+        : _fastIds.contains(id) || _irregularIds.contains(id)
+            ? 'field_monitor'
+            : 'field_oxygen');
+
+/// Nedenler sayfasının çizimi.
+String _causesArt(String id) => lessonArt(_slowIds.contains(id)
+    ? 'calm_heart'
+    : _fastIds.contains(id)
+        ? 'fast_heart'
+        : 'causes');
+
+/// Şok rehberi türüne göre çizim: şok, senkron kardiyoversiyon ya da kalp masajı.
+String _shockArt(String kind) => lessonArt(switch (kind) {
+  'cardio' => 'cardio',
+  'none' => 'cpr',
+  _ => 'shock',
+});
 
 /// Additional practice is available in the two source languages.
 List<TeachPage> conceptPages(String id) => [
@@ -1040,6 +1134,7 @@ List<TeachPage> _conceptExtra(String id) {
         ),
         TeachPage(
           t('EKG elektriği gösterir', 'An ECG shows electrical activity'),
+          image: lessonArt('electrodes'),
           [
             t('EKG, kalbin elektriksel aktivitesini çizer; kasılmayı değil.',
               'The ECG records electrical activity. Check mechanical contraction separately.'),
@@ -1088,6 +1183,7 @@ List<TeachPage> _conceptExtra(String id) {
         ),
         TeachPage(
           t('Sık yapılan hatalar', 'Common mistakes'),
+          image: lessonArt('twins'),
           [
             t('Yalnızca hıza bakıp ritme karar verme: hız tek başına ritmin adını koydurmaz.', 'Use rate alongside the other findings when naming the rhythm.'),
             t('Sırayı atlama. P dalgasını aramadan QRS’in dar olması ritmi açıklamaz.', 'Work through the steps. Check the P waves even when the QRS is narrow.'),
@@ -1103,6 +1199,69 @@ List<TeachPage> _conceptExtra(String id) {
 
 List<TeachPage> _conceptBase(String id) {
   switch (id) {
+    // 1. ders: kalbin kendisi. Odacıklar, kapaklar, kanın iki yolu ve iki adımlı atım. Elektrik bir sonraki derste.
+    case 'c_kalp':
+      return [
+        TeachPage(
+          t('Kalbinle tanış', 'Meet your heart'),
+          [
+            t('Kalp, dört odacığı olan kaslı bir pompadır.', 'The heart is a muscle pump with four chambers.'),
+            t('Üstteki iki odacık atriyumdur (kulakçık). Kalbe dönen kanı karşılarlar.',
+                'The two upper chambers are the atria. They receive blood coming back to the heart.'),
+            t('Alttaki iki odacık ventrikül (karıncık). Kanı kalpten dışarı pompalarlar, bu yüzden duvarları daha kalındır.',
+                'The two lower chambers are the ventricles. They pump blood out of the heart, so their walls are thicker.'),
+            t('Resimde kalbe önden bakıyorsun: kalbin sağ tarafı senin solunda kalır.',
+                'You are looking at the heart from the front, so its right side is on your left.'),
+          ],
+          visual: TeachVisual.heart,
+          stripId: 'chambers',
+        ),
+        TeachPage(
+          t('Sağ taraf: vücuttan akciğerlere', 'The right side: body to lungs'),
+          [
+            t('Oksijenini vücuda bırakmış kan koyu kırmızıdır. Mavi değildir; kitaplar onu sadece ayırt edilsin diye maviye boyar.',
+                'Blood that has given its oxygen to the body is dark red. It is not blue; books only color it blue to tell it apart.'),
+            t('Bu kan sağ atriyuma üç yerden girer: üst ana toplardamar, alt ana toplardamar ve koroner sinüs.',
+                'This blood enters the right atrium through three openings: the superior vena cava, the inferior vena cava and the coronary sinus.'),
+            t('Triküspit kapaktan geçip sağ ventriküle iner.', 'It passes the tricuspid valve into the right ventricle.'),
+            t('Sağ ventrikül onu pulmoner kapaktan geçirip akciğer atardamarıyla akciğerlere gönderir.',
+                'The right ventricle pushes it through the pulmonary valve into the pulmonary artery, which leads to the lungs.'),
+          ],
+          visual: TeachVisual.heart,
+          stripId: 'right',
+          lead: t('Sağ taraf kanı akciğerlere, sol taraf bütün vücuda pompalar.', 'The right side pumps blood to the lungs. The left side pumps it to the whole body.'),
+          leadTitle: t('Aklında tut', 'Remember'),
+        ),
+        TeachPage(
+          t('Sol taraf: akciğerlerden vücuda', 'The left side: lungs to body'),
+          [
+            t('Akciğerde oksijen almış kan parlak kırmızıdır.', 'Blood that has picked up oxygen in the lungs is bright red.'),
+            t('Dört akciğer toplardamarı (her akciğerden ikişer) bu kanı sol atriyuma getirir.',
+                'Four pulmonary veins, two from each lung, bring it into the left atrium.'),
+            t('Mitral kapaktan geçip sol ventriküle iner.', 'It passes the mitral valve into the left ventricle.'),
+            t('Sol ventrikül onu aort kapağından geçirip vücudun ana atardamarı olan aorta gönderir. Kanı bütün vücuda yetiştirdiği için duvarı en kalın odacıktır.',
+                'The left ventricle pushes it through the aortic valve into the aorta, the body’s main artery. It sends blood to the whole body, so its wall is the thickest.'),
+          ],
+          visual: TeachVisual.heart,
+          stripId: 'left',
+        ),
+        TeachPage(
+          t('Bir atım, iki adım', 'One beat, two steps'),
+          [
+            t('Kalbin iki tarafı aynı anda çalışır.', 'Both sides of the heart work at the same time.'),
+            t('Önce iki atriyum sıkışır ve ventrikülleri doldurur.', 'First the two atria squeeze and top up the ventricles.'),
+            t('Bir an sonra iki ventrikül sıkışır ve kanı akciğerlere ve vücuda gönderir.',
+                'A split second later the two ventricles squeeze and send blood to the lungs and the body.'),
+            t('Sonra kalp gevşer ve yeniden dolar. Dinlenirken bu, dakikada 60-100 kez olur.',
+                'Then the heart relaxes and fills again. At rest this happens 60-100 times a minute.'),
+          ],
+          visual: TeachVisual.heart,
+          stripId: 'beat',
+          lead: t('Her atımı başlatan küçük elektrik sinyalini EKG kâğıda çizer. Sıradaki derste bu çizgiyi okumayı öğreneceksin.',
+              'The ECG draws the small electrical signal that starts every beat. In the next lesson you will learn to read that line.'),
+          leadTitle: t('Sırada', 'Coming up'),
+        ),
+      ];
     // 1. ders: dalgaların adı. Kare, saniye ya da hız yok; sadece "hangi dalga ne demek".
     case 'c_dalga':
       return [
@@ -1128,6 +1287,7 @@ List<TeachPage> _conceptBase(String id) {
         ),
         TeachPage(
           t('Kalbin elektrik yolu', 'The heart’s wiring'),
+          image: lessonArt('conduction'),
           [
             t('Uyarı sinüs düğümünde doğar ve atriyumlara yayılır: P dalgası.', 'The impulse is born in the SA node and spreads through the atria: the P wave.'),
             t('AV düğümünde kısa bir süre bekler: P dalgası ile QRS arasındaki kısa düz çizgi bu beklemedir.', 'It pauses briefly in the AV node: the short flat line between the P wave and the QRS is this pause.'),
@@ -1146,6 +1306,7 @@ List<TeachPage> _conceptBase(String id) {
       return [
         TeachPage(
           t('EKG kâğıdı bir harita', 'The ECG paper is a map'),
+          image: lessonArt('calipers'),
           [
             t('Yatay eksen zamanı, dikey eksen voltajı gösterir.', 'Time runs from left to right, electrical strength (voltage) goes up and down. The heart draws its path across this map.'),
             t('Beş küçük kare, bir büyük kareye eşittir.', 'Small squares come in groups of 5. A square with thick edges is a large square: 5 small = 1 large.'),
@@ -1155,6 +1316,7 @@ List<TeachPage> _conceptBase(String id) {
         ),
         TeachPage(
           t('Karelerin süresi', 'How long each square lasts'),
+          image: lessonArt('hourglass'),
           [
             t('Aşağıdaki dört satırı bir kez oku. Sonrası bir oyun gibi akıp gidiyor.', 'Read these four lines once. After that it all flows like a game.'),
           ],
@@ -1182,6 +1344,7 @@ List<TeachPage> _conceptBase(String id) {
       return [
         TeachPage(
           t('Her ritme aynı sırayla bak', 'Look at every rhythm in the same order'),
+          image: lessonArt('steps'),
           [
             t('1. Hız', '1. Rate'),
             t('2. Düzen (ritim düzenli mi?)', '2. Regularity (is the rhythm regular?)'),
@@ -1193,6 +1356,7 @@ List<TeachPage> _conceptBase(String id) {
         ),
         TeachPage(
           t('Kalp hızı: 300 kuralı', 'Heart rate: the 300 rule'),
+          image: lessonArt('gauge'),
           [
             t('Önce gözünle bak: R dalgaları sık sık geliyorsa kalp hızlı, araları açıksa yavaş. Çoğu zaman bu kadarı yeter.',
                 'Start with your eyes: R waves close together mean a fast heart, far apart mean a slow one. Most of the time that is all you need.'),
@@ -1211,6 +1375,7 @@ List<TeachPage> _conceptBase(String id) {
         ),
         TeachPage(
           t('Hız ve düzen', 'Rate and regularity'),
+          image: lessonArt('metronome'),
           [
             t('Hız 60’ın altındaysa bradikardi, 60-100 arasıysa normal, 100’ün üstündeyse taşikardi denir.', 'A rate below 60 is called bradycardia, 60-100 is normal, and above 100 is called tachycardia.'),
             t('R-R aralıkları eşitse ritim düzenlidir.', 'If the R-R intervals are equal, the rhythm is regular.'),
@@ -1221,6 +1386,7 @@ List<TeachPage> _conceptBase(String id) {
         ),
         TeachPage(
           t('P dalgası, PR ve QRS', 'P wave, PR and QRS'),
+          image: lessonArt('look'),
           [
             t('P dalgası var mı? Her QRS’den önce mi geliyor?', 'Is there a P wave? Does it come before every QRS?'),
             t('PR 0,20 sn’den uzunsa AV iletim yavaşlamıştır.', 'If the PR is longer than 0.20 s, AV conduction is slowed.'),
@@ -1230,6 +1396,7 @@ List<TeachPage> _conceptBase(String id) {
         ),
         TeachPage(
           t('Önce hasta, sonra monitör', 'Patient first, then the monitor'),
+          image: lessonArt('patientFirst'),
           [
             t('Monitörde ne görürsen gör, önce hastaya bak: bilinç, solunum, nabız.', 'Whatever the monitor shows, look at the patient first: consciousness, breathing, pulse.'),
             t('Nabız yoksa bu bir kalp durmasıdır; ritim yalnızca hangi yoldan gideceğini belirler.', 'No pulse means cardiac arrest; the rhythm only decides which path you take.'),
@@ -1276,6 +1443,44 @@ Question _pick(String prompt, String rightId, List<String> wrongIds, String expl
 /// Yalnızca öğretim sayfalarında (ve önceki derslerde) anlatılan bilgiler sorulur. Hesap azdır, şerite bakmak çoktur.
 List<Question> conceptQuestions(String id) {
   switch (id) {
+    case 'c_kalp':
+      final ra = t('Sağ atriyum', 'Right atrium'), rv = t('Sağ ventrikül', 'Right ventricle');
+      final la = t('Sol atriyum', 'Left atrium'), lv = t('Sol ventrikül', 'Left ventricle');
+      return [
+        _tq(t('Kalbe dönen kanı hangi odacıklar karşılar?', 'Which chambers receive blood coming back to the heart?'), t('Atriyumlar', 'The atria'),
+            [t('Ventriküller', 'The ventricles'), t('Kapaklar', 'The valves'), t('Atardamarlar', 'The arteries')],
+            t('Üstteki iki odacık, atriyumlar, kalbe dönen kanı karşılar. Alttaki ventriküller kanı dışarı pompalar.',
+                'The two upper chambers, the atria, receive returning blood. The lower ventricles pump it out.')),
+        _tq(t('Kanı bütün vücuda hangi odacık pompalar?', 'Which chamber pumps blood to the whole body?'), lv, [rv, ra, la],
+            t('Sol ventrikül kanı aorta, oradan bütün vücuda gönderir.', 'The left ventricle sends blood into the aorta and on to the whole body.')),
+        _tq(t('Sağ ventrikül kanı nereye gönderir?', 'Where does the right ventricle send blood?'), t('Akciğerlere', 'To the lungs'),
+            [t('Beyne', 'To the brain'), t('Bütün vücuda', 'To the whole body'), t('Sağ atriyuma geri', 'Back to the right atrium')],
+            t('Sağ ventrikül kanı akciğer atardamarıyla akciğerlere gönderir; orada kan oksijen alır.',
+                'The right ventricle sends blood up the pulmonary artery to the lungs, where it picks up oxygen.')),
+        _tq(t('Baştan ve kollardan dönen kan kalbe hangi damarla girer?', 'Which vessel brings blood from the head and arms into the heart?'),
+            t('Üst ana toplardamar (vena cava superior)', 'Superior vena cava'),
+            [t('Aort', 'Aorta'), t('Akciğer toplardamarı', 'Pulmonary vein'), t('Akciğer atardamarı', 'Pulmonary artery')],
+            t('Üst ana toplardamar baştan ve kollardan, alt ana toplardamar gövdeden ve bacaklardan gelen kanı sağ atriyuma getirir.',
+                'The superior vena cava brings blood from the head and arms, the inferior vena cava from the lower body, into the right atrium.')),
+        _tq(t('Oksijeni azalmış kan gerçekte ne renktir?', 'What color is oxygen-poor blood really?'), t('Koyu kırmızı', 'Dark red'),
+            [t('Mavi', 'Blue'), t('Yeşil', 'Green'), t('Renksiz', 'Colorless')],
+            t('Kan hep kırmızıdır: oksijenliyken parlak, oksijeni azalınca koyu kırmızı. Mavi sadece kitaplardaki bir gösterimdir.',
+                'Blood is always red: bright when full of oxygen, dark red when low. Blue is only a convention in books.')),
+        _tq(t('Akciğerlerden gelen kanı sol atriyuma hangi damarlar getirir?', 'Which vessels bring blood from the lungs into the left atrium?'),
+            t('Akciğer toplardamarları', 'The pulmonary veins'),
+            [t('Ana toplardamarlar', 'The venae cavae'), t('Aort', 'The aorta'), t('Akciğer atardamarı', 'The pulmonary artery')],
+            t('Dört akciğer toplardamarı, her akciğerden ikişer, oksijenli kanı sol atriyuma getirir.',
+                'Four pulmonary veins, two from each lung, bring oxygen-rich blood into the left atrium.')),
+        _tq(t('Bir atımda önce hangileri sıkışır?', 'In one beat, which chambers squeeze first?'), t('Atriyumlar', 'The atria'),
+            [t('Ventriküller', 'The ventricles'), t('Dördü tam aynı anda', 'All four at exactly the same moment'), t('Hiçbiri, kalp sadece gevşer', 'None, the heart only relaxes')],
+            t('Önce atriyumlar sıkışıp ventrikülleri doldurur, bir an sonra ventriküller sıkışır.',
+                'The atria squeeze first and top up the ventricles. A split second later the ventricles squeeze.')),
+        _tq(t('Sol ventrikülün duvarı neden en kalındır?', 'Why does the left ventricle have the thickest wall?'),
+            t('Kanı bütün vücuda pompalar', 'It pumps blood to the whole body'),
+            [t('Kanı sadece akciğerlere pompalar', 'It only pumps blood to the lungs'), t('Kanı depolar', 'It stores blood'), t('Kapakları taşır', 'It carries the valves')],
+            t('Bütün vücuda kan göndermek, yakındaki akciğerlere göndermekten çok daha fazla güç ister.',
+                'Sending blood around the whole body takes much more force than sending it to the nearby lungs.')),
+      ];
     case 'c_dalga':
       return [
         _tq(t('P dalgası neyi temsil eder?', 'What does the P wave represent?'), t('Atriyal depolarizasyon', 'Atrial depolarization'),
