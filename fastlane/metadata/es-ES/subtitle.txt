@@ -1,1 +1,1 @@
-Interpretación y test de ritmo
+Clases de ritmo, test y casos
