@@ -16,7 +16,7 @@ Simüle hastanın bulguları ve monitördeki şerit her aşamada değişir. Bir 
 • Uzun QT ve torsades de pointes, ani başlayan dar QRS’li taşikardi ve seyri değişen geniş QRS’li ventriküler taşikardi vakalarını çöz.
 • Düzensiz ve hızlı nabızla gelen hastada atriyal fibrilasyonu, bayılma öyküsü olan hastada bradikardi ve bloğu değerlendir.
 
-HEDEFINE GÖRE ALIŞTIRMA SEÇ
+HEDEFİNE GÖRE ALIŞTIRMA SEÇ
 • Karışık sorularla tekrar et veya hızlı ritimler, yavaş ritimler ve bloklar, düzensiz ritimler, geniş QRS ya da “Şok mu, Değil mi?” turlarına odaklan.
 • Günün Ritmi’nde tek şeridi çöz. Hata Defteri’nde zorlandığın ritimleri aralıklı tekrarlarla pekiştir. Cep Kartı’ndan öğrendiğin ritimlerin temel ölçütlerine hızlıca dön.
 • İpucusuz Sınav Modu’nda 20 soruyu 12 dakikada yanıtla ve sınav sonunda sonucunu gör.
