@@ -6,7 +6,7 @@ import 'state.dart';
 import 'theme.dart';
 
 class Medal {
-  const Medal(this.id, this.titleTr, this.titleEn, this.descTr, this.descEn, this.icon, this.color, this.dark, this.test, {this.teaser = false});
+  const Medal(this.id, this.titleTr, this.titleEn, this.descTr, this.descEn, this.icon, this.color, this.dark, this.test, {this.teaser = false, this.secret = false});
   final String id, titleTr, titleEn, descTr, descEn;
   String get title => t(titleTr, titleEn);
   String get desc => t(descTr, descEn);
@@ -16,6 +16,9 @@ class Medal {
 
   /// Ücretsiz kullanıcıya da görünen ilk rozetler.
   final bool teaser;
+
+  /// Yalnızca kazanılınca listelenir (kurucu üye rozeti gibi).
+  final bool secret;
 }
 
 bool _done(Progress p, String id) => p.isDone(id);
@@ -36,7 +39,12 @@ final List<Medal> kMedals = [
   Medal('blocks', 'Blok Bilgesi', 'Block Sage', 'Blok sınavını geç.', 'Pass the block quiz.', Icons.link_off_rounded, C.teal, C.tealDark, (p) => _done(p, 'v_blok')),
   Medal('atlas', 'Tam Atlas', 'Full Atlas', 'Tüm ritim derslerini bitir.', 'Finish every rhythm lesson.', Icons.menu_book_rounded, C.grape, C.grapeDark, (p) => p.atlasEver || learnedRhythms().length >= kRhythms.length),
   Medal('final', 'Usta Ritimci', 'Rhythm Master', 'Büyük finali geç.', 'Pass the grand finale.', Icons.workspace_premium_rounded, C.sun, C.sunDark, (p) => _done(p, 'final')),
+  Medal('founder', 'Kurucu Üye', 'Founding Member', 'Kurucu üye teklifiyle Pro oldun.', 'You joined Pro with the founding member offer.', Icons.diamond_rounded, C.heart, C.heartDark, (p) => p.founderEver,
+      secret: true),
 ];
+
+/// Listelenecek rozetler: gizli rozet yalnızca kazanıldıysa görünür.
+List<Medal> listedMedals(Set<String> earned) => [for (final m in kMedals) if (!m.secret || earned.contains(m.id)) m];
 
 Set<String> earnedMedalIds([Progress? p]) {
   final pr = p ?? Progress.i;

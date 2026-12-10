@@ -76,7 +76,7 @@ Reward rollChest([Random? rnd]) {
   final p = Progress.i;
   if (r < 0.06) return const Reward(RewardKind.xp, 75, jackpot: true);
   if (r < 0.26) return p.goldHearts < Progress.maxGoldHearts ? const Reward(RewardKind.goldHeart, 1) : const Reward(RewardKind.xp, 25);
-  if (r < 0.44) return p.freezes < Progress.maxFreezes ? const Reward(RewardKind.freeze, 1) : const Reward(RewardKind.xp, 30);
+  if (r < 0.44) return p.freezes < p.freezeCap ? const Reward(RewardKind.freeze, 1) : const Reward(RewardKind.xp, 30);
   if (r < 0.70) return const Reward(RewardKind.xp, 40);
   return const Reward(RewardKind.xp, 20);
 }
@@ -85,7 +85,7 @@ Reward rollChest([Random? rnd]) {
 List<Reward> questChestRewards([Random? rnd]) {
   final p = Progress.i;
   final out = <Reward>[const Reward(RewardKind.xp, 50)];
-  if (p.freezes < Progress.maxFreezes && (p.goldHearts >= Progress.maxGoldHearts || (rnd ?? Random()).nextBool())) {
+  if (p.freezes < p.freezeCap && (p.goldHearts >= Progress.maxGoldHearts || (rnd ?? Random()).nextBool())) {
     out.add(const Reward(RewardKind.freeze, 1));
   } else if (p.goldHearts < Progress.maxGoldHearts) {
     out.add(const Reward(RewardKind.goldHeart, 1));

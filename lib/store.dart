@@ -16,6 +16,9 @@ class Store extends ChangeNotifier {
 
   Offering? offering;
 
+  /// Son gelen abonelik bilgisi: teklifler yüklendikten sonra kurucu üyelik tekrar değerlendirilir.
+  CustomerInfo? _info;
+
   /// Tanıtım teklifi (App Store'da indirimli ilk dönem ya da ücretsiz deneme) bu kullanıcıya uygulanacak ürünler.
   /// Normal fiyat [StoreProduct.priceString]'dedir; indirim yalnızca [StoreProduct.introductoryPrice]'ta görünür.
   Set<String> introEligible = const {};
@@ -49,7 +52,7 @@ class Store extends ChangeNotifier {
       if (p.identifier == Cfg.promoPackage) found = p;
     }
     final regular = package(PackageType.annual)?.storeProduct;
-    if (found == null || regular == null) return found;
+    if (found == null || regular == null || regular.price <= 0) return found;
     return found.storeProduct.price < regular.price ? found : null;
   }
 
@@ -95,6 +98,7 @@ class Store extends ChangeNotifier {
       offering = offerings.current;
     } catch (_) {}
     await _checkIntro();
+    if (_info case final info?) _apply(info);
     available = offering != null && offering!.availablePackages.isNotEmpty;
     loading = false;
     notifyListeners();
@@ -160,9 +164,22 @@ class Store extends ChangeNotifier {
     return intro.price / introMonths < p.price / regular;
   }
 
+  /// Kurucu üye teklifiyle alınmış aktif abonelik var mı.
+  bool _isFounder(CustomerInfo info) {
+    if (info.entitlements.all[Cfg.founderEntitlement]?.isActive == true) return true;
+    final ids = <String>{Cfg.promoProduct};
+    for (final p in offering?.availablePackages ?? const <Package>[]) {
+      if (p.identifier == Cfg.promoPackage) ids.add(p.storeProduct.identifier.split(':').first);
+    }
+    // Android'de kimlik "ürün:temel-plan" biçiminde gelir.
+    return info.activeSubscriptions.any((s) => ids.contains(s.split(':').first));
+  }
+
   void _apply(CustomerInfo info) {
+    _info = info;
     final active = info.entitlements.all[Cfg.entitlement]?.isActive == true;
     Progress.i.setPro(active);
+    Progress.i.setFounder(active && _isFounder(info));
     // Açılışta önbellekteki Pro yüzünden reklamlar başlatılmamış olabilir; abonelik bittiyse şimdi başlat.
     if (!Progress.i.pro) Ads.i.init();
   }
