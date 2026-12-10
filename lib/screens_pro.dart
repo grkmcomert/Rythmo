@@ -228,13 +228,16 @@ class _PaywallScreenState extends State<PaywallScreen> {
               ]),
             ),
           // Sınırlı süreli indirim: planların üstünde ayrı, göze çarpan bir alan. Seçili planda indirim yoksa
-          // indirimli ilk plan gösterilir; dokununca o plan seçilir.
+          // indirimli ilk plan gösterilir; dokununca o plan seçilir ve satın alma hemen başlar.
           if (_offerType(s, plans, selected) case final ot?) ...[
             _OfferBanner(
               type: ot,
               pkg: s.package(ot)!,
               intro: s.introFor(s.package(ot)!)!,
-              onTap: () => setState(() => _plan = ot),
+              onTap: () {
+                setState(() => _plan = ot);
+                if (!s.busy) s.buy(s.package(ot)!);
+              },
             ),
             const SizedBox(height: 12),
           ],

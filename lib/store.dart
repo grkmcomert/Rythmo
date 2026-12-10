@@ -113,8 +113,39 @@ class Store extends ChangeNotifier {
   }
 
   /// Bu pakette kullanıcıya şimdi uygulanacak tanıtım teklifi; yoksa null.
-  IntroductoryPrice? introFor(Package p) =>
-      introEligible.contains(p.storeProduct.identifier) ? p.storeProduct.introductoryPrice : null;
+  /// Normal fiyattan ucuz olmayan "teklif" (mağazada yanlış girilmiş fiyat) indirim diye gösterilmez.
+  IntroductoryPrice? introFor(Package p) {
+    if (!introEligible.contains(p.storeProduct.identifier)) return null;
+    final intro = p.storeProduct.introductoryPrice;
+    if (intro == null || !isRealDiscount(intro, p.storeProduct, p.packageType)) return null;
+    return intro;
+  }
+
+  /// Tanıtım fiyatı, aynı süre için normal fiyattan gerçekten ucuz mu (aylık karşılığı üzerinden).
+  @visibleForTesting
+  static bool isRealDiscount(IntroductoryPrice intro, StoreProduct p, PackageType type) {
+    if (intro.price <= 0) return true; // ücretsiz deneme
+    if (p.price <= 0) return false;
+    double months(PeriodUnit u) => switch (u) {
+          PeriodUnit.year => 12,
+          PeriodUnit.month => 1,
+          PeriodUnit.week => 7 / 30,
+          PeriodUnit.day => 1 / 30,
+          PeriodUnit.unknown => 0,
+        };
+    final regular = switch (type) {
+      PackageType.annual => 12.0,
+      PackageType.sixMonth => 6.0,
+      PackageType.threeMonth => 3.0,
+      PackageType.twoMonth => 2.0,
+      PackageType.monthly => 1.0,
+      PackageType.weekly => 7 / 30,
+      _ => 0.0,
+    };
+    final introMonths = months(intro.periodUnit) * intro.periodNumberOfUnits;
+    if (regular <= 0 || introMonths <= 0) return intro.price < p.price;
+    return intro.price / introMonths < p.price / regular;
+  }
 
   void _apply(CustomerInfo info) {
     final active = info.entitlements.all[Cfg.entitlement]?.isActive == true;
