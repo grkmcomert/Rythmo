@@ -269,7 +269,9 @@ class _PaywallScreenState extends State<PaywallScreen> {
             const SizedBox(height: 12),
           ],
           for (final pt in plans) ...[
-            _PlanCard(type: pt, pkg: s.package(pt)!, intro: s.introFor(s.package(pt)!), monthly: s.package(PackageType.monthly), selected: selected == pt, onTap: () => setState(() => _plan = pt)),
+            // Plan kartı her zaman planın normal fiyatını gösterir; indirimli fiyat yalnızca üstteki teklif alanında yazar.
+            // Önceden yıllık kartta da indirimli fiyat çıkıyor, normal yıllık fiyat gibi okunuyordu.
+            _PlanCard(type: pt, pkg: s.package(pt)!, monthly: s.package(PackageType.monthly), selected: selected == pt, onTap: () => setState(() => _plan = pt)),
             const SizedBox(height: 10),
           ],
           if (s.message != null) ...[
@@ -442,12 +444,10 @@ class _OfferBanner extends StatelessWidget {
 }
 
 class _PlanCard extends StatelessWidget {
-  const _PlanCard({required this.type, required this.pkg, required this.selected, required this.onTap, this.monthly, this.intro});
+  const _PlanCard({required this.type, required this.pkg, required this.selected, required this.onTap, this.monthly});
   final PackageType type;
   final Package pkg;
 
-  /// Bu kullanıcıya uygulanacak indirimli ilk dönem ya da ücretsiz deneme.
-  final IntroductoryPrice? intro;
   final Package? monthly;
   final bool selected;
   final VoidCallback onTap;
@@ -460,18 +460,15 @@ class _PlanCard extends StatelessWidget {
       };
 
   /// Yıllık paketin aylığa göre tasarrufu, iki fiyat da mağazadan geldiyse.
-  /// İndirim varken gösterilmez: indirim yüzdesi yukarıdaki alanda yazar, iki ayrı yüzde karışıyordu.
   int? get _saving {
     final m = monthly?.storeProduct;
     if (type != PackageType.annual || m == null || m.price <= 0) return null;
-    if (intro != null) return null;
     final pct = ((1 - pkg.storeProduct.price / (m.price * 12)) * 100).round();
     return pct >= 5 ? pct : null;
   }
 
   String get _sub {
     final p = pkg.storeProduct;
-    if (intro != null) return introTerms(intro!, p, type);
     return switch (type) {
       // Aylık tutar mağazanın fiyat biçimiyle yazılır (₺41,67 gibi); {1} boş kalır, fazla boşluk temizlenir.
       PackageType.annual => t('Yılda bir yenilenir · ayda yaklaşık {0} {1}', 'Renews yearly · about {0} {1} a month', [priceLike(p.priceString, p.price / 12, p.currencyCode), ''])
@@ -516,15 +513,7 @@ class _PlanCard extends StatelessWidget {
               Text(_sub, style: ts(13, 700, const Color(0xB3FFFFFF))),
             ]),
           ),
-          if (intro == null)
-            Text(pkg.storeProduct.priceString, style: ts(17, 900, selected ? _gold : Colors.white))
-          else
-            Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              // Eski fiyat üstü çizili, indirimli ilk dönem fiyatı büyük.
-              Text(pkg.storeProduct.priceString,
-                  style: ts(13, 800, const Color(0x99FFFFFF)).copyWith(decoration: TextDecoration.lineThrough, decorationColor: const Color(0x99FFFFFF))),
-              Text(intro!.price <= 0 ? t('Ücretsiz', 'Free') : intro!.priceString, style: ts(17, 900, selected ? _gold : Colors.white)),
-            ]),
+          Text(pkg.storeProduct.priceString, style: ts(17, 900, selected ? _gold : Colors.white)),
         ]),
       ),
     );

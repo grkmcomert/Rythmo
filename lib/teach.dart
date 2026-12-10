@@ -420,7 +420,8 @@ class _TeachViewState extends State<TeachView> {
   Widget _art(String asset) => ClipRRect(
         borderRadius: BorderRadius.circular(Corners.card),
         child: AspectRatio(
-          aspectRatio: 16 / 9,
+          // Kalp dersinin çizimleri kare: kırpılırsa resmin anlattığı yol (akciğer, vücut) kesilir.
+          aspectRatio: asset.contains('/heart_') ? 1 : 16 / 9,
           child: Image.asset(
             asset,
             fit: BoxFit.cover,

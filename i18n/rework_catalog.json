@@ -16266,5 +16266,75 @@
     "tr": "Ücretsiz sürümde sana daha ilgili reklamlar göstermek için kullanılır; izin vermesen de uygulama aynen çalışır.",
     "ctx": "iOS tracking permission prompt (NSUserTrackingUsageDescription)",
     "part": "ui"
+  },
+  {
+    "k": "5d7704ac",
+    "en": "Blood that has given up its oxygen in the body comes back to the right atrium through two large veins: from above (head and arms) and from below (trunk and legs).",
+    "tr": "Vücutta oksijenini bırakan kan, iki büyük toplardamarla sağ atriyuma döner: üstten baştan ve kollardan, alttan gövdeden ve bacaklardan.",
+    "ctx": "heart_flow.dart",
+    "part": "course"
+  },
+  {
+    "k": "351d8f07",
+    "en": "Four pulmonary veins bring the oxygen-rich blood from the lungs into the left atrium.",
+    "tr": "Dört akciğer toplardamarı, akciğerlerde oksijen alan kanı sol atriyuma getirir.",
+    "ctx": "heart_flow.dart",
+    "part": "course"
+  },
+  {
+    "k": "48a5592e",
+    "en": "The left ventricle squeezes hard and pushes the blood through the aortic valve into the aorta. It works the hardest, so its wall is the thickest.",
+    "tr": "Sol ventrikül güçlü sıkışır ve kanı aort kapağından aorta basar. En çok o çalıştığı için duvarı en kalındır.",
+    "ctx": "heart_flow.dart",
+    "part": "course"
+  },
+  {
+    "k": "5295591b",
+    "en": "Two loops of blood",
+    "tr": "Kanın iki turu",
+    "ctx": "course.dart",
+    "part": "course"
+  },
+  {
+    "k": "93ebef21",
+    "en": "Blood always follows the same route and passes through the heart twice on every trip.",
+    "tr": "Kan hep aynı yolu izler ve her turda kalpten iki kez geçer.",
+    "ctx": "course.dart",
+    "part": "course"
+  },
+  {
+    "k": "b257277d",
+    "en": "Short loop: the right side of the heart sends blood to the lungs. There it picks up oxygen and returns to the left side of the heart.",
+    "tr": "Küçük tur: kalbin sağ tarafı kanı akciğerlere gönderir. Kan orada oksijen alır ve kalbin sol tarafına döner.",
+    "ctx": "course.dart",
+    "part": "course"
+  },
+  {
+    "k": "76eb0b6b",
+    "en": "Long loop: the left side sends this oxygen-rich blood to the whole body. Having given up its oxygen, the blood returns to the right side of the heart.",
+    "tr": "Büyük tur: kalbin sol tarafı bu oksijenli kanı bütün vücuda gönderir. Oksijenini bırakan kan kalbin sağ tarafına döner.",
+    "ctx": "course.dart",
+    "part": "course"
+  },
+  {
+    "k": "db8ac58e",
+    "en": "In the picture, the dark red path is oxygen-poor blood and the bright red path is oxygen-rich blood.",
+    "tr": "Resimde koyu kırmızı yol oksijeni azalmış kanı, parlak kırmızı yol oksijenli kanı gösterir.",
+    "ctx": "course.dart",
+    "part": "course"
+  },
+  {
+    "k": "3fceadfa",
+    "en": "FORWARD",
+    "tr": "İLERİ",
+    "ctx": "screens_lesson.dart",
+    "part": "ui"
+  },
+  {
+    "k": "c2954bc2",
+    "en": "Back",
+    "tr": "Geri",
+    "ctx": "screens_lesson.dart",
+    "part": "ui"
   }
 ]

@@ -3,25 +3,16 @@ import 'package:flutter/material.dart';
 import 'l10n.dart';
 import 'theme.dart';
 
-/// Kalbin içinde kanın yolunu adım adım, altyazıyla ve yavaş gösteren animasyon.
-/// Arka plan: assets/images/heart.jpg (önden kesit, kalbin sağı ekranın solunda).
-/// Koordinatlar görselin genişliğine ve yüksekliğine göre 0-1 arasıdır.
+/// Kalbin içinde kanın yolunu adım adım, resimle ve altyazıyla anlatan kart.
+/// Her adımın kendi çizimi vardır (Flow ile üretildi, yazısız): kanın yönünü oklar gösterir, altyazı ne olduğunu söyler.
+/// Odacıkların tanıtıldığı sahnede (chambers) önden kesit resminin üstüne odacık adları yazılır.
 const kHeartImage = 'assets/images/heart.jpg';
 const double kHeartAspect = 1160 / 1320;
 
-/// Oksijeni azalmış kan: koyu kırmızı. Oksijenli kan: parlak kırmızı.
-const _poor = Color(0xFF6E0B26);
-const _rich = Color(0xFFFF3347);
+String _art(String name) => 'assets/images/lesson/heart_$name.webp';
 
-class _Flow {
-  const _Flow(this.points, this.color, {this.count = 5, this.fadeOut = false});
-  final List<Offset> points;
-  final Color color;
-  final int count;
-
-  /// Yolun sonunda damlalar söner (kalbin arkasına geçen damar).
-  final bool fadeOut;
-}
+/// Çizimlerin zemin rengi: resim kutuya sığmadığında kenarlar bu renkle dolar.
+const _bg = Color(0xFF251937);
 
 class _Spot {
   const _Spot(this.at, this.label, {this.radius = .09});
@@ -31,41 +22,19 @@ class _Spot {
 }
 
 class _Step {
-  const _Step(this.caption, {this.spots = const [], this.flows = const [], this.squeeze = 0, this.spark = false, this.seconds = 5});
+  const _Step(this.caption, {this.image = kHeartImage, this.spots = const [], this.squeeze = false, this.seconds = 6});
   final String caption;
+  final String image;
   final List<_Spot> spots;
-  final List<_Flow> flows;
 
-  /// 1: kulakçıklar, 2: karıncıklar sıkışır (görsel hafifçe küçülür).
-  final int squeeze;
-
-  /// Sinüs düğümünde altın kıvılcım.
-  final bool spark;
+  /// Sıkışma adımı: resim hafifçe atar gibi küçülüp büyür.
+  final bool squeeze;
   final int seconds;
 }
 
-// ── Görsel üzerindeki noktalar ──
+// ── Önden kesit resmi (heart.jpg) üzerindeki odacık noktaları, 0-1 arası ──
 const _ra = Offset(.28, .50), _rv = Offset(.43, .76), _la = Offset(.67, .43), _lv = Offset(.71, .68);
-const _saNode = Offset(.285, .39);
 const _tricuspid = Offset(.31, .64), _mitral = Offset(.69, .55);
-
-const _svc = [Offset(.29, .17), Offset(.29, .30), Offset(.285, .40), _ra];
-const _ivc = [Offset(.30, .90), Offset(.22, .77), Offset(.21, .64), Offset(.25, .55), _ra];
-const _sinus = [Offset(.36, .63), Offset(.33, .58), Offset(.29, .53)];
-const _raToRv = [_ra, Offset(.30, .60), Offset(.35, .69), _rv];
-const _rvToLungs = [_rv, Offset(.45, .63), Offset(.465, .50), Offset(.50, .40), Offset(.57, .30), Offset(.68, .25), Offset(.79, .24)];
-const _veinsRight1 = [Offset(.82, .35), Offset(.75, .39), _la];
-const _veinsRight2 = [Offset(.85, .43), Offset(.77, .44), _la];
-const _veinsLeft1 = [Offset(.12, .38), Offset(.19, .40)];
-const _veinsLeft2 = [Offset(.11, .455), Offset(.19, .45)];
-const _laToLv = [_la, Offset(.68, .52), Offset(.70, .60), _lv];
-// Aort, akciğer atardamarının arkasından çıkar: damlalar aort kapağında söner, çıkan aortta yeniden belirir.
-const _lvToValve = [_lv, Offset(.64, .62), Offset(.58, .545)];
-const _ascending = [Offset(.405, .33), Offset(.39, .24), Offset(.44, .12)];
-const _arch1 = [Offset(.44, .12), Offset(.415, .04)];
-const _arch2 = [Offset(.44, .12), Offset(.52, .09), Offset(.535, .03)];
-const _arch3 = [Offset(.44, .12), Offset(.55, .10), Offset(.61, .06)];
-const _descending = [Offset(.44, .12), Offset(.58, .12), Offset(.67, .20)];
 
 List<_Step> _scene(String id) {
   final ra = t('Sağ atriyum', 'Right atrium');
@@ -75,60 +44,66 @@ List<_Step> _scene(String id) {
   switch (id) {
     case 'right':
       return [
-        _Step(t('1. Baştan ve kollardan gelen kan, üst ana toplardamarla (vena cava superior) sağ atriyuma girer.',
-                '1. Blood from the head and arms enters the right atrium through the superior vena cava.'),
-            spots: [_Spot(_ra, ra)], flows: const [_Flow(_svc, _poor)]),
-        _Step(t('2. Gövdeden ve bacaklardan gelen kan, alt ana toplardamarla (vena cava inferior) girer.',
-                '2. Blood from the lower body enters through the inferior vena cava.'),
-            spots: [_Spot(_ra, ra)], flows: const [_Flow(_ivc, _poor)]),
-        _Step(t('3. Kalp kasının kendi kullandığı kan da koroner sinüsten buraya döner.',
-                '3. Blood used by the heart muscle itself drains in through the coronary sinus.'),
-            spots: [_Spot(_ra, ra)], flows: const [_Flow(_sinus, _poor, count: 3)]),
-        _Step(t('Sağ atriyum sıkışır. Kan triküspit kapaktan geçip sağ ventriküle iner.',
+        _Step(
+            t('Vücutta oksijenini bırakan kan, iki büyük toplardamarla sağ atriyuma döner: üstten baştan ve kollardan, alttan gövdeden ve bacaklardan.',
+                'Blood that has given up its oxygen in the body comes back to the right atrium through two large veins: from above (head and arms) and from below (trunk and legs).'),
+            image: _art('r1')),
+        _Step(
+            t('Sağ atriyum sıkışır. Kan triküspit kapaktan geçip sağ ventriküle iner.',
                 'The right atrium squeezes. Blood passes the tricuspid valve down into the right ventricle.'),
-            spots: [_Spot(_tricuspid, t('Triküspit kapak', 'Tricuspid valve'), radius: .06), _Spot(_rv, rv)], flows: const [_Flow(_raToRv, _poor)], squeeze: 1),
-        _Step(t('Sağ ventrikül sıkışır. Kan pulmoner kapaktan geçer, akciğer atardamarıyla akciğerlere gider.',
+            image: _art('r2'),
+            squeeze: true),
+        _Step(
+            t('Sağ ventrikül sıkışır. Kan pulmoner kapaktan geçer ve akciğer atardamarıyla akciğerlere gider.',
                 'The right ventricle squeezes. Blood goes through the pulmonary valve and up the pulmonary artery to the lungs.'),
-            spots: [_Spot(_rv, rv)], flows: const [_Flow(_rvToLungs, _poor, count: 7)], squeeze: 2),
-        _Step(t('Akciğerlerde kan karbondioksiti bırakır, oksijen alır ve parlak kırmızıya döner.',
+            image: _art('r3'),
+            squeeze: true),
+        _Step(
+            t('Akciğerlerde kan karbondioksidi bırakır, oksijen alır ve parlak kırmızıya döner.',
                 'In the lungs the blood drops off carbon dioxide, picks up oxygen and turns bright red.'),
-            flows: const [_Flow(_svc, _poor, count: 3), _Flow(_ivc, _poor, count: 3), _Flow(_raToRv, _poor, count: 3), _Flow(_rvToLungs, _poor, count: 5)]),
+            image: _art('lungs'),
+            seconds: 7),
       ];
     case 'left':
       return [
-        _Step(t('Dört akciğer toplardamarı (her akciğerden ikişer) oksijenli kanı sol atriyuma getirir. Soldaki ikisi kalbin arkasından dolaşır.',
-                'Four pulmonary veins, two from each lung, bring oxygen-rich blood into the left atrium. The two on the left side join from behind the heart.'),
-            spots: [_Spot(_la, la)],
-            flows: const [_Flow(_veinsRight1, _rich, count: 3), _Flow(_veinsRight2, _rich, count: 3), _Flow(_veinsLeft1, _rich, count: 2, fadeOut: true), _Flow(_veinsLeft2, _rich, count: 2, fadeOut: true)],
-            seconds: 6),
-        _Step(t('Sol atriyum sıkışır. Kan mitral kapaktan geçip sol ventriküle iner.',
+        _Step(
+            t('Dört akciğer toplardamarı, akciğerlerde oksijen alan kanı sol atriyuma getirir.',
+                'Four pulmonary veins bring the oxygen-rich blood from the lungs into the left atrium.'),
+            image: _art('l1')),
+        _Step(
+            t('Sol atriyum sıkışır. Kan mitral kapaktan geçip sol ventriküle iner.',
                 'The left atrium squeezes. Blood passes the mitral valve down into the left ventricle.'),
-            spots: [_Spot(_mitral, t('Mitral kapak', 'Mitral valve'), radius: .06), _Spot(_lv, lv)], flows: const [_Flow(_laToLv, _rich)], squeeze: 1),
-        _Step(t('Sol ventrikül güçlü sıkışır. Kan aort kapağından geçip aorta çıkar. Bu yüzden duvarı en kalın olandır.',
-                'The left ventricle squeezes hard. Blood goes through the aortic valve into the aorta. That is why its wall is the thickest.'),
-            spots: [_Spot(_lv, lv)], flows: const [_Flow(_lvToValve, _rich, count: 4, fadeOut: true), _Flow(_ascending, _rich, count: 4)], squeeze: 2, seconds: 6),
-        _Step(t('Aorttan ayrılan dallarla kan beyne, kollara ve vücudun geri kalanına dağılır.',
+            image: _art('l2'),
+            squeeze: true),
+        _Step(
+            t('Sol ventrikül güçlü sıkışır ve kanı aort kapağından aorta basar. En çok o çalıştığı için duvarı en kalındır.',
+                'The left ventricle squeezes hard and pushes the blood through the aortic valve into the aorta. It works the hardest, so its wall is the thickest.'),
+            image: _art('aorta'),
+            squeeze: true,
+            seconds: 7),
+        _Step(
+            t('Aorttan ayrılan dallar kanı beyne, kollara ve vücudun geri kalanına taşır.',
                 'Branches of the aorta carry the blood to the brain, the arms and the rest of the body.'),
-            flows: const [_Flow(_arch1, _rich, count: 2), _Flow(_arch2, _rich, count: 2), _Flow(_arch3, _rich, count: 2), _Flow(_descending, _rich, count: 3, fadeOut: true), _Flow(_ascending, _rich, count: 3)]),
+            image: _art('aorta')),
       ];
     case 'beat':
       return [
-        _Step(t('Her atım, sağ atriyumun tepesindeki sinüs düğümünde doğan küçük bir elektrik kıvılcımıyla başlar.',
-                'Every beat starts with a tiny electrical spark from the SA node, at the top of the right atrium.'),
-            spots: [_Spot(_saNode, t('Sinüs düğümü', 'SA node'), radius: .05)], spark: true),
-        _Step(t('1. adım: iki atriyum birlikte sıkışır ve ventrikülleri doldurur.',
+        _Step(
+            t('1. adım: iki atriyum birlikte sıkışır ve ventrikülleri doldurur.',
                 'Step 1: both atria squeeze together and top up the ventricles.'),
-            spots: [_Spot(_ra, ra, radius: .08), _Spot(_la, la, radius: .08)], flows: const [_Flow(_raToRv, _poor, count: 4), _Flow(_laToLv, _rich, count: 4)], squeeze: 1),
-        _Step(t('2. adım: bir an sonra iki ventrikül sıkışır. Sağdaki kanı akciğerlere, soldaki vücuda gönderir.',
+            image: _art('atria'),
+            squeeze: true),
+        _Step(
+            t('2. adım: bir an sonra iki ventrikül sıkışır. Sağdaki kanı akciğerlere, soldaki vücuda gönderir.',
                 'Step 2: a split second later both ventricles squeeze. The right one sends blood to the lungs, the left one to the body.'),
-            spots: [_Spot(_rv, rv), _Spot(_lv, lv)], flows: const [_Flow(_rvToLungs, _poor, count: 6), _Flow(_lvToValve, _rich, count: 4, fadeOut: true), _Flow(_ascending, _rich, count: 4)], squeeze: 2, seconds: 6),
-        _Step(t('Kalp gevşer ve bir sonraki atım için yeniden dolar.',
-                'The heart relaxes and fills up again for the next beat.'),
-            flows: const [_Flow(_svc, _poor, count: 3), _Flow(_ivc, _poor, count: 3), _Flow(_veinsRight1, _rich, count: 3), _Flow(_veinsRight2, _rich, count: 3)], seconds: 4),
+            image: _art('ventricles'),
+            squeeze: true,
+            seconds: 7),
+        _Step(t('Kalp gevşer ve bir sonraki atım için yeniden dolar.', 'The heart relaxes and fills up again for the next beat.'), seconds: 5),
       ];
     default: // 'chambers'
       return [
-        _Step(t('Bu, önden ikiye ayrılmış bir kalp. Karşındaki bir insana bakar gibi: kalbin sağ tarafı senin solunda.',
+        _Step(t('Bu kalp önden ortadan açılmış. Karşındaki birine bakar gibi düşün: kalbin sağ tarafı senin solunda kalır.',
             'This heart is cut open from the front. Like a person facing you, its right side is on your left.')),
         _Step(t('Sağ atriyum: vücuttan dönen, oksijeni azalmış kanı karşılar.', 'Right atrium: receives oxygen-poor blood coming back from the body.'), spots: [_Spot(_ra, ra)]),
         _Step(t('Sağ ventrikül: bu kanı akciğerlere pompalar.', 'Right ventricle: pumps that blood to the lungs.'), spots: [_Spot(_rv, rv)]),
@@ -141,20 +116,20 @@ List<_Step> _scene(String id) {
   }
 }
 
-/// Kanın yolunu sahne sahne oynatan kart. Adımlar kendiliğinden ilerler; kullanıcı durdurabilir, geri/ileri gidebilir.
+/// Kanın yolunu adım adım oynatan kart. Adımlar kendiliğinden ilerler; kullanıcı durdurabilir, geri/ileri gidebilir.
 class HeartFlow extends StatefulWidget {
   const HeartFlow({super.key, required this.scene});
   final String scene;
 
   @override
-  State<HeartFlow> createState() => _HeartFlowState();
+  State<HeartFlow> createState() => _HeartStepsState();
 }
 
-class _HeartFlowState extends State<HeartFlow> with TickerProviderStateMixin {
+class _HeartStepsState extends State<HeartFlow> with TickerProviderStateMixin {
   late final List<_Step> _steps = _scene(widget.scene);
 
-  /// Damlaların sürekli akışı.
-  late final AnimationController _loop = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600))..repeat();
+  /// Etiket nabzı ve sıkışma.
+  late final AnimationController _loop = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))..repeat();
 
   /// Bir adımın süresi; bitince sıradaki adıma geçilir.
   late final AnimationController _step = AnimationController(vsync: this)..addStatusListener(_onStep);
@@ -162,17 +137,27 @@ class _HeartFlowState extends State<HeartFlow> with TickerProviderStateMixin {
   bool _playing = true;
   bool _slow = false;
 
+  /// Bu sahnede yalnızca önden kesit resmi (heart.jpg) varsa onun oranı, yoksa kare.
+  late final double _aspect = _steps.every((s) => s.image == kHeartImage) ? kHeartAspect : 1.0;
+
   @override
   void initState() {
     super.initState();
     _start();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Sıradaki resimler geçişte yüklenirken boş kare görünmesin.
+    for (final s in _steps) {
+      precacheImage(AssetImage(s.image), context);
+    }
+  }
+
   void _start() {
     final s = _steps[_index];
     _step.duration = Duration(milliseconds: (s.seconds * 1000 * (_slow ? 1.6 : 1)).round());
-    _loop.duration = Duration(milliseconds: _slow ? 4200 : 2600);
-    if (_loop.isAnimating) _loop.repeat();
     if (_playing) {
       _step.forward(from: 0);
     } else {
@@ -210,31 +195,51 @@ class _HeartFlowState extends State<HeartFlow> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final step = _steps[_index];
+    final still = MediaQuery.disableAnimationsOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(18),
           child: AspectRatio(
-            aspectRatio: kHeartAspect,
-            child: AnimatedBuilder(
-              animation: Listenable.merge([_loop, _step]),
-              builder: (context, _) {
-                final p = _step.value;
-                // Sıkışma: adımın ortasında görsel hafifçe küçülür, sonra gevşer.
-                final squeeze = step.squeeze == 0 ? 0.0 : sin(pi * ((p * 3) % 1)) * (step.squeeze == 2 ? .035 : .018);
-                return Stack(fit: StackFit.expand, children: [
-                  const ColoredBox(color: Color(0xFF241A33)),
-                  Transform.scale(
-                    scale: 1 - squeeze,
-                    alignment: step.squeeze == 1 ? Alignment.topCenter : Alignment.bottomCenter,
-                    child: Image.asset(kHeartImage, fit: BoxFit.cover, excludeFromSemantics: true,
-                        errorBuilder: (context, error, stack) => const SizedBox.shrink()),
+            aspectRatio: _aspect,
+            child: Stack(fit: StackFit.expand, children: [
+              const ColoredBox(color: _bg),
+              AnimatedSwitcher(
+                duration: Duration(milliseconds: still ? 0 : 450),
+                child: AnimatedBuilder(
+                  key: ValueKey(step.image),
+                  animation: _loop,
+                  builder: (context, child) {
+                    // Sıkışma adımında resim atar gibi hafifçe küçülüp büyür.
+                    final beat = step.squeeze && !still ? max(0.0, sin(2 * pi * _loop.value)) * .025 : 0.0;
+                    return Transform.scale(scale: 1 - beat, child: child);
+                  },
+                  child: Image.asset(step.image, fit: BoxFit.contain, excludeFromSemantics: true,
+                      errorBuilder: (context, error, stack) => const SizedBox.shrink()),
+                ),
+              ),
+              if (step.spots.isNotEmpty)
+                AnimatedBuilder(
+                  animation: Listenable.merge([_loop, _step]),
+                  builder: (context, _) => CustomPaint(painter: _SpotPainter(step, _loop.value, _step.value, Directionality.of(context))),
+                ),
+              // Adımın ne kadarı geçti: altta ince bir çizgi.
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: AnimatedBuilder(
+                  animation: _step,
+                  builder: (context, _) => LinearProgressIndicator(
+                    value: _step.value,
+                    minHeight: 3,
+                    backgroundColor: Colors.transparent,
+                    valueColor: const AlwaysStoppedAnimation(C.sun),
                   ),
-                  CustomPaint(painter: _FlowPainter(step, _loop.value, p, Directionality.of(context))),
-                ]);
-              },
-            ),
+                ),
+              ),
+            ]),
           ),
         ),
         const SizedBox(height: Space.md),
@@ -285,38 +290,18 @@ class _HeartFlowState extends State<HeartFlow> with TickerProviderStateMixin {
   }
 }
 
-class _FlowPainter extends CustomPainter {
-  _FlowPainter(this.step, this.loop, this.progress, this.direction);
+/// Önden kesit resminde odacık ve kapakları halkayla işaretleyip adını yazar.
+class _SpotPainter extends CustomPainter {
+  _SpotPainter(this.step, this.loop, this.progress, this.direction);
   final _Step step;
   final double loop, progress;
   final TextDirection direction;
-
-  Offset _along(List<Offset> pts, double f, Size size) {
-    final lens = <double>[];
-    var total = 0.0;
-    for (var i = 1; i < pts.length; i++) {
-      final l = (pts[i] - pts[i - 1]).distance;
-      lens.add(l);
-      total += l;
-    }
-    var d = f * total;
-    for (var i = 0; i < lens.length; i++) {
-      if (d <= lens[i] || i == lens.length - 1) {
-        final k = lens[i] == 0 ? 0.0 : (d / lens[i]).clamp(0.0, 1.0).toDouble();
-        final o = Offset.lerp(pts[i], pts[i + 1], k)!;
-        return Offset(o.dx * size.width, o.dy * size.height);
-      }
-      d -= lens[i];
-    }
-    return Offset(pts.last.dx * size.width, pts.last.dy * size.height);
-  }
 
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width;
     // Adımın ilk anında yavaşça belir.
     final fadeIn = (progress * 6).clamp(0.0, 1.0).toDouble();
-
     for (final s in step.spots) {
       final c = Offset(s.at.dx * w, s.at.dy * size.height);
       final pulse = .5 + .5 * sin(loop * 2 * pi);
@@ -330,34 +315,6 @@ class _FlowPainter extends CustomPainter {
             ..strokeWidth = 3
             ..color = C.sun.withValues(alpha: (.6 + .4 * pulse) * fadeIn));
       _label(canvas, s.label, c + Offset(0, -r - 14), w, fadeIn);
-    }
-
-    if (step.spark) {
-      final c = Offset(_saNode.dx * w, _saNode.dy * size.height);
-      final wave = (loop * 1.3) % 1;
-      canvas.drawCircle(c, 6 + 70 * wave, Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 4 * (1 - wave)
-        ..color = C.sun.withValues(alpha: (1 - wave) * fadeIn));
-      canvas.drawCircle(c, 7, Paint()..color = Colors.white.withValues(alpha: fadeIn));
-      canvas.drawCircle(c, 12, Paint()..color = C.sun.withValues(alpha: .55 * fadeIn));
-    }
-
-    for (final f in step.flows) {
-      for (var i = 0; i < f.count; i++) {
-        final pos = (loop + i / f.count) % 1;
-        var a = fadeIn * (pos < .1 ? pos / .1 : 1.0);
-        if (f.fadeOut) a *= (1 - pos).clamp(0.0, 1.0).toDouble();
-        if (pos > .9 && !f.fadeOut) a *= (1 - pos) / .1;
-        final at = _along(f.points, pos, size);
-        final r = w * .018;
-        canvas.drawCircle(at, r * 1.9, Paint()..color = Colors.white.withValues(alpha: .35 * a));
-        canvas.drawCircle(at, r, Paint()..color = f.color.withValues(alpha: a));
-        canvas.drawCircle(at, r, Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.6
-          ..color = Colors.white.withValues(alpha: .9 * a));
-      }
     }
   }
 
@@ -376,5 +333,5 @@ class _FlowPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _FlowPainter old) => true;
+  bool shouldRepaint(covariant _SpotPainter old) => true;
 }

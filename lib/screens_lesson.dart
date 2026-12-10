@@ -104,7 +104,57 @@ class _LessonScreenState extends State<LessonScreen> {
   /// Dersten önceki kombo rekoru: sonuçta "rekor!" yalnızca gerçekten kırıldıysa yazılır.
   final int _bestComboBefore = Progress.i.bestCombo;
 
-  bool get _inIntro => _page < _pages;
+  bool get _inIntro => _viewing?.intro ?? _page < _pages;
+
+  /// Geri ok: daha önce gösterilen sayfalar ve cevaplanan sorular sırayla kaydedilir.
+  /// Geri gidince geçmişteki ekran salt okunur gösterilir; İLERİ ile kaldığın yere dönülür.
+  final _history = <_Snap>[];
+  _Snap? _live; // geçmişe bakarken asıl (kaldığın) durum
+  int _rev = 0; // geçmişte hangi ekrandayız
+  _Snap? get _viewing => _live == null ? null : _history[_rev];
+
+  _Snap _snap({required bool intro}) => _Snap(intro, _page, _i, _sel, List.of(_order), _checked, _ok, _mood);
+
+  void _apply(_Snap s) {
+    _page = s.page;
+    _i = s.i;
+    _sel = s.sel;
+    _order
+      ..clear()
+      ..addAll(s.order);
+    _checked = s.checked;
+    _ok = s.ok;
+    _mood = s.mood;
+  }
+
+  bool get _canGoBack => _live == null ? _history.isNotEmpty : _rev > 0;
+
+  void _goBack() {
+    if (!_canGoBack) return;
+    Audio.tap();
+    setState(() {
+      if (_live == null) {
+        _live = _snap(intro: _page < _pages);
+        _rev = _history.length - 1;
+      } else {
+        _rev--;
+      }
+      _apply(_history[_rev]);
+    });
+  }
+
+  void _goForward() {
+    Audio.tap();
+    setState(() {
+      if (_rev + 1 < _history.length) {
+        _rev++;
+        _apply(_history[_rev]);
+      } else {
+        _apply(_live!);
+        _live = null;
+      }
+    });
+  }
 
   @override
   void initState() {
@@ -353,6 +403,7 @@ class _LessonScreenState extends State<LessonScreen> {
       await _finish();
       return;
     }
+    _history.add(_snap(intro: false));
     setState(() {
       _i++;
       _sel = null;
@@ -516,6 +567,14 @@ class _LessonScreenState extends State<LessonScreen> {
             padding: const EdgeInsets.fromLTRB(8, 6, 16, 6),
             child: Row(children: [
               IconButton(icon: const Icon(Icons.close_rounded, size: 30, color: C.inkSoft), onPressed: _confirmExit),
+              // Bir önceki sayfaya ya da soruya dön.
+              if (_canGoBack)
+                IconButton(
+                  key: const ValueKey('lesson-back'),
+                  tooltip: t('Geri', 'Back'),
+                  icon: const Icon(Icons.arrow_back_rounded, size: 28, color: C.inkSoft),
+                  onPressed: _goBack,
+                ),
               Expanded(
                 child: LayoutBuilder(builder: (_, c) {
                   final w = c.maxWidth * frac;
@@ -559,8 +618,8 @@ class _LessonScreenState extends State<LessonScreen> {
           Expanded(
             child: Stack(children: [
               Positioned.fill(child: _inIntro ? _introBody() : _body()),
-              if (!_inIntro && !reduceMotion) Positioned.fill(child: AnswerFlash(id: _flash, ok: _ok)),
-              if (!_inIntro && !reduceMotion && _checked && _ok) Positioned.fill(child: XpPop(id: _flash, xp: _lastGain, multiplier: comboMultiplier(_combo))),
+              if (!_inIntro && !reduceMotion && _live == null) Positioned.fill(child: AnswerFlash(id: _flash, ok: _ok)),
+              if (!_inIntro && !reduceMotion && _live == null && _checked && _ok) Positioned.fill(child: XpPop(id: _flash, xp: _lastGain, multiplier: comboMultiplier(_combo))),
             ]),
           ),
           AnimatedSwitcher(
@@ -569,7 +628,7 @@ class _LessonScreenState extends State<LessonScreen> {
               position: Tween<Offset>(begin: const Offset(0, .35), end: Offset.zero).animate(CurvedAnimation(parent: a, curve: Curves.easeOut)),
               child: FadeTransition(opacity: a, child: child),
             ),
-            child: KeyedSubtree(key: ValueKey('b$_i$_checked$_page'), child: _bottom()),
+            child: KeyedSubtree(key: ValueKey('b$_i$_checked$_page${_live == null ? '' : 'r$_rev'}'), child: _bottom()),
           ),
         ]),
       ),
@@ -683,6 +742,9 @@ class _LessonScreenState extends State<LessonScreen> {
       );
 
   Widget _bottom() {
+    if (_live != null) {
+      return _bar(PuffButton(color: _color, shadow: _dark, onTap: _goForward, child: Text(t('İLERİ', 'FORWARD'))));
+    }
     if (_inIntro) {
       final last = _page == _pages - 1;
       return _bar(PuffButton(
@@ -691,6 +753,7 @@ class _LessonScreenState extends State<LessonScreen> {
         onTap: () {
           // Farklı görünümler sayfası geçildi: bu ritim artık varyantlı şeritlerle sorulabilir.
           if (_page < _teach.length && _teach[_page].visual == TeachVisual.variants) Progress.i.markVariantsSeen(_teach[_page].stripId);
+          _history.add(_snap(intro: true));
           setState(() => _page++);
         },
         child: Text(last
@@ -811,6 +874,17 @@ class _Opt extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Geri ok için bir ekranın kaydı: öğretim sayfası ya da cevaplanmış soru.
+class _Snap {
+  const _Snap(this.intro, this.page, this.i, this.sel, this.order, this.checked, this.ok, this.mood);
+  final bool intro;
+  final int page, i;
+  final int? sel;
+  final List<int> order;
+  final bool checked, ok;
+  final PulsiMood mood;
 }
 
 class _Badge extends StatelessWidget {
