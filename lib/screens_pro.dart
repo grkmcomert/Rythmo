@@ -82,11 +82,8 @@ String introTerms(IntroductoryPrice intro, StoreProduct p, PackageType type) {
 
 /// Küçük altın "PRO" etiketi.
 class ProTag extends StatelessWidget {
-  const ProTag({super.key, this.small = false, this.founder = false});
+  const ProTag({super.key, this.small = false});
   final bool small;
-
-  /// Kurucu üye: "PRO" yerine pembe-altın "KURUCU" etiketi.
-  final bool founder;
 
   @override
   Widget build(BuildContext context) {
@@ -549,8 +546,8 @@ class BadgesScreen extends StatelessWidget {
         final hiddenEarned = kMedals.where((m) => !m.teaser && earned.contains(m.id)).length;
         final hints = proHintsVisible;
         // Ücretsiz bölümler bitene kadar yalnızca ücretsiz rozetler listelenir, Pro rozetleri hiç belli edilmez.
-        final shownMedals = (p.pro || hints) ? listedMedals(earned) : kMedals.where((m) => m.teaser).toList();
-        final visibleTotal = p.pro ? listedMedals(earned).length : kMedals.where((m) => m.teaser).length;
+        final shownMedals = (p.pro || hints) ? kMedals : kMedals.where((m) => m.teaser).toList();
+        final visibleTotal = p.pro ? kMedals.length : kMedals.where((m) => m.teaser).length;
         final visibleEarned = kMedals.where((m) => (p.pro || m.teaser) && earned.contains(m.id)).length;
         return Scaffold(
           appBar: AppBar(

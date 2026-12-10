@@ -13,11 +13,6 @@ service cloud.firestore {
       return !('pro' in request.resource.data) || request.resource.data.pro is bool;
     }
 
-    // Sıralamadaki KURUCU etiketi: varsa bool olmalı.
-    function validFounder() {
-      return !('founder' in request.resource.data) || request.resource.data.founder is bool;
-    }
-
     // Tüm zamanlar sıralaması
     match /users/{uid} {
       allow read: if request.auth != null;
@@ -25,7 +20,6 @@ service cloud.firestore {
         && request.auth.uid == uid
         && validName()
         && validPro()
-        && validFounder()
         && request.resource.data.xp is int
         && request.resource.data.xp >= 0
         && request.resource.data.xp <= 2000000
@@ -40,7 +34,6 @@ service cloud.firestore {
         && request.auth.uid == uid
         && validName()
         && validPro()
-        && validFounder()
         && request.resource.data.xp is int
         && request.resource.data.xp >= 0
         && request.resource.data.xp <= 100000

@@ -58,20 +58,6 @@ class Progress extends ChangeNotifier {
 
   // ── Oyun döngüsü: seri koruma, altın kalp, kombo, 60 saniye rekoru, lig, günlük görevler ──
   static const maxFreezes = 2;
-
-  /// Kurucu üyenin seri koruma sınırı ve her ay hesabına eklenen seri koruma.
-  static const founderMaxFreezes = 5;
-  static const founderMonthlyFreezes = 3;
-  int get freezeCap => founder ? founderMaxFreezes : maxFreezes;
-
-  /// Kurucu üye teklifiyle alınmış abonelik aktif (RevenueCat'ten).
-  bool founder = false;
-
-  /// Bir kez kurucu üye olundu: rozet abonelik bitse de kalır.
-  bool founderEver = false;
-
-  /// Kurucu üyenin aylık seri korumasının en son verildiği ay (yyyy-MM).
-  String founderMonth = '';
   static const maxGoldHearts = 3;
 
   /// Seri koruma (buz): çalışılmayan bir günü otomatik kapatır.
@@ -178,9 +164,6 @@ class Progress extends ChangeNotifier {
     atlasEver = p.getBool('atlasEver') ?? false;
     contentV = p.getInt('contentV') ?? 0;
     freezes = p.getInt('freezes') ?? 0;
-    founder = p.getBool('founder') ?? false;
-    founderEver = p.getBool('founderEver') ?? false;
-    founderMonth = p.getString('founderMonth') ?? '';
     goldHearts = p.getInt('goldHearts') ?? 0;
     bestCombo = p.getInt('bestCombo') ?? 0;
     blitzBest = p.getInt('blitzBest') ?? 0;
@@ -227,7 +210,6 @@ class Progress extends ChangeNotifier {
 
   /// Dünden önce çalışılmayan günler varsa ve yeterli seri koruma varsa seriyi kurtarır.
   void _applyFreezes() {
-    _founderMonthly();
     if (lastDay.isEmpty || streak <= 0) return;
     final last = DateTime.tryParse(lastDay);
     if (last == null) return;
@@ -299,7 +281,7 @@ class Progress extends ChangeNotifier {
   /// Sandık / görev ödülü.
   Future<void> grant({int xp = 0, int freeze = 0, int goldHeart = 0, bool chest = false}) async {
     if (xp > 0) _addXp(xp);
-    freezes = (freezes + freeze).clamp(0, math.max(freezes, freezeCap)).toInt();
+    freezes = (freezes + freeze).clamp(0, maxFreezes).toInt();
     goldHearts = (goldHearts + goldHeart).clamp(0, maxGoldHearts).toInt();
     if (chest) chestsOpened++;
     await _save();
@@ -510,29 +492,6 @@ class Progress extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Kurucu üye aboneliği (RevenueCat). Açılınca bu ayın seri korumaları hemen verilir.
-  Future<void> setFounder(bool v) async {
-    if (founder == v && (!v || founderEver)) return;
-    founder = v;
-    if (v) founderEver = true;
-    _founderMonthly();
-    await _p?.setBool('founder', founder);
-    await _p?.setBool('founderEver', founderEver);
-    await _p?.setInt('freezes', freezes);
-    await _p?.setString('founderMonth', founderMonth);
-    notifyListeners();
-  }
-
-  /// Kurucu üyeye her takvim ayında [founderMonthlyFreezes] seri koruma ([founderMaxFreezes]'e kadar).
-  void _founderMonthly() {
-    if (!founder) return;
-    final n = DateTime.now();
-    final m = '${n.year}-${n.month.toString().padLeft(2, '0')}';
-    if (founderMonth == m) return;
-    founderMonth = m;
-    freezes = math.max(freezes, math.min(freezes + founderMonthlyFreezes, founderMaxFreezes));
-  }
-
   /// Firebase'den elle verilen Pro. Konsolda kaldırılınca bir sonraki eşitlemede kapanır.
   Future<void> setGrantPro(bool v) async {
     if (grantPro == v) return;
@@ -731,7 +690,6 @@ class Progress extends ChangeNotifier {
     await p.setBool('atlasEver', atlasEver);
     await p.setInt('contentV', contentV);
     await p.setInt('freezes', freezes);
-    await p.setString('founderMonth', founderMonth);
     await p.setInt('goldHearts', goldHearts);
     await p.setInt('bestCombo', bestCombo);
     await p.setInt('blitzBest', blitzBest);

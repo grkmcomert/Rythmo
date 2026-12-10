@@ -260,7 +260,7 @@ class _Row extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 Flexible(child: Text(e.name, style: ts(16.5, 900, C.ink, 1.15), maxLines: 1, overflow: TextOverflow.ellipsis)),
-                if (e.pro) ...[const SizedBox(width: 6), ProTag(small: true, founder: e.founder)],
+                if (e.pro) ...[const SizedBox(width: 6), const ProTag(small: true)],
               ]),
               if (e.streak > 0)
                 Row(children: [

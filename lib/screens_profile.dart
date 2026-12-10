@@ -49,7 +49,7 @@ class ProfilePage extends StatelessWidget {
         final earned = earnedMedalIds();
         final shown = p.pro ? earned.length : kMedals.where((m) => m.teaser && earned.contains(m.id)).length;
         // Rozet ekranıyla aynı payda: ücretsiz kullanıcı yalnızca ücretsiz rozetleri görür.
-        final medalTotal = p.pro ? listedMedals(earned).length : kMedals.where((m) => m.teaser).length;
+        final medalTotal = p.pro ? kMedals.length : kMedals.where((m) => m.teaser).length;
         // Ad değiştirme Pro özelliği; Pro ipuçları gizliyken dokunulunca hiçbir şey olmayan kalem gösterilmez.
         final canEditName = p.pro || proHintsVisible;
         return ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xl, Space.lg, Space.xl), children: [
@@ -75,7 +75,7 @@ class ProfilePage extends StatelessWidget {
                   ],
                 ]),
               ),
-              if (p.pro && !kIsWeb) ...[const SizedBox(height: 6), ProTag(founder: p.founder)],
+              if (p.pro && !kIsWeb) ...[const SizedBox(height: 6), const ProTag()],
               const SizedBox(height: 2),
               Text('$title  ·  ${t('Seviye', 'Level')} ${p.level}', style: Txt.bodySoft.copyWith(color: C.englishName), textAlign: TextAlign.center),
               const SizedBox(height: 14),
@@ -107,7 +107,7 @@ class ProfilePage extends StatelessWidget {
           ]),
           const SizedBox(height: 12),
           Row(children: [
-            _Tile(Icons.ac_unit_rounded, C.skyDark, '${p.freezes}/${p.freezeCap}', t('Seri koruma', 'Streak freezes')),
+            _Tile(Icons.ac_unit_rounded, C.skyDark, '${p.freezes}/${Progress.maxFreezes}', t('Seri koruma', 'Streak freezes')),
             const SizedBox(width: 12),
             _Tile(Icons.favorite_rounded, const Color(0xFFE5A100), '${p.goldHearts}/${Progress.maxGoldHearts}', t('Altın kalp', 'Golden hearts')),
           ]),

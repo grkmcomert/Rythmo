@@ -21,11 +21,6 @@ class Cfg {
   /// Ürünü App Store Connect'te normal yıllıkla aynı abonelik grubunda ayrı bir yıllık abonelik olarak açılır.
   static const promoPackage = 'promo_annual';
 
-  /// Kurucu üye ayrıcalıkları bu ürünlerden biri aktifken açılır: App Store'daki ürün kimliği ya da
-  /// RevenueCat'te yalnızca bu ürüne bağlı ek entitlement. (Paket yüklendiyse ürün kimliği oradan da okunur.)
-  static const promoProduct = 'rythmo.yearly.founder';
-  static const founderEntitlement = 'ritmo_founder';
-
   // ── AdMob ───────────────────────────────────────────────────
   static const _androidBanner = 'ca-app-pub-7480771330660307/1051133800';
   static const _androidRewarded = 'ca-app-pub-7480771330660307/5727996980';

@@ -11,16 +11,12 @@ import 'protocols.dart';
 import 'state.dart';
 
 class BoardEntry {
-  BoardEntry(this.uid, this.name, this.xp, this.streak, {this.pro = false, this.founder = false});
+  BoardEntry(this.uid, this.name, this.xp, this.streak, {this.pro = false});
   final String uid, name;
   final int xp, streak;
   final bool pro;
 
-  /// Kurucu üye: sıralamada "KURUCU" etiketi.
-  final bool founder;
-
-  // Önbellekte Pro alanı: 0 yok, 1 Pro, 2 kurucu üye (eski önbellekler 0/1 yazar).
-  String encode() => [uid, xp, streak, founder ? 2 : (pro ? 1 : 0), name].join('|');
+  String encode() => [uid, xp, streak, pro ? 1 : 0, name].join('|');
 
   static BoardEntry? decode(String s) {
     final parts = s.split('|');
@@ -30,8 +26,7 @@ class BoardEntry {
       parts.sublist(4).join('|'),
       int.tryParse(parts[1]) ?? 0,
       int.tryParse(parts[2]) ?? 0,
-      pro: parts[3] == '1' || parts[3] == '2',
-      founder: parts[3] == '2',
+      pro: parts[3] == '1',
     );
   }
 }
@@ -171,7 +166,6 @@ class Cloud {
           'xp': p.xp,
           'streak': p.shownStreak,
           'pro': p.pro,
-          'founder': p.pro && p.founder,
           'updated': FieldValue.serverTimestamp(),
         }, SetOptions(merge: true)),
         if (p.shownWeekXp > 0)
@@ -180,7 +174,6 @@ class Cloud {
             'xp': p.shownWeekXp,
             'streak': p.shownStreak,
             'pro': p.pro,
-            'founder': p.pro && p.founder,
             'updated': FieldValue.serverTimestamp(),
           }, SetOptions(merge: true)),
       ];
@@ -358,7 +351,6 @@ class Cloud {
       'reviewDue': p.reviewDue.length,
       'pro': p.pro,
       'proSource': {'store': p.storePro, 'grant': p.grantPro, 'pin': p.pinPro},
-      'founder': p.founder,
       'lessonHearts': p.lessonHearts,
       'unlimitedHearts': p.unlimitedHearts,
       'boardHidden': p.boardHidden,
@@ -410,7 +402,6 @@ class Cloud {
         xp is num ? xp.toInt() : 0,
         streak is num ? streak.toInt() : 0,
         pro: m['pro'] == true,
-        founder: m['pro'] == true && m['founder'] == true,
       );
     }).toList();
   }
