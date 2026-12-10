@@ -145,6 +145,37 @@ class _PaywallScreenState extends State<PaywallScreen> {
     return '$go · ${intro.priceString}${intro.cycles > 1 ? perUnit(intro.periodUnit) : ''}';
   }
 
+  Widget _introBanner(Store s, PackageType ot) {
+    final pkg = s.package(ot)!;
+    final intro = s.introFor(pkg)!;
+    final free = intro.price <= 0;
+    final pct = free ? null : introDiscountPercent(intro, pkg.storeProduct, ot);
+    return _OfferBanner(
+      badge: free ? t('ÜCRETSİZ DENEME', 'FREE TRIAL') : pct != null ? t('%{0} İNDİRİM', '{0}% OFF', [pct]) : null,
+      price: free ? t('Ücretsiz', 'Free') : '${intro.priceString}${intro.cycles > 1 ? perUnit(intro.periodUnit) : ''}',
+      oldPrice: '${pkg.storeProduct.priceString}${perPackage(ot)}',
+      terms: introTerms(intro, pkg.storeProduct, ot),
+      onTap: () {
+        setState(() => _plan = ot);
+        if (!s.busy) s.buy(pkg);
+      },
+    );
+  }
+
+  Widget _promoBanner(Store s, Package promo) {
+    final p = promo.storeProduct, regular = s.package(PackageType.annual)!.storeProduct;
+    final pct = ((1 - p.price / regular.price) * 100).round();
+    return _OfferBanner(
+      badge: pct >= 5 ? t('%{0} İNDİRİM', '{0}% OFF', [pct]) : null,
+      price: '${p.priceString}${perPackage(PackageType.annual)}',
+      oldPrice: '${regular.priceString}${perPackage(PackageType.annual)}',
+      terms: t('Yıllık plan, her yıl {0} olarak yenilenir', 'Yearly plan, renews at {0} every year', [p.priceString]),
+      onTap: () {
+        if (!s.busy) s.buy(promo);
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -229,16 +260,12 @@ class _PaywallScreenState extends State<PaywallScreen> {
             ),
           // Sınırlı süreli indirim: planların üstünde ayrı, göze çarpan bir alan. Seçili planda indirim yoksa
           // indirimli ilk plan gösterilir; dokununca o plan seçilir ve satın alma hemen başlar.
-          if (_offerType(s, plans, selected) case final ot?) ...[
-            _OfferBanner(
-              type: ot,
-              pkg: s.package(ot)!,
-              intro: s.introFor(s.package(ot)!)!,
-              onTap: () {
-                setState(() => _plan = ot);
-                if (!s.busy) s.buy(s.package(ot)!);
-              },
-            ),
+          // Ayrı indirimli yıllık teklif varsa o gösterilir; dokununca doğrudan o ürün satın alınır.
+          if (s.promo case final promo?) ...[
+            _promoBanner(s, promo),
+            const SizedBox(height: 12),
+          ] else if (_offerType(s, plans, selected) case final ot?) ...[
+            _introBanner(s, ot),
             const SizedBox(height: 12),
           ],
           for (final pt in plans) ...[
@@ -360,17 +387,13 @@ class _FeatureGlance extends StatelessWidget {
 
 /// Paywall'ın en göze çarpan yeri: sınırlı süreli indirim ya da ücretsiz deneme.
 class _OfferBanner extends StatelessWidget {
-  const _OfferBanner({required this.type, required this.pkg, required this.intro, required this.onTap});
-  final PackageType type;
-  final Package pkg;
-  final IntroductoryPrice intro;
+  const _OfferBanner({required this.price, required this.oldPrice, required this.terms, required this.onTap, this.badge});
+  final String? badge;
+  final String price, oldPrice, terms;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final free = intro.price <= 0;
-    final pct = free ? null : introDiscountPercent(intro, pkg.storeProduct, type);
-    final badge = free ? t('ÜCRETSİZ DENEME', 'FREE TRIAL') : pct != null ? t('%{0} İNDİRİM', '{0}% OFF', [pct]) : null;
     return Semantics(
       button: true,
       child: GestureDetector(
@@ -395,20 +418,20 @@ class _OfferBanner extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
                   decoration: BoxDecoration(color: _gold, borderRadius: BorderRadius.circular(10)),
-                  child: Text(badge, style: ts(13, 900, _goldInk, 1, .4)),
+                  child: Text(badge!, style: ts(13, 900, _goldInk, 1, .4)),
                 ),
             ]),
             const SizedBox(height: 8),
             Wrap(crossAxisAlignment: WrapCrossAlignment.end, spacing: 8, runSpacing: 2, children: [
-              Text(free ? t('Ücretsiz', 'Free') : '${intro.priceString}${intro.cycles > 1 ? perUnit(intro.periodUnit) : ''}', style: ts(26, 900, Colors.white, 1.1)),
+              Text(price, style: ts(26, 900, Colors.white, 1.1)),
               Padding(
                 padding: const EdgeInsets.only(bottom: 3),
-                child: Text('${pkg.storeProduct.priceString}${perPackage(type)}',
+                child: Text(oldPrice,
                     style: ts(15, 800, const Color(0xCCFFFFFF)).copyWith(decoration: TextDecoration.lineThrough, decorationColor: Colors.white, decorationThickness: 2)),
               ),
             ]),
             const SizedBox(height: 4),
-            Text(introTerms(intro, pkg.storeProduct, type), style: ts(13.5, 800, Colors.white, 1.3)),
+            Text(terms, style: ts(13.5, 800, Colors.white, 1.3)),
             const SizedBox(height: 2),
             Text(t('Bu fiyat yalnızca yeni abonelere ve kısa bir süre için geçerli.', 'This price is for new subscribers only and for a limited time.'), style: ts(12, 700, const Color(0xE6FFFFFF), 1.3)),
           ]),

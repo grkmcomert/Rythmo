@@ -17,6 +17,10 @@ class Cfg {
   /// RevenueCat'teki entitlement tanımlayıcısı. Pro: entitlements["ritmo_pro"].isActive.
   static const entitlement = 'ritmo_pro';
 
+  /// Ayrı, indirimli yıllık teklif: RevenueCat'te current offering'e bu tanımlayıcıyla eklenen Custom paket.
+  /// Ürünü App Store Connect'te normal yıllıkla aynı abonelik grubunda ayrı bir yıllık abonelik olarak açılır.
+  static const promoPackage = 'promo_annual';
+
   // ── AdMob ───────────────────────────────────────────────────
   static const _androidBanner = 'ca-app-pub-7480771330660307/1051133800';
   static const _androidRewarded = 'ca-app-pub-7480771330660307/5727996980';

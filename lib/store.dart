@@ -40,6 +40,19 @@ class Store extends ChangeNotifier {
     return null;
   }
 
+  /// Ayrı indirimli yıllık teklif paketi; yoksa ya da normal yıllıktan ucuz değilse null.
+  Package? get promo {
+    final o = offering;
+    if (o == null) return null;
+    Package? found;
+    for (final p in o.availablePackages) {
+      if (p.identifier == Cfg.promoPackage) found = p;
+    }
+    final regular = package(PackageType.annual)?.storeProduct;
+    if (found == null || regular == null) return found;
+    return found.storeProduct.price < regular.price ? found : null;
+  }
+
   Future<bool> _configured() => _ready?.future ?? Future.value(false);
 
   Future<void> init() async {
