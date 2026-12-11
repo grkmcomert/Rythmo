@@ -414,6 +414,73 @@ void main() {
       await Progress.i.load();
       expect(Progress.i.atlasEver, isFalse);
     });
+
+    test('Göç: önceki içerik sürümünün atlasını bitiren rozeti korur', () async {
+      final atlas = [
+        for (final u in kUnits)
+          for (final l in u.allLessons)
+            if (l.kind == LessonKind.rhythm) '${l.id}:3',
+      ];
+      SharedPreferences.setMockInitialValues({'done': atlas, 'contentV': 2});
+      await Progress.i.load();
+      expect(Progress.i.atlasEver, isTrue);
+      expect(Progress.i.contentV, Progress.contentVersion);
+      SharedPreferences.setMockInitialValues({'done': atlas.skip(1).toList(), 'contentV': 2});
+      await Progress.i.load();
+      expect(Progress.i.atlasEver, isFalse);
+    });
+  });
+
+  group('Gerisine yeni ders eklenen kullanıcı', () {
+    test('Sıradaki ders kaldığı yer olur, yeni ders açık kalır', () {
+      for (final id in ['c_dalga', 'c_kagit', 'c_okuma', 'r_nsr', 'r_sinBrady']) {
+        Progress.i.stars[id] = 3;
+      }
+      expect(currentLesson()?.id, 'r_sinTachy');
+      final kalp = kAllLessons.firstWhere((l) => l.id == 'c_kalp');
+      expect(isUnlocked(kalp), isTrue);
+      expect(isUnlocked(kAllLessons.firstWhere((l) => l.id == 'r_sinArr')), isFalse);
+    });
+
+    test('Sıfırdan başlayan kullanıcı ilk dersten başlar', () {
+      expect(currentLesson(), kAllLessons.first);
+      expect(kAllLessons.where(isNewBehind), isEmpty);
+    });
+
+    test('YENİ etiketi yalnızca kullanıcının geçtiği yere eklenmiş derste çıkar', () {
+      // Sinüs bölümünün ortasındaki kullanıcı: en baştaki kalp dersi geride kaldı, Sinüs Durması henüz önünde.
+      for (final id in ['c_dalga', 'c_kagit', 'c_okuma', 'r_nsr', 'r_sinBrady']) {
+        Progress.i.stars[id] = 3;
+      }
+      expect(kAllLessons.where(isNewBehind).map((l) => l.id).toList(), ['c_kalp']);
+      // Kalp dersini bitirince etiket kalkar.
+      Progress.i.stars['c_kalp'] = 3;
+      expect(kAllLessons.where(isNewBehind), isEmpty);
+    });
+
+    test('Her şeyi bitirmiş kullanıcıda sıradaki yeni derste etiket yok, geridekilerde var', () {
+      Progress.i.pro = true;
+      for (final l in kAllLessons) {
+        if (!l.addedLater) Progress.i.stars[l.id] = 3;
+      }
+      final fresh = kAllLessons.where((l) => l.addedLater).toList();
+      expect(currentLesson(), fresh.first);
+      expect(kAllLessons.where(isNewBehind).toList(), fresh.skip(1).toList());
+    });
+
+    test('Tam Atlas rozeti kazanılınca kalıcı olur', () async {
+      SharedPreferences.setMockInitialValues({});
+      await Progress.i.load();
+      Lang.i.code = 'tr';
+      final rhythmLessons = kAllLessons.where((l) => l.kind == LessonKind.rhythm).toList();
+      for (final l in rhythmLessons.skip(1)) {
+        Progress.i.stars[l.id] = 3;
+      }
+      expect(Progress.i.atlasEver, isFalse);
+      await Progress.i.finishLesson(rhythmLessons.first.id, 3, 10);
+      expect(atlasComplete(), isTrue);
+      expect(Progress.i.atlasEver, isTrue);
+    });
   });
 
   group('Sıfırdan başlayan kullanıcı', () {

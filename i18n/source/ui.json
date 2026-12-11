@@ -3135,115 +3135,121 @@
     "k": "e4ddcdb1",
     "en": "Streak freezes: {0}",
     "tr": "Seri koruma: {0}",
-    "ctx": "screens_home.dart:648"
+    "ctx": "screens_home.dart:649"
   },
   {
     "k": "a8ad8035",
     "en": "Daily goal",
     "tr": "Günlük hedef",
-    "ctx": "screens_home.dart:664"
+    "ctx": "screens_home.dart:665"
   },
   {
     "k": "08798799",
     "en": "Unit {0}",
     "tr": "Bölüm {0}",
-    "ctx": "screens_home.dart:697"
+    "ctx": "screens_home.dart:698"
   },
   {
     "k": "31a3c688",
     "en": "1 lesson left!",
     "tr": "1 ders kaldı!",
-    "ctx": "screens_home.dart:720"
+    "ctx": "screens_home.dart:721"
+  },
+  {
+    "k": "aad4ae31",
+    "en": "NEW",
+    "tr": "YENİ",
+    "ctx": "screens_home.dart:842"
   },
   {
     "k": "a3ce9eb4",
     "en": "Mixed questions from the rhythms in this unit.",
     "tr": "Bu bölümde öğrendiğin ritimlerle ilgili karışık sorular.",
-    "ctx": "screens_home.dart:856"
+    "ctx": "screens_home.dart:876"
   },
   {
     "k": "e49916a0",
     "en": "This unit unlocks with {0} Pro: {1}.",
     "tr": "{1} bölümünü {0} Pro ile açabilirsin.",
-    "ctx": "screens_home.dart:892"
+    "ctx": "screens_home.dart:912"
   },
   {
     "k": "bc88080f",
     "en": "Finish the previous lesson to unlock this one.",
     "tr": "Bu dersi açmak için önceki dersi tamamla.",
-    "ctx": "screens_home.dart:893"
+    "ctx": "screens_home.dart:913"
   },
   {
     "k": "dbe21476",
     "en": "{0} decision steps",
     "tr": "{0} karar adımı",
-    "ctx": "screens_home.dart:902"
+    "ctx": "screens_home.dart:922"
   },
   {
     "k": "98e4fec4",
     "en": "{0} questions",
     "tr": "{0} soru",
-    "ctx": "screens_home.dart:902"
+    "ctx": "screens_home.dart:922"
   },
   {
     "k": "ec63b7f4",
     "en": "GO PRO",
     "tr": "PRO’YA GEÇ",
-    "ctx": "screens_home.dart:910"
+    "ctx": "screens_home.dart:930"
   },
   {
     "k": "5cdc9052",
     "en": "REPLAY",
     "tr": "TEKRAR ET",
-    "ctx": "screens_home.dart:916"
+    "ctx": "screens_home.dart:936"
   },
   {
     "k": "84b43613",
     "en": "LOCKED",
     "tr": "KİLİTLİ",
-    "ctx": "screens_home.dart:916"
+    "ctx": "screens_home.dart:936"
   },
   {
     "k": "22bdb3f8",
     "en": "Finish at least 2 rhythm lessons first to unlock the 60-second round.",
     "tr": "60 saniye turu için önce en az 2 ritim dersi bitir.",
-    "ctx": "screens_home.dart:942"
+    "ctx": "screens_home.dart:962"
   },
   {
     "k": "4d1fe12e",
     "en": "60 Seconds",
     "tr": "60 Saniye",
-    "ctx": "screens_home.dart:962"
+    "ctx": "screens_home.dart:982"
   },
   {
     "k": "f24d3440",
     "en": "Your record is {0}. Can you beat it?",
     "tr": "Rekorun {0}. Kırabilir misin?",
-    "ctx": "screens_home.dart:966"
+    "ctx": "screens_home.dart:986"
   },
   {
     "k": "87f2ff58",
     "en": "A race against the clock. Set your first record!",
     "tr": "60 saniyede kaç ritim tanıyabilirsin?",
-    "ctx": "screens_home.dart:966"
+    "ctx": "screens_home.dart:986"
   },
   {
     "k": "d46e702f",
     "en": "Unlocks after 2 rhythm lessons.",
     "tr": "2 ritim dersi bitirince açılır.",
-    "ctx": "screens_home.dart:967"
+    "ctx": "screens_home.dart:987"
   },
   {
     "k": "3e8ff0e7",
     "en": "Finish a few rhythm lessons first. Practice only asks about rhythms you have learned.",
     "tr": "Önce birkaç ritim dersi tamamla. Burada öğrendiğin ritimlerle alıştırma yapacaksın.",
-    "ctx": "screens_home.dart:993"
+    "ctx": "screens_home.dart:1013"
   },
   {
     "k": "92b304b4",
     "en": "You need to have learned at least two of the rhythms in this round.",
     "tr": "Bu turdaki ritimlerden en az ikisini öğrenmen gerekiyor.",
-    "ctx": "screens_home.dart:994"
+    "ctx": "screens_home.dart:1014"
   },
   {
     "k": "bdb20c7d",

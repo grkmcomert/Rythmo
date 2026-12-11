@@ -555,7 +555,8 @@ class _PathPageState extends State<PathPage> {
                     child: _Node(
                       lesson: l,
                       unit: u,
-                      state: isDone ? 2 : (proLocked ? 3 : (isCur ? 1 : 0)),
+                      state: isDone ? 2 : (proLocked ? 3 : (isCur ? 1 : (isUnlocked(l) ? 4 : 0))),
+                      fresh: !proLocked && isNewBehind(l, cur),
                       stars: p.starsOf(l.id),
                       onTap: () => _openSheet(context, l, u),
                     ),
@@ -739,11 +740,14 @@ class _UnitHeader extends StatelessWidget {
 }
 
 class _Node extends StatefulWidget {
-  const _Node({required this.lesson, required this.unit, required this.state, required this.stars, required this.onTap});
+  const _Node({required this.lesson, required this.unit, required this.state, required this.stars, required this.onTap, this.fresh = false});
   final Lesson lesson;
   final Unit unit;
-  final int state; // 0 kilitli, 1 sıradaki, 2 tamam, 3 Pro kilidi
+  final int state; // 0 kilitli, 1 sıradaki, 2 tamam, 3 Pro kilidi, 4 açık (sonradan eklenmiş, henüz yapılmamış)
   final int stars;
+
+  /// Kullanıcının geçtiği yere sonradan eklenmiş ders: sağ üstte "YENİ" etiketi (bkz. [isNewBehind]).
+  final bool fresh;
   final VoidCallback onTap;
 
   @override
@@ -822,6 +826,22 @@ class _NodeState extends State<_Node> with SingleTickerProviderStateMixin {
                   ]),
                 ),
               if (widget.state == 3) const Positioned(bottom: 0, child: ProTag()),
+              if (widget.fresh)
+                Positioned(
+                  top: 0,
+                  left: 72,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      // PRO etiketi sarı; YENİ onunla karışmasın diye uygulamanın ana renginde.
+                      color: C.heart,
+                      borderRadius: BorderRadius.circular(8),
+                      border: Border.all(color: Colors.white, width: 2),
+                      boxShadow: const [BoxShadow(color: C.heartDark, offset: Offset(0, 2))],
+                    ),
+                    child: Text(t('YENİ', 'NEW'), maxLines: 1, softWrap: false, style: ts(11.5, 900, Colors.white, 1, .6)),
+                  ),
+                ),
               if (cur)
                 Positioned(
                   top: -30 - 3 * v,

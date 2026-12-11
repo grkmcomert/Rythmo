@@ -99,7 +99,7 @@ class Progress extends ChangeNotifier {
   final Set<String> variantsSeen = {};
 
   /// İçerik sürümü: sürüm değişince eski kullanıcının kazanımları bir kez korunur (bkz. [load]).
-  static const contentVersion = 2;
+  static int get contentVersion => kContentVersion;
   int contentV = 0;
 
   /// "Tam Atlas" rozeti bir kez kazanıldıysa, sonradan yeni ritim eklense de kalır.
@@ -195,10 +195,11 @@ class Progress extends ChangeNotifier {
     final before = '$lastDay|$weekId|$league';
     _applyFreezes();
     _rollWeek();
-    // Göç (bir kez): önceki sürümde bütün ritim derslerini bitirmiş kullanıcı "Tam Atlas" rozetini kaybetmesin.
+    // Göç (sürüm başına bir kez): önceki içerikteki bütün ritim derslerini bitirmiş kullanıcı,
+    // yeni ritim dersleri geldi diye "Tam Atlas" rozetini kaybetmesin.
     var migrated = false;
     if (contentV < contentVersion) {
-      if (legacyAtlasDone()) atlasEver = true;
+      if (atlasDoneAt(contentV)) atlasEver = true;
       contentV = contentVersion;
       migrated = true;
     }
@@ -467,6 +468,8 @@ class Progress extends ChangeNotifier {
     if (record) {
       final old = stars[id] ?? 0;
       if (starCount > old) stars[id] = starCount;
+      // Rozet bir kez kazanılınca kalıcı: sonradan yeni ritim dersi gelse de geri alınmaz.
+      if (!atlasEver && atlasComplete()) atlasEver = true;
     }
     lessonsSinceAd++;
     await _save();
