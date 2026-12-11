@@ -1,0 +1,123 @@
+# Rhythmo → App Store Connect, Codemagic ile (GitHub Actions dakikaları bitti).
+# GitHub'daki "App Store'a yükle" akışının (.github/workflows/ios-release.yml) aynısı.
+#
+# Codemagic'e yeni değer eklemek gerekmez, ekip ayarları yeterli:
+#   - App Store Connect bağlantısı "gow" (Team settings > Integrations > Developer Portal)
+#   - Ekipte kayıtlı dağıtım sertifikası (Team settings > Code signing identities); ios_signing onu
+#     anahtarlığa kurar, tool/asc/make_profile.py aynı sertifikayla Rhythmo profilini bulur ya da oluşturur.
+#
+# Sırasıyla:
+#   1. Sürüm: vX.Y.Z etiketinden başladıysa etiketteki sürüm, yoksa pubspec.yaml'daki sürüm.
+#   2. İmzalı evrensel IPA (iPhone + iPad; Apple Silicon Mac'te "Designed for iPad") ve App Store Connect'e yükleme
+#   3. Mağaza sayfası fastlane ile (fastlane/Fastfile, "listing" yolu): tüm dillerde ad, alt başlık, açıklama,
+#      anahtar kelimeler, sürüm notları (fastlane/metadata) ve iPhone 6,9" + iPad 13" ekran görüntüleri
+#   4. İşlenen derleme aynı sürüme bağlanır. tool/asc/attach_build.py
+# İncelemeye GÖNDERMEZ: gönderim App Store Connect'te senin onayınla yapılır.
+#
+# Başlatmak: Codemagic > Rythmo > Start new build > main > "Rhythmo - App Store'a yükle".
+# Ya da vX.Y.Z etiketi push'lanınca kendiliğinden başlar.
+
+workflows:
+  rythmo-ios:
+    name: Rhythmo - App Store'a yükle
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    integrations:
+      app_store_connect: gow
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: 'v*'
+          include: true
+    environment:
+      flutter: stable
+      xcode: latest
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.grkmcomert.ambulance
+      vars:
+        APP_STORE_APP_ID: "6826685675"
+        BUNDLE_ID: com.grkmcomert.rythmo
+        FASTLANE_SKIP_UPDATE_CHECK: "1"
+        FASTLANE_HIDE_CHANGELOG: "1"
+        LANG: en_US.UTF-8
+        LC_ALL: en_US.UTF-8
+    scripts:
+      - name: Araçlar
+        script: |
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests \
+            || python3 -m pip install --quiet pyjwt cryptography requests
+          command -v fastlane >/dev/null || gem install fastlane --no-document
+          fastlane --version
+          app-store-connect --version
+      - name: Mağaza dosyalarını denetle
+        script: python3 tool/asc/asc_store.py check
+      - name: Sürüm (etiket, yoksa pubspec.yaml)
+        script: |
+          set -euo pipefail
+          PUBSPEC=$(grep '^version:' pubspec.yaml | sed 's/version: *//; s/+.*//')
+          export VERSION_OVERRIDE="${CM_TAG:-$PUBSPEC}"
+          OUT=$(mktemp)
+          VERSION=$(GITHUB_OUTPUT="$OUT" python3 tool/asc/next_version.py | tail -1)
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Sürüm belirlenemedi: $VERSION"; exit 1; }
+          FIRST=$(grep '^first_release=' "$OUT" | cut -d= -f2)
+          echo "APP_VERSION=$VERSION" >> "$CM_ENV"
+          echo "FIRST_RELEASE=${FIRST:-false}" >> "$CM_ENV"
+          echo "Sürüm: $VERSION"
+      - name: Bağımlılıklar
+        script: |
+          set -euo pipefail
+          flutter --version
+          flutter pub get
+          flutter build ios --config-only --release --no-codesign
+      - name: iPhone + iPad denetimi
+        script: |
+          set -euo pipefail
+          PBX=ios/Runner.xcodeproj/project.pbxproj
+          sed -i '' 's/TARGETED_DEVICE_FAMILY = 1;/TARGETED_DEVICE_FAMILY = "1,2";/' "$PBX"
+          grep -q 'TARGETED_DEVICE_FAMILY = "1,2"' "$PBX" || { echo "iPad hedefi kapalı"; exit 1; }
+          for o in Portrait PortraitUpsideDown LandscapeLeft LandscapeRight; do
+            /usr/libexec/PlistBuddy -c 'Print :UISupportedInterfaceOrientations~ipad' ios/Runner/Info.plist | grep -q "UIInterfaceOrientation$o$" \
+              || { echo "Info.plist: iPad için UIInterfaceOrientation$o eksik"; exit 1; }
+          done
+      - name: İmzalama
+        script: |
+          set -euo pipefail
+          python3 tool/asc/make_profile.py
+          xcode-project use-profiles
+      - name: Derleme numarası
+        script: |
+          set -euo pipefail
+          LATEST=$(app-store-connect get-latest-build-number "$APP_STORE_APP_ID" 2>/dev/null | tail -1 || true)
+          [[ "$LATEST" =~ ^[0-9]+$ ]] || LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APP_ID" 2>/dev/null | tail -1 || echo 0)
+          [[ "$LATEST" =~ ^[0-9]+$ ]] || LATEST=0
+          echo "BUILD_NUMBER=$((LATEST + 1))" >> "$CM_ENV"
+          echo "Sürüm $APP_VERSION ($((LATEST + 1))), önceki derleme: $LATEST"
+      - name: IPA
+        script: |
+          set -euo pipefail
+          flutter build ipa --release \
+            --build-name="$APP_VERSION" \
+            --build-number="$BUILD_NUMBER" \
+            --export-options-plist="$HOME/export_options.plist"
+          rm -rf build/ipa_check
+          unzip -q -o build/ios/ipa/*.ipa -d build/ipa_check
+          APP=$(ls -d build/ipa_check/Payload/*.app)
+          V=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")
+          [ "$V" = "$APP_VERSION" ] || { echo "IPA sürümü $V, beklenen $APP_VERSION"; exit 1; }
+          /usr/libexec/PlistBuddy -c 'Print :UIDeviceFamily' "$APP/Info.plist"
+      - name: App Store Connect'e yükle
+        script: app-store-connect publish --path "$(ls build/ios/ipa/*.ipa | head -1)"
+      - name: Mağaza sayfası (fastlane, metinler + görseller)
+        script: |
+          set -euo pipefail
+          # Hiç yayınlanmamış uygulamada "Bu sürümde neler var" alanı yazılamaz.
+          [ "$FIRST_RELEASE" = "true" ] && rm -f fastlane/metadata/*/release_notes.txt
+          fastlane ios listing version:"$APP_VERSION" shots:true
+      - name: Derlemeyi sürüme bağla
+        script: python3 tool/asc/attach_build.py
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
