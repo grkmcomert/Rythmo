@@ -28,7 +28,13 @@ RELEASED = {"READY_FOR_SALE", "READY_FOR_DISTRIBUTION", "REPLACED_WITH_NEW_VERSI
 
 
 def private_key() -> str:
-    raw = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip().strip('"').replace("\\n", "\n")
+    # Codemagic bağlantısı anahtarı '@file:yol' ya da '@env:AD' biçiminde de verebilir.
+    raw = os.environ["APP_STORE_CONNECT_PRIVATE_KEY"].strip()
+    if raw.startswith("@file:"):
+        raw = open(os.path.expanduser(raw[6:]), encoding="utf-8").read()
+    elif raw.startswith("@env:"):
+        raw = os.environ[raw[5:]]
+    raw = raw.strip().strip('"').replace("\\n", "\n")
     body = re.sub(r"-----(BEGIN|END)[A-Z ]*-----", "", raw)
     body = re.sub(r"\s+", "", body)
     lines = "\n".join(body[i:i + 64] for i in range(0, len(body), 64))
