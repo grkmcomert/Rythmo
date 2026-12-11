@@ -126,6 +126,8 @@ class _BoardPageState extends State<BoardPage> {
             padding: const EdgeInsets.fromLTRB(Space.lg, Space.xl, Space.lg, Space.xl),
             children: [
               Row(children: [
+                const Sticker('m_trophy', size: 64, float: true),
+                const SizedBox(width: 8),
                 Expanded(child: Text(kIsWeb ? t('İlerlemem', 'My progress') : t('Sıralama', 'Leaderboard'), style: Txt.h1)),
                 if (!kIsWeb) IconButton(
                   onPressed: _loading ? null : _load,
@@ -182,7 +184,7 @@ class _BoardPageState extends State<BoardPage> {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 24),
                   child: Column(children: [
-                    const Pulsi(size: 120, mood: PulsiMood.sad),
+                    const Sticker('m_sad', size: 130),
                     const SizedBox(height: 8),
                     Text(
                       t('Sıralama yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.', 'The leaderboard could not be loaded. Check your connection and try again.'),
@@ -197,7 +199,7 @@ class _BoardPageState extends State<BoardPage> {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 30),
                   child: Column(children: [
-                    const Pulsi(size: 120),
+                    const Sticker('m_sleep', size: 130, float: true),
                     const SizedBox(height: 8),
                     Text(t('Sıralamada henüz kimse yok. Bir ders tamamlayarak ilk sıraya yerleşebilirsin.', 'No one here yet. Finish a lesson and be the first!'), style: Txt.bodySoft, textAlign: TextAlign.center),
                   ]),

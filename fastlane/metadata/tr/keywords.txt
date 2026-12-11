@@ -1,1 +1,1 @@
-ecg,aritmi,elektrokardiyografi,kalp,hemşirelik,paramedik,att,acls,taşikardi,bradikardi,ders,tıp,konu
+ekg,aritmi,elektrokardiyografi,kalp,hemşirelik,paramedik,att,acls,taşikardi,duolingo,ders,tıp,ritim

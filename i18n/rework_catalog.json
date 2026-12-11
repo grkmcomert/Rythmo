@@ -777,3076 +777,3363 @@
     "part": "course"
   },
   {
-    "k": "9faa71ad",
-    "en": "Meet your heart",
-    "tr": "Kalbinle tanış",
-    "ctx": "course.dart:1206",
+    "k": "0079f030",
+    "en": "A map of the heart",
+    "tr": "Kalbin haritası",
+    "ctx": "course.dart:1207",
     "part": "course"
   },
   {
-    "k": "5ee565c7",
-    "en": "The heart is a muscle pump with four chambers.",
-    "tr": "Kalp, dört odacığı olan kaslı bir pompadır.",
-    "ctx": "course.dart:1208",
-    "part": "course"
-  },
-  {
-    "k": "75b17238",
-    "en": "The two upper chambers are the atria. They receive blood coming back to the heart.",
-    "tr": "Üstteki iki odacık atriyumdur (kulakçık). Kalbe dönen kanı karşılarlar.",
+    "k": "8a240d9d",
+    "en": "The heart has four chambers: two atria on top and two ventricles below.",
+    "tr": "Kalbin dört odacığı var: üstte iki atriyum, altta iki ventrikül.",
     "ctx": "course.dart:1209",
     "part": "course"
   },
   {
-    "k": "0fb8e9ef",
-    "en": "The two lower chambers are the ventricles. They pump blood out of the heart, so their walls are thicker.",
-    "tr": "Alttaki iki odacık ventrikül (karıncık). Kanı kalpten dışarı pompalarlar, bu yüzden duvarları daha kalındır.",
+    "k": "41ddf4bf",
+    "en": "The right side sends oxygen-poor blood from the body to the lungs.",
+    "tr": "Sağ taraf vücuttan dönen oksijensiz kanı akciğerlere gönderir.",
+    "ctx": "course.dart:1210",
+    "part": "course"
+  },
+  {
+    "k": "c3430dbe",
+    "en": "The left side pumps oxygen-rich blood from the lungs through the aorta to the whole body.",
+    "tr": "Sol taraf akciğerlerden gelen oksijenli kanı aortla bütün vücuda pompalar.",
     "ctx": "course.dart:1211",
     "part": "course"
   },
   {
-    "k": "5936cd4b",
-    "en": "You are looking at the heart from the front, so its right side is on your left.",
-    "tr": "Resimde kalbe önden bakıyorsun: kalbin sağ tarafı senin solunda kalır.",
-    "ctx": "course.dart:1213",
+    "k": "df11abfc",
+    "en": "The valves keep blood flowing in one direction.",
+    "tr": "Kapaklar kanın hep aynı yöne akmasını sağlar.",
+    "ctx": "course.dart:1212",
     "part": "course"
   },
   {
-    "k": "35631971",
-    "en": "The right side: body to lungs",
-    "tr": "Sağ taraf: vücuttan akciğerlere",
-    "ctx": "course.dart:1220",
+    "k": "151e7ecf",
+    "en": "In the drawing the right side of the heart is on your left, because you are facing the patient.",
+    "tr": "Çizimde kalbin sağ tarafı solda durur, çünkü hastaya karşıdan bakıyorsun.",
+    "ctx": "course.dart:1215",
     "part": "course"
   },
   {
-    "k": "24575ccc",
-    "en": "Blood that has given its oxygen to the body is dark red. It is not blue; books only color it blue to tell it apart.",
-    "tr": "Oksijenini vücuda bırakmış kan koyu kırmızıdır. Mavi değildir; kitaplar onu sadece ayırt edilsin diye maviye boyar.",
-    "ctx": "course.dart:1222",
-    "part": "course"
-  },
-  {
-    "k": "484447f3",
-    "en": "This blood enters the right atrium through three openings: the superior vena cava, the inferior vena cava and the coronary sinus.",
-    "tr": "Bu kan sağ atriyuma üç yerden girer: üst ana toplardamar, alt ana toplardamar ve koroner sinüs.",
-    "ctx": "course.dart:1224",
-    "part": "course"
-  },
-  {
-    "k": "54071dcc",
-    "en": "It passes the tricuspid valve into the right ventricle.",
-    "tr": "Triküspit kapaktan geçip sağ ventriküle iner.",
-    "ctx": "course.dart:1226",
-    "part": "course"
-  },
-  {
-    "k": "58591c6c",
-    "en": "The right ventricle pushes it through the pulmonary valve into the pulmonary artery, which leads to the lungs.",
-    "tr": "Sağ ventrikül onu pulmoner kapaktan geçirip akciğer atardamarıyla akciğerlere gönderir.",
-    "ctx": "course.dart:1227",
-    "part": "course"
-  },
-  {
-    "k": "9ff1bfb1",
-    "en": "The right side pumps blood to the lungs. The left side pumps it to the whole body.",
-    "tr": "Sağ taraf kanı akciğerlere, sol taraf bütün vücuda pompalar.",
-    "ctx": "course.dart:1232",
-    "part": "course"
-  },
-  {
-    "k": "eaa5db10",
-    "en": "The left side: lungs to body",
-    "tr": "Sol taraf: akciğerlerden vücuda",
-    "ctx": "course.dart:1236",
-    "part": "course"
-  },
-  {
-    "k": "ececcd2f",
-    "en": "Blood that has picked up oxygen in the lungs is bright red.",
-    "tr": "Akciğerde oksijen almış kan parlak kırmızıdır.",
-    "ctx": "course.dart:1238",
-    "part": "course"
-  },
-  {
-    "k": "9241c9f5",
-    "en": "Four pulmonary veins, two from each lung, bring it into the left atrium.",
-    "tr": "Dört akciğer toplardamarı (her akciğerden ikişer) bu kanı sol atriyuma getirir.",
-    "ctx": "course.dart:1239",
-    "part": "course"
-  },
-  {
-    "k": "410171b3",
-    "en": "It passes the mitral valve into the left ventricle.",
-    "tr": "Mitral kapaktan geçip sol ventriküle iner.",
-    "ctx": "course.dart:1241",
-    "part": "course"
-  },
-  {
-    "k": "2f222c82",
-    "en": "The left ventricle pushes it through the aortic valve into the aorta, the body’s main artery. It sends blood to the whole body, so its wall is the thickest.",
-    "tr": "Sol ventrikül onu aort kapağından geçirip vücudun ana atardamarı olan aorta gönderir. Kanı bütün vücuda yetiştirdiği için duvarı en kalın odacıktır.",
-    "ctx": "course.dart:1242",
-    "part": "course"
-  },
-  {
-    "k": "430fb972",
-    "en": "One beat, two steps",
-    "tr": "Bir atım, iki adım",
-    "ctx": "course.dart:1249",
-    "part": "course"
-  },
-  {
-    "k": "b2406d24",
-    "en": "Both sides of the heart work at the same time.",
-    "tr": "Kalbin iki tarafı aynı anda çalışır.",
-    "ctx": "course.dart:1251",
-    "part": "course"
-  },
-  {
-    "k": "02a013c4",
-    "en": "First the two atria squeeze and top up the ventricles.",
-    "tr": "Önce iki atriyum sıkışır ve ventrikülleri doldurur.",
-    "ctx": "course.dart:1252",
-    "part": "course"
-  },
-  {
-    "k": "6173e0a4",
-    "en": "A split second later the two ventricles squeeze and send blood to the lungs and the body.",
-    "tr": "Bir an sonra iki ventrikül sıkışır ve kanı akciğerlere ve vücuda gönderir.",
-    "ctx": "course.dart:1253",
-    "part": "course"
-  },
-  {
-    "k": "b9c2ae5f",
-    "en": "Then the heart relaxes and fills again. At rest this happens 60-100 times a minute.",
-    "tr": "Sonra kalp gevşer ve yeniden dolar. Dinlenirken bu, dakikada 60-100 kez olur.",
-    "ctx": "course.dart:1255",
-    "part": "course"
-  },
-  {
-    "k": "84a20187",
-    "en": "The ECG draws the small electrical signal that starts every beat. In the next lesson you will learn to read that line.",
-    "tr": "Her atımı başlatan küçük elektrik sinyalini EKG kâğıda çizer. Sıradaki derste bu çizgiyi okumayı öğreneceksin.",
-    "ctx": "course.dart:1260",
-    "part": "course"
-  },
-  {
-    "k": "19a1e6eb",
-    "en": "Coming up",
-    "tr": "Sırada",
-    "ctx": "course.dart:1262",
-    "part": "course"
-  },
-  {
-    "k": "fd441766",
-    "en": "The story of one beat",
-    "tr": "Bir atımın hikâyesi",
-    "ctx": "course.dart:1269",
-    "part": "course"
-  },
-  {
-    "k": "182b2ec7",
-    "en": "The electrical signal first activates the atria, then the ventricles.",
-    "tr": "Elektrik önce atriyumları, sonra ventrikülleri harekete geçirir.",
-    "ctx": "course.dart:1271",
-    "part": "course"
-  },
-  {
-    "k": "bd3548c4",
-    "en": "P wave: electrical activation of the atria (atrial depolarization).",
-    "tr": "P dalgası: atriyumların elektriksel aktivasyonu (atriyal depolarizasyon).",
-    "ctx": "course.dart:1272",
-    "part": "course"
-  },
-  {
-    "k": "61e47131",
-    "en": "QRS complex: electrical activation of the ventricles (ventricular depolarization).",
-    "tr": "QRS kompleksi: ventriküllerin elektriksel aktivasyonu (ventriküler depolarizasyon).",
-    "ctx": "course.dart:1273",
-    "part": "course"
-  },
-  {
-    "k": "ea8ed63d",
-    "en": "T wave: the ventricles recharging (ventricular repolarization).",
-    "tr": "T dalgası: ventriküllerin yeniden şarj olması (ventriküler repolarizasyon).",
-    "ctx": "course.dart:1274",
-    "part": "course"
-  },
-  {
-    "k": "794204d8",
-    "en": "The parts of the QRS",
-    "tr": "QRS’in parçaları",
-    "ctx": "course.dart:1279",
-    "part": "course"
-  },
-  {
-    "k": "871b93b3",
-    "en": "Q wave: the first negative (downward) deflection before the R.",
-    "tr": "Q dalgası: R’dan önceki ilk negatif (aşağı) sapma.",
-    "ctx": "course.dart:1281",
-    "part": "course"
-  },
-  {
-    "k": "ba118fa1",
-    "en": "R wave: the first positive (upward) deflection.",
-    "tr": "R dalgası: ilk pozitif (yukarı) sapma.",
-    "ctx": "course.dart:1282",
-    "part": "course"
-  },
-  {
-    "k": "5f73d071",
-    "en": "S wave: the negative deflection after the R.",
-    "tr": "S dalgası: R’dan sonraki negatif sapma.",
-    "ctx": "course.dart:1283",
-    "part": "course"
-  },
-  {
-    "k": "ce4c0529",
-    "en": "You may not see all three in every rhythm, but together they are called the QRS complex.",
-    "tr": "Üçü de her ritimde görünmeyebilir ama topluca QRS kompleksi denir.",
-    "ctx": "course.dart:1284",
+    "k": "678f0292",
+    "en": "Heads-up",
+    "tr": "Dikkat",
+    "ctx": "course.dart:1217",
     "part": "course"
   },
   {
     "k": "06b494ce",
     "en": "The heart’s wiring",
     "tr": "Kalbin elektrik yolu",
-    "ctx": "course.dart:1289",
+    "ctx": "course.dart:1220",
+    "part": "course"
+  },
+  {
+    "k": "6ef10710",
+    "en": "Every beat starts in the SA node, the heart’s natural pacemaker.",
+    "tr": "Her atım SA düğümünde başlar. SA düğümü kalbin doğal pilidir.",
+    "ctx": "course.dart:1222",
+    "part": "course"
+  },
+  {
+    "k": "51fa4f23",
+    "en": "The signal spreads across both atria and reaches the AV node.",
+    "tr": "Sinyal iki atriyuma yayılır ve AV düğümüne ulaşır.",
+    "ctx": "course.dart:1223",
+    "part": "course"
+  },
+  {
+    "k": "2ddf7d42",
+    "en": "From the AV node it runs down the bundle of His, the right and left bundle branches and into the Purkinje fibers.",
+    "tr": "AV düğümünden His demetine, sağ ve sol dala, oradan Purkinje liflerine iner.",
+    "ctx": "course.dart:1224",
+    "part": "course"
+  },
+  {
+    "k": "e07aa918",
+    "en": "Heart muscle squeezes when an electrical signal reaches it.",
+    "tr": "Kalp kası, elektrik sinyali ulaşınca kasılır.",
+    "ctx": "course.dart:1226",
+    "part": "course"
+  },
+  {
+    "k": "f953bb32",
+    "en": "The signal activating the muscle is called depolarization. The muscle recharging is called repolarization.",
+    "tr": "Kasın elektriğinin boşalıp kasılmayı başlatmasına depolarizasyon, kasın yeniden şarj olmasına repolarizasyon denir.",
+    "ctx": "course.dart:1227",
+    "part": "course"
+  },
+  {
+    "k": "ca499fbc",
+    "en": "The ECG does not show the squeeze itself, but the electricity that starts it.",
+    "tr": "EKG kasılmanın kendisini değil, onu başlatan elektriği gösterir.",
+    "ctx": "course.dart:1231",
+    "part": "course"
+  },
+  {
+    "k": "bddf55bd",
+    "en": "The P wave",
+    "tr": "P dalgası",
+    "ctx": "course.dart:1235",
+    "part": "course"
+  },
+  {
+    "k": "10199c53",
+    "en": "P wave: atrial depolarization (electrical discharge).",
+    "tr": "P dalgası: atriyal depolarizasyon (elektrik boşalması).",
+    "ctx": "course.dart:1237",
+    "part": "course"
+  },
+  {
+    "k": "adadc3db",
+    "en": "The SA node fires and the signal spreads across both atria like a wave.",
+    "tr": "SA düğümü ateşler ve sinyal iki atriyuma dalga gibi yayılır.",
+    "ctx": "course.dart:1238",
+    "part": "course"
+  },
+  {
+    "k": "73e05be0",
+    "en": "The atria squeeze. Blood passes the tricuspid and mitral valves and fills the ventricles.",
+    "tr": "Atriyumlar kasılır. Kan triküspit ve mitral kapaklardan geçip ventriküllere dolar.",
+    "ctx": "course.dart:1239",
+    "part": "course"
+  },
+  {
+    "k": "feadb2ca",
+    "en": "The P wave is small because the atrial muscle is thin.",
+    "tr": "P küçük bir dalgadır, çünkü atriyumların kası incedir.",
+    "ctx": "course.dart:1243",
+    "part": "course"
+  },
+  {
+    "k": "c44ad713",
+    "en": "Why so small?",
+    "tr": "Neden küçük?",
+    "ctx": "course.dart:1244",
+    "part": "course"
+  },
+  {
+    "k": "d5bb56ce",
+    "en": "PR segment: the pause in the AV node",
+    "tr": "PR segmenti: AV düğümünde bekleme",
+    "ctx": "course.dart:1247",
+    "part": "course"
+  },
+  {
+    "k": "60573085",
+    "en": "The flat line after the P wave is the PR segment.",
+    "tr": "P dalgasından sonraki düz çizgi PR segmentidir.",
+    "ctx": "course.dart:1249",
+    "part": "course"
+  },
+  {
+    "k": "48ef4b94",
+    "en": "The signal is held for a moment in the AV node.",
+    "tr": "Sinyal AV düğümünde kısa bir süre bekletilir.",
+    "ctx": "course.dart:1250",
+    "part": "course"
+  },
+  {
+    "k": "f97c5886",
+    "en": "This pause gives the atria time to empty their blood into the ventricles.",
+    "tr": "Bu bekleme, atriyumlara kanı ventriküllere boşaltacak zaman kazandırır.",
+    "ctx": "course.dart:1251",
+    "part": "course"
+  },
+  {
+    "k": "9d3fa3fc",
+    "en": "The line is flat because the signal in the AV node is too small to see from the skin.",
+    "tr": "Çizgi düzdür, çünkü AV düğümündeki sinyal cilt yüzeyinden görülemeyecek kadar küçüktür.",
+    "ctx": "course.dart:1252",
+    "part": "course"
+  },
+  {
+    "k": "0f5acc5f",
+    "en": "The PR interval runs from the start of the P wave to the start of the QRS. It is normally 0.12-0.20 s.",
+    "tr": "PR aralığı P dalgasının başından QRS’in başına kadar ölçülür. Normalde 0,12-0,20 sn’dir.",
+    "ctx": "course.dart:1256",
+    "part": "course"
+  },
+  {
+    "k": "92611218",
+    "en": "The QRS complex",
+    "tr": "QRS kompleksi",
+    "ctx": "course.dart:1261",
+    "part": "course"
+  },
+  {
+    "k": "bac2bb30",
+    "en": "QRS complex: ventricular depolarization (electrical discharge).",
+    "tr": "QRS kompleksi: ventriküler depolarizasyon (elektrik boşalması).",
+    "ctx": "course.dart:1263",
+    "part": "course"
+  },
+  {
+    "k": "c706e902",
+    "en": "The signal races down the bundle of His, the bundle branches and the Purkinje fibers and activates the ventricles from the septum outward.",
+    "tr": "Sinyal His demeti, dallar ve Purkinje lifleriyle çok hızlı iner ve ventrikülleri septumdan dışa doğru uyarır.",
+    "ctx": "course.dart:1264",
+    "part": "course"
+  },
+  {
+    "k": "e032f617",
+    "en": "The ventricles start to squeeze. The tricuspid and mitral valves shut so blood cannot flow back.",
+    "tr": "Ventriküller kasılmaya başlar. Kan geri kaçmasın diye triküspit ve mitral kapak kapanır.",
+    "ctx": "course.dart:1266",
+    "part": "course"
+  },
+  {
+    "k": "714c7731",
+    "en": "The atria recharge at the same time, but that small signal is hidden inside the QRS.",
+    "tr": "Atriyumlar da bu sırada yeniden şarj olur, ama bu küçük sinyal QRS’in içinde gizlenir.",
+    "ctx": "course.dart:1268",
+    "part": "course"
+  },
+  {
+    "k": "ce90bd5e",
+    "en": "The QRS is the biggest wave because the ventricles have the most muscle.",
+    "tr": "QRS en büyük dalgadır, çünkü ventriküllerin kası en kalındır.",
+    "ctx": "course.dart:1272",
+    "part": "course"
+  },
+  {
+    "k": "9eea1cc8",
+    "en": "Why so big?",
+    "tr": "Neden büyük?",
+    "ctx": "course.dart:1273",
+    "part": "course"
+  },
+  {
+    "k": "770b7b48",
+    "en": "ST segment: blood is pumped out",
+    "tr": "ST segmenti: kan pompalanıyor",
+    "ctx": "course.dart:1276",
+    "part": "course"
+  },
+  {
+    "k": "a4452b8c",
+    "en": "The flat part after the QRS is the ST segment.",
+    "tr": "QRS’ten sonraki düz bölüm ST segmentidir.",
+    "ctx": "course.dart:1278",
+    "part": "course"
+  },
+  {
+    "k": "6e821b5f",
+    "en": "All of the ventricular muscle is activated. With no difference in charge across the muscle, the line stays flat.",
+    "tr": "Bütün ventrikül kası uyarılmış durumdadır. Kas boyunca yük farkı olmadığı için çizgi düzdür.",
+    "ctx": "course.dart:1279",
+    "part": "course"
+  },
+  {
+    "k": "c826c71e",
+    "en": "The ventricles squeeze at full strength. The aortic and pulmonary valves open and blood is pushed into the aorta and the pulmonary artery.",
+    "tr": "Ventriküller en güçlü hâlinde kasılır. Aort ve pulmoner kapak açılır, kan aorta ve pulmoner artere atılır.",
+    "ctx": "course.dart:1281",
+    "part": "course"
+  },
+  {
+    "k": "8c8c4b14",
+    "en": "The ST segment normally sits level with the baseline. If it rises or drops, it can point to ischemia in the heart muscle.",
+    "tr": "ST segmenti normalde taban çizgisiyle aynı hizadadır. Yükselmesi ya da çökmesi kalp kasında iskemiye işaret edebilir.",
+    "ctx": "course.dart:1285",
+    "part": "course"
+  },
+  {
+    "k": "f5de3f98",
+    "en": "Why it matters",
+    "tr": "Neden önemli?",
+    "ctx": "course.dart:1287",
+    "part": "course"
+  },
+  {
+    "k": "27381b41",
+    "en": "The T wave",
+    "tr": "T dalgası",
+    "ctx": "course.dart:1290",
+    "part": "course"
+  },
+  {
+    "k": "648e2f11",
+    "en": "T wave: ventricular repolarization (recharging).",
+    "tr": "T dalgası: ventriküler repolarizasyon (yeniden şarj olma).",
+    "ctx": "course.dart:1292",
+    "part": "course"
+  },
+  {
+    "k": "c9a3dc65",
+    "en": "The ventricles recharge and relax.",
+    "tr": "Ventriküller yeniden şarj olur ve gevşer.",
+    "ctx": "course.dart:1293",
+    "part": "course"
+  },
+  {
+    "k": "de2b8a93",
+    "en": "The aortic and pulmonary valves close, so blood cannot flow back into the ventricles.",
+    "tr": "Aort ve pulmoner kapak kapanır, kanın ventriküllere geri dönmesi engellenir.",
+    "ctx": "course.dart:1294",
+    "part": "course"
+  },
+  {
+    "k": "3e9be3b9",
+    "en": "As they relax, the ventricles start filling again for the next beat. The atria keep filling too.",
+    "tr": "Gevşeyen ventriküller bir sonraki atım için yeniden dolmaya başlar. Atriyumlar da dolmaya devam eder.",
+    "ctx": "course.dart:1296",
+    "part": "course"
+  },
+  {
+    "k": "d0f46fe6",
+    "en": "Recharging travels in the opposite direction to activation. That is why the T wave normally points the same way as the QRS.",
+    "tr": "Yeniden şarj, uyarılmanın tersi yönde ilerler. Bu yüzden T dalgası normalde QRS ile aynı yöne bakar.",
+    "ctx": "course.dart:1300",
+    "part": "course"
+  },
+  {
+    "k": "b0ada8ab",
+    "en": "Why does it point up?",
+    "tr": "Neden yukarı bakar?",
+    "ctx": "course.dart:1302",
+    "part": "course"
+  },
+  {
+    "k": "7c2cf7db",
+    "en": "Putting it together",
+    "tr": "Hepsi bir arada",
+    "ctx": "course.dart:1305",
+    "part": "course"
+  },
+  {
+    "k": "c420d4c7",
+    "en": "P: the atria squeeze and the ventricles fill.",
+    "tr": "P: atriyumlar kasılır, ventriküller dolar.",
+    "ctx": "course.dart:1307",
+    "part": "course"
+  },
+  {
+    "k": "6c376dee",
+    "en": "PR: the AV node holds the signal.",
+    "tr": "PR: AV düğümü sinyali bekletir.",
+    "ctx": "course.dart:1308",
+    "part": "course"
+  },
+  {
+    "k": "cb943626",
+    "en": "QRS: the ventricles activate and start to squeeze.",
+    "tr": "QRS: ventriküller uyarılır ve kasılmaya başlar.",
+    "ctx": "course.dart:1309",
+    "part": "course"
+  },
+  {
+    "k": "89f8cba9",
+    "en": "ST segment: the ventricles pump blood into the aorta and the pulmonary artery.",
+    "tr": "ST segmenti: ventriküller kanı aorta ve pulmoner artere pompalar.",
+    "ctx": "course.dart:1310",
+    "part": "course"
+  },
+  {
+    "k": "5e7a0427",
+    "en": "T: the ventricles relax and fill again.",
+    "tr": "T: ventriküller gevşer ve yeniden dolar.",
+    "ctx": "course.dart:1311",
+    "part": "course"
+  },
+  {
+    "k": "3009a32d",
+    "en": "TP: the heart rests and blood flows from the atria into the ventricles.",
+    "tr": "TP: kalp dinlenir, kan atriyumlardan ventriküllere akar.",
+    "ctx": "course.dart:1312",
+    "part": "course"
+  },
+  {
+    "k": "05f0e8ab",
+    "en": "At rest this cycle repeats 60-100 times a minute.",
+    "tr": "Dinlenme hâlinde bu döngü dakikada 60-100 kez tekrarlanır.",
+    "ctx": "course.dart:1313",
+    "part": "course"
+  },
+  {
+    "k": "fd441766",
+    "en": "The story of one beat",
+    "tr": "Bir atımın hikâyesi",
+    "ctx": "course.dart:1322",
+    "part": "course"
+  },
+  {
+    "k": "182b2ec7",
+    "en": "The electrical signal first activates the atria, then the ventricles.",
+    "tr": "Elektrik önce atriyumları, sonra ventrikülleri harekete geçirir.",
+    "ctx": "course.dart:1324",
+    "part": "course"
+  },
+  {
+    "k": "bd3548c4",
+    "en": "P wave: electrical activation of the atria (atrial depolarization).",
+    "tr": "P dalgası: atriyumların elektriksel aktivasyonu (atriyal depolarizasyon).",
+    "ctx": "course.dart:1325",
+    "part": "course"
+  },
+  {
+    "k": "61e47131",
+    "en": "QRS complex: electrical activation of the ventricles (ventricular depolarization).",
+    "tr": "QRS kompleksi: ventriküllerin elektriksel aktivasyonu (ventriküler depolarizasyon).",
+    "ctx": "course.dart:1326",
+    "part": "course"
+  },
+  {
+    "k": "ea8ed63d",
+    "en": "T wave: the ventricles recharging (ventricular repolarization).",
+    "tr": "T dalgası: ventriküllerin yeniden şarj olması (ventriküler repolarizasyon).",
+    "ctx": "course.dart:1327",
+    "part": "course"
+  },
+  {
+    "k": "794204d8",
+    "en": "The parts of the QRS",
+    "tr": "QRS’in parçaları",
+    "ctx": "course.dart:1332",
+    "part": "course"
+  },
+  {
+    "k": "871b93b3",
+    "en": "Q wave: the first negative (downward) deflection before the R.",
+    "tr": "Q dalgası: R’dan önceki ilk negatif (aşağı) sapma.",
+    "ctx": "course.dart:1334",
+    "part": "course"
+  },
+  {
+    "k": "ba118fa1",
+    "en": "R wave: the first positive (upward) deflection.",
+    "tr": "R dalgası: ilk pozitif (yukarı) sapma.",
+    "ctx": "course.dart:1335",
+    "part": "course"
+  },
+  {
+    "k": "5f73d071",
+    "en": "S wave: the negative deflection after the R.",
+    "tr": "S dalgası: R’dan sonraki negatif sapma.",
+    "ctx": "course.dart:1336",
+    "part": "course"
+  },
+  {
+    "k": "ce4c0529",
+    "en": "You may not see all three in every rhythm, but together they are called the QRS complex.",
+    "tr": "Üçü de her ritimde görünmeyebilir ama topluca QRS kompleksi denir.",
+    "ctx": "course.dart:1337",
     "part": "course"
   },
   {
     "k": "139caf28",
     "en": "The impulse is born in the SA node and spreads through the atria: the P wave.",
     "tr": "Uyarı sinüs düğümünde doğar ve atriyumlara yayılır: P dalgası.",
-    "ctx": "course.dart:1292",
+    "ctx": "course.dart:1345",
     "part": "course"
   },
   {
     "k": "1f6908c1",
     "en": "It pauses briefly in the AV node: the short flat line between the P wave and the QRS is this pause.",
     "tr": "AV düğümünde kısa bir süre bekler: P dalgası ile QRS arasındaki kısa düz çizgi bu beklemedir.",
-    "ctx": "course.dart:1293",
+    "ctx": "course.dart:1346",
     "part": "course"
   },
   {
     "k": "c717df65",
     "en": "It travels down the bundle of His, the bundle branches and the Purkinje fibers to the ventricles: the QRS complex.",
     "tr": "His demeti, dal ve Purkinje lifleriyle ventriküllere iner: QRS kompleksi.",
-    "ctx": "course.dart:1294",
+    "ctx": "course.dart:1347",
     "part": "course"
   },
   {
     "k": "c7dda752",
     "en": "If the upper pacemaker goes silent, a lower one takes over (an escape rhythm). The lower it is, the slower it fires:",
     "tr": "Üstteki merkez susarsa alttaki devreye girer (kaçış ritmi). Aşağı indikçe hız düşer:",
-    "ctx": "course.dart:1295",
+    "ctx": "course.dart:1348",
     "part": "course"
   },
   {
     "k": "bdedd759",
     "en": "SA node (normal pacemaker)|60-100 bpm",
     "tr": "Sinüs düğümü (normal pacemaker)|60-100/dk",
-    "ctx": "course.dart:1298",
+    "ctx": "course.dart:1351",
     "part": "course"
   },
   {
     "k": "18ca59cd",
     "en": "AV node / junction|40-60 bpm",
     "tr": "AV düğümü / kavşak (junctional)|40-60/dk",
-    "ctx": "course.dart:1299",
+    "ctx": "course.dart:1352",
     "part": "course"
   },
   {
     "k": "cacbbf04",
     "en": "Ventricles|20-40 bpm",
     "tr": "Ventriküller|20-40/dk",
-    "ctx": "course.dart:1300",
+    "ctx": "course.dart:1353",
     "part": "course"
   },
   {
     "k": "7cf3145c",
     "en": "The ECG paper is a map",
     "tr": "EKG kâğıdı bir harita",
-    "ctx": "course.dart:1308",
+    "ctx": "course.dart:1361",
     "part": "course"
   },
   {
     "k": "a762e15a",
     "en": "Time runs from left to right, electrical strength (voltage) goes up and down. The heart draws its path across this map.",
     "tr": "Yatay eksen zamanı, dikey eksen voltajı gösterir.",
-    "ctx": "course.dart:1311",
+    "ctx": "course.dart:1364",
     "part": "course"
   },
   {
     "k": "4e680d42",
     "en": "Small squares come in groups of 5. A square with thick edges is a large square: 5 small = 1 large.",
     "tr": "Beş küçük kare, bir büyük kareye eşittir.",
-    "ctx": "course.dart:1312",
+    "ctx": "course.dart:1365",
     "part": "course"
   },
   {
     "k": "6c669e3d",
     "en": "The paper normally runs at 25 mm/s. No need to memorize it, the time of each square is ready on the next page.",
     "tr": "Standart kâğıt hızı 25 mm/sn. Karelerin süresine sıradaki bölümde bak.",
-    "ctx": "course.dart:1313",
+    "ctx": "course.dart:1366",
     "part": "course"
   },
   {
     "k": "fefe4a54",
     "en": "How long each square lasts",
     "tr": "Karelerin süresi",
-    "ctx": "course.dart:1318",
+    "ctx": "course.dart:1371",
     "part": "course"
   },
   {
     "k": "60d18c6a",
     "en": "Read these four lines once. After that it all flows like a game.",
     "tr": "Aşağıdaki dört satırı bir kez oku. Sonrası bir oyun gibi akıp gidiyor.",
-    "ctx": "course.dart:1321",
+    "ctx": "course.dart:1374",
     "part": "course"
   },
   {
     "k": "bc17cff5",
     "en": "1 small square|0.04 s",
     "tr": "1 küçük kare|0,04 sn",
-    "ctx": "course.dart:1324",
+    "ctx": "course.dart:1377",
     "part": "course"
   },
   {
     "k": "b50dde32",
     "en": "1 large square (5 small)|0.20 s",
     "tr": "1 büyük kare (5 küçük)|0,20 sn",
-    "ctx": "course.dart:1325",
+    "ctx": "course.dart:1378",
     "part": "course"
   },
   {
     "k": "f97f8a79",
     "en": "5 large squares|1 s",
     "tr": "5 büyük kare|1 sn",
-    "ctx": "course.dart:1326",
+    "ctx": "course.dart:1379",
     "part": "course"
   },
   {
     "k": "5fbb8c16",
     "en": "30 large squares|6 s",
     "tr": "30 büyük kare|6 sn",
-    "ctx": "course.dart:1327",
+    "ctx": "course.dart:1380",
     "part": "course"
   },
   {
     "k": "9a956313",
     "en": "Intervals and normal values",
     "tr": "Aralıklar ve normal değerler",
-    "ctx": "course.dart:1331",
+    "ctx": "course.dart:1384",
     "part": "course"
   },
   {
     "k": "688fef2f",
     "en": "PR interval: from the start of the P wave to the start of the QRS. Normal is 0.12-0.20 s (3-5 small squares).",
     "tr": "PR aralığı: P dalgasının başlangıcından QRS’in başlangıcına kadar. Normali 0,12-0,20 sn (3-5 küçük kare).",
-    "ctx": "course.dart:1333",
+    "ctx": "course.dart:1386",
     "part": "course"
   },
   {
     "k": "0ef18835",
     "en": "QRS duration: normally shorter than 0.12 s (less than 3 small squares). This is called a narrow QRS.",
     "tr": "QRS süresi: normalde 0,12 sn’den kısadır (3 küçük kareden az). Buna dar QRS denir.",
-    "ctx": "course.dart:1334",
+    "ctx": "course.dart:1387",
     "part": "course"
   },
   {
     "k": "a1aecd4b",
     "en": "A QRS of 0.12 s or more is wide: it suggests a ventricular origin or a conduction problem.",
     "tr": "0,12 sn ve üstü QRS geniştir: ventriküler köken ya da iletim bozukluğu düşündürür.",
-    "ctx": "course.dart:1335",
+    "ctx": "course.dart:1388",
     "part": "course"
   },
   {
     "k": "f4e58af6",
     "en": "QT interval: from the start of the QRS to the end of the T wave. It changes with heart rate; at normal rates it is roughly shorter than half the distance between two R waves. A long QT raises the risk of torsades de pointes.",
     "tr": "QT aralığı: QRS’in başlangıcından T dalgasının sonuna kadar. Kalp hızıyla değişir; normal hızda kabaca iki R dalgası arasındaki mesafenin yarısından kısadır. Uzun QT, torsades de pointes riskini artırır.",
-    "ctx": "course.dart:1336",
+    "ctx": "course.dart:1389",
     "part": "course"
   },
   {
     "k": "f941f2f2",
     "en": "Look at every rhythm in the same order",
     "tr": "Her ritme aynı sırayla bak",
-    "ctx": "course.dart:1346",
+    "ctx": "course.dart:1399",
     "part": "course"
   },
   {
     "k": "df5ca4b0",
     "en": "1. Rate",
     "tr": "1. Hız",
-    "ctx": "course.dart:1349",
+    "ctx": "course.dart:1402",
     "part": "course"
   },
   {
     "k": "8785fa14",
     "en": "2. Regularity (is the rhythm regular?)",
     "tr": "2. Düzen (ritim düzenli mi?)",
-    "ctx": "course.dart:1350",
+    "ctx": "course.dart:1403",
     "part": "course"
   },
   {
     "k": "b4fcfbd5",
     "en": "3. P wave",
     "tr": "3. P dalgası",
-    "ctx": "course.dart:1351",
+    "ctx": "course.dart:1404",
     "part": "course"
   },
   {
     "k": "def23e28",
     "en": "4. PR interval",
     "tr": "4. PR aralığı",
-    "ctx": "course.dart:1352",
+    "ctx": "course.dart:1405",
     "part": "course"
   },
   {
     "k": "9f93a42a",
     "en": "5. QRS width",
     "tr": "5. QRS genişliği",
-    "ctx": "course.dart:1353",
+    "ctx": "course.dart:1406",
     "part": "course"
   },
   {
     "k": "d019daf5",
     "en": "If you always keep the same order, you will never miss a clue.",
     "tr": "Sırayı hep aynı tutarsan hiçbir ipucunu kaçırmazsın.",
-    "ctx": "course.dart:1354",
+    "ctx": "course.dart:1407",
     "part": "course"
   },
   {
     "k": "00b33995",
     "en": "Heart rate: the 300 rule",
     "tr": "Kalp hızı: 300 kuralı",
-    "ctx": "course.dart:1358",
+    "ctx": "course.dart:1411",
     "part": "course"
   },
   {
     "k": "303c0c45",
     "en": "Start with your eyes: R waves close together mean a fast heart, far apart mean a slow one. Most of the time that is all you need.",
     "tr": "Önce gözünle bak: R dalgaları sık sık geliyorsa kalp hızlı, araları açıksa yavaş. Çoğu zaman bu kadarı yeter.",
-    "ctx": "course.dart:1361",
+    "ctx": "course.dart:1414",
     "part": "course"
   },
   {
     "k": "fbd04600",
     "en": "Need a number? Count the large squares between two R waves and read it off this list: 300, 150, 100, 75, 60, 50. No dividing, no maths.",
     "tr": "Sayı lazımsa: iki R dalgası arasındaki büyük kareleri say ve şu diziden oku: 300, 150, 100, 75, 60, 50. Bölme yok, hesap yok.",
-    "ctx": "course.dart:1363",
+    "ctx": "course.dart:1416",
     "part": "course"
   },
   {
     "k": "8f1ee052",
     "en": "1 large square|300 bpm",
     "tr": "1 büyük kare|300/dk",
-    "ctx": "course.dart:1368",
+    "ctx": "course.dart:1421",
     "part": "course"
   },
   {
     "k": "1afd22a1",
     "en": "2 large squares|150 bpm",
     "tr": "2 büyük kare|150/dk",
-    "ctx": "course.dart:1369",
+    "ctx": "course.dart:1422",
     "part": "course"
   },
   {
     "k": "6af2d567",
     "en": "3 large squares|100 bpm",
     "tr": "3 büyük kare|100/dk",
-    "ctx": "course.dart:1370",
+    "ctx": "course.dart:1423",
     "part": "course"
   },
   {
     "k": "274aeccd",
     "en": "4 large squares|75 bpm",
     "tr": "4 büyük kare|75/dk",
-    "ctx": "course.dart:1371",
+    "ctx": "course.dart:1424",
     "part": "course"
   },
   {
     "k": "b61bb30e",
     "en": "5 large squares|60 bpm",
     "tr": "5 büyük kare|60/dk",
-    "ctx": "course.dart:1372",
+    "ctx": "course.dart:1425",
     "part": "course"
   },
   {
     "k": "d69af19a",
     "en": "6 large squares|50 bpm",
     "tr": "6 büyük kare|50/dk",
-    "ctx": "course.dart:1373",
+    "ctx": "course.dart:1426",
     "part": "course"
   },
   {
     "k": "d019fdd6",
     "en": "Rate and regularity",
     "tr": "Hız ve düzen",
-    "ctx": "course.dart:1377",
+    "ctx": "course.dart:1430",
     "part": "course"
   },
   {
     "k": "ff781650",
     "en": "A rate below 60 is called bradycardia, 60-100 is normal, and above 100 is called tachycardia.",
     "tr": "Hız 60’ın altındaysa bradikardi, 60-100 arasıysa normal, 100’ün üstündeyse taşikardi denir.",
-    "ctx": "course.dart:1380",
+    "ctx": "course.dart:1433",
     "part": "course"
   },
   {
     "k": "66f79e5f",
     "en": "If the R-R intervals are equal, the rhythm is regular.",
     "tr": "R-R aralıkları eşitse ritim düzenlidir.",
-    "ctx": "course.dart:1381",
+    "ctx": "course.dart:1434",
     "part": "course"
   },
   {
     "k": "8f929f72",
     "en": "If the intervals differ, it is irregular. If there is no pattern at all, it is called irregularly irregular.",
     "tr": "Aralıklar birbirinden farklıysa düzensizdir. Hiçbir örüntü yoksa buna düzensiz düzensiz denir.",
-    "ctx": "course.dart:1382",
+    "ctx": "course.dart:1435",
     "part": "course"
   },
   {
     "k": "7963ea4a",
     "en": "Irregular rhythm is even easier: count the QRS complexes in a 6-second strip and add a zero. 8 QRS → 80 bpm.",
     "tr": "Düzensiz ritimde daha da kolay: 6 saniyelik şeritte kaç QRS var? Say, sonuna sıfır ekle. 8 QRS → 80/dk.",
-    "ctx": "course.dart:1383",
+    "ctx": "course.dart:1436",
     "part": "course"
   },
   {
     "k": "f15c1647",
     "en": "P wave, PR and QRS",
     "tr": "P dalgası, PR ve QRS",
-    "ctx": "course.dart:1388",
+    "ctx": "course.dart:1441",
     "part": "course"
   },
   {
     "k": "960a0e5d",
     "en": "Is there a P wave? Does it come before every QRS?",
     "tr": "P dalgası var mı? Her QRS’den önce mi geliyor?",
-    "ctx": "course.dart:1391",
+    "ctx": "course.dart:1444",
     "part": "course"
   },
   {
     "k": "56e4040f",
     "en": "If the PR is longer than 0.20 s, AV conduction is slowed.",
     "tr": "PR 0,20 sn’den uzunsa AV iletim yavaşlamıştır.",
-    "ctx": "course.dart:1392",
+    "ctx": "course.dart:1445",
     "part": "course"
   },
   {
     "k": "cebaf9a4",
     "en": "A QRS shorter than 0.12 s is narrow, 0.12 s or more is wide.",
     "tr": "QRS 0,12 sn’den kısaysa dar, 0,12 sn ve üstüyse geniştir.",
-    "ctx": "course.dart:1393",
+    "ctx": "course.dart:1446",
     "part": "course"
   },
   {
     "k": "354f911e",
     "en": "The answers to these five steps give you the name of the rhythm.",
     "tr": "Bu beş adımın cevapları ritmin adını koydurur.",
-    "ctx": "course.dart:1394",
+    "ctx": "course.dart:1447",
     "part": "course"
   },
   {
     "k": "f58724fe",
     "en": "Patient first, then the monitor",
     "tr": "Önce hasta, sonra monitör",
-    "ctx": "course.dart:1398",
+    "ctx": "course.dart:1451",
     "part": "course"
   },
   {
     "k": "f9d3ef1e",
     "en": "Whatever the monitor shows, look at the patient first: consciousness, breathing, pulse.",
     "tr": "Monitörde ne görürsen gör, önce hastaya bak: bilinç, solunum, nabız.",
-    "ctx": "course.dart:1401",
+    "ctx": "course.dart:1454",
     "part": "course"
   },
   {
     "k": "e6f607e6",
     "en": "No pulse means cardiac arrest; the rhythm only decides which path you take.",
     "tr": "Nabız yoksa bu bir kalp durmasıdır; ritim yalnızca hangi yoldan gideceğini belirler.",
-    "ctx": "course.dart:1402",
+    "ctx": "course.dart:1455",
     "part": "course"
   },
   {
     "k": "ef30cf6e",
     "en": "If there is a pulse, ask: is the patient stable or unstable?",
     "tr": "Nabız varsa sor: hasta kararlı mı, kararsız mı?",
-    "ctx": "course.dart:1403",
+    "ctx": "course.dart:1456",
     "part": "course"
   },
   {
     "k": "411c282a",
     "en": "Signs of instability: hypotension, altered consciousness, signs of shock (cold, pale, sweaty skin), ischemic chest pain, acute heart failure.",
     "tr": "Kararsızlık belirtileri: hipotansiyon, bilinç bulanıklığı, şok bulguları (soğuk, soluk, terli cilt), iskemik göğüs ağrısı, akut kalp yetmezliği.",
-    "ctx": "course.dart:1404",
+    "ctx": "course.dart:1457",
     "part": "course"
   },
   {
     "k": "2a8eb71d",
     "en": "The same rhythm can mean \"watch and wait\" in a stable patient and \"act now\" in an unstable one.",
     "tr": "Aynı ritim kararlı hastada beklemeye, kararsız hastada acil müdahaleye karar verdirir.",
-    "ctx": "course.dart:1406",
+    "ctx": "course.dart:1459",
     "part": "course"
   },
   {
-    "k": "15d76f1d",
-    "en": "Which chambers receive blood coming back to the heart?",
-    "tr": "Kalbe dönen kanı hangi odacıklar karşılar?",
-    "ctx": "course.dart:1450",
+    "k": "05feaa38",
+    "en": "What does the ECG actually draw?",
+    "tr": "EKG aslında neyi çizer?",
+    "ctx": "course.dart:1502",
     "part": "course"
   },
   {
-    "k": "88e32613",
-    "en": "The atria",
-    "tr": "Atriyumlar",
-    "ctx": "course.dart:1450",
+    "k": "c8592e13",
+    "en": "The heart’s electrical activity",
+    "tr": "Kalbin elektriksel etkinliğini",
+    "ctx": "course.dart:1502",
     "part": "course"
   },
   {
-    "k": "45aa136d",
-    "en": "The ventricles",
-    "tr": "Ventriküller",
-    "ctx": "course.dart:1451",
+    "k": "c842800b",
+    "en": "How fast the blood flows",
+    "tr": "Kanın akış hızını",
+    "ctx": "course.dart:1503",
     "part": "course"
   },
   {
-    "k": "5ca9724f",
-    "en": "The valves",
-    "tr": "Kapaklar",
-    "ctx": "course.dart:1451",
+    "k": "1e68f19b",
+    "en": "The sound of the heart",
+    "tr": "Kalbin sesini",
+    "ctx": "course.dart:1503",
     "part": "course"
   },
   {
-    "k": "3844893d",
-    "en": "The arteries",
-    "tr": "Atardamarlar",
-    "ctx": "course.dart:1451",
+    "k": "e48153d9",
+    "en": "The amount of oxygen in the blood",
+    "tr": "Kandaki oksijen miktarını",
+    "ctx": "course.dart:1503",
     "part": "course"
   },
   {
-    "k": "0b4515aa",
-    "en": "The two upper chambers, the atria, receive returning blood. The lower ventricles pump it out.",
-    "tr": "Üstteki iki odacık, atriyumlar, kalbe dönen kanı karşılar. Alttaki ventriküller kanı dışarı pompalar.",
-    "ctx": "course.dart:1452",
+    "k": "23c3df11",
+    "en": "The ECG draws the electrical signal that makes the heart muscle squeeze. You see the electricity that starts the squeeze, not the squeeze itself.",
+    "tr": "EKG, kalp kasını kasılmaya başlatan elektrik sinyalini çizer. Kasılmanın kendisini değil, onu başlatan elektriği görürsün.",
+    "ctx": "course.dart:1504",
     "part": "course"
   },
   {
-    "k": "354c52e9",
-    "en": "Which chamber pumps blood to the whole body?",
-    "tr": "Kanı bütün vücuda hangi odacık pompalar?",
-    "ctx": "course.dart:1454",
+    "k": "e7901e26",
+    "en": "What happens in the heart during the P wave?",
+    "tr": "P dalgası sırasında kalpte ne olur?",
+    "ctx": "course.dart:1506",
     "part": "course"
   },
   {
-    "k": "5802646b",
-    "en": "The left ventricle sends blood into the aorta and on to the whole body.",
-    "tr": "Sol ventrikül kanı aorta, oradan bütün vücuda gönderir.",
-    "ctx": "course.dart:1455",
+    "k": "50149c7b",
+    "en": "The atria squeeze and the ventricles fill",
+    "tr": "Atriyumlar kasılır, ventriküller dolar",
+    "ctx": "course.dart:1507",
     "part": "course"
   },
   {
-    "k": "83220103",
-    "en": "Where does the right ventricle send blood?",
-    "tr": "Sağ ventrikül kanı nereye gönderir?",
-    "ctx": "course.dart:1456",
+    "k": "f181f7cb",
+    "en": "The ventricles squeeze and blood is pushed into the aorta",
+    "tr": "Ventriküller kasılır, kan aorta atılır",
+    "ctx": "course.dart:1508",
     "part": "course"
   },
   {
-    "k": "b4b201ae",
-    "en": "To the lungs",
-    "tr": "Akciğerlere",
-    "ctx": "course.dart:1456",
+    "k": "2de2f927",
+    "en": "The ventricles relax",
+    "tr": "Ventriküller gevşer",
+    "ctx": "course.dart:1508",
     "part": "course"
   },
   {
-    "k": "008fa34b",
-    "en": "To the brain",
-    "tr": "Beyne",
-    "ctx": "course.dart:1457",
+    "k": "3b7aa1af",
+    "en": "The heart stops completely",
+    "tr": "Kalp tamamen durur",
+    "ctx": "course.dart:1508",
     "part": "course"
   },
   {
-    "k": "eb2c07f0",
-    "en": "To the whole body",
-    "tr": "Bütün vücuda",
-    "ctx": "course.dart:1457",
-    "part": "course"
-  },
-  {
-    "k": "a7dcb454",
-    "en": "Back to the right atrium",
-    "tr": "Sağ atriyuma geri",
-    "ctx": "course.dart:1457",
-    "part": "course"
-  },
-  {
-    "k": "4138fb79",
-    "en": "The right ventricle sends blood up the pulmonary artery to the lungs, where it picks up oxygen.",
-    "tr": "Sağ ventrikül kanı akciğer atardamarıyla akciğerlere gönderir; orada kan oksijen alır.",
-    "ctx": "course.dart:1458",
-    "part": "course"
-  },
-  {
-    "k": "d96a4580",
-    "en": "Which vessel brings blood from the head and arms into the heart?",
-    "tr": "Baştan ve kollardan dönen kan kalbe hangi damarla girer?",
-    "ctx": "course.dart:1460",
-    "part": "course"
-  },
-  {
-    "k": "7b68e70f",
-    "en": "Superior vena cava",
-    "tr": "Üst ana toplardamar (vena cava superior)",
-    "ctx": "course.dart:1461",
-    "part": "course"
-  },
-  {
-    "k": "465b139a",
-    "en": "Aorta",
-    "tr": "Aort",
-    "ctx": "course.dart:1462",
-    "part": "course"
-  },
-  {
-    "k": "9b305814",
-    "en": "Pulmonary vein",
-    "tr": "Akciğer toplardamarı",
-    "ctx": "course.dart:1462",
-    "part": "course"
-  },
-  {
-    "k": "69e5524b",
-    "en": "Pulmonary artery",
-    "tr": "Akciğer atardamarı",
-    "ctx": "course.dart:1462",
-    "part": "course"
-  },
-  {
-    "k": "5095d14b",
-    "en": "The superior vena cava brings blood from the head and arms, the inferior vena cava from the lower body, into the right atrium.",
-    "tr": "Üst ana toplardamar baştan ve kollardan, alt ana toplardamar gövdeden ve bacaklardan gelen kanı sağ atriyuma getirir.",
-    "ctx": "course.dart:1463",
-    "part": "course"
-  },
-  {
-    "k": "da378417",
-    "en": "What color is oxygen-poor blood really?",
-    "tr": "Oksijeni azalmış kan gerçekte ne renktir?",
-    "ctx": "course.dart:1465",
-    "part": "course"
-  },
-  {
-    "k": "e8df8656",
-    "en": "Dark red",
-    "tr": "Koyu kırmızı",
-    "ctx": "course.dart:1465",
-    "part": "course"
-  },
-  {
-    "k": "e9dd1fed",
-    "en": "Blue",
-    "tr": "Mavi",
-    "ctx": "course.dart:1466",
-    "part": "course"
-  },
-  {
-    "k": "a953c75c",
-    "en": "Green",
-    "tr": "Yeşil",
-    "ctx": "course.dart:1466",
-    "part": "course"
-  },
-  {
-    "k": "f29a0d51",
-    "en": "Colorless",
-    "tr": "Renksiz",
-    "ctx": "course.dart:1466",
-    "part": "course"
-  },
-  {
-    "k": "c995ec2b",
-    "en": "Blood is always red: bright when full of oxygen, dark red when low. Blue is only a convention in books.",
-    "tr": "Kan hep kırmızıdır: oksijenliyken parlak, oksijeni azalınca koyu kırmızı. Mavi sadece kitaplardaki bir gösterimdir.",
-    "ctx": "course.dart:1467",
-    "part": "course"
-  },
-  {
-    "k": "9dd7b9f8",
-    "en": "Which vessels bring blood from the lungs into the left atrium?",
-    "tr": "Akciğerlerden gelen kanı sol atriyuma hangi damarlar getirir?",
-    "ctx": "course.dart:1469",
-    "part": "course"
-  },
-  {
-    "k": "c215607a",
-    "en": "The pulmonary veins",
-    "tr": "Akciğer toplardamarları",
-    "ctx": "course.dart:1470",
-    "part": "course"
-  },
-  {
-    "k": "cd2629c7",
-    "en": "The venae cavae",
-    "tr": "Ana toplardamarlar",
-    "ctx": "course.dart:1471",
-    "part": "course"
-  },
-  {
-    "k": "f2bbd705",
-    "en": "The aorta",
-    "tr": "Aort",
-    "ctx": "course.dart:1471",
-    "part": "course"
-  },
-  {
-    "k": "8f9ac246",
-    "en": "The pulmonary artery",
-    "tr": "Akciğer atardamarı",
-    "ctx": "course.dart:1471",
-    "part": "course"
-  },
-  {
-    "k": "7937d5d1",
-    "en": "Four pulmonary veins, two from each lung, bring oxygen-rich blood into the left atrium.",
-    "tr": "Dört akciğer toplardamarı, her akciğerden ikişer, oksijenli kanı sol atriyuma getirir.",
-    "ctx": "course.dart:1472",
-    "part": "course"
-  },
-  {
-    "k": "8985f3d9",
-    "en": "In one beat, which chambers squeeze first?",
-    "tr": "Bir atımda önce hangileri sıkışır?",
-    "ctx": "course.dart:1474",
-    "part": "course"
-  },
-  {
-    "k": "29d03d9c",
-    "en": "All four at exactly the same moment",
-    "tr": "Dördü tam aynı anda",
-    "ctx": "course.dart:1475",
-    "part": "course"
-  },
-  {
-    "k": "f19a1066",
-    "en": "None, the heart only relaxes",
-    "tr": "Hiçbiri, kalp sadece gevşer",
-    "ctx": "course.dart:1475",
-    "part": "course"
-  },
-  {
-    "k": "97bb4a87",
-    "en": "The atria squeeze first and top up the ventricles. A split second later the ventricles squeeze.",
-    "tr": "Önce atriyumlar sıkışıp ventrikülleri doldurur, bir an sonra ventriküller sıkışır.",
-    "ctx": "course.dart:1476",
-    "part": "course"
-  },
-  {
-    "k": "59d4382b",
-    "en": "Why does the left ventricle have the thickest wall?",
-    "tr": "Sol ventrikülün duvarı neden en kalındır?",
-    "ctx": "course.dart:1478",
-    "part": "course"
-  },
-  {
-    "k": "6e0926ac",
-    "en": "It pumps blood to the whole body",
-    "tr": "Kanı bütün vücuda pompalar",
-    "ctx": "course.dart:1479",
-    "part": "course"
-  },
-  {
-    "k": "f62ca0b0",
-    "en": "It only pumps blood to the lungs",
-    "tr": "Kanı sadece akciğerlere pompalar",
-    "ctx": "course.dart:1480",
-    "part": "course"
-  },
-  {
-    "k": "0d48046a",
-    "en": "It stores blood",
-    "tr": "Kanı depolar",
-    "ctx": "course.dart:1480",
-    "part": "course"
-  },
-  {
-    "k": "96a998d7",
-    "en": "It carries the valves",
-    "tr": "Kapakları taşır",
-    "ctx": "course.dart:1480",
-    "part": "course"
-  },
-  {
-    "k": "3e027ab5",
-    "en": "Sending blood around the whole body takes much more force than sending it to the nearby lungs.",
-    "tr": "Bütün vücuda kan göndermek, yakındaki akciğerlere göndermekten çok daha fazla güç ister.",
-    "ctx": "course.dart:1481",
-    "part": "course"
-  },
-  {
-    "k": "b296470d",
-    "en": "What does the P wave represent?",
-    "tr": "P dalgası neyi temsil eder?",
-    "ctx": "course.dart:1486",
-    "part": "course"
-  },
-  {
-    "k": "55b394b7",
-    "en": "Atrial depolarization",
-    "tr": "Atriyal depolarizasyon",
-    "ctx": "course.dart:1486",
-    "part": "course"
-  },
-  {
-    "k": "ed3e45c1",
-    "en": "Ventricular depolarization",
-    "tr": "Ventriküler depolarizasyon",
-    "ctx": "course.dart:1487",
-    "part": "course"
-  },
-  {
-    "k": "14b1a7ff",
-    "en": "Ventricular repolarization",
-    "tr": "Ventriküler repolarizasyon",
-    "ctx": "course.dart:1487",
-    "part": "course"
-  },
-  {
-    "k": "3bb2d85e",
-    "en": "The signal spreading to the ventricles",
-    "tr": "Sinyalin ventriküle yayılmasını",
-    "ctx": "course.dart:1487",
-    "part": "course"
-  },
-  {
-    "k": "2ef57c1e",
-    "en": "P: the two atria being electrically activated.",
-    "tr": "P: iki atriyumun elektriksel olarak aktive olması.",
-    "ctx": "course.dart:1488",
+    "k": "bc8a7fac",
+    "en": "The P wave is atrial depolarization: the signal spreads through the atria, they squeeze and top up the ventricles.",
+    "tr": "P dalgası atriyal depolarizasyondur: sinyal atriyumlara yayılır, atriyumlar kasılır ve kanı ventriküllere doldurur.",
+    "ctx": "course.dart:1509",
     "part": "course"
   },
   {
     "k": "92323e8c",
     "en": "What does the QRS complex represent?",
     "tr": "QRS kompleksi neyi temsil eder?",
-    "ctx": "course.dart:1489",
+    "ctx": "course.dart:1511",
     "part": "course"
   },
   {
-    "k": "2d61b4b9",
-    "en": "Atrial repolarization",
-    "tr": "Atriyal repolarizasyon",
-    "ctx": "course.dart:1490",
+    "k": "ed3e45c1",
+    "en": "Ventricular depolarization",
+    "tr": "Ventriküler depolarizasyon",
+    "ctx": "course.dart:1511",
     "part": "course"
   },
   {
-    "k": "9e4ab1f6",
-    "en": "QRS: the ventricles being activated rapidly.",
-    "tr": "QRS: ventriküllerin hızla aktive olması.",
-    "ctx": "course.dart:1491",
+    "k": "55b394b7",
+    "en": "Atrial depolarization",
+    "tr": "Atriyal depolarizasyon",
+    "ctx": "course.dart:1512",
     "part": "course"
   },
   {
-    "k": "4e3526b1",
-    "en": "What does the T wave represent?",
-    "tr": "T dalgası neyi temsil eder?",
-    "ctx": "course.dart:1492",
+    "k": "14b1a7ff",
+    "en": "Ventricular repolarization",
+    "tr": "Ventriküler repolarizasyon",
+    "ctx": "course.dart:1512",
     "part": "course"
   },
   {
-    "k": "16100e79",
-    "en": "T: the ventricles recharging.",
-    "tr": "T: ventriküllerin yeniden şarj olması.",
-    "ctx": "course.dart:1494",
+    "k": "45e7c0fc",
+    "en": "Blood picking up oxygen in the lungs",
+    "tr": "Kanın akciğerlerde oksijen alması",
+    "ctx": "course.dart:1512",
     "part": "course"
   },
   {
-    "k": "d74c4a2e",
-    "en": "Which is the first positive (upward) deflection in the QRS?",
-    "tr": "QRS içindeki ilk pozitif (yukarı) sapma hangisidir?",
-    "ctx": "course.dart:1495",
+    "k": "d39cea30",
+    "en": "QRS: the signal reaches the ventricles, both squeeze together and send blood to the lungs and the body.",
+    "tr": "QRS: sinyal ventriküllere ulaşır, iki ventrikül birlikte kasılır ve kanı akciğerlere ve vücuda gönderir.",
+    "ctx": "course.dart:1513",
     "part": "course"
   },
   {
-    "k": "e5209f26",
-    "en": "R wave",
-    "tr": "R dalgası",
-    "ctx": "course.dart:1495",
+    "k": "09ab688b",
+    "en": "What do the ventricles do during the T wave?",
+    "tr": "T dalgası sırasında ventriküller ne yapar?",
+    "ctx": "course.dart:1515",
     "part": "course"
   },
   {
-    "k": "8587670d",
-    "en": "Q wave",
-    "tr": "Q dalgası",
-    "ctx": "course.dart:1496",
+    "k": "58f58497",
+    "en": "They recharge and relax",
+    "tr": "Yeniden şarj olur ve gevşer",
+    "ctx": "course.dart:1515",
     "part": "course"
   },
   {
-    "k": "469b432f",
-    "en": "S wave",
-    "tr": "S dalgası",
-    "ctx": "course.dart:1496",
+    "k": "8110d7e4",
+    "en": "They squeeze hard",
+    "tr": "Güçlüce kasılır",
+    "ctx": "course.dart:1516",
     "part": "course"
   },
   {
-    "k": "8fad5048",
-    "en": "Q: first negative deflection. R: first positive deflection. S: negative deflection after the R.",
-    "tr": "Q: ilk negatif sapma. R: ilk pozitif sapma. S: R’dan sonraki negatif sapma.",
-    "ctx": "course.dart:1497",
+    "k": "b07c8074",
+    "en": "They are electrically activated for the first time",
+    "tr": "Elektrikle ilk kez uyarılır",
+    "ctx": "course.dart:1516",
     "part": "course"
   },
   {
-    "k": "f87a5e09",
-    "en": "What is the heart’s normal pacemaker?",
-    "tr": "Kalbin normal pacemaker’ı hangisidir?",
-    "ctx": "course.dart:1498",
+    "k": "e9633adc",
+    "en": "They pump blood back into the atria",
+    "tr": "Kanı atriyumlara geri pompalar",
+    "ctx": "course.dart:1516",
+    "part": "course"
+  },
+  {
+    "k": "9c163b01",
+    "en": "The T wave is ventricular repolarization: the ventricles recharge, relax and start filling for the next beat.",
+    "tr": "T dalgası ventriküler repolarizasyondur: ventriküller yeniden şarj olur, gevşer ve bir sonraki atım için dolmaya başlar.",
+    "ctx": "course.dart:1517",
+    "part": "course"
+  },
+  {
+    "k": "83220103",
+    "en": "Where does the right ventricle send blood?",
+    "tr": "Sağ ventrikül kanı nereye gönderir?",
+    "ctx": "course.dart:1519",
+    "part": "course"
+  },
+  {
+    "k": "b4b201ae",
+    "en": "To the lungs",
+    "tr": "Akciğerlere",
+    "ctx": "course.dart:1519",
+    "part": "course"
+  },
+  {
+    "k": "2786e5e0",
+    "en": "Into the aorta and the whole body",
+    "tr": "Aorta ve bütün vücuda",
+    "ctx": "course.dart:1520",
+    "part": "course"
+  },
+  {
+    "k": "e41fa552",
+    "en": "To the left atrium",
+    "tr": "Sol atriyuma",
+    "ctx": "course.dart:1520",
+    "part": "course"
+  },
+  {
+    "k": "a7dcb454",
+    "en": "Back to the right atrium",
+    "tr": "Sağ atriyuma geri",
+    "ctx": "course.dart:1520",
+    "part": "course"
+  },
+  {
+    "k": "4138fb79",
+    "en": "The right ventricle sends blood up the pulmonary artery to the lungs, where it picks up oxygen.",
+    "tr": "Sağ ventrikül kanı akciğer atardamarıyla akciğerlere gönderir; orada kan oksijen alır.",
+    "ctx": "course.dart:1521",
+    "part": "course"
+  },
+  {
+    "k": "664b1e14",
+    "en": "Where does blood that has picked up oxygen in the lungs enter the heart?",
+    "tr": "Akciğerlerde oksijen alan kan kalbe nereden girer?",
+    "ctx": "course.dart:1523",
+    "part": "course"
+  },
+  {
+    "k": "b531c74a",
+    "en": "The pulmonary veins bring oxygen-rich blood into the left atrium. From there it goes to the left ventricle, then into the aorta.",
+    "tr": "Akciğer toplardamarları oksijenli kanı sol atriyuma getirir. Oradan sol ventriküle, sonra aorta gider.",
+    "ctx": "course.dart:1525",
+    "part": "course"
+  },
+  {
+    "k": "04de6c61",
+    "en": "Which is the biggest wave on the ECG?",
+    "tr": "EKG’deki en büyük dalga hangisidir?",
+    "ctx": "course.dart:1527",
+    "part": "course"
+  },
+  {
+    "k": "ec7d18fe",
+    "en": "QRS, because the ventricles have the most muscle",
+    "tr": "QRS, çünkü ventriküllerin kası en büyüktür",
+    "ctx": "course.dart:1527",
+    "part": "course"
+  },
+  {
+    "k": "78fde177",
+    "en": "P, because the atria squeeze first",
+    "tr": "P, çünkü atriyumlar önce kasılır",
+    "ctx": "course.dart:1528",
+    "part": "course"
+  },
+  {
+    "k": "f5e62c98",
+    "en": "T, because the heart makes more electricity while relaxing",
+    "tr": "T, çünkü kalp gevşerken daha çok elektrik üretir",
+    "ctx": "course.dart:1528",
+    "part": "course"
+  },
+  {
+    "k": "b4011114",
+    "en": "The more muscle is activated, the bigger the wave. The ventricles have far more muscle than the atria.",
+    "tr": "Ne kadar çok kas uyarılırsa dalga o kadar büyük olur. Ventriküllerin kası atriyumlarınkinden çok daha kalındır.",
+    "ctx": "course.dart:1529",
+    "part": "course"
+  },
+  {
+    "k": "cdc33c8c",
+    "en": "Why is atrial repolarization not seen as a separate wave on the ECG?",
+    "tr": "Atriyumların repolarizasyonu EKG’de neden ayrı bir dalga olarak görülmez?",
+    "ctx": "course.dart:1531",
+    "part": "course"
+  },
+  {
+    "k": "21efde2f",
+    "en": "It is hidden inside the QRS complex",
+    "tr": "QRS kompleksinin içinde gizlenir",
+    "ctx": "course.dart:1532",
+    "part": "course"
+  },
+  {
+    "k": "f5e2895f",
+    "en": "It never happens",
+    "tr": "Hiç gerçekleşmez",
+    "ctx": "course.dart:1533",
+    "part": "course"
+  },
+  {
+    "k": "c6469b6b",
+    "en": "It is the T wave itself",
+    "tr": "T dalgasının ta kendisidir",
+    "ctx": "course.dart:1533",
+    "part": "course"
+  },
+  {
+    "k": "f47669c8",
+    "en": "It happens before the P wave",
+    "tr": "P dalgasından önce olur",
+    "ctx": "course.dart:1533",
+    "part": "course"
+  },
+  {
+    "k": "209347cc",
+    "en": "The atria recharge while the ventricles are being activated. That small signal is lost inside the big QRS.",
+    "tr": "Atriyumlar, ventriküller uyarılırken yeniden şarj olur. Bu küçük sinyal büyük QRS’in içinde kaybolur.",
+    "ctx": "course.dart:1534",
+    "part": "course"
+  },
+  {
+    "k": "3397f11b",
+    "en": "Where does every heartbeat start?",
+    "tr": "Her kalp atımı nerede başlar?",
+    "ctx": "course.dart:1536",
     "part": "course"
   },
   {
     "k": "3bf2bbcb",
     "en": "SA node",
-    "tr": "Sinüs düğümü",
-    "ctx": "course.dart:1498",
+    "tr": "SA düğümü",
+    "ctx": "course.dart:1536",
     "part": "course"
   },
   {
     "k": "110f6566",
     "en": "AV node",
     "tr": "AV düğümü",
-    "ctx": "course.dart:1499",
+    "ctx": "course.dart:1537",
     "part": "course"
   },
   {
     "k": "8af9b0fa",
     "en": "Purkinje fibers",
     "tr": "Purkinje lifleri",
-    "ctx": "course.dart:1499",
+    "ctx": "course.dart:1537",
+    "part": "course"
+  },
+  {
+    "k": "89b4bb24",
+    "en": "The SA node is the heart’s natural pacemaker. The signal spreads from there to the atria, the AV node and the ventricles.",
+    "tr": "SA düğümü kalbin doğal pilidir. Sinyal oradan atriyumlara, AV düğümüne ve ventriküllere yayılır.",
+    "ctx": "course.dart:1538",
+    "part": "course"
+  },
+  {
+    "k": "3da9db55",
+    "en": "What happens during the flat PR segment after the P wave?",
+    "tr": "P dalgasından sonraki düz PR segmentinde ne olur?",
+    "ctx": "course.dart:1540",
+    "part": "course"
+  },
+  {
+    "k": "ab5ac404",
+    "en": "The AV node holds the signal for a moment",
+    "tr": "AV düğümü sinyali kısa bir süre bekletir",
+    "ctx": "course.dart:1541",
+    "part": "course"
+  },
+  {
+    "k": "dbb692ff",
+    "en": "The ventricles pump blood into the aorta",
+    "tr": "Ventriküller kanı aorta pompalar",
+    "ctx": "course.dart:1542",
+    "part": "course"
+  },
+  {
+    "k": "70030b7d",
+    "en": "There is no electricity in the heart at all",
+    "tr": "Kalpte hiç elektrik yoktur",
+    "ctx": "course.dart:1542",
+    "part": "course"
+  },
+  {
+    "k": "1962450e",
+    "en": "The ventricles recharge",
+    "tr": "Ventriküller yeniden şarj olur",
+    "ctx": "course.dart:1543",
+    "part": "course"
+  },
+  {
+    "k": "0f5a544e",
+    "en": "During the PR segment the signal is held in the AV node. Meanwhile the atria empty their blood into the ventricles.",
+    "tr": "PR segmentinde sinyal AV düğümünde bekletilir. Bu sırada atriyumlar kanı ventriküllere boşaltır.",
+    "ctx": "course.dart:1544",
+    "part": "course"
+  },
+  {
+    "k": "64d0ed69",
+    "en": "What are the ventricles doing during the ST segment?",
+    "tr": "ST segmenti sırasında ventriküller ne yapar?",
+    "ctx": "course.dart:1546",
+    "part": "course"
+  },
+  {
+    "k": "b8ff3ed1",
+    "en": "They are squeezing and pumping blood into the aorta and the pulmonary artery",
+    "tr": "Kasılı hâldedir ve kanı aorta ve pulmoner artere pompalar",
+    "ctx": "course.dart:1547",
+    "part": "course"
+  },
+  {
+    "k": "d9c25a81",
+    "en": "They relax and fill",
+    "tr": "Gevşer ve dolar",
+    "ctx": "course.dart:1548",
+    "part": "course"
+  },
+  {
+    "k": "516c65d2",
+    "en": "They wait for the electrical signal",
+    "tr": "Elektrik sinyalini bekler",
+    "ctx": "course.dart:1548",
+    "part": "course"
+  },
+  {
+    "k": "14666914",
+    "en": "They send blood to the atria",
+    "tr": "Atriyumlara kan gönderir",
+    "ctx": "course.dart:1548",
+    "part": "course"
+  },
+  {
+    "k": "51a8c600",
+    "en": "During the ST segment all of the ventricular muscle is activated. The ventricles are squeezing and blood is pushed into the aorta and the pulmonary artery.",
+    "tr": "ST segmentinde bütün ventrikül kası uyarılmıştır. Ventriküller kasılıdır ve kan aorta ve pulmoner artere atılır.",
+    "ctx": "course.dart:1549",
+    "part": "course"
+  },
+  {
+    "k": "b296470d",
+    "en": "What does the P wave represent?",
+    "tr": "P dalgası neyi temsil eder?",
+    "ctx": "course.dart:1554",
+    "part": "course"
+  },
+  {
+    "k": "3bb2d85e",
+    "en": "The signal spreading to the ventricles",
+    "tr": "Sinyalin ventriküle yayılmasını",
+    "ctx": "course.dart:1555",
+    "part": "course"
+  },
+  {
+    "k": "2ef57c1e",
+    "en": "P: the two atria being electrically activated.",
+    "tr": "P: iki atriyumun elektriksel olarak aktive olması.",
+    "ctx": "course.dart:1556",
+    "part": "course"
+  },
+  {
+    "k": "2d61b4b9",
+    "en": "Atrial repolarization",
+    "tr": "Atriyal repolarizasyon",
+    "ctx": "course.dart:1558",
+    "part": "course"
+  },
+  {
+    "k": "9e4ab1f6",
+    "en": "QRS: the ventricles being activated rapidly.",
+    "tr": "QRS: ventriküllerin hızla aktive olması.",
+    "ctx": "course.dart:1559",
+    "part": "course"
+  },
+  {
+    "k": "4e3526b1",
+    "en": "What does the T wave represent?",
+    "tr": "T dalgası neyi temsil eder?",
+    "ctx": "course.dart:1560",
+    "part": "course"
+  },
+  {
+    "k": "16100e79",
+    "en": "T: the ventricles recharging.",
+    "tr": "T: ventriküllerin yeniden şarj olması.",
+    "ctx": "course.dart:1562",
+    "part": "course"
+  },
+  {
+    "k": "d74c4a2e",
+    "en": "Which is the first positive (upward) deflection in the QRS?",
+    "tr": "QRS içindeki ilk pozitif (yukarı) sapma hangisidir?",
+    "ctx": "course.dart:1563",
+    "part": "course"
+  },
+  {
+    "k": "e5209f26",
+    "en": "R wave",
+    "tr": "R dalgası",
+    "ctx": "course.dart:1563",
+    "part": "course"
+  },
+  {
+    "k": "8587670d",
+    "en": "Q wave",
+    "tr": "Q dalgası",
+    "ctx": "course.dart:1564",
+    "part": "course"
+  },
+  {
+    "k": "469b432f",
+    "en": "S wave",
+    "tr": "S dalgası",
+    "ctx": "course.dart:1564",
+    "part": "course"
+  },
+  {
+    "k": "8fad5048",
+    "en": "Q: first negative deflection. R: first positive deflection. S: negative deflection after the R.",
+    "tr": "Q: ilk negatif sapma. R: ilk pozitif sapma. S: R’dan sonraki negatif sapma.",
+    "ctx": "course.dart:1565",
+    "part": "course"
+  },
+  {
+    "k": "f87a5e09",
+    "en": "What is the heart’s normal pacemaker?",
+    "tr": "Kalbin normal pacemaker’ı hangisidir?",
+    "ctx": "course.dart:1566",
     "part": "course"
   },
   {
     "k": "07a86e1e",
     "en": "Bundle of His",
     "tr": "His demeti",
-    "ctx": "course.dart:1499",
+    "ctx": "course.dart:1567",
     "part": "course"
   },
   {
     "k": "e81c3c6a",
     "en": "The impulse is normally born in the SA node, which fires at 60-100 bpm.",
     "tr": "Uyarı normalde sinüs düğümünde doğar ve 60-100/dk hızında ateşler.",
-    "ctx": "course.dart:1500",
+    "ctx": "course.dart:1568",
     "part": "course"
   },
   {
     "k": "016cca08",
     "en": "Which path does the impulse take through the heart?",
     "tr": "Uyarı kalpte hangi yolu izler?",
-    "ctx": "course.dart:1501",
+    "ctx": "course.dart:1569",
     "part": "course"
   },
   {
     "k": "9ecc0112",
     "en": "SA node → AV node → His → Purkinje",
     "tr": "Sinüs düğümü → AV düğümü → His → Purkinje",
-    "ctx": "course.dart:1501",
+    "ctx": "course.dart:1569",
     "part": "course"
   },
   {
     "k": "f78056c2",
     "en": "AV node → SA node → Purkinje → His",
     "tr": "AV düğümü → sinüs düğümü → Purkinje → His",
-    "ctx": "course.dart:1502",
+    "ctx": "course.dart:1570",
     "part": "course"
   },
   {
     "k": "df873758",
     "en": "Purkinje → His → AV node → SA node",
     "tr": "Purkinje → His → AV düğümü → sinüs düğümü",
-    "ctx": "course.dart:1502",
+    "ctx": "course.dart:1570",
     "part": "course"
   },
   {
     "k": "881b1f4f",
     "en": "The impulse is born in the SA node, pauses briefly in the AV node, then travels down the bundle of His and the Purkinje fibers to the ventricles.",
     "tr": "Uyarı sinüs düğümünde doğar, AV düğümünde kısa bir süre bekler, sonra His demeti ve Purkinje lifleriyle ventriküllere iner.",
-    "ctx": "course.dart:1503",
+    "ctx": "course.dart:1571",
     "part": "course"
   },
   {
     "k": "9000ba8f",
     "en": "If the SA node goes silent, at about what rate does an AV node / junctional escape rhythm fire?",
     "tr": "Sinüs düğümü susarsa AV düğümü / kavşak kaçış ritmi yaklaşık hangi hızda çalışır?",
-    "ctx": "course.dart:1505",
+    "ctx": "course.dart:1573",
     "part": "course"
   },
   {
     "k": "d18674a3",
     "en": "40-60 bpm",
     "tr": "40-60/dk",
-    "ctx": "course.dart:1505",
+    "ctx": "course.dart:1573",
     "part": "course"
   },
   {
     "k": "9514c33c",
     "en": "60-100 bpm",
     "tr": "60-100/dk",
-    "ctx": "course.dart:1506",
+    "ctx": "course.dart:1574",
     "part": "course"
   },
   {
     "k": "a20cf57b",
     "en": "20-40 bpm",
     "tr": "20-40/dk",
-    "ctx": "course.dart:1506",
+    "ctx": "course.dart:1574",
     "part": "course"
   },
   {
     "k": "4efafa0e",
     "en": "150-250 bpm",
     "tr": "150-250/dk",
-    "ctx": "course.dart:1506",
+    "ctx": "course.dart:1574",
     "part": "course"
   },
   {
     "k": "fc3e15cb",
     "en": "The lower the pacemaker, the slower: SA node 60-100, junction 40-60, ventricles 20-40.",
     "tr": "Aşağı indikçe hız düşer: sinüs düğümü 60-100, kavşak 40-60, ventriküller 20-40.",
-    "ctx": "course.dart:1507",
+    "ctx": "course.dart:1575",
     "part": "course"
   },
   {
     "k": "bbb64eab",
     "en": "On the ECG paper, how many seconds is 1 small square on the horizontal axis?",
     "tr": "EKG kâğıdında yatay eksende 1 küçük kare kaç saniyedir?",
-    "ctx": "course.dart:1511",
+    "ctx": "course.dart:1579",
     "part": "course"
   },
   {
     "k": "9ba01752",
     "en": "0.04 s",
     "tr": "0,04 sn",
-    "ctx": "course.dart:1511",
+    "ctx": "course.dart:1579",
     "part": "course"
   },
   {
     "k": "41622238",
     "en": "0.20 s",
     "tr": "0,20 sn",
-    "ctx": "course.dart:1512",
+    "ctx": "course.dart:1580",
     "part": "course"
   },
   {
     "k": "cab06d2f",
     "en": "0.10 s",
     "tr": "0,10 sn",
-    "ctx": "course.dart:1512",
+    "ctx": "course.dart:1580",
     "part": "course"
   },
   {
     "k": "2a5a8405",
     "en": "1 s",
     "tr": "1 sn",
-    "ctx": "course.dart:1512",
+    "ctx": "course.dart:1580",
     "part": "course"
   },
   {
     "k": "5f2660af",
     "en": "At the standard speed, 1 small square is 0.04 seconds.",
     "tr": "Standart hızda 1 küçük kare 0,04 saniyedir.",
-    "ctx": "course.dart:1512",
+    "ctx": "course.dart:1580",
     "part": "course"
   },
   {
     "k": "2ed9ddf2",
     "en": "How many seconds is 1 large square (5 small squares)?",
     "tr": "1 büyük kare (5 küçük kare) kaç saniyedir?",
-    "ctx": "course.dart:1513",
+    "ctx": "course.dart:1581",
     "part": "course"
   },
   {
     "k": "43e041ca",
     "en": "0.40 s",
     "tr": "0,40 sn",
-    "ctx": "course.dart:1514",
+    "ctx": "course.dart:1582",
     "part": "course"
   },
   {
     "k": "a9af900a",
     "en": "5 × 0.04 = 0.20 s. 5 large squares make exactly 1 second.",
     "tr": "5 × 0,04 = 0,20 sn. 5 büyük kare tam 1 saniye eder.",
-    "ctx": "course.dart:1514",
+    "ctx": "course.dart:1582",
     "part": "course"
   },
   {
     "k": "7f76d66c",
     "en": "How long are 5 large squares?",
     "tr": "5 büyük kare kaç saniye eder?",
-    "ctx": "course.dart:1515",
+    "ctx": "course.dart:1583",
     "part": "course"
   },
   {
     "k": "65d2a7e7",
     "en": "Third line of the table: 5 large squares are exactly 1 second.",
     "tr": "Tablodaki üçüncü satır: 5 büyük kare tam 1 saniye.",
-    "ctx": "course.dart:1516",
+    "ctx": "course.dart:1584",
     "part": "course"
   },
   {
     "k": "27c3131b",
     "en": "What is the normal PR interval?",
     "tr": "Normal PR aralığı nedir?",
-    "ctx": "course.dart:1517",
+    "ctx": "course.dart:1585",
     "part": "course"
   },
   {
     "k": "ffdd29fd",
     "en": "0.12-0.20 s (3-5 small squares)",
     "tr": "0,12-0,20 sn (3-5 küçük kare)",
-    "ctx": "course.dart:1517",
+    "ctx": "course.dart:1585",
     "part": "course"
   },
   {
     "k": "19b7e1dd",
     "en": "0.04-0.08 s",
     "tr": "0,04-0,08 sn",
-    "ctx": "course.dart:1518",
+    "ctx": "course.dart:1586",
     "part": "course"
   },
   {
     "k": "ba33fbd7",
     "en": "0.20-0.40 s",
     "tr": "0,20-0,40 sn",
-    "ctx": "course.dart:1518",
+    "ctx": "course.dart:1586",
     "part": "course"
   },
   {
     "k": "b5bf1d7f",
     "en": "0.40-0.60 s",
     "tr": "0,40-0,60 sn",
-    "ctx": "course.dart:1518",
+    "ctx": "course.dart:1586",
     "part": "course"
   },
   {
     "k": "08eef4ad",
     "en": "The PR is normally 3-5 small squares: 0.12-0.20 s.",
     "tr": "PR normalde 3-5 küçük karedir: 0,12-0,20 sn.",
-    "ctx": "course.dart:1519",
+    "ctx": "course.dart:1587",
     "part": "course"
   },
   {
     "k": "bb8b8f2e",
     "en": "How is the QRS on this strip?",
     "tr": "Bu şeritte QRS nasıl?",
-    "ctx": "course.dart:1520",
+    "ctx": "course.dart:1588",
     "part": "course"
   },
   {
     "k": "e2523e25",
     "en": "Narrow (shorter than 0.12 s)",
     "tr": "Dar (0,12 sn’den kısa)",
-    "ctx": "course.dart:1520",
+    "ctx": "course.dart:1588",
     "part": "course"
   },
   {
     "k": "ef89a603",
     "en": "Wide (0.12 s or more)",
     "tr": "Geniş (0,12 sn ve üstü)",
-    "ctx": "course.dart:1521",
+    "ctx": "course.dart:1589",
     "part": "course"
   },
   {
     "k": "f57752f7",
     "en": "The QRS is thin and sharp: narrow. It travels the normal pathway.",
     "tr": "QRS ince ve sivri: dar. Normal iletim yolundan geliyor.",
-    "ctx": "course.dart:1521",
+    "ctx": "course.dart:1589",
     "part": "course"
   },
   {
     "k": "afc21733",
     "en": "Which strip has a wide QRS?",
     "tr": "Hangi şeritte QRS geniş?",
-    "ctx": "course.dart:1523",
+    "ctx": "course.dart:1591",
     "part": "course"
   },
   {
     "k": "0620d6b9",
     "en": "A wide QRS looks thick and broad. On the other strips the QRS is thin and sharp.",
     "tr": "Geniş QRS kalın ve yayvan görünür. Diğer şeritlerde QRS ince ve sivri.",
-    "ctx": "course.dart:1524",
+    "ctx": "course.dart:1592",
     "part": "course"
   },
   {
     "k": "e24bb028",
     "en": "The QRS is thick and wide: it suggests a ventricular origin or a conduction problem.",
     "tr": "QRS kalın ve geniş: ventriküler köken ya da iletim bozukluğu düşündürür.",
-    "ctx": "course.dart:1526",
+    "ctx": "course.dart:1594",
     "part": "course"
   },
   {
     "k": "6a941068",
     "en": "What is the correct order in 5-step rhythm reading?",
     "tr": "5 adımlı ritim okumada doğru sıra hangisidir?",
-    "ctx": "course.dart:1531",
+    "ctx": "course.dart:1599",
     "part": "course"
   },
   {
     "k": "7002bd61",
     "en": "Rate, regularity, P, PR, QRS",
     "tr": "Hız, düzen, P dalgası, PR aralığı ve QRS",
-    "ctx": "course.dart:1531",
+    "ctx": "course.dart:1599",
     "part": "course"
   },
   {
     "k": "5adb48d1",
     "en": "QRS, PR, P, regularity, rate",
     "tr": "QRS, PR, P, düzen, hız",
-    "ctx": "course.dart:1532",
+    "ctx": "course.dart:1600",
     "part": "course"
   },
   {
     "k": "580c5851",
     "en": "P, QRS, rate, regularity, PR",
     "tr": "P, QRS, hız, düzen, PR",
-    "ctx": "course.dart:1532",
+    "ctx": "course.dart:1600",
     "part": "course"
   },
   {
     "k": "09742a45",
     "en": "Regularity, PR, QRS, rate, P",
     "tr": "Düzen, PR, QRS, hız, P",
-    "ctx": "course.dart:1532",
+    "ctx": "course.dart:1600",
     "part": "course"
   },
   {
     "k": "61c7d9ee",
     "en": "The order: rate, regularity, P wave, PR interval, QRS width.",
     "tr": "Sıra: hız, düzen, P dalgası, PR aralığı, QRS genişliği.",
-    "ctx": "course.dart:1533",
+    "ctx": "course.dart:1601",
     "part": "course"
   },
   {
     "k": "eb23606a",
     "en": "Which strip shows tachycardia (a fast heart)?",
     "tr": "Hangi şerit taşikardiyi (hızlı kalbi) gösteriyor?",
-    "ctx": "course.dart:1534",
+    "ctx": "course.dart:1602",
     "part": "course"
   },
   {
     "k": "e71e28b7",
     "en": "In tachycardia the R waves are crowded together: the rate is above 100.",
     "tr": "Taşikardide R dalgaları birbirine çok yakın: hız 100’ün üstünde.",
-    "ctx": "course.dart:1535",
+    "ctx": "course.dart:1603",
     "part": "course"
   },
   {
     "k": "dd16175a",
     "en": "Which strip shows bradycardia (a slow heart)?",
     "tr": "Hangi şerit bradikardiyi (yavaş kalbi) gösteriyor?",
-    "ctx": "course.dart:1536",
+    "ctx": "course.dart:1604",
     "part": "course"
   },
   {
     "k": "6136f85a",
     "en": "In bradycardia the R waves are far apart: the rate is below 60.",
     "tr": "Bradikardide R dalgaları birbirinden uzak: hız 60’ın altında.",
-    "ctx": "course.dart:1537",
+    "ctx": "course.dart:1605",
     "part": "course"
   },
   {
     "k": "265c6ff4",
     "en": "About how many large squares are between two consecutive R waves on this strip?",
     "tr": "Bu şeritte iki ardışık R dalgası arası yaklaşık kaç büyük kare?",
-    "ctx": "course.dart:1538",
+    "ctx": "course.dart:1606",
     "part": "course"
   },
   {
     "k": "29129f95",
     "en": "Every square on this strip is a large square (small squares are not drawn). Two R waves are 4 large squares apart.",
     "tr": "Bu şeritteki her kare bir büyük kare (küçük kareler çizilmiyor). İki R dalgası arası 4 büyük kare.",
-    "ctx": "course.dart:1539",
+    "ctx": "course.dart:1607",
     "part": "course"
   },
   {
     "k": "3f4b6c4b",
     "en": "R-R is 4 large squares. Read it off the list: heart rate?",
     "tr": "R-R arası 4 büyük kare. Diziden oku: kalp hızı?",
-    "ctx": "course.dart:1541",
+    "ctx": "course.dart:1609",
     "part": "course"
   },
   {
     "k": "245916f4",
     "en": "75 bpm",
     "tr": "75/dk",
-    "ctx": "course.dart:1541",
+    "ctx": "course.dart:1609",
     "part": "course"
   },
   {
     "k": "57853284",
     "en": "40 bpm",
     "tr": "40/dk",
-    "ctx": "course.dart:1542",
+    "ctx": "course.dart:1610",
     "part": "course"
   },
   {
     "k": "31ea3028",
     "en": "110 bpm",
     "tr": "110/dk",
-    "ctx": "course.dart:1542",
+    "ctx": "course.dart:1610",
     "part": "course"
   },
   {
     "k": "74ebad93",
     "en": "160 bpm",
     "tr": "160/dk",
-    "ctx": "course.dart:1542",
+    "ctx": "course.dart:1610",
     "part": "course"
   },
   {
     "k": "5235b5ed",
     "en": "300, 150, 100, 75: the fourth number is 75.",
     "tr": "300, 150, 100, 75: dördüncü sayı 75.",
-    "ctx": "course.dart:1542",
+    "ctx": "course.dart:1610",
     "part": "course"
   },
   {
     "k": "9fde763f",
     "en": "Which strip is irregularly irregular (random R-R intervals)?",
     "tr": "Hangi şerit düzensiz düzensiz (R-R aralıkları rastgele)?",
-    "ctx": "course.dart:1544",
+    "ctx": "course.dart:1612",
     "part": "course"
   },
   {
     "k": "e392c968",
     "en": "The intervals are completely random, with no pattern. In the other strips the R waves are regular.",
     "tr": "Aralıklar tamamen rastgele, hiçbir örüntü yok. Diğer şeritlerde R dalgaları düzenli.",
-    "ctx": "course.dart:1545",
+    "ctx": "course.dart:1613",
     "part": "course"
   },
   {
     "k": "afa295bb",
     "en": "The PR interval is 0.26 s. What do you say about this PR?",
     "tr": "PR aralığı 0,26 sn. Bu PR için ne söylersin?",
-    "ctx": "course.dart:1546",
+    "ctx": "course.dart:1614",
     "part": "course"
   },
   {
     "k": "748dccce",
     "en": "Longer than normal",
     "tr": "Normalden uzun",
-    "ctx": "course.dart:1546",
+    "ctx": "course.dart:1614",
     "part": "course"
   },
   {
     "k": "58de2772",
     "en": "Normal",
     "tr": "Normal",
-    "ctx": "course.dart:1547",
+    "ctx": "course.dart:1615",
     "part": "course"
   },
   {
     "k": "55a019f4",
     "en": "Shorter than normal",
     "tr": "Normalden kısa",
-    "ctx": "course.dart:1547",
+    "ctx": "course.dart:1615",
     "part": "course"
   },
   {
     "k": "fff6731d",
     "en": "Cannot be measured",
     "tr": "Ölçülemez",
-    "ctx": "course.dart:1547",
+    "ctx": "course.dart:1615",
     "part": "course"
   },
   {
     "k": "27e471cb",
     "en": "Which of these is NOT a sign of instability?",
     "tr": "Hangisi kararsızlık belirtisi DEĞİLDİR?",
-    "ctx": "course.dart:1549",
+    "ctx": "course.dart:1617",
     "part": "course"
   },
   {
     "k": "8e8a5265",
     "en": "Alert, normal blood pressure",
     "tr": "Bilinç açık, tansiyon normal",
-    "ctx": "course.dart:1549",
+    "ctx": "course.dart:1617",
     "part": "course"
   },
   {
     "k": "e3dc514b",
     "en": "Blood pressure 75/40",
     "tr": "Tansiyon 75/40",
-    "ctx": "course.dart:1550",
+    "ctx": "course.dart:1618",
     "part": "course"
   },
   {
     "k": "835a5103",
     "en": "Altered consciousness",
     "tr": "Bilinç bulanıklığı",
-    "ctx": "course.dart:1550",
+    "ctx": "course.dart:1618",
     "part": "course"
   },
   {
     "k": "11053987",
     "en": "Ischemic chest pain",
     "tr": "İskemik göğüs ağrısı",
-    "ctx": "course.dart:1550",
+    "ctx": "course.dart:1618",
     "part": "course"
   },
   {
     "k": "7ac6d25e",
     "en": "Instability: hypotension, altered consciousness, signs of shock, ischemic chest pain, acute heart failure.",
     "tr": "Kararsızlık: hipotansiyon, bilinç bulanıklığı, şok bulguları, iskemik göğüs ağrısı, akut kalp yetmezliği.",
-    "ctx": "course.dart:1551",
+    "ctx": "course.dart:1619",
     "part": "course"
   },
   {
     "k": "5d04d272",
     "en": "You see a rhythm on the monitor. What do you do first?",
     "tr": "Monitörde bir ritim gördün. İlk yapacağın nedir?",
-    "ctx": "course.dart:1552",
+    "ctx": "course.dart:1620",
     "part": "course"
   },
   {
     "k": "3abc84ab",
     "en": "Look at the patient: consciousness, breathing, pulse",
     "tr": "Hastaya bak: bilinç, solunum, nabız",
-    "ctx": "course.dart:1552",
+    "ctx": "course.dart:1620",
     "part": "course"
   },
   {
     "k": "1adbcb6b",
     "en": "Name the rhythm",
     "tr": "Ritmin adını koymak",
-    "ctx": "course.dart:1553",
+    "ctx": "course.dart:1621",
     "part": "course"
   },
   {
     "k": "4bcc5de3",
     "en": "Measure the PR interval",
     "tr": "PR aralığını ölçmek",
-    "ctx": "course.dart:1553",
+    "ctx": "course.dart:1621",
     "part": "course"
   },
   {
     "k": "de839435",
     "en": "Check the paper speed",
     "tr": "Kâğıt hızını kontrol etmek",
-    "ctx": "course.dart:1553",
+    "ctx": "course.dart:1621",
     "part": "course"
   },
   {
     "k": "3b048ea4",
     "en": "Patient first, then the monitor. No pulse means cardiac arrest.",
     "tr": "Önce hasta, sonra monitör. Nabız yoksa kalp durmasıdır.",
-    "ctx": "course.dart:1554",
+    "ctx": "course.dart:1622",
     "part": "course"
   },
   {
     "k": "12e73264",
     "en": "Copied to the clipboard. Paste it anywhere.",
     "tr": "Panoya kopyalandı. İstediğin yere yapıştır.",
-    "ctx": "extras.dart:37",
+    "ctx": "extras.dart:36",
     "part": "ui"
   },
   {
     "k": "e4a6b1af",
     "en": "Rhythm of the day",
     "tr": "Günün ritmi",
-    "ctx": "extras.dart:234",
+    "ctx": "extras.dart:233",
     "part": "ui"
   },
   {
     "k": "5ed10f70",
     "en": "You got today’s right! A new strip arrives tomorrow.",
     "tr": "Bugünün ritmini doğru bildin! Yarın yeni bir şerit seni bekliyor.",
-    "ctx": "extras.dart:236",
+    "ctx": "extras.dart:235",
     "part": "ui"
   },
   {
     "k": "3180ff0b",
     "en": "Today’s was a tough one. A new strip arrives tomorrow.",
     "tr": "Bugünün ritmi zordu. Yarın yeni bir şeritle tekrar dene.",
-    "ctx": "extras.dart:236",
+    "ctx": "extras.dart:235",
     "part": "ui"
   },
   {
     "k": "e67867f3",
     "en": "One strip, one question. Everyone gets the same rhythm today.",
     "tr": "Tek şerit, tek soru. Herkes bugün aynı ritmi çözüyor.",
-    "ctx": "extras.dart:237",
+    "ctx": "extras.dart:236",
     "part": "ui"
   },
   {
     "k": "4f856dd8",
     "en": "Share",
     "tr": "Paylaş",
-    "ctx": "extras.dart:240",
+    "ctx": "extras.dart:239",
     "part": "ui"
   },
   {
     "k": "8a7a253c",
     "en": "{0} rhythm of the day {1} · streak: {2} 🔥 Try it too!",
     "tr": "{0} günün ritmi {1} · seri: {2} 🔥 Sen de dene!",
-    "ctx": "extras.dart:264",
+    "ctx": "extras.dart:263",
     "part": "ui"
   },
   {
     "k": "17d8cd2f",
     "en": "Correct! +{0} XP",
     "tr": "Doğru! +{0} XP",
-    "ctx": "extras.dart:306",
+    "ctx": "extras.dart:305",
     "part": "ui"
   },
   {
     "k": "fd654f9c",
     "en": "Not this time. +{0} XP",
     "tr": "Bu sefer olmadı. +{0} XP",
-    "ctx": "extras.dart:306",
+    "ctx": "extras.dart:305",
     "part": "ui"
   },
   {
     "k": "95690751",
     "en": "SHARE RESULT",
     "tr": "SONUCU PAYLAŞ",
-    "ctx": "extras.dart:310",
+    "ctx": "extras.dart:309",
     "part": "ui"
   },
   {
     "k": "100e2fb1",
     "en": "DONE",
     "tr": "BİTİR",
-    "ctx": "extras.dart:312",
+    "ctx": "extras.dart:311",
     "part": "ui"
   },
   {
     "k": "1b3af527",
     "en": "CHECK",
     "tr": "KONTROL ET",
-    "ctx": "extras.dart:314",
+    "ctx": "extras.dart:313",
     "part": "ui"
   },
   {
     "k": "d0b98565",
     "en": "Mistake Review",
     "tr": "Hata Defteri",
-    "ctx": "extras.dart:356",
+    "ctx": "extras.dart:355",
     "part": "ui"
   },
   {
     "k": "cd693a1c",
     "en": "In your notebook: {0}. They open here when they are due.",
     "tr": "Defterinde {0} ritim var. Tekrar günü geldiğinde burada alıştırma yapabilirsin.",
-    "ctx": "extras.dart:358",
+    "ctx": "extras.dart:357",
     "part": "ui"
   },
   {
     "k": "befee2d5",
     "en": "Due for review today: {0}. Spaced review makes it stick.",
     "tr": "Bugün tekrar edebileceğin {0} ritim var.",
-    "ctx": "extras.dart:359",
+    "ctx": "extras.dart:358",
     "part": "ui"
   },
   {
     "k": "cffd7a53",
     "en": "Nothing is due today. Check back tomorrow.",
     "tr": "Bugün tekrar edilecek ritim yok. Yarın tekrar bak.",
-    "ctx": "extras.dart:373",
+    "ctx": "extras.dart:372",
     "part": "ui"
   },
   {
     "k": "ad40a9b5",
     "en": "No ad is ready right now, try again in a moment.",
     "tr": "Reklam şu an hazır değil, birazdan tekrar dene.",
-    "ctx": "extras.dart:415",
+    "ctx": "extras.dart:414",
     "part": "ui"
   },
   {
     "k": "272d062a",
     "en": "Your {0}-day streak broke yesterday",
     "tr": "{0} günlük serin dün bozuldu",
-    "ctx": "extras.dart:449",
+    "ctx": "extras.dart:448",
     "part": "ui"
   },
   {
     "k": "ae13cb75",
     "en": "With Pro you can rescue it for free today.",
     "tr": "Pro ile bugün ücretsiz kurtarabilirsin.",
-    "ctx": "extras.dart:452",
+    "ctx": "extras.dart:451",
     "part": "ui"
   },
   {
     "k": "331383b6",
     "en": "Watch a short ad to rescue it today.",
     "tr": "Kısa bir reklam izle, serini bugün kurtar.",
-    "ctx": "extras.dart:452",
+    "ctx": "extras.dart:451",
     "part": "ui"
   },
   {
     "k": "7d95824c",
     "en": "RESCUE",
     "tr": "KURTAR",
-    "ctx": "extras.dart:466",
+    "ctx": "extras.dart:465",
     "part": "ui"
   },
   {
     "k": "05efb8e4",
     "en": "60-second round on {0}: {1} correct. Can you beat me? 🫀",
     "tr": "{0} 60 saniye turunda {1} doğru yaptım. Beni geçebilir misin? 🫀",
-    "ctx": "extras.dart:478",
+    "ctx": "extras.dart:477",
     "part": "ui"
   },
   {
     "k": "9ffee5d3",
     "en": "Which country do you work in?",
     "tr": "Hangi ülkede çalışıyorsun?",
-    "ctx": "extras.dart:526",
+    "ctx": "extras.dart:525",
     "part": "ui"
   },
   {
     "k": "b0262c13",
     "en": "We couldn’t detect your country. The timing and doses of cardiac arrest drugs follow your country’s guideline; you can change this later in Profile.",
     "tr": "Ülkeni bulamadık. Kalp durması ilaçlarının zamanı ve dozları ülkenin kılavuzuna göre değişir; seçimini daha sonra Profil’den değiştirebilirsin.",
-    "ctx": "extras.dart:533",
+    "ctx": "extras.dart:532",
     "part": "ui"
   },
   {
     "k": "e221801f",
     "en": "The timing and doses of cardiac arrest drugs follow your country’s guideline.",
     "tr": "Kalp durması ilaçlarının zamanı ve dozları ülkenin kılavuzuna göre değişir.",
-    "ctx": "extras.dart:535",
+    "ctx": "extras.dart:534",
     "part": "ui"
   },
   {
     "k": "32abfcf0",
     "en": "Country not listed? Choose your guideline",
     "tr": "Ülken listede yok mu? Kılavuzunu kendin seç",
-    "ctx": "extras.dart:548",
+    "ctx": "extras.dart:547",
     "part": "ui"
   },
   {
     "k": "5af227d8",
     "en": "Resuscitation protocol",
     "tr": "Resüsitasyon protokolü",
-    "ctx": "extras.dart:616",
+    "ctx": "extras.dart:615",
     "part": "ui"
   },
   {
     "k": "4411e5ca",
     "en": "The timing of cardiac arrest drugs and some doses depend on the guideline your country follows. Pick the country you work in: your guideline is highlighted here and in case drills. Lessons show AHA and ERC.",
     "tr": "Kalp durması ilaçlarının zamanı ve bazı dozlar ülkenin izlediği kılavuza göre değişir. Çalıştığın ülkeyi seç: kılavuzun burada ve vaka alıştırmalarında öne çıkar. Dersler AHA ve ERC’yi gösterir.",
-    "ctx": "extras.dart:626",
+    "ctx": "extras.dart:625",
     "part": "ui"
   },
   {
     "k": "91050e3d",
     "en": "No country selected",
     "tr": "Ülke seçilmedi",
-    "ctx": "extras.dart:639",
+    "ctx": "extras.dart:638",
     "part": "ui"
   },
   {
     "k": "eaffa81f",
     "en": "Guideline: {0}",
     "tr": "Kılavuz: {0}",
-    "ctx": "extras.dart:641",
+    "ctx": "extras.dart:640",
     "part": "ui"
   },
   {
     "k": "ff29863d",
     "en": "CHANGE",
     "tr": "DEĞİŞTİR",
-    "ctx": "extras.dart:644",
+    "ctx": "extras.dart:643",
     "part": "ui"
   },
   {
     "k": "7263106d",
     "en": "Case Drills",
     "tr": "Vaka Alıştırmaları",
-    "ctx": "extras.dart:698",
+    "ctx": "extras.dart:697",
     "part": "ui"
   },
   {
     "k": "8be741aa",
     "en": "The monitor changes and you make the call: cardiac arrest, tachycardia and block cases.",
     "tr": "Kalp durması, taşikardi ve blok vakalarında monitörü izle ve bir sonraki adıma karar ver.",
-    "ctx": "extras.dart:699",
+    "ctx": "extras.dart:698",
     "part": "ui"
   },
   {
     "k": "7dc99ffd",
     "en": "Exam Mode",
     "tr": "Sınav Modu",
-    "ctx": "extras.dart:709",
+    "ctx": "extras.dart:708",
     "part": "ui"
   },
   {
     "k": "8ef893f5",
     "en": "20 questions, 12 minutes, no hints. Pass with 80%.",
     "tr": "12 dakikada 20 soruyu ipucu kullanmadan yanıtla. Geçmek için en az %80 doğru cevap vermelisin.",
-    "ctx": "extras.dart:710",
+    "ctx": "extras.dart:709",
     "part": "ui"
   },
   {
     "k": "2a33c6d7",
     "en": "The exam opens after {0} rhythm lessons.",
     "tr": "Sınav {0} ritim dersinden sonra açılır.",
-    "ctx": "extras.dart:713",
+    "ctx": "extras.dart:712",
     "part": "ui"
   },
   {
     "k": "70de105f",
     "en": "Pocket Card",
     "tr": "Cep Kartı",
-    "ctx": "extras.dart:725",
+    "ctx": "extras.dart:724",
     "part": "ui"
   },
   {
     "k": "d6d75fab",
     "en": "Rate, regularity, P, PR, QRS and the key point of every rhythm you learned, on one screen.",
     "tr": "Öğrendiğin ritimlerin hızını, düzenini, P dalgasını, PR aralığını, QRS kompleksini ve ayırt edici özelliklerini bir arada gör.",
-    "ctx": "extras.dart:726",
+    "ctx": "extras.dart:725",
     "part": "ui"
   },
   {
     "k": "0094d1ee",
     "en": "Not enough rhythms for an exam yet.",
     "tr": "Sınav için yeterli ritim yok.",
-    "ctx": "extras.dart:818",
+    "ctx": "extras.dart:817",
     "part": "ui"
   },
   {
     "k": "5fe3fb53",
     "en": "Question {0} of {1}",
     "tr": "Soru {0} / {1}",
-    "ctx": "extras.dart:848",
+    "ctx": "extras.dart:847",
     "part": "ui"
   },
   {
     "k": "fbdad131",
     "en": "FINISH EXAM",
     "tr": "SINAVI BİTİR",
-    "ctx": "extras.dart:859",
+    "ctx": "extras.dart:858",
     "part": "ui"
   },
   {
     "k": "5fbd55e8",
     "en": "NEXT",
     "tr": "SONRAKİ",
-    "ctx": "extras.dart:859",
+    "ctx": "extras.dart:858",
     "part": "ui"
   },
   {
     "k": "881e45cf",
     "en": "You passed!",
     "tr": "Geçtin!",
-    "ctx": "extras.dart:876",
+    "ctx": "extras.dart:875",
     "part": "ui"
   },
   {
     "k": "1e6838c3",
     "en": "Not a pass this time",
     "tr": "Bu sefer geçemedin",
-    "ctx": "extras.dart:876",
+    "ctx": "extras.dart:875",
     "part": "ui"
   },
   {
     "k": "90605d62",
     "en": "{0} of {1} correct · {2}% · +{3} XP",
     "tr": "{0} / {1} doğru · %{2} · +{3} XP",
-    "ctx": "extras.dart:878",
+    "ctx": "extras.dart:877",
     "part": "ui"
   },
   {
     "k": "8f568e5f",
     "en": "Added to your mistake review",
     "tr": "Hata defterine eklenenler",
-    "ctx": "extras.dart:881",
+    "ctx": "extras.dart:880",
     "part": "ui"
   },
   {
     "k": "1e19649a",
     "en": "Collapse at the shopping mall",
     "tr": "Alışveriş merkezinde yığılan adam",
-    "ctx": "extras.dart:977",
+    "ctx": "extras.dart:976",
     "part": "ui"
   },
   {
     "k": "9a2eb8ad",
     "en": "Cardiac arrest, shocks and return of circulation",
     "tr": "Kalp durması, şoklar ve dolaşımın geri dönüşü",
-    "ctx": "extras.dart:977",
+    "ctx": "extras.dart:976",
     "part": "ui"
   },
   {
     "k": "7e4a20e1",
     "en": "A 55-year-old man collapses. He is unresponsive, not breathing normally and has no pulse. CPR has started and the pads are on.",
     "tr": "55 yaşında erkek yere yığılıyor. Yanıtsız, normal solunumu yok, nabız alınamıyor. CPR başladı, pedler takıldı.",
-    "ctx": "extras.dart:980",
+    "ctx": "extras.dart:979",
     "part": "ui"
   },
   {
     "k": "1e7e786b",
     "en": "The monitor shows this rhythm. What is your first move?",
     "tr": "Monitörde bu ritim var. İlk hamlen ne?",
-    "ctx": "extras.dart:981",
+    "ctx": "extras.dart:980",
     "part": "ui"
   },
   {
     "k": "f0269885",
     "en": "Unsynchronized shock (SYNC off), then 2 minutes of CPR right away",
     "tr": "Asenkron şok (SYNC kapalı), hemen ardından 2 dakika CPR",
-    "ctx": "extras.dart:983",
+    "ctx": "extras.dart:982",
     "part": "ui"
   },
   {
     "k": "48212db2",
     "en": "Synchronized cardioversion (SYNC on)",
     "tr": "Senkronize kardiyoversiyon (SYNC açık)",
-    "ctx": "extras.dart:984",
+    "ctx": "extras.dart:983",
     "part": "ui"
   },
   {
     "k": "e2b697b8",
     "en": "Get IV access and give epinephrine first, then shock",
     "tr": "Önce damar yolu aç ve adrenalin ver, sonra şok",
-    "ctx": "extras.dart:985",
+    "ctx": "extras.dart:984",
     "part": "ui"
   },
   {
     "k": "887b5eea",
     "en": "Wait one more minute for a pulse",
     "tr": "Nabız için 1 dakika daha bekle",
-    "ctx": "extras.dart:986",
+    "ctx": "extras.dart:985",
     "part": "ui"
   },
   {
     "k": "00d1bd7c",
     "en": "This is ventricular fibrillation: shockable. Defibrillate without delay, then continue CPR for 2 minutes without a pulse check. SYNC stays off because the device cannot find an R wave in ventricular fibrillation.",
     "tr": "Bu ventriküler fibrilasyon: şoklanabilir. Gecikmeden defibrilasyon yapılır, şoktan sonra nabzı kontrol etmeden 2 dakika CPR sürer. Ventriküler fibrilasyonda cihaz R dalgası bulamadığı için SYNC kapalıdır.",
-    "ctx": "extras.dart:988",
+    "ctx": "extras.dart:987",
     "part": "ui"
   },
   {
     "k": "0e1eb27f",
     "en": "Two minutes of CPR are done. The rhythm check still shows ventricular fibrillation.",
     "tr": "2 dakikalık CPR bitti. Ritim kontrolünde ventriküler fibrilasyon sürüyor.",
-    "ctx": "extras.dart:993",
+    "ctx": "extras.dart:992",
     "part": "ui"
   },
   {
     "k": "281c8ae0",
     "en": "What now?",
     "tr": "Şimdi ne yaparsın?",
-    "ctx": "extras.dart:994",
+    "ctx": "extras.dart:993",
     "part": "ui"
   },
   {
     "k": "cabe105f",
     "en": "Give the 2nd shock and resume CPR at once; meanwhile get IV or IO access",
     "tr": "2. şoku ver, hemen CPR’a dön; bu arada damar ya da kemik içi yol aç",
-    "ctx": "extras.dart:996",
+    "ctx": "extras.dart:995",
     "part": "ui"
   },
   {
     "k": "05343f0a",
     "en": "Continue CPR without a shock",
     "tr": "Şok vermeden CPR’a devam et",
-    "ctx": "extras.dart:997",
+    "ctx": "extras.dart:996",
     "part": "ui"
   },
   {
     "k": "540405af",
     "en": "Turn SYNC on and repeat the shock",
     "tr": "SYNC’i aç ve şoku tekrarla",
-    "ctx": "extras.dart:998",
+    "ctx": "extras.dart:997",
     "part": "ui"
   },
   {
     "k": "fac91309",
     "en": "Adenosine 6 mg rapid push",
     "tr": "Adenozin 6 mg hızlı bolus",
-    "ctx": "extras.dart:999",
+    "ctx": "extras.dart:998",
     "part": "ui"
   },
   {
     "k": "963080d3",
     "en": "The rhythm is still shockable: shock at each rhythm check, then 2 minutes of CPR at once. Keep pauses in compressions as short as possible.",
     "tr": "Ritim hâlâ şoklanabilir: her ritim kontrolünde şok, ardından hemen 2 dakika CPR. Göğüs basısına verilen aralar mümkün olduğunca kısa tutulur.",
-    "ctx": "extras.dart:1001",
+    "ctx": "extras.dart:1000",
     "part": "ui"
   },
   {
     "k": "edffa8c1",
     "en": "The 3rd shock has been given and CPR continues. Ventricular fibrillation persists.",
     "tr": "3. şok verildi, CPR sürüyor. Ventriküler fibrilasyon inatla devam ediyor.",
-    "ctx": "extras.dart:1007",
+    "ctx": "extras.dart:1006",
     "part": "ui"
   },
   {
     "k": "98876616",
     "en": "Which drug now comes into play?",
     "tr": "Bu aşamada hangi ilaç düşünülebilir?",
-    "ctx": "extras.dart:1008",
+    "ctx": "extras.dart:1007",
     "part": "ui"
   },
   {
     "k": "19d59b13",
     "en": "Amiodarone 300 mg (or lidocaine)",
     "tr": "Amiodaron 300 mg (ya da lidokain)",
-    "ctx": "extras.dart:1010",
+    "ctx": "extras.dart:1009",
     "part": "ui"
   },
   {
     "k": "6f9d94b2",
     "en": "Atropine 1 mg",
     "tr": "Atropin 1 mg",
-    "ctx": "extras.dart:1011",
+    "ctx": "extras.dart:1010",
     "part": "ui"
   },
   {
     "k": "bf17de3c",
     "en": "Adenosine 12 mg",
     "tr": "Adenozin 12 mg",
-    "ctx": "extras.dart:1012",
+    "ctx": "extras.dart:1011",
     "part": "ui"
   },
   {
     "k": "b6146c79",
     "en": "Verapamil 5 mg",
     "tr": "Verapamil 5 mg",
-    "ctx": "extras.dart:1013",
+    "ctx": "extras.dart:1012",
     "part": "ui"
   },
   {
     "k": "2cd0f552",
     "en": "For shock-refractory ventricular fibrillation, amiodarone 300 mg or lidocaine is given after the 3rd shock. AHA and ERC agree on this step.",
     "tr": "Şoka dirençli ventriküler fibrilasyonda 3. şoktan sonra amiodaron 300 mg ya da lidokain verilir. Bu noktada AHA ve ERC aynı yoldadır.",
-    "ctx": "extras.dart:1015",
+    "ctx": "extras.dart:1014",
     "part": "ui"
   },
   {
     "k": "b432b734",
     "en": "At the next rhythm check the monitor shows a regular, narrow-complex rhythm.",
     "tr": "2 dakika sonraki ritim kontrolünde monitörde düzenli, dar QRS’li bir ritim görünüyor.",
-    "ctx": "extras.dart:1021",
+    "ctx": "extras.dart:1020",
     "part": "ui"
   },
   {
     "k": "b9f7a551",
     "en": "What do you do?",
     "tr": "Ne yaparsın?",
-    "ctx": "extras.dart:1022",
+    "ctx": "extras.dart:1021",
     "part": "ui"
   },
   {
     "k": "91151dbe",
     "en": "Check for a pulse (no more than 10 seconds)",
     "tr": "Nabzı kontrol et (en fazla 10 saniye)",
-    "ctx": "extras.dart:1024",
+    "ctx": "extras.dart:1023",
     "part": "ui"
   },
   {
     "k": "60c80a8b",
     "en": "The rhythm is fixed, stop CPR and watch",
     "tr": "Ritim düzeldi, CPR’ı bırakıp izle",
-    "ctx": "extras.dart:1025",
+    "ctx": "extras.dart:1024",
     "part": "ui"
   },
   {
     "k": "c0ba9e63",
     "en": "Give one more shock",
     "tr": "Bir şok daha ver",
-    "ctx": "extras.dart:1026",
+    "ctx": "extras.dart:1025",
     "part": "ui"
   },
   {
     "k": "3fe7d792",
     "en": "Perform synchronized cardioversion",
     "tr": "Senkronize kardiyoversiyon yap",
-    "ctx": "extras.dart:1027",
+    "ctx": "extras.dart:1026",
     "part": "ui"
   },
   {
     "k": "5f6ca0b5",
     "en": "An organized rhythm does not prove a pulse. Without a pulse this is pulseless electrical activity: no shock, continue CPR and epinephrine.",
     "tr": "Düzenli bir ritim nabız olduğunu kanıtlamaz. Nabız yoksa bu nabızsız elektriksel aktivitedir: şok verilmez, CPR ve adrenalinle devam edilir.",
-    "ctx": "extras.dart:1029",
+    "ctx": "extras.dart:1028",
     "part": "ui"
   },
   {
     "k": "738e70fa",
     "en": "There is a clear pulse. Blood pressure is 96/60 and oxygen saturation is 90%.",
     "tr": "Belirgin nabız var. Kan basıncı 96/60, oksijen satürasyonu %90.",
-    "ctx": "extras.dart:1034",
+    "ctx": "extras.dart:1033",
     "part": "ui"
   },
   {
     "k": "32255842",
     "en": "Circulation is back. What is the next priority?",
     "tr": "Dolaşım geri döndü. Sıradaki öncelik ne?",
-    "ctx": "extras.dart:1035",
+    "ctx": "extras.dart:1034",
     "part": "ui"
   },
   {
     "k": "4ed63a0c",
     "en": "ABCDE assessment, titrate oxygen, record a 12-lead ECG, look for the cause",
     "tr": "ABCDE değerlendirmesi, oksijeni ayarla, 12 derivasyonlu EKG çek, nedeni ara",
-    "ctx": "extras.dart:1037",
+    "ctx": "extras.dart:1036",
     "part": "ui"
   },
   {
     "k": "62fbb650",
     "en": "Give another 1 mg of epinephrine right away",
     "tr": "Hemen 1 mg adrenalin daha ver",
-    "ctx": "extras.dart:1038",
+    "ctx": "extras.dart:1037",
     "part": "ui"
   },
   {
     "k": "dcfe00a8",
     "en": "Repeat amiodarone 300 mg",
     "tr": "Amiodaron 300 mg’ı tekrarla",
-    "ctx": "extras.dart:1039",
+    "ctx": "extras.dart:1038",
     "part": "ui"
   },
   {
     "k": "7e5a7882",
     "en": "Continue CPR for 2 more minutes",
     "tr": "CPR’a 2 dakika daha devam et",
-    "ctx": "extras.dart:1040",
+    "ctx": "extras.dart:1039",
     "part": "ui"
   },
   {
     "k": "155fc708",
     "en": "Once circulation returns, arrest drugs stop. Aim for normal oxygen saturation without excess oxygen, support blood pressure and look for coronary occlusion on a 12-lead ECG.",
     "tr": "Dolaşım geri dönünce kalp durması ilaçları kesilir. Normal satürasyon hedeflenir (aşırı oksijenden kaçınılır), kan basıncı desteklenir, 12 derivasyonlu EKG ile koroner tıkanıklık aranır.",
-    "ctx": "extras.dart:1042",
+    "ctx": "extras.dart:1041",
     "part": "ui"
   },
   {
     "k": "bd6a5dba",
     "en": "Sudden palpitations",
     "tr": "Ani başlayan çarpıntı",
-    "ctx": "extras.dart:1046",
+    "ctx": "extras.dart:1045",
     "part": "ui"
   },
   {
     "k": "98d23cd6",
     "en": "Stable and unstable narrow-complex tachycardia",
     "tr": "Stabil ve instabil hastada dar QRS’li taşikardi",
-    "ctx": "extras.dart:1046",
+    "ctx": "extras.dart:1045",
     "part": "ui"
   },
   {
     "k": "09ae7d16",
     "en": "A 28-year-old woman with sudden palpitations. She is alert, blood pressure 118/76, no chest pain. Heart rate 190 per minute and regular.",
     "tr": "28 yaşında kadın, ani başlayan çarpıntı. Bilinci açık, kan basıncı 118/76, göğüs ağrısı yok. Nabız dakikada 190, düzenli.",
-    "ctx": "extras.dart:1049",
+    "ctx": "extras.dart:1048",
     "part": "ui"
   },
   {
     "k": "2a047398",
     "en": "She is stable. What do you try first?",
     "tr": "Hastanın durumu stabil. İlk ne denersin?",
-    "ctx": "extras.dart:1050",
+    "ctx": "extras.dart:1049",
     "part": "ui"
   },
   {
     "k": "1f36f719",
     "en": "Modified Valsalva maneuver",
     "tr": "Modifiye Valsalva manevrası",
-    "ctx": "extras.dart:1052",
+    "ctx": "extras.dart:1051",
     "part": "ui"
   },
   {
     "k": "7f353f3d",
     "en": "Synchronized cardioversion",
     "tr": "Senkronize kardiyoversiyon",
-    "ctx": "extras.dart:1053",
+    "ctx": "extras.dart:1052",
     "part": "ui"
   },
   {
     "k": "681e5e9e",
     "en": "Unsynchronized shock",
     "tr": "Asenkron şok",
-    "ctx": "extras.dart:1054",
+    "ctx": "extras.dart:1053",
     "part": "ui"
   },
   {
     "k": "ed982883",
     "en": "For a stable, regular, narrow-complex tachycardia, try a vagal maneuver first. Modified Valsalva: strain for 15 seconds semi-recumbent, then lie flat at once with the legs raised.",
     "tr": "Stabil hastada düzenli, dar QRS’li taşikardide önce vagal manevra denenir. Modifiye Valsalva: yarı oturur pozisyonda 15 saniye üfle, sonra hemen sırtüstü yatır ve bacakları kaldır.",
-    "ctx": "extras.dart:1057",
+    "ctx": "extras.dart:1056",
     "part": "ui"
   },
   {
     "k": "3b541729",
     "en": "Valsalva did not work. The rhythm continues and she is still stable.",
     "tr": "Valsalva işe yaramadı. Ritim sürüyor, hastanın durumu hâlâ stabil.",
-    "ctx": "extras.dart:1062",
+    "ctx": "extras.dart:1061",
     "part": "ui"
   },
   {
     "k": "3961ed1f",
     "en": "Next step?",
     "tr": "Sıradaki adım?",
-    "ctx": "extras.dart:1063",
+    "ctx": "extras.dart:1062",
     "part": "ui"
   },
   {
     "k": "bb626a66",
     "en": "Adenosine 6 mg rapid IV push with an immediate flush; 12 mg if needed",
     "tr": "6 mg adenozini damar yolundan hızla ver, hemen ardından hattı serum fizyolojikle yıka. Gerekirse 12 mg ver.",
-    "ctx": "extras.dart:1065",
+    "ctx": "extras.dart:1064",
     "part": "ui"
   },
   {
     "k": "af09b0a9",
     "en": "Amiodarone 300 mg rapid push",
     "tr": "Amiodaron 300 mg hızlı bolus",
-    "ctx": "extras.dart:1066",
+    "ctx": "extras.dart:1065",
     "part": "ui"
   },
   {
     "k": "77c8d433",
     "en": "Epinephrine 1 mg",
     "tr": "Adrenalin 1 mg",
-    "ctx": "extras.dart:1067",
+    "ctx": "extras.dart:1066",
     "part": "ui"
   },
   {
     "k": "f1444e15",
     "en": "Immediate unsynchronized shock",
     "tr": "Hemen asenkron şok",
-    "ctx": "extras.dart:1068",
+    "ctx": "extras.dart:1067",
     "part": "ui"
   },
   {
     "k": "604b4938",
     "en": "Give adenosine fast through a large vein and flush it in. A pause of a few seconds and chest tightness are expected; warn the patient beforehand.",
     "tr": "Adenozin geniş bir damardan hızla verilir, ardından damar yolu serum fizyolojikle yıkanır. Birkaç saniyelik duraklama ve göğüste sıkışma hissi beklenen etkilerdir; hastayı önceden uyar.",
-    "ctx": "extras.dart:1070",
+    "ctx": "extras.dart:1069",
     "part": "ui"
   },
   {
     "k": "70e82086",
     "en": "Meanwhile she becomes sweaty, blood pressure drops to 74/40 and she grows confused.",
     "tr": "Bu sırada hasta terliyor, kan basıncı 74/40 ve bilinci bulanıklaşıyor.",
-    "ctx": "extras.dart:1075",
+    "ctx": "extras.dart:1074",
     "part": "ui"
   },
   {
     "k": "aba41581",
     "en": "What do you do now?",
     "tr": "Artık ne yaparsın?",
-    "ctx": "extras.dart:1076",
+    "ctx": "extras.dart:1075",
     "part": "ui"
   },
   {
     "k": "2e3ab299",
     "en": "Synchronized cardioversion (SYNC on), with sedation if possible",
     "tr": "Senkronize kardiyoversiyon (SYNC açık), mümkünse sedasyonla",
-    "ctx": "extras.dart:1078",
+    "ctx": "extras.dart:1077",
     "part": "ui"
   },
   {
     "k": "26c6e24f",
     "en": "Unsynchronized shock (SYNC off)",
     "tr": "Asenkron şok (SYNC kapalı)",
-    "ctx": "extras.dart:1079",
+    "ctx": "extras.dart:1078",
     "part": "ui"
   },
   {
     "k": "5399f790",
     "en": "Give fluids only and observe",
     "tr": "Sadece sıvı verip izle",
-    "ctx": "extras.dart:1080",
+    "ctx": "extras.dart:1079",
     "part": "ui"
   },
   {
     "k": "cd1bf19f",
     "en": "Wait 10 minutes for adenosine to work",
     "tr": "Adenozinin etkisini 10 dakika bekle",
-    "ctx": "extras.dart:1081",
+    "ctx": "extras.dart:1080",
     "part": "ui"
   },
   {
     "k": "a8885f96",
     "en": "An unstable tachycardia with a pulse needs synchronized cardioversion. A shock with SYNC off can land on the T wave and trigger ventricular fibrillation.",
     "tr": "Nabızlı taşikardide hasta instabilse senkronize kardiyoversiyon yapılır. SYNC kapalı şok T dalgasına denk gelip ventriküler fibrilasyon tetikleyebilir.",
-    "ctx": "extras.dart:1083",
+    "ctx": "extras.dart:1082",
     "part": "ui"
   },
   {
     "k": "700306d3",
     "en": "After the shock the monitor shows sinus rhythm and blood pressure is 112/70.",
     "tr": "Şoktan sonra monitörde sinüs ritmi var, kan basıncı 112/70.",
-    "ctx": "extras.dart:1088",
+    "ctx": "extras.dart:1087",
     "part": "ui"
   },
   {
     "k": "24b1790b",
     "en": "Then?",
     "tr": "Sonra?",
-    "ctx": "extras.dart:1089",
+    "ctx": "extras.dart:1088",
     "part": "ui"
   },
   {
     "k": "79fab342",
     "en": "Record a 12-lead ECG, monitor and arrange specialist review",
     "tr": "12 derivasyonlu EKG çek, izle ve uzman değerlendirmesi iste",
-    "ctx": "extras.dart:1091",
+    "ctx": "extras.dart:1090",
     "part": "ui"
   },
   {
     "k": "23551c27",
     "en": "Give adenosine 12 mg",
     "tr": "Adenozin 12 mg ver",
-    "ctx": "extras.dart:1093",
+    "ctx": "extras.dart:1092",
     "part": "ui"
   },
   {
     "k": "c62743f4",
     "en": "Start CPR",
     "tr": "CPR başlat",
-    "ctx": "extras.dart:1094",
+    "ctx": "extras.dart:1093",
     "part": "ui"
   },
   {
     "k": "d0b80618",
     "en": "Once the rhythm converts, a 12-lead ECG looks for an underlying cause such as pre-excitation, and the patient stays monitored.",
     "tr": "Ritim döndükten sonra 12 derivasyonlu EKG ile altta yatan neden (ör. ön uyarılma) aranır ve hasta izlenir.",
-    "ctx": "extras.dart:1096",
+    "ctx": "extras.dart:1095",
     "part": "ui"
   },
   {
     "k": "682387c0",
     "en": "Two fainting spells",
     "tr": "İki kez bayılan hasta",
-    "ctx": "extras.dart:1100",
+    "ctx": "extras.dart:1099",
     "part": "ui"
   },
   {
     "k": "bf382588",
     "en": "Unstable bradycardia and pacing",
     "tr": "Kararsız bradikardi ve kalp pili",
-    "ctx": "extras.dart:1100",
+    "ctx": "extras.dart:1099",
     "part": "ui"
   },
   {
     "k": "4dd2573c",
     "en": "A 72-year-old man fainted twice today. Heart rate 34 per minute, blood pressure 78/44, cold and sweaty.",
     "tr": "72 yaşında erkek, bugün iki kez bayılmış. Nabız dakikada 34, kan basıncı 78/44, soğuk ve terli.",
-    "ctx": "extras.dart:1103",
+    "ctx": "extras.dart:1102",
     "part": "ui"
   },
   {
     "k": "369ea4af",
     "en": "What is the rhythm and your priority?",
     "tr": "Monitördeki ritim ve önceliğin ne?",
-    "ctx": "extras.dart:1104",
+    "ctx": "extras.dart:1103",
     "part": "ui"
   },
   {
     "k": "232cf2c4",
     "en": "Complete AV block, unstable: prepare transcutaneous pacing and do not let atropine delay it",
     "tr": "Tam AV blokta hasta instabilse transkutanöz pacing hazırla, atropin bunu geciktirmesin",
-    "ctx": "extras.dart:1106",
+    "ctx": "extras.dart:1105",
     "part": "ui"
   },
   {
     "k": "eae50daa",
     "en": "First-degree AV block: just observe",
     "tr": "Birinci derece AV blok: yalnızca izle",
-    "ctx": "extras.dart:1107",
+    "ctx": "extras.dart:1106",
     "part": "ui"
   },
   {
     "k": "5b64cdc2",
     "en": "Give an unsynchronized shock",
     "tr": "Asenkron şok ver",
-    "ctx": "extras.dart:1108",
+    "ctx": "extras.dart:1107",
     "part": "ui"
   },
   {
     "k": "5227c5d4",
     "en": "Give adenosine 6 mg",
     "tr": "Adenozin 6 mg ver",
-    "ctx": "extras.dart:1109",
+    "ctx": "extras.dart:1108",
     "part": "ui"
   },
   {
     "k": "4014ca38",
     "en": "P waves and QRS complexes are independent: complete AV block. Atropine may be tried but often fails in a wide-complex block; pacing or an epinephrine infusion is needed.",
     "tr": "P dalgaları ve QRS’ler birbirinden bağımsız: tam AV blok. Atropin denenebilir ama geniş QRS’li blokta çoğu zaman etkisizdir; pacing ya da adrenalin infüzyonu gerekir.",
-    "ctx": "extras.dart:1111",
+    "ctx": "extras.dart:1110",
     "part": "ui"
   },
   {
     "k": "5b399fa4",
     "en": "Transcutaneous pacing has started. A wide QRS follows every pacing spike.",
     "tr": "Transkutanöz pacing başladı. Her uyarı çizgisinin ardından geniş bir QRS görünüyor.",
-    "ctx": "extras.dart:1117",
+    "ctx": "extras.dart:1116",
     "part": "ui"
   },
   {
     "k": "471b57ae",
     "en": "How do you confirm real capture?",
     "tr": "Yakalamanın gerçek olduğunu nasıl doğrularsın?",
-    "ctx": "extras.dart:1118",
+    "ctx": "extras.dart:1117",
     "part": "ui"
   },
   {
     "k": "f66a0a55",
     "en": "Also feel the femoral pulse: electrical capture must come with a pulse",
     "tr": "Femoral nabzı da kontrol et: elektriksel yakalamaya nabız eşlik etmeli",
-    "ctx": "extras.dart:1120",
+    "ctx": "extras.dart:1119",
     "part": "ui"
   },
   {
     "k": "64822b1d",
     "en": "Seeing pacing spikes on the monitor is enough",
     "tr": "Monitörde uyarı çizgisi görmek yeterli",
-    "ctx": "extras.dart:1121",
+    "ctx": "extras.dart:1120",
     "part": "ui"
   },
   {
     "k": "1f761e79",
     "en": "Switch pacing off and look at the underlying rhythm",
     "tr": "Pacing’i kapatıp alttaki ritme bak",
-    "ctx": "extras.dart:1122",
+    "ctx": "extras.dart:1121",
     "part": "ui"
   },
   {
     "k": "e3934a67",
     "en": "Checking the carotid pulse is enough",
     "tr": "Karotis nabzına bakmak yeterli",
-    "ctx": "extras.dart:1123",
+    "ctx": "extras.dart:1122",
     "part": "ui"
   },
   {
     "k": "1ac648aa",
     "en": "A QRS on screen only shows electrical capture. Muscle twitching can mimic a carotid pulse, so confirm mechanical capture at the femoral pulse.",
     "tr": "Ekrandaki QRS yalnızca elektriksel yakalamayı gösterir. Kas kasılmaları karotis nabzını yanıltabildiği için femoral nabızla mekanik yakalama doğrulanır.",
-    "ctx": "extras.dart:1125",
+    "ctx": "extras.dart:1124",
     "part": "ui"
   },
   {
     "k": "5c80bd25",
     "en": "Pulse 70 per minute, blood pressure 104/62. He complains of chest burning and twitching.",
     "tr": "Nabız dakikada 70, kan basıncı 104/62. Hasta göğsündeki yanmadan ve kasılmalardan şikâyetçi.",
-    "ctx": "extras.dart:1130",
+    "ctx": "extras.dart:1129",
     "part": "ui"
   },
   {
     "k": "da3e2778",
     "en": "Now?",
     "tr": "Şimdi?",
-    "ctx": "extras.dart:1131",
+    "ctx": "extras.dart:1130",
     "part": "ui"
   },
   {
     "k": "e07fae97",
     "en": "Give analgesia and sedation and call cardiology for a definitive solution",
     "tr": "Analjezi ve sedasyon ver, kalıcı çözüm için kardiyolojiye danış",
-    "ctx": "extras.dart:1133",
+    "ctx": "extras.dart:1132",
     "part": "ui"
   },
   {
     "k": "1fdb5990",
     "en": "Switch pacing off at once",
     "tr": "Pacing’i hemen kapat",
-    "ctx": "extras.dart:1134",
+    "ctx": "extras.dart:1133",
     "part": "ui"
   },
   {
     "k": "029cd9b6",
     "en": "Give adenosine",
     "tr": "Adenozin ver",
-    "ctx": "extras.dart:1136",
+    "ctx": "extras.dart:1135",
     "part": "ui"
   },
   {
     "k": "85676b64",
     "en": "Transcutaneous pacing is painful and needs analgesia and sedation. It is a temporary bridge; arrange specialist review for transvenous or permanent pacing.",
     "tr": "Transkutanöz pacing ağrılıdır: analjezi ve sedasyon gerekir. Bu geçici bir köprüdür; transvenöz ya da kalıcı pil için uzman değerlendirmesi istenir.",
-    "ctx": "extras.dart:1138",
+    "ctx": "extras.dart:1137",
     "part": "ui"
   },
   {
     "k": "b1d6c244",
     "en": "Found unresponsive in bed",
     "tr": "Yatağında yanıtsız bulunan hasta",
-    "ctx": "extras.dart:1142",
+    "ctx": "extras.dart:1141",
     "part": "ui"
   },
   {
     "k": "b88cba50",
     "en": "Non-shockable arrest and reversible causes",
     "tr": "Şoklanamayan kalp durması ve geri döndürülebilir nedenler",
-    "ctx": "extras.dart:1142",
+    "ctx": "extras.dart:1141",
     "part": "ui"
   },
   {
     "k": "b09fdf65",
     "en": "A 78-year-old woman is found unresponsive in her ward bed. No breathing, no pulse. CPR has started and the monitor is on.",
     "tr": "78 yaşında kadın, servis yatağında yanıtsız bulundu. Solunum ve nabız yok. CPR başladı, monitör bağlandı.",
-    "ctx": "extras.dart:1145",
+    "ctx": "extras.dart:1144",
     "part": "ui"
   },
   {
     "k": "39dc7a5c",
     "en": "The monitor shows this rhythm. What do you do?",
     "tr": "Monitörde bu ritim var. Ne yaparsın?",
-    "ctx": "extras.dart:1146",
+    "ctx": "extras.dart:1145",
     "part": "ui"
   },
   {
     "k": "40b0b554",
     "en": "No shock: continue CPR and give epinephrine 1 mg as soon as possible",
     "tr": "Şok verme: CPR’a devam et, adrenalin 1 mg’ı en kısa sürede ver",
-    "ctx": "extras.dart:1148",
+    "ctx": "extras.dart:1147",
     "part": "ui"
   },
   {
     "k": "dd79e306",
     "en": "Give an unsynchronized shock right away",
     "tr": "Hemen asenkron şok ver",
-    "ctx": "extras.dart:1149",
+    "ctx": "extras.dart:1148",
     "part": "ui"
   },
   {
     "k": "cba57e2d",
     "en": "Give atropine 1 mg",
     "tr": "Atropin 1 mg ver",
-    "ctx": "extras.dart:1150",
+    "ctx": "extras.dart:1149",
     "part": "ui"
   },
   {
     "k": "d0906ebd",
     "en": "Asystole is not shockable. CPR continues without pauses and epinephrine goes in as soon as IV or IO access is ready; AHA and ERC agree here. Atropine is no longer recommended in cardiac arrest. Check the leads and gain: fine ventricular fibrillation can look like a flat line.",
     "tr": "Asistoli şoklanamaz. CPR kesintisiz sürer, adrenalin damar ya da kemik içi yol açılır açılmaz verilir; bu noktada AHA ve ERC aynıdır. Atropin kalp durmasında artık önerilmez. Kabloları ve kazancı kontrol et: ince ventriküler fibrilasyon düz çizgi gibi görünebilir.",
-    "ctx": "extras.dart:1153",
+    "ctx": "extras.dart:1152",
     "part": "ui"
   },
   {
     "k": "294405e8",
     "en": "At the next rhythm check there is a regular, narrow-complex rhythm, but no pulse.",
     "tr": "2 dakika sonraki ritim kontrolünde düzenli, dar QRS’li bir ritim var ama nabız alınamıyor.",
-    "ctx": "extras.dart:1158",
+    "ctx": "extras.dart:1157",
     "part": "ui"
   },
   {
     "k": "686e582c",
     "en": "What is this and what do you do?",
     "tr": "Bu nedir ve ne yaparsın?",
-    "ctx": "extras.dart:1159",
+    "ctx": "extras.dart:1158",
     "part": "ui"
   },
   {
     "k": "4dc99e0b",
     "en": "Pulseless electrical activity: continue CPR and look for reversible causes (the Hs and Ts)",
     "tr": "Nabızsız elektriksel aktivite: CPR’a devam et, geri döndürülebilir nedenleri (H’ler ve T’ler) ara",
-    "ctx": "extras.dart:1161",
+    "ctx": "extras.dart:1160",
     "part": "ui"
   },
   {
     "k": "1677878d",
     "en": "An organized rhythm on the monitor does not mean the heart is pumping. Pulseless electrical activity is not shocked; the real treatment is finding and fixing the cause.",
     "tr": "Monitördeki düzenli ritim kalbin pompaladığını göstermez. Nabızsız elektriksel aktivitede şok verilmez; asıl tedavi nedeni bulup düzeltmektir.",
-    "ctx": "extras.dart:1166",
+    "ctx": "extras.dart:1165",
     "part": "ui"
   },
   {
     "k": "27cb9423",
     "en": "She is on dialysis and missed her last session. The blood gas shows potassium 7.8 mmol/L.",
     "tr": "Hasta diyaliz hastası ve son seansını kaçırmış. Kan gazında potasyum 7,8 mmol/L.",
-    "ctx": "extras.dart:1171",
+    "ctx": "extras.dart:1170",
     "part": "ui"
   },
   {
     "k": "96c7d1bd",
     "en": "Which cause stands out and what do you add?",
     "tr": "Hangi neden öne çıkıyor ve ne eklersin?",
-    "ctx": "extras.dart:1172",
+    "ctx": "extras.dart:1171",
     "part": "ui"
   },
   {
     "k": "f0b33957",
     "en": "Hyperkalemia: give IV calcium and insulin with glucose, and arrange dialysis",
     "tr": "Hiperkalemi: kalsiyum IV ve insülin-glukoz ver, diyalizi hazırlat",
-    "ctx": "extras.dart:1174",
+    "ctx": "extras.dart:1173",
     "part": "ui"
   },
   {
     "k": "1b780a28",
     "en": "Start a potassium infusion",
     "tr": "Potasyum infüzyonu başla",
-    "ctx": "extras.dart:1175",
+    "ctx": "extras.dart:1174",
     "part": "ui"
   },
   {
     "k": "bd79b533",
     "en": "Stop compressions and give fluids",
     "tr": "Göğüs basısını durdurup sıvı ver",
-    "ctx": "extras.dart:1177",
+    "ctx": "extras.dart:1176",
     "part": "ui"
   },
   {
     "k": "682b3b73",
     "en": "High potassium is the most likely cause in a dialysis patient. Calcium protects the heart muscle and insulin with glucose shifts potassium into cells; dialysis is the definitive fix. Check your local protocol for doses.",
     "tr": "Diyaliz hastasında yüksek potasyum en olası nedendir. Kalsiyum kalp kasını korur, insülin-glukoz potasyumu hücre içine sokar; kalıcı çözüm diyalizdir. Dozlar için kurumunun protokolüne bak.",
-    "ctx": "extras.dart:1179",
+    "ctx": "extras.dart:1178",
     "part": "ui"
   },
   {
     "k": "d84a8811",
     "en": "Collapse after days of vomiting",
     "tr": "Kusma sonrası bayılan kadın",
-    "ctx": "extras.dart:1183",
+    "ctx": "extras.dart:1182",
     "part": "ui"
   },
   {
     "k": "8bb3efe1",
     "en": "Long QT and torsades de pointes",
     "tr": "Uzun QT ve torsades de pointes",
-    "ctx": "extras.dart:1183",
+    "ctx": "extras.dart:1182",
     "part": "ui"
   },
   {
     "k": "73734c32",
     "en": "A 45-year-old woman has been vomiting for days and is taking ondansetron and azithromycin. She suddenly collapses with no pulse. The pads are on.",
     "tr": "45 yaşında kadın, birkaç gündür kusuyor; ondansetron ve azitromisin kullanıyor. Aniden yığılıyor, nabız yok. Pedler takıldı.",
-    "ctx": "extras.dart:1186",
+    "ctx": "extras.dart:1185",
     "part": "ui"
   },
   {
     "k": "b6ac43ff",
     "en": "Unsynchronized shock (defibrillation), then CPR",
     "tr": "Asenkron şok (defibrilasyon), ardından CPR",
-    "ctx": "extras.dart:1189",
+    "ctx": "extras.dart:1188",
     "part": "ui"
   },
   {
     "k": "662a4fc3",
     "en": "Amiodarone 300 mg first",
     "tr": "Önce amiodaron 300 mg",
-    "ctx": "extras.dart:1191",
+    "ctx": "extras.dart:1190",
     "part": "ui"
   },
   {
     "k": "c330fe7d",
     "en": "Adenosine 6 mg",
     "tr": "Adenozin 6 mg",
-    "ctx": "extras.dart:1192",
+    "ctx": "extras.dart:1191",
     "part": "ui"
   },
   {
     "k": "2f42b62e",
     "en": "Pulseless polymorphic ventricular tachycardia is treated like ventricular fibrillation: defibrillate at once. The device cannot synchronize to a constantly changing QRS.",
     "tr": "Nabızsız polimorf ventriküler taşikardi, ventriküler fibrilasyon gibi tedavi edilir: hemen defibrilasyon. Sürekli değişen QRS’ye cihaz senkronize olamaz.",
-    "ctx": "extras.dart:1194",
+    "ctx": "extras.dart:1193",
     "part": "ui"
   },
   {
     "k": "41a5f53a",
     "en": "After the shock the rhythm briefly settles, then the same twisting rhythm returns.",
     "tr": "Şoktan sonra ritim kısa süre düzeliyor, sonra yine aynı dalgalanan ritme dönüyor.",
-    "ctx": "extras.dart:1199",
+    "ctx": "extras.dart:1198",
     "part": "ui"
   },
   {
     "k": "4734c604",
     "en": "Which drug comes first?",
     "tr": "Hangi ilaç öne çıkar?",
-    "ctx": "extras.dart:1200",
+    "ctx": "extras.dart:1199",
     "part": "ui"
   },
   {
     "k": "2d0d298d",
     "en": "Magnesium sulfate 2 g IV",
     "tr": "Magnezyum sülfat 2 g IV",
-    "ctx": "extras.dart:1202",
+    "ctx": "extras.dart:1201",
     "part": "ui"
   },
   {
     "k": "5328f89d",
     "en": "Amiodarone 300 mg",
     "tr": "Amiodaron 300 mg",
-    "ctx": "extras.dart:1203",
+    "ctx": "extras.dart:1202",
     "part": "ui"
   },
   {
     "k": "6e85e712",
     "en": "Procainamide infusion",
     "tr": "Prokainamid infüzyonu",
-    "ctx": "extras.dart:1204",
+    "ctx": "extras.dart:1203",
     "part": "ui"
   },
   {
     "k": "13c1c1dc",
     "en": "Magnesium is the first drug for torsades de pointes. Amiodarone and procainamide lengthen the QT further and can make it worse.",
     "tr": "Torsades de pointes’in ilk ilacı magnezyumdur. Amiodaron ve prokainamid QT’yi daha da uzatıp tabloyu kötüleştirebilir.",
-    "ctx": "extras.dart:1207",
+    "ctx": "extras.dart:1206",
     "part": "ui"
   },
   {
     "k": "37ad88e8",
     "en": "Sinus rhythm is back with a pulse. QTc is 560 ms and potassium is 3.0 mmol/L.",
     "tr": "Sinüs ritmi geri döndü, nabız var. QTc 560 ms, potasyum 3,0 mmol/L.",
-    "ctx": "extras.dart:1212",
+    "ctx": "extras.dart:1211",
     "part": "ui"
   },
   {
     "k": "c87a10ab",
     "en": "How do you prevent a recurrence?",
     "tr": "Tekrarı önlemek için ne yaparsın?",
-    "ctx": "extras.dart:1213",
+    "ctx": "extras.dart:1212",
     "part": "ui"
   },
   {
     "k": "0975b847",
     "en": "Stop QT-prolonging drugs, replace potassium and magnesium, keep her on the monitor",
     "tr": "QT uzatan ilaçları kes, potasyum ve magnezyumu yerine koy, monitörde izle",
-    "ctx": "extras.dart:1215",
+    "ctx": "extras.dart:1214",
     "part": "ui"
   },
   {
     "k": "bd96171b",
     "en": "Continue azithromycin",
     "tr": "Azitromisine devam et",
-    "ctx": "extras.dart:1216",
+    "ctx": "extras.dart:1215",
     "part": "ui"
   },
   {
     "k": "d9e76c00",
     "en": "Start an amiodarone infusion",
     "tr": "Amiodaron infüzyonu başla",
-    "ctx": "extras.dart:1217",
+    "ctx": "extras.dart:1216",
     "part": "ui"
   },
   {
     "k": "250d423a",
     "en": "The rhythm is back, discharge her",
     "tr": "Ritim döndü, taburcu et",
-    "ctx": "extras.dart:1218",
+    "ctx": "extras.dart:1217",
     "part": "ui"
   },
   {
     "k": "c979da3f",
     "en": "Low potassium and magnesium from vomiting, combined with two QT-prolonging drugs, triggered the torsades. Removing the triggers prevents a recurrence.",
     "tr": "Kusmaya bağlı düşük potasyum ve magnezyum, QT uzatan iki ilaçla birleşince torsades tetiklenmiş. Tetikleyicileri kaldırmak tekrarı önler.",
-    "ctx": "extras.dart:1220",
+    "ctx": "extras.dart:1219",
     "part": "ui"
   },
   {
     "k": "869abbb9",
     "en": "Wide-complex palpitations",
     "tr": "Geniş QRS’li çarpıntı",
-    "ctx": "extras.dart:1224",
+    "ctx": "extras.dart:1223",
     "part": "ui"
   },
   {
     "k": "02a16ca3",
     "en": "Stable ventricular tachycardia that turns unstable",
     "tr": "Ventriküler taşikardide hastanın durumu kötüleşirse",
-    "ctx": "extras.dart:1224",
+    "ctx": "extras.dart:1223",
     "part": "ui"
   },
   {
     "k": "25f9665a",
     "en": "A 62-year-old man with a previous heart attack reports palpitations. He is alert, blood pressure 128/80. Heart rate 160 per minute, regular, with wide QRS complexes.",
     "tr": "62 yaşında erkek, eski kalp krizi öyküsü var. Çarpıntı tarifliyor; bilinci açık, kan basıncı 128/80. Nabız dakikada 160, düzenli, QRS geniş.",
-    "ctx": "extras.dart:1227",
+    "ctx": "extras.dart:1226",
     "part": "ui"
   },
   {
     "k": "54e24a5d",
     "en": "He is stable. What is the safest assumption and first step?",
     "tr": "Hastanın durumu stabil. En güvenli varsayım ve ilk adım ne?",
-    "ctx": "extras.dart:1228",
+    "ctx": "extras.dart:1227",
     "part": "ui"
   },
   {
     "k": "f054878d",
     "en": "Assume ventricular tachycardia: record a 12-lead ECG, call an expert, keep the defibrillator ready",
     "tr": "Ventriküler taşikardi kabul et: 12 derivasyonlu EKG çek, uzman çağır, defibrilatörü hazır tut",
-    "ctx": "extras.dart:1230",
+    "ctx": "extras.dart:1229",
     "part": "ui"
   },
   {
     "k": "ab6ff1d7",
     "en": "Assume a supraventricular rhythm and give verapamil",
     "tr": "Supraventriküler kabul et ve verapamil ver",
-    "ctx": "extras.dart:1231",
+    "ctx": "extras.dart:1230",
     "part": "ui"
   },
   {
     "k": "f1c64747",
     "en": "In someone with heart disease, a regular wide-complex tachycardia is ventricular tachycardia until proven otherwise. Verapamil can cause collapse in this patient.",
     "tr": "Kalp hastalığı olan birinde düzenli, geniş QRS’li taşikardi aksi kanıtlanana dek ventriküler taşikardidir. Verapamil bu hastada kollapsa yol açabilir.",
-    "ctx": "extras.dart:1235",
+    "ctx": "extras.dart:1234",
     "part": "ui"
   },
   {
     "k": "eed5938e",
     "en": "He is still stable. The expert decides on drug treatment.",
     "tr": "Hastanın durumu hâlâ stabil. Uzman ilaçla ritim kontrolüne karar veriyor.",
-    "ctx": "extras.dart:1240",
+    "ctx": "extras.dart:1239",
     "part": "ui"
   },
   {
     "k": "fe584622",
     "en": "Which option fits?",
     "tr": "Hangi seçenek uygundur?",
-    "ctx": "extras.dart:1241",
+    "ctx": "extras.dart:1240",
     "part": "ui"
   },
   {
     "k": "0919db88",
     "en": "IV amiodarone as a slow infusion",
     "tr": "Amiodaron IV, yavaş infüzyonla",
-    "ctx": "extras.dart:1243",
+    "ctx": "extras.dart:1242",
     "part": "ui"
   },
   {
     "k": "ca5c3f92",
     "en": "Epinephrine 1 mg bolus",
     "tr": "Adrenalin 1 mg bolus",
-    "ctx": "extras.dart:1244",
+    "ctx": "extras.dart:1243",
     "part": "ui"
   },
   {
     "k": "b0330ac4",
     "en": "Atropine 0.5 mg",
     "tr": "Atropin 0,5 mg",
-    "ctx": "extras.dart:1246",
+    "ctx": "extras.dart:1245",
     "part": "ui"
   },
   {
     "k": "4f6d8aec",
     "en": "In stable ventricular tachycardia amiodarone is infused, not pushed: 150 mg over 10 minutes under AHA, 300 mg over 10–20 minutes under ERC.",
     "tr": "Stabil ventriküler taşikardide amiodaron bolus değil infüzyonla verilir: AHA’ya göre 150 mg 10 dakikada, ERC’ye göre 300 mg 10-20 dakikada.",
-    "ctx": "extras.dart:1248",
+    "ctx": "extras.dart:1247",
     "part": "ui"
   },
   {
     "k": "30aa4c7f",
     "en": "During the infusion he becomes sweaty, blood pressure falls to 78/46 and chest pain starts.",
     "tr": "İnfüzyon sırasında terliyor, kan basıncı 78/46 ve göğüs ağrısı başlıyor.",
-    "ctx": "extras.dart:1253",
+    "ctx": "extras.dart:1252",
     "part": "ui"
   },
   {
     "k": "88a2dab4",
     "en": "Synchronized cardioversion, with sedation if possible",
     "tr": "Senkronize kardiyoversiyon, mümkünse sedasyonla",
-    "ctx": "extras.dart:1256",
+    "ctx": "extras.dart:1255",
     "part": "ui"
   },
   {
     "k": "993a2de7",
     "en": "Wait for the infusion to finish",
     "tr": "İnfüzyonun bitmesini bekle",
-    "ctx": "extras.dart:1258",
+    "ctx": "extras.dart:1257",
     "part": "ui"
   },
   {
     "k": "a9569733",
     "en": "An unstable tachycardia with a pulse needs synchronized cardioversion without delay. If the pulse is lost, switch to the cardiac arrest algorithm.",
     "tr": "Nabızlı taşikardide hastanın durumu kötüleşirse beklemeden senkronize kardiyoversiyon yapılır. Nabız kaybolursa artık kalp durması algoritmasına geçilir.",
-    "ctx": "extras.dart:1261",
+    "ctx": "extras.dart:1260",
     "part": "ui"
   },
   {
     "k": "a6adbe31",
     "en": "Fast, irregular pulse",
     "tr": "Düzensiz hızlı nabız",
-    "ctx": "extras.dart:1265",
+    "ctx": "extras.dart:1264",
     "part": "ui"
   },
   {
     "k": "5bfbbe3d",
     "en": "Rapid atrial fibrillation and rate control",
     "tr": "Hızlı atriyal fibrilasyon ve hız kontrolü",
-    "ctx": "extras.dart:1265",
+    "ctx": "extras.dart:1264",
     "part": "ui"
   },
   {
     "k": "5b484bd9",
     "en": "A 70-year-old woman has had palpitations for two days. She is alert, blood pressure 132/84. Heart rate 150 per minute and irregularly irregular.",
     "tr": "70 yaşında kadın, iki gündür çarpıntı tarifliyor. Bilinci açık, kan basıncı 132/84. Nabız dakikada 150, tamamen düzensiz.",
-    "ctx": "extras.dart:1268",
+    "ctx": "extras.dart:1267",
     "part": "ui"
   },
   {
     "k": "3f4372a7",
     "en": "She is stable. What is the first goal?",
     "tr": "Hastanın durumu stabil. İlk hedef ne?",
-    "ctx": "extras.dart:1269",
+    "ctx": "extras.dart:1268",
     "part": "ui"
   },
   {
     "k": "3bcb6580",
     "en": "Control the rate (for example with a beta blocker) and plan anticoagulation by stroke risk",
     "tr": "Hızı kontrol et (ör. beta bloker) ve inme riskine göre antikoagülasyonu planla",
-    "ctx": "extras.dart:1271",
+    "ctx": "extras.dart:1270",
     "part": "ui"
   },
   {
     "k": "40e6b43a",
     "en": "Immediate synchronized cardioversion",
     "tr": "Hemen senkronize kardiyoversiyon",
-    "ctx": "extras.dart:1272",
+    "ctx": "extras.dart:1271",
     "part": "ui"
   },
   {
     "k": "b751012f",
     "en": "In a stable patient, control the rate first. Converting the rhythm without anticoagulation carries a stroke risk when fibrillation has lasted over 48 hours or for an unknown time.",
     "tr": "Stabil hastada önce hız kontrolü yapılır. 48 saatten uzun süren ya da süresi bilinmeyen fibrilasyonda antikoagülasyon olmadan ritim çevirmek inme riski taşır.",
-    "ctx": "extras.dart:1276",
+    "ctx": "extras.dart:1275",
     "part": "ui"
   },
   {
     "k": "d7850811",
     "en": "She has severe heart failure with an ejection fraction of 20%.",
     "tr": "Öyküsünde ağır kalp yetersizliği var, ejeksiyon fraksiyonu %20.",
-    "ctx": "extras.dart:1281",
+    "ctx": "extras.dart:1280",
     "part": "ui"
   },
   {
     "k": "8b862eca",
     "en": "Which do you avoid for rate control?",
     "tr": "Hız kontrolünde hangisinden kaçınırsın?",
-    "ctx": "extras.dart:1282",
+    "ctx": "extras.dart:1281",
     "part": "ui"
   },
   {
     "k": "63618a6a",
     "en": "Diltiazem or verapamil",
     "tr": "Diltiazem ya da verapamil",
-    "ctx": "extras.dart:1284",
+    "ctx": "extras.dart:1283",
     "part": "ui"
   },
   {
     "k": "c10c62a8",
     "en": "A carefully titrated beta blocker",
     "tr": "Dikkatli titre edilen beta bloker",
-    "ctx": "extras.dart:1285",
+    "ctx": "extras.dart:1284",
     "part": "ui"
   },
   {
     "k": "291724f3",
     "en": "Digoxin",
     "tr": "Digoksin",
-    "ctx": "extras.dart:1286",
+    "ctx": "extras.dart:1285",
     "part": "ui"
   },
   {
     "k": "fb03f532",
     "en": "Amiodarone",
     "tr": "Amiodaron",
-    "ctx": "extras.dart:1287",
+    "ctx": "extras.dart:1286",
     "part": "ui"
   },
   {
     "k": "afdb6881",
     "en": "Diltiazem and verapamil weaken the heart’s contraction; with a low ejection fraction they can worsen heart failure.",
     "tr": "Diltiazem ve verapamil kalbin kasılma gücünü azaltır; düşük ejeksiyon fraksiyonunda kalp yetersizliğini ağırlaştırabilir.",
-    "ctx": "extras.dart:1289",
+    "ctx": "extras.dart:1288",
     "part": "ui"
   },
   {
     "k": "3696f5e6",
     "en": "An hour later blood pressure is 76/40, she is breathless and has crackles in her lungs.",
     "tr": "Bir saat sonra kan basıncı 76/40, nefes darlığı ve akciğerde raller var.",
-    "ctx": "extras.dart:1294",
+    "ctx": "extras.dart:1293",
     "part": "ui"
   },
   {
     "k": "ef9fc3f7",
     "en": "Give diltiazem",
     "tr": "Diltiazem ver",
-    "ctx": "extras.dart:1299",
+    "ctx": "extras.dart:1298",
     "part": "ui"
   },
   {
     "k": "da88326a",
     "en": "Rapid fibrillation that turns unstable with shock and pulmonary edema needs synchronized cardioversion. Start anticoagulation as soon as possible.",
     "tr": "Hızlı fibrilasyonda şok ve akciğer ödemi gelişirse senkronize kardiyoversiyon gerekir. Antikoagülasyona mümkün olan en kısa sürede başlanır.",
-    "ctx": "extras.dart:1302",
+    "ctx": "extras.dart:1301",
     "part": "ui"
   },
   {
     "k": "cd6dcc87",
     "en": "The monitor changes during the case. Make one decision per step and see the reasoning right away.",
     "tr": "Monitör vaka boyunca değişir. Her adımda tek karar ver, gerekçesini hemen gör.",
-    "ctx": "extras.dart:1335",
+    "ctx": "extras.dart:1334",
     "part": "ui"
   },
   {
     "k": "4bb353c3",
     "en": "Protocol: {0}",
     "tr": "Protokol: {0}",
-    "ctx": "extras.dart:1351",
+    "ctx": "extras.dart:1350",
     "part": "ui"
   },
   {
     "k": "7726e339",
     "en": "Step {0} of {1}",
     "tr": "Adım {0} / {1}",
-    "ctx": "extras.dart:1448",
+    "ctx": "extras.dart:1447",
     "part": "ui"
   },
   {
     "k": "4ba3e92a",
     "en": "Right call!",
     "tr": "Doğru karar!",
-    "ctx": "extras.dart:1494",
+    "ctx": "extras.dart:1493",
     "part": "ui"
   },
   {
     "k": "e1d3ad68",
     "en": "The right call was different.",
     "tr": "Doğru karar başkaydı.",
-    "ctx": "extras.dart:1494",
+    "ctx": "extras.dart:1493",
     "part": "ui"
   },
   {
     "k": "c43ea51a",
     "en": "FINISH CASE",
     "tr": "VAKAYI BİTİR",
-    "ctx": "extras.dart:1511",
+    "ctx": "extras.dart:1510",
     "part": "ui"
   },
   {
     "k": "71395504",
     "en": "CONTINUE",
     "tr": "DEVAM",
-    "ctx": "extras.dart:1511",
+    "ctx": "extras.dart:1510",
     "part": "ui"
   },
   {
     "k": "e681c7dc",
     "en": "MAKE THE CALL",
     "tr": "KARARIMI VER",
-    "ctx": "extras.dart:1512",
+    "ctx": "extras.dart:1511",
     "part": "ui"
   },
   {
     "k": "6c168d60",
     "en": "Case complete",
     "tr": "Vaka tamam",
-    "ctx": "extras.dart:1522",
+    "ctx": "extras.dart:1521",
     "part": "ui"
   },
   {
     "k": "5fe5a316",
     "en": "{0} of {1} right calls · +{2} XP",
     "tr": "{0} / {1} doğru karar · +{2} XP",
-    "ctx": "extras.dart:1524",
+    "ctx": "extras.dart:1523",
     "part": "ui"
   },
   {
@@ -3934,193 +4221,172 @@
     "part": "ui"
   },
   {
-    "k": "215d968d",
-    "en": "1. Blood from the head and arms enters the right atrium through the superior vena cava.",
-    "tr": "1. Baştan ve kollardan gelen kan, üst ana toplardamarla (vena cava superior) sağ atriyuma girer.",
-    "ctx": "heart_flow.dart:78",
-    "part": "ui"
+    "k": "cc6f9766",
+    "en": "PR segment",
+    "tr": "PR segmenti",
+    "ctx": "heart_cycle.dart:663",
+    "part": "course"
   },
   {
-    "k": "74ceec13",
-    "en": "2. Blood from the lower body enters through the inferior vena cava.",
-    "tr": "2. Gövdeden ve bacaklardan gelen kan, alt ana toplardamarla (vena cava inferior) girer.",
-    "ctx": "heart_flow.dart:81",
-    "part": "ui"
+    "k": "0751451b",
+    "en": "QRS complex",
+    "tr": "QRS kompleksi",
+    "ctx": "heart_cycle.dart:664",
+    "part": "course"
   },
   {
-    "k": "ab7098dc",
-    "en": "3. Blood used by the heart muscle itself drains in through the coronary sinus.",
-    "tr": "3. Kalp kasının kendi kullandığı kan da koroner sinüsten buraya döner.",
-    "ctx": "heart_flow.dart:84",
-    "part": "ui"
+    "k": "57ffa0bf",
+    "en": "ST segment",
+    "tr": "ST segmenti",
+    "ctx": "heart_cycle.dart:665",
+    "part": "course"
   },
   {
-    "k": "27ff3d07",
-    "en": "The right atrium squeezes. Blood passes the tricuspid valve down into the right ventricle.",
-    "tr": "Sağ atriyum sıkışır. Kan triküspit kapaktan geçip sağ ventriküle iner.",
-    "ctx": "heart_flow.dart:87",
-    "part": "ui"
+    "k": "a2764c80",
+    "en": "T wave",
+    "tr": "T dalgası",
+    "ctx": "heart_cycle.dart:666",
+    "part": "course"
   },
   {
-    "k": "112a2a72",
-    "en": "Tricuspid valve",
-    "tr": "Triküspit kapak",
-    "ctx": "heart_flow.dart:89",
-    "part": "ui"
+    "k": "af208fa4",
+    "en": "TP segment",
+    "tr": "TP segmenti",
+    "ctx": "heart_cycle.dart:667",
+    "part": "course"
   },
   {
-    "k": "c0510b28",
-    "en": "The right ventricle squeezes. Blood goes through the pulmonary valve and up the pulmonary artery to the lungs.",
-    "tr": "Sağ ventrikül sıkışır. Kan pulmoner kapaktan geçer, akciğer atardamarıyla akciğerlere gider.",
-    "ctx": "heart_flow.dart:90",
-    "part": "ui"
+    "k": "cc5db752",
+    "en": "The SA node fires. The signal spreads through the atria and they squeeze.",
+    "tr": "SA düğümü ateşler. Sinyal atriyumlara yayılır, atriyumlar kasılır.",
+    "ctx": "heart_cycle.dart:671",
+    "part": "course"
   },
   {
-    "k": "abe40630",
-    "en": "In the lungs the blood drops off carbon dioxide, picks up oxygen and turns bright red.",
-    "tr": "Akciğerlerde kan karbondioksiti bırakır, oksijen alır ve parlak kırmızıya döner.",
-    "ctx": "heart_flow.dart:93",
-    "part": "ui"
+    "k": "a6bdf772",
+    "en": "The AV node holds the signal for a moment. The atria push blood into the ventricles.",
+    "tr": "AV düğümü sinyali kısa bir süre bekletir. Atriyumlar kanı ventriküllere sıkar.",
+    "ctx": "heart_cycle.dart:673",
+    "part": "course"
   },
   {
-    "k": "9ca5dc65",
-    "en": "Four pulmonary veins, two from each lung, bring oxygen-rich blood into the left atrium. The two on the left side join from behind the heart.",
-    "tr": "Dört akciğer toplardamarı (her akciğerden ikişer) oksijenli kanı sol atriyuma getirir. Soldaki ikisi kalbin arkasından dolaşır.",
-    "ctx": "heart_flow.dart:99",
-    "part": "ui"
+    "k": "4c196bb9",
+    "en": "The signal races through the His–Purkinje system into the ventricles. The tricuspid and mitral valves shut.",
+    "tr": "Sinyal His–Purkinje yoluyla ventriküllere yayılır. Triküspit ve mitral kapak kapanır.",
+    "ctx": "heart_cycle.dart:675",
+    "part": "course"
   },
   {
-    "k": "203c2371",
-    "en": "The left atrium squeezes. Blood passes the mitral valve down into the left ventricle.",
-    "tr": "Sol atriyum sıkışır. Kan mitral kapaktan geçip sol ventriküle iner.",
-    "ctx": "heart_flow.dart:104",
-    "part": "ui"
+    "k": "ea9a0273",
+    "en": "The ventricles are squeezing. Blood is pushed into the aorta and the pulmonary artery.",
+    "tr": "Ventriküller kasılı. Kan aorta ve pulmoner artere atılır.",
+    "ctx": "heart_cycle.dart:677",
+    "part": "course"
   },
   {
-    "k": "3adab57a",
-    "en": "Mitral valve",
-    "tr": "Mitral kapak",
-    "ctx": "heart_flow.dart:106",
-    "part": "ui"
+    "k": "188ca3fb",
+    "en": "The ventricles recharge and relax. The aortic and pulmonary valves close.",
+    "tr": "Ventriküller yeniden şarj olur ve gevşer. Aort ve pulmoner kapak kapanır.",
+    "ctx": "heart_cycle.dart:679",
+    "part": "course"
   },
   {
-    "k": "a56a1bea",
-    "en": "The left ventricle squeezes hard. Blood goes through the aortic valve into the aorta. That is why its wall is the thickest.",
-    "tr": "Sol ventrikül güçlü sıkışır. Kan aort kapağından geçip aorta çıkar. Bu yüzden duvarı en kalın olandır.",
-    "ctx": "heart_flow.dart:107",
-    "part": "ui"
+    "k": "ae1a06c2",
+    "en": "The heart rests. Blood flows from the atria into the ventricles.",
+    "tr": "Kalp dinlenir. Kan atriyumlardan ventriküllere akar.",
+    "ctx": "heart_cycle.dart:681",
+    "part": "course"
   },
   {
-    "k": "bf8aa680",
-    "en": "Branches of the aorta carry the blood to the brain, the arms and the rest of the body.",
-    "tr": "Aorttan ayrılan dallarla kan beyne, kollara ve vücudun geri kalanına dağılır.",
-    "ctx": "heart_flow.dart:110",
-    "part": "ui"
+    "k": "3fcedf92",
+    "en": "From the body",
+    "tr": "Vücuttan",
+    "ctx": "heart_cycle.dart:692",
+    "part": "course"
   },
   {
-    "k": "5120f7df",
-    "en": "Every beat starts with a tiny electrical spark from the SA node, at the top of the right atrium.",
-    "tr": "Her atım, sağ atriyumun tepesindeki sinüs düğümünde doğan küçük bir elektrik kıvılcımıyla başlar.",
-    "ctx": "heart_flow.dart:116",
-    "part": "ui"
+    "k": "c07b26fd",
+    "en": "To the body",
+    "tr": "Vücuda",
+    "ctx": "heart_cycle.dart:693",
+    "part": "course"
   },
   {
-    "k": "31c09471",
-    "en": "Step 1: both atria squeeze together and top up the ventricles.",
-    "tr": "1. adım: iki atriyum birlikte sıkışır ve ventrikülleri doldurur.",
-    "ctx": "heart_flow.dart:119",
-    "part": "ui"
+    "k": "99c13c1f",
+    "en": "From the lungs",
+    "tr": "Akciğerlerden",
+    "ctx": "heart_cycle.dart:695",
+    "part": "course"
   },
   {
-    "k": "487f8f29",
-    "en": "Step 2: a split second later both ventricles squeeze. The right one sends blood to the lungs, the left one to the body.",
-    "tr": "2. adım: bir an sonra iki ventrikül sıkışır. Sağdaki kanı akciğerlere, soldaki vücuda gönderir.",
-    "ctx": "heart_flow.dart:122",
-    "part": "ui"
+    "k": "dac43d05",
+    "en": "Right and left bundle branches",
+    "tr": "Sağ ve sol dal",
+    "ctx": "heart_cycle.dart:702",
+    "part": "course"
   },
   {
-    "k": "3c5c43e9",
-    "en": "The heart relaxes and fills up again for the next beat.",
-    "tr": "Kalp gevşer ve bir sonraki atım için yeniden dolar.",
-    "ctx": "heart_flow.dart:125",
-    "part": "ui"
+    "k": "49244276",
+    "en": "Atria contract",
+    "tr": "Atriyumlar kasılır",
+    "ctx": "heart_cycle.dart:705",
+    "part": "course"
   },
   {
-    "k": "aed2ea65",
-    "en": "This heart is cut open from the front. Like a person facing you, its right side is on your left.",
-    "tr": "Bu, önden ikiye ayrılmış bir kalp. Karşındaki bir insana bakar gibi: kalbin sağ tarafı senin solunda.",
-    "ctx": "heart_flow.dart:131",
-    "part": "ui"
-  },
-  {
-    "k": "6ff2c201",
-    "en": "Right atrium: receives oxygen-poor blood coming back from the body.",
-    "tr": "Sağ atriyum: vücuttan dönen, oksijeni azalmış kanı karşılar.",
-    "ctx": "heart_flow.dart:133",
-    "part": "ui"
-  },
-  {
-    "k": "5d83a6b0",
-    "en": "Right ventricle: pumps that blood to the lungs.",
-    "tr": "Sağ ventrikül: bu kanı akciğerlere pompalar.",
-    "ctx": "heart_flow.dart:134",
-    "part": "ui"
-  },
-  {
-    "k": "606ac6cb",
-    "en": "Left atrium: receives oxygen-rich blood from the lungs.",
-    "tr": "Sol atriyum: akciğerlerden gelen oksijenli kanı karşılar.",
-    "ctx": "heart_flow.dart:135",
-    "part": "ui"
-  },
-  {
-    "k": "5e2cd1eb",
-    "en": "Left ventricle: pumps blood to the whole body. It has the thickest wall.",
-    "tr": "Sol ventrikül: kanı bütün vücuda pompalar. Duvarı en kalın odacıktır.",
-    "ctx": "heart_flow.dart:136",
-    "part": "ui"
-  },
-  {
-    "k": "4b82e43a",
-    "en": "The valves between atria and ventricles work like one-way doors, so blood cannot flow backwards.",
-    "tr": "Atriyumla ventrikül arasındaki kapaklar tek yönlü kapı gibidir: kan geri kaçamaz.",
-    "ctx": "heart_flow.dart:137",
-    "part": "ui"
-  },
-  {
-    "k": "d38511ba",
-    "en": "Previous step",
-    "tr": "Önceki adım",
-    "ctx": "heart_flow.dart:257",
-    "part": "ui"
+    "k": "479e106e",
+    "en": "Ventricles contract",
+    "tr": "Ventriküller kasılır",
+    "ctx": "heart_cycle.dart:705",
+    "part": "course"
   },
   {
     "k": "44f9bf2d",
     "en": "Pause",
     "tr": "Durdur",
-    "ctx": "heart_flow.dart:262",
-    "part": "ui"
+    "ctx": "heart_cycle.dart:765",
+    "part": "course"
   },
   {
     "k": "29ab6f83",
     "en": "Play",
     "tr": "Oynat",
-    "ctx": "heart_flow.dart:262",
-    "part": "ui"
+    "ctx": "heart_cycle.dart:765",
+    "part": "course"
   },
   {
-    "k": "ab2acdfa",
-    "en": "Next step",
-    "tr": "Sonraki adım",
-    "ctx": "heart_flow.dart:267",
-    "part": "ui"
+    "k": "13881a1f",
+    "en": "Tap or drag along the strip",
+    "tr": "Şeride dokun ya da parmağını kaydır",
+    "ctx": "heart_cycle.dart:771",
+    "part": "course"
   },
   {
     "k": "edc18ed8",
     "en": "Slow",
     "tr": "Yavaş",
-    "ctx": "heart_flow.dart:278",
-    "part": "ui"
+    "ctx": "heart_cycle.dart:778",
+    "part": "course"
+  },
+  {
+    "k": "93ccbfb5",
+    "en": "Electrical signal",
+    "tr": "Elektrik sinyali",
+    "ctx": "heart_cycle.dart:823",
+    "part": "course"
+  },
+  {
+    "k": "98f12730",
+    "en": "Oxygen-poor blood",
+    "tr": "Oksijensiz kan",
+    "ctx": "heart_cycle.dart:824",
+    "part": "course"
+  },
+  {
+    "k": "13e2028e",
+    "en": "Oxygen-rich blood",
+    "tr": "Oksijenli kan",
+    "ctx": "heart_cycle.dart:825",
+    "part": "course"
   },
   {
     "k": "1b9ae0bb",
@@ -5596,511 +5862,511 @@
     "k": "f374670a",
     "en": "Rhythm Atlas",
     "tr": "Ritim Atlası",
-    "ctx": "screens_atlas.dart:68",
+    "ctx": "screens_atlas.dart:69",
     "part": "ui"
   },
   {
     "k": "66cfa8b1",
     "en": "Collection",
     "tr": "Koleksiyon",
-    "ctx": "screens_atlas.dart:108",
+    "ctx": "screens_atlas.dart:111",
     "part": "ui"
   },
   {
     "k": "dffc2874",
     "en": "Full collection! You have collected every rhythm.",
     "tr": "Tam koleksiyon! Tüm ritimleri topladın.",
-    "ctx": "screens_atlas.dart:125",
+    "ctx": "screens_atlas.dart:128",
     "part": "ui"
   },
   {
     "k": "d44ca331",
     "en": "Only {0} rhythms left for the full collection!",
     "tr": "Tam koleksiyona sadece {0} ritim kaldı!",
-    "ctx": "screens_atlas.dart:126",
+    "ctx": "screens_atlas.dart:129",
     "part": "ui"
   },
   {
     "k": "b8d488d1",
     "en": "Shockable",
     "tr": "Şok verilir",
-    "ctx": "screens_atlas.dart:144",
+    "ctx": "screens_atlas.dart:147",
     "part": "ui"
   },
   {
     "k": "fe5bd428",
     "en": "Collected",
     "tr": "Toplandı",
-    "ctx": "screens_atlas.dart:165",
+    "ctx": "screens_atlas.dart:168",
     "part": "ui"
   },
   {
     "k": "8a867731",
     "en": "Not collected",
     "tr": "Toplanmadı",
-    "ctx": "screens_atlas.dart:171",
+    "ctx": "screens_atlas.dart:174",
     "part": "ui"
   },
   {
     "k": "d2597bb5",
     "en": "Rhythm card",
     "tr": "Ritim kartı",
-    "ctx": "screens_atlas.dart:232",
+    "ctx": "screens_atlas.dart:235",
     "part": "ui"
   },
   {
     "k": "ebef033d",
     "en": "Identify",
     "tr": "Tanı",
-    "ctx": "screens_atlas.dart:282",
+    "ctx": "screens_atlas.dart:285",
     "part": "ui"
   },
   {
     "k": "4f3d2ccb",
     "en": "Understand",
     "tr": "Anla",
-    "ctx": "screens_atlas.dart:283",
+    "ctx": "screens_atlas.dart:286",
     "part": "ui"
   },
   {
     "k": "0fb83d07",
     "en": "Field",
     "tr": "Sahada",
-    "ctx": "screens_atlas.dart:284",
+    "ctx": "screens_atlas.dart:287",
     "part": "ui"
   },
   {
     "k": "a2c773d1",
     "en": "Sources",
     "tr": "Kaynak",
-    "ctx": "screens_atlas.dart:285",
+    "ctx": "screens_atlas.dart:288",
     "part": "ui"
   },
   {
     "k": "7de3e1c3",
     "en": "In one sentence",
     "tr": "Tek cümlede",
-    "ctx": "screens_atlas.dart:310",
+    "ctx": "screens_atlas.dart:313",
     "part": "ui"
   },
   {
     "k": "bf65c25c",
     "en": "Criteria",
     "tr": "Ölçütler",
-    "ctx": "screens_atlas.dart:314",
+    "ctx": "screens_atlas.dart:317",
     "part": "ui"
   },
   {
     "k": "5c338a74",
     "en": "How do you tell it apart?",
     "tr": "Nasıl ayırt edersin?",
-    "ctx": "screens_atlas.dart:325",
+    "ctx": "screens_atlas.dart:328",
     "part": "ui"
   },
   {
     "k": "227ae265",
     "en": "Based on",
     "tr": "Dayanak",
-    "ctx": "screens_atlas.dart:490",
+    "ctx": "screens_atlas.dart:516",
     "part": "ui"
   },
   {
     "k": "cebed56c",
     "en": "The same rhythm can look different.",
     "tr": "Aynı ritim her zaman aynı görünmez.",
-    "ctx": "screens_atlas.dart:508",
+    "ctx": "screens_atlas.dart:534",
     "part": "ui"
   },
   {
     "k": "08e32eec",
     "en": "Criteria and recognition tips",
     "tr": "Ölçütler ve ayırt etme ipuçları",
-    "ctx": "screens_atlas.dart:656",
+    "ctx": "screens_atlas.dart:682",
     "part": "ui"
   },
   {
     "k": "c8b6c7f6",
     "en": "Shock and cardioversion",
     "tr": "Şok ve kardiyoversiyon",
-    "ctx": "screens_atlas.dart:658",
+    "ctx": "screens_atlas.dart:684",
     "part": "ui"
   },
   {
     "k": "9db829cd",
     "en": "Where this information comes from",
     "tr": "Bilgi doğruluğu",
-    "ctx": "screens_atlas.dart:661",
+    "ctx": "screens_atlas.dart:687",
     "part": "ui"
   },
   {
     "k": "a1b5de62",
     "en": "Each part of this card is based on the guidelines below. Tap a label to open the guideline on the publisher’s page.",
     "tr": "Her bölümün dayandığı kılavuzu burada bulabilirsin. Yayıncı sayfasını açmak için kılavuza dokun.",
-    "ctx": "screens_atlas.dart:665",
+    "ctx": "screens_atlas.dart:691",
     "part": "ui"
   },
   {
     "k": "93ab6254",
     "en": "Clinical review",
     "tr": "Klinik gözden geçirme",
-    "ctx": "screens_atlas.dart:681",
+    "ctx": "screens_atlas.dart:707",
     "part": "ui"
   },
   {
     "k": "4786cbb7",
     "en": "Sources and medical references",
     "tr": "Kaynaklar ve tıbbi referanslar",
-    "ctx": "screens_atlas.dart:699",
+    "ctx": "screens_atlas.dart:725",
     "part": "ui"
   },
   {
     "k": "4ad4d239",
     "en": "The rhythm criteria, recognition tips and field management in {0} are drawn from the international guidelines and papers below. Each rhythm card also lists its own sources.",
     "tr": "{0}'daki ritim ölçütleri, ayırt etme ipuçları ve saha yaklaşımları aşağıdaki uluslararası kılavuzlardan ve makalelerden derlenmiştir. Her ritmin kartında o ritme ait kaynaklar ayrıca listelenir.",
-    "ctx": "screens_atlas.dart:727",
+    "ctx": "screens_atlas.dart:753",
     "part": "ui"
   },
   {
     "k": "f5d09d10",
     "en": "How to manage this rhythm in the field (drugs, shocks, pacing) and the case questions unlock with {0} Pro.",
     "tr": "Saha notlarını (ilaç, şok ve kalp uyarımı) ve vaka sorularını {0} Pro ile aç.",
-    "ctx": "screens_atlas.dart:763",
+    "ctx": "screens_atlas.dart:789",
     "part": "ui"
   },
   {
     "k": "fd619902",
     "en": "My progress",
     "tr": "İlerlemem",
-    "ctx": "screens_board.dart:129",
+    "ctx": "screens_board.dart:131",
     "part": "ui"
   },
   {
     "k": "c3359fcc",
     "en": "Leaderboard",
     "tr": "Sıralama",
-    "ctx": "screens_board.dart:129",
+    "ctx": "screens_board.dart:131",
     "part": "ui"
   },
   {
     "k": "d7d31673",
     "en": "This week",
     "tr": "Bu hafta",
-    "ctx": "screens_board.dart:140",
+    "ctx": "screens_board.dart:142",
     "part": "ui"
   },
   {
     "k": "923f702d",
     "en": "All time",
     "tr": "Tüm zamanlar",
-    "ctx": "screens_board.dart:141",
+    "ctx": "screens_board.dart:143",
     "part": "ui"
   },
   {
     "k": "90920161",
     "en": "XP earned in this browser",
     "tr": "Bu tarayıcıda kazandığın XP",
-    "ctx": "screens_board.dart:159",
+    "ctx": "screens_board.dart:161",
     "part": "ui"
   },
   {
     "k": "f0c0c4b4",
     "en": "Your rank: {0}",
     "tr": "Sıran: {0}",
-    "ctx": "screens_board.dart:159",
+    "ctx": "screens_board.dart:161",
     "part": "ui"
   },
   {
     "k": "a3c4bfc8",
     "en": "No XP yet",
     "tr": "Henüz XP kazanmadın",
-    "ctx": "screens_board.dart:159",
+    "ctx": "screens_board.dart:161",
     "part": "ui"
   },
   {
     "k": "da9b2044",
     "en": "Change name",
     "tr": "Adını değiştir",
-    "ctx": "screens_board.dart:168",
+    "ctx": "screens_board.dart:170",
     "part": "ui"
   },
   {
     "k": "818d3379",
     "en": "Your progress is saved in this browser.",
     "tr": "İlerlemen bu tarayıcıda saklanır.",
-    "ctx": "screens_board.dart:178",
+    "ctx": "screens_board.dart:180",
     "part": "ui"
   },
   {
     "k": "6258134a",
     "en": "The leaderboard could not be loaded. Check your connection and try again.",
     "tr": "Sıralama yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.",
-    "ctx": "screens_board.dart:188",
+    "ctx": "screens_board.dart:190",
     "part": "ui"
   },
   {
     "k": "6f30bfda",
     "en": "TRY AGAIN",
     "tr": "TEKRAR DENE",
-    "ctx": "screens_board.dart:193",
+    "ctx": "screens_board.dart:195",
     "part": "ui"
   },
   {
     "k": "f190f7ee",
     "en": "No one here yet. Finish a lesson and be the first!",
     "tr": "Sıralamada henüz kimse yok. Bir ders tamamlayarak ilk sıraya yerleşebilirsin.",
-    "ctx": "screens_board.dart:202",
+    "ctx": "screens_board.dart:204",
     "part": "ui"
   },
   {
     "k": "49f15677",
     "en": "You’re offline. Showing the last saved leaderboard.",
     "tr": "Çevrimdışısın. Son kaydedilen sıralama gösteriliyor.",
-    "ctx": "screens_board.dart:212",
+    "ctx": "screens_board.dart:214",
     "part": "ui"
   },
   {
     "k": "8d76106a",
     "en": "The weekly board and leagues reset every Monday.",
     "tr": "Haftalık sıralama ve ligler her pazartesi sıfırlanır.",
-    "ctx": "screens_board.dart:219",
+    "ctx": "screens_board.dart:221",
     "part": "ui"
   },
   {
     "k": "a2ee019c",
     "en": "{0} days",
     "tr": "{0} gün",
-    "ctx": "screens_board.dart:269",
+    "ctx": "screens_board.dart:271",
     "part": "ui"
   },
   {
     "k": "06ecbd3a",
     "en": "Surprise chest!",
     "tr": "Sürpriz sandık!",
-    "ctx": "screens_game.dart:323",
+    "ctx": "screens_game.dart:322",
     "part": "ui"
   },
   {
     "k": "d2aeef1e",
     "en": "What’s inside? Tap to open.",
     "tr": "Ödülünü görmek için sandığa dokun.",
-    "ctx": "screens_game.dart:324",
+    "ctx": "screens_game.dart:323",
     "part": "ui"
   },
   {
     "k": "0231a207",
     "en": "AWESOME!",
     "tr": "SÜPER!",
-    "ctx": "screens_game.dart:381",
+    "ctx": "screens_game.dart:380",
     "part": "ui"
   },
   {
     "k": "ed9e2b2b",
     "en": "Streak saved!",
     "tr": "Serin kurtarıldı!",
-    "ctx": "screens_game.dart:400",
+    "ctx": "screens_game.dart:399",
     "part": "ui"
   },
   {
     "k": "998401e3",
     "en": "You missed a day, but {0} streak freeze kicked in. Your {1}-day streak lives on. Do a lesson today too!",
     "tr": "Çalışmadığın günler için {0} seri koruma kullandın. {1} günlük serini sürdürmek için bugün bir ders tamamla.",
-    "ctx": "screens_game.dart:402",
+    "ctx": "screens_game.dart:401",
     "part": "ui"
   },
   {
     "k": "bab56a3b",
     "en": "Promoted to {0}!",
     "tr": "Bir üst lige çıktın: {0}!",
-    "ctx": "screens_game.dart:419",
+    "ctx": "screens_game.dart:418",
     "part": "ui"
   },
   {
     "k": "26854550",
     "en": "Dropped to {0}",
     "tr": "Bu haftaki ligin: {0}",
-    "ctx": "screens_game.dart:419",
+    "ctx": "screens_game.dart:418",
     "part": "ui"
   },
   {
     "k": "56c117b6",
     "en": "You earned {0} XP last week. Tougher rivals await in your new league!",
     "tr": "Geçen hafta {0} XP kazandın. Bu hafta daha güçlü rakiplerle yarışacaksın.",
-    "ctx": "screens_game.dart:421",
+    "ctx": "screens_game.dart:420",
     "part": "ui"
   },
   {
     "k": "a989b25b",
     "en": "You earned {0} XP last week. Push a bit harder this week and climb back!",
     "tr": "Geçen hafta {0} XP kazandın. Bu hafta puan toplayarak yeniden yükselebilirsin.",
-    "ctx": "screens_game.dart:422",
+    "ctx": "screens_game.dart:421",
     "part": "ui"
   },
   {
     "k": "dea4afaf",
     "en": "{0}h {1}m",
     "tr": "{0} sa {1} dk",
-    "ctx": "screens_game.dart:493",
+    "ctx": "screens_game.dart:492",
     "part": "ui"
   },
   {
     "k": "a9dc27c5",
     "en": "Daily quests",
     "tr": "Günlük görevler",
-    "ctx": "screens_game.dart:513",
+    "ctx": "screens_game.dart:514",
     "part": "ui"
   },
   {
     "k": "8484e461",
     "en": "Finish all three to open the daily chest.",
     "tr": "Günlük sandığı açmak için üç görevi de tamamla.",
-    "ctx": "screens_game.dart:519",
+    "ctx": "screens_game.dart:520",
     "part": "ui"
   },
   {
     "k": "6e199a03",
     "en": "OPEN THE CHEST",
     "tr": "SANDIĞI AÇ",
-    "ctx": "screens_game.dart:535",
+    "ctx": "screens_game.dart:536",
     "part": "ui"
   },
   {
     "k": "e9a9f7f0",
     "en": "Today’s chest is open. New quests in {0}!",
     "tr": "Bugünün sandığı açıldı. Yeni görevler {0} sonra!",
-    "ctx": "screens_game.dart:544",
+    "ctx": "screens_game.dart:545",
     "part": "ui"
   },
   {
     "k": "6f43bb11",
     "en": "The chest holds bonus XP plus a streak freeze or a golden heart.",
     "tr": "Sandıkta bonus XP ve seri koruma ya da altın kalp var.",
-    "ctx": "screens_game.dart:545",
+    "ctx": "screens_game.dart:546",
     "part": "ui"
   },
   {
     "k": "17ee5409",
     "en": "You’re at the top! Finish the week with at least {0} XP to stay in Diamond.",
     "tr": "Zirvedesin! Elmas'ta kalmak için haftayı en az {0} XP ile bitir.",
-    "ctx": "screens_game.dart:620",
+    "ctx": "screens_game.dart:621",
     "part": "ui"
   },
   {
     "k": "04c70779",
     "en": "Promotion secured! You move up to {0} when the week ends.",
     "tr": "Üst lige çıkmayı garantiledin! Gelecek haftaki ligin: {0}.",
-    "ctx": "screens_game.dart:622",
+    "ctx": "screens_game.dart:623",
     "part": "ui"
   },
   {
     "k": "bacaf484",
     "en": "{0} more XP this week for {1}.",
     "tr": "Sonraki lig: {1}. Yükselmek için bu hafta {0} XP daha kazan.",
-    "ctx": "screens_game.dart:624",
+    "ctx": "screens_game.dart:625",
     "part": "ui"
   },
   {
     "k": "d23639ff",
     "en": "This week: {0} XP",
     "tr": "Bu hafta: {0} XP",
-    "ctx": "screens_game.dart:643",
+    "ctx": "screens_game.dart:644",
     "part": "ui"
   },
   {
     "k": "3cfe3370",
     "en": "Finish the week under {0} XP and you drop to {1}.",
     "tr": "Haftayı {0} XP’nin altında bitirirsen bir alt lige düşersin. Alt lig: {1}.",
-    "ctx": "screens_game.dart:673",
+    "ctx": "screens_game.dart:674",
     "part": "ui"
   },
   {
     "k": "0925b3f0",
     "en": "Name as many rhythms as you can in 60 seconds! A wrong answer costs 3 seconds, so build combos!",
     "tr": "60 saniyede tanıyabildiğin kadar ritim tanı. Her yanlış cevapta süren 3 saniye kısalır. Art arda doğru cevap vererek kombo yapabilirsin.",
-    "ctx": "screens_game.dart:876",
+    "ctx": "screens_game.dart:877",
     "part": "ui"
   },
   {
     "k": "300cbaab",
     "en": "Your record",
     "tr": "Rekorun",
-    "ctx": "screens_game.dart:889",
+    "ctx": "screens_game.dart:890",
     "part": "ui"
   },
   {
     "k": "2419ee08",
     "en": "Questions come from the {0} rhythms you have learned. More lessons, tougher rounds!",
     "tr": "Bu turda öğrendiğin {0} ritimden sorular var. Yeni ritimler öğrendikçe onlar da tura eklenir.",
-    "ctx": "screens_game.dart:894",
+    "ctx": "screens_game.dart:895",
     "part": "ui"
   },
   {
     "k": "0d94a63f",
     "en": "START",
     "tr": "BAŞLA",
-    "ctx": "screens_game.dart:896",
+    "ctx": "screens_game.dart:897",
     "part": "ui"
   },
   {
     "k": "77eb0235",
     "en": "Score",
     "tr": "Skor",
-    "ctx": "screens_game.dart:905",
+    "ctx": "screens_game.dart:906",
     "part": "ui"
   },
   {
     "k": "f60c4582",
     "en": "s",
     "tr": "sn",
-    "ctx": "screens_game.dart:919",
+    "ctx": "screens_game.dart:920",
     "part": "ui"
   },
   {
     "k": "04c13489",
     "en": "NEW RECORD!",
     "tr": "YENİ REKOR!",
-    "ctx": "screens_game.dart:946",
+    "ctx": "screens_game.dart:947",
     "part": "ui"
   },
   {
     "k": "b8c6d688",
     "en": "Time’s up!",
     "tr": "Süre doldu!",
-    "ctx": "screens_game.dart:946",
+    "ctx": "screens_game.dart:947",
     "part": "ui"
   },
   {
     "k": "2c34842f",
     "en": "Your old record was {0}. The bar is now {1}!",
     "tr": "Önceki rekorun {0}. Şimdi {1} puana ulaştın!",
-    "ctx": "screens_game.dart:950",
+    "ctx": "screens_game.dart:951",
     "part": "ui"
   },
   {
     "k": "c070ff0f",
     "en": "Your record is {0}. {1} more and the record is yours!",
     "tr": "Rekorun {0}. {1} doğru daha ve yeni rekor senin!",
-    "ctx": "screens_game.dart:951",
+    "ctx": "screens_game.dart:952",
     "part": "ui"
   },
   {
     "k": "21459801",
     "en": "Best combo",
     "tr": "En uzun kombo",
-    "ctx": "screens_game.dart:959",
+    "ctx": "screens_game.dart:960",
     "part": "ui"
   },
   {
     "k": "8c09c94a",
     "en": "AGAIN!",
     "tr": "BİR DAHA!",
-    "ctx": "screens_game.dart:965",
+    "ctx": "screens_game.dart:966",
     "part": "ui"
   },
   {
     "k": "c02057d7",
     "en": "CHALLENGE A FRIEND",
     "tr": "ARKADAŞINA MEYDAN OKU",
-    "ctx": "screens_game.dart:972",
+    "ctx": "screens_game.dart:973",
     "part": "ui"
   },
   {
@@ -6240,105 +6506,105 @@
     "k": "a3ce9eb4",
     "en": "Mixed questions from the rhythms in this unit.",
     "tr": "Bu bölümde öğrendiğin ritimlerle ilgili karışık sorular.",
-    "ctx": "screens_home.dart:852",
+    "ctx": "screens_home.dart:856",
     "part": "ui"
   },
   {
     "k": "e49916a0",
     "en": "This unit unlocks with {0} Pro: {1}.",
     "tr": "{1} bölümünü {0} Pro ile açabilirsin.",
-    "ctx": "screens_home.dart:887",
+    "ctx": "screens_home.dart:892",
     "part": "ui"
   },
   {
     "k": "bc88080f",
     "en": "Finish the previous lesson to unlock this one.",
     "tr": "Bu dersi açmak için önceki dersi tamamla.",
-    "ctx": "screens_home.dart:888",
+    "ctx": "screens_home.dart:893",
     "part": "ui"
   },
   {
     "k": "dbe21476",
     "en": "{0} decision steps",
     "tr": "{0} karar adımı",
-    "ctx": "screens_home.dart:897",
+    "ctx": "screens_home.dart:902",
     "part": "ui"
   },
   {
     "k": "98e4fec4",
     "en": "{0} questions",
     "tr": "{0} soru",
-    "ctx": "screens_home.dart:897",
+    "ctx": "screens_home.dart:902",
     "part": "ui"
   },
   {
     "k": "ec63b7f4",
     "en": "GO PRO",
     "tr": "PRO’YA GEÇ",
-    "ctx": "screens_home.dart:905",
+    "ctx": "screens_home.dart:910",
     "part": "ui"
   },
   {
     "k": "5cdc9052",
     "en": "REPLAY",
     "tr": "TEKRAR ET",
-    "ctx": "screens_home.dart:911",
+    "ctx": "screens_home.dart:916",
     "part": "ui"
   },
   {
     "k": "84b43613",
     "en": "LOCKED",
     "tr": "KİLİTLİ",
-    "ctx": "screens_home.dart:911",
+    "ctx": "screens_home.dart:916",
     "part": "ui"
   },
   {
     "k": "22bdb3f8",
     "en": "Finish at least 2 rhythm lessons first to unlock the 60-second round.",
     "tr": "60 saniye turu için önce en az 2 ritim dersi bitir.",
-    "ctx": "screens_home.dart:937",
+    "ctx": "screens_home.dart:942",
     "part": "ui"
   },
   {
     "k": "4d1fe12e",
     "en": "60 Seconds",
     "tr": "60 Saniye",
-    "ctx": "screens_home.dart:957",
+    "ctx": "screens_home.dart:962",
     "part": "ui"
   },
   {
     "k": "f24d3440",
     "en": "Your record is {0}. Can you beat it?",
     "tr": "Rekorun {0}. Kırabilir misin?",
-    "ctx": "screens_home.dart:961",
+    "ctx": "screens_home.dart:966",
     "part": "ui"
   },
   {
     "k": "87f2ff58",
     "en": "A race against the clock. Set your first record!",
     "tr": "60 saniyede kaç ritim tanıyabilirsin?",
-    "ctx": "screens_home.dart:961",
+    "ctx": "screens_home.dart:966",
     "part": "ui"
   },
   {
     "k": "d46e702f",
     "en": "Unlocks after 2 rhythm lessons.",
     "tr": "2 ritim dersi bitirince açılır.",
-    "ctx": "screens_home.dart:962",
+    "ctx": "screens_home.dart:967",
     "part": "ui"
   },
   {
     "k": "3e8ff0e7",
     "en": "Finish a few rhythm lessons first. Practice only asks about rhythms you have learned.",
     "tr": "Önce birkaç ritim dersi tamamla. Burada öğrendiğin ritimlerle alıştırma yapacaksın.",
-    "ctx": "screens_home.dart:988",
+    "ctx": "screens_home.dart:993",
     "part": "ui"
   },
   {
     "k": "92b304b4",
     "en": "You need to have learned at least two of the rhythms in this round.",
     "tr": "Bu turdaki ritimlerden en az ikisini öğrenmen gerekiyor.",
-    "ctx": "screens_home.dart:989",
+    "ctx": "screens_home.dart:994",
     "part": "ui"
   },
   {
@@ -6513,378 +6779,392 @@
     "k": "fc0cab93",
     "en": "Correct answer: {0}",
     "tr": "Doğru cevap: {0}",
-    "ctx": "screens_lesson.dart:242",
+    "ctx": "screens_lesson.dart:292",
     "part": "ui"
   },
   {
     "k": "25c5d7af",
     "en": "Strip {0}",
     "tr": "Şerit {0}",
-    "ctx": "screens_lesson.dart:249",
+    "ctx": "screens_lesson.dart:299",
     "part": "ui"
   },
   {
     "k": "c88aa5e1",
     "en": "One more heart?",
     "tr": "Bir kalp daha?",
-    "ctx": "screens_lesson.dart:312",
+    "ctx": "screens_lesson.dart:362",
     "part": "ui"
   },
   {
     "k": "684c2601",
     "en": "Watch a short ad and earn 1 heart. Hearts are unlimited with Pro.",
     "tr": "Kısa bir reklam izle, 1 kalp kazan. Pro’da kalpler sınırsız.",
-    "ctx": "screens_lesson.dart:317",
+    "ctx": "screens_lesson.dart:367",
     "part": "ui"
   },
   {
     "k": "c020322e",
     "en": "Watch a short ad and earn 1 heart.",
     "tr": "Kısa bir reklam izle, 1 kalp kazan.",
-    "ctx": "screens_lesson.dart:318",
+    "ctx": "screens_lesson.dart:368",
     "part": "ui"
   },
   {
     "k": "3bfdc78c",
     "en": "No ad is ready right now, try again in a moment. Hearts are unlimited with Pro.",
     "tr": "Reklam şu an hazır değil, birazdan tekrar dene. Pro’da kalpler sınırsız.",
-    "ctx": "screens_lesson.dart:320",
+    "ctx": "screens_lesson.dart:370",
     "part": "ui"
   },
   {
     "k": "df030d70",
     "en": "WATCH AD (+1 HEART)",
     "tr": "REKLAM İZLE (+1 KALP)",
-    "ctx": "screens_lesson.dart:326",
+    "ctx": "screens_lesson.dart:376",
     "part": "ui"
   },
   {
     "k": "86b02099",
     "en": "GO PRO FOR UNLIMITED HEARTS",
     "tr": "SINIRSIZ KALP İÇİN PRO",
-    "ctx": "screens_lesson.dart:337",
+    "ctx": "screens_lesson.dart:387",
     "part": "ui"
   },
   {
     "k": "0e9b85d4",
     "en": "Out of hearts!",
     "tr": "Kalpler bitti!",
-    "ctx": "screens_lesson.dart:383",
+    "ctx": "screens_lesson.dart:434",
     "part": "ui"
   },
   {
     "k": "6ac40d25",
     "en": "Watch a short ad and pick up where you left off with 3 hearts.",
     "tr": "Kısa bir reklam izle, 3 kalple kaldığın yerden devam et.",
-    "ctx": "screens_lesson.dart:387",
+    "ctx": "screens_lesson.dart:438",
     "part": "ui"
   },
   {
     "k": "d11ac4fa",
     "en": "Watch a short ad and continue with 3 hearts. This is your last one in this lesson.",
     "tr": "Kısa bir reklam izle, 3 kalple devam et. Bu dersteki son hakkın.",
-    "ctx": "screens_lesson.dart:388",
+    "ctx": "screens_lesson.dart:439",
     "part": "ui"
   },
   {
     "k": "12e5a82d",
     "en": "WATCH AD",
     "tr": "REKLAM İZLE",
-    "ctx": "screens_lesson.dart:393",
+    "ctx": "screens_lesson.dart:444",
     "part": "ui"
   },
   {
     "k": "93e5d2f5",
     "en": "NO, END LESSON",
     "tr": "HAYIR, BİTİR",
-    "ctx": "screens_lesson.dart:397",
+    "ctx": "screens_lesson.dart:448",
     "part": "ui"
   },
   {
     "k": "905ce8cc",
     "en": "Don’t go, the rhythm just started!",
     "tr": "Dersten çıkmak istiyor musun?",
-    "ctx": "screens_lesson.dart:475",
+    "ctx": "screens_lesson.dart:526",
     "part": "ui"
   },
   {
     "k": "eb4f0682",
     "en": "If you leave now, your progress in this lesson will be lost.",
     "tr": "Şimdi çıkarsan bu dersteki ilerlemen kaybolur.",
-    "ctx": "screens_lesson.dart:477",
+    "ctx": "screens_lesson.dart:528",
     "part": "ui"
   },
   {
     "k": "96bc70ea",
     "en": "KEEP GOING",
     "tr": "DEVAM ET",
-    "ctx": "screens_lesson.dart:479",
+    "ctx": "screens_lesson.dart:530",
     "part": "ui"
   },
   {
     "k": "354c36e0",
     "en": "LEAVE",
     "tr": "ÇIK",
-    "ctx": "screens_lesson.dart:483",
+    "ctx": "screens_lesson.dart:534",
+    "part": "ui"
+  },
+  {
+    "k": "c2954bc2",
+    "en": "Back",
+    "tr": "Geri",
+    "ctx": "screens_lesson.dart:574",
     "part": "ui"
   },
   {
     "k": "24b856cc",
     "en": "Review · One more try",
     "tr": "Son tur · Bir kez daha",
-    "ctx": "screens_lesson.dart:590",
+    "ctx": "screens_lesson.dart:649",
     "part": "ui"
   },
   {
     "k": "7aa40bdc",
     "en": "Tap the strip to redraw it",
     "tr": "Şeridi yeniden çizmek için dokun",
-    "ctx": "screens_lesson.dart:601",
+    "ctx": "screens_lesson.dart:660",
     "part": "ui"
   },
   {
     "k": "9edeb435",
     "en": "Pulse present",
     "tr": "Nabız var",
-    "ctx": "screens_lesson.dart:664",
+    "ctx": "screens_lesson.dart:723",
     "part": "ui"
   },
   {
     "k": "4e8b66ef",
     "en": "No pulse",
     "tr": "Nabız yok",
-    "ctx": "screens_lesson.dart:664",
+    "ctx": "screens_lesson.dart:723",
+    "part": "ui"
+  },
+  {
+    "k": "3fceadfa",
+    "en": "FORWARD",
+    "tr": "İLERİ",
+    "ctx": "screens_lesson.dart:746",
     "part": "ui"
   },
   {
     "k": "cde77b98",
     "en": "CONTINUE TO QUESTIONS",
     "tr": "SORULARA GEÇ",
-    "ctx": "screens_lesson.dart:698",
+    "ctx": "screens_lesson.dart:761",
     "part": "ui"
   },
   {
     "k": "8e30945f",
     "en": "GOT IT, LET’S GO",
     "tr": "ANLADIM, BAŞLAYALIM",
-    "ctx": "screens_lesson.dart:699",
+    "ctx": "screens_lesson.dart:762",
     "part": "ui"
   },
   {
     "k": "51d9cab2",
     "en": "{0} in a row! XP is now ×{1}",
     "tr": "Üst üste {0} doğru! Artık {1} kat XP kazanıyorsun.",
-    "ctx": "screens_lesson.dart:745",
+    "ctx": "screens_lesson.dart:808",
     "part": "ui"
   },
   {
     "k": "8fc07bf7",
     "en": "{0} in a row, keep going!",
     "tr": "Üst üste {0} doğru, böyle devam!",
-    "ctx": "screens_lesson.dart:746",
+    "ctx": "screens_lesson.dart:809",
     "part": "ui"
   },
   {
     "k": "322a2509",
     "en": "Your {0}-answer combo broke!",
     "tr": "{0} doğru cevaptan sonra kombo bitti.",
-    "ctx": "screens_lesson.dart:752",
+    "ctx": "screens_lesson.dart:815",
     "part": "ui"
   },
   {
     "k": "458fe36b",
     "en": "Your golden heart kicked in and saved the lesson!",
     "tr": "Altın kalbin devreye girdi. Derse devam edebilirsin!",
-    "ctx": "screens_lesson.dart:759",
+    "ctx": "screens_lesson.dart:822",
     "part": "ui"
   },
   {
     "k": "f09207db",
     "en": "First step out of place: {0}.",
     "tr": "İlk farklı adım: {0}.",
-    "ctx": "screens_lesson.dart:767",
+    "ctx": "screens_lesson.dart:830",
     "part": "ui"
   },
   {
     "k": "2d3fc191",
     "en": "Correct",
     "tr": "Doğru",
-    "ctx": "screens_lesson.dart:802",
+    "ctx": "screens_lesson.dart:865",
     "part": "ui"
   },
   {
     "k": "fe57480c",
     "en": "Incorrect",
     "tr": "Yanlış",
-    "ctx": "screens_lesson.dart:802",
+    "ctx": "screens_lesson.dart:865",
     "part": "ui"
   },
   {
     "k": "38477986",
     "en": "Level {0}!",
     "tr": "Seviye {0}!",
-    "ctx": "screens_lesson.dart:918",
+    "ctx": "screens_lesson.dart:992",
     "part": "ui"
   },
   {
     "k": "f659ecd2",
     "en": "You levelled up. Your eye gets a little sharper every day.",
     "tr": "Çözdüğün sorularla yeni bir seviyeye ulaştın.",
-    "ctx": "screens_lesson.dart:919",
+    "ctx": "screens_lesson.dart:993",
     "part": "ui"
   },
   {
     "k": "534d426b",
     "en": "{0}-day streak!",
     "tr": "{0} günlük seri!",
-    "ctx": "screens_lesson.dart:928",
+    "ctx": "screens_lesson.dart:1002",
     "part": "ui"
   },
   {
     "k": "67df9283",
     "en": "You’ve shown up {0} days in a row. Don’t let this fire go out!",
     "tr": "{0} gündür ara vermeden çalışıyorsun. Böyle devam!",
-    "ctx": "screens_lesson.dart:929",
+    "ctx": "screens_lesson.dart:1003",
     "part": "ui"
   },
   {
     "k": "94fd98d8",
     "en": "All 3 daily quests done! Your daily chest is ready.",
     "tr": "Günün 3 görevi tamam! Günlük sandığın hazır.",
-    "ctx": "screens_lesson.dart:990",
+    "ctx": "screens_lesson.dart:1064",
     "part": "ui"
   },
   {
     "k": "9444b9fe",
     "en": "Added to your Atlas collection: {0}",
     "tr": "Atlas koleksiyonuna eklendi: {0}",
-    "ctx": "screens_lesson.dart:994",
+    "ctx": "screens_lesson.dart:1068",
     "part": "ui"
   },
   {
     "k": "e64c51da",
     "en": "Just 1 lesson left to finish this unit!",
     "tr": "Bölümü bitirmene sadece 1 ders kaldı!",
-    "ctx": "screens_lesson.dart:996",
+    "ctx": "screens_lesson.dart:1070",
     "part": "ui"
   },
   {
     "k": "c28689f1",
     "en": "Flawless!",
     "tr": "Kusursuz!",
-    "ctx": "screens_lesson.dart:1029",
+    "ctx": "screens_lesson.dart:1103",
     "part": "ui"
   },
   {
     "k": "83f33923",
     "en": "Lesson complete!",
     "tr": "Ders tamam!",
-    "ctx": "screens_lesson.dart:1029",
+    "ctx": "screens_lesson.dart:1103",
     "part": "ui"
   },
   {
     "k": "462049d0",
     "en": "XP earned",
     "tr": "Kazanılan XP",
-    "ctx": "screens_lesson.dart:1035",
+    "ctx": "screens_lesson.dart:1109",
     "part": "ui"
   },
   {
     "k": "6ce670c4",
     "en": "Accuracy",
     "tr": "Doğruluk",
-    "ctx": "screens_lesson.dart:1043",
+    "ctx": "screens_lesson.dart:1117",
     "part": "ui"
   },
   {
     "k": "6a76a5b4",
     "en": "{0}%",
     "tr": "%{0}",
-    "ctx": "screens_lesson.dart:1043",
+    "ctx": "screens_lesson.dart:1117",
     "part": "ui"
   },
   {
     "k": "77246f9c",
     "en": "Streak +1!",
     "tr": "Seri +1!",
-    "ctx": "screens_lesson.dart:1046",
+    "ctx": "screens_lesson.dart:1120",
     "part": "ui"
   },
   {
     "k": "0ecfa811",
     "en": "Day streak",
     "tr": "Gün serisi",
-    "ctx": "screens_lesson.dart:1046",
+    "ctx": "screens_lesson.dart:1120",
     "part": "ui"
   },
   {
     "k": "642f9834",
     "en": "Best combo: {0} (record!)",
     "tr": "En uzun kombo: {0} (rekor!)",
-    "ctx": "screens_lesson.dart:1062",
+    "ctx": "screens_lesson.dart:1136",
     "part": "ui"
   },
   {
     "k": "2bf90e3f",
     "en": "Best combo: {0}",
     "tr": "En uzun kombo: {0}",
-    "ctx": "screens_lesson.dart:1063",
+    "ctx": "screens_lesson.dart:1137",
     "part": "ui"
   },
   {
     "k": "c3d8e600",
     "en": "Watch a short ad and earn {0} more XP.",
     "tr": "Kısa bir reklam izle, {0} XP daha kazan.",
-    "ctx": "screens_lesson.dart:1087",
+    "ctx": "screens_lesson.dart:1161",
     "part": "ui"
   },
   {
     "k": "ea17a2c8",
     "en": "WATCH",
     "tr": "İZLE",
-    "ctx": "screens_lesson.dart:1091",
+    "ctx": "screens_lesson.dart:1165",
     "part": "ui"
   },
   {
     "k": "0a7dd168",
     "en": "You earned a new badge! Go Pro to see it.",
     "tr": "Yeni bir rozet kazandın! Görmek için Pro’ya geç.",
-    "ctx": "screens_lesson.dart:1137",
+    "ctx": "screens_lesson.dart:1211",
     "part": "ui"
   },
   {
     "k": "b1b4cb9d",
     "en": "You earned {0} new badges! Go Pro to see them.",
     "tr": "{0} yeni rozet kazandın! Görmek için Pro’ya geç.",
-    "ctx": "screens_lesson.dart:1138",
+    "ctx": "screens_lesson.dart:1212",
     "part": "ui"
   },
   {
     "k": "b67217b2",
     "en": "New badge: {0}",
     "tr": "Yeni rozet: {0}",
-    "ctx": "screens_lesson.dart:1152",
+    "ctx": "screens_lesson.dart:1226",
     "part": "ui"
   },
   {
     "k": "af4c48cc",
     "en": "You earned {0} new badges!",
     "tr": "{0} yeni rozet kazandın!",
-    "ctx": "screens_lesson.dart:1152",
+    "ctx": "screens_lesson.dart:1226",
     "part": "ui"
   },
   {
     "k": "8e57302d",
     "en": "No worries. Check the Atlas, review the rhythms and try again.",
     "tr": "Atlas’ta ritimlere yeniden göz at. Hazır olduğunda tekrar dene.",
-    "ctx": "screens_lesson.dart:1220",
+    "ctx": "screens_lesson.dart:1294",
     "part": "ui"
   },
   {
     "k": "9f81f3ff",
     "en": "LEAVE FOR NOW",
     "tr": "ŞİMDİLİK ÇIK",
-    "ctx": "screens_lesson.dart:1233",
+    "ctx": "screens_lesson.dart:1307",
     "part": "ui"
   },
   {
@@ -7122,49 +7402,49 @@
     "k": "37979225",
     "en": "Restore purchases",
     "tr": "Satın alımları geri yükle",
-    "ctx": "screens_pro.dart:314",
+    "ctx": "screens_pro.dart:316",
     "part": "ui"
   },
   {
     "k": "cf21785a",
     "en": "Developer: unlock Pro (debug only)",
     "tr": "Geliştirici: Pro’yu aç (yalnızca debug)",
-    "ctx": "screens_pro.dart:318",
+    "ctx": "screens_pro.dart:320",
     "part": "ui"
   },
   {
     "k": "f7c86026",
     "en": "Terms of Use",
     "tr": "Kullanım Koşulları",
-    "ctx": "screens_pro.dart:321",
+    "ctx": "screens_pro.dart:323",
     "part": "ui"
   },
   {
     "k": "2526541f",
     "en": "Privacy Policy",
     "tr": "Gizlilik Politikası",
-    "ctx": "screens_pro.dart:322",
+    "ctx": "screens_pro.dart:324",
     "part": "ui"
   },
   {
     "k": "03476b6c",
     "en": "Subscriptions renew automatically unless canceled at least 24 hours before the end of the period. Manage or cancel them in your store account settings.",
     "tr": "Abonelikler, dönem bitiminden en az 24 saat önce iptal edilmediği sürece otomatik yenilenir. Yönetmek ve iptal etmek için mağaza hesap ayarlarını kullan.",
-    "ctx": "screens_pro.dart:325",
+    "ctx": "screens_pro.dart:327",
     "part": "ui"
   },
   {
     "k": "ec5a7397",
     "en": "LIMITED-TIME OFFER",
     "tr": "SINIRLI SÜRELİ İNDİRİM",
-    "ctx": "screens_pro.dart:416",
+    "ctx": "screens_pro.dart:418",
     "part": "ui"
   },
   {
     "k": "c46f2162",
     "en": "This price is for new subscribers only and for a limited time.",
     "tr": "Bu fiyat yalnızca yeni abonelere ve kısa bir süre için geçerli.",
-    "ctx": "screens_pro.dart:436",
+    "ctx": "screens_pro.dart:438",
     "part": "ui"
   },
   {
@@ -7199,322 +7479,322 @@
     "k": "1b504ceb",
     "en": "Renews yearly · about {0} {1} a month",
     "tr": "Yılda bir yenilenir · ayda yaklaşık {0} {1}",
-    "ctx": "screens_pro.dart:477",
+    "ctx": "screens_pro.dart:474",
     "part": "ui"
   },
   {
     "k": "be9b5852",
     "en": "Renews every month",
     "tr": "Her ay yenilenir",
-    "ctx": "screens_pro.dart:480",
+    "ctx": "screens_pro.dart:477",
     "part": "ui"
   },
   {
     "k": "b6b93860",
     "en": "Renews every week",
     "tr": "Her hafta yenilenir",
-    "ctx": "screens_pro.dart:481",
+    "ctx": "screens_pro.dart:478",
     "part": "ui"
   },
   {
     "k": "c10e13ab",
     "en": "One-time payment, no subscription",
     "tr": "Tek seferlik ödeme, abonelik yok",
-    "ctx": "screens_pro.dart:482",
+    "ctx": "screens_pro.dart:479",
     "part": "ui"
   },
   {
     "k": "163f6f45",
     "en": "SAVE {0}%",
     "tr": "%{0} TASARRUF",
-    "ctx": "screens_pro.dart:512",
+    "ctx": "screens_pro.dart:509",
     "part": "ui"
   },
   {
     "k": "a4be650a",
     "en": "BEST VALUE",
     "tr": "EN AVANTAJLI",
-    "ctx": "screens_pro.dart:512",
+    "ctx": "screens_pro.dart:509",
     "part": "ui"
   },
   {
     "k": "ec48d271",
     "en": "Badges",
     "tr": "Rozetler",
-    "ctx": "screens_pro.dart:558",
+    "ctx": "screens_pro.dart:547",
     "part": "ui"
   },
   {
     "k": "dadc4d0c",
     "en": "{0}/{1} earned",
     "tr": "Kazandığın rozetler: {0}/{1}",
-    "ctx": "screens_pro.dart:561",
+    "ctx": "screens_pro.dart:550",
     "part": "ui"
   },
   {
     "k": "3750bf40",
     "en": "{0} badges are waiting for you in Pro. Tap to unlock.",
     "tr": "Pro’da {0} rozetin seni bekliyor. Açmak için dokun.",
-    "ctx": "screens_pro.dart:575",
+    "ctx": "screens_pro.dart:564",
     "part": "ui"
   },
   {
     "k": "0422bc12",
     "en": "The full badge collection unlocks with {0} Pro.",
     "tr": "Tüm rozet koleksiyonu {0} Pro ile açılır.",
-    "ctx": "screens_pro.dart:577",
+    "ctx": "screens_pro.dart:566",
     "part": "ui"
   },
   {
     "k": "84005c13",
     "en": "Pro badge",
     "tr": "Pro rozeti",
-    "ctx": "screens_pro.dart:597",
+    "ctx": "screens_pro.dart:586",
     "part": "ui"
   },
   {
     "k": "9b273786",
     "en": "Earned",
     "tr": "Kazandın",
-    "ctx": "screens_pro.dart:634",
+    "ctx": "screens_pro.dart:623",
     "part": "ui"
   },
   {
     "k": "d5157fc7",
     "en": "Not earned yet",
     "tr": "Henüz kazanılmadı",
-    "ctx": "screens_pro.dart:634",
+    "ctx": "screens_pro.dart:623",
     "part": "ui"
   },
   {
     "k": "134dfcfb",
     "en": "Your weak spots",
     "tr": "Zayıf noktaların",
-    "ctx": "screens_pro.dart:666",
+    "ctx": "screens_pro.dart:655",
     "part": "ui"
   },
   {
     "k": "356a5341",
     "en": "See which rhythms you miss and play a custom round on them.",
     "tr": "En çok zorlandığın ritimleri gör ve bu ritimleri tekrar et.",
-    "ctx": "screens_pro.dart:668",
+    "ctx": "screens_pro.dart:657",
     "part": "ui"
   },
   {
     "k": "12c8d577",
     "en": "Not enough data yet. As you finish a few lessons, the rhythms you struggle with most will show up here.",
     "tr": "Birkaç ders bitir. En çok zorlandığın ritimler burada görünecek.",
-    "ctx": "screens_pro.dart:687",
+    "ctx": "screens_pro.dart:676",
     "part": "ui"
   },
   {
     "k": "9c0bc668",
     "en": "WEAK SPOTS ROUND",
     "tr": "ZAYIF NOKTALAR TURU",
-    "ctx": "screens_pro.dart:720",
+    "ctx": "screens_pro.dart:709",
     "part": "ui"
   },
   {
     "k": "8afd919d",
     "en": "Heart Listener",
     "tr": "Kalp Dinleyicisi",
-    "ctx": "screens_profile.dart:24",
+    "ctx": "screens_profile.dart:23",
     "part": "ui"
   },
   {
     "k": "f8d3c1bc",
     "en": "Rhythm Apprentice",
     "tr": "Ritim Çırağı",
-    "ctx": "screens_profile.dart:25",
+    "ctx": "screens_profile.dart:24",
     "part": "ui"
   },
   {
     "k": "59999f6e",
     "en": "ECG Intern",
     "tr": "EKG Stajyeri",
-    "ctx": "screens_profile.dart:26",
+    "ctx": "screens_profile.dart:25",
     "part": "ui"
   },
   {
     "k": "cc441bb9",
     "en": "Monitor Hunter",
     "tr": "Monitör Avcısı",
-    "ctx": "screens_profile.dart:27",
+    "ctx": "screens_profile.dart:26",
     "part": "ui"
   },
   {
     "k": "0ba7e861",
     "en": "Rhythm Master",
     "tr": "Ritim Ustası",
-    "ctx": "screens_profile.dart:28",
+    "ctx": "screens_profile.dart:27",
     "part": "ui"
   },
   {
     "k": "3dcc4db8",
     "en": "Legendary Medic",
     "tr": "Efsane Paramedik",
-    "ctx": "screens_profile.dart:29",
+    "ctx": "screens_profile.dart:28",
     "part": "ui"
   },
   {
     "k": "4155597d",
     "en": "Level",
     "tr": "Seviye",
-    "ctx": "screens_profile.dart:80",
+    "ctx": "screens_profile.dart:79",
     "part": "ui"
   },
   {
     "k": "96ab9e1c",
     "en": "{0}/120 XP to the next level",
     "tr": "Sonraki seviyeye doğru: {0}/120 XP",
-    "ctx": "screens_profile.dart:87",
+    "ctx": "screens_profile.dart:86",
     "part": "ui"
   },
   {
     "k": "ee45df67",
     "en": "Total XP",
     "tr": "Toplam XP",
-    "ctx": "screens_profile.dart:92",
+    "ctx": "screens_profile.dart:91",
     "part": "ui"
   },
   {
     "k": "1d4cfe96",
     "en": "Lessons",
     "tr": "Ders",
-    "ctx": "screens_profile.dart:98",
+    "ctx": "screens_profile.dart:97",
     "part": "ui"
   },
   {
     "k": "226e5635",
     "en": "Rhythms learned",
     "tr": "Öğrenilen ritim",
-    "ctx": "screens_profile.dart:100",
+    "ctx": "screens_profile.dart:99",
     "part": "ui"
   },
   {
     "k": "d6ff347d",
     "en": "60s record",
     "tr": "60 saniye rekoru",
-    "ctx": "screens_profile.dart:106",
+    "ctx": "screens_profile.dart:105",
     "part": "ui"
   },
   {
     "k": "7d45d4bf",
     "en": "Streak freezes",
     "tr": "Seri koruma",
-    "ctx": "screens_profile.dart:110",
+    "ctx": "screens_profile.dart:109",
     "part": "ui"
   },
   {
     "k": "6ac4b4f9",
     "en": "Golden hearts",
     "tr": "Altın kalp",
-    "ctx": "screens_profile.dart:112",
+    "ctx": "screens_profile.dart:111",
     "part": "ui"
   },
   {
     "k": "e61928a8",
     "en": "The collection unlocks with Pro",
     "tr": "Koleksiyon Pro ile açılır",
-    "ctx": "screens_profile.dart:132",
+    "ctx": "screens_profile.dart:131",
     "part": "ui"
   },
   {
     "k": "4b058728",
     "en": "Settings",
     "tr": "Ayarlar",
-    "ctx": "screens_profile.dart:140",
+    "ctx": "screens_profile.dart:139",
     "part": "ui"
   },
   {
     "k": "d40ba662",
     "en": "Sound effects",
     "tr": "Ses efektleri",
-    "ctx": "screens_profile.dart:159",
+    "ctx": "screens_profile.dart:158",
     "part": "ui"
   },
   {
     "k": "584a1d74",
     "en": "Music",
     "tr": "Müzik",
-    "ctx": "screens_profile.dart:161",
+    "ctx": "screens_profile.dart:160",
     "part": "ui"
   },
   {
     "k": "bba606c9",
     "en": "Vibration",
     "tr": "Titreşim",
-    "ctx": "screens_profile.dart:170",
+    "ctx": "screens_profile.dart:169",
     "part": "ui"
   },
   {
     "k": "c5ac8c2f",
     "en": "Remind while this tab is open (7 PM)",
     "tr": "Sekme açıkken hatırlat (19:00)",
-    "ctx": "screens_profile.dart:171",
+    "ctx": "screens_profile.dart:170",
     "part": "ui"
   },
   {
     "k": "672e9eff",
     "en": "Daily reminder (7 PM)",
     "tr": "Günlük hatırlatma (19:00)",
-    "ctx": "screens_profile.dart:171",
+    "ctx": "screens_profile.dart:170",
     "part": "ui"
   },
   {
     "k": "478599f0",
     "en": "Ad privacy choices",
     "tr": "Reklam gizlilik tercihleri",
-    "ctx": "screens_profile.dart:201",
+    "ctx": "screens_profile.dart:200",
     "part": "ui"
   },
   {
     "k": "bd4fb32d",
     "en": "DELETE MY PROGRESS AND LEADERBOARD ENTRY",
     "tr": "İLERLEMEYİ VE SIRALAMA KAYDIMI SİL",
-    "ctx": "screens_profile.dart:207",
+    "ctx": "screens_profile.dart:206",
     "part": "ui"
   },
   {
     "k": "51fb9d25",
     "en": "Support ID",
     "tr": "Destek kimliği",
-    "ctx": "screens_profile.dart:214",
+    "ctx": "screens_profile.dart:213",
     "part": "ui"
   },
   {
     "k": "9404cdb8",
     "en": "Delete everything?",
     "tr": "İlerlemeni silmek istiyor musun?",
-    "ctx": "screens_profile.dart:235",
+    "ctx": "screens_profile.dart:234",
     "part": "ui"
   },
   {
     "k": "b82751cc",
     "en": "Your XP, streak, finished lessons and leaderboard entry are deleted. There is no undo. Your Pro membership is not affected.",
     "tr": "XP’n, serin, tamamladığın dersler ve sıralama kaydın silinecek. Bu işlem geri alınamaz. Pro üyeliğin devam eder.",
-    "ctx": "screens_profile.dart:238",
+    "ctx": "screens_profile.dart:237",
     "part": "ui"
   },
   {
     "k": "89e57617",
     "en": "YES, DELETE",
     "tr": "EVET, SİL",
-    "ctx": "screens_profile.dart:245",
+    "ctx": "screens_profile.dart:244",
     "part": "ui"
   },
   {
     "k": "6dc91243",
     "en": "Your membership is active. Everything is unlocked, no ads.",
     "tr": "Pro üyeliğin etkin. Tüm içeriği reklamsız kullanabilirsin.",
-    "ctx": "screens_profile.dart:357",
+    "ctx": "screens_profile.dart:356",
     "part": "ui"
   },
   {
     "k": "8817616a",
     "en": "Field notes, all units, unlimited hearts and no ads.",
     "tr": "Saha notları, tüm bölümler, sınırsız kalp ve reklamsız deneyim.",
-    "ctx": "screens_profile.dart:358",
+    "ctx": "screens_profile.dart:357",
     "part": "ui"
   },
   {
@@ -7679,16 +7959,16 @@
     "part": "course"
   },
   {
-    "k": "993250e1",
-    "en": "How the Heart Pumps",
-    "tr": "Kalp Nasıl Çalışır?",
+    "k": "3b5b8c84",
+    "en": "What an ECG Really Shows",
+    "tr": "EKG Aslında Nedir?",
     "ctx": "course: lesson title",
     "part": "course"
   },
   {
-    "k": "c1186efb",
-    "en": "Chambers, valves and the path of blood",
-    "tr": "Odacıklar, kapaklar ve kanın yolu",
+    "k": "1313afbf",
+    "en": "Which ECG wave matches each event in the heart?",
+    "tr": "Kalpteki her olay EKG’de hangi dalga?",
     "ctx": "course: lesson blurb",
     "part": "course"
   },
@@ -16265,76 +16545,6 @@
     "en": "Used to show you more relevant ads in the free version; the app works the same if you decline.",
     "tr": "Ücretsiz sürümde sana daha ilgili reklamlar göstermek için kullanılır; izin vermesen de uygulama aynen çalışır.",
     "ctx": "iOS tracking permission prompt (NSUserTrackingUsageDescription)",
-    "part": "ui"
-  },
-  {
-    "k": "5d7704ac",
-    "en": "Blood that has given up its oxygen in the body comes back to the right atrium through two large veins: from above (head and arms) and from below (trunk and legs).",
-    "tr": "Vücutta oksijenini bırakan kan, iki büyük toplardamarla sağ atriyuma döner: üstten baştan ve kollardan, alttan gövdeden ve bacaklardan.",
-    "ctx": "heart_flow.dart",
-    "part": "course"
-  },
-  {
-    "k": "351d8f07",
-    "en": "Four pulmonary veins bring the oxygen-rich blood from the lungs into the left atrium.",
-    "tr": "Dört akciğer toplardamarı, akciğerlerde oksijen alan kanı sol atriyuma getirir.",
-    "ctx": "heart_flow.dart",
-    "part": "course"
-  },
-  {
-    "k": "48a5592e",
-    "en": "The left ventricle squeezes hard and pushes the blood through the aortic valve into the aorta. It works the hardest, so its wall is the thickest.",
-    "tr": "Sol ventrikül güçlü sıkışır ve kanı aort kapağından aorta basar. En çok o çalıştığı için duvarı en kalındır.",
-    "ctx": "heart_flow.dart",
-    "part": "course"
-  },
-  {
-    "k": "5295591b",
-    "en": "Two loops of blood",
-    "tr": "Kanın iki turu",
-    "ctx": "course.dart",
-    "part": "course"
-  },
-  {
-    "k": "93ebef21",
-    "en": "Blood always follows the same route and passes through the heart twice on every trip.",
-    "tr": "Kan hep aynı yolu izler ve her turda kalpten iki kez geçer.",
-    "ctx": "course.dart",
-    "part": "course"
-  },
-  {
-    "k": "b257277d",
-    "en": "Short loop: the right side of the heart sends blood to the lungs. There it picks up oxygen and returns to the left side of the heart.",
-    "tr": "Küçük tur: kalbin sağ tarafı kanı akciğerlere gönderir. Kan orada oksijen alır ve kalbin sol tarafına döner.",
-    "ctx": "course.dart",
-    "part": "course"
-  },
-  {
-    "k": "76eb0b6b",
-    "en": "Long loop: the left side sends this oxygen-rich blood to the whole body. Having given up its oxygen, the blood returns to the right side of the heart.",
-    "tr": "Büyük tur: kalbin sol tarafı bu oksijenli kanı bütün vücuda gönderir. Oksijenini bırakan kan kalbin sağ tarafına döner.",
-    "ctx": "course.dart",
-    "part": "course"
-  },
-  {
-    "k": "db8ac58e",
-    "en": "In the picture, the dark red path is oxygen-poor blood and the bright red path is oxygen-rich blood.",
-    "tr": "Resimde koyu kırmızı yol oksijeni azalmış kanı, parlak kırmızı yol oksijenli kanı gösterir.",
-    "ctx": "course.dart",
-    "part": "course"
-  },
-  {
-    "k": "3fceadfa",
-    "en": "FORWARD",
-    "tr": "İLERİ",
-    "ctx": "screens_lesson.dart",
-    "part": "ui"
-  },
-  {
-    "k": "c2954bc2",
-    "en": "Back",
-    "tr": "Geri",
-    "ctx": "screens_lesson.dart",
     "part": "ui"
   }
 ]

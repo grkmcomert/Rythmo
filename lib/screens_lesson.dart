@@ -429,7 +429,7 @@ class _LessonScreenState extends State<LessonScreen> {
         child: Padding(
           padding: const EdgeInsets.all(22),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Pulsi(size: 110, mood: PulsiMood.sad),
+            const Sticker('m_sad', size: 120),
             const SizedBox(height: 8),
             Text(t('Kalpler bitti!', 'Out of hearts!'), style: Txt.h2),
             const SizedBox(height: 8),
@@ -521,7 +521,7 @@ class _LessonScreenState extends State<LessonScreen> {
         child: Padding(
           padding: const EdgeInsets.all(22),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Pulsi(size: 110, mood: PulsiMood.sad),
+            const Sticker('m_sad', size: 120),
             const SizedBox(height: 8),
             Text(t('Dersten çıkmak istiyor musun?', 'Don’t go, the rhythm just started!'), style: Txt.h3, textAlign: TextAlign.center),
             const SizedBox(height: 8),
@@ -1098,7 +1098,7 @@ class _ResultScreenState extends State<ResultScreen> {
                     ),
                 ]),
               const SizedBox(height: 8),
-              Pulsi(size: compact ? 104 : 146, mood: PulsiMood.cheer, animate: !reduceMotion),
+              Sticker(widget.stars == 3 && widget.showStars ? 'm_trophy' : 'm_party', size: compact ? 120 : 170, float: true),
               const SizedBox(height: 8),
               Text(widget.stars == 3 && widget.showStars ? t('Kusursuz!', 'Flawless!') : t('Ders tamam!', 'Lesson complete!'), style: Txt.h1, textAlign: TextAlign.center),
               const SizedBox(height: 4),
@@ -1287,7 +1287,7 @@ class FailScreen extends StatelessWidget {
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Pulsi(size: 172, mood: PulsiMood.sad, animate: !MediaQuery.disableAnimationsOf(context)),
+                    const Sticker('m_sad', size: 190, float: true),
                     const SizedBox(height: Space.lg),
                     Text(t('Kalpler bitti!', 'Out of hearts!'), style: Txt.h1, textAlign: TextAlign.center),
                     const SizedBox(height: Space.sm),

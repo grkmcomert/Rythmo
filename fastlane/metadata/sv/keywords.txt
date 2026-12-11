@@ -1,1 +1,1 @@
-ecg,hjärtrytm,rytm,arytmi,förmaksflimmer,hjärta,sjuksköterska,ambulans,takykardi,kurs,plugg,tolkning
+ecg,hjärtrytm,arytmi,förmaksflimmer,hjärta,sjuksköterska,ambulans,takykardi,kurs,tolkning,duolingo

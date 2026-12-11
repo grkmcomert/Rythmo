@@ -9,7 +9,6 @@ import 'course.dart';
 import 'extras.dart';
 import 'l10n.dart';
 import 'lang_picker.dart';
-import 'mascot.dart';
 import 'names.dart';
 import 'protocols.dart';
 import 'reminders.dart';
@@ -59,7 +58,7 @@ class ProfilePage extends StatelessWidget {
             radius: Corners.card,
             padding: const EdgeInsets.all(Space.lg),
             child: Column(children: [
-              Pulsi(size: 96, mood: PulsiMood.cheer, animate: !MediaQuery.disableAnimationsOf(context)),
+              const Sticker('m_doctor', size: 110, float: true),
               const SizedBox(height: Space.sm),
               GestureDetector(
                 onTap: !canEditName
@@ -230,7 +229,7 @@ class ProfilePage extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(22),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            const Pulsi(size: 100, mood: PulsiMood.sad),
+            const Sticker('m_sad', size: 110),
             const SizedBox(height: 8),
             Text(t('İlerlemeni silmek istiyor musun?', 'Delete everything?'), style: Txt.h3),
             const SizedBox(height: 8),

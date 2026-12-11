@@ -1,1 +1,1 @@
-ecg,elektrokardiogram,ritme,aritmia,jantung,perawat,keperawatan,paramedis,takikardia,soal,kedokteran
+ecg,elektrokardiogram,aritmia,jantung,perawat,keperawatan,paramedis,takikardia,kedokteran,duolingo

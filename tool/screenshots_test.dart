@@ -20,11 +20,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/cloud.dart';
 import 'package:rythmo/course.dart';
 import 'package:rythmo/extras.dart';
-import 'package:rythmo/game.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/screens_atlas.dart';
-import 'package:rythmo/screens_game.dart';
 import 'package:rythmo/screens_home.dart';
 import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
 import 'package:rythmo/screens_lesson.dart';
@@ -108,6 +106,7 @@ Future<void> _state(String lang) async {
   p
     ..name = names[0]
     ..pro = true
+    ..debugHideUnlimited = true
     ..sfx = false
     ..music = false
     ..haptics = false
@@ -142,14 +141,11 @@ Future<ui.Image> _shoot(WidgetTester tester, GlobalKey key) async {
   return (await tester.runAsync(() => boundary.toImage(pixelRatio: _dpr)))!;
 }
 
-/// Pazarlama karesi: üstte başlık, altta yuvarlatılmış köşeli uygulama ekranı.
-Future<void> _compose(ui.Image shot, (String, String) caption, String path, {required bool rtl}) async {
-  final rec = ui.PictureRecorder();
-  final c = Canvas(rec);
-  c.drawRect(
-    const Rect.fromLTWH(0, 0, _w, _h),
-    Paint()..shader = ui.Gradient.linear(Offset.zero, const Offset(_w, _h), const [Color(0xFFFF7A90), Color(0xFFE02F58)]),
-  );
+final _bgPaint = Paint()..shader = ui.Gradient.linear(Offset.zero, const Offset(_w, _h), const [Color(0xFFFF7A90), Color(0xFFE02F58)]);
+
+/// Başlık ve alt başlığı çizer; alt başlığın bittiği yükseklikle döner.
+/// [maxBottom] verilirse yazı o çizgiyi geçmeyecek kadar küçülür.
+double _paintCaption(Canvas c, (String, String) caption, {required bool rtl, double? maxBottom}) {
   TextPainter text(String s, double size, int weight, Color color) => TextPainter(
         text: TextSpan(
           text: s,
@@ -158,15 +154,62 @@ Future<void> _compose(ui.Image shot, (String, String) caption, String path, {req
         textAlign: TextAlign.center,
         textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
         maxLines: 3,
-      )..layout(maxWidth: _w - 120 * _k);
-  final title = text(caption.$1, 100 * _k, 900, Colors.white);
-  final sub = text(caption.$2, 54 * _k, 800, const Color(0xEEFFFFFF));
-  title.paint(c, Offset((_w - title.width) / 2, 130 * _k));
-  final subTop = 130 * _k + title.height + 24 * _k;
-  sub.paint(c, Offset((_w - sub.width) / 2, subTop));
+      )..layout(maxWidth: _w - 200 * _k);
+  // Yazı kenarlara dayanmasın: önce tek satıra sığana kadar küçült, olmazsa iki satıra böl.
+  TextPainter fit(String s, double big, double small, double wrapped, int weight, Color color) {
+    for (var size = big; size >= small; size -= 2) {
+      final p = text(s, size * _k, weight, color);
+      if (p.computeLineMetrics().length == 1) return p;
+    }
+    return text(s, wrapped * _k, weight, color);
+  }
+  for (var shrink = 1.0;; shrink -= .05) {
+    final title = fit(caption.$1, 100 * shrink, 80 * shrink, 88 * shrink, 900, Colors.white);
+    final sub = fit(caption.$2, 54 * shrink, 42 * shrink, 46 * shrink, 800, const Color(0xEEFFFFFF));
+    final subTop = 130 * _k + title.height + 24 * _k;
+    final bottom = subTop + sub.height;
+    if (maxBottom != null && bottom > maxBottom && shrink > .6) continue;
+    title.paint(c, Offset((_w - title.width) / 2, 130 * _k));
+    sub.paint(c, Offset((_w - sub.width) / 2, subTop));
+    return bottom;
+  }
+}
+
+/// Eski bir mağaza görselinin (ör. 02.jpg) başlığını yeni metin ve düzenle yeniden yazar; cihaz kısmı olduğu gibi kalır.
+Future<void> _recaption(String src, (String, String) caption, String path, {required bool rtl}) async {
+  final codec = await ui.instantiateImageCodec(File(src).readAsBytesSync());
+  final old = (await codec.getNextFrame()).image;
+  final px = (await old.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+  // Ortadaki sütunda cihaz çerçevesinin (koyu mor) başladığı satır.
+  var frameTop = 0;
+  for (var y = 0; y < old.height ~/ 2; y++) {
+    final i = (y * old.width + old.width ~/ 2) * 4;
+    if (px.getUint8(i) < 60 && px.getUint8(i + 1) < 45 && px.getUint8(i + 2) < 60) {
+      frameTop = y;
+      break;
+    }
+  }
+  final rec = ui.PictureRecorder();
+  final c = Canvas(rec);
+  c.drawImage(old, Offset.zero, Paint());
+  c.drawRect(Rect.fromLTWH(0, 0, _w, frameTop - 1), _bgPaint);
+  _paintCaption(c, caption, rtl: rtl, maxBottom: frameTop - 60 * _k);
+  final img = await rec.endRecording().toImage(_w.toInt(), _h.toInt());
+  final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+  File(path)
+    ..createSync(recursive: true)
+    ..writeAsBytesSync(bytes!.buffer.asUint8List());
+}
+
+/// Pazarlama karesi: üstte başlık, altta yuvarlatılmış köşeli uygulama ekranı.
+Future<void> _compose(ui.Image shot, (String, String) caption, String path, {required bool rtl}) async {
+  final rec = ui.PictureRecorder();
+  final c = Canvas(rec);
+  c.drawRect(const Rect.fromLTWH(0, 0, _w, _h), _bgPaint);
+  final captionBottom = _paintCaption(c, caption, rtl: rtl);
 
   // Cihaz metnin bittiği yerden başlar; başlık iki satıra taşsa da üst üste binmez.
-  final top = subTop + sub.height + 80 * _k;
+  final top = captionBottom + 80 * _k;
   final sh = _h - top - 60 * _k, scale = sh / _h;
   final sw = _w * scale;
   final rect = Rect.fromLTWH((_w - sw) / 2, top, sw, sh);
@@ -267,22 +310,31 @@ void main() {
       final progress = Progress.i;
       final sampleStars = Map.of(progress.stars);
       progress.stars.clear();
-      // Yolun başı: kalp dersi bitmiş, sıradaki ders dalgalar (ünlemli ileri bölümler yerine ilk bölüm).
-      progress.stars['c_kalp'] = 3;
+      // Yol: Temeller bitmiş, Sinüs bölümünde üç ders bitmiş; ders ikonları görünsün diye bölüm başlığı en üstte.
+      for (final l in kUnits[0].allLessons) {
+        progress.stars[l.id] = 3;
+      }
+      for (final l in kUnits[1].lessons.take(3)) {
+        progress.stars[l.id] = l.id.hashCode.isEven ? 3 : 2;
+      }
       await save(1, caption('learn'), await show(const HomeShell(), then: () async {
-        // Bölüm başlığı yarım kesilmesin: yolu en başa kaydır.
-        await tester.drag(find.byType(Scrollable).first, const Offset(0, 2000));
+        final header = find.text(kUnits[1].name, skipOffstage: false).first;
+        final path = find.ancestor(of: header, matching: find.byType(Scrollable)).first;
+        Scrollable.ensureVisible(tester.element(header));
+        await tester.pump();
+        // Başlık kartının üst kenarı da görünsün.
+        await tester.drag(path, const Offset(0, 60));
         await tester.pump(const Duration(milliseconds: 800));
       }));
       progress.stars
         ..clear()
         ..addAll(sampleStars);
 
-      // Yeni ilk ders: kanın kalpteki yolunu adım adım gösteren canlı çizim.
-      final heartLesson = kUnits.first.allLessons.firstWhere((l) => l.id == 'c_kalp');
-      await save(2, caption('heart'), await show(LessonScreen(lesson: heartLesson), then: () async {
-        await tester.pump(const Duration(seconds: 3));
-      }));
+      // 2. görsel (Kalbini tanı): eski çekim (build/screenshots_src/<yerel>/02.jpg) korunur, yalnızca başlığı yeniden yazılır.
+      final heartSrc = 'build/screenshots_src/$store/${_prefix}02.jpg';
+      if (File(heartSrc).existsSync()) {
+        await tester.runAsync(() => _recaption(heartSrc, caption('heart'), 'build/screenshots/$store/${_prefix}2.png', rtl: Lang.i.rtl));
+      }
 
       await save(3, caption('monitor'), await show(RhythmDetailScreen(r: rhythmById('vt')!), textScale: 0.88));
 
@@ -365,16 +417,8 @@ void main() {
       final u = unitOf(lesson);
       await save(8, caption('rewards'), await show(ResultScreen(lesson: lesson, stars: 3, xp: 36, accuracy: 100, color: u.color, dark: u.dark, showStars: true)));
 
-      for (final quest in todayQuests) {
-        progress.questAdd(quest.key, quest.target);
-      }
-      final quests = await show(const HomeShell(), then: () async {
-        await tester.tap(find.byType(QuestButton).hitTestable());
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 400));
-        expect(find.text(t('Günlük görevler', 'Daily quests')).hitTestable(), findsOneWidget);
-      });
-      await save(9, caption('quests'), quests);
+      // Rozet koleksiyonu: kazanılanlar renkli, sıradakiler soluk.
+      await save(9, caption('badges'), await show(const BadgesScreen()));
       await save(10, caption('ranks'), await show(const HomeShell(initialTab: 3)));
 
       // Abonelik incelemesi için Pro ekranı (ham, çerçevesiz): yalnızca en-US ve tr. Fiyatlar örnek; mağazada SDK'dan gelir.

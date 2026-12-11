@@ -325,3 +325,74 @@ class _ConfettiPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant _ConfettiPainter old) => old.t != t;
 }
+
+/// Flow'da üretilmiş, şeffaf zeminli çıkartma (`assets/stickers/<ad>.png`).
+/// [float]: yavaşça süzülür. [dim]: kilitli/kazanılmamış (gri ve soluk).
+class Sticker extends StatefulWidget {
+  const Sticker(this.name, {super.key, this.size = 96, this.float = false, this.dim = false, this.delay = 0});
+  final String name;
+  final double size;
+  final bool float, dim;
+  final int delay;
+  @override
+  State<Sticker> createState() => _StickerState();
+}
+
+class _StickerState extends State<Sticker> with SingleTickerProviderStateMixin {
+  AnimationController? _c;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    if (widget.float && !still && _c == null) {
+      _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600));
+      Future.delayed(Duration(milliseconds: widget.delay), () {
+        if (mounted) _c?.repeat(reverse: true);
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _c?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    Widget img = Image.asset(
+      'assets/stickers/${widget.name}.png',
+      width: widget.size,
+      height: widget.size,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+      excludeFromSemantics: true,
+      errorBuilder: (_, __, ___) => SizedBox.square(dimension: widget.size),
+    );
+    if (widget.dim) {
+      img = Opacity(
+        opacity: 0.4,
+        child: ColorFiltered(
+          colorFilter: const ColorFilter.matrix(<double>[
+            0.33, 0.33, 0.33, 0, 0, //
+            0.33, 0.33, 0.33, 0, 0,
+            0.33, 0.33, 0.33, 0, 0,
+            0, 0, 0, 1, 0,
+          ]),
+          child: img,
+        ),
+      );
+    }
+    final c = _c;
+    if (c == null) return img;
+    return AnimatedBuilder(
+      animation: c,
+      builder: (_, child) {
+        final v = Curves.easeInOut.transform(c.value);
+        return Transform.translate(offset: Offset(0, -widget.size * 0.04 * v), child: Transform.rotate(angle: (v - 0.5) * 0.05, child: child));
+      },
+      child: img,
+    );
+  }
+}

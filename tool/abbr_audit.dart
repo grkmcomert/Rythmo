@@ -205,9 +205,11 @@ RegExp _abbreviationsFor(
   );
 });
 final _node = RegExp(r'^[-\s]*(?:nod|düğüm)', caseSensitive: false);
-final _segmentAfter = RegExp(r'^[-\s]*segment', caseSensitive: false);
+/// "ST" bir ölçüm olarak (ST segmenti) dillerdeki karşılıklarıyla: ST-Strecke, ST-sträcka, ST 段, ST部分, ST 분절, ST खंड,
+/// Segmen ST, Odcinek ST, Сегмент ST, قطعة ST.
+final _segmentAfter = RegExp(r'^[-\s]*(?:segment|strecke|sträcka|段|部分|분절|खंड)', caseSensitive: false);
 final _segmentBefore = RegExp(
-  r'segment\p{L}*\s+$',
+  r'(?:segmen\p{L}*|odcin\p{L}*|сегмент\p{L}*|قطعة)\s+$',
   unicode: true,
   caseSensitive: false,
 );

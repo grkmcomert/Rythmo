@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'course.dart';
-import 'heart_flow.dart';
+import 'heart_cycle.dart';
 import 'l10n.dart';
 import 'strip.dart';
 import 'rhythm_comparison.dart';
@@ -218,7 +218,7 @@ class _TeachViewState extends State<TeachView> {
   Widget _visual() {
     switch (page.visual) {
       case TeachVisual.heart:
-        return HeartFlow(key: ValueKey('hf${page.stripId}'), scene: page.stripId);
+        return HeartCycle(key: ValueKey('hc${page.stripId}'), scene: page.stripId);
       case TeachVisual.paper:
         return const PaperDiagram();
       case TeachVisual.anatomy:

@@ -202,7 +202,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             child: ConstrainedBox(
               constraints: BoxConstraints(minHeight: constraints.maxHeight),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Pulsi(size: 172, mood: PulsiMood.cheer, animate: !MediaQuery.disableAnimationsOf(context)),
+                const Sticker('m_crown', size: 190, float: true),
                 const SizedBox(height: Space.lg),
                 Text(t('Pro aktif!', 'Pro is active!'), style: Txt.h1.copyWith(color: Colors.white), textAlign: TextAlign.center),
                 const SizedBox(height: Space.sm),

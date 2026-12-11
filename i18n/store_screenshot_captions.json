@@ -39,6 +39,10 @@
     "ranks": [
       "تقدّم في ترتيب المتصدرين",
       "نافس بقية المتعلمين كل أسبوع"
+    ],
+    "badges": [
+      "اجمع الشارات كلها",
+      "كل إنجاز يفتح لك شارة جديدة"
     ]
   },
   "de-DE": {
@@ -81,6 +85,10 @@
     "ranks": [
       "Klettere in der Bestenliste",
       "Miss dich jede Woche mit anderen"
+    ],
+    "badges": [
+      "Sammle alle Abzeichen",
+      "Jeder Erfolg bringt ein neues Abzeichen"
     ]
   },
   "en-US": {
@@ -123,6 +131,10 @@
     "ranks": [
       "Climb the leaderboard",
       "A weekly race with fellow learners"
+    ],
+    "badges": [
+      "Collect every badge",
+      "Each milestone earns a new one"
     ]
   },
   "es-ES": {
@@ -165,6 +177,10 @@
     "ranks": [
       "Sube en la clasificación",
       "Compite cada semana con otros estudiantes"
+    ],
+    "badges": [
+      "Colecciona todas las insignias",
+      "Cada logro desbloquea una nueva"
     ]
   },
   "es-MX": {
@@ -207,6 +223,10 @@
     "ranks": [
       "Sube en la tabla de posiciones",
       "Compite cada semana con otros estudiantes"
+    ],
+    "badges": [
+      "Colecciona todas las insignias",
+      "Cada logro desbloquea una nueva"
     ]
   },
   "fr-CA": {
@@ -249,6 +269,10 @@
     "ranks": [
       "Grimpe au classement",
       "Mesure-toi aux autres chaque semaine"
+    ],
+    "badges": [
+      "Collectionne tous les badges",
+      "Chaque réussite en débloque un nouveau"
     ]
   },
   "fr-FR": {
@@ -291,6 +315,10 @@
     "ranks": [
       "Grimpe au classement",
       "Défie les autres chaque semaine"
+    ],
+    "badges": [
+      "Collectionne tous les badges",
+      "Chaque réussite en débloque un nouveau"
     ]
   },
   "hi": {
@@ -333,6 +361,10 @@
     "ranks": [
       "रैंकिंग में आगे बढ़ें",
       "हर हफ़्ते दूसरे खिलाड़ियों से मुकाबला करें"
+    ],
+    "badges": [
+      "सारे बैज जमा करें",
+      "हर उपलब्धि पर एक नया बैज"
     ]
   },
   "id": {
@@ -375,6 +407,10 @@
     "ranks": [
       "Naik di papan peringkat",
       "Bersaing dengan pemain lain setiap minggu"
+    ],
+    "badges": [
+      "Kumpulkan semua lencana",
+      "Setiap pencapaian membuka lencana baru"
     ]
   },
   "it": {
@@ -417,6 +453,10 @@
     "ranks": [
       "Scala la classifica",
       "Sfida gli altri ogni settimana"
+    ],
+    "badges": [
+      "Colleziona tutti i badge",
+      "Ogni traguardo ne sblocca uno nuovo"
     ]
   },
   "ja": {
@@ -445,7 +485,7 @@
       "モニターを見て次の一手を決めよう"
     ],
     "atlas": [
-      "心電図アトラスを集めよう",
+      "心電図アトラスを作ろう",
       "レッスンを進めてカードを集める"
     ],
     "rewards": [
@@ -459,6 +499,10 @@
     "ranks": [
       "ランキングに挑戦",
       "毎週、ほかのプレイヤーと競おう"
+    ],
+    "badges": [
+      "バッジを集めよう",
+      "達成するたびに新しいバッジ"
     ]
   },
   "ko": {
@@ -501,6 +545,10 @@
     "ranks": [
       "순위표에 도전하세요",
       "매주 다른 학습자와 실력을 겨뤄 보세요"
+    ],
+    "badges": [
+      "배지를 모두 모아 보세요",
+      "목표를 이룰 때마다 새 배지"
     ]
   },
   "nl-NL": {
@@ -543,6 +591,10 @@
     "ranks": [
       "Klim op de ranglijst",
       "Neem het elke week op tegen anderen"
+    ],
+    "badges": [
+      "Verzamel alle badges",
+      "Elke mijlpaal levert een nieuwe op"
     ]
   },
   "pl": {
@@ -585,6 +637,10 @@
     "ranks": [
       "Wspinaj się w rankingu",
       "Co tydzień rywalizuj z innymi"
+    ],
+    "badges": [
+      "Zbierz wszystkie odznaki",
+      "Każde osiągnięcie to nowa odznaka"
     ]
   },
   "pt-BR": {
@@ -627,6 +683,10 @@
     "ranks": [
       "Suba no ranking",
       "Dispute posições com outros alunos toda semana"
+    ],
+    "badges": [
+      "Colecione todas as medalhas",
+      "Cada conquista libera uma nova"
     ]
   },
   "ru": {
@@ -669,6 +729,10 @@
     "ranks": [
       "Поднимайся в рейтинге",
       "Соревнуйся с другими каждую неделю"
+    ],
+    "badges": [
+      "Собери все значки",
+      "Каждое достижение — новый значок"
     ]
   },
   "sv": {
@@ -711,6 +775,10 @@
     "ranks": [
       "Klättra på topplistan",
       "Tävla mot andra varje vecka"
+    ],
+    "badges": [
+      "Samla alla märken",
+      "Varje milstolpe ger ett nytt märke"
     ]
   },
   "tr": {
@@ -720,7 +788,7 @@
     ],
     "heart": [
       "Kalbini tanı",
-      "Kanın yolunu adım adım izle"
+      "Kan kalbinde nasıl dolaşıyor, adım adım gör"
     ],
     "monitor": [
       "Hareketli EKG şeritleri",
@@ -753,6 +821,10 @@
     "ranks": [
       "Sıralamada yüksel",
       "Her hafta diğer oyuncularla yarış"
+    ],
+    "badges": [
+      "Rozetlerin hepsini topla",
+      "Her başarı yeni bir rozet açar"
     ]
   },
   "zh-Hans": {
@@ -795,6 +867,10 @@
     "ranks": [
       "冲上排行榜",
       "每周和其他学习者比一比"
+    ],
+    "badges": [
+      "集齐全部徽章",
+      "每个成就都能解锁新徽章"
     ]
   },
   "zh-Hant": {
@@ -837,6 +913,10 @@
     "ranks": [
       "挑戰排行榜",
       "每週和其他學習者比一比"
+    ],
+    "badges": [
+      "集齊全部徽章",
+      "每個成就都能解鎖新徽章"
     ]
   }
 }

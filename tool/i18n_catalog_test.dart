@@ -101,7 +101,7 @@ void main() {
     for (final f in files) {
       final src = f.readAsStringSync();
       final name = f.uri.pathSegments.last;
-      final part = name == 'course.dart' || name == 'teach.dart' ? 'course' : (name.startsWith('rhythms') ? 'rhythms' : 'ui');
+      final part = name == 'course.dart' || name == 'teach.dart' || name == 'heart_cycle.dart' ? 'course' : (name.startsWith('rhythms') ? 'rhythms' : 'ui');
       for (final m in re.allMatches(src)) {
         final line = src.substring(0, m.start).split('\n').length;
         final p = Lit(src);

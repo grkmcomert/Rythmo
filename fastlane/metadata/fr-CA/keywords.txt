@@ -1,1 +1,1 @@
-électrocardiogramme,ekg,secours,arythmie,cardiaque,cœur,infirmier,ifsi,ambulancier,tachycardie,cours
+électrocardiogramme,ekg,arythmie,cardiaque,cœur,infirmier,ifsi,ambulancier,tachycardie,duolingo,ecg

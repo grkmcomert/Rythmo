@@ -53,35 +53,22 @@ class MedalView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final on = earned && !locked;
-    final c = on ? medal.color : C.lock;
-    final d = on ? medal.dark : C.lockDark;
+    // Flow'da çizilmiş madalya; kazanılmamışsa gri ve soluk, Pro kilidinde küçük kilit.
     return SizedBox(
       width: size,
       height: size,
-      child: Stack(alignment: Alignment.center, children: [
-        Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: d,
-            boxShadow: [BoxShadow(color: d.withValues(alpha: .55), offset: const Offset(0, 4))],
+      child: Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
+        Transform.scale(scale: 1.22, child: Sticker('b_${medal.id}', size: size, dim: !on)),
+        if (locked)
+          Positioned(
+            right: -2,
+            bottom: -2,
+            child: Container(
+              padding: EdgeInsets.all(size * .06),
+              decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle, boxShadow: [BoxShadow(color: C.line, offset: Offset(0, 2))]),
+              child: Icon(Icons.lock_rounded, size: size * .2, color: C.inkSoft),
+            ),
           ),
-        ),
-        Container(
-          width: size - 8,
-          height: size - 8,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color.lerp(c, Colors.white, .28)!, c]),
-          ),
-        ),
-        Container(
-          width: size - 22,
-          height: size - 22,
-          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: Colors.white.withValues(alpha: .5), width: 2)),
-          child: Icon(locked ? Icons.lock_rounded : medal.icon, color: Colors.white.withValues(alpha: on ? 1 : .8), size: size * .42),
-        ),
       ]),
     );
   }

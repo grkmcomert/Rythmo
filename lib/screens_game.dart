@@ -7,7 +7,6 @@ import 'course.dart';
 import 'extras.dart';
 import 'game.dart';
 import 'l10n.dart';
-import 'mascot.dart';
 import 'reminders.dart';
 import 'rhythm_name.dart';
 import 'rhythms.dart';
@@ -316,7 +315,7 @@ class ChestCardState extends State<ChestCard> {
         border: const Color(0xFFFFDC85),
         padding: const EdgeInsets.fromLTRB(12, 10, 14, 10),
         child: Row(children: [
-          const Wiggle(child: Icon(Icons.redeem_rounded, color: C.sunDark, size: 44)),
+          const Wiggle(child: Sticker('m_chest', size: 64)),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -445,7 +444,7 @@ class QuestButton extends StatelessWidget {
             width: 44,
             height: 38,
             child: Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
-              Wiggle(active: ready, child: Icon(Icons.redeem_rounded, size: 30, color: ready ? C.sunDark : C.grape)),
+              Wiggle(active: ready, child: const Sticker('m_chest', size: 48)),
               Positioned(
                 right: -2,
                 top: -2,
@@ -510,6 +509,8 @@ class _QuestSheetState extends State<_QuestSheet> {
             Center(child: Container(width: 44, height: 5, decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(3)))),
             const SizedBox(height: 16),
             Row(children: [
+              const Sticker('m_chest', size: 56),
+              const SizedBox(width: 6),
               Expanded(child: Text(t('Günlük görevler', 'Daily quests'), style: Txt.h2)),
               const Icon(Icons.schedule_rounded, size: 18, color: C.englishName),
               const SizedBox(width: Space.xs),
@@ -868,7 +869,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
   Widget _intro() {
     return ListView(padding: const EdgeInsets.fromLTRB(20, 16, 20, 20), children: [
       Row(children: [
-        const Pulsi(size: 96, mood: PulsiMood.cheer),
+        const Sticker('m_flame', size: 104, float: true),
         const SizedBox(width: 6),
         Expanded(
           child: Bubble(
@@ -941,7 +942,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
 
   Widget _result() {
     return ListView(padding: const EdgeInsets.fromLTRB(24, 10, 24, 24), children: [
-      Center(child: Pulsi(size: 160, mood: _score > 0 ? PulsiMood.cheer : PulsiMood.sad)),
+      Center(child: Sticker(_record ? 'm_trophy' : _score > 0 ? 'm_party' : 'm_sad', size: 170, float: true)),
       const SizedBox(height: 8),
       Text(_record ? t('YENİ REKOR!', 'NEW RECORD!') : t('Süre doldu!', 'Time’s up!'), style: Txt.h1, textAlign: TextAlign.center),
       const SizedBox(height: 4),

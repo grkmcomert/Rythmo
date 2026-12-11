@@ -46,7 +46,10 @@ class Progress extends ChangeNotifier {
 
   static const defaultHearts = 5;
   int get lessonHearts => adminHearts > 0 ? adminHearts : defaultHearts;
-  bool get unlimitedHearts => pro || adminUnlimitedHearts;
+  bool get unlimitedHearts => !debugHideUnlimited && (pro || adminUnlimitedHearts);
+
+  /// Mağaza görsellerinde sınırsız kalp (Pro) işareti görünmesin.
+  bool debugHideUnlimited = false;
   bool sfx = true;
   bool music = true;
   bool haptics = true;

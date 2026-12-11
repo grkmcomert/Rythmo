@@ -8,7 +8,6 @@ import 'audio.dart';
 import 'config.dart';
 import 'course.dart';
 import 'l10n.dart';
-import 'mascot.dart';
 import 'protocols.dart';
 import 'rhythm_name.dart';
 import 'rhythms.dart';
@@ -871,7 +870,7 @@ class _ExamScreenState extends State<ExamScreen> {
     }.map(rhythmById).whereType<Rhythm>().toList();
     return ListView(padding: const EdgeInsets.fromLTRB(24, 10, 24, 24), children: [
       // ListView çocuğu tam genişlik alır; Center olmadan maskot ekran genişliğinde çizilir.
-      Center(child: Pulsi(size: 150, mood: pass ? PulsiMood.cheer : PulsiMood.sad)),
+      Center(child: Sticker(pass ? 'm_party' : 'm_sad', size: 160, float: true)),
       const SizedBox(height: 8),
       Text(pass ? t('Geçtin!', 'You passed!') : t('Bu sefer geçemedin', 'Not a pass this time'), style: Txt.h1, textAlign: TextAlign.center),
       const SizedBox(height: 6),
@@ -1517,7 +1516,7 @@ class _CaseScreenState extends State<CaseScreen> {
   Widget _result() {
     final total = widget.study.stages.length;
     return ListView(padding: const EdgeInsets.fromLTRB(24, 10, 24, 24), children: [
-      Center(child: Pulsi(size: 150, mood: _correct == total ? PulsiMood.cheer : PulsiMood.happy)),
+      Center(child: Sticker(_correct == total ? 'm_trophy' : 'm_doctor', size: 160, float: true)),
       const SizedBox(height: 8),
       Text(t('Vaka tamam', 'Case complete'), style: Txt.h1, textAlign: TextAlign.center),
       const SizedBox(height: 6),

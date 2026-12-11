@@ -1,1 +1,1 @@
-ekg,hartritme,ritme,aritmieën,boezemfibrilleren,hart,verpleegkunde,ambulance,tachycardie,zorg,uitleg
+ekg,hartritme,ritme,aritmieën,boezemfibrilleren,hart,verpleegkunde,ambulance,tachycardie,duolingo

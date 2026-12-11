@@ -1,1 +1,1 @@
-eletrocardiograma,ekg,curso,arritmia,cardíacos,coração,enfermagem,socorristas,taquicardia,fibrilação
+eletrocardiograma,ekg,arritmia,cardíacos,coração,enfermagem,taquicardia,fibrilação,duolingo,ecg,aula

@@ -22,7 +22,7 @@ void main() {
   test('Anatomi, ölçüm ve saat kullanımı ritim adından ayrılır', () {
     expect(
       rhythmAbbreviationMatches(
-        'SA nod, SA node, ST segment, segmento ST, 7 PM',
+        'SA nod, SA node, ST segment, segmento ST, ST-Strecke, Сегмент ST, ST 段, 7 PM',
       ),
       isEmpty,
     );

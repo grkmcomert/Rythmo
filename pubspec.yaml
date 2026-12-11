@@ -37,6 +37,7 @@ flutter:
     - assets/i18n/
     - assets/images/
     - assets/images/lesson/
+    - assets/stickers/
     - shorebird.yaml
   fonts:
     - family: Nunito

@@ -65,8 +65,11 @@ class AtlasPage extends StatelessWidget {
     final have = kRhythms.where((r) => learned.contains(r.id)).length;
     final total = kRhythms.length;
     final children = <Widget>[
-      Text(t('Ritim Atlası', 'Rhythm Atlas'), style: Txt.h1),
-      const SizedBox(height: Space.lg),
+      Row(children: [
+        Expanded(child: Text(t('Ritim Atlası', 'Rhythm Atlas'), style: Txt.h1)),
+        const Sticker('m_book', size: 96, float: true),
+      ]),
+      const SizedBox(height: Space.sm),
       _CollectionBar(have: have, total: total),
       const SizedBox(height: Space.xl),
     ];
@@ -381,15 +384,38 @@ class _CardTabBar extends StatelessWidget {
                   animationDuration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : studyTransition,
                 ),
                 onPressed: () => onTap(tab),
-                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Icon(icon, size: 16),
-                  const SizedBox(width: Space.xs),
-                  Flexible(child: Text(label, textAlign: TextAlign.center)),
-                ]),
+                child: _TabLabel(icon: icon, label: label),
               ),
             ),
           ),
       ]);
+    });
+  }
+}
+
+/// Sekme yazısı: sığarsa simgenin yanında tek satır; sığmazsa simge üstte, yazı tek satırda küçülür.
+/// Uzun dillerde ("Comprendre", "Sur le terrain") kelime ortadan bölünmez.
+class _TabLabel extends StatelessWidget {
+  const _TabLabel({required this.icon, required this.label});
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(builder: (context, c) {
+      final style = DefaultTextStyle.of(context).style;
+      final tp = TextPainter(
+        text: TextSpan(text: label, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      final fits = tp.width + 16 + Space.xs <= c.maxWidth;
+      final text = FittedBox(fit: BoxFit.scaleDown, child: Text(label, maxLines: 1, softWrap: false));
+      if (fits) {
+        return Row(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(icon, size: 16), const SizedBox(width: Space.xs), Flexible(child: text)]);
+      }
+      return Column(mainAxisSize: MainAxisSize.min, children: [Icon(icon, size: 16), const SizedBox(height: 2), text]);
     });
   }
 }

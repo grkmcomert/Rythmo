@@ -195,7 +195,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                Pulsi(size: _step == 0 ? 250 : 190, mood: PulsiMood.cheer),
+                Sticker(_step == 0 ? 'm_wave' : 'm_doctor', size: _step == 0 ? 250 : 190, float: true),
                 const SizedBox(height: 10),
                 FittedBox(fit: BoxFit.scaleDown, child: Text(Cfg.appName, style: ts(40, 900, C.heart, 1, .5))),
                 const SizedBox(height: 4),
@@ -647,7 +647,7 @@ class _TopBar extends StatelessWidget {
                     Tooltip(
                       message: t('Seri koruma: {0}', 'Streak freezes: {0}', [p.freezes]),
                       child: Row(mainAxisSize: MainAxisSize.min, children: [
-                        const Icon(Icons.ac_unit_rounded, color: C.sky, size: 18),
+                        const Sticker('m_ice', size: 22),
                         if (p.freezes > 1) Text('${p.freezes}', style: ts(12, 900, C.skyDark)),
                       ]),
                     ),
@@ -725,11 +725,14 @@ class _UnitHeader extends StatelessWidget {
             ],
           ]),
         ),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          decoration: BoxDecoration(color: const Color(0x33FFFFFF), borderRadius: BorderRadius.circular(14)),
-          child: Text('$done/${unit.lessons.length}', style: ts(16, 900, Colors.white)),
-        ),
+        Column(mainAxisSize: MainAxisSize.min, children: [
+          Sticker('u_${index.clamp(0, 7)}', size: 82),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+            decoration: BoxDecoration(color: const Color(0x33FFFFFF), borderRadius: BorderRadius.circular(12)),
+            child: Text('$done/${unit.lessons.length}', style: ts(14, 900, Colors.white)),
+          ),
+        ]),
       ]),
     );
   }
@@ -807,7 +810,8 @@ class _NodeState extends State<_Node> with SingleTickerProviderStateMixin {
                     border: special && !locked ? Border.all(color: C.sun, width: 4) : null,
                     boxShadow: [BoxShadow(color: d, offset: const Offset(0, 6))],
                   ),
-                  child: Icon(locked ? Icons.lock_rounded : widget.lesson.icon, color: Colors.white, size: 38),
+                  alignment: Alignment.center,
+                  child: locked ? const Icon(Icons.lock_rounded, color: Colors.white, size: 38) : lessonArt(widget.lesson, 70, Colors.white),
                 ),
               ),
               if (widget.state == 2)
@@ -876,7 +880,8 @@ class _LessonSheet extends StatelessWidget {
             width: 56,
             height: 56,
             decoration: BoxDecoration(color: unlocked ? unit.color.withValues(alpha: .14) : C.lock, borderRadius: BorderRadius.circular(Corners.card)),
-            child: Icon(unlocked ? lesson.icon : Icons.lock_rounded, color: unlocked ? unit.dark : C.englishName, size: 28),
+            alignment: Alignment.center,
+            child: unlocked ? lessonArt(lesson, 50, unit.dark) : const Icon(Icons.lock_rounded, color: C.englishName, size: 28),
           ),
           const SizedBox(width: 14),
           Expanded(child: RhythmNameText(lesson.name, rhythmId: lesson.rhythmId, style: Txt.h2)),
@@ -1003,8 +1008,11 @@ class PracticePage extends StatelessWidget {
     return AnimatedBuilder(
       animation: Progress.i,
       builder: (context, _) => ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xl, Space.lg, Space.xl), children: [
-        Text(t('Alıştırma', 'Practice'), style: Txt.h1),
-        const SizedBox(height: Space.lg),
+        Row(children: [
+          Expanded(child: Text(t('Alıştırma', 'Practice'), style: Txt.h1)),
+          const Sticker('m_monitor', size: 96, float: true),
+        ]),
+        const SizedBox(height: Space.sm),
         const DailyRhythmCard(),
         const ReviewDeckCard(),
         const _BlitzCard(),
@@ -1025,7 +1033,8 @@ class PracticePage extends StatelessWidget {
                   width: 56,
                   height: 56,
                   decoration: BoxDecoration(color: C.heartBg, borderRadius: BorderRadius.circular(Corners.control)),
-                  child: Icon(kPractice[i].icon, color: C.heartDark, size: 26),
+                  alignment: Alignment.center,
+                  child: lessonArt(kPractice[i], 50, C.heartDark),
                 ),
                 const SizedBox(width: 14),
                 Expanded(
@@ -1054,3 +1063,12 @@ class PracticePage extends StatelessWidget {
     );
   }
 }
+
+/// Dersin Flow'da üretilmiş ikon çıkartması; yoksa eski simgeye düşer.
+Widget lessonArt(Lesson lesson, double size, Color fallback) => Image.asset(
+      'assets/stickers/l_${lesson.id}.png',
+      width: size,
+      height: size,
+      filterQuality: FilterQuality.medium,
+      errorBuilder: (_, __, ___) => Icon(lesson.icon, color: fallback, size: size * .55),
+    );
