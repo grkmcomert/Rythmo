@@ -156,6 +156,7 @@ class Progress extends ChangeNotifier {
       final k = s.lastIndexOf(':');
       if (k > 0) stars[s.substring(0, k)] = int.tryParse(s.substring(k + 1)) ?? 1;
     }
+    _mergeIntroStars();
     stats.clear();
     for (final s in p.getStringList('rstats') ?? const <String>[]) {
       final parts = s.split(':');
@@ -339,6 +340,11 @@ class Progress extends ChangeNotifier {
   }
 
   int get todayXp => dayXpDate == today ? dayXp : 0;
+  void _mergeIntroStars() {
+    final waves = stars.remove('c_dalga');
+    if (waves != null) stars['c_kalp'] = math.max(starsOf('c_kalp'), waves);
+  }
+
   bool isDone(String id) => stars.containsKey(id);
   int starsOf(String id) => stars[id] ?? 0;
   int get doneCount => stars.length;
@@ -575,6 +581,7 @@ class Progress extends ChangeNotifier {
         final count = i < 1 ? null : int.tryParse(item.substring(i + 1));
         if (count != null && count >= 1 && count <= 3) stars[item.substring(0, i)] = count;
       }
+      _mergeIntroStars();
     }
     final rhythms = m['rhythmStats'];
     if (rhythms is Map) {

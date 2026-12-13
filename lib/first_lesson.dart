@@ -306,9 +306,9 @@ class _FirstLessonState extends State<_FirstLesson> {
               ),
             ),
           ],
-          if (page.steps.isNotEmpty)
-            bloodPath(page)
-          else if (page.image.isEmpty) ...[
+          if (page.steps.isNotEmpty) ...[
+            bloodPath(page),
+          ] else if (page.image.isEmpty) ...[
             const SizedBox(height: 14),
             _BeatDiagram(
               height: 155,
@@ -383,6 +383,30 @@ class _FirstLessonState extends State<_FirstLesson> {
               child: Text(line, style: Txt.body),
             ),
           ],
+          for (final detail in page.details)
+            ExpansionTile(
+              initiallyExpanded: !page.recall,
+              tilePadding: EdgeInsets.zero,
+              title: Text(detail.title, style: Txt.h3),
+              children: [
+                if (detail.image.isNotEmpty)
+                  Image.asset(detail.image, excludeFromSemantics: true),
+                if (detail.visual == TeachVisual.strip)
+                  EcgStrip(
+                    rhythmId: detail.stripId,
+                    seed: detail.seeds.first,
+                    height: 140,
+                  ),
+                for (final line in [...detail.points, ...detail.rows])
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(line.replaceAll('|', ' · '), style: Txt.body),
+                    ),
+                  ),
+              ],
+            ),
           if (_review == null) ...[
             const SizedBox(height: 12),
             Row(
@@ -399,7 +423,16 @@ class _FirstLessonState extends State<_FirstLesson> {
                       C.grape.withValues(alpha: .08),
                       Colors.white,
                     ),
-                    child: Text(page.lead, style: ts(16, 800, C.ink, 1.35)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(page.lead, style: ts(16, 800, C.ink, 1.35)),
+                        if (page.steps.isNotEmpty) ...[
+                          const SizedBox(height: 8),
+                          Text(lessonCopy.marrow, style: Txt.body),
+                        ],
+                      ],
+                    ),
                   ),
                 ),
               ],

@@ -322,7 +322,7 @@ Map<String, dynamic> parseJson(String s) {
 }
 
 List<Map<String, dynamic>> readSource(String part, {String? code}) {
-  final expanded = kExpandedLocaleCodes.contains(code);
+  final expanded = code != null && usesExpandedCatalog(code);
   final path = expanded ? 'rework_catalog.json' : 'source_min/$part.json';
   final entries = (jsonDecode(File('$root/i18n/$path').readAsStringSync()) as List)
       .cast<Map<String, dynamic>>();

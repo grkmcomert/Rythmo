@@ -78,7 +78,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'wap' => _case(
     t(
-      'Hastanın şeridinde P dalgasının şekli değişiyor. Gezgin atriyal pacemaker ile multifokal atriyal taşikardiyi ayırmak için neyi kontrol edersin?',
+      'Hastanın şeridinde P dalgasının şekli değişiyor. Gezici atriyal pacemaker ile multifokal atriyal taşikardiyi ayırmak için neyi kontrol edersin?',
       'P-wave shapes vary on a patient’s strip. What do you check to distinguish a wandering atrial pacemaker from multifocal atrial tachycardia?',
     ),
     t('Ventrikül hızını', 'The ventricular rate'),

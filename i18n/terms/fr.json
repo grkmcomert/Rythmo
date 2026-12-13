@@ -1,0 +1,43 @@
+{
+  "names": {
+    "nsr": "Rythme sinusal normal",
+    "sinBrady": "Bradycardie sinusale",
+    "sinTachy": "Tachycardie sinusale",
+    "sinArr": "Arythmie sinusale",
+    "sinPause": "Pause sinusale (arrêt sinusal)",
+    "pac": "Extrasystole atriale",
+    "wap": "Pacemaker atrial migrant",
+    "mat": "Tachycardie atriale multifocale",
+    "at": "Tachycardie atriale",
+    "af": "Fibrillation atriale",
+    "flutter": "Flutter atrial",
+    "svt": "Tachycardie supraventriculaire",
+    "junctional": "Rythme jonctionnel (nodal)",
+    "pjc": "Extrasystole jonctionnelle",
+    "accJunc": "Rythme jonctionnel accéléré",
+    "pvc": "Extrasystole ventriculaire",
+    "bigeminy": "Bigéminisme ventriculaire",
+    "trigeminy": "Trigéminisme ventriculaire",
+    "nsvt": "Tachycardie ventriculaire non soutenue",
+    "idio": "Rythme idioventriculaire",
+    "aivr": "Rythme idioventriculaire accéléré",
+    "vt": "Tachycardie ventriculaire",
+    "polyVT": "Tachycardie ventriculaire polymorphe",
+    "torsades": "Torsades de pointes",
+    "vf": "Fibrillation ventriculaire",
+    "asystole": "Asystolie",
+    "pea": "Activité électrique sans pouls",
+    "agonal": "Rythme agonique",
+    "av1": "Bloc auriculoventriculaire du 1er degré",
+    "mobitz1": "Bloc auriculoventriculaire du 2e degré, type Mobitz I (Wenckebach)",
+    "mobitz2": "Bloc auriculoventriculaire du 2e degré, type Mobitz II",
+    "av2to1": "Bloc auriculoventriculaire 2:1",
+    "av3": "Bloc auriculoventriculaire complet (3e degré)",
+    "paced": "Rythme électro-entraîné"
+  },
+  "sources": [
+    "https://www.msdmanuals.com/fr/professional/multimedia/table/interpr%C3%A9tation-des-ecg-anormaux",
+    "https://www.msdmanuals.com/fr/professional/multimedia/table/certains-traitements-des-troubles-du-rythme",
+    "https://www.msdmanuals.com/fr/accueil/troubles-cardiaques-et-vasculaires/troubles-du-rythme-cardiaque/extrasystoles-atriales"
+  ]
+}

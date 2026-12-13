@@ -1,0 +1,43 @@
+{
+  "names": {
+    "nsr": "Normaler Sinusrhythmus",
+    "sinBrady": "Sinusbradykardie",
+    "sinTachy": "Sinustachykardie",
+    "sinArr": "Sinusarrhythmie",
+    "sinPause": "Sinuspause (Sinusarrest)",
+    "pac": "Atriale Extrasystole",
+    "wap": "Wandernder Vorhofschrittmacher",
+    "mat": "Multifokale atriale Tachykardie",
+    "at": "Atriale Tachykardie",
+    "af": "Vorhofflimmern",
+    "flutter": "Vorhofflattern",
+    "svt": "Supraventrikuläre Tachykardie",
+    "junctional": "Junktionaler Rhythmus (Knotenrhythmus)",
+    "pjc": "Junktionale Extrasystole",
+    "accJunc": "Beschleunigter junktionaler Rhythmus",
+    "pvc": "Ventrikuläre Extrasystole",
+    "bigeminy": "Ventrikulärer Bigeminus",
+    "trigeminy": "Ventrikulärer Trigeminus",
+    "nsvt": "Nicht anhaltende ventrikuläre Tachykardie",
+    "idio": "Idioventrikulärer Rhythmus",
+    "aivr": "Beschleunigter idioventrikulärer Rhythmus",
+    "vt": "Ventrikuläre Tachykardie",
+    "polyVT": "Polymorphe ventrikuläre Tachykardie",
+    "torsades": "Torsade de pointes",
+    "vf": "Kammerflimmern",
+    "asystole": "Asystolie",
+    "pea": "Pulslose elektrische Aktivität",
+    "agonal": "Agonaler Rhythmus",
+    "av1": "Atrioventrikulärer Block 1. Grades",
+    "mobitz1": "Atrioventrikulärer Block 2. Grades, Typ Mobitz I (Wenckebach)",
+    "mobitz2": "Atrioventrikulärer Block 2. Grades, Typ Mobitz II",
+    "av2to1": "Atrioventrikulärer Block mit 2:1-Überleitung",
+    "av3": "Vollständiger atrioventrikulärer Block (3. Grades)",
+    "paced": "Schrittmacherrhythmus"
+  },
+  "sources": [
+    "https://www.msdmanuals.com/de/profi/herz-kreislauf-krankheiten/spezifische-herzrhythmusst%C3%B6rungen/ektope-supraventrikul%C3%A4re-rhythmen",
+    "https://www.msdmanuals.com/de/heim/herz-und-gef%C3%A4%C3%9Fkrankheiten/herzrhythmusst%C3%B6rungen/ventrikul%C3%A4re-einzelschl%C3%A4ge-ventrikul%C3%A4re-extrasystole",
+    "https://www.msdmanuals.com/de/profi/multimedia/table/interpretation-anomaler-ekgs"
+  ]
+}

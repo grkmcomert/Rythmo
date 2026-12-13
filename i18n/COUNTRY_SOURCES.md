@@ -1,0 +1,39 @@
+# 19 yeni dil için klinik kaynaklar
+
+13 Aralık 2026 • Yetişkin resüsitasyonu • Kaynak incelemesi
+
+Aşağıdaki yayınların ilgili bölümleri açılarak kontrol edildi. Son sütun, belgenin desteklediği terim veya karar ile kanıtın sınırını gösterir. Hiçbir satır bütün ülkenin ilaç, zamanlama ve enerji değerlerinin uygulamayla eşleştiğine dair onay vermez. Dili değiştirirken ülkeyi veya kullanıcının kılavuz seçimini değiştirmeyin.
+
+## Kılavuzlar arasındaki önemli fark
+
+- [ERC 2025, Adult Advanced Life Support](https://www.erc.edu/media/vedoa2ga/gl2025-05-als-e.pdf), “Vasopressors” ve “Antiarrhythmic drugs” bölümlerinde erişkin şoklanabilir arrestte ilk adrenalini üçüncü şoktan sonra, devam eden VF/nabızsız VT için ilk amiodaronu üç şok sonrasında tarif eder.
+- [AHA 2025, Part 9](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support), “Vasopressor Medications” bölümünde şoklanamayan ritimde mümkün olan en erken zamanı, şoklanabilir ritimde ilk defibrilasyon girişimlerinin başarısız olmasının ardından adrenalin verilmesini tarif eder. Bu önerinin metni tek başına belirli bir şok numarası vermez.
+- [Norsk Resuscitasjonsråd 2026](https://www.nrr.org/images/retningslinjer/ahlr_til_voksne.pdf), “Forsinket adrenalin” ve “Forsinket amiodaron” bölümlerinde başlangıçtan beri şoklanabilir ritim sürüyorsa ilk adrenalin ve amiodaronu ikinci şoktan bir dakika sonra tarif eder. Şoklanamayan ritimden geçiş ve art arda uygulanan üç şok için ayrı kurallar vardır. Norveç’e doğrudan ERC zamanlaması atamak hatalı olur.
+
+## Ülke ve bölge kayıtları
+
+| Dil | Ülke veya bölge | Kaynak ve yıl | Kontrol edilen kapsam ve sınır |
+| --- | --- | --- | --- |
+| bn | Bangladeş | [NICVD, DGHS arşivi, CCU Manual (2014)](https://hospitaldghs.gov.bd/wp-content/uploads/2019/12/CCU-Guideline.pdf) | Bölüm 16, CPR ve defibrilasyon. İlk baskı 2014, arşiv yolu 2019. Metin İngilizce. Güncel doz ve Bengalce terminoloji onayı eksik. |
+| ca | İspanya, Katalonya | [CCR, SVB (2025)](https://ccr.cat/wp-content/uploads/2025/10/Sessio-dactualitzacio-SVB.pdf) · [CCR, ERC SVA (2025)](https://ccr.cat/wp-content/uploads/2026/03/Guies-SVA-ERC-2025.pdf) | Katalanca RCP ve DEA kullanımı, İspanyolca ileri yaşam desteğinde şoklanabilir ritimler. İkinci belge Katalanca dil doğrulaması sağlamaz. |
+| cs | Çekya | [Česká resuscitační rada, ALS (2025)](https://www.resuscitace.cz/files/files/0/3sr9x/9-als-algorithm-a-cs-v1-0.pdf) | Erişkin algoritmasında şoklanabilir ritim için ilk adrenalin üçüncü şok sonrası. IV ve IO ayrımı var. |
+| da | Danimarka | [Dansk Råd for Genoplivning, ALS (2025)](https://genoplivning.dk/wp-content/uploads/2026/01/2-ALS-Algorithm_A_DA_V1.0-2.pdf) | “Stødbar” dalında VF ve “pulsløs VT”. PDF 2026 dizininde, kılavuz yılı 2025. |
+| el | Yunanistan | [ΕΕΚΑΑ (2025)](https://eekaa.org/algorithms/) | “Καρδιακή ανακοπή” ile “καρδιοαναπνευστική αναζωογόνηση” ayrımı ve Yunanca temel yaşam desteği dizini. Ulusal ALS doz tablosu doğrulanmadı. |
+| fi | Finlandiya | [Käypä hoito, Elvytys (15.10.2026)](https://www.kaypahoito.fi/kht00112) | ERC 2025’in Finlandiya uyarlaması. PEA ve asistoli şoklanamayan ritimler. Bu ritimlerde erken adrenalin, önceki ritim şoklanabilir olsa da geçerli. |
+| he | İsrail | [Magen David Adom, ALS (2022)](https://www.mdais.org/media/3587/als-2022.pdf) · [MDA eğitim kitabı (2024 dosyası)](https://www.mdais.org/Media/file_download/Refuat_Herumpdf_2024.pdf) | Erişkinde “דום לב”, VF/VT ve agonal solunum. Kitap kendi önsözünde tedavi yönergesi olarak kullanılmasını dışlıyor. Güncel ulusal eşdeğerlik belirsiz. |
+| hr | Hırvatistan | [CroRC, ALS (2025)](https://crorc.org/datoteke/smjernice2025/09%20-%20ALS%20Algorithm_A_HR_V1.0.pdf) | “VT bez pulsa” ve VF şoklanabilir, PEA ve asistoli şoklanamaz. ROSC ayrı sonuç. |
+| hu | Macaristan | [Magyar Resuscitatiós Társaság, Válint ve ark. (2026)](https://www.reanimatio.hu/documents/52/f270099734bba82f99c2a33bdf7a02e4.pdf) | ERC 2025 üzerine derleme, “sokkolandó” ve “nem sokkolandó” ayrımı ile adrenaline başlama zamanı. |
+| ms | Malezya | [MOH, 2022 el kitabı](https://www.moh.gov.my/en/publications-and-reports/policies-act-policies-guide-lines/polisi/polisi/advance-life-support-training-manual-2022) · [NCORT, ALS PDF](https://www.moh.gov.my/images/04-penerbitan/polisi/1.pdf) | Şok uygulanabilirliğini değerlendirme ve şok sonrası kompresyona dönüş. İngilizce kaynak. Portalın 2026 güncellemesi yeni baskı kanıtı sağlamaz. |
+| nb | Norveç | [NRR, AHLR til voksne (07.08.2026)](https://www.nrr.org/images/retningslinjer/ahlr_til_voksne.pdf) | ERC 2025 temel alınmış. Yukarıdaki yerel zamanlama farkı geçerli. Tüm ulusal algoritma modellenmeden otomatik eşleme yapılmamalı. |
+| pt-PT | Portekiz | [Conselho Português de Ressuscitação (2025)](https://www.cpressuscitacao.pt/guidelines-erc-2025/) · [Algoritmalar](https://www.cpressuscitacao.pt/recursos/) | “Suporte Avançado de Vida”, bradikardi ve taşikardi kaynakları. ERC 2025 duyurusu, listedeki tüm algoritmaların sürümünü doğrulamıyor. |
+| ro | Romanya | [ERC, Romence ALS (2025)](https://www.erc.edu/media/fe2gnvqo/09-als-algorithm_a_ro_v10.pdf) | “Ritm defibrilabil”, “FV / TV fără puls” ve anormal solunum. Romence ERC çevirisi ile ulusal kabul farklı kanıtlar gerektirir. Güncel CNRR belgesi doğrulanamadı. |
+| sk | Slovakya | [Slovenská resuscitačná rada, ERC özeti (2025)](https://app.sendio.cz/data/customer/185/web_srr/na-stiahnutie/ERCSRR_Odporucania_2025_Zhrnutie2.pdf) | “Nedefibrilovateľný”, BEA ve asistoli. Şoklanamayan ritimde erken adrenalin. |
+| sl | Slovenya | [SloRS duyurusu (2025)](https://slors.szum.si/novica/smernice-za-ozivljanje-2025/) · [Slovence kılavuz (2025)](https://slors.szum.si/wp-content/uploads/2026/02/smernice-za-ozivljanje-2025-prva_verzija-1.pdf) | Erişkin arrestte adrenalin zamanlaması ritme göre ayrılıyor. Şoklanabilir ritim için üçüncü şok sonrası. |
+| th | Tayland | [Thai Resuscitation Council algoritmaları (2020)](https://thaicpr.org/get_attachment.php?attachment_id=40573&passcode=03913ebcddec5a611af9181e3b590782) · [2025 güncelleme programı](https://trc.onvirtual-meeting.com/) | Erişkin VF ve nabızsız VT terimleri. 2025 toplantı programı doz önerilerini doğrulamaya yetmiyor. |
+| uk | Ukrayna | [МОЗ, DEC kayıtları (18.07.2024)](https://www.dec.gov.ua/mtd/serczevo-legeneva-reanimacziya/) · [Yetişkin standardı ГС 2024-1259-2](https://www.dec.gov.ua/wp-content/uploads/2024/07/1259_18072024_smd_slr_u-doroslyh_dod_2.pdf) | Kayıtta yürürlükte görünüyor. Erişkinde kesintileri en aza indiren göğüs kompresyonları ve erken defibrilasyon. Çocuk standardı ayrı. |
+| ur | Pakistan | [University of Health Sciences Lahore, CFR/BLS (2025)](https://uhs.edu.pk/downloads/BookCFRCurriclum2025.pdf) | Erişkin ilk müdahale ve AED eğitimi. İngilizce müfredat. Urduca terimlerin ve ulusal ALS’nin teyidi eksik. CPSP sayfası açılamadı. |
+| vi | Vietnam | [Bộ Y tế, 1493/QĐ-BYT (2015)](https://kcb.vn/van-ban/huong-dan-chan-doan-va-xu-tri-hoi-suc-tich-cuc.html) · [Kılavuz](https://kcb.vn/upload/2005611/20210723/H%C6%B0%E1%BB%9Bng-d%E1%BA%ABn-ch%E1%BA%A9n-%C4%91o%C3%A1n-%C4%91i%E1%BB%81u-tr%E1%BB%8B-h%E1%BB%93i-s%E1%BB%A9c-t%C3%ADch-c%E1%BB%B1c.pdf) · [Bạch Mai (2026)](https://bachmai.gov.vn/bai-viet/hai-lan-ngung-tuan-hoan-nguoi-dan-ong-52-tuoi-duoc-cuu-song-sau-nhoi-mau-co-tim?id=71b5c92a-6b68-464c-8ec8-826f512ef516) | Bakanlık metninde “ngừng tuần hoàn”. Hastane vakası miyokart enfarktüsü (“nhồi máu cơ tim”) ile sonrasında gelişen VF arrestini ayırıyor. Vaka doz kaynağı olarak kullanılmadı. |
+
+## Yayın öncesinde
+
+Kurum veya eğitim programı yalnızca konu başlığını doğruluyorsa kullanıcıya kılavuz seçimi bırakılmalı. Kaynakların güncelliği, ilaç yolları, dozları, şok enerjileri, ritim geçişleri ve istisnalar her ülke için ayrıca karşılaştırılmalı. Bu araştırma hekim veya anadili konuşan editör onayı içermez.

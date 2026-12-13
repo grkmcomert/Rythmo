@@ -12,6 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
 import 'package:rythmo/cloud.dart';
 import 'package:rythmo/course.dart';
+import 'package:rythmo/expanded_locale_codes.dart';
+import 'package:rythmo/extras.dart' show ProtocolScreen, pickProtocolRegion;
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/lang_picker.dart';
 import 'package:rythmo/names.dart';
@@ -29,6 +31,7 @@ import 'package:rythmo/store.dart';
 import 'package:rythmo/theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'lesson_demo_steps.dart';
+import 'locale_review.dart' show readDrafts;
 
 Future<void> _fonts() async {
   await (FontLoader('Nunito')..addFont(rootBundle.load('assets/fonts/Nunito.ttf'))).load();
@@ -44,14 +47,18 @@ Future<void> _fonts() async {
 
 void main() {
   const only = String.fromEnvironment('LANGS');
-  final available = ['en', 'tr', ...kAllLangs.map((l) => l.code).where((c) => File('assets/i18n/$c.json').existsSync())];
-  final langs = only.isEmpty ? available : only.split(',').where(available.contains).toList();
+  final available = kAllLangs.map((l) => l.code).toList();
+  final langs = only.isEmpty ? available : only.split(',');
+  if (!langs.every(available.contains)) throw ArgumentError(only);
   final report = <String, List<String>>{};
   // Çevrilmemiş görünen metinler: Türkçe harf, katalogdaki İngilizce kaynağın aynısı ya da Latin dışı dilde İngilizce kelime dizisi.
   final untranslated = <String, Set<String>>{};
   final catalog = (jsonDecode(File('i18n/rework_catalog.json').readAsStringSync()) as List).cast<Map<String, dynamic>>();
+  final drafts = readDrafts(langs.where(kDraftCatalogCodes.contains), catalog);
+  setUpAll(() => installLocaleReview(drafts));
 
   tearDownAll(() {
+    installLocaleReview({});
     final bad = report.entries.where((e) => e.value.isNotEmpty).toList();
     // ignore: avoid_print
     print('\n=== Taşma raporu: ${langs.length} dil, ${bad.length} dilde sorun ===');
@@ -77,7 +84,7 @@ void main() {
       await tester.runAsync(_fonts);
       SharedPreferences.setMockInitialValues({});
       await tester.runAsync(Progress.i.load);
-      final strings = code == 'en' || code == 'tr' ? <String, Object?>{} : (jsonDecode(File('assets/i18n/$code.json').readAsStringSync()) as Map).cast<String, Object?>();
+      final strings = drafts[code] ?? (code == 'en' || code == 'tr' ? <String, Object?>{} : (jsonDecode(File('assets/i18n/$code.json').readAsStringSync()) as Map).cast<String, Object?>());
       Lang.i.debugUse(code, strings);
       final p = Progress.i
         ..name = 'Alexandra'
@@ -140,7 +147,7 @@ void main() {
 
         final leaks = untranslated.putIfAbsent(code, () => {});
         final englishOnly = {for (final e in catalog) if (strings[e['k']] is String && strings[e['k']] != e['en']) (e['en'] as String).trim()};
-        final nonLatin = const {'ar', 'hi', 'ja', 'ko', 'ru', 'zh-Hans', 'zh-Hant', 'he', 'el', 'th', 'uk', 'bn'}.contains(code);
+        final nonLatin = const {'ar', 'hi', 'ja', 'ko', 'ru', 'zh-Hans', 'zh-Hant', 'he', 'el', 'th', 'uk', 'bn', 'ur'}.contains(code);
         // Ürün ve tıbbi kısaltmalar her dilde aynı kalır.
         final keep = RegExp(r'^(Rhythmo|Pro|PRO|Atlas|ECG|EKG|QRS|AV|SVT|VT|VF|PEA|AED|ACLS|ERC|AHA|XP|Torsades de Pointes|mm/s|bpm|Wenckebach|Mobitz)$');
         void scan(String screen) {
@@ -171,6 +178,8 @@ void main() {
             home: home,
           ));
           await tester.pump(const Duration(milliseconds: 400));
+          expect(Directionality.of(tester.element(find.byWidget(home).first)),
+              Lang.i.rtl ? TextDirection.rtl : TextDirection.ltr, reason: '$code/$name');
           if (then != null) await then();
           await tester.pump(const Duration(seconds: 1));
           if (code != 'en' && code != 'tr') scan(name);
@@ -218,17 +227,22 @@ void main() {
         await show('alıştırma', tab(const PracticePage()));
         await show('sıralama', tab(const BoardPage(active: true)));
         await show('profil', tab(const ProfilePage()));
+        await show('protokol', const ProtocolScreen());
+        await showDialogFrom('ülke seçimi', (context) => pickProtocolRegion(context, firstAsk: true), find.byIcon(Icons.public_rounded));
+        await show('vaka', LessonScreen(lesson: kAllLessons.firstWhere((l) => l.kind == LessonKind.caseDrill)));
         p.pro = true;
         await show('ritim kartı (Pro)', RhythmDetailScreen(r: rhythmById('vt')!));
         p.pro = false;
         final rl = kAllLessons.firstWhere((l) => l.id == 'r_sinBrady');
         final intro = kAllLessons.firstWhere((l) => l.guidedIntro);
         await show('ilk ders', LessonScreen(lesson: intro), then: () async {
-          for (final page in conceptPages(intro.id)) {
+          final plan = conceptPlan(intro)!;
+          for (final page in plan.pages.take(plan.groups.first)) {
             screen = 'ilk ders · ${page.title}';
             expect(find.text(page.title), findsOneWidget);
             if (code != 'en' && code != 'tr') scan(screen);
-            await tester.tap(find.text(page.recall ? t('ŞİMDİ SEN DENE', 'CONTINUE TO QUESTIONS') : t('DEVAM', 'CONTINUE')));
+            final last = page == plan.pages[plan.groups.first - 1];
+            await tester.tap(find.text(last ? t('ŞİMDİ SEN DENE', 'CONTINUE TO QUESTIONS') : t('DEVAM', 'CONTINUE')));
             await tester.pump();
             await tester.pump(const Duration(milliseconds: 350));
           }

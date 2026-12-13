@@ -14,8 +14,8 @@ import '../lib/l10n_ready.dart';
 
 /// lib/l10n.dart > kAllLangs ile aynı sıra ve kodlar.
 const allLangs = [
-  'en', 'tr', 'ar', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'es', 'fi', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', //
-  'ko', 'nb', 'nl', 'pl', 'pt-BR', 'pt-PT', 'ro', 'ru', 'sk', 'sv', 'th', 'uk', 'vi', 'zh-Hans', 'zh-Hant',
+  'en', 'tr', 'ar', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'es', 'fi', 'fr', 'he', 'hi', 'hr', 'hu', 'id', 'it', 'ja', //
+  'ko', 'ms', 'nb', 'nl', 'pl', 'pt-BR', 'pt-PT', 'ro', 'ru', 'sk', 'sl', 'sv', 'th', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant',
 ];
 
 const attEn = 'Used to show you more relevant ads in the free version; the app works the same if you decline.';
@@ -46,7 +46,7 @@ Map<String, Object?> readAppTranslations(
     final file = File('$root/i18n/work/$code/$part.json');
     final translations =
         (jsonDecode(file.readAsStringSync()) as Map).cast<String, Object?>();
-    if (kExpandedLocaleCodes.contains(code)) {
+    if (usesExpandedCatalog(code)) {
       final expected = expandedKeys[part]!;
       final actual = translations.keys.toSet();
       final missing = expected.difference(actual);

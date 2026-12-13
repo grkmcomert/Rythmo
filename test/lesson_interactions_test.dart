@@ -99,17 +99,17 @@ void main() {
           expect(plan.questions.first.kind, QKind.text);
           expect(plan.questions.last.kind, QKind.strip);
           expect(plan.pages.skip(4).take(6).map((p) => p.beatPart), BeatPart.values);
-          expect(plan.groups, [11]);
+          expect(plan.groups, [2, 2, 3, 3, 1]);
           expect(plan.pages.last.recall, isTrue);
-          expect(plan.gates, [0]);
-          expect(plan.questions.where((q) => q.kind == QKind.trace).map((q) => q.answer),
+          expect(plan.gates, [0, 2, 7, 13, 17]);
+          expect(plan.questions.where((q) => q.kind == QKind.trace && q.options.length == 6).map((q) => q.answer),
               unorderedEquals(BeatPart.values.map((part) => part.index)));
-          for (final entry in plan.questions.indexed.skip(4).take(6)) {
+          for (final entry in plan.questions.indexed.where((e) => e.$2.kind == QKind.trace && e.$2.options.length == 6)) {
             final (index, question) = entry;
             final taught = plan.gates.where((gate) => gate <= index).length;
             final shown = plan.groups.take(taught).reduce((a, b) => a + b);
             expect(question.kind, QKind.trace);
-            expect(question.answer + 1, lessThan(shown));
+            expect(plan.pages.take(shown).map((p) => p.beatPart), contains(BeatPart.values[question.answer]));
           }
         }
         expect(
@@ -219,6 +219,19 @@ void main() {
       );
       expect(tester.takeException(), isNull);
     }
+  });
+
+  testWidgets('Ritim bulguları tahminden sonra tek tek açılır', (tester) async {
+    final page = rhythmTeachGroups(rhythmById('nsr')!, withField: true)
+        .first.singleWhere((p) => p.steps.length == 5);
+    await _mountTeachingPage(tester, page);
+    expect(find.text(page.steps.first), findsNothing);
+    final first = find.text('1 · Hız');
+    await tester.ensureVisible(first);
+    await tester.tap(first);
+    await _settleTransition(tester);
+    expect(find.text(page.steps.first), findsOneWidget);
+    expect(find.text(page.steps[1]), findsNothing);
   });
 
   testWidgets('Every field step and note remains under the field heading', (

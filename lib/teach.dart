@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'course.dart';
 import 'heart_cycle.dart';
 import 'l10n.dart';
+import 'lesson_copy.dart';
 import 'strip.dart';
 import 'rhythm_comparison.dart';
 import 'rhythm_name.dart';
@@ -290,11 +291,26 @@ class _TeachViewState extends State<TeachView> {
   Widget build(BuildContext context) {
     final hasVariants = page.visual == TeachVisual.variants;
     final hasVisual = page.visual != TeachVisual.none && !hasVariants;
+    final predict = page.visual == TeachVisual.strip && page.steps.length == 5;
+    final labels = readingStepLabels;
     final content = <Widget>[
       if (page.image.isNotEmpty) ...[_art(page.image), const SizedBox(height: Space.lg)],
       if (hasVisual) ...[_visual(), const SizedBox(height: Space.lg)],
       if (page.lead.isNotEmpty && !page.recall) ...[_lead(), const SizedBox(height: Space.lg)],
+      if (predict) ...[
+        Text(lessonCopy.predict, style: Txt.h3),
+        const SizedBox(height: Space.sm),
+      ],
       for (var index = 0; index < page.steps.length; index++)
+        if (predict)
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text('${index + 1} · ${labels[index]}', style: Txt.h3),
+            childrenPadding: const EdgeInsets.only(bottom: Space.md),
+            expandedAlignment: AlignmentDirectional.centerStart,
+            children: [RhythmNameText(page.steps[index], findMentions: true, style: Txt.body)],
+          )
+        else
         Padding(
           padding: const EdgeInsets.only(bottom: Space.md),
           child: Row(
@@ -402,7 +418,11 @@ class _TeachViewState extends State<TeachView> {
                 padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.md),
                 child: Semantics(
                   header: true,
-                  child: RhythmNameText(page.title, rhythmId: page.titleRhythmId, style: Txt.h2),
+                  child: Row(children: [
+                    Sticker(page.recall ? 'm_book' : hasVisual ? 'm_monitor' : 'm_doctor', size: 44),
+                    const SizedBox(width: Space.sm),
+                    Expanded(child: RhythmNameText(page.title, rhythmId: page.titleRhythmId, style: Txt.h2)),
+                  ]),
                 ),
               ),
             ),

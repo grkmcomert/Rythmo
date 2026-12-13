@@ -88,7 +88,7 @@ const Map<String, RhythmDeep> kDeep = {
     causes: [
       'Ateş, ağrı, anksiyete, efor.',
       'Kanama, dehidratasyon, hipovolemi, şok.',
-      'Hipoksi, pulmoner emboli, anemi.',
+      'Bazı ilaçlar, uyarıcı maddeler, hipoksi, pulmoner emboli ve anemi de kalp hızını artırabilir.',
       'Hipertiroidi, kafein, nikotin ve uyarıcı ilaç ya da madde kullanımı.',
     ],
     patient: [
@@ -158,7 +158,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Pacemaker görevi atımdan atıma sinüs düğümü, atriyum ve AV düğümü arasında gezinir.',
       'Her odağın P dalgası farklı şekildedir ve PR aralığı buna göre hafifçe oynar. Hız normaldir, 100’ün altındadır.',
     ],
-    remember: 'Gezgin atriyal pacemaker ritminde P dalgası en az üç farklı şekilde görünür. Hız 100’ün altındadır.',
+    remember: 'Gezici atriyal pacemaker ritminde P dalgası en az üç farklı şekilde görünür. Hız 100’ün altındadır.',
     causes: [
       'Yüksek vagal tonus: sporcular, uyku.',
       'kronik obstrüktif akciğer hastalığı ve diğer akciğer hastalıkları.',
@@ -166,7 +166,7 @@ const Map<String, RhythmDeep> kDeep = {
     ],
     patient: [
       'Genellikle belirtisizdir ve zararsızdır.',
-      'Hız 100’ü aşarsa adı multifokal atriyal taşikardi olur: iki ritmin asıl farkı hızdır.',
+      'Nefes darlığını ve eşlik eden diğer belirtileri ayrıca değerlendir.',
       'Ritim için ilaç gerekmez; varsa altta yatan akciğer hastalığı tedavi edilir.',
     ],
   ),
@@ -218,7 +218,7 @@ const Map<String, RhythmDeep> kDeep = {
     ],
     patient: [
       'Çarpıntı, halsizlik, nefes darlığı, baş dönmesi olabilir; bazı hastalarda belirti yoktur.',
-      'Atriyum kasılmadığı için kan durgunlaşıp pıhtı oluşturabilir ve inme riski artar: antikoagülasyon kararı önemlidir.',
+      'Elle saydığın nabız, monitörde gördüğün ventrikül hızından daha düşük olabilir.',
       'Kararsız hastada kardiyoversiyon beklemez. Kararlı hastada pıhtı riski nedeniyle önce antikoagülasyon ve zamanlama değerlendirilir.',
     ],
   ),
@@ -299,7 +299,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Kavşak odağı kendi doğal hızından (40-60) daha hızlı ateşler: 60-100/dk.',
       'Sinüs düğümünün hızıyla yarışır ve ritmi ele geçirir. P dalgası yine yok, ters ya da QRS’in hemen arkasındadır.',
     ],
-    remember: 'Junctional ritim görünümü var. Hız normal aralıkta, 60-100/dk.',
+    remember: 'Kavşak ritmi görünümü var. Hız normal aralıkta, 60-100/dk.',
     causes: [
       'Digoksin toksisitesi klasik bir nedendir.',
       'İnferior miyokard infarktüsü, kalp ameliyatı sonrası, miyokardit.',
@@ -340,7 +340,7 @@ const Map<String, RhythmDeep> kDeep = {
     remember: 'Bir normal atım, bir erken ve geniş atım. Bu ikili sıra tekrarlanır.',
     causes: [
       'Prematüre ventriküler kontraksiyon nedenlerinin aynısı: kafein, elektrolit bozukluğu, iskemi.',
-      'Digoksin toksisitesi klasik bir nedendir.',
+      'İlaç öyküsünü ve elektrolitleri gözden geçir. Gerektiğinde iskemi bulgularını araştır.',
       'Kalp yetmezliği, hipoksi.',
     ],
     patient: [
@@ -370,7 +370,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Ventriküllerde art arda en az üç hızlı atım (üç ya da daha fazla erken geniş atım) bir salvo oluşturur.',
       'Salvo 30 saniyeden kısa sürer ve kendiliğinden biter. Şeritte geniş QRS’li kısa bir hız artışı görülür.',
     ],
-    remember: 'Arka arkaya en az üç geniş QRS görürsün. Kısa ventriküler taşikardi salvosu 30 saniyeden kısa sürer.',
+    remember: 'Arka arkaya en az üç geniş QRS görürsün. Süreksiz ventriküler taşikardi 30 saniyeden kısa sürer.',
     causes: [
       'İskemi, miyokard infarktüsü, kalp yetmezliği, kardiyomiyopati.',
       'Elektrolit bozukluğu: potasyum, magnezyum.',
@@ -379,7 +379,7 @@ const Map<String, RhythmDeep> kDeep = {
     ],
     patient: [
       'Çoğu zaman belirtisizdir ya da kısa süreli çarpıntı ve baş dönmesi yapar.',
-      'Kalp hastası olan kişide sürekli ventriküler taşikardiye dönüş riski daha önemlidir.',
+      'Atak ne zaman başladı, ne zaman bitti? Hastanın o sırada ne hissettiğini de kaydet.',
       'Belirtili hastada ya da kalp hastalığı varsa izlem, elektrolit düzeltme ve uzman değerlendirmesi gerekir.',
     ],
   ),
@@ -409,12 +409,12 @@ const Map<String, RhythmDeep> kDeep = {
     remember: 'Ventriküler taşikardiye benzeyen geniş QRS’ler var. Hız 100 civarında ya da daha düşük.',
     causes: [
       'Reperfüzyon: infarkt sonrası tıkalı damar açıldığında klasik bir işarettir.',
-      'Digoksin toksisitesi, kalp hastalığı.',
+      'İlaç etkileri, digoksin toksisitesi veya kalp hastalığı gibi başka nedenlerle de görülebilir.',
       'Sağlıklı kişide de görülebilir.',
     ],
     patient: [
       'Çoğu zaman belirtisizdir ve kendini sınırlar.',
-      'Ventriküler taşikardiden hızıyla ayrılır: yavaştır ve kısa sürer.',
+      'Belirtileri ve doku perfüzyonunu değerlendir. Ritmin hangi klinik olaydan sonra ortaya çıktığına bak.',
       'Genelde tedavi gerekmez, nedeni izlenir. Hasta kararsızsa ya da ritim ventriküler taşikardiye dönerse ventriküler taşikardi gibi yönetilir.',
     ],
   ),
@@ -446,12 +446,12 @@ const Map<String, RhythmDeep> kDeep = {
     remember: 'Ritim hızlı ve QRS’nin şekli her atımda değişiyor. Polimorfik ventriküler taşikardiyi düşün.',
     causes: [
       'Akut iskemi ya da miyokard infarktüsü (QT genellikle normal).',
-      'Kalıtsal kanal hastalıkları, kardiyomiyopati.',
+      'QT aralığı uzamışsa torsades de pointes olasılığını değerlendir.',
       'QT uzamışsa torsades nedenleri: QT uzatan ilaçlar, potasyum ve magnezyum düşüklüğü.',
     ],
     patient: [
       'Hızla ventriküler fibrilasyona dönebilir.',
-      'Nabızsız ya da kararsızsa asenkron şok verilir.',
+      'Atağın sürüp sürmediğini kaydet. Sonraki değerlendirmeyi buna göre yap.',
       'QT’yi değerlendir: uzunsa magnezyum gündeme gelir ve QT uzatan ilaç kesilir; normalse iskemi araştırılır.',
     ],
   ),
@@ -469,7 +469,7 @@ const Map<String, RhythmDeep> kDeep = {
     ],
     patient: [
       'Çarpıntı, baş dönmesi, bayılma; nabızsız da olabilir.',
-      'Nabızsız ya da kararsızsa asenkron şok.',
+      'Atak sürerse dolaşım bozulabilir veya ritim ventriküler fibrilasyona dönüşebilir.',
       'Tedavinin temeli IV magnezyum, potasyum düzeltme ve QT uzatan ilacı kesmektir.',
       'Neden bulunup düzeltilmezse tekrarlar.',
     ],
@@ -489,7 +489,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Ventriküler taşikardinin ventriküler fibrilasyona dönmesi.',
     ],
     patient: [
-      'Hasta bilincini kaybeder, normal nefes almaz (en fazla ağonal soluk alışlar görülür) ve nabız yoktur: kalp durması.',
+      'Hasta bilincini kaybeder, normal nefes almaz (en fazla agonal soluk alışlar görülür) ve nabız yoktur: kalp durması.',
       'Her dakikalık gecikme yaşama şansını belirgin biçimde düşürür; erken defibrilasyon hayat kurtarır.',
       'Şoklanabilir ritimdir: asenkron şok, hemen ardından 2 dk CPR.',
     ],
@@ -497,7 +497,7 @@ const Map<String, RhythmDeep> kDeep = {
   'asystole': RhythmDeep(
     how: [
       'Kalpte elektriksel aktivite kalmamıştır: kalp ne uyarı üretir ne kasılır.',
-      'Şeritte düz ya da hafif dalgalı bir çizgi görülür.',
+      'Düz çizgiyi asistoli olarak yorumlamadan önce elektrotları, kabloları, derivasyonu ve kazancı kontrol et. İnce ventriküler fibrilasyon düz çizgiye benzeyebilir.',
     ],
     remember: 'Düz çizgiyi önce doğrula. Ardından CPR ve adrenalin.',
     causes: [
@@ -508,7 +508,7 @@ const Map<String, RhythmDeep> kDeep = {
     ],
     patient: [
       'Hasta bilinçsiz, nefessiz ve nabızsızdır.',
-      'Düz çizgiyi görünce önce doğrula: kablolar, derivasyon, kazanç (gain) ve elektrotlar kontrol edilir; ince ventriküler fibrilasyon düz çizgiye benzeyebilir.',
+      'Solunumu değerlendir. Aralıklı, iç çeker gibi agonal solukları normal solunum sanma.',
       'Şok verilmez: kaliteli CPR ve adrenalin, nedenleri ara (H’ler ve T’ler).',
     ],
   ),
@@ -541,7 +541,7 @@ const Map<String, RhythmDeep> kDeep = {
       'Başarısız resüsitasyonun sonunda.',
     ],
     patient: [
-      'Hasta nabızsız ve bilinçsizdir; ağonal soluk alışlar (iç çekme gibi) eşlik edebilir.',
+      'Hasta nabızsız ve bilinçsizdir; agonal soluk alışlar (iç çekme gibi) eşlik edebilir.',
       'Bu soluk alışlar normal nefes sayılmaz, kalp durmasının işareti olabilir.',
       'Nabızsız elektriksel aktivite gibi yönetilir: şok yok, CPR ve adrenalin, nedenleri ara.',
     ],
@@ -580,7 +580,7 @@ const Map<String, RhythmDeep> kDeep = {
     ],
     patient: [
       'Çoğu zaman belirtisizdir. Blok AV düğümü düzeyindedir ve genellikle iyi huyludur.',
-      'QRS dardır ve nadiren tam bloğa ilerler.',
+      'Baş dönmesi, bayılma veya başka bir belirti varsa ne zaman ortaya çıktığını blokla karşılaştır.',
       'Belirtili ya da yavaşsa bradikardi gibi yönetilir; nedeni düzelt.',
     ],
   ),

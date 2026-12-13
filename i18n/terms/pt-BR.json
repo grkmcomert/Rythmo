@@ -1,0 +1,43 @@
+{
+  "names": {
+    "nsr": "Ritmo sinusal normal",
+    "sinBrady": "Bradicardia sinusal",
+    "sinTachy": "Taquicardia sinusal",
+    "sinArr": "Arritmia sinusal",
+    "sinPause": "Pausa sinusal (parada sinusal)",
+    "pac": "Extrassístole atrial",
+    "wap": "Marca-passo atrial migratório",
+    "mat": "Taquicardia atrial multifocal",
+    "at": "Taquicardia atrial",
+    "af": "Fibrilação atrial",
+    "flutter": "Flutter atrial",
+    "svt": "Taquicardia supraventricular",
+    "junctional": "Ritmo juncional (nodal)",
+    "pjc": "Extrassístole juncional",
+    "accJunc": "Ritmo juncional acelerado",
+    "pvc": "Extrassístole ventricular",
+    "bigeminy": "Bigeminismo ventricular",
+    "trigeminy": "Trigeminismo ventricular",
+    "nsvt": "Taquicardia ventricular não sustentada",
+    "idio": "Ritmo idioventricular",
+    "aivr": "Ritmo idioventricular acelerado",
+    "vt": "Taquicardia ventricular",
+    "polyVT": "Taquicardia ventricular polimórfica",
+    "torsades": "Torsades de Pointes",
+    "vf": "Fibrilação ventricular",
+    "asystole": "Assistolia",
+    "pea": "Atividade elétrica sem pulso",
+    "agonal": "Ritmo agônico",
+    "av1": "Bloqueio atrioventricular de 1º grau",
+    "mobitz1": "Bloqueio atrioventricular de 2º grau, tipo Mobitz I (Wenckebach)",
+    "mobitz2": "Bloqueio atrioventricular de 2º grau, tipo Mobitz II",
+    "av2to1": "Bloqueio atrioventricular 2:1",
+    "av3": "Bloqueio atrioventricular total (3º grau)",
+    "paced": "Ritmo de marca-passo"
+  },
+  "sources": [
+    "https://journals.cardiol.br/wp-content/uploads/articles_xml/1678-4170-abc-113-03-0449-90203/1678-4170-abc-113-03-0449-90203.pdf",
+    "https://journals.cardiol.br/article/diretriz-da-sociedade-brasileira-de-cardiologia-sobre-a-analise-e-emissao-de-laudos-eletrocardiograficos-2022/",
+    "https://journals.cardiol.br/article/diretriz-de-interpretacao-de-eletrocardiograma-de-repouso/"
+  ]
+}

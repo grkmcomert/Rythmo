@@ -218,9 +218,9 @@ void main() {
 
     for (final (locale, name, mechanism, answer) in [
       ('ar', 'إحصار التوصيل الأذيني البطيني بنسبة 2:1', 'كيف يحدث؟', 'تنظيم ضربات القلب عبر الجلد'),
-      ('de', '2:1-AV-Block', 'Wie entsteht der Rhythmus?', 'Transkutane Schrittmacherstimulation'),
+      ('de', 'Atrioventrikulärer Block mit 2:1-Überleitung', 'Wie entsteht der Rhythmus?', 'Transkutane Schrittmacherstimulation'),
       ('es', 'Bloqueo auriculoventricular 2:1', '¿Cómo se origina?', 'Estimulación transcutánea'),
-      ('fr', 'Bloc atrioventriculaire 2:1', 'Comment ce rythme apparaît-il ?', 'Stimulation transcutanée'),
+      ('fr', 'Bloc auriculoventriculaire 2:1', 'Comment ce rythme apparaît-il ?', 'Stimulation transcutanée'),
       ('hi', '2:1 एट्रियोवेंट्रिकुलर ब्लॉक', 'यह कैसे होता है?', 'ट्रांसक्यूटेनियस पेसिंग'),
       ('id', 'Blok Atrioventrikular 2:1', 'Bagaimana ini terjadi?', 'Pacu jantung transkutan'),
       ('it', 'Blocco atrioventricolare 2:1', 'Come si genera il ritmo?', 'Stimolazione transcutanea'),
@@ -230,7 +230,7 @@ void main() {
       ('pl', 'Blok przedsionkowo-komorowy 2:1', 'Jak powstaje?', 'Stymulacja przezskórna'),
       ('pt-BR', 'Bloqueio atrioventricular 2:1', 'Como esse ritmo surge?', 'Marca-passo transcutâneo'),
       ('ru', 'Атриовентрикулярная блокада 2:1', 'Как возникает этот ритм?', 'Чрескожная электрокардиостимуляция'),
-      ('sv', 'Atrioventrikulärt block 2:1', 'Hur uppstår rytmen?', 'Transkutan pacing'),
+      ('sv', 'Atrioventrikulärt block med 2:1-överledning', 'Hur uppstår rytmen?', 'Transkutan pacing'),
       ('zh-Hans', '2:1 房室传导阻滞', '这种心律是怎么产生的？', '经皮起搏'),
       ('zh-Hant', '2:1 房室傳導阻滯', '這種心律怎麼形成？', '經皮心臟節律調節'),
     ]) {

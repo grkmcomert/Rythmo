@@ -1,0 +1,30 @@
+{
+  "name": "Rhythmo: Učenje EKG skozi igro",
+  "subtitle": "Kviz in vaje iz srčnih ritmov",
+  "keywords": "aritmija,srce,interpretacija,medicina,nega,reševalec,fibrilacija,tahikardija,monitor,AV-blok",
+  "promotional_text": "Kateri ritem vidiš na EKG? Izberi odgovor in preveri, po čem ga prepoznaš. Čakajo te kratki kvizi, atlas 34 ritmov in 7 interaktivnih kliničnih primerov.",
+  "description": "Opazuj, kako se zapis EKG pomika po zaslonu, poimenuj ritem in odkrij, po čem ga lahko prepoznaš. Rhythmo združuje razlago zapisov EKG, kvize o srčnih ritmih in interaktivne klinične primere v igri, za katero je dovolj že nekaj minut. Začni s prvim zapisom ali se vrni k vzorcem, ki jih želiš bolje obvladati.\n\nNAUČI SE BRATI ZAPIS EKG\n- Začni z mrežo na papirju za EKG in prevodnim sistemom srca. Na zapisu poišči val P, kompleks QRS in val T, preštej kvadratke in izračunaj srčno frekvenco.\n- Vsakič preveri frekvenco, pravilnost ritma, valove P, interval PR in širino kompleksa QRS. Nato razvrsti korake v pravilni vrstni red in jih uporabi pri vprašanjih z animiranimi zapisi.\n- Po vsakem odgovoru dobiš razlago. Še enkrat si oglej spregledani znak in poskusi znova, ko se vprašanje ponovi.\n\nRAZIŠČI ATLAS 34 RITMOV\n- Od sinusnih ritmov napreduj do preddvornih, junkcijskih in prekatnih ritmov. Spoznaj še ritme pri srčnem zastoju, AV-bloke in ritme ob elektrostimulaciji srca.\n- Predvajaj simulirane zapise EKG s hitrostjo 25 mm/s. Primerjaj podobne vzorce drugega ob drugem in si oglej različice izbranih ritmov.\n- Na kartici ritma najdeš merila za prepoznavanje, vzroke, možne znake pri bolniku, napotke za delo na terenu in vire. Oglej si primere atrijske fibrilacije, atrijske undulacije, prekatne tahikardije in torsades de pointes.\n\nODLOČAJ SE V 7 KLINIČNIH PRIMERIH\nSpremljaj spremembe stanja simuliranega bolnika in zapisa na monitorju ter se na vsakem koraku odloči, kako ukrepati. Obravnavaj srčni zastoj z ritmi, pri katerih je defibrilacija indicirana ali pa ne, tahikardijo z ozkimi ali širokimi kompleksi QRS, atrijsko fibrilacijo s hitrim prekatnim odzivom, podaljšan interval QT s torsades de pointes in bradikardijo s srčnim blokom. Po vsaki odločitvi dobiš razlago.\n\nIZBERI NAČIN VADBE\n- Izberi mešana vprašanja ali se osredotoči na hitre ritme, počasne ritme in bloke, nepravilne ritme, široke komplekse QRS ali prepoznavanje ritmov, pri katerih je potrebna defibrilacija.\n- Za kratek izziv z enim zapisom izberi Ritem dneva. V pregledu napak se čez čas vrni k zapisom, ki so ti povzročali težave. Z žepno kartico osveži znanje o ključnih značilnostih že obravnavanih ritmov.\n- Ko želiš preizkusiti znanje brez namigov, izberi izpitni način. Za 20 vprašanj imaš 12 minut, po koncu pa si lahko ogledaš rezultat.\n\nVADI VSAK DAN\nKoliko ritmov prepoznaš v 60 sekundah? Nanizaj pravilne odgovore in zbiraj točke izkušenj (XP), zvezdice in značke. Opravi dnevne naloge, da odpreš skrinjo z nagrado. Ohrani niz zaporednih dni učenja in v tedenskih ligah napreduj od bronaste do diamantne. Z opravljenimi lekcijami v svojo zbirko dodajaš kartice ritmov.\n\nRhythmo je izobraževalna simulacija za študente zdravstvene nege in medicine, zdravstvene reševalce, druge člane ekip nujne medicinske pomoči in vse, ki vadijo prepoznavanje srčnih ritmov.\n\nPravilnik o zasebnosti: https://grkmcomert.github.io/rythmo/privacy.html\nPogoji uporabe (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "V atlasu je zdaj 34 srčnih ritmov. Preizkusi nove vaje iz branja EKG, primerjaj zapise drugega ob drugem in se odloči, kako ukrepati v kliničnih primerih.",
+  "captions": [
+    [
+      "Spoznaj EKG skozi igro",
+      "Kratke, zabavne lekcije v 5 minutah na dan"
+    ],
+    [
+      "Zapisi kot na monitorju",
+      "34 ritmov pri hitrosti 25 mm/s"
+    ],
+    [
+      "Najprej lekcija, nato kviz",
+      "Najprej razlaga, nato vprašanja"
+    ],
+    [
+      "Zbiraj XP in zvezdice",
+      "Ohrani svoj niz in odkleni značke"
+    ],
+    [
+      "Napreduj na lestvici",
+      "Vsak teden se pomeri z drugimi"
+    ]
+  ]
+}

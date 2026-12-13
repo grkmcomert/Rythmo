@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'abbr_audit.dart';
+import '../lib/expanded_locale_codes.dart';
+import 'locale_review.dart' show readDrafts;
 
 const _unchangedWords = {
   'Rhythmo',
@@ -79,7 +81,13 @@ void main(List<String> args) {
             selectedLanguage == null || _language(file) == selectedLanguage,
       )
       .toList();
-  if (assets.isEmpty) {
+  final drafts = readDrafts(
+    kDraftCatalogCodes.where(
+      (c) => selectedLanguage == null || c == selectedLanguage,
+    ),
+    catalog,
+  );
+  if (assets.isEmpty && drafts.isEmpty) {
     stderr.writeln('No matching language assets.');
     exitCode = 64;
     return;
@@ -92,13 +100,14 @@ void main(List<String> args) {
   );
   stdout.writeln('| --- | ---: | ---: | ---: | ---: |');
   stdout.writeln('| Dart (`lib/`) | $dartHits | — | — | — |');
-  for (final file in assets) {
-    final code = _language(file);
-    final values = (jsonDecode(file.readAsStringSync()) as Map)
-        .cast<String, Object?>();
-    final abbreviationCount = hits
-        .where((hit) => hit.path == 'assets/i18n/$code.json')
-        .length;
+  for (final code in {...assets.map(_language), ...drafts.keys}) {
+    final values =
+        drafts[code] ??
+        (jsonDecode(File('assets/i18n/$code.json').readAsStringSync()) as Map)
+            .cast<String, Object?>();
+    var abbreviationCount = drafts.containsKey(code)
+        ? 0
+        : hits.where((hit) => hit.path == 'assets/i18n/$code.json').length;
     var missing = 0, identical = 0, mismatch = 0;
     for (final entry in catalog) {
       final english = entry['en'] as String;
@@ -124,6 +133,14 @@ void main(List<String> args) {
         identical++;
       }
       final expected = _placeholders(english);
+      if (drafts.containsKey(code)) {
+        for (final text in forms.cast<String>()) {
+          abbreviationCount += rhythmAbbreviationMatches(
+            text,
+            locale: code,
+          ).length;
+        }
+      }
       final invalidPlural =
           value is Map &&
           (expected.isEmpty ||

@@ -89,17 +89,25 @@ class _RythmoAppState extends State<RythmoApp> with WidgetsBindingObserver {
         locale: Lang.i.current.locale,
         supportedLocales: [for (final l in kLangs) l.locale],
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        builder: kIsWeb ? (context, child) {
+        builder: (context, child) {
+          final content = reviewingLocale(Lang.i.code)
+              ? Banner(
+                  message: 'DRAFT',
+                  location: BannerLocation.topEnd,
+                  child: child!,
+                )
+              : child!;
+          if (!kIsWeb) return TabletFrame(child: content);
           final media = MediaQuery.of(context);
           final width = media.size.width.clamp(0.0, 480.0).toDouble();
           return ColoredBox(
             color: C.bg,
             child: Center(child: SizedBox(
               width: width,
-              child: MediaQuery(data: media.copyWith(size: Size(width, media.size.height)), child: child!),
+              child: MediaQuery(data: media.copyWith(size: Size(width, media.size.height)), child: content),
             )),
           );
-        } : (context, child) => TabletFrame(child: child!),
+        },
         home: const SplashScreen(),
       ),
     );

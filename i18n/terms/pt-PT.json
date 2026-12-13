@@ -1,0 +1,43 @@
+{
+  "names": {
+    "nsr": "Ritmo sinusal normal",
+    "sinBrady": "Bradicardia sinusal",
+    "sinTachy": "Taquicardia sinusal",
+    "sinArr": "Arritmia sinusal",
+    "sinPause": "Pausa sinusal (paragem sinusal)",
+    "pac": "Extrassístole auricular",
+    "wap": "Pacemaker auricular migratório",
+    "mat": "Taquicardia auricular multifocal",
+    "at": "Taquicardia auricular",
+    "af": "Fibrilhação auricular",
+    "flutter": "Flutter auricular",
+    "svt": "Taquicardia supraventricular",
+    "junctional": "Ritmo juncional (nodal)",
+    "pjc": "Extrassístole juncional",
+    "accJunc": "Ritmo juncional acelerado",
+    "pvc": "Extrassístole ventricular",
+    "bigeminy": "Bigeminismo ventricular",
+    "trigeminy": "Trigeminismo ventricular",
+    "nsvt": "Taquicardia ventricular não sustentada",
+    "idio": "Ritmo idioventricular",
+    "aivr": "Ritmo idioventricular acelerado",
+    "vt": "Taquicardia ventricular",
+    "polyVT": "Taquicardia ventricular polimórfica",
+    "torsades": "Torsade de Pointes",
+    "vf": "Fibrilhação ventricular",
+    "asystole": "Assistolia",
+    "pea": "Atividade elétrica sem pulso",
+    "agonal": "Ritmo agónico",
+    "av1": "Bloqueio auriculoventricular de 1.º grau",
+    "mobitz1": "Bloqueio auriculoventricular de 2.º grau, tipo Mobitz I (Wenckebach)",
+    "mobitz2": "Bloqueio auriculoventricular de 2.º grau, tipo Mobitz II",
+    "av2to1": "Bloqueio auriculoventricular 2:1",
+    "av3": "Bloqueio auriculoventricular completo (3.º grau)",
+    "paced": "Ritmo de pacemaker"
+  },
+  "sources": [
+    "https://spc.pt/wp-content/uploads/2025/04/Taquicardia-supraventricular-definitivo_compressed.pdf",
+    "https://www.cuf.pt/saude-a-z/arritmias",
+    "https://www.cpressuscitacao.pt/guidelines-erc-2025/"
+  ]
+}

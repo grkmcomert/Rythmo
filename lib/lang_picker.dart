@@ -113,7 +113,7 @@ class _LangSheetState extends State<_LangSheet> {
                   child: Row(children: [
                     Expanded(
                       child: Text(
-                        l.native,
+                        reviewingLocale(l.code) ? '${l.native} · β' : l.native,
                         style: ts(16.5, on ? 900 : 800, on ? C.heartDark : C.ink),
                         textDirection: l.rtl ? TextDirection.rtl : TextDirection.ltr,
                         textAlign: TextAlign.start,

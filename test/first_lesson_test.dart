@@ -1,44 +1,90 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:rythmo/course.dart';
+import 'package:rythmo/expanded_locale_codes.dart';
 import 'package:rythmo/l10n.dart';
+import 'package:rythmo/lesson_copy.dart';
 import 'package:rythmo/screens_lesson.dart';
 import 'package:rythmo/state.dart';
 import 'package:rythmo/strip.dart';
 import 'package:rythmo/synth.dart';
 import 'package:rythmo/theme.dart' show Sticker, Bubble;
 import 'package:shared_preferences/shared_preferences.dart';
+import '../tool/locale_review.dart' show readDrafts;
 
 void main() {
+  setUpAll(() {
+    final catalog = jsonDecode(File('i18n/rework_catalog.json').readAsStringSync()) as List;
+    installLocaleReview(readDrafts(kDraftCatalogCodes, catalog));
+  });
+  tearDownAll(() => installLocaleReview({}));
   setUp(() => Lang.i.code = 'tr');
   tearDown(() => Lang.i.code = 'en');
+
+  test('Ders ipuçları ve erken atım adları her dilde mevcut', () {
+    expect(lessonCopies.keys, unorderedEquals(kAllLangs.map((l) => l.code)));
+    for (final lang in kAllLangs) {
+      Lang.i.code = lang.code;
+      expect(lessonCopy.marrow, isNotEmpty);
+      expect(lessonCopy.predict, isNotEmpty);
+      expect(
+        {
+          'pac',
+          'pjc',
+          'pvc',
+        }.map(prematureBeatAlias).whereType<String>().toSet(),
+        hasLength(3),
+      );
+    }
+  });
 
   test('Her dilde c_kalp günceldir, mevcut yol ve yıldızlar korunur', () {
     for (final code in kLangs.map((l) => l.code)) {
       Lang.i.code = code;
       expect(kUnits.first.lessons.map((l) => l.id), [
         'c_kalp',
-        'c_dalga',
         'c_kagit',
         'c_okuma',
       ]);
       expect(kAllLessons.where((l) => l.guidedIntro).length, 1);
+      expect(lessonCopies.containsKey(code), isTrue);
       final plan = conceptPlan(kAllLessons.first)!;
+      expect(
+        plan.pages.expand((p) => p.details).map((p) => p.title),
+        unorderedEquals(conceptPages('c_dalga').map((p) => p.title)),
+      );
       expect(plan.pages.length, 11);
-      expect(plan.questions.length, 11);
+      expect(plan.questions.length, 19);
       expect(plan.questions.last.kind, QKind.strip);
     }
     Lang.i.code = 'tr';
     Progress.i.stars['c_kalp'] = 3;
     addTearDown(Progress.i.stars.clear);
-    expect(currentLesson()?.id, 'c_dalga');
+    expect(currentLesson()?.id, 'c_kagit');
+  });
+
+  test('Eski dalga ve kalp derslerinden en yüksek yıldız korunur', () async {
+    for (final done in [
+      ['c_dalga:3'],
+      ['c_dalga:2', 'c_kalp:3'],
+      ['c_kalp:1', 'c_dalga:3'],
+    ]) {
+      SharedPreferences.setMockInitialValues({'done': done});
+      await Progress.i.load();
+      expect(Progress.i.stars, {'c_kalp': 3});
+      expect(currentLesson()?.id, 'c_kagit');
+    }
+    Progress.i.stars.clear();
   });
 
   for (final (code, size) in [
     ('tr', const Size(320, 568)),
     ('tr', const Size(430, 900)),
-    for (final lang in kLangs) (lang.code, const Size(360, 740)),
+    for (final lang in kAllLangs) (lang.code, const Size(360, 740)),
   ]) {
     testWidgets('$code · Tüm bölümler, ipucu ve ders sonu (${size.width} dp)', (
       tester,
@@ -165,12 +211,20 @@ void main() {
         }
         if (i == 0) {
           await tap(find.byKey(const ValueKey('lesson-back')));
-          expect(find.text(plan.pages.last.title), findsOneWidget);
+          expect(
+            find.text(plan.pages[plan.groups.first - 1].title),
+            findsOneWidget,
+          );
           await tap(find.text(t('İLERİ', 'FORWARD')));
         }
         final q = plan.questions[i];
         expect(state.debugQuestionKind, q.kind);
-        if (q.kind == QKind.trace) {
+        if (q.kind == QKind.trace && q.options.length == 3) {
+          await tap(
+            find.byKey(ValueKey('reference-zone-${q.answer}')),
+            scroll: true,
+          );
+        } else if (q.kind == QKind.trace) {
           final part = BeatPart.values[q.answer];
           await tap(
             zone(part == BeatPart.p ? BeatPart.qrs : part),
@@ -202,7 +256,7 @@ void main() {
           );
         }
         await tap(find.text(t('KONTROL ET', 'CHECK')));
-        if (q.kind == QKind.trace && q.answer == 0) {
+        if (q.kind == QKind.trace && q.options.length == 6 && q.answer == 0) {
           expect(find.text(t('Yanlış', 'Incorrect')), findsOneWidget);
           expect(
             find.textContaining(
@@ -223,7 +277,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 450));
       expect(find.byType(ResultScreen), findsOneWidget);
       expect(Progress.i.stars.keys, ['c_kalp']);
-      expect(currentLesson()?.id, 'c_dalga');
+      expect(currentLesson()?.id, 'c_kagit');
       expect(Progress.i.goldHearts, 1);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump(const Duration(seconds: 3));

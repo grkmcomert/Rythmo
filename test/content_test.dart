@@ -10,6 +10,7 @@ import 'package:rythmo/rhythms_en.dart';
 import 'package:rythmo/sources.dart';
 import 'package:rythmo/state.dart';
 import 'package:rythmo/synth.dart';
+import '../tool/locale_review.dart' show readDrafts;
 
 /// R tepelerinin zamanları (sn): eşiği aşan yerel tepeler, 0,2 sn refrakter.
 List<double> rPeaks(EcgSignal s, {double threshold = 0.5}) {
@@ -110,11 +111,13 @@ void main() {
       }
     }
 
-    for (final lang in ['tr', 'en', ...kExpandedLocaleCodes]) {
+    final drafts = readDrafts(kDraftCatalogCodes,
+        jsonDecode(File('i18n/rework_catalog.json').readAsStringSync()) as List);
+    for (final lang in ['tr', 'en', ...kExpandedLocaleCodes, ...drafts.keys]) {
       for (final pro in [false, true]) {
         test('Tüm dersler geçerli soru üretir ($lang, pro: $pro)', () {
-          if (kExpandedLocaleCodes.contains(lang)) {
-            final strings = (jsonDecode(File('assets/i18n/$lang.json').readAsStringSync()) as Map)
+          if (usesExpandedCatalog(lang)) {
+            final strings = drafts[lang] ?? (jsonDecode(File('assets/i18n/$lang.json').readAsStringSync()) as Map)
                 .cast<String, Object?>();
             // ignore: invalid_use_of_visible_for_testing_member
             Lang.i.debugUse(lang, strings);

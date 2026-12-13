@@ -1,0 +1,43 @@
+{
+  "names": {
+    "nsr": "正常窦性心律",
+    "sinBrady": "窦性心动过缓",
+    "sinTachy": "窦性心动过速",
+    "sinArr": "窦性心律不齐",
+    "sinPause": "窦性暂停（窦性停搏）",
+    "pac": "房性早搏",
+    "mat": "多源性房性心动过速",
+    "wap": "游走性房性心律",
+    "at": "房性心动过速",
+    "af": "心房颤动",
+    "flutter": "心房扑动",
+    "svt": "室上性心动过速",
+    "junctional": "交界性心律",
+    "pjc": "交界性早搏",
+    "accJunc": "加速性交界性心律",
+    "pvc": "室性早搏",
+    "bigeminy": "室性早搏二联律",
+    "trigeminy": "室性早搏三联律",
+    "idio": "室性自主心律",
+    "aivr": "加速性室性自主心律",
+    "vt": "室性心动过速",
+    "nsvt": "非持续性室性心动过速",
+    "torsades": "尖端扭转型室性心动过速",
+    "polyVT": "多形性室性心动过速",
+    "vf": "心室颤动",
+    "asystole": "心脏停搏（心静止）",
+    "pea": "无脉性电活动",
+    "agonal": "濒死心律",
+    "av1": "一度房室传导阻滞",
+    "mobitz1": "二度Ⅰ型房室传导阻滞（莫氏Ⅰ型，文氏型）",
+    "mobitz2": "二度Ⅱ型房室传导阻滞（莫氏Ⅱ型）",
+    "av2to1": "2:1 房室传导阻滞",
+    "av3": "三度房室传导阻滞（完全性房室传导阻滞）",
+    "paced": "起搏心律"
+  },
+  "sources": [
+    "https://www.msdmanuals.cn/professional/multimedia/table/some-treatments-for-arrhythmias",
+    "https://www.msdmanuals.cn/professional/multimedia/table/interpretation-of-abnormal-ecgs",
+    "https://litfl.com/ecg-library/diagnosis/"
+  ]
+}

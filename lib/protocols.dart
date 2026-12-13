@@ -33,25 +33,46 @@ String guidelineName(String g) => switch (g) {
       _ => 'AHA',
     };
 
+typedef ProtocolSource = ({String title, String url});
+
+const _guidelineSources = <String, ProtocolSource>{
+  'aha': (title: 'AHA · Adult Advanced Life Support 2025', url: 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support'),
+  'erc': (title: 'ERC · Adult Advanced Life Support 2025', url: 'https://www.erc.edu/media/vedoa2ga/gl2025-05-als-e.pdf'),
+  'anzcor': (title: 'ANZCOR · Adult Advanced Life Support', url: 'https://www.anzcor.org/home/adult-advanced-life-support/'),
+  'jrc': (title: '日本蘇生協議会 · JRC 2025', url: 'https://www.jrc-cpr.org/jrc-guideline-2025/'),
+  'kacpr': (title: '한국 심폐소생술 가이드라인 2025', url: 'https://www.kdca.go.kr/bbs/kdca/49/305205/download.do'),
+};
+
 class ProtocolRegion {
-  const ProtocolRegion(this.id, this.guideline, this.countries);
-  final String id, guideline;
+  const ProtocolRegion(this.id, this.guideline, this.countries, {
+    this.countryName, this.source, this.localizedSources = const {},
+  });
+  final String id;
+  // null means there is no validated local dose table. Never infer AHA.
+  final String? guideline;
+  final String? countryName;
+  final ProtocolSource? source;
+  final Map<String, ProtocolSource> localizedSources;
+
+  ProtocolSource? get displaySource =>
+      localizedSources[Lang.i.code] ?? source ?? _guidelineSources[guideline];
 
   /// Cihaz ülke kodları (küçük harf). Boşsa yalnızca elle seçilir.
   final Set<String> countries;
 
-  String get name => protocolRegionName(id);
+  String get name => countryName ?? protocolRegionName(id);
 
   /// Ülkeye bağlı değil: kılavuz elle seçilir.
   bool get isManual => countries.isEmpty;
 }
 
 const kProtocolRegions = <ProtocolRegion>[
-  ProtocolRegion('tr', 'erc', {'tr'}),
+  ProtocolRegion('tr', 'erc', {'tr'},
+      source: (title: 'Resüsitasyon Derneği · ERC 2025', url: 'https://www.resusitasyon.org/erc-2025-resusitasyon-kilavuzu-turkce-algoritmalar-ve-sekiller/')),
   ProtocolRegion('eu', 'erc', {
-    'de', 'at', 'ch', 'li', 'fr', 'be', 'nl', 'lu', 'mc', 'es', 'ad', 'pt', 'it', 'sm', 'va', 'mt', 'gr', 'cy', //
-    'dk', 'se', 'no', 'fi', 'is', 'pl', 'cz', 'sk', 'hu', 'ro', 'bg', 'hr', 'si', 'rs', 'ba', 'me', 'mk', 'al', //
-    'ee', 'lv', 'lt', 'ua', 'md',
+    'de', 'at', 'ch', 'li', 'fr', 'be', 'nl', 'lu', 'mc', 'ad', 'it', 'sm', 'va', 'mt', 'cy', //
+    'se', 'is', 'pl', 'bg', 'rs', 'ba', 'me', 'mk', 'al', //
+    'ee', 'lv', 'lt', 'md',
   }),
   ProtocolRegion('uk', 'erc', {'gb', 'ie'}),
   ProtocolRegion('ru', 'erc', {'ru'}),
@@ -61,12 +82,57 @@ const kProtocolRegions = <ProtocolRegion>[
   }),
   ProtocolRegion('br', 'aha', {'br'}),
   ProtocolRegion('mena', 'aha', {'sa', 'ae', 'qa', 'kw', 'bh', 'om', 'jo', 'lb', 'iq', 'eg'}),
-  ProtocolRegion('sasia', 'aha', {'in', 'pk', 'bd', 'lk', 'np'}),
+  ProtocolRegion('sasia', 'aha', {'in', 'lk', 'np'}),
   ProtocolRegion('cn', 'aha', {'cn'}),
-  ProtocolRegion('seasia', 'aha', {'tw', 'hk', 'mo', 'sg', 'my', 'th', 'ph', 'id'}),
+  ProtocolRegion('seasia', 'aha', {'tw', 'hk', 'mo', 'sg', 'ph', 'id'}),
   ProtocolRegion('jp', 'jrc', {'jp'}),
   ProtocolRegion('kr', 'kacpr', {'kr'}),
   ProtocolRegion('anz', 'anzcor', {'au', 'nz'}),
+  // National publications checked on 2026-12-13. ERC is the name of
+  // the reference, not a claim that every local protocol is identical.
+  ProtocolRegion('ro', 'erc', {'ro'}, countryName: 'România',
+      source: (title: 'CNR · ERC 2025', url: 'https://www.erc.edu/media/fe2gnvqo/09-als-algorithm_a_ro_v10.pdf')),
+  ProtocolRegion('sk', 'erc', {'sk'}, countryName: 'Slovensko',
+      source: (title: 'Slovenská resuscitačná rada · ERC 2025', url: 'https://www.srr.sk/erc-odporucania/')),
+  ProtocolRegion('cz', 'erc', {'cz'}, countryName: 'Česko',
+      source: (title: 'Česká resuscitační rada · ERC 2025', url: 'https://www.resuscitace.cz/doporucene-postupy/rozsirena-resuscitace')),
+  ProtocolRegion('dk', 'erc', {'dk'}, countryName: 'Danmark',
+      source: (title: 'Dansk Råd for Genoplivning · ERC 2025', url: 'https://genoplivning.dk/viden-for-professionelle/erc-guidelines/')),
+  ProtocolRegion('pt', 'erc', {'pt'}, countryName: 'Portugal',
+      source: (title: 'Conselho Português de Ressuscitação · ERC 2025', url: 'https://www.cpressuscitacao.pt/guidelines-erc-2025/')),
+  ProtocolRegion('es', 'erc', {'es'}, countryName: 'España',
+      source: (title: 'AESP-RCP · ERC 2025', url: 'https://aesp-rcp.es/index.php/guias2025/guias-erc-2025-en-castellano/'),
+      localizedSources: {
+        'ca': (title: 'AESP-RCP · ERC 2025 en català', url: 'https://aesp-rcp.es/index.php/guias2025/catala2025/'),
+      }),
+  ProtocolRegion('hr', 'erc', {'hr'}, countryName: 'Hrvatska',
+      source: (title: 'CroRC · ERC 2025', url: 'https://www.crorc.org/item.php?id=1092&menu_id=10')),
+  ProtocolRegion('si', 'erc', {'si'}, countryName: 'Slovenija',
+      source: (title: 'JAKZ · ERC 2025', url: 'https://www.jakz.si/smernice-evropskega-reanimacijskega-sveta-za-ozivljanje/')),
+  ProtocolRegion('gr', 'erc', {'gr'}, countryName: 'Ελλάδα',
+      source: (title: 'ΕΕΚΑΑ · ERC 2025', url: 'https://eekaa.org/algorithms/')),
+  // National guidance is distinct or no complete adult ALS algorithm
+  // was verified. Provide direct sources where available, without extrapolating.
+  ProtocolRegion('no', null, {'no'}, countryName: 'Norge',
+      source: (title: 'Norsk Resuscitasjonsråd · AHLR 2026', url: 'https://www.nrr.org/images/retningslinjer/ahlr_til_voksne.pdf')),
+  ProtocolRegion('ua', null, {'ua'}, countryName: 'Україна',
+      source: (title: 'МОЗ України · ГС 2024-1259-2', url: 'https://www.dec.gov.ua/mtd/serczevo-legeneva-reanimacziya/')),
+  ProtocolRegion('hu', null, {'hu'}, countryName: 'Magyarország',
+      source: (title: 'Magyar Resuscitatiós Társaság', url: 'https://www.reanimatio.hu/professionalinformation')),
+  ProtocolRegion('fi', null, {'fi'}, countryName: 'Suomi',
+      source: (title: 'Käypä hoito · Elvytys 2026', url: 'https://www.kaypahoito.fi/hoi17010')),
+  ProtocolRegion('pk', null, {'pk'}, countryName: 'پاکستان',
+      source: (title: 'CPSP · BLS & ACLS training', url: 'https://www.cpsp.edu.pk/fcps.php')),
+  ProtocolRegion('bd', null, {'bd'}, countryName: 'বাংলাদেশ',
+      source: (title: 'DGHS · Coronary Care Unit Guideline', url: 'https://hospitaldghs.gov.bd/wp-content/uploads/2019/12/CCU-Guideline.pdf#page=33')),
+  ProtocolRegion('th', null, {'th'}, countryName: 'ประเทศไทย',
+      source: (title: 'Thai Resuscitation Council · ACLS 2025', url: 'https://thaicpr.org/?mod=guideline')),
+  ProtocolRegion('il', null, {'il'}, countryName: 'ישראל',
+      source: (title: 'מגן דוד אדום · ALS 2022', url: 'https://www.mdais.org/media/3587/als-2022.pdf')),
+  ProtocolRegion('my', null, {'my'}, countryName: 'Malaysia',
+      source: (title: 'Kementerian Kesihatan Malaysia · ALS', url: 'https://www.moh.gov.my/en/publications-and-reports/policies-act-policies-guide-lines/polisi/polisi/advance-life-support-training-manual-2022')),
+  ProtocolRegion('vn', null, {'vn'}, countryName: 'Việt Nam',
+      source: (title: 'Bộ Y tế · Hướng dẫn hồi sức tích cực (2015)', url: 'https://kcb.vn/van-ban/huong-dan-chan-doan-va-xu-tri-hoi-suc-tich-cuc.html')),
   // Ülkesi listede yoksa ya da ülkesinin kılavuzunu kullanmıyorsa kullanıcı kılavuzu elle seçer: her kılavuz için bir.
   ProtocolRegion('other_aha', 'aha', {}),
   ProtocolRegion('other_erc', 'erc', {}),
@@ -117,7 +183,8 @@ List<String> protocolRegionFlags(String id) => switch (id) {
       'anz' => ['au', 'nz'],
       'other_anzcor' => ['au'],
       'other_erc' => ['eu'],
-      _ => ['us'], // other_aha
+      'other_aha' => ['us'],
+      _ => [id],
     };
 
 /// İki harfli koddan bayrak emojisi (bölgesel gösterge harfleri).
@@ -160,7 +227,7 @@ ProtocolRegion? get currentProtocolRegion {
   if (byId != null) return byId;
   final detected = detectProtocolRegion() ?? protocolRegionFromLanguage(Lang.i.code);
   if (saved == 'aha' || saved == 'erc') {
-    final ownGuideline = detected != null && detected.guideline != 'aha' && detected.guideline != 'erc';
+    final ownGuideline = detected?.guideline != null && detected!.guideline != 'aha' && detected.guideline != 'erc';
     return detected != null && (detected.guideline == saved || ownGuideline) ? detected : protocolRegionById('other_$saved');
   }
   return detected;
@@ -169,15 +236,16 @@ ProtocolRegion? get currentProtocolRegion {
 /// Ülke sorulmalı mı: bölge bilinmiyor ve soru daha önce gösterilmedi.
 bool get needsProtocolCountry => currentProtocolRegion == null && !Progress.i.protocolAsked;
 
-/// Etkin kılavuz kimliği (kGuidelines). Bölge bilinmiyorsa AHA.
-String get currentProtocol => currentProtocolRegion?.guideline ?? 'aha';
+/// Do not present a default guideline as a user's national protocol.
+String? get currentProtocol => currentProtocolRegion?.guideline;
 
 /// Profil ve vaka ekranındaki kısa etiket: "Japonya · JRC"; bölge bilinmiyorsa yalnızca kılavuz.
 String get protocolLabel {
   final r = currentProtocolRegion;
-  if (r == null) return guidelineName(currentProtocol);
-  if (r.id.startsWith('other_')) return r.name;
-  return '${r.name} · ${guidelineName(r.guideline)}';
+  if (r == null) return t('Ülke seçilmedi', 'No country selected');
+  final g = r.guideline;
+  if (r.isManual || g == null) return r.name;
+  return '${r.name} · ${guidelineName(g)}';
 }
 
 class ProtocolRow {
@@ -228,6 +296,47 @@ List<ProtocolRow> get kProtocolRows => [
 /// Kaynakta doğrulanamayan hücrenin yerine gösterilir.
 String protocolMissing(String guideline) => t('Bunun için güncel {0} kılavuzuna bak.', 'See the current {0} guideline for this.', [guidelineName(guideline)]);
 
+/// The country may be known even if no validated local drug table is available.
+String get localProtocolNotice => switch (Lang.i.code) {
+  'tr' => 'Bu bölge için doğrulanmış bir doz tablosu yok. Kurumunun güncel protokolüne başvur.',
+  'ro' => 'Nu avem un tabel de doze verificat pentru această regiune. Consultă protocolul în vigoare în unitatea ta.',
+  'sk' => 'Pre tento región nemáme overenú tabuľku dávok. Pozri si aktuálny protokol svojho pracoviska.',
+  'uk' => 'Для цього регіону немає перевіреної таблиці доз. Звернися до чинного протоколу свого закладу.',
+  'ur' => 'اس خطے کے لیے دوا کی خوراک کی تصدیق شدہ جدول دستیاب نہیں۔ اپنے ادارے کا موجودہ پروٹوکول دیکھیں۔',
+  'th' => 'ยังไม่มีตารางขนาดยาที่ผ่านการตรวจสอบสำหรับภูมิภาคนี้ โปรดดูแนวทางฉบับปัจจุบันของหน่วยงานของคุณ',
+  'nb' => 'Vi har ingen verifisert doseringstabell for denne regionen. Se gjeldende prosedyre på arbeidsplassen din.',
+  'ms' => 'Jadual dos untuk wilayah ini belum disahkan. Rujuk protokol terkini di tempat kerja anda.',
+  'hu' => 'Ehhez a régióhoz nincs ellenőrzött adagolási táblázat. Nézd meg az intézményed hatályos protokollját.',
+  'he' => 'אין טבלת מינונים מאומתת לאזור הזה. בדקו את הנוהל העדכני במוסד שלכם.',
+  'cs' => 'Pro tuto oblast nemáme ověřenou tabulku dávek. Nahlédni do aktuálního protokolu svého pracoviště.',
+  'da' => 'Vi har ingen verificeret doseringstabel for dette område. Se den gældende instruks på din arbejdsplads.',
+  'hr' => 'Za ovo područje nemamo provjerenu tablicu doza. Pogledaj važeći protokol svoje ustanove.',
+  'bn' => 'এই অঞ্চলের জন্য ওষুধের মাত্রার যাচাই করা তালিকা নেই। তোমার প্রতিষ্ঠানের বর্তমান প্রোটোকল দেখো।',
+  'ca' => 'No disposem d’una taula de dosis verificada per a aquesta regió. Consulta el protocol vigent del teu centre.',
+  'el' => 'Δεν υπάρχει επαληθευμένος πίνακας δόσεων για αυτή την περιοχή. Συμβουλέψου το ισχύον πρωτόκολλο του φορέα σου.',
+  'fi' => 'Alueelle ei ole saatavilla tarkistettua annostaulukkoa. Katso käyttämäsi organisaation ajantasainen ohje.',
+  'pt-PT' => 'Não temos uma tabela de doses validada para esta região. Consulta o protocolo em vigor na tua instituição.',
+  'sl' => 'Za to območje nimamo preverjene preglednice odmerkov. Preveri veljavni protokol svoje ustanove.',
+  'vi' => 'Chưa có bảng liều đã được xác minh cho khu vực này. Hãy xem phác đồ hiện hành tại cơ sở của bạn.',
+  'de' => 'Für diese Region liegt keine geprüfte Dosierungstabelle vor. Beachte das aktuelle Protokoll deiner Einrichtung.',
+  'fr' => 'Aucun tableau de doses validé pour cette région. Consulte le protocole en vigueur dans ton établissement.',
+  'es' => 'No hay una tabla de dosis verificada para esta región. Consulta el protocolo vigente de tu centro.',
+  'ar' => 'لا يتوفر جدول جرعات معتمد لهذه المنطقة. راجع البروتوكول الحالي في مؤسستك.',
+  'it' => 'Per questa zona non è disponibile una tabella delle dosi verificata. Consulta il protocollo in vigore nella tua struttura.',
+  'pt-BR' => 'Não há uma tabela de doses validada para esta região. Consulte o protocolo vigente na sua instituição.',
+  'zh-Hans' => '暂无此地区经核实的剂量表。请查阅所在机构的现行规程。',
+  'zh-Hant' => '目前沒有此地區經核實的劑量表。請查閱所屬機構的現行規範。',
+  'ko' => '이 지역에 대해 검증된 용량표가 없습니다. 소속 기관의 최신 지침을 확인하세요.',
+  'ja' => 'この地域の検証済みの投与量一覧はありません。所属施設の最新の手順を確認してください。',
+  'pl' => 'Brak zweryfikowanej tabeli dawek dla tego regionu. Sprawdź aktualny protokół w swojej placówce.',
+  'nl' => 'Er is geen gecontroleerde doseringstabel voor deze regio. Raadpleeg het actuele protocol van je instelling.',
+  'id' => 'Belum ada tabel dosis terverifikasi untuk wilayah ini. Lihat protokol terbaru di fasilitas kesehatan tempatmu bekerja.',
+  'hi' => 'इस क्षेत्र के लिए दवा की खुराक की सत्यापित तालिका उपलब्ध नहीं है। अपने संस्थान का मौजूदा प्रोटोकॉल देखें।',
+  'ru' => 'Для этого региона нет проверенной таблицы дозировок. Сверьтесь с действующим протоколом вашего учреждения.',
+  'sv' => 'Det finns ingen verifierad doseringstabell för den här regionen. Se de aktuella riktlinjerna på din arbetsplats.',
+  _ => 'No verified dosing table is available for this region. Check your institution’s current protocol.',
+};
+
 /// Vaka alıştırmalarında ilaç adımının altında çıkan not.
 String protocolNote() => switch (currentProtocol) {
       'erc' => t('Senin protokolün ERC: adrenalin ve amiodaron 3. şoktan sonra başlar. Bradikardide atropin 0,5 mg.',
@@ -238,6 +347,7 @@ String protocolNote() => switch (currentProtocol) {
           'Your protocol is JRC: epinephrine after an unsuccessful shock; amiodarone for a shock-refractory rhythm, or nifekalant or lidocaine if it is unavailable.'),
       'kacpr' => t('Senin protokolün KACPR: adrenalin şoktan sonra mümkün olan en kısa sürede, amiodaron ya da lidokain 2. şoktan sonra.',
           'Your protocol is KACPR: epinephrine as soon as possible after the shock; amiodarone or lidocaine after the 2nd shock.'),
-      _ => t('Senin protokolün AHA: adrenalin 2. şoktan sonra, amiodaron 3. şoktan sonra. Bradikardide atropin 1 mg.',
+      'aha' => t('Senin protokolün AHA: adrenalin 2. şoktan sonra, amiodaron 3. şoktan sonra. Bradikardide atropin 1 mg.',
           'Your protocol is AHA: epinephrine after the 2nd shock, amiodarone after the 3rd. Atropine for bradycardia is 1 mg.'),
+      _ => localProtocolNotice,
     };

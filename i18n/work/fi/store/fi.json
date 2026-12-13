@@ -1,29 +1,29 @@
 {
   "name": "Rhythmo: Opi EKG:tä pelaamalla",
-  "subtitle": "Oppitunnit ja rytmiharjoitus",
+  "subtitle": "Harjoittele EKG:n tulkintaa",
   "keywords": "ECG,sydän,rytmihäiriö,hoitaja,ensihoitaja,lääketiede,elvytys,kardiologia,tietovisa",
-  "promotional_text": "Opi lukemaan EKG-rytmejä hauskasti: lyhyet oppitunnit, komboja, yllätysarkkuja, päivittäisiä tehtäviä ja viikoittaisia liigoja.",
-  "description": "Opi EKG-rytmien tunnistus pelillisesti. Rhythmo muuttaa rytmihäiriöiden opettelun hauskaksi: muutama minuutti päivässä, aidot monitoriliuskat ja välitön palaute, kunnes tunnistat jokaisen rytmin yhdellä silmäyksellä.\n\nOPI EKG:N MESTARIKSI PELAAMALLA\n• Lyhyet oppitunnit, jotka opettavat ensin ja testaavat sitten\n• Komboja: vastaa oikein peräkkäin ja kerro XP-pisteesi\n• Yllätysarkkuja: bonus-XP:tä, putken pysäytyksiä ja kultaisia sydämiä\n• Päivittäisiä tehtäviä ja päivittäinen arkku avattavaksi\n• Viikoittaiset liigat: nouse pronssiliigasta timanttiliigaan\n• 60 sekunnin haaste: nimeä niin monta rytmiä kuin ehdit aikaa vastaan\n• Päiväputkia, tasoja, tähtiä ja merkkejä\n• Pulsi, sydämenmuotoinen valmentajasi, kannustaa sinua\n\nAIDOT LIUSKAT, TODELLISESSA MITTAKAAVASSA\n• 23 rytmiä piirrettynä livenä aidolle EKG-ruudukolle (25 mm/s)\n• Sinusrytmit, eteisvärinä ja -lepatus, SVT, kammiolisälyönnit, kammiotakykardia, kääntyvien kärkien takykardia, kammiovärinä, asystole, PEA, eteis-kammiokatkokset ja tahdistetut rytmit\n• 5-vaiheinen rytminluku: syke, säännöllisyys, P-aalto, PR-väli, QRS-kompleksi\n• Rytmi-Atlas: jokainen rytmi live-liuskoineen, keskeisine piirteineen ja vinkkeineen. Kerää ne kaikki\n\nSUUNNITELTU OPISKELIJOILLE JA AMMATTILAISILLE\nTäydellinen hoitaja- ja lääkäriopiskelijoille, ensihoitajille ja kaikille, jotka valmistautuvat ACLS- tai ensihoitokoulutukseen. Sisältö perustuu ajankohtaisiin kansainvälisiin elvytys- ja EKG-ohjeisiin.\n\nRhythmo PRO\nAvaa kaikki yksiköt ja suuri finaali, \"mitä teet kentällä?\" -muistiinpanot ja tapauskysymykset (lääkkeet, sähköiskut, tahdistus), rajoittamattomat sydämet, kaikki harjoituskierrokset, heikkojen kohtien analyysi, täysi merkkikokoelma ja ei mainoksia.\n\nMaksu veloitetaan Apple ID -tililtäsi oston vahvistuksen yhteydessä. Tilaus uusiutuu automaattisesti, ellei sitä peruuteta vähintään 24 tuntia ennen kuluvan tilausjakson päättymistä. Voit hallita tai peruuttaa tilauksesi milloin tahansa App Storen tiliasetuksissa.\nPrivacy Policy: https://grkmcomert.github.io/rythmo/privacy.html\nTerms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\n\nRhythmo on tarkoitettu vain koulutuskäyttöön. Todellisilla potilailla päätökset ja hoito noudattavat ajankohtaisia ACLS- ja kansallisia ohjeita sekä vastuullisen lääkärin määräyksiä.",
-  "release_notes": "Sovellus avautuu laitteesi kielellä, ja voit vaihtaa kieltä milloin tahansa kohdasta Profiili > Kieli. Lisäksi uusia tapoja pelata: komboja, yllätysarkkuja, päivittäisiä tehtäviä, viikoittaisia liigoja, 60 sekunnin haaste ja Atlas-kokoelma. Oppitunnit ovat nyt kevyempiä ja visuaalisempia: vähemmän matematiikkaa, enemmän liuskoja.",
+  "promotional_text": "Minkä rytmin tunnistat EKG:stä? Vertaa käyriä rinnakkain, tutustu 34 sydämen rytmiin ja valitse seuraava askel 7 potilastapauksessa.",
+  "description": "Seuraa EKG-käyrää näytöllä ja valitse rytmi. Mistä sen tunnistaa? Rhythmo kertoo jokaisen vastauksen jälkeen, mihin käyrässä kannattaa kiinnittää huomiota. Lyhyt oppitunti tai testi mahtuu vaikka kahvitaukoon.\n\nOPI TULKITSEMAAN EKG:TÄ\n\nSeuraa sähköisen impulssin kulkua sydämessä. Etsi P-aalto, QRS-kompleksi ja T-aalto ja laske syke ruutujen avulla. Tarkista aina samat viisi asiaa. Katso syke, rytmin säännöllisyys, P-aallot, PQ-aika (PR-aika) ja QRS-kompleksin leveys.\n\nTUTUSTU 34 RYTMIIN\n\nVertaa simuloituja EKG-käyriä rinnakkain nopeudella 25 mm/s. Miten eteisvärinä eroaa eteislepatuksesta? Etene sinusrytmistä kammiorytmeihin, eteis-kammiokatkoksiin ja tahdistettuihin rytmeihin. Rytmikorteista löydät tuntomerkit, syyt, mahdolliset oireet, käytännön vinkit ja lähteet.\n\nMITEN TOIMIT SEURAAVAKSI?\n\nHarjoittele päätöksentekoa 7 simuloidussa potilastapauksessa. Potilaan tila ja EKG muuttuvat, ja saat jokaisen valinnan jälkeen perustelut. Mukana on sydänpysähdyksiä, joissa rytmi on defibrilloitava tai ei-defibrilloitava, kapea- ja leveäkompleksisia takykardioita, nopea eteisvärinä, pitkään QT-aikaan liittyvä kääntyvien kärkien takykardia sekä sydänkatkokseen liittyvä bradykardia.\n\nHARJOITTELE OMAAN TAHTIIN\n\nKokeile päivän rytmiä, valitse eri aiheiden kysymyksiä tai kertaa virheitäsi sopivin väliajoin. Tarkista keskeiset tuntomerkit taskukortista. Kokeessa vastaat 20 kysymykseen 12 minuutissa ilman vihjeitä.\n\nMontako rytmiä tunnistat 60 sekunnissa? Vastaa oikein monta kertaa peräkkäin ja kerää kokemuspisteitä (XP), tähtiä, merkkejä ja rytmikortteja. Tee päivän tehtävät, avaa palkintoarkku ja etene viikkoliigoissa pronssista timanttiin.\n\nRhythmo on opetuskäyttöön tarkoitettu simulaatio lääketieteen ja hoitotyön opiskelijoille, ensihoitajille ja kaikille EKG:n tulkinnasta kiinnostuneille.\n\nTietosuojakäytäntö: https://grkmcomert.github.io/rythmo/privacy.html\nKäyttöehdot (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Rytmiatlaksessa on nyt 34 rytmiä. Kokeile uusia EKG-tehtäviä, vertaa käyriä rinnakkain ja harjoittele päätöksentekoa vuorovaikutteisissa potilastapauksissa.",
   "captions": [
     [
-      "Opi EKG pelaamalla",
+      "Opi EKG:tä pelaamalla",
       "Hauskat, lyhyet oppitunnit, 5 min päivässä"
     ],
     [
-      "Aidot monitoriliuskat",
-      "23 rytmiä livenä, oikeassa mittakaavassa"
+      "EKG kuin monitorissa",
+      "34 rytmiä nopeudella 25 mm/s"
     ],
     [
-      "Opi ja voita tietokilpailu",
-      "Jokainen oppitunti opettaa ensin, sitten kysyy"
+      "Testaa oppimasi",
+      "Ensin selitys, sitten kysymykset"
     ],
     [
       "Ansaitse XP:tä, kerää tähtiä",
-      "Pidä putkesi, avaa merkkejä"
+      "Jatka harjoitteluputkea ja kerää merkkejä"
     ],
     [
-      "Nouse tulostaululla",
+      "Nouse tuloslistalla",
       "Viikoittainen kisa muiden oppijoiden kanssa"
     ]
   ]

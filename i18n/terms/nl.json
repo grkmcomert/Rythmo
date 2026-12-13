@@ -1,0 +1,43 @@
+{
+  "names": {
+    "nsr": "Normaal sinusritme",
+    "sinBrady": "Sinusbradycardie",
+    "sinTachy": "Sinustachycardie",
+    "sinArr": "Sinusaritmie",
+    "sinPause": "Sinuspauze (sinusarrest)",
+    "pac": "Atriale extrasystole",
+    "wap": "Zwervende atriale pacemaker",
+    "mat": "Multifocale atriale tachycardie",
+    "at": "Atriale tachycardie",
+    "af": "Atriumfibrilleren",
+    "flutter": "Atriumflutter",
+    "svt": "Supraventriculaire tachycardie",
+    "junctional": "Junctioneel (nodaal) ritme",
+    "pjc": "Junctionele extrasystole",
+    "accJunc": "Versneld junctioneel ritme",
+    "pvc": "Ventriculaire extrasystole",
+    "bigeminy": "Ventriculaire bigeminie",
+    "trigeminy": "Ventriculaire trigeminie",
+    "nsvt": "Niet-aanhoudende ventriculaire tachycardie",
+    "idio": "Idioventriculair ritme",
+    "aivr": "Versneld idioventriculair ritme",
+    "vt": "Ventriculaire tachycardie",
+    "polyVT": "Polymorfe ventriculaire tachycardie",
+    "torsades": "Torsades de pointes",
+    "vf": "Ventrikelfibrilleren",
+    "asystole": "Asystolie",
+    "pea": "Pulseloze elektrische activiteit",
+    "agonal": "Agonaal ritme",
+    "av1": "Eerstegraads atrioventriculair blok",
+    "mobitz1": "Tweedegraads atrioventriculair blok, type Mobitz I (Wenckebach)",
+    "mobitz2": "Tweedegraads atrioventriculair blok, type Mobitz II",
+    "av2to1": "2:1-atrioventriculair blok",
+    "av3": "Compleet atrioventriculair blok (derdegraads)",
+    "paced": "Pacemakerritme"
+  },
+  "sources": [
+    "https://www.ecgpedia.org/A4/ECGpedia_NL_versie2026.pdf",
+    "https://nl.ecgpedia.org/wiki/ectopische_slagen",
+    "https://www.hartstichting.nl/hart-en-vaatziekten/hartritmestoornis/av-blok"
+  ]
+}

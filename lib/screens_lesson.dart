@@ -13,6 +13,7 @@ import 'game.dart';
 import 'l10n.dart';
 import 'lesson_interactions.dart';
 import 'mascot.dart';
+import 'lesson_copy.dart';
 import 'reminders.dart';
 import 'rhythms.dart';
 import 'rhythm_name.dart';
@@ -241,7 +242,16 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   String _feedback(Question q, bool ok) {
-    if (!_guided || ok || q.kind != QKind.trace) return q.explain;
+    if (ok) return q.explain;
+    if (!_guided && _sel != null) {
+      final id = q.pickIds.isNotEmpty ? q.pickIds[_sel!] : q.optionRhythmId(_sel!);
+      final picked = id == null ? null : rhythmById(id);
+      if (picked != null && picked.clue.isNotEmpty) {
+        final choice = t('{0} seçtin.', 'You chose {0}.', [picked.name]);
+        return '$choice ${picked.clue}\n\n${q.explain}';
+      }
+    }
+    if (!_guided || q.kind != QKind.trace || q.options.length == 3) return q.explain;
     final picked = BeatPart.values[_sel!];
     final choice = t('{0} seçtin.', 'You chose {0}.', [picked.title]);
     return '$choice ${picked.event} ${q.explain}';
@@ -281,7 +291,7 @@ class _LessonScreenState extends State<LessonScreen> {
           gold = true;
           _goldSaved = true;
         }
-        if (!q.retry) _queue.add(q.asRetry(reorder: _plan != null));
+        if (!q.retry) _queue.add(q.asRetry(reorder: true));
       }
     });
     Progress.i.recordAnswer(q.tag, ok);
@@ -304,7 +314,7 @@ class _LessonScreenState extends State<LessonScreen> {
     final parts = <String>[
       _resultTitle(ok),
       if (!ok) t('Doğru cevap: {0}', 'Correct answer: {0}', [_rightText(q)]),
-      if (_guided) _feedback(q, ok),
+      _feedback(q, ok),
     ];
     SemanticsService.sendAnnouncement(View.of(context), parts.join(' '), Directionality.of(context));
   }
@@ -616,7 +626,7 @@ class _LessonScreenState extends State<LessonScreen> {
               ),
               const SizedBox(width: 14),
               if (_guided)
-                Text(_inIntro ? '${_page + 1} / $_pages' : '${_i + 1} / ${_queue.length}', textDirection: TextDirection.ltr, style: Txt.small.copyWith(color: C.englishName))
+                Text(_inIntro ? '${_page + 1} / ${_teach.length}' : '${_i + 1} / ${_queue.length}', textDirection: TextDirection.ltr, style: Txt.small.copyWith(color: C.englishName))
               else GestureDetector(
                 onTap: _bonusHeart,
                 behavior: HitTestBehavior.opaque,
@@ -671,7 +681,7 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget _body() {
     final q = _q;
     return ListView(key: ValueKey(_i), padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.xl), children: [
-      if (q.retry && _plan != null)
+      if (q.retry)
         Padding(
           padding: const EdgeInsets.only(bottom: Space.sm),
           child: Text(t('Son tur · Bir kez daha', 'Review · One more try'), style: Txt.small.copyWith(color: C.englishName)),
@@ -693,7 +703,7 @@ class _LessonScreenState extends State<LessonScreen> {
           choices: q.options, order: _order, checked: _checked,
           onSelect: _select, onUndo: _undoOrder,
         ),
-      if (_guided && q.kind == QKind.trace)
+      if (_guided && q.kind == QKind.trace && q.options.length != 3)
         _BeatDiagram(height: 186, focus: _checked ? BeatPart.values[q.answer] : null, choice: _sel,
           recap: _checked, showLetters: false, onTap: _checked ? null : _select)
       else if (q.kind == QKind.trace)

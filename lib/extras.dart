@@ -483,7 +483,7 @@ String challengeText(int score) => t(
 // ───────────────────────────── Resüsitasyon protokolü ─────────────────────────────
 // Veriler ve ülke tespiti: lib/protocols.dart
 
-/// Açılışta bir kez: cihaz ülkesinden kılavuz bulunamadıysa kullanıcıya ülkesini sorar.
+/// Açılışta ülke belirlenemediyse kullanıcıya bir kez sorar.
 Future<void> askProtocolCountry(BuildContext context) async {
   if (!needsProtocolCountry) return;
   await Progress.i.setProtocolAsked();
@@ -514,11 +514,11 @@ class _RegionSheet extends StatelessWidget {
     return Container(
       height: MediaQuery.of(context).size.height * .86,
       decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(Corners.pill))),
-      child: Column(children: [
+      child: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.xl), children: [
         const SizedBox(height: 12),
-        Container(width: 44, height: 5, decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(3))),
+        Center(child: Container(width: 44, height: 5, decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(3)))),
         Padding(
-          padding: const EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, Space.xs),
+          padding: const EdgeInsets.only(top: Space.md, bottom: Space.xs),
           child: Row(children: [
             const Icon(Icons.public_rounded, color: C.heart, size: 26),
             const SizedBox(width: 8),
@@ -526,51 +526,69 @@ class _RegionSheet extends StatelessWidget {
           ]),
         ),
         Padding(
-          padding: const EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, Space.sm),
+          padding: const EdgeInsets.only(bottom: Space.sm + Space.xs),
           child: Text(
             firstAsk
-                ? t('Ülkeni bulamadık. Kalp durması ilaçlarının zamanı ve dozları ülkenin kılavuzuna göre değişir; seçimini daha sonra Profil’den değiştirebilirsin.',
+                ? t('Ülkeni belirleyemedik. Çalıştığın ülkeyi seçerek ilgili kılavuzu görebilirsin. Seçimini daha sonra Profil’den değiştirebilirsin.',
                     'We couldn’t detect your country. The timing and doses of cardiac arrest drugs follow your country’s guideline; you can change this later in Profile.')
                 : t('Kalp durması ilaçlarının zamanı ve dozları ülkenin kılavuzuna göre değişir.', 'The timing and doses of cardiac arrest drugs follow your country’s guideline.'),
             style: Txt.bodySoft,
           ),
         ),
-        Expanded(
-          child: ListView(padding: const EdgeInsets.fromLTRB(Space.lg, Space.xs, Space.lg, Space.xl), children: [
-            for (final r in kProtocolRegions.where((r) => !r.isManual)) ...[
-              _regionChoice(context, r, r.name, cur),
-              const SizedBox(height: 8),
-            ],
-            // Ülkesi listede yoksa ya da ülkesinin kılavuzunu kullanmıyorsa kılavuzu kendisi seçer.
-            Padding(
-              padding: const EdgeInsets.fromLTRB(2, Space.md, 2, Space.sm),
-              child: Text(t('Ülken listede yok mu? Kılavuzunu kendin seç', 'Country not listed? Choose your guideline'), style: Txt.h3),
-            ),
-            for (final r in kProtocolRegions.where((r) => r.isManual)) ...[
-              _regionChoice(context, r, guidelineFullName(r.guideline), cur),
-              const SizedBox(height: 8),
-            ],
-          ]),
+        for (final r in kProtocolRegions.where((r) => !r.isManual)) ...[
+          _regionChoice(context, r, r.name, cur),
+          const SizedBox(height: 8),
+        ],
+        Padding(
+          padding: const EdgeInsets.fromLTRB(2, Space.md, 2, Space.sm),
+          child: Text(t('Ülken listede yok mu? Kılavuzunu kendin seç', 'Country not listed? Choose your guideline'), style: Txt.h3),
         ),
+        for (final r in kProtocolRegions.where((r) => r.isManual)) ...[
+          _regionChoice(context, r, guidelineFullName(r.guideline!), cur),
+          const SizedBox(height: 8),
+        ],
       ]),
     );
   }
 
-  Widget _regionChoice(BuildContext context, ProtocolRegion r, String label, String? cur) => _Choice(
-        state: r.id == cur ? 2 : 0,
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-        onTap: () {
-          Audio.tap();
-          Navigator.of(context).pop(r.id);
-        },
-        child: Row(children: [
-          RegionFlags(r.id),
-          const SizedBox(width: 12),
-          Expanded(child: Text(label, style: ts(15, 800, C.ink, 1.25))),
-          const SizedBox(width: 10),
-          _GuidelineTag(r.guideline, active: r.id == cur),
-        ]),
-      );
+  Widget _regionChoice(BuildContext context, ProtocolRegion r, String label, String? cur) {
+    final source = r.displaySource;
+    return Row(
+      key: ValueKey('protocol-region-${r.id}'),
+      children: [
+        Expanded(
+          child: _Choice(
+            state: r.id == cur ? 2 : 0,
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            onTap: () {
+              Audio.tap();
+              Navigator.of(context).pop(r.id);
+            },
+            child: Row(children: [
+              RegionFlags(r.id),
+              const SizedBox(width: 12),
+              Expanded(child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 10,
+                runSpacing: 4,
+                children: [
+                  Text(label, style: ts(15, 800, C.ink, 1.25)),
+                  if (r.guideline case final g?) _GuidelineTag(g, active: r.id == cur),
+                ],
+              )),
+            ]),
+          ),
+        ),
+        if (source != null)
+          IconButton(
+            tooltip: source.title,
+            onPressed: () => openLink(source.url),
+            icon: const Icon(Icons.open_in_new_rounded),
+          ),
+      ],
+    );
+  }
 }
 
 /// Bölgenin bayrakları (bir ya da iki), sabit genişlikte: liste satırlarındaki adlar hizalı kalır.
@@ -600,9 +618,8 @@ class _GuidelineTag extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         constraints: const BoxConstraints(minWidth: 64),
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-        alignment: Alignment.center,
         decoration: BoxDecoration(color: active ? C.mint : C.line, borderRadius: BorderRadius.circular(8)),
-        child: Text(guidelineName(guideline), style: ts(12, 900, active ? Colors.white : C.inkSoft, 1)),
+        child: Text(guidelineName(guideline), textAlign: TextAlign.center, style: ts(12, 900, active ? Colors.white : C.inkSoft, 1)),
       );
 }
 
@@ -619,9 +636,9 @@ class ProtocolScreen extends StatelessWidget {
           final region = currentProtocolRegion;
           final cur = currentProtocol;
           // Etkin kılavuz en üstte, diğerleri karşılaştırma için altında.
-          final order = [cur, ...kGuidelines.where((g) => g != cur)];
+          final order = [if (cur != null) cur, ...kGuidelines.where((g) => g != cur)];
           return ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 28), children: [
-            Text(
+            if (cur == null) Text(localProtocolNotice, style: Txt.bodySoft) else Text(
               t('Kalp durması ilaçlarının zamanı ve bazı dozlar ülkenin izlediği kılavuza göre değişir. Çalıştığın ülkeyi seç: kılavuzun burada ve vaka alıştırmalarında öne çıkar. Dersler AHA ve ERC’yi gösterir.',
                   'The timing of cardiac arrest drugs and some doses depend on the guideline your country follows. Pick the country you work in: your guideline is highlighted here and in case drills. Lessons show AHA and ERC.'),
               style: Txt.bodySoft,
@@ -637,14 +654,20 @@ class ProtocolScreen extends StatelessWidget {
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(region?.name ?? t('Ülke seçilmedi', 'No country selected'), style: ts(15, 900, C.ink, 1.25)),
                     const SizedBox(height: 2),
-                    Text(t('Kılavuz: {0}', 'Guideline: {0}', [guidelineName(cur)]), style: ts(13, 700, C.inkSoft, 1.3)),
+                    if (cur != null) Text(t('Kılavuz: {0}', 'Guideline: {0}', [guidelineName(cur)]), style: ts(13, 700, C.inkSoft, 1.3)),
                   ]),
                 ),
-                Text(t('DEĞİŞTİR', 'CHANGE'), style: ts(13, 900, C.mintDark, 1)),
+                Flexible(child: Text(t('DEĞİŞTİR', 'CHANGE'), style: ts(13, 900, C.mintDark, 1))),
               ]),
             ),
             const SizedBox(height: 18),
-            for (final r in kProtocolRows) ...[
+            if (region?.displaySource case final source?)
+              TextButton.icon(
+                onPressed: () => openLink(source.url),
+                icon: const Icon(Icons.open_in_new_rounded),
+                label: Text(source.title),
+              ),
+            if (cur != null) for (final r in kProtocolRows) ...[
               Panel(
                 raised: false,
                 radius: Corners.card,
@@ -677,7 +700,7 @@ class ProtocolScreen extends StatelessWidget {
 // ───────────────────────────── Pro araçları (alıştırma sekmesi) ─────────────────────────────
 
 /// Seçili dilde vaka antrenmanı içeriği var mı?
-bool get caseSimAvailable => kCaseLangs.contains(Lang.i.code);
+bool get caseSimAvailable => hasCaseLessons(Lang.i.code);
 
 /// Sınav için en az bu kadar öğrenilmiş ritim gerekir.
 const kExamMinRhythms = 4;
@@ -1373,6 +1396,7 @@ class _CaseScreenState extends State<CaseScreen> {
   int _correct = 0;
   bool _done = false;
   late List<int> _order;
+  final _missedStages = <int>[];
 
   @override
   void initState() {
@@ -1394,6 +1418,7 @@ class _CaseScreenState extends State<CaseScreen> {
   void _check() {
     if (_sel == null || _checked) return;
     final ok = _order[_sel!] == 0;
+    if (!ok) _missedStages.add(_stage);
     setState(() {
       _checked = true;
       if (ok) _correct++;
@@ -1477,7 +1502,11 @@ class _CaseScreenState extends State<CaseScreen> {
             ]),
           ),
           const SizedBox(height: 14),
-          Text(s.question, style: ts(18, 900, C.ink, 1.3)),
+          Row(children: [
+            Sticker(!_checked ? 'm_doctor' : _order[_sel!] == 0 ? 'm_party' : 'm_book', size: 52),
+            const SizedBox(width: Space.sm),
+            Expanded(child: Text(s.question, style: ts(18, 900, C.ink, 1.3))),
+          ]),
           const SizedBox(height: 12),
           for (var i = 0; i < _order.length; i++)
             Padding(
@@ -1519,6 +1548,16 @@ class _CaseScreenState extends State<CaseScreen> {
       Center(child: Sticker(_correct == total ? 'm_trophy' : 'm_doctor', size: 160, float: true)),
       const SizedBox(height: 8),
       Text(t('Vaka tamam', 'Case complete'), style: Txt.h1, textAlign: TextAlign.center),
+      for (final index in _missedStages)
+        ExpansionTile(
+          title: Text(widget.study.stages[index].question, style: Txt.h3),
+          childrenPadding: const EdgeInsets.only(bottom: Space.md),
+          children: [
+            Text(widget.study.stages[index].options.first, style: Txt.h3),
+            const SizedBox(height: Space.sm),
+            Text(widget.study.stages[index].explain, style: Txt.body),
+          ],
+        ),
       const SizedBox(height: 6),
       Text(t('{0} / {1} doğru karar · +{2} XP', '{0} of {1} right calls · +{2} XP', [_correct, total, 5 + _correct * 3]), style: Txt.bodySoft, textAlign: TextAlign.center),
       const SizedBox(height: 18),

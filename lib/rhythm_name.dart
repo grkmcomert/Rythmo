@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'l10n.dart';
+import 'lesson_copy.dart';
 import 'rhythms.dart';
 import 'theme.dart';
 
@@ -29,14 +30,20 @@ class RhythmNameText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final primary = Text(text, style: style ?? Txt.body, textAlign: textAlign);
-    if (Lang.i.code == 'en') return primary;
+    final alias = rhythmId == null || rhythmById(rhythmId!)?.name != text
+        ? null
+        : rhythmAlias(rhythmId);
+    final showAlias =
+        alias != null && !text.toLowerCase().contains(alias.toLowerCase());
     final ids = [
       if (rhythmId case final id?) id,
       ...additionalRhythmIds,
       if (findMentions) ...rhythmIdsNamedIn(text),
     ];
-    final english = englishRhythmNames(ids, visibleText: text);
-    if (english.isEmpty) return primary;
+    final english = Lang.i.code == 'en'
+        ? ''
+        : englishRhythmNames(ids, visibleText: text);
+    if (english.isEmpty && !showAlias) return primary;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -46,12 +53,15 @@ class RhythmNameText extends StatelessWidget {
       children: [
         primary,
         const SizedBox(height: 2),
-        Text(
-          english,
-          style: ts(13, 700, C.englishName),
-          textAlign: textAlign,
-          textDirection: TextDirection.ltr,
-        ),
+        if (showAlias)
+          Text(alias, style: ts(14, 800, C.grapeDark), textAlign: textAlign),
+        if (english.isNotEmpty)
+          Text(
+            english,
+            style: ts(13, 700, C.englishName),
+            textAlign: textAlign,
+            textDirection: TextDirection.ltr,
+          ),
       ],
     );
   }

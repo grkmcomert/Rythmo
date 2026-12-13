@@ -19,7 +19,7 @@ void main(List<String> args) {
   final errors = <String>[];
   final warnings = <String>[];
 
-  final expanded = kExpandedLocaleCodes.contains(code)
+  final expanded = usesExpandedCatalog(code)
       ? (jsonDecode(File('$root/i18n/rework_catalog.json').readAsStringSync()) as List)
           .cast<Map<String, dynamic>>()
       : null;

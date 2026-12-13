@@ -1,12 +1,16 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:rythmo/expanded_locale_codes.dart';
 import 'package:rythmo/extras.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/protocols.dart';
 import 'package:rythmo/state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<String> _guideline(WidgetTester tester, {required String lang, String? country, String saved = ''}) async {
+Future<String?> _guideline(WidgetTester tester, {required String lang, String? country, String saved = ''}) async {
   SharedPreferences.setMockInitialValues({'protocol': saved});
   await Progress.i.load();
   Lang.i.debugUse(lang, const {});
@@ -16,6 +20,79 @@ Future<String> _guideline(WidgetTester tester, {required String lang, String? co
 }
 
 void main() {
+  testWidgets('19 çalışma ülkesi, doz tablosu ve vaka notu dil değişiminden bağımsız', (tester) async {
+    const countries = {
+      'bn': 'bd', 'ca': 'es', 'cs': 'cz', 'da': 'dk', 'el': 'gr',
+      'fi': 'fi', 'he': 'il', 'hr': 'hr', 'hu': 'hu', 'ms': 'my',
+      'nb': 'no', 'pt-PT': 'pt', 'ro': 'ro', 'sk': 'sk', 'sl': 'si',
+      'th': 'th', 'uk': 'ua', 'ur': 'pk', 'vi': 'vn',
+    };
+    expect(kAllLangs.map((lang) => lang.code), containsAll(countries.keys));
+    await _guideline(tester, lang: 'uk', country: 'DE');
+    expect(currentProtocol, 'erc');
+    for (final entry in countries.entries) {
+      final id = entry.value;
+      final region = detectProtocolRegion(id.toUpperCase())!;
+      expect(region.id, id);
+      expect(protocolRegionFlags(id), [id]);
+      expect(region.countryName, isNotEmpty);
+      expect(Uri.parse(region.source!.url).scheme, 'https');
+      await Progress.i.setProtocol(id);
+      final ui = jsonDecode(File('i18n/work/${entry.key}/ui.json').readAsStringSync()) as Map<String, dynamic>;
+      Lang.i.debugUse(entry.key, ui);
+      await Progress.i.load();
+      expect(currentProtocolRegion, same(region));
+      expect(protocolLabel, contains(region.name));
+      expect(needsProtocolCountry, isFalse);
+      if (region.guideline == null) {
+        expect(protocolNote(), localProtocolNotice);
+      } else {
+        expect(protocolNote(), contains(guidelineName(region.guideline!)));
+        expect(kProtocolRows.every((r) => r.values[currentProtocol] != null), isTrue);
+      }
+      await Progress.i.setProtocol('other_aha');
+      Lang.i.debugUse('en', const {});
+      await Progress.i.load();
+      expect(currentProtocolRegion?.id, 'other_aha');
+      expect(protocolNote(), contains('AHA'));
+    }
+  });
+
+  testWidgets('taslak dillerde dar ekran ve büyük yazıyla ülke seçimi', (tester) async {
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    addTearDown(() => Lang.i.debugUse('en', const {}));
+    await _guideline(tester, lang: 'en', country: 'ZZ');
+    for (final code in kDraftCatalogCodes) {
+      final ui = jsonDecode(File('i18n/work/$code/ui.json').readAsStringSync()) as Map<String, dynamic>;
+      Lang.i.debugUse(code, ui);
+      await tester.pumpWidget(MaterialApp(
+        key: ValueKey(code),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1.5)),
+          child: Directionality(
+            textDirection: Lang.i.rtl ? TextDirection.rtl : TextDirection.ltr,
+            child: child!,
+          ),
+        ),
+        home: const ProtocolScreen(),
+      ));
+      await tester.pumpAndSettle();
+      final context = tester.element(find.byType(ProtocolScreen));
+      final choice = pickProtocolRegion(context, firstAsk: true);
+      await tester.pumpAndSettle();
+      final row = find.byKey(const ValueKey('protocol-region-tr'));
+      await tester.scrollUntilVisible(row, 200, scrollable: find.byType(Scrollable).last);
+      await tester.pumpAndSettle();
+      expect(row.hitTestable(), findsOneWidget, reason: code);
+      expect(tester.takeException(), isNull, reason: code);
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pumpAndSettle();
+      expect(await choice, isFalse);
+    }
+  });
+
   testWidgets('Japonya ve Kore kullanıcısı AHA’ya düşmez', (tester) async {
     expect(await _guideline(tester, lang: 'ja', country: 'JP'), 'jrc');
     expect(await _guideline(tester, lang: 'ja'), 'jrc'); // cihazda ülke yok: dilden
@@ -44,12 +121,47 @@ void main() {
     expect(detectProtocolRegion(''), isNull);
   });
 
+  test('yerel ALS belgeleri ait oldukları ülkeye bağlanır', () {
+    final greece = detectProtocolRegion('GR')!;
+    expect(greece.guideline, 'erc');
+    expect(Uri.parse(greece.source!.url).host, 'eekaa.org');
+
+    for (final (country, host) in [
+      ('FI', 'www.kaypahoito.fi'),
+      ('MY', 'www.moh.gov.my'),
+      ('TH', 'thaicpr.org'),
+      ('IL', 'www.mdais.org'),
+      ('BD', 'hospitaldghs.gov.bd'),
+    ]) {
+      final region = detectProtocolRegion(country)!;
+      expect(region.id, country.toLowerCase());
+      expect(region.guideline, isNull, reason: country);
+      expect(Uri.parse(region.source!.url).host, host, reason: country);
+    }
+  });
+
+  test('İspanya kaynağı arayüz diline göre açılır', () {
+    final spain = detectProtocolRegion('ES')!;
+    expect(spain.id, 'es');
+    expect(spain.guideline, 'erc');
+    addTearDown(() => Lang.i.debugUse('en', const {}));
+    Lang.i.debugUse('ca', const {});
+    expect(spain.displaySource!.url, endsWith('/catala2025/'));
+    Lang.i.debugUse('es', const {});
+    expect(spain.displaySource!.url, endsWith('/guias-erc-2025-en-castellano/'));
+  });
+
   test('bölgeler tekil ve her ülke tek bölgede', () {
     final ids = kProtocolRegions.map((r) => r.id).toList();
     expect(ids.toSet().length, ids.length);
     final seen = <String>{};
     for (final r in kProtocolRegions) {
-      expect(kGuidelines, contains(r.guideline));
+      if (r.guideline == null) {
+        expect(r.isManual, isFalse);
+        expect(r.countryName, isNotEmpty);
+      } else {
+        expect(kGuidelines, contains(r.guideline));
+      }
       for (final c in r.countries) {
         expect(c, c.toLowerCase());
         expect(seen.add(c), isTrue, reason: '$c iki bölgede');
@@ -60,7 +172,7 @@ void main() {
   testWidgets('kılavuz elle seçilir: ülke tespitini ezer', (tester) async {
     for (final g in kGuidelines) {
       expect(await _guideline(tester, lang: 'tr', country: 'TR', saved: 'other_$g'), g);
-      expect(await _guideline(tester, lang: 'es'), 'aha'); // ülke bilinmiyor, seçim yok: varsayılan
+      expect(await _guideline(tester, lang: 'es'), isNull); // Ülke bilinmiyorsa kılavuz varsayılmaz.
       expect(await _guideline(tester, lang: 'es', saved: 'other_$g'), g);
       expect(needsProtocolCountry, isFalse);
       expect(protocolLabel, contains(guidelineName(g)));
@@ -80,13 +192,42 @@ void main() {
     await tester.tap(find.text('aç'));
     await tester.pumpAndSettle();
     expect(find.text('Türkiye'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Japan Resuscitation Council'), 200, scrollable: find.byType(Scrollable).last);
-    expect(find.text('Ülken listede yok mu? Kılavuzunu kendin seç'), findsOneWidget);
+    final manualHeading = find.text('Ülken listede yok mu? Kılavuzunu kendin seç');
+    await tester.scrollUntilVisible(manualHeading, 200);
+    expect(manualHeading.hitTestable(), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Japan Resuscitation Council'), 200);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Japan Resuscitation Council'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Japan Resuscitation Council'));
     await tester.pumpAndSettle();
     expect(Progress.i.protocol, 'other_jrc');
     expect(currentProtocol, 'jrc');
     expect(protocolLabel, 'Başka bir ülke (JRC)');
+  });
+
+  testWidgets('ülke bilinmiyorsa ilk seçimde Vietnam ve sağlık kaynağı görünür', (tester) async {
+    await _guideline(tester, lang: 'en', country: 'ZZ');
+    await tester.pumpWidget(MaterialApp(
+      home: Builder(builder: (context) => TextButton(
+        onPressed: () => askProtocolCountry(context),
+        child: const Text('Open'),
+      )),
+    ));
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    expect(find.text('Which country do you work in?'), findsOneWidget);
+    final vietnam = find.byKey(const ValueKey('protocol-region-vn'));
+    await tester.scrollUntilVisible(vietnam, 300);
+    expect(find.descendant(of: vietnam, matching: find.byType(IconButton)), findsOneWidget);
+    await tester.tap(find.text('Việt Nam'));
+    await tester.pumpAndSettle();
+    expect(Progress.i.protocol, 'vn');
+    expect(currentProtocol, isNull);
+    expect(needsProtocolCountry, isFalse);
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    expect(find.text('Which country do you work in?'), findsNothing);
   });
 
   test('her bölgenin bayrağı var; AB bayrağı ve ülke bayrakları doğru', () {
@@ -117,11 +258,11 @@ void main() {
 
   test('ülkeler doğru kılavuza gider', () {
     const want = {
-      'tr': 'erc', 'de': 'erc', 'fr': 'erc', 'it': 'erc', 'es': 'erc', 'pl': 'erc', 'se': 'erc', 'ua': 'erc', 'gb': 'erc', //
+      'tr': 'erc', 'de': 'erc', 'fr': 'erc', 'it': 'erc', 'es': 'erc', 'pl': 'erc', 'se': 'erc', 'ua': null, 'no': null, 'my': null, 'pk': null, 'hr': 'erc', 'si': 'erc', 'gb': 'erc', //
       'ie': 'erc', 'ru': 'erc', 'us': 'aha', 'ca': 'aha', 'mx': 'aha', 'ar': 'aha', 'br': 'aha', 'sa': 'aha', 'eg': 'aha', //
       'in': 'aha', 'cn': 'aha', 'tw': 'aha', 'sg': 'aha', 'jp': 'jrc', 'kr': 'kacpr', 'au': 'anzcor', 'nz': 'anzcor',
     };
-    want.forEach((cc, g) => expect(detectProtocolRegion(cc)?.guideline, g, reason: cc));
+    want.forEach((cc, g) => expect(detectProtocolRegion(cc)!.guideline, g, reason: cc));
   });
 
   test('bulut değerleri: eski aha/erc ve bölge kimlikleri geçerli', () {

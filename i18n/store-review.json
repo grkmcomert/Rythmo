@@ -1,0 +1,573 @@
+{
+  "scope": "First AI review against i18n/store/en-US.json and tr.json. 6 metadata fields and 10 caption strings counted separately per draft, outside the app catalog. No clinical approval, independent sign-off, or store publishing. The Turkish reference resolves the older English screenshot count of 23 to 34 simulated rhythms. Draft descriptions follow current source copy, including the privacy and EULA links.",
+  "languages": {
+    "bn": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]"
+      ]
+    },
+    "ca": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][1]",
+        "captions[4][0]"
+      ]
+    },
+    "cs": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ]
+    },
+    "da": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "subtitle",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][1]"
+      ]
+    },
+    "el": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][1]",
+        "captions[3][0]"
+      ]
+    },
+    "fi": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "subtitle",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][1]",
+        "captions[4][0]"
+      ]
+    },
+    "he": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]"
+      ]
+    },
+    "hr": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "subtitle",
+        "description",
+        "captions[1][1]",
+        "captions[4][1]"
+      ]
+    },
+    "hu": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "subtitle",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]"
+      ]
+    },
+    "ms": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[1][1]",
+        "captions[3][1]"
+      ]
+    },
+    "nb": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[1][1]"
+      ]
+    },
+    "pt-PT": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[4][1]"
+      ]
+    },
+    "ro": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][1]",
+        "captions[4][1]"
+      ]
+    },
+    "sk": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[1][1]",
+        "captions[2][1]"
+      ]
+    },
+    "sl": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[1][1]",
+        "captions[4][1]"
+      ]
+    },
+    "th": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "subtitle",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ]
+    },
+    "uk": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[4][1]"
+      ]
+    },
+    "ur": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]"
+      ]
+    },
+    "vi": {
+      "reviewed": [
+        "name",
+        "subtitle",
+        "keywords",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][0]",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[3][0]",
+        "captions[3][1]",
+        "captions[4][0]",
+        "captions[4][1]"
+      ],
+      "changed": [
+        "subtitle",
+        "promotional_text",
+        "description",
+        "release_notes",
+        "captions[0][1]",
+        "captions[1][0]",
+        "captions[1][1]",
+        "captions[2][0]",
+        "captions[2][1]",
+        "captions[4][1]"
+      ]
+    }
+  }
+}

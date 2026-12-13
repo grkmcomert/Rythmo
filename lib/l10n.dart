@@ -42,11 +42,13 @@ const kAllLangs = <AppLang>[
   AppLang('fr', 'Français'),
   AppLang('he', 'עברית', rtl: true),
   AppLang('hi', 'हिन्दी'),
+  AppLang('hr', 'Hrvatski'),
   AppLang('hu', 'Magyar'),
   AppLang('id', 'Bahasa Indonesia'),
   AppLang('it', 'Italiano'),
   AppLang('ja', '日本語'),
   AppLang('ko', '한국어'),
+  AppLang('ms', 'Bahasa Melayu'),
   AppLang('nb', 'Norsk bokmål'),
   AppLang('nl', 'Nederlands'),
   AppLang('pl', 'Polski'),
@@ -55,23 +57,42 @@ const kAllLangs = <AppLang>[
   AppLang('ro', 'Română'),
   AppLang('ru', 'Русский'),
   AppLang('sk', 'Slovenčina'),
+  AppLang('sl', 'Slovenščina'),
   AppLang('sv', 'Svenska'),
   AppLang('th', 'ไทย'),
   AppLang('uk', 'Українська'),
+  AppLang('ur', 'اردو', rtl: true),
   AppLang('vi', 'Tiếng Việt'),
   AppLang('zh-Hans', '简体中文'),
   AppLang('zh-Hant', '繁體中文'),
 ];
 
 /// Dil seçicide, cihaz dili eşleşmesinde ve iOS/Android listelerinde yer alan diller (lib/l10n_ready.dart, i18n_apply üretir).
-final List<AppLang> kLangs = [for (final l in kAllLangs) if (kReadyLangCodes.contains(l.code)) l];
+final _published = [for (final l in kAllLangs) if (kReadyLangCodes.contains(l.code)) l];
+Map<String, Map<String, Object?>> _review = const {};
+
+/// Only the generated review entry point supplies draft translations.
+/// Release builds and automatic locale detection always use published locales.
+void installLocaleReview(Map<String, Map<String, Object?>> drafts) {
+  if (kReleaseMode || drafts.keys.any(kReadyLangCodes.contains)) {
+    throw StateError('Invalid locale review configuration');
+  }
+  _review = Map.unmodifiable(drafts);
+}
+
+bool reviewingLocale(String code) => _review.containsKey(code);
+
+List<AppLang> get kLangs => _review.isEmpty ? _published : [
+  ..._published,
+  for (final l in kAllLangs) if (reviewingLocale(l.code)) l,
+];
 
 AppLang langOf(String code) => kAllLangs.firstWhere((l) => l.code == code, orElse: () => kAllLangs.first);
 
 /// Cihaz yerel ayarını yayınlanmış bir dile eşler; yoksa null (uygulama İngilizce açılır).
 String? matchLocale(Locale l, {List<AppLang>? among}) {
-  final r = _rawMatch(l, among ?? kLangs);
-  return r != null && (among ?? kLangs).any((x) => x.code == r) ? r : null;
+  final r = _rawMatch(l, among ?? _published);
+  return r != null && (among ?? _published).any((x) => x.code == r) ? r : null;
 }
 
 String? _rawMatch(Locale l, List<AppLang> list) {
@@ -109,6 +130,7 @@ String pluralCategory(String code, int n) {
     case 'ko':
     case 'zh':
     case 'th':
+    case 'ms':
     case 'vi':
     case 'id':
       return 'other';
@@ -124,6 +146,15 @@ String pluralCategory(String code, int n) {
       if (m10 == 1 && m100 != 11) return 'one';
       if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'few';
       return 'many';
+    case 'hr':
+      if (m10 == 1 && m100 != 11) return 'one';
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'few';
+      return 'other';
+    case 'sl':
+      if (m100 == 1) return 'one';
+      if (m100 == 2) return 'two';
+      if (m100 == 3 || m100 == 4) return 'few';
+      return 'other';
     case 'pl':
       if (n == 1) return 'one';
       if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'few';
@@ -191,7 +222,9 @@ class Lang extends ChangeNotifier {
 
   Future<void> _apply(String c) async {
     var s = const <String, Object?>{};
-    if (c != 'tr' && c != 'en') {
+    if (reviewingLocale(c)) {
+      s = _review[c]!;
+    } else if (c != 'tr' && c != 'en') {
       try {
         s = (jsonDecode(await rootBundle.loadString('assets/i18n/$c.json')) as Map).cast<String, Object?>();
       } catch (_) {
@@ -204,8 +237,10 @@ class Lang extends ChangeNotifier {
 
   Future<void> set(String c) async {
     await _apply(c);
-    final p = await SharedPreferences.getInstance();
-    await p.setString('lang', c);
+    if (!reviewingLocale(c)) {
+      final p = await SharedPreferences.getInstance();
+      await p.setString('lang', c);
+    }
     notifyListeners();
   }
 

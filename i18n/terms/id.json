@@ -1,0 +1,43 @@
+{
+  "names": {
+    "nsr": "Irama Sinus Normal",
+    "sinBrady": "Bradikardia Sinus",
+    "sinTachy": "Takikardia Sinus",
+    "sinArr": "Aritmia Sinus",
+    "sinPause": "Jeda Sinus (Henti Sinus)",
+    "pac": "Kontraksi Atrium Prematur (Ekstrasistol Atrium)",
+    "mat": "Takikardia Atrium Multifokal",
+    "wap": "Pemacu Atrium Berpindah-pindah",
+    "at": "Takikardia Atrium",
+    "af": "Fibrilasi Atrium",
+    "flutter": "Flutter Atrium (Kepak Atrium)",
+    "svt": "Takikardia Supraventrikular",
+    "junctional": "Irama Junctional (Nodal)",
+    "pjc": "Kontraksi Junctional Prematur",
+    "accJunc": "Irama Junctional Dipercepat",
+    "pvc": "Kontraksi Ventrikel Prematur (Ekstrasistol Ventrikel)",
+    "bigeminy": "Bigemini Ventrikel",
+    "trigeminy": "Trigemini Ventrikel",
+    "idio": "Irama Idioventrikular",
+    "aivr": "Irama Idioventrikular Dipercepat",
+    "vt": "Takikardia Ventrikel",
+    "nsvt": "Takikardia Ventrikel Tidak Menetap",
+    "torsades": "Torsades de Pointes",
+    "polyVT": "Takikardia Ventrikel Polimorfik",
+    "vf": "Fibrilasi Ventrikel",
+    "asystole": "Asistol",
+    "pea": "Aktivitas Listrik Tanpa Nadi",
+    "agonal": "Irama Agonal",
+    "av1": "Blok Atrioventrikular Derajat 1",
+    "mobitz1": "Blok Atrioventrikular Derajat 2 Mobitz I (Wenckebach)",
+    "mobitz2": "Blok Atrioventrikular Derajat 2 Mobitz II",
+    "av2to1": "Blok Atrioventrikular 2:1",
+    "av3": "Blok Atrioventrikular Derajat 3 (Total)",
+    "paced": "Irama Terpacu"
+  },
+  "sources": [
+    "https://www.inaheart.org/wp-content/uploads/2025/10/Pedoman-Tatalaksana-Fibrilasi-Atrium-Nonvalvular.pdf#page=38",
+    "https://inahrs.or.id/storage/app/public/guideline_file/6-64c4b63e1c806.pdf#page=45",
+    "https://litfl.com/ecg-library/diagnosis/"
+  ]
+}

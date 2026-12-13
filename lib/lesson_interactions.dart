@@ -52,6 +52,7 @@ class ReferenceTraceChoices extends StatelessWidget {
         ? (revealed == null ? C.sun : C.heart)
         : Colors.white70;
     return Semantics(
+      key: ValueKey('reference-zone-$index'),
       label: choices[index],
       button: true,
       selected: selectedHere,

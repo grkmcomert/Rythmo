@@ -345,7 +345,7 @@
   {
     "k": "723dcd73",
     "en": "A pulseless agonal rhythm is managed like pulseless electrical activity: no shock, CPR + epinephrine.",
-    "tr": "Ağonal ritim nabızsızsa nabızsız elektriksel aktivite gibi yönetilir: şok yok, CPR + adrenalin.",
+    "tr": "Agonal ritim nabızsızsa nabızsız elektriksel aktivite gibi yönetilir: şok yok, CPR + adrenalin.",
     "ctx": "course.dart:638",
     "part": "course"
   },
@@ -814,7 +814,7 @@
   {
     "k": "48f0b437",
     "en": "At 25 mm/s each small square is 0.04 s. Three squares are 0.12 s and five are 0.20 s.",
-    "tr": "Her küçük kare 0,04 sn: 3 kare 0,12 sn, 5 kare 0,20 sn eder.",
+    "tr": "Kâğıt hızı 25 mm/sn ise her küçük kare 0,04 sn sürer. 3 kare 0,12 sn, 5 kare 0,20 sn eder.",
     "ctx": "course.dart:1221",
     "part": "course"
   },
@@ -4909,7 +4909,7 @@
   {
     "k": "a59894c1",
     "en": "P-wave shapes vary on a patient’s strip. What do you check to distinguish a wandering atrial pacemaker from multifocal atrial tachycardia?",
-    "tr": "Hastanın şeridinde P dalgasının şekli değişiyor. Gezgin atriyal pacemaker ile multifokal atriyal taşikardiyi ayırmak için neyi kontrol edersin?",
+    "tr": "Hastanın şeridinde P dalgasının şekli değişiyor. Gezici atriyal pacemaker ile multifokal atriyal taşikardiyi ayırmak için neyi kontrol edersin?",
     "ctx": "rhythm_lesson_cases.dart:80",
     "part": "ui"
   },
@@ -7856,7 +7856,7 @@
   {
     "k": "1f1137cb",
     "en": "Sinus Pause (Sinus Arrest)",
-    "tr": "Sinüs Durması (Duraklaması)",
+    "tr": "Sinüs Duraklaması (Sinüs Arresti)",
     "ctx": "course: lesson title",
     "part": "course"
   },
@@ -7898,7 +7898,7 @@
   {
     "k": "5cc0ef18",
     "en": "Wandering Atrial Pacemaker",
-    "tr": "Gezgin Atriyal Pacemaker",
+    "tr": "Gezici Atriyal Pacemaker",
     "ctx": "course: lesson title",
     "part": "course"
   },
@@ -7954,21 +7954,21 @@
   {
     "k": "e3be7981",
     "en": "Junctional (Nodal) Rhythm",
-    "tr": "Junctional (Nodal) Ritim",
+    "tr": "Kavşak (Nodal) Ritmi",
     "ctx": "course: lesson title",
     "part": "course"
   },
   {
     "k": "39fc34eb",
     "en": "Premature Junctional Contraction",
-    "tr": "Prematüre Junctional Kontraksiyon",
+    "tr": "Prematüre Kavşak Kontraksiyonu",
     "ctx": "course: lesson title",
     "part": "course"
   },
   {
     "k": "8bfaf59f",
     "en": "Accelerated Junctional Rhythm",
-    "tr": "Akselere Junctional Ritim",
+    "tr": "Akselere Kavşak Ritmi",
     "ctx": "course: lesson title",
     "part": "course"
   },
@@ -8038,7 +8038,7 @@
   {
     "k": "c5e42b93",
     "en": "Non-Sustained Ventricular Tachycardia",
-    "tr": "Kısa Ventriküler Taşikardi Salvosu",
+    "tr": "Süreksiz Ventriküler Taşikardi",
     "ctx": "course: lesson title",
     "part": "course"
   },
@@ -8101,7 +8101,7 @@
   {
     "k": "fe877f2b",
     "en": "Agonal Rhythm",
-    "tr": "Ağonal Ritim",
+    "tr": "Agonal Ritim",
     "ctx": "course: lesson title",
     "part": "course"
   },
@@ -8129,42 +8129,42 @@
   {
     "k": "60776919",
     "en": "1st-Degree Atrioventricular Block",
-    "tr": "1. Derece AV Blok",
+    "tr": "1. Derece Atriyoventriküler Blok",
     "ctx": "course: lesson title",
     "part": "course"
   },
   {
     "k": "f8edb9a9",
     "en": "2nd-Degree Atrioventricular Block Mobitz I (Wenckebach)",
-    "tr": "2. Derece AV Blok Mobitz 1 (Wenckebach)",
+    "tr": "2. Derece Atriyoventriküler Blok Mobitz I (Wenckebach)",
     "ctx": "course: lesson title",
     "part": "course"
   },
   {
     "k": "03e9ffda",
     "en": "2nd-Degree Atrioventricular Block Mobitz II",
-    "tr": "2. Derece AV Blok Mobitz 2",
+    "tr": "2. Derece Atriyoventriküler Blok Mobitz II",
     "ctx": "course: lesson title",
     "part": "course"
   },
   {
     "k": "e7f4180b",
     "en": "2:1 Atrioventricular Block",
-    "tr": "2:1 AV Blok",
+    "tr": "2:1 Atriyoventriküler Blok",
     "ctx": "course: lesson title",
     "part": "course"
   },
   {
     "k": "880d38f2",
     "en": "3rd-Degree (Complete) Atrioventricular Block",
-    "tr": "3. Derece (Tam) AV Blok",
+    "tr": "3. Derece (Tam) Atriyoventriküler Blok",
     "ctx": "course: lesson title",
     "part": "course"
   },
   {
     "k": "24d868ba",
     "en": "Paced Rhythm",
-    "tr": "Pacemaker Ritmi",
+    "tr": "Kalp Pili Ritmi (Pacemaker Ritmi)",
     "ctx": "course: lesson title",
     "part": "course"
   },
@@ -8906,7 +8906,7 @@
   {
     "k": "7e89b21c",
     "en": "An upright P wave before every QRS supports sinus bradycardia. Junctional rhythm can have absent or inverted P waves.",
-    "tr": "En sık karıştığı: junctional ritim. Sinüs bradikardisinde her QRS’in önünde dik bir P var, junctional ritimde yok ya da ters.",
+    "tr": "En sık karıştığı: kavşak ritmi. Sinüs bradikardisinde her QRS’in önünde dik bir P var, kavşak ritminde yok ya da ters.",
     "ctx": "rhythm sinBrady: common mix-up",
     "part": "rhythms"
   },
@@ -9256,7 +9256,7 @@
   {
     "k": "cd85c09f",
     "en": "Medicines or stimulants and other medical conditions can also raise the rate.",
-    "tr": "Hipoksi, pulmoner emboli, anemi.",
+    "tr": "Bazı ilaçlar, uyarıcı maddeler, hipoksi, pulmoner emboli ve anemi de kalp hızını artırabilir.",
     "ctx": "rhythm sinTachy: causes",
     "part": "rhythms"
   },
@@ -10005,7 +10005,7 @@
   {
     "k": "0d9add45",
     "en": "At least three P-wave shapes occur in both examples. A rate below 100 bpm supports wandering atrial pacemaker.",
-    "tr": "En sık karıştığı: multifokal atriyal taşikardi. Gezgin atriyal pacemakerda hız 100’ün altındadır, multifokal atriyal taşikardide üstünde.",
+    "tr": "En sık karıştığı: multifokal atriyal taşikardi. Gezici atriyal pacemakerda hız 100’ün altındadır, multifokal atriyal taşikardide üstünde.",
     "ctx": "rhythm wap: common mix-up",
     "part": "rhythms"
   },
@@ -10054,21 +10054,21 @@
   {
     "k": "a63dc2d5",
     "en": "The rate in wandering atrial pacemaker is below 100 bpm.",
-    "tr": "Gezgin atriyal pacemakerda hız 100/dk’nın altındadır.",
+    "tr": "Gezici atriyal pacemakerda hız 100/dk’nın altındadır.",
     "ctx": "rhythm wap: true/false statement (answer: true)",
     "part": "rhythms"
   },
   {
     "k": "6a4b4a25",
     "en": "Every P wave has the same shape in wandering atrial pacemaker.",
-    "tr": "Gezgin atriyal pacemakerda P dalgaları hep aynı şekildedir.",
+    "tr": "Gezici atriyal pacemakerda P dalgaları hep aynı şekildedir.",
     "ctx": "rhythm wap: true/false statement (answer: false)",
     "part": "rhythms"
   },
   {
     "k": "e79e8fce",
     "en": "Look for at least three P-wave shapes at a rate below 100 bpm.",
-    "tr": "Gezgin atriyal pacemaker ritminde P dalgası en az üç farklı şekilde görünür. Hız 100’ün altındadır.",
+    "tr": "Gezici atriyal pacemaker ritminde P dalgası en az üç farklı şekilde görünür. Hız 100’ün altındadır.",
     "ctx": "rhythm wap: recall clue",
     "part": "rhythms"
   },
@@ -10110,7 +10110,7 @@
   {
     "k": "63fc175c",
     "en": "Any breathing problems or other symptoms need their own assessment.",
-    "tr": "Hız 100’ü aşarsa adı multifokal atriyal taşikardi olur: iki ritmin asıl farkı hızdır.",
+    "tr": "Nefes darlığını ve eşlik eden diğer belirtileri ayrıca değerlendir.",
     "ctx": "rhythm wap: patient presentation",
     "part": "rhythms"
   },
@@ -10761,7 +10761,7 @@
   {
     "k": "a7075d5a",
     "en": "The peripheral pulse can be slower than the ventricular rate displayed on the monitor.",
-    "tr": "Atriyum kasılmadığı için kan durgunlaşıp pıhtı oluşturabilir ve inme riski artar: antikoagülasyon kararı önemlidir.",
+    "tr": "Elle saydığın nabız, monitörde gördüğün ventrikül hızından daha düşük olabilir.",
     "ctx": "rhythm af: patient presentation",
     "part": "rhythms"
   },
@@ -11258,7 +11258,7 @@
   {
     "k": "db07afb1",
     "en": "The rate is 40-60 bpm. At 60-100 it is accelerated junctional, above 100 it is junctional tachycardia.",
-    "tr": "Hız 40-60/dk. 60-100 ise akselere junctional, 100 üstüyse junctional taşikardi.",
+    "tr": "Hız 40-60/dk. 60-100 ise akselere kavşak ritmi, 100 üstüyse kavşak taşikardisi.",
     "ctx": "rhythm junctional: recognition tip",
     "part": "rhythms"
   },
@@ -11279,7 +11279,7 @@
   {
     "k": "9cfe50e9",
     "en": "P waves may be absent, inverted, hidden or follow the QRS. Sinus bradycardia keeps a sinus P before each complex.",
-    "tr": "En sık karıştığı: sinüs bradikardisi. Junctional ritimde P yok, ters ya da QRS’in arkasında.",
+    "tr": "En sık karıştığı: sinüs bradikardisi. Kavşak ritminde P yok, ters ya da QRS’in arkasında.",
     "ctx": "rhythm junctional: common mix-up",
     "part": "rhythms"
   },
@@ -11370,14 +11370,14 @@
   {
     "k": "d2d3085d",
     "en": "In a junctional rhythm the P wave may be inverted or not visible at all.",
-    "tr": "Junctional ritimde P dalgası ters olabilir ya da hiç görülmeyebilir.",
+    "tr": "Kavşak ritminde P dalgası ters olabilir ya da hiç görülmeyebilir.",
     "ctx": "rhythm junctional: true/false statement (answer: true)",
     "part": "rhythms"
   },
   {
     "k": "41f1a1b2",
     "en": "The typical rate of a junctional rhythm is 100-150 bpm.",
-    "tr": "Junctional ritmin tipik hızı 100-150/dk’dır.",
+    "tr": "Kavşak ritminin tipik hızı 100-150/dk’dır.",
     "ctx": "rhythm junctional: true/false statement (answer: false)",
     "part": "rhythms"
   },
@@ -11475,14 +11475,14 @@
   {
     "k": "b4371ac1",
     "en": "A retrograde P wave may sit before the QRS, be hidden in it or appear just after it.",
-    "tr": "P dalgası yok, ters ya da QRS’in arkasında. PR varsa 0,12 sn’den kısa.",
+    "tr": "Geriye doğru iletilen P dalgası QRS’in hemen önünde ya da arkasında görülebilir veya QRS’in içinde gizlenebilir.",
     "ctx": "rhythm pjc: recognition tip",
     "part": "rhythms"
   },
   {
     "k": "126a382c",
     "en": "If a P wave appears just before the complex, the PR interval is shorter than 0.12 s.",
-    "tr": "Ardından kısa bir duraklama olur.",
+    "tr": "P dalgası QRS’in hemen önündeyse PR aralığı 0,12 sn’den kısadır.",
     "ctx": "rhythm pjc: recognition tip",
     "part": "rhythms"
   },
@@ -11503,7 +11503,7 @@
   {
     "k": "63162015",
     "en": "The P wave can be absent, inverted or appear after an early junctional complex. Compare it with an early atrial P wave.",
-    "tr": "En sık karıştığı: prematüre atriyal kontraksiyon. Prematüre junctional kontraksiyonda P yok, ters ya da QRS’in arkasındadır.",
+    "tr": "En sık karıştığı: prematüre atriyal kontraksiyon. Prematüre kavşak kontraksiyonunda P yok, ters ya da QRS’in arkasındadır.",
     "ctx": "rhythm pjc: common mix-up",
     "part": "rhythms"
   },
@@ -11531,14 +11531,14 @@
   {
     "k": "9b08a752",
     "en": "Monitor the pattern if the premature beats are frequent.",
-    "tr": "Sık prematüre junctional kontraksiyonlar junctional ritme dönebilir, izle.",
+    "tr": "Sık prematüre kavşak kontraksiyonları kavşak ritmine dönebilir, izle.",
     "ctx": "rhythm pjc: clinical action",
     "part": "rhythms"
   },
   {
     "k": "826d4351",
     "en": "Examine the early complex and P-wave morphology before deciding its origin.",
-    "tr": "Geniş QRS’li erken atımla karıştırma: prematüre junctional kontraksiyonun QRS’i dardır.",
+    "tr": "Geniş QRS’li erken atımla karıştırma: prematüre kavşak kontraksiyonunun QRS’i dardır.",
     "ctx": "rhythm pjc: clinical precaution",
     "part": "rhythms"
   },
@@ -11587,14 +11587,14 @@
   {
     "k": "2c748d79",
     "en": "The early complex in a premature junctional contraction is usually narrow.",
-    "tr": "Prematüre junctional kontraksiyonda erken gelen atımın QRS’i dardır.",
+    "tr": "Prematüre kavşak kontraksiyonunda erken gelen atımın QRS’i dardır.",
     "ctx": "rhythm pjc: true/false statement (answer: true)",
     "part": "rhythms"
   },
   {
     "k": "3b85c70b",
     "en": "A normal P wave always precedes a premature junctional contraction.",
-    "tr": "Prematüre junctional kontraksiyonda erken atımın önünde her zaman normal şekilli bir P bulunur.",
+    "tr": "Prematüre kavşak kontraksiyonunda erken atımın önünde her zaman normal şekilli bir P bulunur.",
     "ctx": "rhythm pjc: true/false statement (answer: false)",
     "part": "rhythms"
   },
@@ -11650,7 +11650,7 @@
   {
     "k": "585f128a",
     "en": "60–100 bpm",
-    "tr": "60-100/dk (100’ün üstü: junctional taşikardi)",
+    "tr": "60-100/dk (100’ün üstü: kavşak taşikardisi)",
     "ctx": "rhythm accJunc: rate",
     "part": "rhythms"
   },
@@ -11664,7 +11664,7 @@
   {
     "k": "47c8625e",
     "en": "The atrioventricular junction fires faster than the sinus node. The complexes are narrow and regular, and the P waves are absent or inverted.",
-    "tr": "AV düğümü çevresi sinüsten daha hızlı ateşler: ritim düzenli ve dar, P yok ya da ters. Junctional ritimden farkı hızıdır.",
+    "tr": "AV düğümü çevresi sinüsten daha hızlı ateşler: ritim düzenli ve dar, P yok ya da ters. Kavşak ritminden farkı hızıdır.",
     "ctx": "rhythm accJunc: summary",
     "part": "rhythms"
   },
@@ -11678,7 +11678,7 @@
   {
     "k": "68a1080e",
     "en": "Junctional escape is around 40–60 bpm, while an accelerated junctional rhythm is around 60–100 bpm.",
-    "tr": "Junctional ritim 40-60, akselere 60-100, junctional taşikardi 100’ün üstü.",
+    "tr": "Kavşak ritmi 40-60, akselere 60-100, kavşak taşikardisi 100’ün üstü.",
     "ctx": "rhythm accJunc: recognition tip",
     "part": "rhythms"
   },
@@ -11713,7 +11713,7 @@
   {
     "k": "8f63a764",
     "en": "A rate around 60–100 bpm can look normal. Inspect the P waves to distinguish it from sinus rhythm.",
-    "tr": "En sık karıştığı: normal sinüs ritmi. Akselere junctional ritimde P yok ya da ters, hız 60-100 civarı.",
+    "tr": "En sık karıştığı: normal sinüs ritmi. Akselere kavşak ritminde P yok ya da ters, hız 60-100 civarı.",
     "ctx": "rhythm accJunc: common mix-up",
     "part": "rhythms"
   },
@@ -11790,7 +11790,7 @@
   {
     "k": "cc22331b",
     "en": "Junctional tachycardia",
-    "tr": "Junctional taşikardi",
+    "tr": "Kavşak taşikardisi",
     "ctx": "rhythm accJunc: variant name",
     "part": "rhythms"
   },
@@ -11804,21 +11804,21 @@
   {
     "k": "27f48bbb",
     "en": "An accelerated junctional rhythm is usually around 60–100 bpm.",
-    "tr": "Akselere junctional ritmin hızı 60-100/dk civarındadır.",
+    "tr": "Akselere kavşak ritminin hızı 60-100/dk civarındadır.",
     "ctx": "rhythm accJunc: true/false statement (answer: true)",
     "part": "rhythms"
   },
   {
     "k": "d9645db0",
     "en": "A normal upright P wave always precedes every QRS in an accelerated junctional rhythm.",
-    "tr": "Akselere junctional ritimde her QRS’in önünde dik ve normal bir P bulunur.",
+    "tr": "Akselere kavşak ritminde her QRS’in önünde dik ve normal bir P bulunur.",
     "ctx": "rhythm accJunc: true/false statement (answer: false)",
     "part": "rhythms"
   },
   {
     "k": "a21d3eed",
     "en": "It looks junctional, even though the rate is around 60–100 bpm.",
-    "tr": "Junctional ritim görünümü var. Hız normal aralıkta, 60-100/dk.",
+    "tr": "Kavşak ritmi görünümü var. Hız normal aralıkta, 60-100/dk.",
     "ctx": "rhythm accJunc: recall clue",
     "part": "rhythms"
   },
@@ -11972,7 +11972,7 @@
   {
     "k": "f7560834",
     "en": "In suspected acute myocardial infarction, frequent or multifocal early ventricular beats or one falling on the preceding T wave warrant vigilance and readiness for deterioration.",
-    "tr": "Akut miyokart enfarktüsünde sık, çok odaklı ya da R üzerinde T prematüre ventriküler kontraksiyon varsa defibrilatörü hazır tut.",
+    "tr": "Akut miyokart enfarktüsünde erken ventriküler atımlar sık veya çok odaklıysa ya da R dalgası önceki T dalgasının üzerine düşüyorsa defibrilatörü hazır tut.",
     "ctx": "rhythm pvc: clinical action",
     "part": "rhythms"
   },
@@ -12028,14 +12028,14 @@
   {
     "k": "10e3f15a",
     "en": "R-on-T pattern",
-    "tr": "R üzerinde T",
+    "tr": "T dalgası üzerine düşen R",
     "ctx": "rhythm pvc: variant name",
     "part": "rhythms"
   },
   {
     "k": "a58fa04e",
     "en": "The early complex falls on the preceding T wave and may trigger a more serious ventricular rhythm.",
-    "tr": "prematüre ventriküler kontraksiyon bir önceki atımın T dalgasının üstüne biner. Ventriküler taşikardi ve ventriküler fibrilasyonu tetikleyebilir, defibrilatörü hazır tut.",
+    "tr": "Erken gelen QRS kompleksi önceki atımın T dalgası üzerine düşer. Bu durum daha ciddi bir ventriküler aritmiyi tetikleyebilir.",
     "ctx": "rhythm pvc: variant note",
     "part": "rhythms"
   },
@@ -12273,7 +12273,7 @@
   {
     "k": "3733b9e4",
     "en": "Look at medication history, electrolytes and evidence of ischemia when relevant.",
-    "tr": "Digoksin toksisitesi klasik bir nedendir.",
+    "tr": "İlaç öyküsünü ve elektrolitleri gözden geçir. Gerektiğinde iskemi bulgularını araştır.",
     "ctx": "rhythm bigeminy: causes",
     "part": "rhythms"
   },
@@ -12539,14 +12539,14 @@
   {
     "k": "717530a9",
     "en": "Look for spontaneous termination within 30 seconds.",
-    "tr": "Kendiliğinden biter, hasta çoğu zaman kararlıdır.",
+    "tr": "Atak 30 saniye dolmadan kendiliğinden sonlanır.",
     "ctx": "rhythm nsvt: recognition tip",
     "part": "rhythms"
   },
   {
     "k": "c82f137c",
     "en": "Record symptoms and timing. An episode can end before the patient is examined.",
-    "tr": "Sık ya da uzayan salvolar ventriküler taşikardiye ve ventriküler fibrilasyona ilerleyebilir: iskemiyi ve elektrolit bozukluğunu ara.",
+    "tr": "Belirtileri ve atağın zamanını kaydet. Hastayı değerlendirdiğinde atak çoktan bitmiş olabilir.",
     "ctx": "rhythm nsvt: recognition tip",
     "part": "rhythms"
   },
@@ -12560,7 +12560,7 @@
   {
     "k": "8821dda6",
     "en": "Watch the beginning and end. A non-sustained run ends on its own in less than 30 seconds.",
-    "tr": "En sık karıştığı: sürekli ventriküler taşikardi ve ventriküler fibrilasyon. Kısa ventriküler taşikardi salvosu 30 saniyeden kısadır, kendiliğinden biter ve hasta kararlıdır.",
+    "tr": "En sık karıştığı: sürekli ventriküler taşikardi ve ventriküler fibrilasyon. Süreksiz ventriküler taşikardi 30 saniyeden kısadır, kendiliğinden biter ve hasta kararlıdır.",
     "ctx": "rhythm nsvt: common mix-up",
     "part": "rhythms"
   },
@@ -12630,7 +12630,7 @@
   {
     "k": "d414f7ea",
     "en": "Two consecutive ventricular premature beats make a couplet. Three make a triplet.",
-    "tr": "İki ardışık prematüre ventriküler kontraksiyon couplet, üç ardışık triplet. Üçlü kısa ventriküler taşikardi salvosu ölçütünü karşılar.",
+    "tr": "İki ardışık prematüre ventriküler kontraksiyon couplet, üç ardışık triplet. Üçlü süreksiz ventriküler taşikardi ölçütünü karşılar.",
     "ctx": "rhythm nsvt: variant note",
     "part": "rhythms"
   },
@@ -12651,21 +12651,21 @@
   {
     "k": "fde87a3e",
     "en": "Non-sustained ventricular tachycardia ends spontaneously in under 30 seconds.",
-    "tr": "Kısa ventriküler taşikardi salvosu kendiliğinden sonlanır ve 30 saniyeden kısa sürer.",
+    "tr": "Süreksiz ventriküler taşikardi kendiliğinden sonlanır ve 30 saniyeden kısa sürer.",
     "ctx": "rhythm nsvt: true/false statement (answer: true)",
     "part": "rhythms"
   },
   {
     "k": "3318a1f7",
     "en": "Every run of non-sustained ventricular tachycardia lasts longer than 30 seconds.",
-    "tr": "Kısa ventriküler taşikardi salvosunda salvo her zaman 30 saniyeden uzun sürer.",
+    "tr": "Süreksiz ventriküler taşikardide atak her zaman 30 saniyeden uzun sürer.",
     "ctx": "rhythm nsvt: true/false statement (answer: false)",
     "part": "rhythms"
   },
   {
     "k": "03c1e637",
     "en": "At least three wide ventricular beats in a run that ends spontaneously in under 30 seconds.",
-    "tr": "Arka arkaya en az üç geniş QRS görürsün. Kısa ventriküler taşikardi salvosu 30 saniyeden kısa sürer.",
+    "tr": "Arka arkaya en az üç geniş QRS görürsün. Süreksiz ventriküler taşikardi 30 saniyeden kısa sürer.",
     "ctx": "rhythm nsvt: recall clue",
     "part": "rhythms"
   },
@@ -12707,7 +12707,7 @@
   {
     "k": "d34096ea",
     "en": "Record when the run started and ended and how the patient felt.",
-    "tr": "Kalp hastası olan kişide sürekli ventriküler taşikardiye dönüş riski daha önemlidir.",
+    "tr": "Atak ne zaman başladı, ne zaman bitti? Hastanın o sırada ne hissettiğini de kaydet.",
     "ctx": "rhythm nsvt: patient presentation",
     "part": "rhythms"
   },
@@ -12770,7 +12770,7 @@
   {
     "k": "71ac7b48",
     "en": "Look for a slow wide rhythm without linked P waves. In complete block, P waves can march independently from the escape rhythm.",
-    "tr": "En sık karıştığı: junctional ritim ve tam AV blok. İdyoventriküler ritimde P yok ve QRS geniş. Tam blokta P var ama QRS’ten bağımsız.",
+    "tr": "En sık karıştığı: kavşak ritmi ve tam AV blok. İdyoventriküler ritimde P yok ve QRS geniş. Tam blokta P var ama QRS’ten bağımsız.",
     "ctx": "rhythm idio: common mix-up",
     "part": "rhythms"
   },
@@ -13001,7 +13001,7 @@
   {
     "k": "ec48c7db",
     "en": "Do not give a shock for this stable reperfusion pattern simply because the complexes are wide.",
-    "tr": "Lidokain ya da amiodaronla bastırma.",
+    "tr": "Hasta kararlıysa bu reperfüzyon ritminde yalnızca QRS geniş diye şok verme.",
     "ctx": "rhythm aivr: clinical precaution",
     "part": "rhythms"
   },
@@ -13085,7 +13085,7 @@
   {
     "k": "f6ce278d",
     "en": "It can also occur in other clinical contexts, including medication effects.",
-    "tr": "Digoksin toksisitesi, kalp hastalığı.",
+    "tr": "İlaç etkileri, digoksin toksisitesi veya kalp hastalığı gibi başka nedenlerle de görülebilir.",
     "ctx": "rhythm aivr: causes",
     "part": "rhythms"
   },
@@ -13099,7 +13099,7 @@
   {
     "k": "4bfac29c",
     "en": "Assess symptoms and perfusion and consider the surrounding clinical events.",
-    "tr": "Ventriküler taşikardiden hızıyla ayrılır: yavaştır ve kısa sürer.",
+    "tr": "Belirtileri ve doku perfüzyonunu değerlendir. Ritmin hangi klinik olaydan sonra ortaya çıktığına bak.",
     "ctx": "rhythm aivr: patient presentation",
     "part": "rhythms"
   },
@@ -13407,7 +13407,7 @@
   {
     "k": "42b55c28",
     "en": "The shape and direction of the wide, rapid complexes change from beat to beat. When the baseline QT interval is not prolonged, acute ischemia is a common cause.",
-    "tr": "Geniş QRS’lerin şekli ve yönü atımdan atıma düzensizce değişir. Torsades’in aksine QT normaldir, en sık neden akut iskemidir.",
+    "tr": "Hızlı ve geniş QRS komplekslerinin şekli ve yönü atımdan atıma değişir. Atak dışında QT uzamamışsa sık nedenlerden biri akut iskemidir.",
     "ctx": "rhythm polyVT: summary",
     "part": "rhythms"
   },
@@ -13428,35 +13428,35 @@
   {
     "k": "b5c02270",
     "en": "Assess the baseline QT interval before or after an episode. Torsades de Pointes is associated with a prolonged QT interval.",
-    "tr": "Düzenli iğ (artıp azalan genlik) yok: torsades’ten ayıran ipucu bu.",
+    "tr": "QT aralığını atak öncesindeki veya sonrasındaki EKG’de değerlendir. Torsades de pointes uzamış QT ile ilişkilidir.",
     "ctx": "rhythm polyVT: recognition tip",
     "part": "rhythms"
   },
   {
     "k": "61749b6c",
     "en": "Look for acute ischemia when polymorphic ventricular tachycardia occurs without a prolonged QT interval.",
-    "tr": "QT normaldir. En sık neden akut iskemi ve miyokart enfarktüsü.",
+    "tr": "QT uzaması yoksa akut iskemiyi araştır.",
     "ctx": "rhythm polyVT: recognition tip",
     "part": "rhythms"
   },
   {
     "k": "1b423c7c",
     "en": "The rhythm can deteriorate into ventricular fibrillation.",
-    "tr": "Ventriküler fibrilasyona dönüşebilir, nabızsızsa şoklanır.",
+    "tr": "Ritim ventriküler fibrilasyona dönüşebilir.",
     "ctx": "rhythm polyVT: recognition tip",
     "part": "rhythms"
   },
   {
     "k": "d82c6968",
     "en": "Sustained polymorphic ventricular tachycardia requires an immediate unsynchronized shock. If there is no pulse, start cardiopulmonary resuscitation. After termination, investigate the QT interval and possible acute ischemia.",
-    "tr": "Ritim devam ediyorsa hemen asenkron şok uygula. Nabız yoksa CPR’a başla. Atak sonlandıysa akut iskemiyi değerlendir ve acil kardiyoloji desteği al. QT uzun değilse magnezyumdan sınırlı fayda beklenir.",
+    "tr": "Polimorfik ventriküler taşikardi devam ediyorsa hemen asenkron şok uygula. Nabız yoksa CPR’a başla. Atak sonlanınca QT aralığını ve olası akut iskemiyi değerlendir, acil kardiyoloji desteği al.",
     "ctx": "rhythm polyVT: field management (treatment)",
     "part": "rhythms"
   },
   {
     "k": "0a9504a5",
     "en": "Check the baseline QT interval. Torsades de Pointes occurs with a prolonged QT interval and can show a twisting pattern.",
-    "tr": "En sık karıştığı: torsades. Polimorfik ventriküler taşikardide QT normaldir ve şekil düzensizce değişir. Torsades’te iğ görünümü ve uzun QT var.",
+    "tr": "Atak dışındaki QT aralığına bak. Torsades de pointes, uzamış QT ile ilişkili bir polimorfik ventriküler taşikardi türüdür. QRS’ler bir eksen etrafında dönüyor gibi görünebilir.",
     "ctx": "rhythm polyVT: common mix-up",
     "part": "rhythms"
   },
@@ -13498,28 +13498,28 @@
   {
     "k": "c326a8d7",
     "en": "If episodes recur with a prolonged QT interval, review the Torsades de Pointes pathway.",
-    "tr": "QT uzun değilse magnezyumdan sınırlı fayda beklenir. QT uzunsa torsades yaklaşımı.",
+    "tr": "QT uzamışsa ve ataklar tekrarlıyorsa torsades de pointes yaklaşımını gözden geçir.",
     "ctx": "rhythm polyVT: clinical action",
     "part": "rhythms"
   },
   {
     "k": "29b01563",
     "en": "Do not delay defibrillation for medication in a pulseless patient.",
-    "tr": "QT’ye bakmadan magnezyumla oyalanma.",
+    "tr": "Nabız yoksa ilaç vermek için defibrilasyonu geciktirme.",
     "ctx": "rhythm polyVT: clinical precaution",
     "part": "rhythms"
   },
   {
     "k": "cf950b79",
     "en": "Magnesium is not routinely used for a normal-QT polymorphic rhythm.",
-    "tr": "Nabızsız hastada ilaçla zaman kaybetme, önce CPR ve şok.",
+    "tr": "QT aralığı normalse polimorfik ventriküler taşikardide rutin olarak magnezyum verilmez.",
     "ctx": "rhythm polyVT: clinical precaution",
     "part": "rhythms"
   },
   {
     "k": "14535b8e",
     "en": "A normal baseline QT interval can occur with polymorphic ventricular tachycardia.",
-    "tr": "Polimorfik ventriküler taşikardide QT aralığı genellikle normaldir.",
+    "tr": "Polimorfik ventriküler taşikardide atak dışındaki QT aralığı normal olabilir.",
     "ctx": "rhythm polyVT: true/false statement (answer: true)",
     "part": "rhythms"
   },
@@ -13589,7 +13589,7 @@
   {
     "k": "5bf76e83",
     "en": "When the QT interval is prolonged, consider Torsades de Pointes.",
-    "tr": "Kalıtsal kanal hastalıkları, kardiyomiyopati.",
+    "tr": "QT aralığı uzamışsa torsades de pointes olasılığını değerlendir.",
     "ctx": "rhythm polyVT: causes",
     "part": "rhythms"
   },
@@ -13603,7 +13603,7 @@
   {
     "k": "8e2ff9f1",
     "en": "Document whether the episode persisted or terminated, since this changes the next assessment.",
-    "tr": "Nabızsız ya da kararsızsa asenkron şok verilir.",
+    "tr": "Atağın sürüp sürmediğini kaydet. Sonraki değerlendirmeyi buna göre yap.",
     "ctx": "rhythm polyVT: patient presentation",
     "part": "rhythms"
   },
@@ -13722,7 +13722,7 @@
   {
     "k": "cde1de76",
     "en": "Do not delay the shock while waiting for synchronization in an ongoing episode.",
-    "tr": "Ritmi monomorfik ventriküler taşikardi sanıp amiodaron yükleme.",
+    "tr": "Atak sürüyorsa senkronizasyonu bekleyerek şoku geciktirme.",
     "ctx": "rhythm torsades: clinical precaution",
     "part": "rhythms"
   },
@@ -13750,7 +13750,7 @@
   {
     "k": "51c2bfdd",
     "en": "A premature ventricular beat on the preceding T wave triggers a short episode before sinus rhythm returns.",
-    "tr": "Sinüs atımları, R üzerinde T tipi bir prematüre ventriküler kontraksiyon, kısa bir torsades atağı, sonra yine sinüs. Hasta bir an baygınlık hisseder. Ataklar tekrarlar ve sürekli ventriküler fibrilasyona dönebilir.",
+    "tr": "Sinüs ritminde, önceki atımın T dalgası üzerine düşen bir erken ventriküler atım kısa bir torsades atağını tetikler. Ardından sinüs ritmi geri döner.",
     "ctx": "rhythm torsades: variant note",
     "part": "rhythms"
   },
@@ -13862,7 +13862,7 @@
   {
     "k": "003c938d",
     "en": "A persistent episode can cause hemodynamic collapse or progress to ventricular fibrillation.",
-    "tr": "Nabızsız ya da kararsızsa asenkron şok.",
+    "tr": "Atak sürerse dolaşım bozulabilir veya ritim ventriküler fibrilasyona dönüşebilir.",
     "ctx": "rhythm torsades: patient presentation",
     "part": "rhythms"
   },
@@ -14142,7 +14142,7 @@
   {
     "k": "459e8879",
     "en": "The patient is unresponsive and has no pulse.",
-    "tr": "Hasta bilincini kaybeder, normal nefes almaz (en fazla ağonal soluk alışlar görülür) ve nabız yoktur: kalp durması.",
+    "tr": "Hasta bilincini kaybeder, normal nefes almaz (en fazla agonal soluk alışlar görülür) ve nabız yoktur: kalp durması.",
     "ctx": "rhythm vf: patient presentation",
     "part": "rhythms"
   },
@@ -14338,7 +14338,7 @@
   {
     "k": "91698743",
     "en": "Check the leads and equipment before treating a flat trace as genuine asystole.",
-    "tr": "Şeritte düz ya da hafif dalgalı bir çizgi görülür.",
+    "tr": "Düz çizgiyi asistoli olarak yorumlamadan önce elektrotları, kabloları, derivasyonu ve kazancı kontrol et. İnce ventriküler fibrilasyon düz çizgiye benzeyebilir.",
     "ctx": "rhythm asystole: mechanism",
     "part": "rhythms"
   },
@@ -14366,7 +14366,7 @@
   {
     "k": "f1444ec2",
     "en": "Assess breathing and do not mistake agonal gasps for normal breathing.",
-    "tr": "Düz çizgiyi görünce önce doğrula: kablolar, derivasyon, kazanç (gain) ve elektrotlar kontrol edilir; ince ventriküler fibrilasyon düz çizgiye benzeyebilir.",
+    "tr": "Solunumu değerlendir. Aralıklı, iç çeker gibi agonal solukları normal solunum sanma.",
     "ctx": "rhythm asystole: patient presentation",
     "part": "rhythms"
   },
@@ -14667,7 +14667,7 @@
   {
     "k": "c910388b",
     "en": "Confirm the clinical picture. The monitor alone does not establish whether there is a pulse.",
-    "tr": "Asistoliye gider, hemen müdahale gerekir.",
+    "tr": "Hastayı değerlendir ve nabzı kontrol et. Monitöre bakarak nabız olup olmadığını anlayamazsın.",
     "ctx": "rhythm agonal: recognition tip",
     "part": "rhythms"
   },
@@ -14681,7 +14681,7 @@
   {
     "k": "c0736a21",
     "en": "The complexes are broad, distorted and increasingly sparse. Check the context and pulse.",
-    "tr": "En sık karıştığı: yavaş ventriküler taşikardi ve idyoventriküler ritim. Ağonal ritimde kompleksler bozuk, birbirine benzemez ve giderek seyrekleşir.",
+    "tr": "En sık karıştığı: yavaş ventriküler taşikardi ve idyoventriküler ritim. Agonal ritimde kompleksler bozuk, birbirine benzemez ve giderek seyrekleşir.",
     "ctx": "rhythm agonal: common mix-up",
     "part": "rhythms"
   },
@@ -14737,14 +14737,14 @@
   {
     "k": "b7557064",
     "en": "An agonal rhythm without a pulse is managed as a non-shockable cardiac arrest rhythm.",
-    "tr": "Ağonal ritimde nabız alınamaz ve şok endike değildir.",
+    "tr": "Agonal ritimde nabız alınamaz ve şok endike değildir.",
     "ctx": "rhythm agonal: true/false statement (answer: true)",
     "part": "rhythms"
   },
   {
     "k": "f70ded1a",
     "en": "An agonal rhythm by itself indicates defibrillation.",
-    "tr": "Ağonal ritim şoklanabilen bir ritimdir.",
+    "tr": "Agonal ritim şoklanabilen bir ritimdir.",
     "ctx": "rhythm agonal: true/false statement (answer: false)",
     "part": "rhythms"
   },
@@ -14765,7 +14765,7 @@
   {
     "k": "433afc08",
     "en": "This pulseless agonal rhythm is a non-shockable cardiac arrest rhythm. Follow the non-shockable pathway and look for reversible causes.",
-    "tr": "Nabızsız ağonal ritim, nabızsız elektriksel aktivite gibi yönetilir: kaliteli CPR ve adrenalin. Şok verilmez, H’ler ve T’ler aranır.",
+    "tr": "Nabızsız agonal ritim, nabızsız elektriksel aktivite gibi yönetilir: kaliteli CPR ve adrenalin. Şok verilmez, H’ler ve T’ler aranır.",
     "ctx": "rhythm agonal: case explanation",
     "part": "rhythms"
   },
@@ -14807,7 +14807,7 @@
   {
     "k": "61eeb281",
     "en": "There is no pulse in the lesson example.",
-    "tr": "Hasta nabızsız ve bilinçsizdir; ağonal soluk alışlar (iç çekme gibi) eşlik edebilir.",
+    "tr": "Hasta nabızsız ve bilinçsizdir; agonal soluk alışlar (iç çekme gibi) eşlik edebilir.",
     "ctx": "rhythm agonal: patient presentation",
     "part": "rhythms"
   },
@@ -15185,7 +15185,7 @@
   {
     "k": "e4848e39",
     "en": "Compare dizziness, syncope or other symptoms with the timing of the block.",
-    "tr": "QRS dardır ve nadiren tam bloğa ilerler.",
+    "tr": "Baş dönmesi, bayılma veya başka bir belirti varsa ne zaman ortaya çıktığını blokla karşılaştır.",
     "ctx": "rhythm mobitz1: patient presentation",
     "part": "rhythms"
   },

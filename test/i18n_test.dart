@@ -47,9 +47,9 @@ void main() {
     expect(matchLocale(const Locale('no'), among: kAllLangs), 'nb');
     expect(matchLocale(const Locale('iw'), among: kAllLangs), 'he');
     expect(matchLocale(const Locale('sw'), among: kAllLangs), isNull, reason: 'Desteklenmeyen dil: uygulama İngilizce açılır');
-    expect(matchLocale(const Locale('ur', 'PK'), among: kAllLangs), isNull);
-    expect(kAllLangs.length, 33);
-    expect(kAllLangs.map((l) => l.code).toSet().length, 33);
+    expect(matchLocale(const Locale('ur', 'PK'), among: kAllLangs), 'ur');
+    expect(kAllLangs.length, 37);
+    expect(kAllLangs.map((l) => l.code).toSet().length, 37);
     expect(kLangs.map((l) => l.code), containsAll(['en', 'tr']));
     expect(matchLocale(const Locale('de')), kReadyLangCodes.contains('de') ? 'de' : isNull, reason: 'Yayınlanmamış dil seçilmez');
   });

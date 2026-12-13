@@ -1,26 +1,26 @@
 {
   "name": "Rhythmo: Lær EKG ved at spille",
-  "subtitle": "Lektioner og rytmetræning",
+  "subtitle": "Øv dig i at tolke EKG",
   "keywords": "ecg,arytmi,hjerte,sygepleje,medicin,paramediciner,hlr,acls,quiz,hjertestop",
-  "promotional_text": "Lær at læse EKG-rytmer på den sjove måde: korte lektioner, combos, overraskelseskister, daglige opgaver og ugentlige ligaer.",
-  "description": "Lær EKG-rytmer gennem leg. Rhythmo gør genkendelse af arytmi til sjov og effektiv læring: få minutter om dagen, ægte monitorstrimler og øjeblikkelig feedback, indtil du mestrer hver rytme på et øjeblik.\n\nSPIL DIG TIL EKG-MESTER\n• Korte lektioner, der først underviser, derefter tester dig\n• Combos: svar rigtigt i træk og multiplicer din XP\n• Overraskelseskister med bonus XP, streak-beskyttere og gyldne hjerter\n• Daglige opgaver og en daglig kiste at åbne\n• Ugentlige ligaer: stig fra Bronze til Diamant\n• 60-sekunders udfordring: navngiv så mange rytmer som muligt mod uret\n• Daglige streaks, niveauer, stjerner og badges\n• Pulsi, din hjerteformede coach, hepper på dig\n\nÆGTE STRIMLER, SKALA-KORREKTE\n• 23 rytmer tegnet live på et ægte EKG-gitter ved 25 mm/s\n• Sinusrytmer, atrieflimmer og atrieflagren, SVT, PVC'er, ventrikulær takykardi, torsades, VF, asystoli, PEA, AV-blokke og pacemakerytmer\n• 5-trins rytmeanalyse: frekvens, regularitet, P-tak, PR-interval, QRS-kompleks\n• Rytmeatlas: hver rytme med sin live strimmel, nøglefunktioner og tips. Saml dem alle\n\nTIL STUDERENDE OG PROFESSIONELLE\nPerfekt til sygepleje- og medicinstuderende, paramedicinere og ambulancebehandlere, og enhver, der forbereder sig til avanceret genoplivning (ACLS) eller akut pleje. Indholdet er baseret på nuværende internationale genoplivnings- og EKG-retningslinjer, og hvert rytmekort angiver sine kilder.\n\nRhythmo PRO\nLås op for alle enheder og den store finale, \"hvad gør du i praksis?\" noter og casespørgsmål (medicin, stød, pacing), ubegrænsede hjerter, alle øvelsesrunder, analyse af svage punkter, den fulde badge-samling og ingen annoncer.\n\nBetalingen trækkes fra din Apple-konto ved købsbekræftelse. Abonnementer fornyes automatisk, medmindre de opsiges mindst 24 timer før udgangen af den nuværende periode. Administrer eller opsig når som helst i dine App Store-kontoindstillinger.\nFortrolighedspolitik: https://grkmcomert.github.io/rythmo/privacy.html\nBrugsbetingelser: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/\n\nRhythmo er kun til uddannelsesformål. Hos rigtige patienter følger beslutninger og behandling nuværende ACLS og nationale retningslinjer samt den ansvarlige læge.",
-  "release_notes": "Appen åbner på dit enhedssprog, og du kan skifte når som helst under Profil > Sprog. Plus nye måder at spille på: combos, overraskelseskister, daglige opgaver, ugentlige ligaer, en 60-sekunders udfordring og Atlas-samlingen. Lektionerne er nu lettere og mere visuelle: mindre matematik, flere strimler.",
+  "promotional_text": "Hvilken rytme ser du på skærmen? Få svaret forklaret, sammenlign 34 hjerterytmer i atlasset, og prøv kræfter med 7 interaktive patientforløb.",
+  "description": "Følg EKG-kurven på skærmen, vælg rytmen, og se, hvilke tegn der afslører den. Med Rhythmo kan du øve dig i korte pauser og vende tilbage til de rytmer, du har svært ved at kende fra hinanden.\n\nLÆR AT LÆSE ET EKG\n\nFølg impulsen gennem hjertet, find P-takken, QRS-komplekset og T-takken, og tæl tern for at beregne hjertefrekvensen. Tjek de samme fem ting hver gang. Se på frekvensen, rytmens regelmæssighed, P-takkerne, PR-intervallet og bredden af QRS-komplekset. Du får en forklaring efter hvert svar.\n\nUDFORSK 34 HJERTERYTMER\n\nSe simulerede EKG-kurver ved 25 mm/s, og sammenlign fx atrieflimren og atrieflagren side om side. Gå fra sinusrytme til blandt andet ventrikulær takykardi, AV-blok og pacemakerrytmer. På hvert kort finder du kendetegn, årsager, mulige symptomer, praktiske råd og kilder.\n\nHVAD GØR DU NU?\n\nI 7 simulerede patientforløb ændrer både patientens tilstand og EKG-kurven sig. Vælg næste skridt, og få forklaret hvorfor. Øv dig i hjertestop med stødbar eller ikke-stødbar rytme, takykardi med smalle eller brede QRS-komplekser, atrieflimren med hurtig ventrikelaktion, torsades de pointes ved langt QT-interval og bradykardi med hjerteblok.\n\nTRÆN I DIT EGET TEMPO\n\nPrøv dagens rytme, bland emnerne, eller gentag de spørgsmål, du svarede forkert på, med mellemrum. Brug lommekortet til en hurtig repetition. Til prøven har du 12 minutter til 20 spørgsmål uden hjælp.\n\nHvor mange rytmer kan du genkende på 60 sekunder? Svar rigtigt flere gange i træk, optjen XP, og saml stjerner, mærker og rytmekort. Løs dagens opgaver, åbn belønningskisten, og ryk fra bronze til diamant i de ugentlige ligaer.\n\nRhythmo er en simulation til undervisningsbrug for medicin- og sygeplejestuderende, ambulancepersonale og alle, der vil øve sig i at tolke EKG.\n\nPrivatlivspolitik: https://grkmcomert.github.io/rythmo/privacy.html\nBrugsvilkår (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Rytmeatlasset rummer nu 34 rytmer. Prøv nye EKG-opgaver, sammenlign kurver side om side, og vælg næste skridt i interaktive patientforløb.",
   "captions": [
     [
       "Lær EKG gennem leg",
       "Sjove lektioner, kun 5 minutter om dagen"
     ],
     [
-      "Ægte monitorstrimler",
-      "23 rytmer tegnet live, skala-korrekt"
+      "EKG som på en monitor",
+      "34 rytmer ved 25 mm/s"
     ],
     [
-      "Lær det, og bestå quizzen",
-      "Hver lektion lærer dig først, derefter tester"
+      "Lær først, og tag så quizzen",
+      "Først en forklaring, så spørgsmål"
     ],
     [
       "Optjen XP, saml stjerner",
-      "Hold din streak i live, lås op for badges"
+      "Hold din serie i gang, og saml mærker"
     ],
     [
       "Stig på ranglisten",

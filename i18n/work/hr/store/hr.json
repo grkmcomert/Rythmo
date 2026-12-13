@@ -1,0 +1,30 @@
+{
+  "name": "Rhythmo: Uči EKG kroz igru",
+  "subtitle": "Prepoznavanje srčanih ritmova",
+  "keywords": "aritmija,kardiologija,medicina,sestrinstvo,hitna,tahikardija,fibrilacija,monitor,elektrokardiogram",
+  "promotional_text": "Očitaj EKG, prepoznaj ritam i otkrij što ga odaje. Vježbaj uz animirane zapise, kratke kvizove, atlas s 34 ritma i interaktivne kliničke slučajeve.",
+  "description": "Prati zapis EKG-a na monitoru, prepoznaj ritam i saznaj po čemu ga možeš prepoznati. Rhythmo u jednoj igri spaja tumačenje EKG-a, kvizove o ritmovima i interaktivne kliničke slučajeve. Za vježbu je dovoljno i nekoliko minuta. Počni s prvim zapisom ili se vrati obrascima koje želiš bolje prepoznavati.\n\nNAUČI ČITATI EKG\n- Upoznaj mrežu na papiru za EKG i provodni sustav srca. Pronađi P-val, QRS-kompleks i T-val na traci, prebroji kvadratiće i izračunaj srčanu frekvenciju.\n- Svaki put provjeri istih pet obilježja. Obrati pozornost na frekvenciju, pravilnost ritma, P-valove, PR-interval i širinu QRS-kompleksa. Zatim poredaj korake i primijeni ih na zadatke s animiranim zapisima.\n- Nakon svakog odgovora dobivaš objašnjenje. Pogledaj koji ti je znak promaknuo i pokušaj ponovno kad se pitanje vrati.\n\nISTRAŽI ATLAS S 34 SRČANA RITMA\n- Kreni od sinusnih ritmova, upoznaj atrijske, junkcijske i ventrikulske ritmove, a zatim prouči srčani zastoj, AV-blokove i elektrostimulirane ritmove.\n- Pokreni simulirane zapise na monitoru pri brzini od 25 mm/s. Usporedi slične obrasce jedan uz drugi i istraži različite oblike odabranih ritmova.\n- Na kartici pojedinog ritma pronađi kriterije za prepoznavanje, uzroke, moguće znakove kod bolesnika, napomene za rad na terenu i izvore. Prouči primjere poput fibrilacije atrija, undulacije atrija, ventrikulske tahikardije i aritmije torsades de pointes.\n\nODLUČI ŠTO DALJE U 7 KLINIČKIH SLUČAJEVA\nU simulaciji se mijenjaju stanje bolesnika i zapis na monitoru, a ti odlučuješ kako postupiti. Vježbaj na primjerima srčanog zastoja s ritmovima za koje je defibrilacija indicirana i onima za koje nije, tahikardije s uskim i širokim QRS-kompleksima, fibrilacije atrija s brzim odgovorom klijetki, produljenog QT-intervala s aritmijom torsades de pointes i bradikardije sa srčanim blokom. Nakon svake odluke dobivaš objašnjenje.\n\nODABERI KAKO ŽELIŠ VJEŽBATI\n- Odaberi mješovita pitanja ili se usredotoči na brze ritmove, spore ritmove i blokove, nepravilne ritmove, široke QRS-komplekse ili prepoznavanje ritmova za defibrilaciju.\n- Ritam dana donosi izazov s jednom trakom. U pregledu pogrešaka ponavljaj u razmacima obrasce koji su ti promaknuli. Na džepnoj kartici osvježi znanje o ključnim obilježjima obrađenih ritmova.\n- Kad poželiš vježbati bez pomoći, pokreni ispit. Za 20 pitanja imaš 12 minuta, a nakon ispita možeš pregledati rezultat.\n\nVJEŽBAJ IZ DANA U DAN\nKoliko ritmova možeš prepoznati u 60 sekundi? Niži točne odgovore i osvajaj bodove iskustva (XP), zvjezdice i značke. Dovrši dnevne zadatke kako bi se otvorila škrinja s nagradama, održavaj niz dana učenja i napreduj u tjednim ligama od brončane do dijamantne. Nakon svake dovršene lekcije u tvoju zbirku stižu kartice ritmova.\n\nZa studente sestrinstva i medicine, tehničare hitne medicinske službe, paramedike i sve koji žele vježbati prepoznavanje srčanih ritmova. Rhythmo je edukativna simulacija.\n\nPravila privatnosti: https://grkmcomert.github.io/rythmo/privacy.html\nUvjeti korištenja (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Atlas ritmova sada obuhvaća 34 ritma. Nove vježbe čitanja EKG-a, usporedni prikazi i interaktivni klinički slučajevi pomažu ti primijeniti znanje o ritmovima.",
+  "captions": [
+    [
+      "Uči EKG kroz igru",
+      "Kratke i zabavne lekcije, 5 minuta dnevno"
+    ],
+    [
+      "Zapisi kao na monitoru",
+      "34 ritma pri brzini od 25 mm/s"
+    ],
+    [
+      "Prvo nauči, zatim riješi kviz",
+      "Prvo objašnjenje, zatim pitanja"
+    ],
+    [
+      "Osvajaj XP i skupljaj zvjezdice",
+      "Održavaj niz i otključavaj značke"
+    ],
+    [
+      "Popni se na ljestvici",
+      "Svaki tjedan odmjeri snage s drugima"
+    ]
+  ]
+}

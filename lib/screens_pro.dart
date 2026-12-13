@@ -119,7 +119,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
   List<(IconData, String, String)> get _features => [
         (Icons.lock_open_rounded, t('Tüm bölümler ve Atlas', 'All units and the Atlas'), t('Nodal, ventriküler, kalp durması, bloklar, büyük final ve atlastaki tüm ritimler', 'Nodal, ventricular, cardiac arrest, blocks, the grand finale and every rhythm in the Atlas')),
         (Icons.medical_services_rounded, t('Sahada ne yapılır?', 'What to do in the field'), t('Ritimlere göre ilaç, şok ve kalp uyarımı notları. Vaka soruları da dahil.', 'Drug, shock and pacing approach for every rhythm, plus case questions')),
-        if (kCaseLangs.contains(Lang.i.code))
+        if (hasCaseLessons(Lang.i.code))
           (Icons.monitor_heart_rounded, t('Vaka Alıştırmaları', 'Case Drills'), t('Kalp durması, taşikardi ve blok vakalarında monitörü izle ve bir sonraki adıma karar ver.', 'The monitor changes and you make the call: cardiac arrest, tachycardia and block cases.')),
         (Icons.all_inclusive_rounded, t('Reklamsız, sınırsız kalp', 'No ads, unlimited hearts'), t('Reklam yok, hata yapınca ders bitmez', 'No ads, and mistakes never end a lesson')),
         (Icons.bolt_rounded, t('Tüm alıştırmalar', 'Every practice mode'), t('Kalp durması, hızlı ve yavaş ritim turları, 60 saniye turu ve Günün Ritmi', 'Cardiac arrest, fast and slow rhythm rounds, the 60-second round and Rhythm of the Day')),
