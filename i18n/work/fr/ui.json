@@ -1,5 +1,4 @@
 {
-  "aad4ae31": "NOUVEAU",
   "15670953": "Impossible de charger les options d'achat pour le moment. Vérifie ta connexion et réessaie.",
   "21459801": "Meilleur combo",
   "26854550": "Descente en {0}",
@@ -13,6 +12,7 @@
   "90920161": "XP gagnés dans ce navigateur",
   "95690751": "PARTAGER LE RÉSULTAT",
   "98876616": "Quel médicament est indiqué à ce stade ?",
+  "aad4ae31": "NOUVEAU",
   "12e73264": "Copié dans le presse-papiers. Colle-le où tu veux.",
   "e4a6b1af": "Rythme du jour",
   "5ed10f70": "Tu as trouvé celui du jour ! Un nouveau tracé arrive demain.",
@@ -808,5 +808,20 @@
   "e49ac145": "Ligue Argent",
   "5c037f4c": "Ligue Or",
   "904d6690": "Ligue Diamant",
-  "ce3cf401": "Sert à t'afficher des publicités plus pertinentes dans la version gratuite ; l'app fonctionne de la même façon si tu refuses."
+  "ce3cf401": "Sert à t'afficher des publicités plus pertinentes dans la version gratuite ; l'app fonctionne de la même façon si tu refuses.",
+  "3716067f": "Les lignes jaunes montrent la propagation de l’influx dans les deux oreillettes.",
+  "ebc953df": "Le point jaune indique le nœud AV. La conduction y ralentit avant que l’influx gagne les ventricules.",
+  "0723f56f": "Les branches jaunes conduisent l’influx au muscle des deux ventricules.",
+  "a483949c": "Les flèches indiquent la sortie du sang. La contraction se poursuit pendant le segment plat.",
+  "c07e8e73": "Le turquoise indique la récupération électrique du muscle ventriculaire.",
+  "8d8c2687": "Suis le segment plat de la fin de T au battement suivant.",
+  "c7efae65": "Repère la grande onde T à gauche et la petite onde P à droite. La ligne plate entre elles est le segment TP.",
+  "5159594c": "Première petite onde arrondie",
+  "dc3b2934": "Segment plat après la petite onde",
+  "18e59556": "Complexe pointu au centre",
+  "4544cd70": "Segment plat après le complexe pointu",
+  "9238a54b": "Onde large et arrondie",
+  "c575dda1": "Segment plat après la dernière onde",
+  "43bccfbf": "Un battement de gauche à droite",
+  "7f7c5c90": "Tu as choisi « {0} »."
 }

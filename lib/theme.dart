@@ -230,7 +230,7 @@ class StatPill extends StatelessWidget {
   }
 }
 
-/// Konuşma balonu (sol tarafta kuyruklu).
+/// Balonun kuyruğu okuma yönüne göre maskotun bulunduğu tarafta kalır.
 class Bubble extends StatelessWidget {
   const Bubble({super.key, required this.child, this.color = Colors.white});
   final Widget child;
@@ -238,9 +238,10 @@ class Bubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     return Stack(clipBehavior: Clip.none, children: [
       Container(
-        margin: const EdgeInsets.only(left: 8),
+        margin: const EdgeInsetsDirectional.only(start: 8),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
         decoration: BoxDecoration(
           color: color,
@@ -249,17 +250,20 @@ class Bubble extends StatelessWidget {
         ),
         child: child,
       ),
-      Positioned(
-        left: 1,
+      PositionedDirectional(
+        start: 1,
         top: 20,
         child: Transform.rotate(
-          angle: pi / 4,
+          angle: rtl ? -pi / 4 : pi / 4,
           child: Container(
             width: 14,
             height: 14,
             decoration: BoxDecoration(
               color: color,
-              border: const Border(
+              border: rtl ? const Border(
+                right: BorderSide(color: C.line, width: 2),
+                bottom: BorderSide(color: C.line, width: 2),
+              ) : const Border(
                 left: BorderSide(color: C.line, width: 2),
                 bottom: BorderSide(color: C.line, width: 2),
               ),

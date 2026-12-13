@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
 import 'package:rythmo/game.dart';
 import 'package:rythmo/l10n.dart';
+import 'package:rythmo/rhythm_name.dart';
 import 'package:rythmo/screens_game.dart';
 import 'package:rythmo/screens_lesson.dart';
 import 'package:rythmo/state.dart';
@@ -130,6 +131,7 @@ void main() {
       Progress.i.stars[id] = 3;
     }
     expect(blitzReady, isTrue);
+    Progress.i.blitzBest = 10;
     tester.view.physicalSize = const Size(1290, 2796);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
@@ -138,11 +140,30 @@ void main() {
     await tester.tap(find.text('BAŞLA'));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('Skor'), findsOneWidget);
-    await tester.pump(const Duration(seconds: 61));
+    await tester.pump(const Duration(milliseconds: 59600));
+    final dynamic game = tester.state(find.byType(BlitzScreen));
+    final correct = find.byWidgetPredicate((w) => w is RhythmNameText && w.text == game.debugAnswerText);
+    await tester.ensureVisible(correct);
+    await tester.tap(correct);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Süre doldu!'), findsOneWidget);
+    await tester.ensureVisible(find.text('BİR DAHA!'));
+    await tester.tap(find.text('BİR DAHA!'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(find.byKey(const ValueKey('blitz-2')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 57));
+    final wrong = find.byType(RhythmNameText).evaluate().skip(1)
+        .map((e) => e.widget as RhythmNameText)
+        .firstWhere((w) => w.text != game.debugAnswerText);
+    await tester.ensureVisible(find.byWidget(wrong));
+    await tester.tap(find.byWidget(wrong));
+    await tester.pump();
+    expect(find.text('Süre doldu!'), findsOneWidget);
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Süre doldu!'), findsOneWidget);
-    expect(Progress.i.questValue('blitz'), 1);
+    expect(Progress.i.questValue('blitz'), 2);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
   });

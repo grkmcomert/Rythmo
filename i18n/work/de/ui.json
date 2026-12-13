@@ -1,5 +1,4 @@
 {
-  "aad4ae31": "NEU",
   "15670953": "Die Kaufoptionen konnten gerade nicht geladen werden. Prüfe deine Verbindung und versuch es erneut.",
   "21459801": "Beste Kombo",
   "26854550": "Abgestiegen in die {0}",
@@ -13,6 +12,7 @@
   "90920161": "In diesem Browser gesammelte XP",
   "95690751": "ERGEBNIS TEILEN",
   "98876616": "Welches Medikament ist jetzt angezeigt?",
+  "aad4ae31": "NEU",
   "12e73264": "In die Zwischenablage kopiert. Füge es überall ein.",
   "e4a6b1af": "Rhythmus des Tages",
   "5ed10f70": "Heute richtig! Morgen kommt ein neuer Streifen.",
@@ -820,5 +820,20 @@
   "e49ac145": "Silber-Liga",
   "5c037f4c": "Gold-Liga",
   "904d6690": "Diamant-Liga",
-  "ce3cf401": "Wird verwendet, um dir in der kostenlosen Version relevantere Werbung zu zeigen; die App funktioniert genauso, wenn du ablehnst."
+  "ce3cf401": "Wird verwendet, um dir in der kostenlosen Version relevantere Werbung zu zeigen; die App funktioniert genauso, wenn du ablehnst.",
+  "3716067f": "Die gelben Linien zeigen, wie sich die Erregung über beide Vorhöfe ausbreitet.",
+  "ebc953df": "Der gelbe Punkt markiert den AV-Knoten. Hier verlangsamt sich die Leitung zu den Kammern.",
+  "0723f56f": "Die gelben Äste leiten die Erregung zur Muskulatur beider Kammern.",
+  "a483949c": "Die Pfeile zeigen den Blutauswurf. Die Kammern ziehen sich bei flacher Linie weiter zusammen.",
+  "c07e8e73": "Türkis zeigt die Erregungsrückbildung im Kammermuskel.",
+  "8d8c2687": "Folge der flachen Strecke vom Ende der T-Welle bis zum nächsten Schlag.",
+  "c7efae65": "Suche die breite T-Welle links und die kleine P-Welle rechts. Dazwischen liegt die flache TP-Strecke.",
+  "5159594c": "Erste kleine runde Welle",
+  "dc3b2934": "Flache Strecke nach der kleinen Welle",
+  "18e59556": "Spitzer Komplex in der Mitte",
+  "4544cd70": "Flache Strecke nach dem spitzen Komplex",
+  "9238a54b": "Breite runde Welle",
+  "c575dda1": "Flache Strecke nach der letzten Welle",
+  "43bccfbf": "Ein Herzschlag von links nach rechts",
+  "7f7c5c90": "Deine Wahl war „{0}“."
 }

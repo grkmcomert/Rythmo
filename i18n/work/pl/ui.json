@@ -1,5 +1,4 @@
 {
-  "aad4ae31": "NOWOŚĆ",
   "15670953": "Nie udało się teraz wczytać opcji zakupu. Sprawdź połączenie i spróbuj ponownie.",
   "21459801": "Najlepsze kombo",
   "26854550": "Spadek do: {0}",
@@ -13,6 +12,7 @@
   "90920161": "Punkty XP zdobyte w tej przeglądarce",
   "95690751": "UDOSTĘPNIJ WYNIK",
   "98876616": "Który lek podasz teraz?",
+  "aad4ae31": "NOWOŚĆ",
   "12e73264": "Skopiowano do schowka. Wklej, gdzie chcesz.",
   "e4a6b1af": "Rytm dnia",
   "5ed10f70": "Dzisiejszy zgadnięty! Jutro nowy zapis.",
@@ -829,5 +829,20 @@
   "e49ac145": "Liga Srebrna",
   "5c037f4c": "Liga Złota",
   "904d6690": "Liga Diamentowa",
-  "ce3cf401": "Służy do pokazywania bardziej trafnych reklam w wersji darmowej; aplikacja działa tak samo, jeśli odmówisz."
+  "ce3cf401": "Służy do pokazywania bardziej trafnych reklam w wersji darmowej; aplikacja działa tak samo, jeśli odmówisz.",
+  "3716067f": "Żółte linie pokazują szerzenie się pobudzenia w obu przedsionkach.",
+  "ebc953df": "Żółty punkt to węzeł AV. Tu przewodzenie zwalnia, zanim impuls dotrze do komór.",
+  "0723f56f": "Żółte odgałęzienia przewodzą impuls do mięśnia obu komór.",
+  "a483949c": "Strzałki pokazują wypływ krwi z komór. Skurcz trwa, choć linia jest płaska.",
+  "c07e8e73": "Turkus oznacza repolaryzację mięśnia komór.",
+  "8d8c2687": "Śledź płaski odcinek od końca T do następnego uderzenia.",
+  "c7efae65": "Znajdź szeroki T po lewej i mały P po prawej. Płaska linia między nimi to odcinek TP.",
+  "5159594c": "Pierwszy mały zaokrąglony załamek",
+  "dc3b2934": "Płaski odcinek po małym załamku",
+  "18e59556": "Spiczasty zespół pośrodku",
+  "4544cd70": "Płaski odcinek po spiczastym zespole",
+  "9238a54b": "Szeroki zaokrąglony załamek",
+  "c575dda1": "Płaski odcinek po ostatnim załamku",
+  "43bccfbf": "Jedno uderzenie od lewej do prawej",
+  "7f7c5c90": "Twój wybór to „{0}”."
 }

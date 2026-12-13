@@ -54,6 +54,8 @@ class Lesson {
   /// bitirmiş eski kullanıcıları geri çevirmez (bkz. [proHintsVisible], [_lateRhythmIds]).
   bool get addedLater => since > 0;
 
+  bool get guidedIntro => _isGuidedIntro(id);
+
   String? get rhythmId => kind == LessonKind.rhythm ? rhythmIds.firstOrNull : null;
   String get name => rhythmId == null ? t(title, titleEn) : rhythmById(rhythmId!)?.name ?? t(title, titleEn);
   String get desc => t(blurb, blurbEn);
@@ -91,8 +93,7 @@ const kUnits = <Unit>[
   Unit('Temeller', 'The Basics', 'Kâğıt, dalgalar, ritim okuma', 'Paper, waves, reading a rhythm', C.grape, C.grapeDark, [
     // Sıra önemli: önce dalgaların adı (P, QRS, R...), sonra kâğıt ve aralıklar, en son hız ve 5 adımlı okuma.
     // Hiçbir ders, henüz öğretilmemiş bir şeyi (ör. R dalgası) sormaz.
-    // En başta kalbin kendisi: odacıklar, kapaklar ve kanın yolu. Sonradan eklendi; eski kullanıcıları kilitlemez.
-    Lesson(id: 'c_kalp', title: 'EKG Aslında Nedir?', titleEn: 'What an ECG Really Shows', kind: LessonKind.concept, icon: Icons.monitor_heart_rounded, blurb: 'Kalpteki her olay EKG’de hangi dalga?', blurbEn: 'Which ECG wave matches each event in the heart?', since: 3),
+    Lesson(id: 'c_kalp', title: 'EKG’ye İlk Bakış', titleEn: 'A first look at the ECG', kind: LessonKind.concept, icon: Icons.monitor_heart_rounded, blurb: 'Bir atımı baştan sona oku. Her bölümde kalpte ne olduğunu öğren, sonra şeritte kendin bul.', blurbEn: 'Follow a heartbeat from start to finish. Learn what happens in the heart and find each part on the strip.', since: 3),
     Lesson(id: 'c_dalga', title: 'Bir Atımın Dalgaları', titleEn: 'The Waves of a Beat', kind: LessonKind.concept, icon: Icons.show_chart_rounded, blurb: 'P, QRS, T ve kalbin elektrik yolu', blurbEn: 'P, QRS, T and the heart’s wiring'),
     Lesson(id: 'c_kagit', title: 'EKG Kâğıdı', titleEn: 'The ECG Paper', kind: LessonKind.concept, icon: Icons.grid_on_rounded, blurb: 'Kareler, süre ve aralıklar', blurbEn: 'Squares, time and intervals'),
     Lesson(id: 'c_okuma', title: '5 Adımlı Okuma', titleEn: '5-Step Reading', kind: LessonKind.concept, icon: Icons.checklist_rounded, blurb: 'Hız, düzen, P dalgası, PR aralığı ve QRS', blurbEn: 'Rate, rhythm, P, PR, QRS'),
@@ -352,30 +353,6 @@ Question _orderReadingSteps(Random random, {String? rhythmId}) {
     explain: t('Önce hıza ve düzene bak. Sonra P dalgasını, PR aralığını ve QRS genişliğini incele.',
         'Start with rate and regularity. Then look at the P wave, PR interval and QRS width.'),
     tag: rhythmId,
-  );
-}
-
-/// Kanın kalpteki yolu: vücuttan dönen kan nereden nereye gider, sırayla dokun.
-Question _orderBloodPath(Random random) {
-  final steps = [
-    t('Sağ atriyum', 'Right atrium'),
-    t('Sağ ventrikül', 'Right ventricle'),
-    t('Akciğerler', 'Lungs'),
-    t('Sol atriyum', 'Left atrium'),
-    t('Sol ventrikül', 'Left ventricle'),
-  ];
-  final indices = List.generate(steps.length, (index) => index)..shuffle(random);
-  if (indices.indexOf(0) == 0 && indices.indexOf(1) == 1) {
-    indices.add(indices.removeAt(0));
-  }
-  return Question(
-    kind: QKind.order,
-    prompt: t('Vücuttan dönen kanın yolunu sırayla dokun.', 'Tap the path of blood returning from the body, in order.'),
-    options: [for (final index in indices) steps[index]],
-    answer: indices.indexOf(0),
-    correctOrder: List.generate(steps.length, indices.indexOf),
-    explain: t('Vücut → sağ atriyum → sağ ventrikül → akciğerler → sol atriyum → sol ventrikül → aort → vücut.',
-        'Body → right atrium → right ventricle → lungs → left atrium → left ventricle → aorta → body.'),
   );
 }
 
@@ -918,14 +895,79 @@ LessonPlan? rhythmPlan(Lesson l) {
   return LessonPlan(qs, pages, groups, gates);
 }
 
+bool _isGuidedIntro(String id) => id == 'c_kalp';
+
+/// Şemadaki ve dokunma alanlarındaki sıra soldan sağa aynıdır.
+enum BeatPart { p, pr, qrs, st, t, tp }
+
+extension BeatText on BeatPart {
+  String get title => switch (this) {
+    BeatPart.p => t('P dalgası', 'P wave'),
+    BeatPart.pr => t('PR segmenti', 'PR segment'),
+    BeatPart.qrs => t('QRS kompleksi', 'QRS complex'),
+    BeatPart.st => t('ST segmenti', 'ST segment'),
+    BeatPart.t => t('T dalgası', 'T wave'),
+    BeatPart.tp => t('TP segmenti', 'TP segment'),
+  };
+
+  String get clue => switch (this) {
+    BeatPart.p => t('İlk küçük, yuvarlak dalgaya bak. Bu, kulakçıkların depolarizasyonudur.', 'Find the first small, rounded wave. It shows atrial depolarization.'),
+    BeatPart.pr => t('PR segmenti P’nin bitiminden QRS’e kadar sürer. PR aralığına P dalgası da dahildir.', 'The PR segment runs from the end of P to the start of QRS. The PR interval includes the P wave too.'),
+    BeatPart.qrs => t('Karıncıkların depolarizasyonunu izle. Bu örnekte Q aşağı iner, R yukarı çıkar, S tekrar aşağı iner.', 'Watch the ventricles depolarize. Here Q dips, R rises and S dips again.'),
+    BeatPart.st => t('Sivri bölüm ile geniş dalga arasındaki düz çizgiye bak.', 'Look at the flat line between the sharp complex and the broad wave.'),
+    BeatPart.t => t('QRS’ten sonraki geniş dalga karıncıkların repolarizasyonunu gösterir.', 'The broad wave after QRS shows ventricular repolarization.'),
+    BeatPart.tp => t('TP segmenti, EKG’nin izoelektrik referans çizgisidir. ST segmentindeki yükselme veya çökmeyi değerlendirirken bu çizgiden yararlanılır.', 'The TP segment is the isoelectric baseline on the ECG. Use it to assess elevation or depression of the ST segment.'),
+  };
+
+  String get event => switch (this) {
+    BeatPart.p => t('Elektrik sinyali kalbin üst odacıklarına (atriyumlara) yayılır. Ardından bu odacıklar kasılıp kanı alt odacıklara iter.', 'The P wave is atrial depolarization: the signal spreads through the atria, they squeeze and top up the ventricles.'),
+    BeatPart.pr => t('Sinyal, AV düğümü denen geçiş noktasında yavaşlar. Böylece alt odacıklar kanla dolmak için zaman kazanır.', 'The signal slows at the AV node, giving the ventricles time to fill.'),
+    BeatPart.qrs => t('Sinyal alt odacıklara (ventriküllere) yayılır. Ardından bu odacıklar kasılmaya başlar.', 'The impulse spreads through the lower chambers (ventricles). They then begin to contract.'),
+    BeatPart.st => t('Elektrik sinyali alt odacıkların kasına yayılmıştır. Bu sırada kasılan odacıklar kanı akciğerlere ve vücuda pompalar.', 'The ventricular muscle is now activated. The ventricles contract, pumping blood to the lungs and the body.'),
+    BeatPart.t => t('Alt odacıkların kas hücreleri elektriksel olarak toparlanır. Böylece bir sonraki sinyale hazır hâle gelirler.', 'The ventricular muscle cells recover electrically, ready for the next signal.'),
+    BeatPart.tp => t('Bu örnekte T dalgası bittiğinde EKG temel çizgiye döner. Yeni P dalgasına kadar belirgin bir dalga görülmez.', 'Here the ECG returns to baseline at the end of T. No distinct wave appears until the next P.'),
+  };
+
+  String get task => switch (this) {
+    BeatPart.p => t('Sinyalin üst odacıklara yayıldığını gösteren dalgaya dokun.', 'Tap the wave that shows electrical activation of the upper chambers.'),
+    BeatPart.pr => t('Sinyalin AV düğümünde yavaşladığı sıradaki düz bölüme dokun.', 'Tap the flat section where the signal slows at the AV node.'),
+    BeatPart.qrs => t('Alt odacıklara yayılan elektrik sinyalini gösteren bölüme dokun.', 'Tap the part that shows the signal spreading through the lower chambers.'),
+    BeatPart.st => t('Alt odacıklar kanı pompalarken QRS’ten sonra gelen düz bölümü bul.', 'Find the flat section after QRS while the ventricles pump blood.'),
+    BeatPart.t => t('Alt odacıkların elektriksel olarak toparlandığını gösteren dalgaya dokun.', 'Tap the wave that shows electrical recovery of the ventricles.'),
+    BeatPart.tp => t('T dalgası bittikten sonra, yeni atımdan önceki düz bölümü bul.', 'Find the flat section after T and before the next beat.'),
+  };
+
+  String get feedback => switch (this) {
+    BeatPart.p => t('İlk küçük dalga, üst odacıkların elektriksel olarak uyarıldığını gösterir.', 'P wave: electrical activation of the atria (atrial depolarization).'),
+    BeatPart.pr => t('PR segmenti P’nin sonunda başlar. PR aralığı ise P’nin başından QRS’in başına kadar ölçülür.', 'The PR segment starts at the end of P. Measure the PR interval from the start of P to the start of QRS.'),
+    BeatPart.qrs => t('Bu örnekteki sivri bölümün tamamı QRS’tir. Yüksek tepeye R denir.', 'In this example the tallest sharp peak is the R wave, part of the QRS complex.'),
+    BeatPart.st => t('ST segmenti QRS’in bittiği yerde başlar ve T dalgasına kadar sürer.', 'The ST segment extends from the end of QRS to the start of T.'),
+    BeatPart.t => t('T dalgası alt odacıkların bir sonraki sinyale hazırlandığını gösterir.', 'T wave: the ventricles recharging (ventricular repolarization).'),
+    BeatPart.tp => t('TP segmentinin ardından yeni bir P dalgasıyla döngü tekrar başlar.', 'After the TP segment, a new P wave starts the next cycle.'),
+  };
+  String get label => this == BeatPart.pr && Lang.i.code == 'de' ? 'PQ' : name.toUpperCase();
+
+  TeachPage get page => TeachPage(title, [event], lead: clue, beatPart: this);
+  Question get question => Question(
+    kind: QKind.trace,
+    prompt: task,
+    options: [for (final part in BeatPart.values) part.title],
+    answer: index,
+    explain: feedback,
+  );
+}
+
 LessonPlan? conceptPlan(Lesson lesson) {
   if (lesson.kind != LessonKind.concept) return null;
+  if (lesson.guidedIntro) {
+    final pages = conceptPages(lesson.id);
+    return LessonPlan(conceptQuestions(lesson.id), pages, [pages.length], const [0]);
+  }
   final rawPages = conceptPages(lesson.id);
   final random = Random();
   final questions = [
     ...conceptQuestions(lesson.id),
     switch (lesson.id) {
-      'c_kalp' => _orderBloodPath(random),
       'c_dalga' => _traceReference(findP: true),
       'c_kagit' => _countReferenceSquares(random),
       _ => _orderReadingSteps(random),
@@ -1048,6 +1090,7 @@ class TeachPage {
     this.titleRhythmId,
     this.recall = false,
     this.image = '',
+    this.beatPart,
   });
   final String title;
   final String? titleRhythmId;
@@ -1055,6 +1098,7 @@ class TeachPage {
   final List<String> steps;
   final List<String> footnotes;
   final TeachVisual visual;
+  final BeatPart? beatPart;
 
   /// [TeachVisual.strip] ve [TeachVisual.variants] için: ritim, tohumlar ve örnek açıklamaları.
   final String stripId;
@@ -1221,123 +1265,36 @@ List<TeachPage> _conceptExtra(String id) {
 
 List<TeachPage> _conceptBase(String id) {
   switch (id) {
-    // 1. ders: "EKG aslında nedir?" Kalpteki her olayın EKG'de hangi dalgaya denk geldiği (heart_cycle.dart).
-    // Her sayfada aynı canlı kalp ve şerit; sayfanın evresi şeritte renklenir ve yavaş akar.
     case 'c_kalp':
       return [
-        TeachPage(
-          t('Kalbin haritası', 'A map of the heart'),
-          [
-            t('Kalbin dört odacığı var: üstte iki atriyum, altta iki ventrikül.', 'The heart has four chambers: two atria on top and two ventricles below.'),
-            t('Sağ taraf vücuttan dönen oksijensiz kanı akciğerlere gönderir.', 'The right side sends oxygen-poor blood from the body to the lungs.'),
-            t('Sol taraf akciğerlerden gelen oksijenli kanı aortla bütün vücuda pompalar.', 'The left side pumps oxygen-rich blood from the lungs through the aorta to the whole body.'),
-            t('Kapaklar kanın hep aynı yöne akmasını sağlar.', 'The valves keep blood flowing in one direction.'),
-          ],
-          image: 'assets/images/lesson/heart_ekg_1.jpg',
-          lead: t('Çizimde kalbin sağ tarafı solda durur, çünkü hastaya karşıdan bakıyorsun.',
-              'In the drawing the right side of the heart is on your left, because you are facing the patient.'),
-          leadTitle: t('Dikkat', 'Heads-up'),
-        ),
-        TeachPage(
-          t('Kalbin elektrik yolu', 'The heart’s wiring'),
-          [
-            t('Her atım SA düğümünde başlar. SA düğümü kalbin doğal pilidir.', 'Every beat starts in the SA node, the heart’s natural pacemaker.'),
-            t('Sinyal iki atriyuma yayılır ve AV düğümüne ulaşır.', 'The signal spreads across both atria and reaches the AV node.'),
-            t('AV düğümünden His demetine, sağ ve sol dala, oradan Purkinje liflerine iner.',
-                'From the AV node it runs down the bundle of His, the right and left bundle branches and into the Purkinje fibers.'),
-            t('Kalp kası, elektrik sinyali ulaşınca kasılır.', 'Heart muscle squeezes when an electrical signal reaches it.'),
-            t('Kasın elektriğinin boşalıp kasılmayı başlatmasına depolarizasyon, kasın yeniden şarj olmasına repolarizasyon denir.',
-                'The signal activating the muscle is called depolarization. The muscle recharging is called repolarization.'),
-          ],
-          image: 'assets/images/lesson/heart_ekg_2.jpg',
-          lead: t('EKG kasılmanın kendisini değil, onu başlatan elektriği gösterir.', 'The ECG does not show the squeeze itself, but the electricity that starts it.'),
-          leadTitle: t('Aklında tut', 'Remember'),
-        ),
-        TeachPage(
-          t('P dalgası', 'The P wave'),
-          [
-            t('P dalgası: atriyal depolarizasyon (elektrik boşalması).', 'P wave: atrial depolarization (electrical discharge).'),
-            t('SA düğümü ateşler ve sinyal iki atriyuma dalga gibi yayılır.', 'The SA node fires and the signal spreads across both atria like a wave.'),
-            t('Atriyumlar kasılır. Kan triküspit ve mitral kapaklardan geçip ventriküllere dolar.',
-                'The atria squeeze. Blood passes the tricuspid and mitral valves and fills the ventricles.'),
-          ],
-          image: 'assets/images/lesson/heart_ekg_3.jpg',
-          lead: t('P küçük bir dalgadır, çünkü atriyumların kası incedir.', 'The P wave is small because the atrial muscle is thin.'),
-          leadTitle: t('Neden küçük?', 'Why so small?'),
-        ),
-        TeachPage(
-          t('PR segmenti: AV düğümünde bekleme', 'PR segment: the pause in the AV node'),
-          [
-            t('P dalgasından sonraki düz çizgi PR segmentidir.', 'The flat line after the P wave is the PR segment.'),
-            t('Sinyal AV düğümünde kısa bir süre bekletilir.', 'The signal is held for a moment in the AV node.'),
-            t('Bu bekleme, atriyumlara kanı ventriküllere boşaltacak zaman kazandırır.', 'This pause gives the atria time to empty their blood into the ventricles.'),
-            t('Çizgi düzdür, çünkü AV düğümündeki sinyal cilt yüzeyinden görülemeyecek kadar küçüktür.',
-                'The line is flat because the signal in the AV node is too small to see from the skin.'),
-          ],
-          image: 'assets/images/lesson/heart_ekg_4.jpg',
-          lead: t('PR aralığı P dalgasının başından QRS’in başına kadar ölçülür. Normalde 0,12-0,20 sn’dir.',
-              'The PR interval runs from the start of the P wave to the start of the QRS. It is normally 0.12-0.20 s.'),
-          leadTitle: t('PR aralığı', 'PR interval'),
-        ),
-        TeachPage(
-          t('QRS kompleksi', 'The QRS complex'),
-          [
-            t('QRS kompleksi: ventriküler depolarizasyon (elektrik boşalması).', 'QRS complex: ventricular depolarization (electrical discharge).'),
-            t('Sinyal His demeti, dallar ve Purkinje lifleriyle çok hızlı iner ve ventrikülleri septumdan dışa doğru uyarır.',
-                'The signal races down the bundle of His, the bundle branches and the Purkinje fibers and activates the ventricles from the septum outward.'),
-            t('Ventriküller kasılmaya başlar. Kan geri kaçmasın diye triküspit ve mitral kapak kapanır.',
-                'The ventricles start to squeeze. The tricuspid and mitral valves shut so blood cannot flow back.'),
-            t('Atriyumlar da bu sırada yeniden şarj olur, ama bu küçük sinyal QRS’in içinde gizlenir.',
-                'The atria recharge at the same time, but that small signal is hidden inside the QRS.'),
-          ],
-          image: 'assets/images/lesson/heart_ekg_5.jpg',
-          lead: t('QRS en büyük dalgadır, çünkü ventriküllerin kası en kalındır.', 'The QRS is the biggest wave because the ventricles have the most muscle.'),
-          leadTitle: t('Neden büyük?', 'Why so big?'),
-        ),
-        TeachPage(
-          t('ST segmenti: kan pompalanıyor', 'ST segment: blood is pumped out'),
-          [
-            t('QRS’ten sonraki düz bölüm ST segmentidir.', 'The flat part after the QRS is the ST segment.'),
-            t('Bütün ventrikül kasının elektriği boşalmış durumdadır. Kas boyunca yük farkı olmadığı için çizgi düzdür.',
-                'All of the ventricular muscle is activated. With no difference in charge across the muscle, the line stays flat.'),
-            t('Ventriküller en güçlü hâlinde kasılır. Aort ve pulmoner kapak açılır, kan aorta ve pulmoner artere atılır.',
-                'The ventricles squeeze at full strength. The aortic and pulmonary valves open and blood is pushed into the aorta and the pulmonary artery.'),
-          ],
-          image: 'assets/images/lesson/heart_ekg_6.jpg',
-          lead: t('ST segmenti normalde taban çizgisiyle aynı hizadadır. Yükselmesi ya da çökmesi kalp kasında iskemiye işaret edebilir.',
-              'The ST segment normally sits level with the baseline. If it rises or drops, it can point to ischemia in the heart muscle.'),
-          leadTitle: t('Neden önemli?', 'Why it matters'),
-        ),
-        TeachPage(
-          t('T dalgası', 'The T wave'),
-          [
-            t('T dalgası: ventriküler repolarizasyon (yeniden şarj olma).', 'T wave: ventricular repolarization (recharging).'),
-            t('Ventriküller yeniden şarj olur ve gevşer.', 'The ventricles recharge and relax.'),
-            t('Aort ve pulmoner kapak kapanır, kanın ventriküllere geri dönmesi engellenir.',
-                'The aortic and pulmonary valves close, so blood cannot flow back into the ventricles.'),
-            t('Gevşeyen ventriküller bir sonraki atım için yeniden dolmaya başlar. Atriyumlar da dolmaya devam eder.',
-                'As they relax, the ventricles start filling again for the next beat. The atria keep filling too.'),
-          ],
-          image: 'assets/images/lesson/heart_ekg_7.jpg',
-          lead: t('Yeniden şarj, elektrik boşalmasının tersi yönde ilerler. Bu yüzden T dalgası normalde QRS ile aynı yöne bakar.',
-              'Recharging travels in the opposite direction to activation. That is why the T wave normally points the same way as the QRS.'),
-          leadTitle: t('Neden yukarı bakar?', 'Why does it point up?'),
-        ),
-        TeachPage(
-          t('Hepsi bir arada', 'Putting it together'),
-          [
-            t('P: atriyumlar kasılır, ventriküller dolar.', 'P: the atria squeeze and the ventricles fill.'),
-            t('PR: AV düğümü sinyali bekletir.', 'PR: the AV node holds the signal.'),
-            t('QRS: ventriküllerin elektriği boşalır ve kasılmaya başlarlar.', 'QRS: the ventricles activate and start to squeeze.'),
-            t('ST segmenti: ventriküller kanı aorta ve pulmoner artere pompalar.', 'ST segment: the ventricles pump blood into the aorta and the pulmonary artery.'),
-            t('T: ventriküller gevşer ve yeniden dolar.', 'T: the ventricles relax and fill again.'),
-            t('TP: kalp dinlenir, kan atriyumlardan ventriküllere akar.', 'TP: the heart rests and blood flows from the atria into the ventricles.'),
-            t('Dinlenme hâlinde bu döngü dakikada 60-100 kez tekrarlanır.', 'At rest this cycle repeats 60-100 times a minute.'),
-          ],
-          image: 'assets/images/lesson/heart_ekg_8.jpg',
-        ),
+        TeachPage(t('Kalbin dört odacığı', 'The four chambers of the heart'), [
+          t('Üstteki iki kulakçığa atriyum, alttaki iki karıncığa ventrikül denir.', 'The heart has four chambers: two atria on top and two ventricles below.'),
+        ], lead: t('Kalbe önden bakıyorsun. Kişinin sağı senin solunda. Bir numaraya dokun ve odacığın görevini gör.', 'You are facing the heart, so the patient’s right is on your left. Tap a number to explore a chamber.'), image: 'assets/images/lesson/heart_ekg_1.jpg'),
+        TeachPage(t('Kanın izlediği yol', 'The path of blood'), [
+          t('Bir damla kanı vücuttan başlayarak takip et. Kan, akciğerlerde oksijen alıp vücuda geri döner.', 'Follow a drop of blood from the body to the lungs, where it picks up oxygen, and back.'),
+        ], steps: [t('Vücut', 'Body'), t('Sağ kulakçık', 'Right atrium'), t('Sağ karıncık', 'Right ventricle'), t('Akciğerler', 'Lungs'), t('Sol kulakçık', 'Left atrium'), t('Sol karıncık', 'Left ventricle'), t('Yeniden vücut', 'To the body')], rows: [
+          t('Oksijeni azalan kan kalbe döner.', 'Oxygen-poor blood returns to the heart.'),
+          t('Vücuttan gelen kanı alır.', 'Receives blood from the body and passes it to the right ventricle.'),
+          t('Kanı akciğerlere pompalar.', 'Pumps blood to the lungs to pick up oxygen.'),
+          t('Kan burada oksijen alır.', 'Blood picks up oxygen here.'),
+          t('Akciğerlerden gelen kanı alır.', 'Receives blood from the lungs and passes it to the left ventricle.'),
+          t('Kanı vücuda pompalar.', 'Pumps oxygen-rich blood to the body.'),
+          t('Kan dokulara oksijen verir. Döngü başa döner.', 'Blood delivers oxygen to the tissues. The cycle repeats.'),
+        ], lead: t('Sağ karıncık kanı akciğerlere, sol karıncık vücuda gönderir.', 'The right ventricle pumps blood to the lungs and the left ventricle pumps it to the body.')),
+        TeachPage(t('Atımı başlatan sinyal', 'The signal that starts a heartbeat'), [
+          t('Şimdi elektrik sinyalini izleyelim. Şemadaki iki işaret, sağ kulakçığın farklı yerlerindeki iki düğümü gösteriyor.', 'Follow the electrical signal. The labels mark two nodes in different parts of the right atrium.'),
+          t('Normal sinüs ritminde sinyal sağ kulakçığın üst kısmındaki sinüs düğümünde başlar ve iki kulakçığa yayılır.', 'In sinus rhythm the impulse starts at the sinus node high in the right atrium and spreads through both atria.'),
+          t('Sinyal sağ kulakçığın alt kısmında, iki kulakçığı ayıran duvara yakın AV düğümünde yavaşlar. Böylece karıncıklar dolmak için zaman kazanır.', 'The impulse slows at the AV node low in the right atrium near the wall between the atria. This gives the ventricles time to fill.'),
+        ], rows: [t('Sinyal başlar', 'The signal starts'), t('Sinyal yavaşlar', 'The signal slows')], lead: t('Sinyal AV düğümünden sonra sarı dallar boyunca iki karıncığa ulaşır.', 'From the AV node the signal follows the yellow branches to both ventricles.'), image: 'assets/images/lesson/heart_ekg_2.jpg'),
+        TeachPage(t('Kalpten çizgiye', 'From heart to tracing'), [
+          t('EKG, kalbin elektrik sinyallerini kaydeder. Önce elektrik kası uyarır, ardından kas kasılır.', 'The ECG records the heart’s electrical signals. A signal activates the muscle before it contracts.'),
+          t('Uyarılmaya depolarizasyon, hücrelerin elektriksel olarak toparlanmasına repolarizasyon denir.', 'The signal activating the muscle is called depolarization. The muscle recharging is called repolarization.'),
+        ], lead: t('Soldan sağa oku. Çizginin kıvrıldığı yerlere dalga, iki dalga arasındaki bölüme segment denir. Düz çizgide de kalp çalışır.', 'Read from left to right. Deflections are waves. The line between waves is a segment. The heart keeps working along the flat sections.')),
+        for (final part in BeatPart.values) part.page,
+        TeachPage(t('Bir atımı birlikte okuyalım', 'Let’s read one heartbeat'), [
+          t('Önce sivri QRS’i bul. Solunda P, sağında T var. Aralarındaki düz bölümleri de takip et.', 'Find the sharp QRS first. P is on its left, T on its right. Trace the flat sections between them.'),
+        ], lead: t('Her bölümün adını ve kalpte ne olduğunu görmek için şeride dokun. Hazır olduğunda sorulara geç. Bu derste yanlış cevap kalp götürmez.', 'Tap the strip to see what each part means. Start the questions when ready. Mistakes cost no hearts in this lesson.'), recall: true),
       ];
-    // 1. ders: dalgaların adı. Kare, saniye ya da hız yok; sadece "hangi dalga ne demek".
     case 'c_dalga':
       return [
         TeachPage(
@@ -1519,57 +1476,20 @@ Question _pick(String prompt, String rightId, List<String> wrongIds, String expl
 List<Question> conceptQuestions(String id) {
   switch (id) {
     case 'c_kalp':
-      final la = t('Sol atriyum', 'Left atrium');
       return [
-        _tq(t('EKG aslında neyi çizer?', 'What does the ECG actually draw?'), t('Kalbin elektriksel etkinliğini', 'The heart’s electrical activity'),
-            [t('Kanın akış hızını', 'How fast the blood flows'), t('Kalbin sesini', 'The sound of the heart'), t('Kandaki oksijen miktarını', 'The amount of oxygen in the blood')],
-            t('EKG, kalp kasını kasılmaya başlatan elektrik sinyalini çizer. Kasılmanın kendisini değil, onu başlatan elektriği görürsün.',
-                'The ECG draws the electrical signal that makes the heart muscle squeeze. You see the electricity that starts the squeeze, not the squeeze itself.')),
-        _tq(t('P dalgası sırasında kalpte ne olur?', 'What happens in the heart during the P wave?'),
-            t('Atriyumlar kasılır, ventriküller dolar', 'The atria squeeze and the ventricles fill'),
-            [t('Ventriküller kasılır, kan aorta atılır', 'The ventricles squeeze and blood is pushed into the aorta'), t('Ventriküller gevşer', 'The ventricles relax'), t('Kalp tamamen durur', 'The heart stops completely')],
-            t('P dalgası atriyal depolarizasyondur: sinyal atriyumlara yayılır, atriyumlar kasılır ve kanı ventriküllere doldurur.',
-                'The P wave is atrial depolarization: the signal spreads through the atria, they squeeze and top up the ventricles.')),
-        _tq(t('QRS kompleksi neyi temsil eder?', 'What does the QRS complex represent?'), t('Ventriküler depolarizasyon', 'Ventricular depolarization'),
-            [t('Atriyal depolarizasyon', 'Atrial depolarization'), t('Ventriküler repolarizasyon', 'Ventricular repolarization'), t('Kanın akciğerlerde oksijen alması', 'Blood picking up oxygen in the lungs')],
-            t('QRS: sinyal ventriküllere ulaşır, iki ventrikül birlikte kasılır ve kanı akciğerlere ve vücuda gönderir.',
-                'QRS: the signal reaches the ventricles, both squeeze together and send blood to the lungs and the body.')),
-        _tq(t('T dalgası sırasında ventriküller ne yapar?', 'What do the ventricles do during the T wave?'), t('Yeniden şarj olur ve gevşer', 'They recharge and relax'),
-            [t('Güçlüce kasılır', 'They squeeze hard'), t('Elektriği ilk kez boşalır', 'They are electrically activated for the first time'), t('Kanı atriyumlara geri pompalar', 'They pump blood back into the atria')],
-            t('T dalgası ventriküler repolarizasyondur: ventriküller yeniden şarj olur, gevşer ve bir sonraki atım için dolmaya başlar.',
-                'The T wave is ventricular repolarization: the ventricles recharge, relax and start filling for the next beat.')),
-        _tq(t('Sağ ventrikül kanı nereye gönderir?', 'Where does the right ventricle send blood?'), t('Akciğerlere', 'To the lungs'),
-            [t('Aorta ve bütün vücuda', 'Into the aorta and the whole body'), t('Sol atriyuma', 'To the left atrium'), t('Sağ atriyuma geri', 'Back to the right atrium')],
-            t('Sağ ventrikül kanı akciğer atardamarıyla akciğerlere gönderir; orada kan oksijen alır.',
-                'The right ventricle sends blood up the pulmonary artery to the lungs, where it picks up oxygen.')),
-        _tq(t('Akciğerlerde oksijen alan kan kalbe nereden girer?', 'Where does blood that has picked up oxygen in the lungs enter the heart?'), la,
-            [t('Sağ atriyum', 'Right atrium'), t('Sağ ventrikül', 'Right ventricle'), t('Sol ventrikül', 'Left ventricle')],
-            t('Akciğer toplardamarları oksijenli kanı sol atriyuma getirir. Oradan sol ventriküle, sonra aorta gider.',
-                'The pulmonary veins bring oxygen-rich blood into the left atrium. From there it goes to the left ventricle, then into the aorta.')),
-        _tq(t('EKG’deki en büyük dalga hangisidir?', 'Which is the biggest wave on the ECG?'), t('QRS, çünkü ventriküllerin kası en büyüktür', 'QRS, because the ventricles have the most muscle'),
-            [t('P, çünkü atriyumlar önce kasılır', 'P, because the atria squeeze first'), t('T, çünkü kalp gevşerken daha çok elektrik üretir', 'T, because the heart makes more electricity while relaxing')],
-            t('Ne kadar çok kasın elektriği boşalırsa dalga o kadar büyük olur. Ventriküllerin kası atriyumlarınkinden çok daha kalındır.',
-                'The more muscle is activated, the bigger the wave. The ventricles have far more muscle than the atria.')),
-        _tq(t('Atriyumların repolarizasyonu EKG’de neden ayrı bir dalga olarak görülmez?', 'Why is atrial repolarization not seen as a separate wave on the ECG?'),
-            t('QRS kompleksinin içinde gizlenir', 'It is hidden inside the QRS complex'),
-            [t('Hiç gerçekleşmez', 'It never happens'), t('T dalgasının ta kendisidir', 'It is the T wave itself'), t('P dalgasından önce olur', 'It happens before the P wave')],
-            t('Atriyumlar, ventriküllerin elektriği boşalırken yeniden şarj olur. Bu küçük sinyal büyük QRS’in içinde kaybolur.',
-                'The atria recharge while the ventricles are being activated. That small signal is lost inside the big QRS.')),
-        _tq(t('Her kalp atımı nerede başlar?', 'Where does every heartbeat start?'), t('SA düğümü', 'SA node'),
-            [t('AV düğümü', 'AV node'), t('Purkinje lifleri', 'Purkinje fibers'), t('Sol ventrikül', 'Left ventricle')],
-            t('SA düğümü kalbin doğal pilidir. Sinyal oradan atriyumlara, AV düğümüne ve ventriküllere yayılır.',
-                'The SA node is the heart’s natural pacemaker. The signal spreads from there to the atria, the AV node and the ventricles.')),
-        _tq(t('P dalgasından sonraki düz PR segmentinde ne olur?', 'What happens during the flat PR segment after the P wave?'),
-            t('AV düğümü sinyali kısa bir süre bekletir', 'The AV node holds the signal for a moment'),
-            [t('Ventriküller kanı aorta pompalar', 'The ventricles pump blood into the aorta'), t('Kalpte hiç elektrik yoktur', 'There is no electricity in the heart at all'),
-              t('Ventriküller yeniden şarj olur', 'The ventricles recharge')],
-            t('PR segmentinde sinyal AV düğümünde bekletilir. Bu sırada atriyumlar kanı ventriküllere boşaltır.',
-                'During the PR segment the signal is held in the AV node. Meanwhile the atria empty their blood into the ventricles.')),
-        _tq(t('ST segmenti sırasında ventriküller ne yapar?', 'What are the ventricles doing during the ST segment?'),
-            t('Kasılı hâldedir ve kanı aorta ve pulmoner artere pompalar', 'They are squeezing and pumping blood into the aorta and the pulmonary artery'),
-            [t('Gevşer ve dolar', 'They relax and fill'), t('Elektrik sinyalini bekler', 'They wait for the electrical signal'), t('Atriyumlara kan gönderir', 'They send blood to the atria')],
-            t('ST segmentinde bütün ventrikül kasının elektriği boşalmıştır. Ventriküller kasılıdır ve kan aorta ve pulmoner artere atılır.',
-                'During the ST segment all of the ventricular muscle is activated. The ventricles are squeezing and blood is pushed into the aorta and the pulmonary artery.')),
+        _tq(t('Kalbin altındaki iki odacığa ne ad verilir?', 'What are the two lower chambers called?'), t('Ventrikül', 'Ventricles'), [t('Atriyum', 'Atria')],
+            t('Atriyumlar üstte kanı karşılar. Alttaki ventriküller kanı kalpten dışarı pompalar.', 'The upper chambers, the atria, receive blood. The lower chambers, the ventricles, pump it out.')),
+        _tq(t('Sağ karıncıktan çıkan kan önce nereye gider?', 'Where does the right ventricle send blood?'), t('Akciğerlere', 'To the lungs'), [t('Vücuda', 'To the body')],
+            t('Vücuda kanı sol karıncık gönderir. Sağ karıncık ise kanı oksijen alması için akciğerlere yollar.', 'The right ventricle pumps blood to the lungs and the left ventricle pumps it to the body.')),
+        _tq(t('Normal sinüs ritminde elektrik sinyali nerede başlar?', 'Where does the electrical impulse start in normal sinus rhythm?'), t('SA düğümünde', 'SA node'), [t('AV düğümünde', 'AV node')],
+            t('AV düğümü gelen sinyali yavaşlatır. Sinyali başlatan, sağ kulakçıktaki SA düğümüdür.', 'The AV node slows the signal. The SA node in the right atrium starts it.')),
+        _tq(t('EKG neyi kaydeder?', 'What does an ECG record?'), t('Kalbin elektrik sinyallerini', 'The heart’s electrical activity'), [t('Kalbin pompaladığı kan miktarını', 'The volume of blood pumped')],
+            t('EKG pompalanan kan miktarını ölçmez. Çizgi, kasılmayı başlatan elektrik etkinliğini ve toparlanmayı gösterir.', 'The ECG records electrical activation and recovery, not the amount of blood pumped.')),
+        for (final part in [BeatPart.p, BeatPart.qrs, BeatPart.t, BeatPart.st, BeatPart.pr, BeatPart.tp])
+          part.question,
+        _tq(t('Şimdi birden fazla atıma bakalım. Bu şeritte kaç QRS kompleksi görüyorsun?', 'How many QRS complexes can you see on this strip?'),
+            '3', ['2', '4'], t('Her sivri grubu bir kez say. Q, R ve S aynı gruptadır. Burada üç ayrı R tepesi ve üç QRS var.', 'Count each sharp group once. Q, R and S belong together. Three R peaks mark three QRS complexes here.'),
+            strip: 'nsr', seed: 5),
       ];
     case 'c_dalga':
       return [

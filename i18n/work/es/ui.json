@@ -1,5 +1,4 @@
 {
-  "aad4ae31": "NUEVO",
   "15670953": "Ahora mismo no se pudieron cargar las opciones de compra. Revisa tu conexión e inténtalo de nuevo.",
   "21459801": "Mejor combo",
   "26854550": "Bajaste a la {0}",
@@ -13,6 +12,7 @@
   "90920161": "XP ganada en este navegador",
   "95690751": "COMPARTIR RESULTADO",
   "98876616": "¿Qué fármaco toca ahora?",
+  "aad4ae31": "NUEVO",
   "12e73264": "Copiado al portapapeles. Pégalo donde quieras.",
   "e4a6b1af": "Ritmo del día",
   "5ed10f70": "¡Acertaste el de hoy! Mañana llega una tira nueva.",
@@ -811,5 +811,20 @@
   "e49ac145": "Liga Plata",
   "5c037f4c": "Liga Oro",
   "904d6690": "Liga Diamante",
-  "ce3cf401": "Se usa para mostrarte anuncios más relevantes en la versión gratuita; la app funciona igual si no lo permites."
+  "ce3cf401": "Se usa para mostrarte anuncios más relevantes en la versión gratuita; la app funciona igual si no lo permites.",
+  "3716067f": "Las líneas amarillas muestran cómo se propaga el impulso por ambas aurículas.",
+  "ebc953df": "El punto amarillo marca el nodo AV. Ahí se retrasa el impulso antes de llegar a los ventrículos.",
+  "0723f56f": "Las ramas amarillas llevan el impulso al músculo de ambos ventrículos.",
+  "a483949c": "Las flechas muestran cómo sale la sangre. La contracción continúa mientras la línea está plana.",
+  "c07e8e73": "El color turquesa señala la recuperación eléctrica del músculo ventricular.",
+  "8d8c2687": "Sigue el tramo plano desde el final de la T hasta el siguiente latido.",
+  "c7efae65": "Busca la T ancha a la izquierda y la P pequeña a la derecha. La línea plana entre ellas es el segmento TP.",
+  "5159594c": "Primera onda pequeña y redondeada",
+  "dc3b2934": "Tramo plano tras la onda pequeña",
+  "18e59556": "Complejo puntiagudo central",
+  "4544cd70": "Tramo plano tras el complejo puntiagudo",
+  "9238a54b": "Onda ancha y redondeada",
+  "c575dda1": "Tramo plano tras la última onda",
+  "43bccfbf": "Un latido de izquierda a derecha",
+  "7f7c5c90": "Elegiste «{0}»."
 }

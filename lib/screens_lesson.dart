@@ -24,6 +24,8 @@ import 'strip.dart';
 import 'teach.dart';
 import 'theme.dart';
 
+part 'first_lesson.dart';
+
 List<String> get _praise => [
       t('Harika!', 'Great!'),
       t('Süpersin!', 'Awesome!'),
@@ -105,6 +107,7 @@ class _LessonScreenState extends State<LessonScreen> {
   final int _bestComboBefore = Progress.i.bestCombo;
 
   bool get _inIntro => _viewing?.intro ?? _page < _pages;
+  bool get _guided => widget.lesson.guidedIntro;
 
   /// Geri ok: daha önce gösterilen sayfalar ve cevaplanan sorular sırayla kaydedilir.
   /// Geri gidince geçmişteki ekran salt okunur gösterilir; İLERİ ile kaldığın yere dönülür.
@@ -130,7 +133,7 @@ class _LessonScreenState extends State<LessonScreen> {
   bool get _canGoBack => _live == null ? _history.isNotEmpty : _rev > 0;
 
   void _goBack() {
-    if (!_canGoBack) return;
+    if (_busy || !_canGoBack) return;
     Audio.tap();
     setState(() {
       if (_live == null) {
@@ -144,6 +147,7 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   void _goForward() {
+    if (_busy || _live == null) return;
     Audio.tap();
     setState(() {
       if (_rev + 1 < _history.length) {
@@ -194,7 +198,7 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   /// Pro üyede (ya da Firebase'den sınırsız kalp verilen kullanıcıda) kalp sınırı yok.
-  bool get _unlimited => Progress.i.unlimitedHearts;
+  bool get _unlimited => _guided || Progress.i.unlimitedHearts;
   int get _maxHearts => Progress.i.lessonHearts;
 
   Question get _q => _queue[_i];
@@ -236,8 +240,15 @@ class _LessonScreenState extends State<LessonScreen> {
     setState(_order.removeLast);
   }
 
+  String _feedback(Question q, bool ok) {
+    if (!_guided || ok || q.kind != QKind.trace) return q.explain;
+    final picked = BeatPart.values[_sel!];
+    final choice = t('{0} seçtin.', 'You chose {0}.', [picked.title]);
+    return '$choice ${picked.event} ${q.explain}';
+  }
+
   void _check() {
-    if (_checked || !_readyToCheck) return;
+    if (_checked || _live != null || _inIntro || !_readyToCheck) return;
     final q = _q;
     final ok = q.kind == QKind.order
         ? listEquals(_order, q.correctOrder)
@@ -285,11 +296,15 @@ class _LessonScreenState extends State<LessonScreen> {
     }
   }
 
-  /// Ekran okuyucuya sonucu söyler: geri bildirim paneli odak dışında açıldığı için duyulmayabilir.
+  String _resultTitle(bool ok) => _guided ? (ok ? t('Doğru!', 'Correct') : t('Yanlış', 'Incorrect')) :
+      ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length];
+
+  /// Ekran okuyucuya odak dışında açılan geri bildirim panelini duyurur.
   void _announceResult(Question q, bool ok) {
     final parts = <String>[
-      ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length],
+      _resultTitle(ok),
       if (!ok) t('Doğru cevap: {0}', 'Correct answer: {0}', [_rightText(q)]),
+      if (_guided) _feedback(q, ok),
     ];
     SemanticsService.sendAnnouncement(View.of(context), parts.join(' '), Directionality.of(context));
   }
@@ -302,7 +317,7 @@ class _LessonScreenState extends State<LessonScreen> {
       };
 
   Future<void> _next() async {
-    if (_busy) return;
+    if (_busy || !_checked || _live != null || _inIntro) return;
     _busy = true;
     try {
       await _nextInner();
@@ -312,7 +327,7 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   Future<void> _nextInner() async {
-    if (_hearts <= 0) {
+    if (!_unlimited && _hearts <= 0) {
       if (_revives < _maxRevives && !Progress.i.pro && await _adReady()) {
         final watch = await _offerRevive();
         if (watch == true) {
@@ -354,7 +369,7 @@ class _LessonScreenState extends State<LessonScreen> {
       builder: (ctx) => Dialog(
         backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(22),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const HeartIcon(size: 64),
@@ -426,7 +441,7 @@ class _LessonScreenState extends State<LessonScreen> {
       builder: (ctx) => Dialog(
         backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(22),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const Sticker('m_sad', size: 120),
@@ -518,7 +533,7 @@ class _LessonScreenState extends State<LessonScreen> {
       builder: (ctx) => Dialog(
         backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(22),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const Sticker('m_sad', size: 120),
@@ -600,7 +615,9 @@ class _LessonScreenState extends State<LessonScreen> {
                 }),
               ),
               const SizedBox(width: 14),
-              GestureDetector(
+              if (_guided)
+                Text(_inIntro ? '${_page + 1} / $_pages' : '${_i + 1} / ${_queue.length}', textDirection: TextDirection.ltr, style: Txt.small.copyWith(color: C.englishName))
+              else GestureDetector(
                 onTap: _bonusHeart,
                 behavior: HitTestBehavior.opaque,
                 child: HitShake(
@@ -618,12 +635,22 @@ class _LessonScreenState extends State<LessonScreen> {
           Expanded(
             child: Stack(children: [
               Positioned.fill(child: _inIntro ? _introBody() : _body()),
-              if (!_inIntro && !reduceMotion && _live == null) Positioned.fill(child: AnswerFlash(id: _flash, ok: _ok)),
-              if (!_inIntro && !reduceMotion && _live == null && _checked && _ok) Positioned.fill(child: XpPop(id: _flash, xp: _lastGain, multiplier: comboMultiplier(_combo))),
+              if (!_guided && !_inIntro && !reduceMotion && _live == null) ...[
+                Positioned.fill(child: AnswerFlash(id: _flash, ok: _ok)),
+                if (_checked && _ok) Positioned.fill(child: XpPop(id: _flash, xp: _lastGain, multiplier: comboMultiplier(_combo))),
+              ],
             ]),
           ),
           AnimatedSwitcher(
             duration: reduceMotion ? Duration.zero : studyTransition,
+            // Geçiş sırasında ekrandan çıkan düğmeler ikinci bir dokunuş almasın.
+            layoutBuilder: (current, previous) => Stack(
+              alignment: Alignment.center,
+              children: [
+                for (final old in previous) ExcludeSemantics(child: IgnorePointer(child: old)),
+                if (current != null) current,
+              ],
+            ),
             transitionBuilder: (child, a) => SlideTransition(
               position: Tween<Offset>(begin: const Offset(0, .35), end: Offset.zero).animate(CurvedAnimation(parent: a, curve: Curves.easeOut)),
               child: FadeTransition(opacity: a, child: child),
@@ -636,6 +663,7 @@ class _LessonScreenState extends State<LessonScreen> {
   }
 
   Widget _introBody() {
+    if (_guided) return _FirstLesson(key: ValueKey('intro-$_page'), page: _teach[_page], map: _page == 0);
     if (_plan == null && _rhythm != null) return RhythmIntro(r: _rhythm!);
     return TeachView(key: ValueKey('t$_page'), page: _teach[_page], color: _color);
   }
@@ -655,7 +683,7 @@ class _LessonScreenState extends State<LessonScreen> {
       ]),
       const SizedBox(height: Space.lg),
       if (q.kind == QKind.strip) ...[
-        EcgStrip(key: ValueKey('s$_i${q.retry}'), rhythmId: q.stripId!, seed: q.seed, height: 160),
+        EcgStrip(key: ValueKey('s$_i${q.retry}'), rhythmId: q.stripId!, seed: q.seed, window: _guided ? 2.6 : null, label: !_guided, height: 160),
         const SizedBox(height: 4),
         Center(child: Text(t('Şeridi yeniden çizmek için dokun', 'Tap the strip to redraw it'), style: Txt.small)),
         const SizedBox(height: 12),
@@ -665,7 +693,10 @@ class _LessonScreenState extends State<LessonScreen> {
           choices: q.options, order: _order, checked: _checked,
           onSelect: _select, onUndo: _undoOrder,
         ),
-      if (q.kind == QKind.trace)
+      if (_guided && q.kind == QKind.trace)
+        _BeatDiagram(height: 186, focus: _checked ? BeatPart.values[q.answer] : null, choice: _sel,
+          recap: _checked, showLetters: false, onTap: _checked ? null : _select)
+      else if (q.kind == QKind.trace)
         ReferenceTraceChoices(
           choices: q.options, selected: _sel, revealed: _checked ? q.answer : null,
           onSelect: _select,
@@ -746,17 +777,19 @@ class _LessonScreenState extends State<LessonScreen> {
       return _bar(PuffButton(color: _color, shadow: _dark, onTap: _goForward, child: Text(t('İLERİ', 'FORWARD'))));
     }
     if (_inIntro) {
-      final last = _page == _pages - 1;
+      final shownPage = _page;
+      final last = shownPage == _pages - 1;
       return _bar(PuffButton(
-        color: _color,
-        shadow: _dark,
+        color: _guided ? _dark : _color,
+        shadow: _guided ? C.ink : _dark,
         onTap: () {
+          if (!_inIntro || _live != null || shownPage != _page) return;
           // Farklı görünümler sayfası geçildi: bu ritim artık varyantlı şeritlerle sorulabilir.
           if (_page < _teach.length && _teach[_page].visual == TeachVisual.variants) Progress.i.markVariantsSeen(_teach[_page].stripId);
           _history.add(_snap(intro: true));
           setState(() => _page++);
         },
-        child: Text(last
+        child: Text(_guided ? (last ? t('ŞİMDİ SEN DENE', 'CONTINUE TO QUESTIONS') : t('DEVAM', 'CONTINUE')) : last
             ? (_plan != null && widget.lesson.kind == LessonKind.rhythm
                 ? t('SORULARA GEÇ', 'CONTINUE TO QUESTIONS')
                 : t('ANLADIM, BAŞLAYALIM', 'GOT IT, LET’S GO'))
@@ -787,7 +820,7 @@ class _LessonScreenState extends State<LessonScreen> {
                   child: Icon(ok ? Icons.check_rounded : Icons.close_rounded, color: Colors.white, size: 24),
                 ),
                 const SizedBox(width: 10),
-                Expanded(child: Text(ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length], style: ts(22, 900, ok ? C.mintDark : C.heartDark))),
+                Expanded(child: Text(_resultTitle(ok), style: ts(22, 900, ok ? (_guided ? const Color(0xFF126345) : C.mintDark) : C.heartDark))),
               ]),
               if (ok) ...[
                 const SizedBox(height: Space.sm),
@@ -832,11 +865,11 @@ class _LessonScreenState extends State<LessonScreen> {
                         .firstWhere((index) => _order[index] != q.correctOrder[index]),
                   ]), style: Txt.small),
               ],
-              RhythmNameText(q.explain, rhythmId: ok || q.optionRhythmIds.isEmpty ? q.explanationRhythmId : null, findMentions: ok || q.optionRhythmIds.isEmpty, style: ts(14.5, 700, ok ? C.mintDark : C.heartDark, 1.35)),
+              RhythmNameText(_feedback(q, ok), rhythmId: ok || q.optionRhythmIds.isEmpty ? q.explanationRhythmId : null, findMentions: ok || q.optionRhythmIds.isEmpty, style: ts(14.5, 700, _guided ? C.ink : ok ? C.mintDark : C.heartDark, 1.35)),
             ]),
           )),
           const SizedBox(height: 14),
-          PuffButton(color: ok ? C.mint : C.heart, shadow: ok ? C.mintDark : C.heartDark, onTap: _next, child: Text(t('DEVAM', 'CONTINUE'))),
+          PuffButton(color: ok ? C.mint : C.heart, shadow: ok ? C.mintDark : C.heartDark, onTap: _next, child: Text(_guided && _i == _queue.length-1 ? t('DERSİ BİTİR', 'DONE') : t('DEVAM', 'CONTINUE'))),
         ]),
       ),
     );

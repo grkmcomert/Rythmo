@@ -60,7 +60,7 @@ void main() {
     final rhythm = rhythmById(id)!;
     final tile = find.widgetWithText(RhythmNameText, rhythm.name);
     await tester.scrollUntilVisible(tile, 240);
-    await tester.tap(tile);
+    await tester.tap(find.ancestor(of: tile, matching: find.byType(InkWell)).first);
     await tester.pumpAndSettle();
   }
 

@@ -1,5 +1,4 @@
 {
-  "aad4ae31": "NOVO",
   "15670953": "Não foi possível carregar as opções de compra agora. Verifique sua conexão e tente de novo.",
   "21459801": "Melhor combo",
   "26854550": "Você caiu para a {0}",
@@ -13,6 +12,7 @@
   "90920161": "XP conquistado neste navegador",
   "95690751": "COMPARTILHAR RESULTADO",
   "98876616": "Qual medicamento você usa agora?",
+  "aad4ae31": "NOVO",
   "12e73264": "Copiado para a área de transferência. Cole onde quiser.",
   "e4a6b1af": "Ritmo do dia",
   "5ed10f70": "Acertou o de hoje! Amanhã chega um traçado novo.",
@@ -805,5 +805,20 @@
   "e49ac145": "Liga Prata",
   "5c037f4c": "Liga Ouro",
   "904d6690": "Liga Diamante",
-  "ce3cf401": "Usado para mostrar anúncios mais relevantes na versão gratuita; o app funciona igual se você recusar."
+  "ce3cf401": "Usado para mostrar anúncios mais relevantes na versão gratuita; o app funciona igual se você recusar.",
+  "3716067f": "As linhas amarelas mostram o impulso se espalhando pelos dois átrios.",
+  "ebc953df": "O ponto amarelo marca o nó AV. Ali, o impulso desacelera antes de chegar aos ventrículos.",
+  "0723f56f": "Os ramos amarelos levam o impulso ao músculo dos dois ventrículos.",
+  "a483949c": "As setas mostram o sangue saindo dos ventrículos. A contração continua durante o trecho plano.",
+  "c07e8e73": "A cor turquesa indica a recuperação elétrica do músculo ventricular.",
+  "8d8c2687": "Siga o trecho plano do fim da onda T até o próximo batimento.",
+  "c7efae65": "Ache a onda T larga à esquerda e a P pequena à direita. A linha plana entre elas é o segmento TP.",
+  "5159594c": "Primeira onda pequena e arredondada",
+  "dc3b2934": "Trecho plano após a onda pequena",
+  "18e59556": "Complexo pontiagudo no centro",
+  "4544cd70": "Trecho plano após o complexo pontiagudo",
+  "9238a54b": "Onda larga e arredondada",
+  "c575dda1": "Trecho plano após a última onda",
+  "43bccfbf": "Um batimento da esquerda para a direita",
+  "7f7c5c90": "Você escolheu “{0}”."
 }

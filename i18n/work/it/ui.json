@@ -1,5 +1,4 @@
 {
-  "aad4ae31": "NUOVO",
   "15670953": "Impossibile caricare le opzioni di acquisto al momento. Controlla la connessione e riprova.",
   "21459801": "Combo migliore",
   "26854550": "Retrocesso in {0}",
@@ -13,6 +12,7 @@
   "90920161": "XP guadagnati in questo browser",
   "95690751": "CONDIVIDI IL RISULTATO",
   "98876616": "Quale farmaco è indicato ora?",
+  "aad4ae31": "NUOVO",
   "12e73264": "Copiato negli appunti. Incollalo dove vuoi.",
   "e4a6b1af": "Ritmo del giorno",
   "5ed10f70": "Indovinato quello di oggi! Domani arriva un nuovo tracciato.",
@@ -814,5 +814,20 @@
   "e49ac145": "Lega Argento",
   "5c037f4c": "Lega Oro",
   "904d6690": "Lega Diamante",
-  "ce3cf401": "Serve a mostrarti annunci più pertinenti nella versione gratuita; se rifiuti, l'app funziona allo stesso modo."
+  "ce3cf401": "Serve a mostrarti annunci più pertinenti nella versione gratuita; se rifiuti, l'app funziona allo stesso modo.",
+  "3716067f": "Le linee gialle mostrano come l’impulso si diffonde in entrambi gli atri.",
+  "ebc953df": "Il punto giallo indica il nodo AV. Qui l’impulso rallenta prima di raggiungere i ventricoli.",
+  "0723f56f": "I rami gialli conducono l’impulso al muscolo dei due ventricoli.",
+  "a483949c": "Le frecce indicano l’uscita del sangue. La contrazione continua mentre il tracciato è piatto.",
+  "c07e8e73": "Il turchese indica il recupero elettrico del muscolo ventricolare.",
+  "8d8c2687": "Segui il tratto piano dalla fine della T al battito successivo.",
+  "c7efae65": "Cerca la T larga a sinistra e la P piccola a destra. La linea piatta tra le due è il segmento TP.",
+  "5159594c": "Prima piccola onda arrotondata",
+  "dc3b2934": "Tratto piano dopo l’onda piccola",
+  "18e59556": "Complesso appuntito al centro",
+  "4544cd70": "Tratto piano dopo il complesso appuntito",
+  "9238a54b": "Onda larga e arrotondata",
+  "c575dda1": "Tratto piano dopo l’ultima onda",
+  "43bccfbf": "Un battito da sinistra a destra",
+  "7f7c5c90": "Hai scelto «{0}»."
 }

@@ -1,5 +1,4 @@
 {
-  "aad4ae31": "NY",
   "15670953": "Köpalternativen kunde inte laddas just nu. Kontrollera anslutningen och försök igen.",
   "21459801": "Bästa kombo",
   "26854550": "Nedflyttad till {0}",
@@ -13,6 +12,7 @@
   "90920161": "Erfarenhetspoäng som du har tjänat i den här webbläsaren",
   "95690751": "DELA RESULTATET",
   "98876616": "Vilket läkemedel ger du nu?",
+  "aad4ae31": "NY",
   "12e73264": "Kopierat till urklipp. Klistra in var du vill.",
   "e4a6b1af": "Dagens rytm",
   "5ed10f70": "Rätt idag! I morgon kommer en ny remsa.",
@@ -778,5 +778,20 @@
   "e49ac145": "Silverliga",
   "5c037f4c": "Guldliga",
   "904d6690": "Diamantliga",
-  "ce3cf401": "Används för att visa mer relevanta annonser i gratisversionen; appen fungerar likadant om du tackar nej."
+  "ce3cf401": "Används för att visa mer relevanta annonser i gratisversionen; appen fungerar likadant om du tackar nej.",
+  "3716067f": "De gula linjerna visar hur impulsen sprids i båda förmaken.",
+  "ebc953df": "Den gula punkten visar AV-knutan. Här fördröjs impulsen på väg till kamrarna.",
+  "0723f56f": "De gula grenarna leder impulsen till muskulaturen i båda kamrarna.",
+  "a483949c": "Pilarna visar hur blodet lämnar kamrarna. Sammandragningen fortsätter när kurvan är plan.",
+  "c07e8e73": "Turkos färg visar kammarmuskelns elektriska återhämtning.",
+  "8d8c2687": "Följ den plana sträckan från slutet av T till nästa slag.",
+  "c7efae65": "Hitta den breda T-vågen till vänster och den lilla P-vågen till höger. Den plana delen däremellan är TP-sträckan.",
+  "5159594c": "Första lilla runda vågen",
+  "dc3b2934": "Plan del efter den lilla vågen",
+  "18e59556": "Spetsigt komplex i mitten",
+  "4544cd70": "Plan del efter det spetsiga komplexet",
+  "9238a54b": "Bred rund våg",
+  "c575dda1": "Plan del efter sista vågen",
+  "43bccfbf": "Ett hjärtslag från vänster till höger",
+  "7f7c5c90": "Du valde ”{0}”."
 }

@@ -77,25 +77,33 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
             builder: (_, __) {
               final pop = Curves.elasticOut.transform((_c.value * 1.6).clamp(0.0, 1.0).toDouble());
               final fade = Curves.easeOut.transform(((_c.value - .35) * 2).clamp(0.0, 1.0).toDouble());
-              return Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Transform.scale(scale: pop, child: const Pulsi(size: 230, mood: PulsiMood.cheer)),
-                const SizedBox(height: 18),
-                Opacity(
-                  opacity: fade,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: FittedBox(fit: BoxFit.scaleDown, child: Text(Cfg.appName, style: ts(54, 900, Colors.white, 1, 1))),
+              return LayoutBuilder(builder: (context, bounds) => Center(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(
+                    width: bounds.maxWidth,
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Transform.scale(scale: pop, child: const Pulsi(size: 230, mood: PulsiMood.cheer)),
+                      const SizedBox(height: 18),
+                      Opacity(
+                        opacity: fade,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: FittedBox(fit: BoxFit.scaleDown, child: Text(Cfg.appName, style: ts(54, 900, Colors.white, 1, 1))),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Opacity(opacity: fade, child: Text(t('Kalbin Dilini Öğren', 'Learn the language of the heart'), textAlign: TextAlign.center, style: ts(17, 800, const Color(0xE6FFFFFF)))),
+                      const SizedBox(height: 30),
+                      SizedBox(
+                        width: 240,
+                        height: 56,
+                        child: CustomPaint(painter: _LinePainter(Synth.make('nsr', seconds: 4, seed: 3), ((_c.value - .2) * 1.3).clamp(0.0, 1.0).toDouble())),
+                      ),
+                    ]),
                   ),
                 ),
-                const SizedBox(height: 4),
-                Opacity(opacity: fade, child: Text(t('Kalbin Dilini Öğren', 'Learn the language of the heart'), style: ts(17, 800, const Color(0xE6FFFFFF)))),
-                const SizedBox(height: 30),
-                SizedBox(
-                  width: 240,
-                  height: 56,
-                  child: CustomPaint(painter: _LinePainter(Synth.make('nsr', seconds: 4, seed: 3), ((_c.value - .2) * 1.3).clamp(0.0, 1.0).toDouble())),
-                ),
-              ]);
+              ));
             },
           ),
         ),
@@ -496,6 +504,7 @@ class PathPage extends StatefulWidget {
 
 class _PathPageState extends State<PathPage> {
   final _sc = ScrollController();
+  final _currentNode = GlobalKey();
   static const _zig = [0.0, 46.0, 72.0, 46.0, 0.0, -46.0, -72.0, -46.0];
   // Biten dersin yıldızları (satırın ~122. pikseline iner) ile sıradaki dersin "BAŞLA" etiketi çakışmasın.
   static const _rowH = 148.0;
@@ -513,11 +522,29 @@ class _PathPageState extends State<PathPage> {
         for (final l in u.lessons) {
           if (l == cur) {
             _sc.jumpTo(max(0.0, min(off - 230, _sc.position.maxScrollExtent)));
+            if (l != kAllLessons.first) _revealCurrent(_sc.offset);
             return;
           }
           off += _rowH;
         }
       }
+    });
+  }
+
+  // Başlıklar dile ve yazı boyutuna göre uzar. İlk tahminden sonra
+  // gerçek düğüme hizala, kullanıcı kaydırmaya başladıysa bırak.
+  void _revealCurrent(double offset) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!_sc.hasClients || _sc.offset != offset || _sc.position.isScrollingNotifier.value) return;
+      final node = _currentNode.currentContext?.findRenderObject();
+      if (node != null) {
+        _sc.position.ensureVisible(node, alignment: .4);
+        return;
+      }
+      final next = min(offset + _sc.position.viewportDimension, _sc.position.maxScrollExtent);
+      if (next <= offset) return;
+      _sc.jumpTo(next);
+      _revealCurrent(next);
     });
   }
 
@@ -546,8 +573,9 @@ class _PathPageState extends State<PathPage> {
             final proLocked = !isDone && isProLocked(l) && proHintsVisible;
             final dx = _zig[li % _zig.length];
             items.add(SizedBox(
+              key: ValueKey('lesson-node-${l.id}'),
               height: _rowH,
-              child: Stack(clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
+              child: Stack(key: isCur ? _currentNode : null, clipBehavior: Clip.none, alignment: Alignment.topCenter, children: [
                 Positioned(
                   top: 14,
                   child: Transform.translate(
@@ -595,6 +623,8 @@ class _PathPageState extends State<PathPage> {
     showModalBottomSheet<void>(
       context: context,
       backgroundColor: Colors.transparent,
+      isScrollControlled: true,
+      useSafeArea: true,
       builder: (ctx) => _LessonSheet(
         lesson: l,
         unit: u,
@@ -628,16 +658,23 @@ class _TopBar extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 12),
       decoration: const BoxDecoration(color: C.bg),
       child: Column(children: [
-        Row(children: [
-          const Pulsi(size: 44, animate: false, limbs: false),
-          const SizedBox(width: 8),
-          Text(Cfg.appName, style: ts(26, 900, C.heart, 1, .3)),
-          const SizedBox(width: 8),
-          // Dar telefonlarda (iPhone SE gibi) ya da yüksek XP/seri sayısında taşmasın: sağ grup gerekirse küçülür.
-          Expanded(
-            child: Align(
-              alignment: Alignment.centerRight,
-              child: FittedBox(
+        SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  const Pulsi(size: 44, animate: false, limbs: false),
+                  const SizedBox(width: 8),
+                  Text(Cfg.appName, style: ts(26, 900, C.heart, 1, .3)),
+                ]),
+              ),
+              FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Row(mainAxisSize: MainAxisSize.min, children: [
                   const QuestButton(),
@@ -657,13 +694,13 @@ class _TopBar extends StatelessWidget {
                   StatPill(icon: Icons.bolt_rounded, color: C.sunDark, text: '${p.xp}'),
                 ]),
               ),
-            ),
+            ],
           ),
-        ]),
+        ),
         const SizedBox(height: 10),
         Row(children: [
-          Text(t('Günlük hedef', 'Daily goal'), style: Txt.small),
-          const Spacer(),
+          Expanded(child: Text(t('Günlük hedef', 'Daily goal'), style: Txt.small)),
+          const SizedBox(width: 6),
           Text('${min(p.todayXp, Progress.dailyGoal)}/${Progress.dailyGoal} XP', style: ts(13, 900, C.sunDark)),
         ]),
         const SizedBox(height: 6),
@@ -683,6 +720,12 @@ class _UnitHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final compact = MediaQuery.sizeOf(context).width < MediaQuery.textScalerOf(context).scale(300);
+    final count = Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      decoration: BoxDecoration(color: const Color(0x33FFFFFF), borderRadius: BorderRadius.circular(12)),
+      child: Text('$done/${unit.lessons.length}', style: ts(14, 900, Colors.white)),
+    );
     return Container(
       margin: const EdgeInsets.only(top: 14, bottom: 26),
       padding: const EdgeInsets.fromLTRB(18, 14, 14, 16),
@@ -694,9 +737,10 @@ class _UnitHeader extends StatelessWidget {
       child: Row(children: [
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
+            Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
               Text(t('Bölüm {0}', 'Unit {0}', [index + 1]), style: ts(13.5, 800, const Color(0xCCFFFFFF))),
-              if (index >= kFreeUnits && proHintsVisible) ...[const SizedBox(width: 8), const ProTag(small: true)],
+              if (index >= kFreeUnits && proHintsVisible) const ProTag(small: true),
+              if (compact) count,
             ]),
             const SizedBox(height: 2),
             Text(unit.name, style: ts(22, 900, Colors.white, 1.15)),
@@ -714,25 +758,21 @@ class _UnitHeader extends StatelessWidget {
                 // Yakın bitiş: son derste dikkat çeken etiket.
                 if (unit.lessons.length - done == 1) ...[
                   const SizedBox(width: 8),
-                  Wiggle(
+                  Flexible(child: Wiggle(
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(9)),
                       child: Text(t('1 ders kaldı!', '1 lesson left!'), style: ts(11.5, 900, unit.dark, 1)),
                     ),
-                  ),
+                  )),
                 ],
               ]),
             ],
           ]),
         ),
-        Column(mainAxisSize: MainAxisSize.min, children: [
+        if (!compact) Column(mainAxisSize: MainAxisSize.min, children: [
           Sticker('u_${index.clamp(0, 7)}', size: 82),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-            decoration: BoxDecoration(color: const Color(0x33FFFFFF), borderRadius: BorderRadius.circular(12)),
-            child: Text('$done/${unit.lessons.length}', style: ts(14, 900, Colors.white)),
-          ),
+          count,
         ]),
       ]),
     );
@@ -890,52 +930,55 @@ class _LessonSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final stars = Progress.i.starsOf(lesson.id);
     return Container(
-      padding: EdgeInsets.fromLTRB(22, 14, 22, 22 + MediaQuery.of(context).padding.bottom),
       decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
-      child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Center(child: Container(width: 44, height: 5, decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(3)))),
-        const SizedBox(height: 18),
-        Row(children: [
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(color: unlocked ? unit.color.withValues(alpha: .14) : C.lock, borderRadius: BorderRadius.circular(Corners.card)),
-            alignment: Alignment.center,
-            child: unlocked ? lessonArt(lesson, 50, unit.dark) : const Icon(Icons.lock_rounded, color: C.englishName, size: 28),
-          ),
-          const SizedBox(width: 14),
-          Expanded(child: RhythmNameText(lesson.name, rhythmId: lesson.rhythmId, style: Txt.h2)),
-        ]),
-        const SizedBox(height: 14),
-        Text(
-          proLocked
-              ? t('{1} bölümünü {0} Pro ile açabilirsin.', 'This unit unlocks with {0} Pro: {1}.', [Cfg.appName, unit.name])
-              : (unlocked ? _desc : t('Bu dersi açmak için önceki dersi tamamla.', 'Finish the previous lesson to unlock this one.')),
-          style: Txt.body.copyWith(color: C.englishName),
-        ),
-        const SizedBox(height: 14),
-        if (unlocked && !proLocked)
-          Wrap(spacing: Space.lg, runSpacing: Space.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              const Icon(Icons.quiz_rounded, size: 20, color: C.englishName),
-              const SizedBox(width: Space.xs),
-              Text(lesson.kind == LessonKind.caseDrill ? t('{0} karar adımı', '{0} decision steps', [_qCount]) : t('{0} soru', '{0} questions', [_qCount]), style: Txt.small.copyWith(color: C.englishName)),
-            ]),
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              for (var i = 0; i < 3; i++) Icon(Icons.star_rounded, size: 22, color: i < stars ? C.sun : C.line),
-            ]),
+      clipBehavior: Clip.antiAlias,
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(22, 14, 22, 22 + MediaQuery.paddingOf(context).bottom),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Center(child: Container(width: 44, height: 5, decoration: BoxDecoration(color: C.line, borderRadius: BorderRadius.circular(3)))),
+          const SizedBox(height: 18),
+          Row(children: [
+            Container(
+              width: 56,
+              height: 56,
+              decoration: BoxDecoration(color: unlocked ? unit.color.withValues(alpha: .14) : C.lock, borderRadius: BorderRadius.circular(Corners.card)),
+              alignment: Alignment.center,
+              child: unlocked ? lessonArt(lesson, 50, unit.dark) : const Icon(Icons.lock_rounded, color: C.englishName, size: 28),
+            ),
+            const SizedBox(width: 14),
+            Expanded(child: RhythmNameText(lesson.name, rhythmId: lesson.rhythmId, style: Txt.h2)),
           ]),
-        const SizedBox(height: 18),
-        if (proLocked)
-          PuffButton(color: const Color(0xFFFFC53D), shadow: const Color(0xFFE5A100), onTap: onGoPro, child: Text(t('PRO’YA GEÇ', 'GO PRO'), style: Txt.btn.copyWith(color: const Color(0xFF3A2A00))))
-        else
-          PuffButton(
-            color: unit.color,
-            shadow: unit.dark,
-            onTap: unlocked ? onStart : null,
-            child: Text(unlocked ? (stars > 0 ? t('TEKRAR ET', 'REPLAY') : t('BAŞLA', 'START')) : t('KİLİTLİ', 'LOCKED')),
+          const SizedBox(height: 14),
+          Text(
+            proLocked
+                ? t('{1} bölümünü {0} Pro ile açabilirsin.', 'This unit unlocks with {0} Pro: {1}.', [Cfg.appName, unit.name])
+                : (unlocked ? _desc : t('Bu dersi açmak için önceki dersi tamamla.', 'Finish the previous lesson to unlock this one.')),
+            style: Txt.body.copyWith(color: C.englishName),
           ),
-      ]),
+          const SizedBox(height: 14),
+          if (unlocked && !proLocked)
+            Wrap(spacing: Space.lg, runSpacing: Space.sm, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.quiz_rounded, size: 20, color: C.englishName),
+                const SizedBox(width: Space.xs),
+                Flexible(child: Text(lesson.guidedIntro && Lang.i.code == 'tr' ? '$_qCount alıştırma' : lesson.kind == LessonKind.caseDrill ? t('{0} karar adımı', '{0} decision steps', [_qCount]) : t('{0} soru', '{0} questions', [_qCount]), style: Txt.small.copyWith(color: C.englishName))),
+              ]),
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                for (var i = 0; i < 3; i++) Icon(Icons.star_rounded, size: 22, color: i < stars ? C.sun : C.line),
+              ]),
+            ]),
+          const SizedBox(height: 18),
+          if (proLocked)
+            PuffButton(color: const Color(0xFFFFC53D), shadow: const Color(0xFFE5A100), onTap: onGoPro, child: Text(t('PRO’YA GEÇ', 'GO PRO'), style: Txt.btn.copyWith(color: const Color(0xFF3A2A00))))
+          else
+            PuffButton(
+              color: unit.color,
+              shadow: unit.dark,
+              onTap: unlocked ? onStart : null,
+              child: Text(unlocked ? (stars > 0 ? t('TEKRAR ET', 'REPLAY') : t('BAŞLA', 'START')) : t('KİLİTLİ', 'LOCKED')),
+            ),
+        ]),
+      ),
     );
   }
 }

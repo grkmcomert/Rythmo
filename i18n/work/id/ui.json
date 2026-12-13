@@ -1,5 +1,4 @@
 {
-  "aad4ae31": "BARU",
   "15670953": "Opsi pembelian tidak dapat dimuat saat ini. Periksa koneksimu dan coba lagi.",
   "21459801": "Combo terbaik",
   "26854550": "Turun ke {0}",
@@ -13,6 +12,7 @@
   "90920161": "XP yang diperoleh di peramban ini",
   "95690751": "BAGIKAN HASIL",
   "98876616": "Obat apa yang diberikan sekarang?",
+  "aad4ae31": "BARU",
   "12e73264": "Disalin ke papan klip. Tempel di mana saja.",
   "e4a6b1af": "Irama hari ini",
   "5ed10f70": "Yang hari ini benar! Strip baru datang besok.",
@@ -769,5 +769,20 @@
   "e49ac145": "Liga Perak",
   "5c037f4c": "Liga Emas",
   "904d6690": "Liga Diamond",
-  "ce3cf401": "Digunakan untuk menampilkan iklan yang lebih relevan di versi gratis; aplikasi tetap berfungsi sama jika kamu menolak."
+  "ce3cf401": "Digunakan untuk menampilkan iklan yang lebih relevan di versi gratis; aplikasi tetap berfungsi sama jika kamu menolak.",
+  "3716067f": "Garis kuning menunjukkan penyebaran impuls ke kedua atrium.",
+  "ebc953df": "Titik kuning menandai nodus AV. Di sini hantaran melambat sebelum impuls mencapai ventrikel.",
+  "0723f56f": "Cabang kuning menghantarkan impuls ke otot kedua ventrikel.",
+  "a483949c": "Panah menunjukkan darah keluar dari ventrikel. Kontraksi berlanjut saat garis mendatar.",
+  "c07e8e73": "Warna biru kehijauan menunjukkan pemulihan listrik otot ventrikel.",
+  "8d8c2687": "Ikuti bagian datar dari akhir T hingga denyut berikutnya.",
+  "c7efae65": "Cari T yang lebar di kiri dan P yang kecil di kanan. Garis datar di antaranya adalah segmen TP.",
+  "5159594c": "Gelombang kecil membulat pertama",
+  "dc3b2934": "Bagian datar setelah gelombang kecil",
+  "18e59556": "Kompleks runcing di tengah",
+  "4544cd70": "Bagian datar setelah kompleks runcing",
+  "9238a54b": "Gelombang lebar membulat",
+  "c575dda1": "Bagian datar setelah gelombang terakhir",
+  "43bccfbf": "Satu denyut dari kiri ke kanan",
+  "7f7c5c90": "Kamu memilih “{0}”."
 }

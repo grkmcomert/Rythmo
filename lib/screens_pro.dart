@@ -225,6 +225,38 @@ class _PaywallScreenState extends State<PaywallScreen> {
     ];
     final selected = (_plan != null && plans.contains(_plan)) ? _plan : (plans.isNotEmpty ? plans.first : null);
     final pkg = selected == null ? null : s.package(selected);
+    final inline = MediaQuery.sizeOf(context).height < 650 || MediaQuery.textScalerOf(context).scale(14) > 19;
+    final actions = Padding(
+      padding: EdgeInsets.symmetric(horizontal: inline ? 0 : 22, vertical: 6),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        PuffButton(
+          color: _gold,
+          shadow: _goldDark,
+          onTap: (pkg == null || s.busy) ? null : () => s.buy(pkg),
+          child: s.busy
+              ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 3, color: _goldInk))
+              : FittedBox(fit: BoxFit.scaleDown, child: Text(_buttonText(s, pkg, selected), style: Txt.btn.copyWith(color: _goldInk), maxLines: 1)),
+        ),
+        const SizedBox(height: 2),
+        TextButton(onPressed: s.busy ? null : s.restore, child: Text(t('Satın alımları geri yükle', 'Restore purchases'), style: ts(14, 800, const Color(0xCCFFFFFF)))),
+        if (kDebugMode && !PaywallScreen.hideDebug)
+          TextButton(
+            onPressed: () => Progress.i.setPro(true),
+            child: Text(t('Geliştirici: Pro’yu aç (yalnızca debug)', 'Developer: unlock Pro (debug only)'), style: ts(12, 800, const Color(0x80FFFFFF))),
+          ),
+        Wrap(alignment: WrapAlignment.center, children: [
+          TextButton(onPressed: () => openLink(Cfg.termsUrl), child: Text(t('Kullanım Koşulları', 'Terms of Use'), style: ts(12, 800, const Color(0x99FFFFFF)))),
+          if (Cfg.privacyUrl.isNotEmpty) TextButton(onPressed: () => openLink(Cfg.privacyUrl), child: Text(t('Gizlilik Politikası', 'Privacy Policy'), style: ts(12, 800, const Color(0x99FFFFFF)))),
+        ]),
+        Text(
+          t('Abonelikler, dönem bitiminden en az 24 saat önce iptal edilmediği sürece otomatik yenilenir. Yönetmek ve iptal etmek için mağaza hesap ayarlarını kullan.',
+              'Subscriptions renew automatically unless canceled at least 24 hours before the end of the period. Manage or cancel them in your store account settings.'),
+          style: ts(11, 600, const Color(0x80FFFFFF), 1.35),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 6),
+      ]),
+    );
     return Column(children: [
       Align(
         alignment: AlignmentDirectional.centerEnd,
@@ -279,6 +311,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             Text(s.message!, style: ts(13.5, 800, const Color(0xFFFF9DB0), 1.35), textAlign: TextAlign.center),
           ],
           const SizedBox(height: 18),
+          if (inline) actions,
           for (final f in _features)
             Padding(
               padding: const EdgeInsets.only(bottom: 14),
@@ -301,37 +334,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
             ),
         ]),
       ),
-      Padding(
-        padding: const EdgeInsets.fromLTRB(22, 6, 22, 6),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          PuffButton(
-            color: _gold,
-            shadow: _goldDark,
-            onTap: (pkg == null || s.busy) ? null : () => s.buy(pkg),
-            child: s.busy
-                ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 3, color: _goldInk))
-                : FittedBox(fit: BoxFit.scaleDown, child: Text(_buttonText(s, pkg, selected), style: Txt.btn.copyWith(color: _goldInk), maxLines: 1)),
-          ),
-          const SizedBox(height: 2),
-          TextButton(onPressed: s.busy ? null : s.restore, child: Text(t('Satın alımları geri yükle', 'Restore purchases'), style: ts(14, 800, const Color(0xCCFFFFFF)))),
-          if (kDebugMode && !PaywallScreen.hideDebug)
-            TextButton(
-              onPressed: () => Progress.i.setPro(true),
-              child: Text(t('Geliştirici: Pro’yu aç (yalnızca debug)', 'Developer: unlock Pro (debug only)'), style: ts(12, 800, const Color(0x80FFFFFF))),
-            ),
-          Wrap(alignment: WrapAlignment.center, children: [
-            TextButton(onPressed: () => openLink(Cfg.termsUrl), child: Text(t('Kullanım Koşulları', 'Terms of Use'), style: ts(12, 800, const Color(0x99FFFFFF)))),
-            if (Cfg.privacyUrl.isNotEmpty) TextButton(onPressed: () => openLink(Cfg.privacyUrl), child: Text(t('Gizlilik Politikası', 'Privacy Policy'), style: ts(12, 800, const Color(0x99FFFFFF)))),
-          ]),
-          Text(
-            t('Abonelikler, dönem bitiminden en az 24 saat önce iptal edilmediği sürece otomatik yenilenir. Yönetmek ve iptal etmek için mağaza hesap ayarlarını kullan.',
-                'Subscriptions renew automatically unless canceled at least 24 hours before the end of the period. Manage or cancel them in your store account settings.'),
-            style: ts(11, 600, const Color(0x80FFFFFF), 1.35),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 6),
-        ]),
-      ),
+      if (!inline) actions,
     ]);
   }
 }
@@ -373,14 +376,17 @@ class _FeatureGlance extends StatelessWidget {
             Expanded(child: Text(s, style: ts(13, 800, Colors.white, 1.25))),
           ]),
         );
+    final columns = MediaQuery.sizeOf(context).width < MediaQuery.textScalerOf(context).scale(290) ? 1 : 2;
     return Column(children: [
-      for (var i = 0; i < items.length; i += 2)
+      for (var i = 0; i < items.length; i += columns)
         Padding(
           padding: const EdgeInsets.only(bottom: 7),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             cell(items[i]),
-            const SizedBox(width: 10),
-            if (i + 1 < items.length) cell(items[i + 1]) else const Spacer(),
+            if (columns == 2) ...[
+              const SizedBox(width: 10),
+              if (i + 1 < items.length) cell(items[i + 1]) else const Spacer(),
+            ],
           ]),
         ),
     ]);

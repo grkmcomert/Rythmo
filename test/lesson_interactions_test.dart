@@ -93,9 +93,27 @@ void main() {
       for (final lesson in kAllLessons.where(
         (entry) => entry.kind == LessonKind.concept,
       )) {
-        _checkPacing(conceptPlan(lesson)!);
+        final plan = conceptPlan(lesson)!;
+        if (!lesson.guidedIntro) _checkPacing(plan);
+        if (lesson.id == 'c_kalp') {
+          expect(plan.questions.first.kind, QKind.text);
+          expect(plan.questions.last.kind, QKind.strip);
+          expect(plan.pages.skip(4).take(6).map((p) => p.beatPart), BeatPart.values);
+          expect(plan.groups, [11]);
+          expect(plan.pages.last.recall, isTrue);
+          expect(plan.gates, [0]);
+          expect(plan.questions.where((q) => q.kind == QKind.trace).map((q) => q.answer),
+              unorderedEquals(BeatPart.values.map((part) => part.index)));
+          for (final entry in plan.questions.indexed.skip(4).take(6)) {
+            final (index, question) = entry;
+            final taught = plan.gates.where((gate) => gate <= index).length;
+            final shown = plan.groups.take(taught).reduce((a, b) => a + b);
+            expect(question.kind, QKind.trace);
+            expect(question.answer + 1, lessThan(shown));
+          }
+        }
         expect(
-          conceptPlan(lesson)!.pages.map((page) => page.points).toList(),
+          plan.pages.map((page) => page.points).toList(),
           equals(conceptPages(lesson.id).map((page) => page.points).toList()),
         );
       }

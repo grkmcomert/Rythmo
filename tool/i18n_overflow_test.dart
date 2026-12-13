@@ -69,6 +69,7 @@ void main() {
       print('${e.key}:\n  ${e.value.join('\n  ')}');
     }
     File('build/i18n_untranslated.json').writeAsStringSync(const JsonEncoder.withIndent('  ').convert({for (final e in leaks) e.key: e.value.toList()}));
+    expect(bad.map((e) => e.key), isEmpty, reason: 'build/i18n_overflow.json');
   });
 
   for (final code in langs) {
@@ -105,7 +106,8 @@ void main() {
       // --dart-define=TEXT_SCALE=1.3: büyütülmüş sistem yazı boyutu.
       const width = int.fromEnvironment('WIDTH');
       if (width != 0) {
-        tester.view.physicalSize = Size(width.toDouble(), 740);
+        const height = int.fromEnvironment('HEIGHT', defaultValue: 740);
+        tester.view.physicalSize = Size(width.toDouble(), height.toDouble());
         tester.view.devicePixelRatio = 1;
       } else if (const bool.fromEnvironment('SMALL')) {
         tester.view.physicalSize = const Size(750, 1334);
@@ -125,139 +127,178 @@ void main() {
       FlutterError.onError = (d) {
         final s = d.exceptionAsString();
         if (s.contains('overflowed')) {
-          issues.add('$screen: ${s.split('\n').first}');
+          final source = d.toString().split('\n').firstWhere(
+            (line) => line.contains('.dart:'),
+            orElse: () => '',
+          );
+          issues.add('$screen: ${s.split('\n').first} ${source.trim()}');
         } else if (!s.contains('MissingPluginException')) {
           issues.add('$screen: HATA ${s.split('\n').first}');
         }
       };
-      addTearDown(() => FlutterError.onError = old);
+      try {
 
-      final leaks = untranslated.putIfAbsent(code, () => {});
-      final englishOnly = {for (final e in catalog) if (strings[e['k']] is String && strings[e['k']] != e['en']) (e['en'] as String).trim()};
-      final nonLatin = const {'ar', 'hi', 'ja', 'ko', 'ru', 'zh-Hans', 'zh-Hant', 'he', 'el', 'th', 'uk', 'bn'}.contains(code);
-      // Ürün ve tıbbi kısaltmalar her dilde aynı kalır.
-      final keep = RegExp(r'^(Rhythmo|Pro|PRO|Atlas|ECG|EKG|QRS|AV|SVT|VT|VF|PEA|AED|ACLS|ERC|AHA|XP|Torsades de Pointes|mm/s|bpm|Wenckebach|Mobitz)$');
-      void scan(String screen) {
-        for (final el in find.byType(RichText).evaluate()) {
-          final s = (el.widget as RichText).text.toPlainText().trim();
-          if (s.isEmpty || keep.hasMatch(s)) continue;
-          String? why;
-          if (RegExp('[ğışĞİŞ]').hasMatch(s)) {
-            why = 'Türkçe';
-          } else if (englishOnly.contains(s)) {
-            why = 'İngilizce kaynak';
-          } else if (nonLatin && RegExp(r'\b[A-Za-z]{3,}\s+[a-z]{3,}\b').hasMatch(s)) {
-            why = 'İngilizce kelimeler';
+        final leaks = untranslated.putIfAbsent(code, () => {});
+        final englishOnly = {for (final e in catalog) if (strings[e['k']] is String && strings[e['k']] != e['en']) (e['en'] as String).trim()};
+        final nonLatin = const {'ar', 'hi', 'ja', 'ko', 'ru', 'zh-Hans', 'zh-Hant', 'he', 'el', 'th', 'uk', 'bn'}.contains(code);
+        // Ürün ve tıbbi kısaltmalar her dilde aynı kalır.
+        final keep = RegExp(r'^(Rhythmo|Pro|PRO|Atlas|ECG|EKG|QRS|AV|SVT|VT|VF|PEA|AED|ACLS|ERC|AHA|XP|Torsades de Pointes|mm/s|bpm|Wenckebach|Mobitz)$');
+        void scan(String screen) {
+          for (final el in find.byType(RichText).evaluate()) {
+            final s = (el.widget as RichText).text.toPlainText().trim();
+            if (s.isEmpty || keep.hasMatch(s)) continue;
+            String? why;
+            if (RegExp('[ğışĞİŞ]').hasMatch(s)) {
+              why = 'Türkçe';
+            } else if (englishOnly.contains(s)) {
+              why = 'İngilizce kaynak';
+            } else if (nonLatin && RegExp(r'\b[A-Za-z]{3,}\s+[a-z]{3,}\b').hasMatch(s)) {
+              why = 'İngilizce kelimeler';
+            }
+            if (why != null) leaks.add('$screen [$why]: ${s.length > 120 ? s.substring(0, 120) : s}');
           }
-          if (why != null) leaks.add('$screen [$why]: ${s.length > 120 ? s.substring(0, 120) : s}');
         }
-      }
 
-      Future<void> show(String name, Widget home, {Future<void> Function()? then}) async {
-        screen = name;
-        await tester.pumpWidget(MaterialApp(
-          key: ValueKey(name),
-          debugShowCheckedModeBanner: false,
-          theme: buildTheme(),
-          locale: Lang.i.current.locale,
-          supportedLocales: [for (final l in kAllLangs) l.locale],
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          home: home,
-        ));
-        await tester.pump(const Duration(milliseconds: 400));
-        if (then != null) await then();
-        await tester.pump(const Duration(seconds: 1));
-        if (code != 'en' && code != 'tr') scan(name);
-      }
+        Future<void> show(String name, Widget home, {Future<void> Function()? then}) async {
+          screen = name;
+          await tester.pumpWidget(MaterialApp(
+            key: ValueKey(name),
+            debugShowCheckedModeBanner: false,
+            theme: buildTheme(),
+            locale: Lang.i.current.locale,
+            supportedLocales: [for (final l in kAllLangs) l.locale],
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            home: home,
+          ));
+          await tester.pump(const Duration(milliseconds: 400));
+          if (then != null) await then();
+          await tester.pump(const Duration(seconds: 1));
+          if (code != 'en' && code != 'tr') scan(name);
+        }
 
-      Widget tab(Widget w) => Scaffold(body: SafeArea(child: w));
-      Future<void> showDialogFrom(String name, void Function(BuildContext) open, Finder expected) async {
-        const key = ValueKey('open-demo-dialog');
-        await show(name, Scaffold(body: Builder(builder: (context) =>
-          TextButton(key: key, onPressed: () => open(context), child: const Text('›')),
-        )), then: () async {
-          await tester.tap(find.byKey(key).hitTestable());
+        Widget tab(Widget w) => Scaffold(body: SafeArea(child: w));
+        Future<void> showDialogFrom(String name, void Function(BuildContext) open, Finder expected) async {
+          const key = ValueKey('open-demo-dialog');
+          await show(name, Scaffold(body: Builder(builder: (context) =>
+            TextButton(key: key, onPressed: () => open(context), child: const Text('›')),
+          )), then: () async {
+            await tester.tap(find.byKey(key).hitTestable());
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 350));
+            expect(expected, findsOneWidget, reason: name);
+          });
+        }
+        await show('yol', tab(const PathPage()));
+        final current = find.byKey(ValueKey('lesson-node-${currentLesson()!.id}'));
+        for (var i = 0; i < 8 && current.hitTestable().evaluate().isEmpty; i++) {
+          await tester.pump(const Duration(milliseconds: 16));
+        }
+        expect(current.hitTestable(), findsOneWidget, reason: 'Sıradaki ders ekranda görünmeli');
+        final savedStars = Map.of(p.stars);
+        p.stars.clear();
+        await show('ders paneli', tab(const PathPage()), then: () async {
+          final node = find.byKey(const ValueKey('lesson-node-c_kalp'));
+          await tester.scrollUntilVisible(node, 100, scrollable: find.byType(Scrollable).first);
           await tester.pump();
-          await tester.pump(const Duration(milliseconds: 350));
-          expect(expected, findsOneWidget, reason: name);
+          await tester.tap(node);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 400));
+          final start = find.descendant(of: find.byType(BottomSheet), matching: find.byType(PuffButton));
+          await tester.ensureVisible(start);
+          await tester.pump();
+          expect(start.hitTestable(), findsOneWidget);
         });
-      }
-      await show('yol', tab(const PathPage()));
-      await show('atlas', tab(const AtlasPage()));
-      await show('ritim kartı', RhythmDetailScreen(r: rhythmById('mobitz2')!));
-      await show('kaynaklar', const SourcesScreen());
-      await show('şerit karşılaştırması', tab(ListView(children: [
-        RhythmComparison(rhythm: rhythmById('af')!, other: rhythmById('flutter')!),
-      ])));
-      await show('alıştırma', tab(const PracticePage()));
-      await show('sıralama', tab(const BoardPage(active: true)));
-      await show('profil', tab(const ProfilePage()));
-      p.pro = true;
-      await show('ritim kartı (Pro)', RhythmDetailScreen(r: rhythmById('vt')!));
-      p.pro = false;
-      final rl = kAllLessons.firstWhere((l) => l.id == 'r_sinBrady');
-      await show('ders girişi', LessonScreen(lesson: rl));
-      await show('ders sorusu', LessonScreen(lesson: rl), then: () async {
-        // Bulunamayan adım testi çökertmesin; eksik adım rapora yazılır, taşma kontrolü sürer.
-        Future<void> tapIf(Finder f, String what) async {
-          if (f.evaluate().isEmpty) {
-            issues.add('$screen: ADIM YOK ($what)');
-            return;
+        p.stars.addAll(savedStars);
+        await show('atlas', tab(const AtlasPage()));
+        await show('ritim kartı', RhythmDetailScreen(r: rhythmById('mobitz2')!));
+        await show('kaynaklar', const SourcesScreen());
+        await show('şerit karşılaştırması', tab(ListView(children: [
+          RhythmComparison(rhythm: rhythmById('af')!, other: rhythmById('flutter')!),
+        ])));
+        await show('alıştırma', tab(const PracticePage()));
+        await show('sıralama', tab(const BoardPage(active: true)));
+        await show('profil', tab(const ProfilePage()));
+        p.pro = true;
+        await show('ritim kartı (Pro)', RhythmDetailScreen(r: rhythmById('vt')!));
+        p.pro = false;
+        final rl = kAllLessons.firstWhere((l) => l.id == 'r_sinBrady');
+        final intro = kAllLessons.firstWhere((l) => l.guidedIntro);
+        await show('ilk ders', LessonScreen(lesson: intro), then: () async {
+          for (final page in conceptPages(intro.id)) {
+            screen = 'ilk ders · ${page.title}';
+            expect(find.text(page.title), findsOneWidget);
+            if (code != 'en' && code != 'tr') scan(screen);
+            await tester.tap(find.text(page.recall ? t('ŞİMDİ SEN DENE', 'CONTINUE TO QUESTIONS') : t('DEVAM', 'CONTINUE')));
+            await tester.pump();
+            await tester.pump(const Duration(milliseconds: 350));
           }
-          await tester.tap(f.first, warnIfMissed: false);
-          await tester.pump(const Duration(milliseconds: 500));
-        }
+          screen = 'ilk ders · soru';
+        });
+        await show('ders girişi', LessonScreen(lesson: rl));
+        await show('ders sorusu', LessonScreen(lesson: rl), then: () async {
+          // Bulunamayan adım testi çökertmesin; eksik adım rapora yazılır, taşma kontrolü sürer.
+          Future<void> tapIf(Finder f, String what) async {
+            if (f.evaluate().isEmpty) {
+              issues.add('$screen: ADIM YOK ($what)');
+              return;
+            }
+            await tester.tap(f.first, warnIfMissed: false);
+            await tester.pump(const Duration(milliseconds: 500));
+          }
 
-        await advanceDemoTeaching(tester);
-        await selectDemoAnswer(tester);
-        await tapIf(find.text(t('KONTROL ET', 'CHECK')), 'kontrol');
-      });
-      final cl = kAllLessons.firstWhere((l) => l.id == 'c_okuma');
-      await show('konu dersi', LessonScreen(lesson: cl));
-      final u = unitOf(rl);
-      await show('sonuç', ResultScreen(lesson: rl, stars: 3, xp: 48, accuracy: 100, color: u.color, dark: u.dark, showStars: true, chest: true, maxCombo: 9, streakUp: 12, newRhythms: [rhythmById('sinBrady')!], unitLeft: 1, questsJustDone: true));
-      await show('başarısız', FailScreen(lesson: rl));
-      await show('60 saniye', const BlitzScreen());
-      await show('görevler', Scaffold(body: Builder(builder: (c) => TextButton(onPressed: () => showQuests(c), child: const Text('q')))), then: () async {
-        await tester.tap(find.text('q'));
-        await tester.pump(const Duration(milliseconds: 600));
-      });
-      await show('rozetler', const BadgesScreen());
-      await showDialogFrom('dil seçimi', (context) => pickLanguage(context), find.byType(TextField));
-      await showDialogFrom('ad seçimi', (context) => askName(context), find.byType(TextField));
-      await showDialogFrom('ödül bildirimi', (context) => celebrate(
-        context, icon: Icons.redeem_rounded, color: C.grape,
-        title: t('Günün sandığı açıldı!', 'Daily chest opened!'),
-        body: t('Günün 3 görevi tamam!', 'All 3 daily quests done!'),
-      ), find.text(t('Günün sandığı açıldı!', 'Daily chest opened!')));
-      const ctx = PresentedOfferingContext('default', null, null);
-      Package pkg(String id, PackageType type, String product, double price, String period) =>
-          Package(id, type, StoreProduct(product, '', '', price, '₺${price.toStringAsFixed(2)}', 'TRY', subscriptionPeriod: period), ctx);
-      Store.i
-        ..offering = Offering('default', '', const {}, [
-          pkg(r'$rc_weekly', PackageType.weekly, 'rythmo.weekly', 79.99, 'P1W'),
-          pkg(r'$rc_monthly', PackageType.monthly, 'rythmo.monthly', 199.99, 'P1M'),
-          pkg(r'$rc_annual', PackageType.annual, 'rythmo.yearly', 1299.99, 'P1Y'),
-        ])
-        ..loading = false;
-      PaywallScreen.hideDebug = true;
-      await show('Pro', const PaywallScreen());
-      Store.i
-        ..offering = Offering('default', '', const {}, [
-          pkg(r'$rc_monthly', PackageType.monthly, 'rythmo.monthly', 199.99, 'P1M'),
-          Package(r'$rc_annual', PackageType.annual,
-              StoreProduct('rythmo.yearly', '', '', 1299.99, '₺1299.99', 'TRY', subscriptionPeriod: 'P1Y',
-                  introductoryPrice: const IntroductoryPrice(649.99, '₺649.99', 'P1Y', 1, PeriodUnit.year, 1)),
-              ctx),
-        ])
-        ..introEligible = {'rythmo.yearly'};
-      await show('Pro (indirim)', const PaywallScreen());
-      Store.i.introEligible = const {};
-      await show('ana sayfa', const HomeShell());
-      await show('açılış', const SplashScreen());
-      await show('karşılama', const WelcomeScreen());
-      await tester.pumpWidget(const SizedBox());
-      await tester.pump(const Duration(seconds: 3));
+          await advanceDemoTeaching(tester);
+          await selectDemoAnswer(tester);
+          await tapIf(find.text(t('KONTROL ET', 'CHECK')), 'kontrol');
+        });
+        final cl = kAllLessons.firstWhere((l) => l.id == 'c_okuma');
+        await show('konu dersi', LessonScreen(lesson: cl));
+        final u = unitOf(rl);
+        await show('sonuç', ResultScreen(lesson: rl, stars: 3, xp: 48, accuracy: 100, color: u.color, dark: u.dark, showStars: true, chest: true, maxCombo: 9, streakUp: 12, newRhythms: [rhythmById('sinBrady')!], unitLeft: 1, questsJustDone: true));
+        await show('başarısız', FailScreen(lesson: rl));
+        await show('60 saniye', const BlitzScreen());
+        await show('görevler', Scaffold(body: Builder(builder: (c) => TextButton(onPressed: () => showQuests(c), child: const Text('q')))), then: () async {
+          await tester.tap(find.text('q'));
+          await tester.pump(const Duration(milliseconds: 600));
+        });
+        await show('rozetler', const BadgesScreen());
+        await showDialogFrom('dil seçimi', (context) => pickLanguage(context), find.byType(TextField));
+        await showDialogFrom('ad seçimi', (context) => askName(context), find.byType(TextField));
+        await showDialogFrom('ödül bildirimi', (context) => celebrate(
+          context, icon: Icons.redeem_rounded, color: C.grape,
+          title: t('Bir üst lige çıktın: {0}!', 'Promoted to {0}!', ['Gold']),
+          body: t('Geçen hafta {0} XP kazandın. Bu hafta daha güçlü rakiplerle yarışacaksın.', 'You earned {0} XP last week. Tougher rivals await in your new league!', [123]),
+        ), find.text(t('Bir üst lige çıktın: {0}!', 'Promoted to {0}!', ['Gold'])));
+        const ctx = PresentedOfferingContext('default', null, null);
+        Package pkg(String id, PackageType type, String product, double price, String period) =>
+            Package(id, type, StoreProduct(product, '', '', price, '₺${price.toStringAsFixed(2)}', 'TRY', subscriptionPeriod: period), ctx);
+        Store.i
+          ..offering = Offering('default', '', const {}, [
+            pkg(r'$rc_weekly', PackageType.weekly, 'rythmo.weekly', 79.99, 'P1W'),
+            pkg(r'$rc_monthly', PackageType.monthly, 'rythmo.monthly', 199.99, 'P1M'),
+            pkg(r'$rc_annual', PackageType.annual, 'rythmo.yearly', 1299.99, 'P1Y'),
+          ])
+          ..loading = false;
+        PaywallScreen.hideDebug = true;
+        await show('Pro', const PaywallScreen());
+        Store.i
+          ..offering = Offering('default', '', const {}, [
+            pkg(r'$rc_monthly', PackageType.monthly, 'rythmo.monthly', 199.99, 'P1M'),
+            Package(r'$rc_annual', PackageType.annual,
+                StoreProduct('rythmo.yearly', '', '', 1299.99, '₺1299.99', 'TRY', subscriptionPeriod: 'P1Y',
+                    introductoryPrice: const IntroductoryPrice(649.99, '₺649.99', 'P1Y', 1, PeriodUnit.year, 1)),
+                ctx),
+          ])
+          ..introEligible = {'rythmo.yearly'};
+        await show('Pro (indirim)', const PaywallScreen());
+        Store.i.introEligible = const {};
+        await show('ana sayfa', const HomeShell());
+        await show('açılış', const SplashScreen());
+        await show('karşılama', const WelcomeScreen());
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 3));
+      } finally {
+        FlutterError.onError = old;
+      }
     });
   }
 }

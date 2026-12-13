@@ -343,7 +343,7 @@ Future<void> celebrate(BuildContext context, {required IconData icon, required C
   return showGeneralDialog<void>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'celebrate',
+    barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
     barrierColor: const Color(0x99140F22),
     transitionDuration: duration,
     transitionBuilder: (_, a, __, child) => FadeTransition(
@@ -357,28 +357,33 @@ Future<void> celebrate(BuildContext context, {required IconData icon, required C
           color: Colors.transparent,
           child: Container(
             margin: const EdgeInsets.symmetric(horizontal: 28),
-            padding: const EdgeInsets.fromLTRB(22, 26, 22, 20),
             decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(28)),
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: 1),
-                duration: duration,
-                curve: Curves.easeOut,
-                builder: (_, v, child) => Transform.scale(scale: v, child: child),
-                child: Container(
-                  width: 110,
-                  height: 110,
-                  decoration: BoxDecoration(color: color, shape: BoxShape.circle, boxShadow: [BoxShadow(color: Color.lerp(color, Colors.black, .25)!, offset: const Offset(0, 6))]),
-                  child: Icon(icon, color: Colors.white, size: 62),
-                ),
+            clipBehavior: Clip.antiAlias,
+            child: SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(22, 26, 22, 20),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0, end: 1),
+                    duration: duration,
+                    curve: Curves.easeOut,
+                    builder: (_, v, child) => Transform.scale(scale: v, child: child),
+                    child: Container(
+                      width: 110,
+                      height: 110,
+                      decoration: BoxDecoration(color: color, shape: BoxShape.circle, boxShadow: [BoxShadow(color: Color.lerp(color, Colors.black, .25)!, offset: const Offset(0, 6))]),
+                      child: Icon(icon, color: Colors.white, size: 62),
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Text(title, style: Txt.h1, textAlign: TextAlign.center),
+                  const SizedBox(height: 8),
+                  Text(body, style: Txt.bodySoft, textAlign: TextAlign.center),
+                  const SizedBox(height: 20),
+                  PuffButton(color: color, shadow: Color.lerp(color, Colors.black, .25)!, onTap: () => Navigator.of(ctx).pop(), child: Text(t('SÜPER!', 'AWESOME!'))),
+                ]),
               ),
-              const SizedBox(height: 18),
-              Text(title, style: Txt.h1, textAlign: TextAlign.center),
-              const SizedBox(height: 8),
-              Text(body, style: Txt.bodySoft, textAlign: TextAlign.center),
-              const SizedBox(height: 20),
-              PuffButton(color: color, shadow: Color.lerp(color, Colors.black, .25)!, onTap: () => Navigator.of(ctx).pop(), child: Text(t('SÜPER!', 'AWESOME!'))),
-            ]),
+            ),
           ),
         ),
       ),
@@ -451,7 +456,10 @@ class QuestButton extends StatelessWidget {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                   decoration: BoxDecoration(color: ready ? C.heart : (done == 3 ? C.mint : C.grape), borderRadius: BorderRadius.circular(8), border: Border.all(color: Colors.white, width: 1.5)),
-                  child: Text(ready ? '!' : '$done/3', style: ts(10.5, 900, Colors.white, 1)),
+                  child: MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: 1.3,
+                    child: Text(ready ? '!' : '$done/3', style: ts(10.5, 900, Colors.white, 1)),
+                  ),
                 ),
               ),
             ]),
@@ -706,6 +714,8 @@ class _BlitzScreenState extends State<BlitzScreen> {
   int _phase = 0; // 0 giriş, 1 oyun, 2 sonuç
   double _left = _len;
   Timer? _tm;
+  Timer? _nextQuestion;
+  double _penalties = 0;
   Question? _q;
   String? _lastId;
   int _qn = 0;
@@ -731,13 +741,16 @@ class _BlitzScreenState extends State<BlitzScreen> {
   @override
   void dispose() {
     _tm?.cancel();
+    _nextQuestion?.cancel();
     Audio.duck(false);
     super.dispose();
   }
 
   void _start() {
+    if (_phase == 1 || _pool.length < 2) return;
     setState(() {
       _phase = 1;
+      _penalties = 0;
       _left = _len;
       _score = 0;
       _combo = 0;
@@ -747,9 +760,10 @@ class _BlitzScreenState extends State<BlitzScreen> {
     });
     _next();
     _tm?.cancel();
-    _tm = Timer.periodic(const Duration(milliseconds: 100), (_) {
+    _tm = Timer.periodic(const Duration(milliseconds: 100), (timer) {
       if (!mounted) return;
-      setState(() => _left -= 0.1);
+      // Geciken karelerde atlanan tikleri de say, küsurat hatası birikmesin.
+      setState(() => _left = _len - timer.tick / 10 - _penalties);
       if (_left <= 0) _end();
     });
   }
@@ -786,6 +800,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
         if (_combo > _maxCombo) _maxCombo = _combo;
       } else {
         _combo = 0;
+        _penalties += _penalty;
         _left -= _penalty;
       }
     });
@@ -796,7 +811,11 @@ class _BlitzScreenState extends State<BlitzScreen> {
     } else {
       Audio.wrong();
     }
-    Future.delayed(Duration(milliseconds: ok ? 260 : 650), () {
+    if (_left <= 0) {
+      _end();
+      return;
+    }
+    _nextQuestion = Timer(Duration(milliseconds: ok ? 260 : 650), () {
       if (mounted && _phase == 1) _next();
     });
   }
@@ -804,6 +823,8 @@ class _BlitzScreenState extends State<BlitzScreen> {
   Future<void> _end() async {
     if (_phase != 1) return;
     _tm?.cancel();
+    _nextQuestion?.cancel();
+    final lastQuestion = _qn;
     final xp = 5 + _score * 2 + (_maxCombo >= 8 ? 10 : 0);
     setState(() {
       _phase = 2;
@@ -813,7 +834,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
     final record = await Progress.i.finishBlitz(_score, xp);
     Cloud.sync();
     Reminders.schedule();
-    if (!mounted) return;
+    if (!mounted || _phase != 2 || _qn != lastQuestion) return;
     if (record && _score > 0) {
       Audio.celebrate();
     } else {
@@ -840,6 +861,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
                   icon: const Icon(Icons.close_rounded, size: 30, color: C.inkSoft),
                   onPressed: () {
                     _tm?.cancel();
+                    _nextQuestion?.cancel();
                     Navigator.of(context).pop();
                   },
                 ),
@@ -894,17 +916,16 @@ class _BlitzScreenState extends State<BlitzScreen> {
       const SizedBox(height: 12),
       Text(t('Bu turda öğrendiğin {0} ritimden sorular var. Yeni ritimler öğrendikçe onlar da tura eklenir.', 'Questions come from the {0} rhythms you have learned. More lessons, tougher rounds!', [_pool.length]), style: Txt.bodySoft),
       const SizedBox(height: 24),
-      PuffButton(color: C.heart, shadow: C.heartDark, onTap: _start, child: Text(t('BAŞLA', 'START'))),
+      PuffButton(color: C.heart, shadow: C.heartDark, onTap: _pool.length >= 2 ? _start : null, child: Text(t('BAŞLA', 'START'))),
     ]);
   }
 
   Widget _game() {
     final q = _q;
     if (q == null) return const SizedBox.shrink();
-    return ListView(padding: const EdgeInsets.fromLTRB(20, 6, 20, 20), children: [
-      Row(children: [
+    return ListView(key: ValueKey('blitz-$_qn'), padding: const EdgeInsets.fromLTRB(20, 6, 20, 20), children: [
+      Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
         Text(t('Skor', 'Score'), style: Txt.small),
-        const SizedBox(width: 8),
         TweenAnimationBuilder<double>(
           key: ValueKey(_score),
           tween: Tween(begin: 1.4, end: 1),
@@ -913,10 +934,8 @@ class _BlitzScreenState extends State<BlitzScreen> {
           builder: (_, s, child) => Transform.scale(scale: s, child: child),
           child: Text('$_score', style: ts(30, 900, C.heart, 1)),
         ),
-        const Spacer(),
         if (_combo >= 2) ComboFlame(combo: _combo),
         if (_picked != null && _picked != q.answer) ...[
-          const SizedBox(width: 8),
           Text('-3 ${t('sn', 's')}', style: ts(18, 900, C.heart)),
         ],
       ]),

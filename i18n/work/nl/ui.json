@@ -1,5 +1,4 @@
 {
-  "aad4ae31": "NIEUW",
   "15670953": "De aankoopopties konden nu niet worden geladen. Controleer je verbinding en probeer het opnieuw.",
   "21459801": "Beste combo",
   "26854550": "Gezakt naar {0}",
@@ -13,6 +12,7 @@
   "90920161": "XP verdiend in deze browser",
   "95690751": "RESULTAAT DELEN",
   "98876616": "Welk geneesmiddel geef je nu?",
+  "aad4ae31": "NIEUW",
   "12e73264": "Gekopieerd naar het klembord. Plak het waar je wilt.",
   "e4a6b1af": "Ritme van de dag",
   "5ed10f70": "Die van vandaag goed! Morgen komt er een nieuwe strook.",
@@ -784,5 +784,20 @@
   "e49ac145": "Zilveren Liga",
   "5c037f4c": "Gouden Liga",
   "904d6690": "Diamanten Liga",
-  "ce3cf401": "Wordt gebruikt om je relevantere advertenties te tonen in de gratis versie; de app werkt hetzelfde als je weigert."
+  "ce3cf401": "Wordt gebruikt om je relevantere advertenties te tonen in de gratis versie; de app werkt hetzelfde als je weigert.",
+  "3716067f": "De gele lijnen tonen hoe de prikkel zich door beide boezems verspreidt.",
+  "ebc953df": "De gele stip is de AV-knoop. Hier vertraagt de prikkel op weg naar de kamers.",
+  "0723f56f": "De gele takken leiden de prikkel naar het spierweefsel van beide kamers.",
+  "a483949c": "De pijlen tonen hoe het bloed de kamers verlaat. De kamers trekken nog samen terwijl de lijn vlak is.",
+  "c07e8e73": "Turkoois toont het elektrisch herstel van de kamerspier.",
+  "8d8c2687": "Volg de vlakke lijn van het einde van T tot de volgende slag.",
+  "c7efae65": "Zoek de brede T links en de kleine P rechts. De vlakke lijn ertussen is het TP-segment.",
+  "5159594c": "Eerste kleine ronde golf",
+  "dc3b2934": "Vlak stuk na de kleine golf",
+  "18e59556": "Spits complex in het midden",
+  "4544cd70": "Vlak stuk na het spitse complex",
+  "9238a54b": "Brede ronde golf",
+  "c575dda1": "Vlak stuk na de laatste golf",
+  "43bccfbf": "Eén hartslag van links naar rechts",
+  "7f7c5c90": "Je koos ‘{0}’."
 }
