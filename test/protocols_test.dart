@@ -7,6 +7,7 @@ import 'package:rythmo/expanded_locale_codes.dart';
 import 'package:rythmo/extras.dart';
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/protocols.dart';
+import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/state.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -20,6 +21,24 @@ Future<String?> _guideline(WidgetTester tester, {required String lang, String? c
 }
 
 void main() {
+  testWidgets('Saha dersleri seçilen protokolü izler, eksik dozları tahmin etmez', (tester) async {
+    for (final region in ['us', 'eu', 'anz', 'kr', 'jp', 'no']) {
+      final guideline = await _guideline(tester, lang: 'en', saved: region);
+      for (final id in ['vf', 'asystole', 'agonal', 'sinBrady']) {
+        final steps = rhythmById(id)!.field!.steps;
+        final index = id == 'vf' ? 5 : 2;
+        expect(steps[index], contains('mg'));
+        final line = fieldLessonSteps(id, steps)[index];
+        expect(line, contains(protocolLabel));
+        if (guideline == null) {
+          expect(line, contains(localProtocolNotice));
+        } else {
+          final row = kProtocolRows[id == 'vf' ? 0 : id == 'sinBrady' ? 3 : 1];
+          expect(line, contains(row.values[guideline] ?? protocolMissing(guideline)));
+        }
+      }
+    }
+  });
   testWidgets('19 çalışma ülkesi, doz tablosu ve vaka notu dil değişiminden bağımsız', (tester) async {
     const countries = {
       'bn': 'bd', 'ca': 'es', 'cs': 'cz', 'da': 'dk', 'el': 'gr',

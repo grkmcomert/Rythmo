@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
+import 'package:rythmo/extras.dart' show QuestionView;
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/lesson_interactions.dart';
 import 'package:rythmo/rhythm_lesson_cases.dart';
+import 'package:rythmo/rhythm_lesson_hooks.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/screens_lesson.dart';
 import 'package:rythmo/state.dart';
@@ -34,23 +36,51 @@ void main() {
       );
       expect(plan.pages.first.titleRhythmId, rhythm.id);
       expect(plan.pages.first.lead, isNotEmpty);
-      expect(plan.questions.first.kind, QKind.trace);
+      expect(plan.questions.where((q) => q.kind == QKind.trace), isEmpty);
+      final example = trRhythmExamples[rhythm.id]!;
+      expect(plan.pages.first.points, contains(example.reading));
+      expect(plan.questions.first.prompt, example.prompt);
+      final applied = plan.questions.singleWhere((q) => q.prompt == example.prompt);
+      expect(applied.options[applied.answer], example.right);
+      expect(applied.explain, trWorkedAnswers[rhythm.id] ?? example.reading);
+      if (trWorkedAnswers.containsKey(rhythm.id)) expect(applied.stripId, isNull);
+      expect(plan.questions.where((q) => q.kind == QKind.measure), isEmpty);
+      final taught = {...learnedRhythms(), rhythm.id};
+      final comparisonPage = plan.pages.singleWhere((page) => page.visual == TeachVisual.compare);
+      expect(comparisonPage.points, contains(rhythm.trap));
+      final gate = plan.gates[plan.groups.length - 3];
+      expect(plan.questions[gate].kind, QKind.comparison);
+      for (final q in plan.questions) {
+        expect(q.optionRhythmIds, everyElement(isIn(taught)));
+      }
       final checklist = plan.pages.singleWhere(
         (page) => page.title == '5 adımda oku',
       );
       expect(checklist.steps, hasLength(5));
+      final reader = QuizBuilder(trRhythms);
+      final readingGate = plan.gates[1];
+      final taughtPages = plan.pages.take(plan.groups[0] + plan.groups[1]);
+      expect(taughtPages, contains(checklist));
+      for (var step = 0; step < checklist.steps.length; step++) {
+        final q = reader.readingFinding(rhythm, step);
+        expect(plan.questions.take(readingGate).map((item) => item.prompt), isNot(contains(q.prompt)));
+        if (q.stripId != null && q.seed == checklist.seeds.single) {
+          expect(q.explain, checklist.steps[step], reason: '${rhythm.id} / $step');
+        }
+        expect(q.explain, isNotEmpty);
+      }
       expect(plan.pages.singleWhere((page) => page.recall).lead, isNotEmpty);
-      expect(
-        plan.pages.any((page) => page.title == 'Hastada ne görürsün?'),
-        isTrue,
-      );
+      final patient = plan.pages.singleWhere((page) => page.title == 'Hastada ne görürsün?');
+      final patientGroup = plan.groups.length - 2;
+      expect(plan.questions[plan.gates[patientGroup]].explain, patient.lead);
+      expect(patient.lead, isNotEmpty);
       expect(
         plan.pages.any((page) => page.title == 'Sahada ne yapılır?'),
         isTrue,
       );
       expect(
         plan.questions.where((question) => question.kind == QKind.order).length,
-        1,
+        rhythm.id == 'nsr' ? 1 : 0,
       );
       final comparison = plan.questions.singleWhere(
         (question) => question.kind == QKind.comparison,
@@ -60,13 +90,19 @@ void main() {
         unorderedEquals([rhythm.id, rhythm.comparison!.id]),
       );
       expect(comparison.pickIds[comparison.answer], rhythm.id);
+      expect(comparison.prompt, trComparisonPrompts[rhythm.id]);
+      expect(comparison.prompt, isNot(contains(rhythm.clue)));
+      final tips = plan.pages.singleWhere((page) => page.title == 'Ayırt etme ipuçları');
+      expect(tips.visual, TeachVisual.strip);
+      expect(tips.stripId, rhythm.id);
+      expect(tips.seeds, comparison.pickSeeds.take(1));
       final retry = comparison.asRetry(reorder: true);
       expect(retry.answer, isNot(comparison.answer));
       expect(retry.pickIds[retry.answer], rhythm.id);
       expect(retry.retry, isTrue);
       expect(
         plan.questions.map((question) => question.kind).toSet().length,
-        greaterThanOrEqualTo(4),
+        greaterThanOrEqualTo(rhythm.identifiable ? 3 : 2),
       );
       final scenario = (rhythm.scenario ?? rhythmLessonCase(rhythm.id))!;
       final question = plan.questions.singleWhere(
@@ -87,6 +123,20 @@ void main() {
     });
   }
 
+  test('Her ritmin kendine özgü hasta sorusu vaka anlatımından sonra gelir', () {
+    final prompts = <String>{};
+    for (final lesson in kAllLessons.where((l) => l.kind == LessonKind.rhythm)) {
+      final plan = rhythmPlan(lesson)!;
+      final patient = plan.pages.indexWhere((p) => p.title == 'Hastada ne görürsün?');
+      final group = plan.groups.length - 2;
+      expect(plan.groups.take(group + 1).reduce((a, b) => a + b), patient + 1);
+      final question = plan.questions[plan.gates[group]];
+      expect(prompts.add(question.prompt), isTrue, reason: lesson.id);
+      expect(question.tag, lesson.rhythmId);
+    }
+    expect(prompts, hasLength(trRhythms.length));
+  });
+
   test('All concept lessons are paced in introductory units', () {
     for (final language in ['tr', 'en']) {
       Lang.i.code = language;
@@ -95,6 +145,20 @@ void main() {
       )) {
         final plan = conceptPlan(lesson)!;
         if (!lesson.guidedIntro) _checkPacing(plan);
+        if (language == 'tr' && lesson.id == 'c_kagit') {
+          expect(plan.gates, [0, 4, 9]);
+          expect(plan.questions[3].kind, QKind.measure);
+          expect(plan.questions[8].options[plan.questions[8].answer], 'QT aralığını');
+          expect(plan.questions[9].prompt, contains('50 mm/sn'));
+          expect(plan.questions.last.options[plan.questions.last.answer], 'PR normal, QRS geniş.');
+        }
+        if (language == 'tr' && lesson.id == 'c_okuma') {
+          expect(plan.gates, [0, 3, 7, 9, 11]);
+          expect(plan.questions[6].options[plan.questions[6].answer], '90/dk');
+          expect(plan.questions[8].options[plan.questions[8].answer], 'Kulakçıklar 100/dk, karıncıklar 50/dk');
+          expect(plan.questions[9].prompt, contains('dolaşımın'));
+          expect(plan.questions[11].stripId, 'sinBrady');
+        }
         if (lesson.id == 'c_kalp') {
           expect(plan.questions.first.kind, QKind.text);
           expect(plan.questions.last.kind, QKind.strip);
@@ -221,17 +285,65 @@ void main() {
     }
   });
 
-  testWidgets('Ritim bulguları tahminden sonra tek tek açılır', (tester) async {
+  testWidgets('Türkçe ritim adımları baştan açıktır ve tek tek kapatılabilir', (tester) async {
     final page = rhythmTeachGroups(rhythmById('nsr')!, withField: true)
         .first.singleWhere((p) => p.steps.length == 5);
     await _mountTeachingPage(tester, page);
-    expect(find.text(page.steps.first), findsNothing);
+    expect(find.text(page.steps.first), findsOneWidget);
     final first = find.text('1 · Hız');
     await tester.ensureVisible(first);
     await tester.tap(first);
     await _settleTransition(tester);
-    expect(find.text(page.steps.first), findsOneWidget);
-    expect(find.text(page.steps[1]), findsNothing);
+    expect(find.text(page.steps.first), findsNothing);
+    expect(find.text(page.steps[1]), findsOneWidget);
+  });
+
+  testWidgets('Sayım örneği büyütülünce aynı altı saniyelik kayıt kaydırılır', (tester) async {
+    _smallViewport(tester);
+    final page = rhythmTeachGroups(rhythmById('af')!, withField: true)
+        .first.singleWhere((p) => p.steps.length == 5);
+    await _mountTeachingPage(tester, page);
+    final strip = find.byType(EcgStrip);
+    final original = tester.widget<EcgStrip>(strip);
+    expect(original.window, 6);
+    expect(original.seed, 2);
+    final button = find.text('Kareleri büyüt');
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await _settleTransition(tester);
+    final zoom = find.descendant(of: strip, matching: find.byType(SingleChildScrollView));
+    final scroller = find.descendant(of: zoom, matching: find.byType(Scrollable));
+    await tester.drag(zoom, const Offset(-130, 0));
+    await _settleTransition(tester);
+    expect(tester.state<ScrollableState>(scroller).position.pixels, greaterThan(0));
+    await tester.ensureVisible(find.text('Şeridin tamamını göster'));
+    await tester.tap(find.text('Şeridin tamamını göster'));
+    await _settleTransition(tester);
+    expect(zoom, findsNothing);
+    expect(tester.widget<EcgStrip>(strip).window, original.window);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Sınavda ve tekrarda hız sorusu aynı altı saniyeyi gösterir', (tester) async {
+    final q = QuizBuilder(trRhythms).readingFinding(rhythmById('af')!, 0);
+    for (final item in [q, q.asRetry(reorder: true)]) {
+      await tester.pumpWidget(MaterialApp(home: Scaffold(body: ListView(children: [
+        QuestionView(q: item, selected: null, onSelect: (_) {}),
+      ]))));
+      final strip = tester.widget<EcgStrip>(find.byType(EcgStrip));
+      expect(strip.window, 6);
+      expect(strip.seed, q.seed);
+      expect(strip.rhythmId, q.stripId);
+    }
+  });
+
+  testWidgets('Kare saymadan önce öğrenci işaretli bir ölçüm görür', (tester) async {
+    final lesson = kAllLessons.singleWhere((l) => l.id == 'c_kagit');
+    final plan = conceptPlan(lesson)!;
+    final example = plan.pages.take(plan.groups.first).singleWhere((p) => p.markedSquares > 0);
+    await _mountTeachingPage(tester, example);
+    expect(tester.widget<ReferenceMeasureStrip>(find.byType(ReferenceMeasureStrip)).squares, 4);
+    expect(example.points.join(' '), contains('4 × 0,04 = 0,16'));
   });
 
   testWidgets('Every field step and note remains under the field heading', (
@@ -322,7 +434,7 @@ void main() {
     final lesson = await _startLesson(tester, 'r_nsr');
     await _advanceTeaching(tester);
     await _answerChoice(tester);
-    await _answerChoice(tester);
+
     await _advanceTeaching(tester);
     await _skipUntil(tester, find.byType(ReadingOrderChoices));
     final order = _answer(lesson).split(' → ');
@@ -346,9 +458,7 @@ void main() {
     tester,
   ) async {
     final lesson = await _startLesson(tester, 'r_sinPause');
-    final comparison = find.textContaining(
-      'Hangi şerit bu bulguyla eşleşiyor?',
-    );
+    final comparison = find.text(trComparisonPrompts['sinPause']!);
     await _skipUntil(tester, comparison);
     final strips = find.byType(EcgStrip);
     expect(strips, findsNWidgets(2));
@@ -394,6 +504,23 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
     },
   );
+
+  test('Eksik ilerleme kaydında sınav yalnızca tamamlanan ritimleri kullanır', () async {
+    SharedPreferences.setMockInitialValues({'done': ['r_nsr:3', 'r_sinBrady:3']});
+    await Progress.i.load();
+    addTearDown(() async {
+      SharedPreferences.setMockInitialValues({});
+      await Progress.i.load();
+    });
+    for (final id in ['v_sinus', 'final']) {
+      final lesson = kAllLessons.singleWhere((entry) => entry.id == id);
+      final questions = buildQuestions(lesson);
+      expect(questions.length, lesson.count);
+      for (final q in questions) {
+        expect([q.tag, ...q.pickIds, ...q.optionRhythmIds], everyElement(isIn(['nsr', 'sinBrady'])));
+      }
+    }
+  });
 
   for (final id in ['v_sinus', 'final']) {
     testWidgets('$id awards and saves stars after the last answer', (

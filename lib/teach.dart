@@ -3,6 +3,9 @@ import 'course.dart';
 import 'heart_cycle.dart';
 import 'l10n.dart';
 import 'lesson_copy.dart';
+import 'protocols.dart';
+import 'lesson_interactions.dart';
+import 'rhythm_lesson_hooks.dart';
 import 'strip.dart';
 import 'rhythm_comparison.dart';
 import 'rhythm_name.dart';
@@ -232,17 +235,24 @@ class _TeachViewState extends State<TeachView> {
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(t('Düzenli: R-R aralıkları eşit', 'Regular: the R-R intervals are equal'), style: ts(14, 800, C.mintDark)),
           const SizedBox(height: 6),
-          const EcgStrip(rhythmId: 'nsr', seed: 12, height: 110, label: false),
+          EcgStrip(rhythmId: 'nsr', seed: 12, window: 6, height: 110, label: false),
           const SizedBox(height: 14),
           Text(t('Düzen yok: aralıklar rastgele', 'Irregularly irregular: the intervals are random'), style: ts(14, 800, C.heartDark)),
           const SizedBox(height: 6),
-          const EcgStrip(rhythmId: 'af', seed: 12, height: 110, label: false),
+          EcgStrip(rhythmId: 'af', seed: 8, window: 6, height: 110, label: false),
         ]);
       case TeachVisual.compare:
         final r = rhythmById(page.stripId)!;
         return RhythmComparison(rhythm: r, other: r.comparison!);
       case TeachVisual.strip:
-        return EcgStrip(key: ValueKey('ts${page.stripId}'), rhythmId: page.stripId, seed: page.seeds.isEmpty ? 2 : page.seeds.first, height: 150);
+        return EcgStrip(
+          key: ValueKey('ts${page.stripId}'),
+          rhythmId: page.stripId,
+          seed: page.seeds.isEmpty ? 2 : page.seeds.first,
+          height: 150,
+          allowZoom: true,
+          window: page.steps.length == 5 && trSixSecondQrs.containsKey(page.stripId) ? 6 : null,
+        );
       case TeachVisual.variants:
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -268,6 +278,7 @@ class _TeachViewState extends State<TeachView> {
                         rhythmId: page.stripId,
                         seed: page.seeds[index],
                         height: 110,
+                        allowZoom: true,
                         label: false,
                       ),
                       const SizedBox(height: Space.sm),
@@ -292,18 +303,26 @@ class _TeachViewState extends State<TeachView> {
     final hasVariants = page.visual == TeachVisual.variants;
     final hasVisual = page.visual != TeachVisual.none && !hasVariants;
     final predict = page.visual == TeachVisual.strip && page.steps.length == 5;
+    final steps = page.visual == TeachVisual.none && page.steps.isNotEmpty
+        ? fieldLessonSteps(page.stripId, page.steps)
+        : page.steps;
     final labels = readingStepLabels;
     final content = <Widget>[
       if (page.image.isNotEmpty) ...[_art(page.image), const SizedBox(height: Space.lg)],
       if (hasVisual) ...[_visual(), const SizedBox(height: Space.lg)],
+      if (page.markedSquares > 0) ...[
+        ReferenceMeasureStrip(squares: page.markedSquares),
+        const SizedBox(height: Space.md),
+      ],
       if (page.lead.isNotEmpty && !page.recall) ...[_lead(), const SizedBox(height: Space.lg)],
       if (predict) ...[
         Text(lessonCopy.predict, style: Txt.h3),
         const SizedBox(height: Space.sm),
       ],
-      for (var index = 0; index < page.steps.length; index++)
+      for (var index = 0; index < steps.length; index++)
         if (predict)
           ExpansionTile(
+            initiallyExpanded: true,
             tilePadding: EdgeInsets.zero,
             title: Text('${index + 1} · ${labels[index]}', style: Txt.h3),
             childrenPadding: const EdgeInsets.only(bottom: Space.md),
@@ -326,7 +345,7 @@ class _TeachViewState extends State<TeachView> {
               ),
               const SizedBox(width: Space.sm),
               Expanded(
-                child: RhythmNameText(page.steps[index], findMentions: true, style: Txt.body),
+                child: RhythmNameText(steps[index], findMentions: true, style: Txt.body),
               ),
             ],
           ),

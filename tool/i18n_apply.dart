@@ -88,8 +88,9 @@ void writeAppAsset(File file, Map<String, Object?> translations) {
 void main(List<String> args) {
   final root = File.fromUri(Platform.script).parent.parent.path;
   final appOnly = args.contains('--app-only');
-  // Mevcut diller korunur. Yeni diller REVIEWED işaretiyle veya yerel denemede --draft ile eklenir.
-  final draft = args.contains("--draft");
+  if (args.contains('--draft')) {
+    throw ArgumentError('Taslaklar için dart tool/locale_review.dart --all kullanın.');
+  }
   bool complete(String c) => appParts.every((p) => File("$root/i18n/work/$c/$p.json").existsSync());
   final langs = appOnly
       ? kReadyLangCodes
@@ -98,7 +99,7 @@ void main(List<String> args) {
           'tr',
           for (final code in allLangs.skip(2))
             if (kReadyLangCodes.contains(code) ||
-                (complete(code) && (draft || File('$root/i18n/work/$code/REVIEWED').existsSync())))
+                (complete(code) && File('$root/i18n/work/$code/REVIEWED').existsSync()))
               code,
         ];
   final catalog =

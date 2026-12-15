@@ -6,12 +6,13 @@ final List<Rhythm> enRhythms = [
   for (final reference in trRhythms)
     _withEnglishNotes(
       _englishDefinitions.firstWhere((rhythm) => rhythm.id == reference.id),
+      reference,
     ),
 ];
 
 final _englishDefinitions = [...legacyEnglishRhythms, ...addedEnglishRhythms];
 
-Rhythm _withEnglishNotes(Rhythm rhythm) => Rhythm(
+Rhythm _withEnglishNotes(Rhythm rhythm, Rhythm reference) => Rhythm(
   id: rhythm.id,
   name: rhythm.name,
   group: rhythm.group,
@@ -24,12 +25,12 @@ Rhythm _withEnglishNotes(Rhythm rhythm) => Rhythm(
   clue: rhythm.clue,
   tips: rhythm.tips,
   clinic: rhythm.clinic,
-  danger: rhythm.danger,
+  danger: reference.danger,
   tf: rhythm.tf,
-  similar: rhythm.similar,
+  similar: reference.similar,
   scenario: rhythm.scenario,
-  identifiable: rhythm.identifiable,
-  window: rhythm.window,
+  identifiable: reference.identifiable,
+  window: reference.window,
   trap: englishTraps[rhythm.id]!,
   field: englishField[rhythm.id]!,
   variants: englishVariants[rhythm.id] ?? const [],

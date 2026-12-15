@@ -10,6 +10,7 @@ import 'config.dart';
 import 'course.dart';
 import 'extras.dart';
 import 'l10n.dart';
+import 'lesson_translations.dart';
 import 'lang_picker.dart';
 import 'mascot.dart';
 import 'names.dart';
@@ -961,7 +962,7 @@ class _LessonSheet extends StatelessWidget {
               Row(mainAxisSize: MainAxisSize.min, children: [
                 const Icon(Icons.quiz_rounded, size: 20, color: C.englishName),
                 const SizedBox(width: Space.xs),
-                Flexible(child: Text(lesson.guidedIntro && Lang.i.code == 'tr' ? '$_qCount alıştırma' : lesson.kind == LessonKind.caseDrill ? t('{0} karar adımı', '{0} decision steps', [_qCount]) : t('{0} soru', '{0} questions', [_qCount]), style: Txt.small.copyWith(color: C.englishName))),
+                Flexible(child: Text(lesson.guidedIntro ? lessonText('{0} alıştırma', [_qCount]) : lesson.kind == LessonKind.caseDrill ? t('{0} karar adımı', '{0} decision steps', [_qCount]) : t('{0} soru', '{0} questions', [_qCount]), style: Txt.small.copyWith(color: C.englishName))),
               ]),
               Row(mainAxisSize: MainAxisSize.min, children: [
                 for (var i = 0; i < 3; i++) Icon(Icons.star_rounded, size: 22, color: i < stars ? C.sun : C.line),

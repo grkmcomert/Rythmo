@@ -64,32 +64,11 @@ Oyun döngüsü: kombo, sandık, günlük görevler ve lig kuralları `lib/game.
 | `firebase/` | Konsoldan indirdiğin yapılandırma dosyaları (uygulama bunlara ihtiyaç duymaz, anahtarlar `firebase_options.dart` içinde) |
 
 
-## 6. iOS derleme (GitHub Actions)
+## 6. App Store Connect’e yükleme
 
-`.github/workflows/ios-release.yml`: GitHub > Actions > **iOS IPA** > Run workflow. İmzalama Codemagic'teki gibi App Store Connect API anahtarıyla otomatik yapılır (`codemagic-cli-tools`): dağıtım sertifikası ve App Store profili yoksa oluşturulur. Derleme numarası TestFlight'taki son numaranın bir fazlasıdır. IPA, çalıştırmanın **Artifacts** bölümüne konur; "TestFlight'a yükle" açıksa doğrudan App Store Connect'e de yüklenir.
+Codemagic > Rythmo > Start new build > main > **Rhythmo - App Store Connect'e yükle** ile başlat. Ekipteki `gow` bağlantısı ve mevcut dağıtım sertifikası kullanılır. `make_profile.py`, `com.grkmcomert.rythmo` için profili bulur veya oluşturur.
 
-Repository secret'ları (Settings > Secrets and variables > Actions):
-
-| Secret | Değer |
-|---|---|
-| `APP_STORE_CONNECT_ISSUER_ID` | App Store Connect > Users and Access > Integrations > Issuer ID |
-| `APP_STORE_CONNECT_KEY_IDENTIFIER` | API anahtarının Key ID'si (`AuthKey_<KEY_ID>.p8`) |
-| `APP_STORE_CONNECT_PRIVATE_KEY` | `.p8` dosyasının tüm içeriği |
-| `CERTIFICATE_PRIVATE_KEY` | Dağıtım sertifikasının RSA özel anahtarı: `openssl genrsa -traditional 2048` çıktısı. Kaybetme; değişirse yeni sertifika oluşturulur. |
-
-### Mağaza sayfası (metinler ve ekran görüntüleri)
-
-`.github/workflows/app-store-listing.yml`: GitHub > Actions > **App Store mağaza sayfası** > Run workflow. 23 mağaza yerelinde `fastlane/metadata/<yerel>/*.txt` metinlerini ve `fastlane/screenshots/<yerel>/` ekran görüntülerini App Store Connect’e yükler: `1.jpg`–`9.jpg` iPhone 6,9" (1290×2796), `ipad_1.jpg`–`ipad_9.jpg` iPad 13" (2048×2732). Uygulama iPad’i desteklediği için iPad seti zorunludur. Apple Silicon Mac’ler iPad setini gösterir. Aynı dosyalar fastlane ile de yüklenebilir: `fastlane ios listing` (`fastlane/Fastfile`). Mevcut görselleri bu dosyalarla değiştirir. Aynı API anahtarı secret’larını kullanır. `info` ad ve alt başlığı, `text` açıklama ve diğer metinleri, `shots` görselleri günceller. `check` yerel dosyaları denetler. Alan boş bırakılırsa önce yerel denetim yapılır, ardından `info`, `text` ve `shots` çalışır. İncelemeye gönderim App Store Connect’ten başlatılır.
-
-`flutter test tool/screenshots_test.dart` komutu `build/screenshots/<yerel>/` altında `1.png`–`9.png` dosyalarını üretir. Latin alfabesi dışındaki ekranlar için `lib/theme.dart` içindeki Noto yazı tiplerini `build/fonts/` altına koy. `--dart-define=DEVICE=ipad` ile aynı ekranlar iPad düzeninde (`lib/tablet.dart`) `ipad_1.png`–`ipad_9.png` olarak üretilir. `powershell -File tool/screenshots_export.ps1` hepsini JPEG’e çevirip `fastlane/screenshots/<yerel>/` altına koyar. Dördüncü görsel saha notlarını, beşinci görsel vaka antrenmanını gösterir. Vaka ekranı, vaka antrenmanlarının desteklendiği dillerde yerel dilde çekilir.
-
-## 6b. Shorebird (mağazaya gitmeden kod güncellemesi)
-
-1. Bir kez `shorebird_kur.bat` çalıştır: CLI'yı kurar, Shorebird hesabına girer, `shorebird init` ile `shorebird.yaml` oluşturup `pubspec.yaml` assets'e ekler ve CI anahtarı için konsolu açar. `shorebird.yaml` ile `pubspec.yaml` değişikliğini commit'le.
-2. Konsolda oluşturduğun servis hesabı anahtarını Codemagic'e koy: Global variables, grup `shorebird`, değişken `SHOREBIRD_TOKEN`, Secure.
-3. Mağaza sürümünü artık **Rhythmo - iOS Shorebird sürümü** iş akışıyla derle. Yama yalnızca bu şekilde yayınlanan sürümlere ulaşır.
-4. Hata düzeltmesini **Rhythmo - iOS Shorebird yaması** ile gönder (`RELEASE_VERSION`: boşsa `latest`).
-5. Yama yalnızca Dart kodunu taşır. `assets/i18n` çevirileri, ses, ikon, yerel (iOS) ayar ya da paket sürümü değiştiyse yama durur; o zaman yeni mağaza sürümü gerekir.
+Sürüm ve en düşük derleme numarası `pubspec.yaml` dosyasından alınır. Apple’daki son derleme numarası bu değere eşit veya daha büyükse bir fazlası kullanılır. Sadece imzalı IPA yüklenir. Mağaza bilgileri ve görseller değişmez. İnceleme ve yayınlama App Store Connect’ten elle yapılır.
 
 ## 7. Günlük hatırlatma
 

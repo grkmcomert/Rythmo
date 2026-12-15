@@ -4,8 +4,11 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rythmo/course.dart';
 import 'package:rythmo/expanded_locale_codes.dart';
+import 'package:rythmo/extras.dart' show kCases, trCasePrep;
 import 'package:rythmo/l10n.dart';
 import 'package:rythmo/l10n_ready.dart';
+import 'package:rythmo/lesson_translations.dart';
+import 'package:rythmo/rhythm_lesson_hooks.dart';
 import 'package:rythmo/rhythms.dart';
 import 'package:rythmo/rhythms_en.dart';
 import 'package:rythmo/state.dart';
@@ -149,6 +152,77 @@ void main() {
   });
 
   group('Türkçe ritim dersi planı', () {
+    test('Yayındaki dillerde önce öğretim, sonra örnek ve öğrenilen ritimlerle sınav', () {
+      final reference = {
+        for (final l in kAllLessons)
+          if (l.kind == LessonKind.concept || l.kind == LessonKind.rhythm)
+            l.id: (rhythmPlan(l) ?? conceptPlan(l))!,
+      };
+      addTearDown(() => Lang.i.debugUse('en', const {}));
+      for (final code in kReadyLangCodes.where((code) => code != 'tr')) {
+        final strings = code == 'en' ? <String, Object?>{} :
+            (jsonDecode(File('assets/i18n/$code.json').readAsStringSync()) as Map).cast<String, Object?>();
+        Lang.i.debugUse(code, strings);
+        for (final entry in lessonTranslations.entries) {
+          expect(entry.value[code], isNotEmpty, reason: '$code ${entry.key}');
+          expect(RegExp(r'\{\d+\}').allMatches(entry.value[code]!).map((m) => m[0]),
+              unorderedEquals(RegExp(r'\{\d+\}').allMatches(entry.key).map((m) => m[0])));
+        }
+        for (final study in kCases) {
+          final notes = trCasePrep[study.id]!;
+          expect(notes, hasLength(study.stages.length));
+          for (final note in notes) {
+            expect(lessonText(note), isNot(note), reason: '$code ${study.id}');
+          }
+        }
+        for (final l in kAllLessons.where((l) => reference.containsKey(l.id))) {
+          final plan = (rhythmPlan(l) ?? conceptPlan(l))!;
+          final tr = reference[l.id]!;
+          expect(plan.groups, tr.groups, reason: '$code ${l.id}');
+          expect(plan.gates, tr.gates, reason: '$code ${l.id}');
+          expect(plan.pages.map((p) => p.visual), tr.pages.map((p) => p.visual));
+          expect(plan.questions.map((q) => q.kind), tr.questions.map((q) => q.kind));
+        }
+        for (final lesson in kAllLessons.where((l) => l.kind == LessonKind.concept)) {
+          final plan = conceptPlan(lesson)!;
+          expect(plan.groups.reduce((a, b) => a + b), plan.pages.length);
+          expect(plan.gates.last, lessThan(plan.questions.length));
+          for (final q in plan.questions) {
+            expect(q.options.toSet(), hasLength(q.options.length), reason: '$code ${q.prompt}');
+          }
+        }
+        final exam = kAllLessons.firstWhere((l) => l.kind == LessonKind.finalExam);
+        expect(buildQuestions(exam), isEmpty);
+        for (final lesson in kAllLessons.where((l) => l.kind == LessonKind.rhythm)) {
+          final plan = rhythmPlan(lesson)!;
+          expect(plan.groups.first, 2);
+          expect(plan.gates.first, 0);
+          expect(plan.questions.first.tag, lesson.rhythmId);
+          final example = trRhythmExamples[lesson.rhythmId]!;
+          expect(plan.questions.first.prompt, lessonText(example.prompt));
+          expect(plan.pages.first.points, contains(lessonText(example.reading)));
+          expect(plan.questions.where((q) => q.kind == QKind.comparison).single.prompt,
+              lessonText(trComparisonPrompts[lesson.rhythmId]!));
+          for (final q in plan.questions) {
+            expect(q.options.length, greaterThanOrEqualTo(2), reason: '$code ${lesson.id}');
+            expect(q.options.toSet(), hasLength(q.options.length), reason: '$code ${q.prompt}');
+            expect(q.optionRhythmIds, everyElement(lesson.rhythmId));
+          }
+          if (lesson.rhythmId == 'af') {
+            expect(plan.pages.singleWhere((page) => page.steps.length == 5 && page.visual == TeachVisual.strip)
+                .steps.first, contains('9 × 10 = 90'));
+            final q = plan.questions.singleWhere((q) => q.window == 6);
+            expect(q.window, 6);
+            expect(q.options[q.answer], '80');
+          }
+        }
+        Progress.i.stars['r_nsr'] = 3;
+        final questions = buildQuestions(exam);
+        expect(questions, isNotEmpty);
+        expect(questions.map((q) => q.tag), everyElement('nsr'));
+        Progress.i.stars.clear();
+      }
+    });
     for (final pro in [false, true]) {
       test('Her ritim dersinde sayfalar sorularla serpiştirilir (pro: $pro)', () {
         Progress.i.pro = pro;
@@ -202,7 +276,10 @@ void main() {
         final plan = rhythmPlan(lesson)!;
         expect(plan.pages.any((p) => p.title == 'What do you do in the field?'), isTrue, reason: lesson.id);
         expect(plan.pages.any((p) => p.title == 'How does it happen?'), isTrue, reason: lesson.id);
-        expect(plan.questions.map((q) => q.kind).toSet().length, greaterThanOrEqualTo(4), reason: lesson.id);
+        final kinds = plan.questions.map((q) => q.kind).toSet();
+        expect(kinds, containsAll([QKind.text, QKind.comparison]), reason: lesson.id);
+        expect(kinds.contains(QKind.order), lesson.rhythmId == 'nsr');
+        expect(kinds.contains(QKind.strip), lesson.rhythmId != 'pea', reason: lesson.id);
       }
     });
 

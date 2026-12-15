@@ -43,7 +43,7 @@ void main() {
   });
 
   test('Her dilde c_kalp günceldir, mevcut yol ve yıldızlar korunur', () {
-    for (final code in kLangs.map((l) => l.code)) {
+    for (final code in kAllLangs.map((l) => l.code)) {
       Lang.i.code = code;
       expect(kUnits.first.lessons.map((l) => l.id), [
         'c_kalp',
@@ -260,7 +260,7 @@ void main() {
           expect(find.text(t('Yanlış', 'Incorrect')), findsOneWidget);
           expect(
             find.textContaining(
-              t('{0} seçtin.', 'You chose {0}.', [BeatPart.qrs.title]),
+              t('Dokunduğun bölüm {0}.', 'You chose {0}.', [BeatPart.qrs.title]),
               findRichText: true,
             ),
             findsWidgets,

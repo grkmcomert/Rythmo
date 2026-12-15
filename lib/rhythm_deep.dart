@@ -46,60 +46,60 @@ const Map<String, RhythmDeep> kDeep = {
   // ───────────── SİNÜS ─────────────
   'nsr': RhythmDeep(
     how: [
-      'Sinüs düğümü düzenli aralıklarla ateşler ve uyarı normal yoldan iner: atriyumlar, AV düğümü, His demeti, dallar, Purkinje lifleri.',
-      'Her basamak zamanında ve sırayla çalıştığı için şerit düzenli ve temizdir: P, ardından dar bir QRS, ardından T.',
+      'Sinüs düğümünden çıkan uyarı önce kulakçıklara yayılır. Şeritte gördüğün P dalgası bu sırada oluşur.',
+      'Uyarı AV düğümünde kısa süre yavaşlar. His demeti ve Purkinje lifleri üzerinden iki karıncığa hızla yayılır. Bu yüzden örnekteki QRS dar.',
     ],
-    remember: 'Her P dalgasını bir QRS izler. Her QRS’nin önünde bir P dalgası vardır. Diğer bütün ritimler bunun bozulmuş hâlidir.',
+    remember: 'Önce P’leri, sonra QRS’leri say. Bu örnekte sayıları eşit. Her P’den sonra aynı süre geçiyor ve bir QRS geliyor.',
     causesTitle: 'Ne zaman görülür?',
     causes: [
-      'Sağlıklı kalpte dinlenirken görülen normal ritimdir.',
-      'Hızı yaş, uyku, efor ve sinir sistemi dengesi belirler; bu aralıkta (60-100/dk) kalması normaldir.',
+      'Dinlenirken sinüs düğümü çoğu erişkinde dakikada 60–100 kez uyarı çıkarır.',
+      'Otururken ve merdiven çıkarken nabzını karşılaştırdığını düşün. Aynı sinüs düğümü vücudun ihtiyacına göre daha sık ya da daha seyrek uyarı gönderebilir.',
     ],
     patient: [
-      'Hasta çoğunlukla belirtisizdir.',
-      'Monitörde normal ritim görmek nabız olduğunu garanti etmez: nabzı elinle kontrol et, nabızsız elektriksel aktiviteyi unutma.',
-      'Ritim normal olduğu hâlde hasta kötüyse sorun kalbin elektriğinde değil başka yerdedir: solunum, kanama, kan şekeri.',
+      'Kendini iyi hisseden birinde de göğüs ağrısı olan birinde de aynı sinüs ritmini görebilirsin.',
+      'QRS, karıncıkların uyarıldığını gösterir. Kanın yeterince güçlü pompalanıp pompalanmadığını anlamak için nabza ve dolaşım bulgularına bak.',
+      'Ritim normal görünse bile hastanın yakınmalarını önemse. Solunum sorunu, kanama veya düşük kan şekeri gibi olasılıkları da değerlendir.',
     ],
   ),
   'sinBrady': RhythmDeep(
     how: [
-      'Sinüs düğümü normalden yavaş ateşler (60/dk altı), ama uyarı yine doğru yoldan iner.',
-      'Bu yüzden şerit normal sinüs ritmine benzer: P var, PR normal, QRS dar. Tek fark, atımlar arasındaki mesafenin uzun olmasıdır.',
+      'İki atım arasındaki süre neden uzadı? Sinüs düğümü uyarıları daha seyrek gönderiyor. Bir uyarı çıktıktan sonra izlediği yol ise aynı.',
+      'Bir atımı tek başına incelersen yavaşlamayı gözden kaçırabilirsin. P, PR ve QRS normal görünüyor. Farkı görmek için bir sonraki R tepesine kadar say.',
     ],
     remember: 'Ritim yavaş ama düzenli. P dalgası var, PR normal ve QRS dar. Tek fark hız.',
     causes: [
-      'Sporcular ve uyku: vagal tonus yüksektir.',
-      'İlaçlar: beta bloker, kalsiyum kanal blokeri, digoksin.',
-      'Hipotermi, hipotiroidi, kafa içi basınç artışı.',
-      'İnferior miyokard infarktüsü ve hastalıklı sinüs sendromu.',
+      'Vagus siniri sinüs düğümünü yavaşlatabilir. Bu etkiye vagal tonus denir. Uykuda ve düzenli antrenman yapan kişilerde dinlenirken daha belirgin olabilir.',
+      'Bazı ilaçlar da hızı düşürebilir. Beta blokerler, verapamil, diltiazem ve digoksin bunlara örnektir.',
+      'Vücut sıcaklığı düştüğünde (hipotermi) veya tiroit bezi az çalıştığında (hipotiroidi) kalp yavaşlayabilir. Kafa içi basınç artışı da bir başka nedendir.',
+      'Kalbin alt duvarını etkileyen bir kalp krizi veya sinüs düğümünün kendi hastalığı da bu ritme yol açabilir.',
     ],
     patient: [
       'Belirti yoksa çoğu zaman tedavi gerekmez.',
-      'Belirti varsa: baş dönmesi, halsizlik, bayılma, göğüs ağrısı, nefes darlığı, hipotansiyon.',
-      'Asıl soru hızın kendisi değil, hastanın kararlı mı kararsız mı olduğudur.',
+      'Baş dönmesi, halsizlik, bayılma, göğüs ağrısı ya da nefes darlığı var mı? Tansiyonu da kontrol et.',
+      'Aynı hız, uyuyan bir sporcuda ve tansiyonu düşmüş, bayılmak üzere olan bir hastada farklı anlam taşır. Belirtiler ritim yavaşladığında mı başladı?',
     ],
   ),
   'sinTachy': RhythmDeep(
     how: [
-      'Sinüs düğümü, vücudun artan ihtiyacına yanıt olarak hızlanır: ağrı, ateş, kanama, korku.',
-      'Hız yavaş yavaş artar, neden ortadan kalkınca yine yavaş yavaş düşer. Ani başlayıp ani bitmez.',
+      'Ateşin yükseldiğinde ya da egzersiz yaptığında vücudun daha fazla oksijene ihtiyaç duyar. Sinüs düğümü daha sık uyarı göndererek kalbi hızlandırabilir.',
+      'Merdiven çıktığını düşün. Hızın genellikle adım adım artar, durup dinlenince azalır. Şeritte de R tepeleri önce birbirine yaklaşır, sonra uzaklaşır.',
     ],
     remember: 'Sinüs taşikardisi bir belirti. Önce hız artışının nedenini ara.',
     causes: [
-      'Ateş, ağrı, anksiyete, efor.',
-      'Kanama, dehidratasyon, hipovolemi, şok.',
-      'Bazı ilaçlar, uyarıcı maddeler, hipoksi, pulmoner emboli ve anemi de kalp hızını artırabilir.',
-      'Hipertiroidi, kafein, nikotin ve uyarıcı ilaç ya da madde kullanımı.',
+      'Çarpıntı ne zaman başladı? O sırada hastanın ateşi, ağrısı veya yoğun kaygısı var mıydı?',
+      'Kanama veya sıvı kaybı dolaşan kan miktarını azaltabilir. Buna hipovolemi denir. Kalp her atımda daha az kan pompaladığında hızlanarak bunu telafi etmeye çalışabilir.',
+      'Kansızlıkta, yani anemide, kanın oksijen taşıma kapasitesi azalır. Kalp daha sık atarak dokulara yeterince oksijen ulaştırmaya çalışır.',
+      'Tiroit bezinin fazla çalışması, kafein, nikotin ve bazı ilaçlar da kalbi hızlandırabilir.',
     ],
     patient: [
-      'Hasta çoğunlukla altta yatan sorunun belirtilerini gösterir: ateş, ağrı, soluk ve soğuk cilt.',
-      'Hızlı nabız kanamalı hastada ilk uyarı olabilir: hızı bastırmak şokun belirtisini gizler.',
-      'Dinlenen erişkinde hız nadiren 150’yi aşar; aşıyorsa supraventriküler taşikardiyi ya da atriyal flutter’ı düşün.',
+      'Hastanın ateşini ölç. Ağrısı, sıvı kaybı veya kanama olasılığı var mı?',
+      'Kanaması olan birinde hızlı nabız, dolaşım bozulmaya başladığında fark ettiğin ilk bulgulardan biri olabilir.',
+      'Neden ortadan kalktığında hızı tekrar değerlendir. Örneğin ateş düştükçe atımların seyrekleşmesi iki bulgu arasındaki ilişkiyi destekler.',
     ],
   ),
   'sinArr': RhythmDeep(
     how: [
-      'Nefes alınca vagal tonus azalır ve sinüs düğümü hızlanır; nefes verilince vagal tonus artar ve yavaşlar.',
+      'Vagus siniri kalp hızını yavaşlatır. Nefes alırken bu etki azalır, sinüs düğümü daha sık uyarı çıkarır. Nefes verirken etki yeniden artar ve atımlar seyrekleşir.',
       'Sonuç, nefesle birlikte kısalıp uzayan R-R aralıklarıdır. P dalgaları hep aynı şekildedir.',
     ],
     remember: 'Nefes alırken hız artar, verirken azalır. P dalgalarının şekli değişmez.',
@@ -109,16 +109,16 @@ const Map<String, RhythmDeep> kDeep = {
       'Yaşla ve kalp hastalığıyla birlikte azalır.',
     ],
     patient: [
-      'Belirtisizdir, hasta fark etmez.',
-      'Hastalık değil, sağlıklı vagal tonusun işaretidir.',
+      'Çoğu kişi solunumla değişen kalp hızını fark etmez.',
+      'Solunumla uyumlu bu değişim sağlıklı kişilerde de sık görülür.',
       'Önemli olan atriyal fibrilasyonla karıştırmamaktır: atriyal fibrilasyon sanılırsa gereksiz tedavi başlanabilir.',
     ],
   ),
   'sinPause': RhythmDeep(
     how: [
       'Sinüs düğümü bir süre uyarı üretmez. Bu yüzden şeritte ne P ne QRS olan düz bir boşluk kalır.',
-      'Boşluk, normal P-P aralığının tam katı değildir; tam kat olsaydı sinüs bloğu denirdi.',
-      'Boşlukta alttaki bir odak (örneğin AV düğümü) devreye girerse P’siz bir kaçış atımı görülür.',
+      'Ardışık iki P’nin başlangıcı arasına P-P aralığı denir. Boşluk olağan P-P süresinin tam katıysa sinüs düğümünden çıkan uyarının kulakçığa ulaşamamış olabileceğini düşün. Tek bir boşlukla nedeni kesinleştirmek zordur.',
+      'Bu sırada başka bir bölge ritmi devralabilir. Örneğin AV kavşağından çıkan bir kaçış atımının önünde P göremeyebilirsin.',
     ],
     remember: 'Şeritteki duraklamada ne P dalgası ne de QRS görünür.',
     causes: [
@@ -137,7 +137,7 @@ const Map<String, RhythmDeep> kDeep = {
   // ───────────── ATRİYAL ─────────────
   'pac': RhythmDeep(
     how: [
-      'Atriyumda sinüs düğümü dışında bir odak, sıradaki atımı beklenenden erken ateşler.',
+      'Uyarının başladığı yere odak diyoruz. Sinüs düğümünden önce davranan bu odak kulakçığın başka bir yerinde.',
       'Bu P dalgası sinüs düğümününkinden farklı bir yoldan yayıldığı için şekli farklı görünür. QRS çoğunlukla normal yoldan indiği için dardır.',
     ],
     remember: 'P dalgası erken gelir ve şekli farklıdır. QRS genellikle dardır.',
@@ -155,13 +155,13 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'wap': RhythmDeep(
     how: [
-      'Pacemaker görevi atımdan atıma sinüs düğümü, atriyum ve AV düğümü arasında gezinir.',
+      'Uyarıyı bazen sinüs düğümü, bazen de kulakçıktaki başka bir odak başlatır. Aynı derivasyonda P dalgalarının yönü ve yüksekliği bu yüzden değişebilir.',
       'Her odağın P dalgası farklı şekildedir ve PR aralığı buna göre hafifçe oynar. Hız normaldir, 100’ün altındadır.',
     ],
     remember: 'Gezici atriyal pacemaker ritminde P dalgası en az üç farklı şekilde görünür. Hız 100’ün altındadır.',
     causes: [
       'Yüksek vagal tonus: sporcular, uyku.',
-      'kronik obstrüktif akciğer hastalığı ve diğer akciğer hastalıkları.',
+      'Kronik obstrüktif akciğer hastalığı ve diğer akciğer hastalıkları.',
       'Sağlıklı genç kişilerde de görülebilir.',
     ],
     patient: [
@@ -172,7 +172,7 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'mat': RhythmDeep(
     how: [
-      'Atriyumda en az üç ayrı odak kontrolsüzce ateşler.',
+      'Kulakçıkta uyarının çıktığı yer sık sık değişir. Uyarı her seferinde farklı bir yönde yayıldığı için P dalgalarının biçimleri de değişir.',
       'Bu yüzden P dalgaları birbirinden farklıdır, PR ve R-R aralıkları düzensizdir ve hız 100’ü aşar.',
     ],
     remember: 'Hız 100’ün üstünde ve ritim düzensiz. P dalgası en az üç farklı şekilde görünür.',
@@ -189,7 +189,7 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'at': RhythmDeep(
     how: [
-      'Atriyumda sinüs düğümü dışında tek bir odak hızlı ve düzenli ateşler (150-250/dk).',
+      'Sinüs düğümü dışındaki tek bir kulakçık odağı hızla art arda uyarı çıkarır. Bu örnekte uyarılar giderek sıklaşıyor.',
       'P dalgası sinüsünkinden farklı görünür (ters ya da sivri). Hız çok yüksekse P, T dalgasının içine gömülebilir.',
     ],
     remember: 'Ritim hızlı ve düzenli. P dalgasının farklı şekli sinüs düğümü dışındaki tek odağı düşündürür.',
@@ -208,7 +208,7 @@ const Map<String, RhythmDeep> kDeep = {
   'af': RhythmDeep(
     how: [
       'Atriyumlarda çok sayıda küçük uyarı dalgası aynı anda dolaşır: atriyum düzenli kasılamaz, titrer. Bu yüzden P dalgası yoktur.',
-      'AV düğümü bu uyarıların yalnızca bir kısmını ventriküllere geçirir ve geçiş rastgeledir: R-R aralıkları düzensiz düzensizdir.',
+      'AV düğümü bu uyarıların yalnızca bir kısmını ventriküllere geçirir ve geçiş rastgeledir: R-R aralıkları belirli bir örüntü olmadan değişir.',
     ],
     remember: 'Aralıklar rastgele, P dalgası yok ve taban çizgisi titrek.',
     causes: [
@@ -261,12 +261,12 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'junctional': RhythmDeep(
     how: [
-      'Sinüs düğümü susunca ya da çok yavaşlayınca AV düğümü ve çevresi (kavşak) pacemaker görevini üstlenir. Buna kaçış ritmi denir; hız 40-60/dk’dır.',
+      'Sinüs düğümünden zamanında uyarı gelmezse AV kavşağı kendi uyarısını çıkarabilir. Beklenen atımdan sonra geldiği için buna kaçış atımı denir. Erken atım ise beklediğin zamandan önce gelir.',
       'Uyarı hem atriyumlara geriye hem ventriküllere ileriye gider. Bu yüzden P dalgası yoktur, ters olur ya da QRS’in hemen arkasında görünür.',
     ],
     remember: 'Hız 40-60 ve QRS dar. P dalgası yok ya da ters. AV düğümü devrede.',
     causes: [
-      'Sinüs düğümü baskılayan ilaçlar: beta bloker, kalsiyum kanal blokeri, digoksin.',
+      'Beta blokerler, bazı kalsiyum kanal blokerleri ve digoksin sinüs düğümünü yavaşlatabilir.',
       'İnferior miyokard infarktüsü, kalp ameliyatı sonrası.',
       'Yüksek vagal tonus, hastalıklı sinüs sendromu.',
     ],
@@ -296,7 +296,7 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'accJunc': RhythmDeep(
     how: [
-      'Kavşak odağı kendi doğal hızından (40-60) daha hızlı ateşler: 60-100/dk.',
+      'AV kavşağında uyarıların arası kısalır. Olağan kaçış hızının üzerine çıkarak dakikada 60–100 atıma ulaşır.',
       'Sinüs düğümünün hızıyla yarışır ve ritmi ele geçirir. P dalgası yine yok, ters ya da QRS’in hemen arkasındadır.',
     ],
     remember: 'Kavşak ritmi görünümü var. Hız normal aralıkta, 60-100/dk.',
@@ -315,8 +315,8 @@ const Map<String, RhythmDeep> kDeep = {
   // ───────────── VENTRİKÜLER ─────────────
   'pvc': RhythmDeep(
     how: [
-      'Ventriküllerden biri, sinüs düğümünün beklemediği anda erken bir uyarı üretir.',
-      'Uyarı normal iletim yolunu kullanmadığı için kas içinde yavaş yayılır: QRS geniş ve garip şekillidir, T dalgası ters yöndedir ve önünde P yoktur.',
+      'Sıradaki sinüs atımından önce karıncıktaki bir odak uyarı çıkarır.',
+      'Uyarı ventrikül kasında yavaş yayıldığı için QRS genişler. Genellikle öncesinde ilişkili bir P dalgası görülmez ve T dalgası QRS’nin ana yönüne terstir.',
       'Ardından çoğunlukla bir duraklama gelir: kalp bir sonraki normal atım için dinlenir.',
     ],
     remember: 'QRS erken gelir, geniştir ve şekli farklıdır. Önünde P dalgası yok, ardından duraklama gelir.',
@@ -385,10 +385,10 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'idio': RhythmDeep(
     how: [
-      'Atriyum ve kavşak susunca ventriküller kendi kaçış ritmini üstlenir: dakikada 20-40 atım.',
-      'Uyarı normal yoldan inmediği için QRS geniştir. P dalgası yoktur. Bu, kalbin son yedek sistemidir.',
+      'Kulakçıklardan veya kavşaktan zamanında uyarı gelmezse karıncıkta bir odak ritmi devralabilir. Hızı çoğunlukla 20–40/dk’dır.',
+      'Uyarı iki karıncığa aynı anda ulaşamaz. Bu yüzden QRS genişler. Örnekte QRS’lerin önünde onları başlatan bir P seçilmiyor.',
     ],
-    remember: 'QRS geniş, P dalgası yok ve hız 20-40. Kalbin son yedek motoru devrede.',
+    remember: 'QRS geniş, P dalgası yok ve hız 20-40. Uyarıyı karıncıklardaki yavaş bir odak başlatıyor.',
     causes: [
       'Tam AV blok ve ağır bradikardi.',
       'Ağır iskemi, miyokard infarktüsü, hiperkalemi.',
@@ -403,7 +403,7 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'aivr': RhythmDeep(
     how: [
-      'Ventrikül odağı kendi doğal hızından (20-40) daha hızlı ateşler: 40-100/dk. Ventriküler taşikardiye göre yavaştır.',
+      'Karıncıktaki odağın hızı olağan 20–40/dk aralığının üzerine çıkar. R tepeleri birbirine yaklaşır ama QRS’ler geniş kalır.',
       'Sinüs düğümü bu odaktan daha yavaşsa ritim ventriküle geçer; sinüs düğümü hızlanınca ritmi geri alır. Bu yüzden ritim kendiliğinden başlar ve biter.',
     ],
     remember: 'Ventriküler taşikardiye benzeyen geniş QRS’ler var. Hız 100 civarında ya da daha düşük.',
@@ -420,7 +420,7 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'vt': RhythmDeep(
     how: [
-      'Ventrikülde bir odak ya da devre (re-entry) çok hızlı ve düzenli ateşler, genellikle 150-250/dk.',
+      'Uyarı karıncıktaki bir odaktan hızla tekrarlanabilir ya da aynı yolu dönüp durabilir. Uyarının başladığı yere dönüp yeniden yayılmasına yeniden giriş denir.',
       'Uyarı kas içinde yavaş yayıldığı için QRS geniştir. Atriyum ritme uymaz; P dalgaları çoğunlukla görünmez, görünürse QRS ile ilişkisizdir.',
     ],
     remember: 'Hızlı ve düzenli bir ritimde geniş QRS görürsen aksi kanıtlanana kadar ventriküler taşikardiyi düşün.',
@@ -496,10 +496,10 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'asystole': RhythmDeep(
     how: [
-      'Kalpte elektriksel aktivite kalmamıştır: kalp ne uyarı üretir ne kasılır.',
+      'Karıncıkların elektriksel olarak uyarıldığını gösteren QRS’leri artık göremezsin. Bazen kulakçıklar kısa süre daha uyarıldığı için tek başına P dalgaları görülebilir.',
       'Düz çizgiyi asistoli olarak yorumlamadan önce elektrotları, kabloları, derivasyonu ve kazancı kontrol et. İnce ventriküler fibrilasyon düz çizgiye benzeyebilir.',
     ],
-    remember: 'Düz çizgiyi önce doğrula. Ardından CPR ve adrenalin.',
+    remember: 'Nabız yoksa canlandırmayı geciktirme. Ekip CPR’ı sürdürürken bağlantıları ve başka bir derivasyondaki çizgiyi kontrol eder.',
     causes: [
       'Uzun süren hipoksi ve iskemi, ağır asidoz.',
       'Hiperkalemi, hipotermi, ağır hipovolemi.',
@@ -509,19 +509,20 @@ const Map<String, RhythmDeep> kDeep = {
     patient: [
       'Hasta bilinçsiz, nefessiz ve nabızsızdır.',
       'Solunumu değerlendir. Aralıklı, iç çeker gibi agonal solukları normal solunum sanma.',
-      'Şok verilmez: kaliteli CPR ve adrenalin, nedenleri ara (H’ler ve T’ler).',
+      'Asistolide şok verilmez. Ekip CPR’ı sürdürür, mümkün olduğunca erken adrenalin verir ve düzeltilebilecek nedenleri araştırır.',
     ],
   ),
   'pea': RhythmDeep(
     how: [
-      'Monitörde elektriksel olarak düzenli bir ritim vardır ama kalp etkili kasılmaz ya da kan dolaşımını sağlayamaz; nabız yoktur.',
+      'Monitörde tek tek QRS’leri seçebilirsin. Ama karıncıklar yeterince güçlü kasılamıyorsa ya da kalbe çok az kan dönüyorsa nabız alamayabilirsin.',
       'Şerit normal görünebilir. Hasta ise kalp durması hâlindedir.',
     ],
     remember: 'Ritim var, nabız yok. Kalp elektrik üretiyor ama kan pompalamıyor.',
     causes: [
-      'H’ler: hipovolemi, hipoksi, hidrojen iyonu (asidoz), hipo ya da hiperkalemi, hipotermi.',
-      'T’ler: tansiyon pnömotoraks, tamponad, toksinler, tromboz (pulmoner ya da koroner).',
-      'Nabızsız elektriksel aktivitede hayat, bu geri döndürülebilir nedenin bulunup tedavi edilmesine bağlıdır.',
+      'Ekip düzeltilebilecek nedenleri hatırlamak için H ve T harflerinden yararlanır. Bu harfler nedenlerin İngilizce adlarından gelir.',
+      'H grubunda kan hacminin azalması, oksijen eksikliği, kanın fazla asidik hâle gelmesi, potasyumun çok düşmesi veya yükselmesi ve vücut sıcaklığının düşmesi var.',
+      'T grubunda basınçlı pnömotoraks ve kalp tamponadı var. İlkinde göğüs boşluğunda biriken hava, ikincisinde kalp zarında biriken sıvı kalbin dolmasını zorlaştırabilir.',
+      'Zehirlenmeler, kalbi besleyen bir damarın ya da akciğere kan götüren bir damarın pıhtıyla tıkanması da T grubunda yer alır.',
     ],
     patient: [
       'Hasta bilinçsiz, nefessiz ve nabızsızdır; monitördeki ritim ise düzenli olabilir.',
@@ -531,7 +532,7 @@ const Map<String, RhythmDeep> kDeep = {
   ),
   'agonal': RhythmDeep(
     how: [
-      'Ölmekte olan kalp, çok yavaş, düzensiz, geniş ve şekli bozuk birkaç atım üretir.',
+      'Karıncıkların elektriksel etkinliği çok azaldığında arada bir geniş, farklı biçimli kompleksler görülebilir.',
       'Bu atımlar etkili kasılma sağlamaz ve nabız vermez; ardından çoğunlukla asistoli gelir.',
     ],
     remember: 'Yavaş, düzensiz ve geniş atımlar var. Nabız alınamıyor.',
@@ -550,7 +551,7 @@ const Map<String, RhythmDeep> kDeep = {
   // ───────────── AV BLOKLAR ─────────────
   'av1': RhythmDeep(
     how: [
-      'Uyarı AV düğümünde yavaşlar ama hiçbir atım kaybolmaz: her P’yi bir QRS izler.',
+      'Kulakçıkla karıncık arasındaki iletim gecikir. Her P’yi bir QRS izlediği için uyarıların tamamının iletildiğini anlayabilirsin.',
       'PR aralığı 0,20 sn’den uzundur ve her atımda aynıdır.',
     ],
     remember: 'Her P dalgasını bir QRS izler. PR aralığı sabittir ve 5 küçük kareden uzundur.',

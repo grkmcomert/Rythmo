@@ -40,6 +40,7 @@ void main() {
   });
 
   test('Taslaklar yayın dil seçimini etkilemez', () {
+    expect(kLangs.map((l) => l.code), orderedEquals(kReadyLangCodes));
     expect(kDraftCatalogCodes.intersection(kReadyLangCodes.toSet()), isEmpty);
     expect(
       kAllLangs.map((l) => l.code),

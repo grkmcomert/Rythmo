@@ -943,7 +943,7 @@ class _BlitzScreenState extends State<BlitzScreen> {
       RhythmNameText(q.prompt, rhythmId: q.promptRhythmId, findMentions: true, style: ts(17, 800, C.ink, 1.3)),
       const SizedBox(height: 12),
       if (q.kind == QKind.strip) ...[
-        EcgStrip(key: ValueKey('b$_qn'), rhythmId: q.stripId!, seed: q.seed, height: 150, animateIn: false),
+        EcgStrip(key: ValueKey('b$_qn'), rhythmId: q.stripId!, seed: q.seed, window: q.window, height: 150, animateIn: false),
         const SizedBox(height: 12),
       ],
       for (var i = 0; i < q.options.length; i++)

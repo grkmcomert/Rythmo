@@ -11,6 +11,7 @@ import 'cloud.dart';
 import 'course.dart';
 import 'game.dart';
 import 'l10n.dart';
+import 'lesson_translations.dart';
 import 'lesson_interactions.dart';
 import 'mascot.dart';
 import 'lesson_copy.dart';
@@ -26,36 +27,6 @@ import 'teach.dart';
 import 'theme.dart';
 
 part 'first_lesson.dart';
-
-List<String> get _praise => [
-      t('Harika!', 'Great!'),
-      t('Süpersin!', 'Awesome!'),
-      t('Tam isabet!', 'Spot on!'),
-      t('Ritmi yakaladın!', 'You caught the rhythm!'),
-      t('Bravo!', 'Well done!'),
-      t('Ustalaşıyorsun!', 'You’re getting the hang of it!'),
-      t('Bravo, doğru bildin!', 'A round of applause from Pulsi!'),
-      t('İyi yakaladın!', 'Good observation!'),
-      t('O ayrıntıyı kaçırmadın.', 'You caught that detail.'),
-      t('Şeridi doğru okudun!', 'That strip didn’t get past you!'),
-      t('Bu bulguyu doğru tanıdın.', 'One more finding under your belt.'),
-      t('Evet, doğru cevap!', 'That answer hit the right beat.'),
-    ];
-
-List<String> get _oops => [
-      t('Tekrar bakalım.', 'Not this time.'),
-      t('Bu kez olmadı.', 'So close!'),
-      t('Açıklamayı inceleyelim.', 'Careful, tricky one!'),
-      t('Bir daha bakalım.', 'Let’s take another look.'),
-      t('Pulsi de burada durup düşündü.', 'Pulsi paused on this one too.'),
-      t('Bir bulgu gözden kaçmış olabilir.', 'A finding may have slipped by.'),
-      t('Doğru cevabı birlikte bulalım.', 'Let’s follow the clue to the answer.'),
-      t('Bu soruda acelemiz yok.', 'There’s no rush on this one.'),
-      t('Küçük bir ayrıntıya bakalım.', 'Let’s look at one small detail.'),
-      t('Bir ipucu işi kolaylaştırabilir.', 'A clue might make this easier.'),
-      t('Nedenine birlikte bakalım.', 'Pulsi brought an explanation.'),
-      t('Bu yanıtı birlikte inceleyelim.', 'Let’s work through this answer together.'),
-    ];
 
 class LessonScreen extends StatefulWidget {
   const LessonScreen({super.key, required this.lesson});
@@ -187,7 +158,11 @@ class _LessonScreenState extends State<LessonScreen> {
     Audio.duck(true);
     if (_queue.isEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) Navigator.of(context).pop();
+        if (!mounted) return;
+        if (l.kind == LessonKind.review || l.kind == LessonKind.finalExam) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(lessonText('Önce bu sınavdaki ritimlerden birinin dersini tamamla.'))));
+        }
+        Navigator.of(context).pop();
       });
     }
   }
@@ -243,17 +218,20 @@ class _LessonScreenState extends State<LessonScreen> {
 
   String _feedback(Question q, bool ok) {
     if (ok) return q.explain;
+    if (q.kind == QKind.comparison ||
+        (widget.lesson.kind == LessonKind.concept && q.kind == QKind.stripPick)) return q.explain;
     if (!_guided && _sel != null) {
       final id = q.pickIds.isNotEmpty ? q.pickIds[_sel!] : q.optionRhythmId(_sel!);
       final picked = id == null ? null : rhythmById(id);
       if (picked != null && picked.clue.isNotEmpty) {
-        final choice = t('{0} seçtin.', 'You chose {0}.', [picked.name]);
-        return '$choice ${picked.clue}\n\n${q.explain}';
+        final choice = t('İşaretlediğin ritim {0}.', 'You chose {0}.', [picked.name]);
+        final hint = q.pickIds.isEmpty ? picked.summary : trStripExplanation(picked, q.pickSeeds[_sel!]);
+        return '$choice $hint\n\n${q.explain}';
       }
     }
     if (!_guided || q.kind != QKind.trace || q.options.length == 3) return q.explain;
     final picked = BeatPart.values[_sel!];
-    final choice = t('{0} seçtin.', 'You chose {0}.', [picked.title]);
+    final choice = t('Dokunduğun bölüm {0}.', 'You chose {0}.', [picked.title]);
     return '$choice ${picked.event} ${q.explain}';
   }
 
@@ -306,8 +284,17 @@ class _LessonScreenState extends State<LessonScreen> {
     }
   }
 
-  String _resultTitle(bool ok) => _guided ? (ok ? t('Doğru!', 'Correct') : t('Yanlış', 'Incorrect')) :
-      ok ? _praise[_correct % _praise.length] : _oops[_mistakes % _oops.length];
+  String _resultTitle(bool ok) {
+    if (_guided) return ok ? t('Doğru!', 'Correct') : t('Yanlış', 'Incorrect');
+    if (ok) return _q.retry ? lessonText('Bu kez doğru!') : t('Doğru!', 'Correct');
+    return lessonText(switch (_q.kind) {
+      QKind.measure => 'Birlikte sayalım',
+      QKind.comparison || QKind.stripPick => 'Farkı nerede görebilirsin?',
+      QKind.trace => 'Şeritte yerini bulalım',
+      QKind.order => 'Sırayı kontrol edelim',
+      _ => 'Nedenine bakalım',
+    });
+  }
 
   /// Ekran okuyucuya odak dışında açılan geri bildirim panelini duyurur.
   void _announceResult(Question q, bool ok) {
@@ -693,7 +680,7 @@ class _LessonScreenState extends State<LessonScreen> {
       ]),
       const SizedBox(height: Space.lg),
       if (q.kind == QKind.strip) ...[
-        EcgStrip(key: ValueKey('s$_i${q.retry}'), rhythmId: q.stripId!, seed: q.seed, window: _guided ? 2.6 : null, label: !_guided, height: 160),
+        EcgStrip(key: ValueKey('s$_i${q.retry}'), rhythmId: q.stripId!, seed: q.seed, window: _guided ? 2.6 : q.window, label: !_guided, height: 160, allowZoom: !_guided),
         const SizedBox(height: 4),
         Center(child: Text(t('Şeridi yeniden çizmek için dokun', 'Tap the strip to redraw it'), style: Txt.small)),
         const SizedBox(height: 12),
@@ -716,11 +703,18 @@ class _LessonScreenState extends State<LessonScreen> {
         const SizedBox(height: 16),
       ],
       if (q.kind == QKind.comparison)
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: _stripOption(q, 0, comparison: true)),
-          const SizedBox(width: Space.sm),
-          Expanded(child: _stripOption(q, 1, comparison: true)),
-        ]),
+        LayoutBuilder(builder: (context, constraints) {
+          final first = _stripOption(q, 0, comparison: true);
+          final second = _stripOption(q, 1, comparison: true);
+          if (constraints.maxWidth < 600) {
+            return Column(children: [first, const SizedBox(height: Space.sm), second]);
+          }
+          return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(child: first),
+            const SizedBox(width: Space.sm),
+            Expanded(child: second),
+          ]);
+        }),
       if (q.kind != QKind.order && q.kind != QKind.trace && q.kind != QKind.comparison)
         for (var i = 0; i < q.options.length; i++)
         Padding(
@@ -744,6 +738,7 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget _stripOption(Question q, int index, {bool comparison = false}) {
     final id = q.pickIds[index];
     final state = _stateOf(index);
+    final showQt = comparison && q.tag == 'polyVT' && (id == 'torsades' || id == 'polyVT');
     final showPulse = comparison && q.pickIds.contains('pea');
     final hasPulse = !const {'pea', 'asystole', 'vf', 'agonal'}.contains(id);
     return _Opt(
@@ -753,10 +748,15 @@ class _LessonScreenState extends State<LessonScreen> {
       padding: EdgeInsets.zero,
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Stack(children: [
-          EcgStrip(rhythmId: id, seed: q.pickSeeds[index], height: 104, window: comparison ? 5 : null,
-              animateIn: false, label: false, radius: 14, replayOnTap: false),
+          EcgStrip(rhythmId: id, seed: q.pickSeeds[index], height: 104, window: widget.lesson.id == 'c_kagit' ? 1.6 : comparison ? 6 : null,
+              animateIn: false, label: false, radius: 14, replayOnTap: false, allowZoom: true),
           PositionedDirectional(start: 10, top: 10, child: _Badge(q.options[index], state)),
         ]),
+        if (showQt)
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: Text(episodeQt(id), style: Txt.small),
+          ),
         if (showPulse)
           Padding(
             padding: const EdgeInsets.all(8),

@@ -3,6 +3,8 @@ import 'audio.dart';
 import 'config.dart';
 import 'course.dart';
 import 'l10n.dart';
+import 'protocols.dart';
+import 'rhythm_comparison.dart';
 import 'rhythm_deep.dart';
 import 'rhythm_name.dart';
 import 'rhythms.dart';
@@ -326,7 +328,18 @@ class _RhythmCardState extends State<RhythmCard> {
         ),
         const SizedBox(height: 12),
         _SectionCard(title: t('Nasıl ayırt edersin?', 'How do you tell it apart?'), icon: Icons.visibility_rounded, child: _Bullets(r.tips)),
-        if (r.trap.isNotEmpty) ...[const SizedBox(height: 12), _Callout(title: t('Karıştırma!', 'Avoid this mix-up'), text: r.trap)],
+        if (r.comparison != null) ...[
+          const SizedBox(height: 12),
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(t('Şeritleri karşılaştır', 'Compare the strips'), style: Txt.h3),
+            children: [
+              RhythmComparison(rhythm: r, other: r.comparison!, atlasDetail: true),
+              const SizedBox(height: Space.sm),
+              RhythmNameText(r.trap, findMentions: true, style: Txt.body),
+            ],
+          ),
+        ] else if (r.trap.isNotEmpty) ...[const SizedBox(height: 12), _Callout(title: t('Karıştırma!', 'Avoid this mix-up'), text: r.trap)],
         if (r.variants.length > 1) ...[const SizedBox(height: 12), _VariantsPanel(r: r)],
         const SizedBox(height: 14),
         _SourceNote(keys: criteriaKeysFor(r.id), onTap: () => _go(_CardTab.sources)),
@@ -779,7 +792,7 @@ class _FieldPanel extends StatelessWidget {
         trailing: canRead ? null : const ProTag(small: true),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (canRead)
-            (r.field != null ? _FieldBody(f: r.field!) : RhythmNameText(r.clinic, findMentions: true, style: Txt.body))
+            (r.field != null ? _FieldBody(id: r.id, f: r.field!) : RhythmNameText(r.clinic, findMentions: true, style: Txt.body))
           else
             Row(children: [
               const Icon(Icons.lock_rounded, color: C.heartDark, size: 20),
@@ -802,12 +815,14 @@ class _FieldPanel extends StatelessWidget {
 
 /// Saha notu gövdesi: önce kilit bilgi, sonra sırayla adımlar, en sonda sık yapılan hatalar.
 class _FieldBody extends StatelessWidget {
-  const _FieldBody({required this.f});
+  const _FieldBody({required this.id, required this.f});
+  final String id;
   final FieldNote f;
 
   @override
   Widget build(BuildContext context) {
     final guide = shockGuideFor(f.shock);
+    final steps = fieldLessonSteps(id, f.steps);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Container(
         width: double.infinity,
@@ -821,12 +836,12 @@ class _FieldBody extends StatelessWidget {
       ),
       if (guide != null) ...[const SizedBox(height: 12), _ShockBox(kind: f.shock, guide: guide)],
       const SizedBox(height: 12),
-      for (var i = 0; i < f.steps.length; i++)
+        for (var i = 0; i < steps.length; i++)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             SizedBox(width: 26, child: Text('${i + 1}.', style: ts(15, 900, C.heartDark))),
-            Expanded(child: RhythmNameText(f.steps[i], findMentions: true, style: Txt.body)),
+              Expanded(child: RhythmNameText(steps[i], findMentions: true, style: Txt.body)),
           ]),
         ),
       if (f.avoid.isNotEmpty) const SizedBox(height: 4),

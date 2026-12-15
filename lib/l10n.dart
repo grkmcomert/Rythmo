@@ -68,7 +68,7 @@ const kAllLangs = <AppLang>[
 ];
 
 /// Dil seçicide, cihaz dili eşleşmesinde ve iOS/Android listelerinde yer alan diller (lib/l10n_ready.dart, i18n_apply üretir).
-final _published = [for (final l in kAllLangs) if (kReadyLangCodes.contains(l.code)) l];
+final kLangs = [for (final l in kAllLangs) if (kReadyLangCodes.contains(l.code)) l];
 Map<String, Map<String, Object?>> _review = const {};
 
 /// Only the generated review entry point supplies draft translations.
@@ -82,17 +82,12 @@ void installLocaleReview(Map<String, Map<String, Object?>> drafts) {
 
 bool reviewingLocale(String code) => _review.containsKey(code);
 
-List<AppLang> get kLangs => _review.isEmpty ? _published : [
-  ..._published,
-  for (final l in kAllLangs) if (reviewingLocale(l.code)) l,
-];
-
 AppLang langOf(String code) => kAllLangs.firstWhere((l) => l.code == code, orElse: () => kAllLangs.first);
 
 /// Cihaz yerel ayarını yayınlanmış bir dile eşler; yoksa null (uygulama İngilizce açılır).
 String? matchLocale(Locale l, {List<AppLang>? among}) {
-  final r = _rawMatch(l, among ?? _published);
-  return r != null && (among ?? _published).any((x) => x.code == r) ? r : null;
+  final r = _rawMatch(l, among ?? kLangs);
+  return r != null && (among ?? kLangs).any((x) => x.code == r) ? r : null;
 }
 
 String? _rawMatch(Locale l, List<AppLang> list) {
@@ -236,6 +231,7 @@ class Lang extends ChangeNotifier {
   }
 
   Future<void> set(String c) async {
+    if (!kReadyLangCodes.contains(c) && !reviewingLocale(c)) return;
     await _apply(c);
     if (!reviewingLocale(c)) {
       final p = await SharedPreferences.getInstance();

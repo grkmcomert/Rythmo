@@ -6,15 +6,15 @@ import 'rhythms.dart';
 Scenario? rhythmLessonCase(String id) => switch (id) {
   'nsr' => _case(
     t(
-      'Monitörde düzenli sinüs ritmi var. Dolaşımı değerlendirirken hangi bilgiyi ayrıca doğrularsın?',
+      'Monitörde düzenli sinüs ritmi görülüyor. Kalbin kan pompaladığını doğrulamak için neyi değerlendirirsin?',
       'The monitor shows regular sinus rhythm. What else do you verify when assessing circulation?',
     ),
     t(
-      'Hastanın nabzını ve klinik durumunu',
+      'Hastanın nabzını ve dolaşım bulgularını',
       'The patient’s pulse and clinical condition',
     ),
     t(
-      'Yalnızca monitörün gösterdiği hızı',
+      'Monitördeki R-R aralıklarını',
       'Only the rate shown on the monitor',
     ),
     t(
@@ -24,33 +24,33 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'sinTachy' => _case(
     t(
-      'Ateşi olan bir hastada sinüs taşikardisi görüyorsun. Hızın nedenini araştırırken neye öncelik verirsin?',
+      'Dinlenirken hızı 120/dk olan bir hastanın ateşi düştükçe hızı da 85/dk’ya iniyor. P dalgalarının biçimi aynı. Bu değişimi ne açıklayabilir?',
       'A patient with a fever has sinus tachycardia. What do you prioritise when looking for the cause?',
     ),
     t(
-      'Ateşi ve diğer olası tetikleyicileri değerlendirmeye',
+      'Ateşin sinüs düğümünü hızlandırmış olması',
       'Assessing fever and other possible triggers',
     ),
     t(
-      'Hız sayısını klinik durumdan ayrı yorumlamaya',
+      'Atımların artık karıncıklardan başlaması',
       'Interpreting the rate in isolation',
     ),
     t(
-      'Sinüs taşikardisi altta yatan bir duruma yanıt olabilir. Hızı hastayla birlikte yorumla.',
+      'Ateş düştükçe hızın kademeli olarak azalması ve P’lerin aynı kalması, sinüs düğümünün vücudun değişen ihtiyacına yanıt verdiğini düşündürür.',
       'Sinus tachycardia may be a response to an underlying condition. Interpret the rate in context.',
     ),
   ),
   'sinArr' => _case(
     t(
-      'Kendini iyi hisseden bir hastada atım aralıkları düzenli biçimde uzayıp kısalıyor. Hangi ilişkiye bakarsın?',
+      'R-R aralıkları döngüsel olarak uzayıp kısalıyor. Solunumsal sinüs aritmisini hangi bulgu destekler?',
       'A patient feels well and the beat intervals repeatedly lengthen and shorten. What relationship do you check?',
     ),
     t(
-      'Aralıkların solunumla birlikte değişip değişmediğine',
+      'R-R aralıklarının nefes alırken kısalması',
       'Whether the intervals vary with breathing',
     ),
     t(
-      'Her atımda PR aralığının uzayıp uzamadığına',
+      'R-R aralıklarının solunumdan bağımsız değişmesi',
       'Whether the PR interval lengthens on every beat',
     ),
     t(
@@ -60,7 +60,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'pac' => _case(
     t(
-      'Hasta arada tek bir erken atım hissediyor. Öyküde hangi bilgi tetikleyiciyi araştırmana yardım eder?',
+      'EKG’de tek tük atriyal erken atımlar var. Olası bir tetikleyiciyi belirlemek için hangi bilgiyi sorarsın?',
       'A patient feels an occasional early beat. Which part of the history helps you look for a trigger?',
     ),
     t(
@@ -78,26 +78,26 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'wap' => _case(
     t(
-      'Hastanın şeridinde P dalgasının şekli değişiyor. Gezici atriyal pacemaker ile multifokal atriyal taşikardiyi ayırmak için neyi kontrol edersin?',
+      'Aynı derivasyonda üç farklı P dalgası biçimi görülüyor. Gezici atriyal ritim ile multifokal atriyal taşikardiyi ayırt etmek için hangi ölçüm gerekir?',
       'P-wave shapes vary on a patient’s strip. What do you check to distinguish a wandering atrial pacemaker from multifocal atrial tachycardia?',
     ),
-    t('Ventrikül hızını', 'The ventricular rate'),
+    t('Ventrikül hızı', 'The ventricular rate'),
     t(
-      'Bir defa ölçülen QRS yüksekliğini',
+      'QRS genliği',
       'The height of a single QRS complex',
     ),
     t(
-      'P şekli iki ritimde de değişebilir. Ayırımda hız bilgisi gerekir.',
+      'Her iki ritimde de P dalgasının biçimi değişebilir. Hızın 100/dk’nın üzerinde olması multifokal atriyal taşikardiyi destekler.',
       'P-wave shape can vary in both rhythms. Rate helps tell them apart.',
     ),
   ),
   'mat' => _case(
     t(
-      'Düzensiz taşikardisi olan hasta nefes darlığı yaşıyor. Monitör bulgusunun yanında neyi değerlendirirsin?',
+      'Düzensiz taşikardisi ve nefes darlığı olan hastada hipoksiyi araştırmak için neyi değerlendirirsin?',
       'A patient with an irregular tachycardia is short of breath. What do you assess alongside the monitor finding?',
     ),
     t('Solunumunu ve oksijenlenmesini', 'Breathing and oxygenation'),
-    t('Yalnızca EKG’deki hız değerini', 'Only the rate on the ECG'),
+    t('EKG’deki PR aralığını', 'Only the rate on the ECG'),
     t(
       'Solunum durumu neden araştırmasına yön verir. Ritmi hastanın bulgularıyla birlikte değerlendir.',
       'Respiratory findings help guide the search for a cause. Interpret the rhythm alongside the patient’s findings.',
@@ -105,14 +105,14 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'at' => _case(
     t(
-      'Çarpıntısı olan bir hastada düzenli atriyal taşikardi izliyorsun. Başlangıcı yakalayan kayıt neyi gösterebilir?',
+      'Düzenli atriyal taşikardinin başladığı anı gösteren EKG kaydı hangi özelliği değerlendirmeye yarar?',
       'A patient with palpitations has regular atrial tachycardia. What might a recording of the onset show?',
     ),
     t(
-      'Ritmin birden mi yoksa giderek mi hızlandığını',
+      'Kalp hızının aniden mi, kademeli mi arttığını',
       'Whether the rate increased abruptly or gradually',
     ),
-    t('Hastanın kan basıncı değerini', 'The patient’s blood pressure'),
+    t('Kan basıncının ne kadar düştüğünü', 'The patient’s blood pressure'),
     t(
       'Ritmin nasıl başladığı ayırıcı bir ipucudur. Hastanın durumunu ayrıca değerlendir.',
       'The pattern of onset is a useful clue. Assess the patient’s condition separately.',
@@ -120,15 +120,15 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'flutter' => _case(
     t(
-      'Hastada hızı 150/dk civarında, dar ve düzenli bir taşikardi görüyorsun. Atriyal flutter açısından şeritte neyi ararsın?',
+      'Hız 150/dk, ritim düzenli ve QRS dar. Hangi bulgu 2:1 iletimli atriyal flutterı destekler?',
       'A patient has a narrow, regular tachycardia near 150 bpm. What finding would you look for on the strip to assess for atrial flutter?',
     ),
     t(
-      'QRS kompleksleri arasında tekrarlayan atriyal dalgaları',
+      'QRS kompleksleri arasında testere dişi biçiminde dalgalar',
       'Repeating atrial waves between QRS complexes',
     ),
     t(
-      'R-R aralıklarında rastgele değişim olmasını',
+      'Her QRS’den önce tek bir normal sinüs P dalgası',
       'Random variation in R-R intervals',
     ),
     t(
@@ -153,15 +153,15 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'pjc' => _case(
     t(
-      'Çarpıntısı olan bir hastada tek tük erken kavşak atımları görüyorsun. Öyküde neyi araştırırsın?',
+      'Kavşak kaynaklı erken atımları olan hastada hangi bilgi doğrudan hasta öyküsünden elde edilir?',
       'A patient with palpitations has occasional premature junctional beats. What would you investigate in the history?',
     ),
     t(
-      'Belirtilerin zamanını ve olası tetikleyicileri',
+      'Belirtilerin zamanı ve olası tetikleyiciler',
       'When the symptoms occur and possible triggers',
     ),
     t(
-      'Erken atımdan önce daima normal bir P olup olmadığını',
+      'Erken atımdaki P dalgasının konumu',
       'Whether there is always a normal P wave before the early beat',
     ),
     t(
@@ -171,14 +171,14 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'accJunc' => _case(
     t(
-      'Hızlanmış bir kavşak ritmi fark ettin. Ekip ilaç listesini inceliyor. Hangi bilgi öyküyü aydınlatır?',
+      'Hızlanmış kavşak ritmi saptanan hastada hangi bilgi olası bir ilaç etkisini düşündürür?',
       'You notice an accelerated junctional rhythm. The team reviews the medication list. Which detail is useful?',
     ),
     t(
-      'Hastanın digoksin kullanıp kullanmadığı',
+      'Hastanın digoksin kullanması',
       'Whether the patient takes digoxin',
     ),
-    t('Listedeki toplam ilaç sayısı', 'The total number of medicines listed'),
+    t('İlaçların aynı saatte alınması', 'The total number of medicines listed'),
     t(
       'İlaç öyküsü altta yatan bir neden için ipucu verebilir. Şerit tek başına bir ilaç etkisini doğrulamaz.',
       'The medication history can point to an underlying cause. The strip alone cannot confirm a drug effect.',
@@ -186,15 +186,15 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'pvc' => _case(
     t(
-      'Göğüs ağrısı olan bir hastada erken geniş kompleksler görüyorsun. Atımların örüntüsünü ekibe nasıl tarif edersin?',
+      'Göğüs ağrısı olan bir hastada erken ve geniş QRS kompleksleri görülüyor. Hangi bilgi erken atımların dağılımını tanımlar?',
       'A patient with chest pain has early wide complexes. How do you describe their pattern to the team?',
     ),
     t(
-      'Erken komplekslerin tek tek mi yoksa peş peşe mi geldiği',
+      'Erken atımların tek tek mi, art arda mı geldiği',
       'Whether the early complexes occur alone or in runs',
     ),
     t(
-      'Yalnızca en geniş kompleksin süresini söyleyerek',
+      'En geniş QRS kompleksinin süresi',
       'By reporting only the width of the widest complex',
     ),
     t(
@@ -212,7 +212,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
       'Compare and document both the pulse and monitor rates',
     ),
     t(
-      'Monitör hızını damar nabzı olarak kaydederim',
+      'Monitördeki değeri ölçülen nabız olarak kaydederim',
       'Record the monitor rate as the peripheral pulse',
     ),
     t(
@@ -230,7 +230,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
       'The ECG rate and palpated pulse separately',
     ),
     t(
-      'Yalnızca monitörün gösterdiği hızı',
+      'Monitördeki R-R aralıklarını',
       'Only the rate shown on the monitor',
     ),
     t(
@@ -240,7 +240,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'nsvt' => _case(
     t(
-      'Şeritte kısa bir hızlı, geniş kompleks dizisi başladı ve kendiliğinden bitti. Ekibe hangi bilgiyi verirsin?',
+      'Geniş QRS’li kısa bir taşikardi atağı kendiliğinden sonlandı. Atağın hastayı nasıl etkilediğini aktarmak için hangi bilgiyi verirsin?',
       'A short run of fast, wide complexes appeared and stopped on its own. What do you tell the team?',
     ),
     t(
@@ -258,12 +258,12 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'idio' => _case(
     t(
-      'Monitörde yavaş, geniş kompleksli bir ritim görüyorsun. Saha akışındaki sonraki adımı belirlemek için hangi bulgu gerekir?',
+      'Monitörde yavaş, geniş QRS’li bir ritim var. Kalp durması ile nabızlı bradikardiyi hangi bulgu ayırt eder?',
       'The monitor shows a slow wide-complex rhythm. Which finding helps determine the next step in the field pathway?',
     ),
     t('Hastada nabız olup olmadığı', 'Whether the patient has a pulse'),
     t(
-      'Yalnızca komplekslerin düzenli görünmesi',
+      'QRS komplekslerinin düzenli olup olmadığı',
       'Only whether the complexes look regular',
     ),
     t(
@@ -273,7 +273,7 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'av1' => _case(
     t(
-      'Belirti tariflemeyen bir hastanın PR aralığı uzamış. Mevcut ilaç öyküsünde neyi sorarsın?',
+      'Yakınması olmayan bir hastada PR aralığı uzamış. İlaç öyküsünde özellikle neyi araştırırsın?',
       'A patient reporting no symptoms has a prolonged PR interval. What do you ask about their medication history?',
     ),
     t(
@@ -281,25 +281,25 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
       'Medicines that can slow conduction',
     ),
     t(
-      'İlaç adları yerine yalnızca günlük tablet sayısını',
+      'Günde kaç tablet aldığını',
       'Only the daily pill count, without the medicine names',
     ),
     t(
-      'İlaç öyküsü, uzamış PR aralığını hastanın bağlamında yorumlamaya yardım eder.',
+      'AV iletimini yavaşlatan ilaçlar PR aralığını uzatabilir.',
       'The medication history helps put a prolonged PR interval into context.',
     ),
   ),
   'mobitz1' => _case(
     t(
-      'Şeritte PR aralığı kademeli uzuyor ve bir QRS düşüyor. Hangi bilgi, ritim ile belirtiler arasındaki bağı anlamana yardım eder?',
+      'PR aralığı giderek uzuyor ve ardından bir P dalgasını QRS izlemiyor. Baş dönmesinin bu olayla ilişkisini nasıl değerlendirirsin?',
       'The PR intervals lengthen progressively and a QRS drops. What helps you connect the rhythm with the symptoms?',
     ),
     t(
-      'Baş dönmesi gibi belirtilerin olayla aynı zamanda olup olmadığını',
+      'Baş dönmesinin zamanını EKG kaydıyla karşılaştırırım',
       'Whether symptoms such as dizziness coincide with the event',
     ),
     t(
-      'Yalnızca şeridin ortalama kalp hızını',
+      'Yalnızca ortalama kalp hızını hesaplarım',
       'Only the average heart rate on the strip',
     ),
     t(
@@ -309,33 +309,33 @@ Scenario? rhythmLessonCase(String id) => switch (id) {
   ),
   'mobitz2' => _case(
     t(
-      'Şeritte bazı P dalgalarını QRS izlemiyor. İletim bozukluğunu ekibe aktarırken hangi ayrıntı önemlidir?',
+      'Bazı P dalgalarını QRS izlemiyor. Mobitz I ile Mobitz II ayrımında hangi özellik önemlidir?',
       'Some P waves are not followed by a QRS. What detail matters when reporting the conduction pattern to the team?',
     ),
     t(
-      'İletilen atımlardaki PR aralıklarının benzer kalıp kalmadığı',
+      'İletilen atımlarda PR aralığının nasıl değiştiği',
       'Whether the PR intervals of conducted beats remain similar',
     ),
     t(
-      'Sadece düşen kompleksin şerit üzerindeki yeri',
+      'İletilmeyen P’den sonra gelen tek bir QRS’nin genişliği',
       'Only where the dropped complex sits on the page',
     ),
     t(
-      'İletilen atımların PR aralıkları örüntüyü tanımaya yardım eder. Bulguyu hastanın durumuyla birlikte aktar.',
+      'Önce iletilmeyen P’yi bul. Öncesindeki PR süreleri giderek uzuyorsa Mobitz I, aynı kalıyorsa Mobitz II akla gelir. Tek bir QRS’nin genişliği bu ayrımı yapmaya yetmez.',
       'The PR intervals of conducted beats help identify the pattern. Report the finding alongside the patient’s condition.',
     ),
   ),
   'paced' => _case(
     t(
-      'Kalp pili işaretini bir QRS izliyor. Dolaşım yanıtını doğrulamak için neye bakarsın?',
+      'Pil uyarı çizgisinden sonra bir QRS görülüyor. Mekanik yanıtı nasıl doğrularsın?',
       'A pacing spike is followed by a QRS. What do you check to verify a circulatory response?',
     ),
     t(
-      'Hissedilen nabza ve dolaşım bulgularına',
+      'Nabzı ve dolaşım bulgularını kontrol ederim',
       'A palpable pulse and signs of perfusion',
     ),
     t(
-      'Yalnızca kalp pili işaretinin görünmesine',
+      'Yalnızca pil uyarı çizgilerini sayarım',
       'Only whether a pacing spike is visible',
     ),
     t(

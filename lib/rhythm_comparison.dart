@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'l10n.dart';
+import 'lesson_copy.dart';
 import 'rhythm_name.dart';
 import 'rhythms.dart';
 import 'strip.dart';
@@ -17,12 +18,9 @@ class RhythmComparison extends StatelessWidget {
         Text(t('Benzer ritimle karşılaştırma', 'Similar rhythm comparison'), style: Txt.h3)
       else Text(t('İki şeride bak. Hangi bulgu ritimleri birbirinden ayırıyor?',
           'Study both strips. Which finding changes your interpretation?'), style: Txt.body),
-      if (!rhythm.identifiable || !other.identifiable)
-        RhythmNameText(t('Nabızsız elektriksel aktivite örneğinde hasta yanıt vermiyor ve nabız alınamıyor. Şeridi bu bulgularla birlikte değerlendir.',
-            'In the pulseless electrical activity example the patient is unresponsive and has no pulse. Interpret the strip alongside this finding.'), rhythmId: 'pea', style: Txt.small),
       const SizedBox(height: Space.md),
       LayoutBuilder(builder: (context, constraints) {
-        final narrow = constraints.maxWidth < 340 || MediaQuery.textScalerOf(context).scale(15) > 19;
+        final narrow = constraints.maxWidth < 600 || MediaQuery.textScalerOf(context).scale(15) > 19;
         if (narrow) {
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             _sample(rhythm),
@@ -36,31 +34,16 @@ class RhythmComparison extends StatelessWidget {
           Expanded(child: _sample(other)),
         ]);
       }),
-      if (!atlasDetail) ExpansionTile(
-        tilePadding: EdgeInsets.zero,
-        title: Text(t('Bulguları karşılaştır', 'Compare the findings'), style: Txt.h3),
-        children: [
-          for (final r in [rhythm, other])
-            Padding(
-              padding: const EdgeInsets.only(bottom: Space.md),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                RhythmNameText.rhythm(r, style: Txt.small.copyWith(color: C.englishName)),
-                const SizedBox(height: Space.xs),
-                RhythmNameText(r.clue, findMentions: true, style: Txt.body),
-              ]),
-            ),
-        ],
-      ),
     ]);
   }
 
   Widget _sample(Rhythm r) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-    EcgStrip(rhythmId: r.id, seed: 2, window: 6, height: 104, label: false, animateIn: false),
+    EcgStrip(rhythmId: r.id, seed: 2, window: 6, height: 104, label: false, animateIn: false, allowZoom: true),
     const SizedBox(height: Space.sm),
     RhythmNameText.rhythm(r, style: Txt.h3),
-    if (atlasDetail) Padding(
-      padding: const EdgeInsets.only(top: Space.xs),
-      child: RhythmNameText(r.clue, findMentions: true, style: Txt.body),
-    ),
+    if (rhythm.id == 'pea')
+      Text(r.id == 'pea' ? t('Nabız yok', 'No pulse') : t('Nabız var', 'Pulse present'), style: Txt.small),
+    if (rhythm.id == 'polyVT' && (r.id == 'torsades' || r.id == 'polyVT'))
+      Text(episodeQt(r.id), style: Txt.small),
   ]);
 }

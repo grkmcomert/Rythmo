@@ -256,6 +256,37 @@ class ProtocolRow {
   final Map<String, String?> values;
 }
 
+List<String> fieldLessonSteps(String id, List<String> steps) {
+  // Replace the medication step, keeping the surrounding assessment and follow-up.
+  final index = switch (id) {
+    'vf' => 5,
+    'sinBrady' || 'asystole' || 'agonal' => 2,
+    _ => null,
+  };
+  if (index == null) return steps;
+  final guideline = currentProtocol;
+  final result = [...steps];
+  if (guideline == null) {
+    result[index] = '$protocolLabel\n$localProtocolNotice';
+    return result;
+  }
+  final [shockable, nonShockable, refractory, atropine, compressions] = kProtocolRows;
+  String instruction(ProtocolRow row) =>
+      '${row.topic} · ${row.values[guideline] ?? protocolMissing(guideline)}';
+  result[index] = [
+    protocolLabel,
+    if (id == 'vf') ...[
+      'IV/IO · ${instruction(shockable)}',
+      instruction(refractory),
+    ] else if (id == 'sinBrady')
+      'IV · ${instruction(atropine)}'
+    else
+      'IV/IO · ${instruction(nonShockable)}',
+  ].join('\n');
+  if (id == 'asystole' && guideline == 'anzcor') result[1] = instruction(compressions);
+  return result;
+}
+
 List<ProtocolRow> get kProtocolRows => [
       ProtocolRow(t('Şoklanabilir ritimde adrenalin', 'Epinephrine in a shockable rhythm'), {
         'aha': t('1 mg, 2. şoktan sonra; sonra 3-5 dakikada bir', '1 mg after the 2nd shock, then every 3–5 minutes'),

@@ -1,4 +1,5 @@
 import 'l10n.dart';
+import 'lesson_translations.dart';
 
 typedef LessonCopy = ({
   String marrow,
@@ -13,140 +14,127 @@ LessonCopy get lessonCopy => lessonCopies[Lang.i.code] ?? lessonCopies['en']!;
 const lessonCopies = <String, LessonCopy>{
   'tr': (
     marrow:
-        'Kalp kanı pompalar. Peki kan hücreleri nerede üretilir? Büyük çoğunluğu kemik iliğinde!',
-    predict: 'Önce tahmin et, sonra adımları aç',
+        'Şimdi yolu tersinden hatırla. Akciğerlere giden kan en son hangi odacıktan geçti? Sağ karıncıktan.',
+    predict: 'Önce şeride bak. Her adımda ne gördüğünü söyle, sonra açıklamayla karşılaştır.',
     pac: 'Atriyal erken atım (atriyal ekstrasistol)',
     pjc: 'Kavşak kaynaklı erken atım (kavşak ekstrasistolü)',
     pvc: 'Ventriküler erken atım (ventriküler ekstrasistol)',
   ),
   'en': (
-    marrow:
-        'The heart pumps blood. Where are blood cells made? Most are made in the bone marrow!',
-    predict: 'Predict the findings, then reveal each step',
+    marrow: 'Trace the blood back from the lungs. Which chamber sent it there? The right ventricle.',
+    predict: 'Take a look at the strip first. Say what you see, then check each step.',
     pac: 'Atrial premature beat',
     pjc: 'Premature junctional beat',
     pvc: 'Ventricular premature beat',
   ),
   'de': (
-    marrow:
-        'Das Herz pumpt Blut. Wo entstehen die Blutzellen? Die meisten im Knochenmark!',
-    predict: 'Erst überlegen, dann Schritt für Schritt aufdecken',
+    marrow: 'Geh den Weg des Blutes von der Lunge aus zurück. Welche Herzkammer hat es dorthin gepumpt? Die rechte.',
+    predict: 'Schau dir erst den Streifen an. Was fällt dir auf? Vergleiche dann Schritt für Schritt.',
     pac: 'Vorhofextrasystole',
     pjc: 'Junktionale Extrasystole',
     pvc: 'Ventrikuläre Extrasystole',
   ),
   'fr': (
-    marrow:
-        'Le cœur pompe le sang. Où se forment les cellules sanguines ? Pour la plupart, dans la moelle osseuse !',
-    predict: 'Fais une prédiction, puis dévoile chaque étape',
+    marrow: 'Remonte le trajet du sang depuis les poumons. Quelle cavité l’a envoyé là-bas ? Le ventricule droit.',
+    predict: 'Regarde le tracé. Que remarques-tu ? Vérifie ensuite tes observations étape par étape.',
     pac: 'Extrasystole auriculaire',
     pjc: 'Extrasystole jonctionnelle',
     pvc: 'Extrasystole ventriculaire',
   ),
   'es': (
-    marrow:
-        'El corazón bombea la sangre. ¿Dónde se forman las células sanguíneas? ¡La mayoría en la médula ósea!',
-    predict: 'Anticipa los hallazgos y revela cada paso',
+    marrow: 'Si sigues el recorrido de la sangre hacia atrás desde los pulmones, ¿a qué cavidad llegas? Al ventrículo derecho.',
+    predict: 'Mira la tira y di qué ves. Luego comprueba cada paso.',
     pac: 'Extrasístole auricular',
     pjc: 'Extrasístole de la unión AV',
     pvc: 'Extrasístole ventricular',
   ),
   'ar': (
-    marrow:
-        'يضخ القلب الدم. فأين تتكوّن خلايا الدم؟ يتكوّن معظمها في نخاع العظم!',
-    predict: 'توقّع النتيجة ثم اكشف كل خطوة',
+    marrow: 'تتبّع مسار الدم بالعكس بدءًا من الرئتين. أي حجرة ضخّت الدم إليهما؟ البطين الأيمن.',
+    predict: 'ألقِ نظرة على الشريط. ماذا تلاحظ؟ راجع ملاحظاتك بعد ذلك خطوة بخطوة.',
     pac: 'ضربة أذينية مبكرة',
     pjc: 'ضربة وصلية مبكرة',
     pvc: 'ضربة بطينية مبكرة',
   ),
   'hi': (
-    marrow:
-        'दिल खून पंप करता है। रक्त कोशिकाएँ कहाँ बनती हैं? ज़्यादातर अस्थि मज्जा में!',
-    predict: 'पहले अनुमान लगाएँ, फिर हर चरण खोलें',
+    marrow: 'फेफड़ों तक पहुँचे खून का रास्ता उल्टी दिशा में सोचो। दिल के किस हिस्से ने उसे वहाँ भेजा था? दाएँ निलय ने।',
+    predict: 'पहले स्ट्रिप देखो। क्या दिख रहा है? अब एक-एक करके अपने जवाब मिलाओ।',
     pac: 'समय से पहले आलिंद की धड़कन',
     pjc: 'समय से पहले जंक्शनल धड़कन',
     pvc: 'समय से पहले निलय की धड़कन',
   ),
   'id': (
-    marrow:
-        'Jantung memompa darah. Di mana sel darah dibuat? Sebagian besar di sumsum tulang!',
-    predict: 'Tebak dulu, lalu buka setiap langkah',
+    marrow: 'Coba telusuri aliran darah dari paru-paru ke belakang. Ruang jantung mana yang memompa darah ke sana? Ventrikel kanan.',
+    predict: 'Lihat dulu rekamannya. Apa yang kamu perhatikan? Sekarang cocokkan satu per satu.',
     pac: 'Denyut atrium prematur',
     pjc: 'Denyut junctional prematur',
     pvc: 'Denyut ventrikel prematur',
   ),
   'it': (
-    marrow:
-        'Il cuore pompa il sangue. Dove si formano le cellule del sangue? Per lo più nel midollo osseo!',
-    predict: 'Prova a prevedere i risultati, poi scopri ogni passaggio',
+    marrow: 'Ripercorri a ritroso il tragitto del sangue dai polmoni. Quale cavità lo ha spinto fin lì? Il ventricolo destro.',
+    predict: 'Guarda il tracciato. Che cosa noti? Poi verifica un passaggio alla volta.',
     pac: 'Extrasistole atriale',
     pjc: 'Extrasistole giunzionale',
     pvc: 'Extrasistole ventricolare',
   ),
   'ja': (
-    marrow: '心臓は血液を送り出します。では血球が作られる場所は？ほとんどは骨髄です！',
-    predict: 'まず予想してから、各項目を開こう',
+    marrow: '肺に届いた血液の流れを逆にたどってみましょう。どこから送り出されましたか？ 右心室ですね。',
+    predict: 'まず波形を見て、気づいたことを言葉にしてみましょう。そのあとで一つずつ確認します。',
     pac: '心房性期外収縮',
     pjc: '房室接合部性期外収縮',
     pvc: '心室性期外収縮',
   ),
   'ko': (
-    marrow: '심장은 혈액을 내보내요. 혈구는 어디서 만들어질까요? 대부분 골수에서 만들어져요!',
-    predict: '먼저 예상하고 각 단계를 열어 보세요',
+    marrow: '폐에 도착한 혈액의 흐름을 거꾸로 따라가 볼까요? 어디서 혈액을 보냈나요? 바로 우심실이에요.',
+    predict: '먼저 심전도를 보고 눈에 띄는 점을 말해 보세요. 그런 다음 하나씩 확인해 봐요.',
     pac: '심방 조기 박동',
     pjc: '방실 접합부 조기 박동',
     pvc: '심실 조기 박동',
   ),
   'nl': (
-    marrow:
-        'Het hart pompt bloed rond. Waar ontstaan bloedcellen? De meeste in het beenmerg!',
-    predict: 'Voorspel de uitkomst en open elke stap',
+    marrow: 'Volg de weg van het bloed terug vanaf de longen. Welke kamer pompte het daarheen? De rechterkamer.',
+    predict: 'Kijk eerst naar de ritmestrook. Wat valt je op? Loop daarna de stappen langs.',
     pac: 'Atriale extrasystole',
     pjc: 'Junctionele extrasystole',
     pvc: 'Ventriculaire extrasystole',
   ),
   'pl': (
-    marrow:
-        'Serce pompuje krew. A gdzie powstają krwinki? Większość w szpiku kostnym!',
-    predict: 'Najpierw zgadnij, potem odsłoń każdy krok',
+    marrow: 'Prześledź drogę krwi od płuc wstecz. Która komora ją tam wypompowała? Prawa.',
+    predict: 'Spójrz na zapis. Co widzisz? Teraz sprawdź swoje obserwacje krok po kroku.',
     pac: 'Przedwczesne pobudzenie przedsionkowe',
     pjc: 'Przedwczesne pobudzenie z łącza AV',
     pvc: 'Przedwczesne pobudzenie komorowe',
   ),
   'pt-BR': (
-    marrow:
-        'O coração bombeia o sangue. Onde se formam as células do sangue? A maioria na medula óssea!',
-    predict: 'Tente prever os achados e revele cada etapa',
+    marrow: 'Faça o caminho de volta a partir dos pulmões. De onde saiu o sangue que chegou lá? Do ventrículo direito.',
+    predict: 'Olhe o traçado. O que chamou sua atenção? Agora confira cada etapa.',
     pac: 'Extrassístole atrial',
     pjc: 'Extrassístole juncional',
     pvc: 'Extrassístole ventricular',
   ),
   'ru': (
-    marrow:
-        'Сердце перекачивает кровь. А где образуются клетки крови? Большинство из них — в костном мозге!',
-    predict: 'Сначала предположи ответ, затем открой каждый шаг',
+    marrow: 'Проследи путь крови от лёгких в обратную сторону. Из какой камеры она туда попала? Из правого желудочка.',
+    predict: 'Посмотри на ленту. Что бросается в глаза? Теперь сверь свои наблюдения по шагам.',
     pac: 'Предсердная экстрасистола',
     pjc: 'Экстрасистола из АВ-соединения',
     pvc: 'Желудочковая экстрасистола',
   ),
   'sv': (
-    marrow:
-        'Hjärtat pumpar blod. Var bildas blodkropparna? De flesta i benmärgen!',
-    predict: 'Gissa först och visa sedan ett steg i taget',
+    marrow: 'Följ blodets väg bakåt från lungorna. Vilken kammare pumpade dit blodet? Höger kammare.',
+    predict: 'Titta först på EKG-remsan. Vad ser du? Gå sedan igenom ett steg i taget.',
     pac: 'Förmaksextraslag',
     pjc: 'Nodalt extraslag',
     pvc: 'Kammarextraslag',
   ),
   'zh-Hans': (
-    marrow: '心脏负责泵血。血细胞在哪里生成？大部分在骨髓中！',
-    predict: '先预测，再逐步揭晓',
+    marrow: '从肺往回想一想，血液是从哪个心腔泵过来的？是右心室。',
+    predict: '先看看这段心电图，说说你发现了什么，再逐项核对。',
     pac: '房性早搏',
     pjc: '交界性早搏',
     pvc: '室性早搏',
   ),
   'zh-Hant': (
-    marrow: '心臟負責將血液送出。血球在哪裡生成？大部分在骨髓中！',
-    predict: '先預測，再逐步揭曉',
+    marrow: '從肺往回想一想，血液是從哪個心腔打過來的？是右心室。',
+    predict: '先看看這段心電圖，說說你注意到什麼，再一項一項核對。',
     pac: '心房早期收縮',
     pjc: '交界性早期收縮',
     pvc: '心室早期收縮',
@@ -356,3 +344,6 @@ const _completeBlock = {
   'ur': 'مکمل ہارٹ بلاک',
   'vi': 'Blốc nhĩ thất hoàn toàn',
 };
+
+String episodeQt(String id) =>
+    lessonText(id == 'torsades' ? 'Atak öncesi QT uzun' : 'Atak öncesi QT normal');

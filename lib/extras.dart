@@ -8,6 +8,7 @@ import 'audio.dart';
 import 'config.dart';
 import 'course.dart';
 import 'l10n.dart';
+import 'lesson_translations.dart';
 import 'protocols.dart';
 import 'rhythm_name.dart';
 import 'rhythms.dart';
@@ -157,7 +158,7 @@ class QuestionView extends StatelessWidget {
       RhythmNameText(q.prompt, rhythmId: q.promptRhythmId, style: ts(17, 800, C.ink, 1.35)),
       const SizedBox(height: 14),
       if (q.kind == QKind.strip && q.stripId != null) ...[
-        EcgStrip(key: ValueKey('q${q.stripId}${q.seed}'), rhythmId: q.stripId!, seed: q.seed, height: 150),
+        EcgStrip(key: ValueKey('q${q.stripId}${q.seed}'), rhythmId: q.stripId!, seed: q.seed, window: q.window, height: 150, allowZoom: q.window != null),
         const SizedBox(height: 14),
       ],
       for (var i = 0; i < q.options.length; i++)
@@ -995,17 +996,58 @@ class CaseStudy {
   final List<CaseStage> stages;
 }
 
+const trCasePrep = {
+  'arrest': [
+    'Önce hastaya bak. Nabız yoksa sıradaki kararı ritim belirler. Ventriküler fibrilasyonda cihazın şoku eşleştirebileceği bir R dalgası yok. Bu yüzden defibrilasyon uygulanır ve hemen iki dakika CPR’a dönülür.',
+    'İki dakika geçince ritim yeniden değerlendirilir. İlk şok işe yaramadıysa hâlâ şok gerektiren bir ritim görüyor olabilirsin. Ekip damar yolunu veya kemik içi erişimi CPR sürerken hazırlayabilir.',
+    'Şoklara rağmen ritim sürüyorsa ekip ritmi düzeltmeye yardımcı bir ilaç, yani antiaritmik düşünebilir. Bu durumda amiodaron ya da lidokain seçenekler arasındadır. İlaç, şokun ve CPR’ın yerini tutmaz.',
+    'Bir QRS gördüğünde karıncıkların uyarıldığını biliyorsun. Peki kan da pompalanıyor mu? Organize ritim geri geldiğinde ekip nabzı en fazla 10 saniyede kontrol eder.',
+    'Nabız geri dönünce solunumu, kandaki oksijen düzeyini ve tansiyonu yeniden değerlendir. Şimdi kalbin neden durduğunu da araştırmak gerekiyor. Kalbe farklı açılardan bakan 12 derivasyonlu EKG burada işe yarar.',
+  ],
+  'tachy': [
+    'Hız tek başına acil şok kararı verdirmiyor. Düzenli ve dar QRS’li taşikardide dolaşım yeterliyse önce vagal manevra denenebilir. Modifiye Valsalva, AV düğümünden iletimi kısa süreliğine yavaşlatan bir örnek.',
+    'Manevradan sonra iki şeyi yeniden kontrol et. Ritim sürüyor mu? Hasta hâlâ stabil mi? İkisine de evet diyorsan uygun hastada ekip AV düğümünden iletimi kısa süreliğine durduran adenozini değerlendirebilir.',
+    'Önceki tansiyonla şimdikini karşılaştır. Nabız varken bu düzenli taşikardi dolaşımı bozuyorsa ekip şoku R dalgasına denk getirir. Buna senkronize kardiyoversiyon denir.',
+    'Atak bitince hastanın tansiyonunu ve ritmini tekrar kontrol et. Yeni bir atağı fark etmek için izlem, nedenini araştırmak için 12 derivasyonlu EKG ve uzman değerlendirmesi gerekir.',
+  ],
+  'block': [
+    'P’leri ve QRS’leri ayrı ayrı izle. Birbirinden bağımsız ilerliyorlarsa tam blok olabilir. Karıncıklar dolaşımı sürdüremeyecek kadar yavaşsa ekip ciltteki pedler aracılığıyla geçici pil desteği vermeye hazırlanır.',
+    'Her pil uyarısından sonra QRS gelmesi elektriksel yanıtı gösterir. Bir de her uyarıyla aynı anda kasıkta nabız alınıyor mu ve tansiyon ölçülebiliyor mu diye bak. Kasıktaki nabza femoral nabız denir.',
+    'Pil uyarıları göğüs kaslarını da kasabilir. Bilinci açık bir hastada bu ağrılı olabilir. Dolaşım desteği sürerken ekip ağrıyı gidermeyi ve kardiyolojiyle uzun vadeli tedaviyi planlar.',
+  ],
+  'nonshock': [
+    'Düz çizgi gördüğünde bağlantıları ve başka bir derivasyonu kontrol et. Asistolide şok uygulanmaz. Ekip CPR’ı sürdürür ve mümkün olduğunca erken adrenalin verir.',
+    'Monitör değişti. Hastanın nabzı da geri döndü mü? Organize elektriksel etkinliğe rağmen nabız yoksa CPR sürer. Ekip oksijen eksikliği, kan kaybı gibi düzeltilebilecek nedenleri araştırır.',
+    'Böbrekler kandaki fazla potasyumu uzaklaştırır. Diyaliz aksadığında potasyum birikebilir. Yüksek potasyuma hiperkalemi, düşük potasyuma hipokalemi denir. 6,5 mmol/L ve üzeri ağır yüksekliktir.',
+  ],
+  'torsades': [
+    'Şeritte geniş komplekslerin yönü ve boyu değişiyor. Devam eden bu ritimde şoku R dalgasıyla güvenle eşleştirmek mümkün olmaz. Nabız da yoksa ekip defibrilasyon ve CPR uygular.',
+    'Şimdi atakların kendiliğinden bitip bitmediğine dikkat et. Uzun QT ile birlikte tekrarlayan torsades ataklarında ekip yeni atakları önlemek için magnezyum sülfat düşünebilir.',
+    'QTc, kalp hızına göre düzeltilmiş QT süresidir. Bazı ilaçlar bu süreyi uzatır. Kusmayla potasyum ve magnezyum kaybı da riski artırır. Yeni bir atağı önlemek için ikisini de hesaba kat.',
+  ],
+  'stableVt': [
+    'Kalp krizi öyküsü, hızlı ve düzenli geniş QRS’ler ventriküler taşikardiyi düşündürür. Hasta stabilken ekip 12 derivasyonlu EKG çekip uzman desteği isteyebilir. Dolaşım bozulursa zaman kaybetmemek için defibrilatör hazır tutulur.',
+    'Bu hastanın nabzı var ve dolaşımı yeterli. Uzman amiodaron seçerse ilaç damar yolundan belli bir süreye yayılarak verilir. Buna infüzyon denir. Bu sırada tansiyon yakından izlenir.',
+    'Başlangıçtaki tansiyonu hatırla. Nabız devam etse bile tek biçimli taşikardi dolaşımı bozuyorsa ekip ilacın bitmesini beklemeden şoku R dalgasına denk getirir.',
+  ],
+  'rapidAf': [
+    'Çarpıntının başladığı anla ritmin değiştiği an farklı olabilir. Başlangıç belirsizse ve hasta stabilse ekip hızı kontrol eder ve pıhtıya bağlı inme riskini değerlendirir. Pıhtı oluşumunu azaltan ilaçlara antikoagülan denir.',
+    'Ejeksiyon fraksiyonu, karıncığın her kasılmada içindeki kanın ne kadarını dışarı attığını gösterir. %20 çok düşük bir değer. Hızı yavaşlatan bazı ilaçlar, özellikle diltiazem ve verapamil, kasılmayı daha da zayıflatabilir.',
+    'Tansiyon ve solunum önceki adıma göre nasıl değişti? Hızlı ritim dolaşımı bozduğunda öncelik değişir. Nabız varsa bu ritimde ekip acil senkronize kardiyoversiyon uygular.',
+  ],
+};
+
 List<CaseStudy> get kCases => [
       CaseStudy('arrest', t('Alışveriş merkezinde yığılan adam', 'Collapse at the shopping mall'), t('Kalp durması, şoklar ve dolaşımın geri dönüşü', 'Cardiac arrest, shocks and return of circulation'), Icons.electric_bolt_rounded, [
         CaseStage(
           stripId: 'vf',
           status: t('55 yaşında erkek yere yığılıyor. Yanıtsız, normal solunumu yok, nabız alınamıyor. CPR başladı, pedler takıldı.', 'A 55-year-old man collapses. He is unresponsive, not breathing normally and has no pulse. CPR has started and the pads are on.'),
-          question: t('Monitörde bu ritim var. İlk hamlen ne?', 'The monitor shows this rhythm. What is your first move?'),
+          question: t('Bu ritimde hangi müdahale önceliklidir?', 'The monitor shows this rhythm. What is your first move?'),
           options: [
             t('Asenkron şok (SYNC kapalı), hemen ardından 2 dakika CPR', 'Unsynchronized shock (SYNC off), then 2 minutes of CPR right away'),
             t('Senkronize kardiyoversiyon (SYNC açık)', 'Synchronized cardioversion (SYNC on)'),
             t('Önce damar yolu aç ve adrenalin ver, sonra şok', 'Get IV access and give epinephrine first, then shock'),
-            t('Nabız için 1 dakika daha bekle', 'Wait one more minute for a pulse'),
+            t('Şok vermeden iki dakika daha CPR yap', 'Wait one more minute for a pulse'),
           ],
           explain: t('Bu ventriküler fibrilasyon: şoklanabilir. Gecikmeden defibrilasyon yapılır, şoktan sonra nabzı kontrol etmeden 2 dakika CPR sürer. Ventriküler fibrilasyonda cihaz R dalgası bulamadığı için SYNC kapalıdır.',
               'This is ventricular fibrillation: shockable. Defibrillate without delay, then continue CPR for 2 minutes without a pulse check. SYNC stays off because the device cannot find an R wave in ventricular fibrillation.'),
@@ -1013,12 +1055,12 @@ List<CaseStudy> get kCases => [
         CaseStage(
           stripId: 'vf',
           status: t('2 dakikalık CPR bitti. Ritim kontrolünde ventriküler fibrilasyon sürüyor.', 'Two minutes of CPR are done. The rhythm check still shows ventricular fibrillation.'),
-          question: t('Şimdi ne yaparsın?', 'What now?'),
+          question: t('Bu bulgulara göre sıradaki müdahale ne olmalıdır?', 'What now?'),
           options: [
-            t('2. şoku ver, hemen CPR’a dön; bu arada damar ya da kemik içi yol aç', 'Give the 2nd shock and resume CPR at once; meanwhile get IV or IO access'),
+            t('İkinci şoku ver ve hemen CPR’a dön. Bu sırada damar yolu veya kemik içi erişim sağla', 'Give the 2nd shock and resume CPR at once; meanwhile get IV or IO access'),
             t('Şok vermeden CPR’a devam et', 'Continue CPR without a shock'),
             t('SYNC’i aç ve şoku tekrarla', 'Turn SYNC on and repeat the shock'),
-            t('Adenozin 6 mg hızlı bolus', 'Adenosine 6 mg rapid push'),
+            t('Şoku erteleyip adenozin ver', 'Adenosine 6 mg rapid push'),
           ],
           explain: t('Ritim hâlâ şoklanabilir: her ritim kontrolünde şok, ardından hemen 2 dakika CPR. Göğüs basısına verilen aralar mümkün olduğunca kısa tutulur.',
               'The rhythm is still shockable: shock at each rhythm check, then 2 minutes of CPR at once. Keep pauses in compressions as short as possible.'),
@@ -1026,13 +1068,13 @@ List<CaseStudy> get kCases => [
         ),
         CaseStage(
           stripId: 'vf',
-          status: t('3. şok verildi, CPR sürüyor. Ventriküler fibrilasyon inatla devam ediyor.', 'The 3rd shock has been given and CPR continues. Ventricular fibrillation persists.'),
-          question: t('Bu aşamada hangi ilaç düşünülebilir?', 'Which drug now comes into play?'),
+          status: t('Üçüncü şoktan sonra CPR sürüyor. Ventriküler fibrilasyon devam ediyor.', 'The 3rd shock has been given and CPR continues. Ventricular fibrillation persists.'),
+          question: t('Şoka dirençli ventriküler fibrilasyonda hangi antiaritmik düşünülebilir?', 'Which drug now comes into play?'),
           options: [
-            t('Amiodaron 300 mg (ya da lidokain)', 'Amiodarone 300 mg (or lidocaine)'),
-            t('Atropin 1 mg', 'Atropine 1 mg'),
-            t('Adenozin 12 mg', 'Adenosine 12 mg'),
-            t('Verapamil 5 mg', 'Verapamil 5 mg'),
+            t('Amiodaron veya lidokain', 'Amiodarone 300 mg (or lidocaine)'),
+            t('Atropin', 'Atropine 1 mg'),
+            t('Adenozin', 'Adenosine 12 mg'),
+            t('Verapamil', 'Verapamil 5 mg'),
           ],
           explain: t('Şoka dirençli ventriküler fibrilasyonda 3. şoktan sonra amiodaron 300 mg ya da lidokain verilir. Bu noktada AHA ve ERC aynı yoldadır.',
               'For shock-refractory ventricular fibrillation, amiodarone 300 mg or lidocaine is given after the 3rd shock. AHA and ERC agree on this step.'),
@@ -1041,7 +1083,7 @@ List<CaseStudy> get kCases => [
         CaseStage(
           stripId: 'nsr',
           status: t('2 dakika sonraki ritim kontrolünde monitörde düzenli, dar QRS’li bir ritim görünüyor.', 'At the next rhythm check the monitor shows a regular, narrow-complex rhythm.'),
-          question: t('Ne yaparsın?', 'What do you do?'),
+          question: t('Dolaşımın geri dönüp dönmediğini nasıl kontrol edersin?', 'What do you do?'),
           options: [
             t('Nabzı kontrol et (en fazla 10 saniye)', 'Check for a pulse (no more than 10 seconds)'),
             t('Ritim düzeldi, CPR’ı bırakıp izle', 'The rhythm is fixed, stop CPR and watch'),
@@ -1054,11 +1096,11 @@ List<CaseStudy> get kCases => [
         CaseStage(
           stripId: 'nsr',
           status: t('Belirgin nabız var. Kan basıncı 96/60, oksijen satürasyonu %90.', 'There is a clear pulse. Blood pressure is 96/60 and oxygen saturation is 90%.'),
-          question: t('Dolaşım geri döndü. Sıradaki öncelik ne?', 'Circulation is back. What is the next priority?'),
+          question: t('Dolaşım geri döndükten sonra hastaya nasıl yaklaşılmalıdır?', 'Circulation is back. What is the next priority?'),
           options: [
-            t('ABCDE değerlendirmesi, oksijeni ayarla, 12 derivasyonlu EKG çek, nedeni ara', 'ABCDE assessment, titrate oxygen, record a 12-lead ECG, look for the cause'),
-            t('Hemen 1 mg adrenalin daha ver', 'Give another 1 mg of epinephrine right away'),
-            t('Amiodaron 300 mg’ı tekrarla', 'Repeat amiodarone 300 mg'),
+            t('Hava yolunu, solunumu ve dolaşımı değerlendir, oksijeni ayarla, 12 derivasyonlu EKG çek ve nedeni araştır', 'ABCDE assessment, titrate oxygen, record a 12-lead ECG, look for the cause'),
+            t('Hemen bir doz daha adrenalin ver', 'Give another 1 mg of epinephrine right away'),
+            t('Amiodaronu tekrarla', 'Repeat amiodarone 300 mg'),
             t('CPR’a 2 dakika daha devam et', 'Continue CPR for 2 more minutes'),
           ],
           explain: t('Dolaşım geri dönünce kalp durması ilaçları kesilir. Normal satürasyon hedeflenir (aşırı oksijenden kaçınılır), kan basıncı desteklenir, 12 derivasyonlu EKG ile koroner tıkanıklık aranır.',
@@ -1069,12 +1111,12 @@ List<CaseStudy> get kCases => [
         CaseStage(
           stripId: 'svt',
           status: t('28 yaşında kadın, ani başlayan çarpıntı. Bilinci açık, kan basıncı 118/76, göğüs ağrısı yok. Nabız dakikada 190, düzenli.', 'A 28-year-old woman with sudden palpitations. She is alert, blood pressure 118/76, no chest pain. Heart rate 190 per minute and regular.'),
-          question: t('Hastanın durumu stabil. İlk ne denersin?', 'She is stable. What do you try first?'),
+          question: t('Hastanın dolaşımı şu an yeterli. Önce hangi yöntemi denersin?', 'She is stable. What do you try first?'),
           options: [
             t('Modifiye Valsalva manevrası', 'Modified Valsalva maneuver'),
             t('Senkronize kardiyoversiyon', 'Synchronized cardioversion'),
             t('Asenkron şok', 'Unsynchronized shock'),
-            t('Atropin 1 mg', 'Atropine 1 mg'),
+            t('Atropin', 'Atropine 1 mg'),
           ],
           explain: t('Stabil hastada düzenli, dar QRS’li taşikardide önce vagal manevra denenir. Modifiye Valsalva: yarı oturur pozisyonda 15 saniye üfle, sonra hemen sırtüstü yatır ve bacakları kaldır.',
               'For a stable, regular, narrow-complex tachycardia, try a vagal maneuver first. Modified Valsalva: strain for 15 seconds semi-recumbent, then lie flat at once with the legs raised.'),
@@ -1082,11 +1124,11 @@ List<CaseStudy> get kCases => [
         CaseStage(
           stripId: 'svt',
           status: t('Valsalva işe yaramadı. Ritim sürüyor, hastanın durumu hâlâ stabil.', 'Valsalva did not work. The rhythm continues and she is still stable.'),
-          question: t('Sıradaki adım?', 'Next step?'),
+          question: t('Manevraya rağmen ritim değişmedi. Sıradaki seçenek hangisi?', 'Next step?'),
           options: [
-            t('6 mg adenozini damar yolundan hızla ver, hemen ardından hattı serum fizyolojikle yıka. Gerekirse 12 mg ver.', 'Adenosine 6 mg rapid IV push with an immediate flush; 12 mg if needed'),
-            t('Amiodaron 300 mg hızlı bolus', 'Amiodarone 300 mg rapid push'),
-            t('Adrenalin 1 mg', 'Epinephrine 1 mg'),
+            t('Damar yolundan adenozin', 'Adenosine 6 mg rapid IV push with an immediate flush; 12 mg if needed'),
+            t('Damar yolundan amiodaron', 'Amiodarone 300 mg rapid push'),
+            t('Adrenalin', 'Epinephrine 1 mg'),
             t('Hemen asenkron şok', 'Immediate unsynchronized shock'),
           ],
           explain: t('Adenozin geniş bir damardan hızla verilir, ardından damar yolu serum fizyolojikle yıkanır. Birkaç saniyelik duraklama ve göğüste sıkışma hissi beklenen etkilerdir; hastayı önceden uyar.',
@@ -1095,24 +1137,24 @@ List<CaseStudy> get kCases => [
         CaseStage(
           stripId: 'svt',
           status: t('Bu sırada hasta terliyor, kan basıncı 74/40 ve bilinci bulanıklaşıyor.', 'Meanwhile she becomes sweaty, blood pressure drops to 74/40 and she grows confused.'),
-          question: t('Artık ne yaparsın?', 'What do you do now?'),
+          question: t('Taşikardiye bağlı bu kötüleşmede hangi müdahale önceliklidir?', 'What do you do now?'),
           options: [
             t('Senkronize kardiyoversiyon (SYNC açık), mümkünse sedasyonla', 'Synchronized cardioversion (SYNC on), with sedation if possible'),
             t('Asenkron şok (SYNC kapalı)', 'Unsynchronized shock (SYNC off)'),
             t('Sadece sıvı verip izle', 'Give fluids only and observe'),
             t('Adenozinin etkisini 10 dakika bekle', 'Wait 10 minutes for adenosine to work'),
           ],
-          explain: t('Nabızlı taşikardide hasta instabilse senkronize kardiyoversiyon yapılır. SYNC kapalı şok T dalgasına denk gelip ventriküler fibrilasyon tetikleyebilir.',
+          explain: t('Bu düzenli, dar QRS’li taşikardi dolaşımı bozduğu için senkronize kardiyoversiyon uygulanır. SYNC kapalı şok T dalgasına denk gelip ventriküler fibrilasyon tetikleyebilir.',
               'An unstable tachycardia with a pulse needs synchronized cardioversion. A shock with SYNC off can land on the T wave and trigger ventricular fibrillation.'),
         ),
         CaseStage(
           stripId: 'nsr',
           status: t('Şoktan sonra monitörde sinüs ritmi var, kan basıncı 112/70.', 'After the shock the monitor shows sinus rhythm and blood pressure is 112/70.'),
-          question: t('Sonra?', 'Then?'),
+          question: t('Sinüs ritmi sağlandıktan sonra ne yapılmalıdır?', 'Then?'),
           options: [
             t('12 derivasyonlu EKG çek, izle ve uzman değerlendirmesi iste', 'Record a 12-lead ECG, monitor and arrange specialist review'),
             t('Bir şok daha ver', 'Give one more shock'),
-            t('Adenozin 12 mg ver', 'Give adenosine 12 mg'),
+            t('Adenozin ver', 'Give adenosine 12 mg'),
             t('CPR başlat', 'Start CPR'),
           ],
           explain: t('Ritim döndükten sonra 12 derivasyonlu EKG ile altta yatan neden (ör. ön uyarılma) aranır ve hasta izlenir.',
@@ -1123,12 +1165,12 @@ List<CaseStudy> get kCases => [
         CaseStage(
           stripId: 'av3',
           status: t('72 yaşında erkek, bugün iki kez bayılmış. Nabız dakikada 34, kan basıncı 78/44, soğuk ve terli.', 'A 72-year-old man fainted twice today. Heart rate 34 per minute, blood pressure 78/44, cold and sweaty.'),
-          question: t('Monitördeki ritim ve önceliğin ne?', 'What is the rhythm and your priority?'),
+          question: t('Bu hastada hangi tedavi için gecikmeden hazırlık yapılmalıdır?', 'What is the rhythm and your priority?'),
           options: [
-            t('Tam AV blokta hasta instabilse transkutanöz pacing hazırla, atropin bunu geciktirmesin', 'Complete AV block, unstable: prepare transcutaneous pacing and do not let atropine delay it'),
-            t('Birinci derece AV blok: yalnızca izle', 'First-degree AV block: just observe'),
+            t('Cilt üzerinden geçici kalp pili uygulaması', 'Complete AV block, unstable: prepare transcutaneous pacing and do not let atropine delay it'),
+            t('Müdahale etmeden izlem', 'First-degree AV block: just observe'),
             t('Asenkron şok ver', 'Give an unsynchronized shock'),
-            t('Adenozin 6 mg ver', 'Give adenosine 6 mg'),
+            t('Adenozin ver', 'Give adenosine 6 mg'),
           ],
           explain: t('P dalgaları ve QRS’ler birbirinden bağımsız: tam AV blok. Atropin denenebilir ama geniş QRS’li blokta çoğu zaman etkisizdir; pacing ya da adrenalin infüzyonu gerekir.',
               'P waves and QRS complexes are independent: complete AV block. Atropine may be tried but often fails in a wide-complex block; pacing or an epinephrine infusion is needed.'),
@@ -1136,13 +1178,13 @@ List<CaseStudy> get kCases => [
         ),
         CaseStage(
           stripId: 'paced',
-          status: t('Transkutanöz pacing başladı. Her uyarı çizgisinin ardından geniş bir QRS görünüyor.', 'Transcutaneous pacing has started. A wide QRS follows every pacing spike.'),
-          question: t('Yakalamanın gerçek olduğunu nasıl doğrularsın?', 'How do you confirm real capture?'),
+          status: t('Cilt üzerinden geçici kalp pili uygulaması başladı. Her uyarı çizgisinin ardından geniş bir QRS görünüyor.', 'Transcutaneous pacing has started. A wide QRS follows every pacing spike.'),
+          question: t('Pil uyarılarının etkili bir dolaşım sağladığını nasıl doğrularsın?', 'How do you confirm real capture?'),
           options: [
-            t('Femoral nabzı da kontrol et: elektriksel yakalamaya nabız eşlik etmeli', 'Also feel the femoral pulse: electrical capture must come with a pulse'),
-            t('Monitörde uyarı çizgisi görmek yeterli', 'Seeing pacing spikes on the monitor is enough'),
-            t('Pacing’i kapatıp alttaki ritme bak', 'Switch pacing off and look at the underlying rhythm'),
-            t('Karotis nabzına bakmak yeterli', 'Checking the carotid pulse is enough'),
+            t('Uyarılarla eş zamanlı femoral nabız ve kan basıncı olup olmadığını kontrol ederim', 'Also feel the femoral pulse: electrical capture must come with a pulse'),
+            t('Yalnızca uyarı çizgilerini sayarım', 'Seeing pacing spikes on the monitor is enough'),
+            t('Pili kapatıp hastanın kendi ritmini incelerim', 'Switch pacing off and look at the underlying rhythm'),
+            t('Göğüs kaslarının kasılmasını yeterli kabul ederim', 'Checking the carotid pulse is enough'),
           ],
           explain: t('Ekrandaki QRS yalnızca elektriksel yakalamayı gösterir. Kas kasılmaları karotis nabzını yanıltabildiği için femoral nabızla mekanik yakalama doğrulanır.',
               'A QRS on screen only shows electrical capture. Muscle twitching can mimic a carotid pulse, so confirm mechanical capture at the femoral pulse.'),
@@ -1150,14 +1192,14 @@ List<CaseStudy> get kCases => [
         CaseStage(
           stripId: 'paced',
           status: t('Nabız dakikada 70, kan basıncı 104/62. Hasta göğsündeki yanmadan ve kasılmalardan şikâyetçi.', 'Pulse 70 per minute, blood pressure 104/62. He complains of chest burning and twitching.'),
-          question: t('Şimdi?', 'Now?'),
+          question: t('Dolaşım düzeldiğine göre hastanın ağrısı ve tedavinin devamı için ne yapılmalıdır?', 'Now?'),
           options: [
-            t('Analjezi ve sedasyon ver, kalıcı çözüm için kardiyolojiye danış', 'Give analgesia and sedation and call cardiology for a definitive solution'),
-            t('Pacing’i hemen kapat', 'Switch pacing off at once'),
+            t('Ağrıyı gider, gerekirse sedasyon uygula ve kalıcı tedavi için kardiyolojiye danış', 'Give analgesia and sedation and call cardiology for a definitive solution'),
+            t('Geçici pili hemen kapat', 'Switch pacing off at once'),
             t('Asenkron şok ver', 'Give an unsynchronized shock'),
             t('Adenozin ver', 'Give adenosine'),
           ],
-          explain: t('Transkutanöz pacing ağrılıdır: analjezi ve sedasyon gerekir. Bu geçici bir köprüdür; transvenöz ya da kalıcı pil için uzman değerlendirmesi istenir.',
+          explain: t('Nabız ve tansiyon düzeldiği için pil işe yarıyor. Pili aniden kapatmak dolaşımı yeniden bozabilir. Ekip hastanın ağrısını giderir, gerekirse sakinleştirici uygular ve kalıcı tedavi için kardiyolojiye danışır.',
               'Transcutaneous pacing is painful and needs analgesia and sedation. It is a temporary bridge; arrange specialist review for transvenous or permanent pacing.'),
         ),
       ]),
@@ -1165,11 +1207,11 @@ List<CaseStudy> get kCases => [
         CaseStage(
           stripId: 'asystole',
           status: t('78 yaşında kadın, servis yatağında yanıtsız bulundu. Solunum ve nabız yok. CPR başladı, monitör bağlandı.', 'A 78-year-old woman is found unresponsive in her ward bed. No breathing, no pulse. CPR has started and the monitor is on.'),
-          question: t('Monitörde bu ritim var. Ne yaparsın?', 'The monitor shows this rhythm. What do you do?'),
+          question: t('Bu ritimde CPR’a ek olarak hangi müdahale önceliklidir?', 'The monitor shows this rhythm. What do you do?'),
           options: [
-            t('Şok verme: CPR’a devam et, adrenalin 1 mg’ı en kısa sürede ver', 'No shock: continue CPR and give epinephrine 1 mg as soon as possible'),
+            t('CPR’ı sürdür ve en kısa sürede adrenalin ver', 'No shock: continue CPR and give epinephrine 1 mg as soon as possible'),
             t('Hemen asenkron şok ver', 'Give an unsynchronized shock right away'),
-            t('Atropin 1 mg ver', 'Give atropine 1 mg'),
+            t('Atropin ver', 'Give atropine 1 mg'),
             t('Senkronize kardiyoversiyon yap', 'Perform synchronized cardioversion'),
           ],
           explain: t('Asistoli şoklanamaz. CPR kesintisiz sürer, adrenalin damar ya da kemik içi yol açılır açılmaz verilir; bu noktada AHA ve ERC aynıdır. Atropin kalp durmasında artık önerilmez. Kabloları ve kazancı kontrol et: ince ventriküler fibrilasyon düz çizgi gibi görünebilir.',
@@ -1178,61 +1220,61 @@ List<CaseStudy> get kCases => [
         CaseStage(
           stripId: 'pea',
           status: t('2 dakika sonraki ritim kontrolünde düzenli, dar QRS’li bir ritim var ama nabız alınamıyor.', 'At the next rhythm check there is a regular, narrow-complex rhythm, but no pulse.'),
-          question: t('Bu nedir ve ne yaparsın?', 'What is this and what do you do?'),
+          question: t('Nabız hâlâ alınamıyorsa hangi yaklaşım uygundur?', 'What is this and what do you do?'),
           options: [
-            t('Nabızsız elektriksel aktivite: CPR’a devam et, geri döndürülebilir nedenleri (H’ler ve T’ler) ara', 'Pulseless electrical activity: continue CPR and look for reversible causes (the Hs and Ts)'),
+            t('CPR’a devam et ve düzeltilebilecek nedenleri araştır', 'Pulseless electrical activity: continue CPR and look for reversible causes (the Hs and Ts)'),
             t('Ritim düzeldi, CPR’ı bırak ve izle', 'The rhythm is fixed, stop CPR and watch'),
             t('Asenkron şok ver', 'Give an unsynchronized shock'),
-            t('Adenozin 6 mg ver', 'Give adenosine 6 mg'),
+            t('Adenozin ver', 'Give adenosine 6 mg'),
           ],
           explain: t('Monitördeki düzenli ritim kalbin pompaladığını göstermez. Nabızsız elektriksel aktivitede şok verilmez; asıl tedavi nedeni bulup düzeltmektir.',
               'An organized rhythm on the monitor does not mean the heart is pumping. Pulseless electrical activity is not shocked; the real treatment is finding and fixing the cause.'),
         ),
         CaseStage(
           stripId: 'pea',
-          status: t('Hasta diyaliz hastası ve son seansını kaçırmış. Kan gazında potasyum 7,8 mmol/L.', 'She is on dialysis and missed her last session. The blood gas shows potassium 7.8 mmol/L.'),
-          question: t('Hangi neden öne çıkıyor ve ne eklersin?', 'Which cause stands out and what do you add?'),
+          status: t('Yakını, hastanın son diyaliz seansına gidemediğini söylüyor. Kan potasyumu 7,8 mmol/L.', 'She is on dialysis and missed her last session. The blood gas shows potassium 7.8 mmol/L.'),
+          question: t('Kalp durmasının en olası geri döndürülebilir nedeni hangisidir?', 'Which cause stands out and what do you add?'),
           options: [
-            t('Hiperkalemi: kalsiyum IV ve insülin-glukoz ver, diyalizi hazırlat', 'Hyperkalemia: give IV calcium and insulin with glucose, and arrange dialysis'),
-            t('Potasyum infüzyonu başla', 'Start a potassium infusion'),
-            t('Atropin 1 mg ver', 'Give atropine 1 mg'),
-            t('Göğüs basısını durdurup sıvı ver', 'Stop compressions and give fluids'),
+            t('Hiperkalemi', 'Hyperkalemia: give IV calcium and insulin with glucose, and arrange dialysis'),
+            t('Hipokalemi', 'Start a potassium infusion'),
+            t('Hipotermi', 'Give atropine 1 mg'),
+            t('Hipovolemi', 'Stop compressions and give fluids'),
           ],
-          explain: t('Diyaliz hastasında yüksek potasyum en olası nedendir. Kalsiyum kalp kasını korur, insülin-glukoz potasyumu hücre içine sokar; kalıcı çözüm diyalizdir. Dozlar için kurumunun protokolüne bak.',
+          explain: t('Potasyum düzeyinin 7,8 mmol/L olması ağır hiperkalemiyi gösterir. Diyaliz seansının atlanması bu bulguyu destekler. CPR sürerken kurumun hiperkalemik kalp durması protokolü uygulanır.',
               'High potassium is the most likely cause in a dialysis patient. Calcium protects the heart muscle and insulin with glucose shifts potassium into cells; dialysis is the definitive fix. Check your local protocol for doses.'),
         ),
       ]),
       CaseStudy('torsades', t('Kusma sonrası bayılan kadın', 'Collapse after days of vomiting'), t('Uzun QT ve torsades de pointes', 'Long QT and torsades de pointes'), Icons.waves_rounded, [
         CaseStage(
           stripId: 'torsades',
-          status: t('45 yaşında kadın, birkaç gündür kusuyor; ondansetron ve azitromisin kullanıyor. Aniden yığılıyor, nabız yok. Pedler takıldı.', 'A 45-year-old woman has been vomiting for days and is taking ondansetron and azithromycin. She suddenly collapses with no pulse. The pads are on.'),
-          question: t('Monitörde bu ritim var. İlk hamlen ne?', 'The monitor shows this rhythm. What is your first move?'),
+          status: t('45 yaşındaki hasta birkaç gündür kusuyor. Ondansetron ve azitromisin kullanıyor. Aniden yığılıyor, nabız yok. Pedler takıldı.', 'A 45-year-old woman has been vomiting for days and is taking ondansetron and azithromycin. She suddenly collapses with no pulse. The pads are on.'),
+          question: t('Bu ritimde hangi müdahale önceliklidir?', 'The monitor shows this rhythm. What is your first move?'),
           options: [
             t('Asenkron şok (defibrilasyon), ardından CPR', 'Unsynchronized shock (defibrillation), then CPR'),
             t('Senkronize kardiyoversiyon', 'Synchronized cardioversion'),
-            t('Önce amiodaron 300 mg', 'Amiodarone 300 mg first'),
-            t('Adenozin 6 mg', 'Adenosine 6 mg'),
+            t('Önce amiodaron ver', 'Amiodarone 300 mg first'),
+            t('Adenozin', 'Adenosine 6 mg'),
           ],
           explain: t('Nabızsız polimorf ventriküler taşikardi, ventriküler fibrilasyon gibi tedavi edilir: hemen defibrilasyon. Sürekli değişen QRS’ye cihaz senkronize olamaz.',
               'Pulseless polymorphic ventricular tachycardia is treated like ventricular fibrillation: defibrillate at once. The device cannot synchronize to a constantly changing QRS.'),
         ),
         CaseStage(
           stripId: 'torsades',
-          status: t('Şoktan sonra ritim kısa süre düzeliyor, sonra yine aynı dalgalanan ritme dönüyor.', 'After the shock the rhythm briefly settles, then the same twisting rhythm returns.'),
-          question: t('Hangi ilaç öne çıkar?', 'Which drug comes first?'),
+          status: t('Şoktan sonra nabız ve sinüs ritmi geri geliyor. QT aralığı uzun. Kısa taşikardi atakları tekrarlıyor ve her biri kendiliğinden sonlanıyor.', 'After the shock the rhythm briefly settles, then the same twisting rhythm returns.'),
+          question: t('Yeni atakları önlemek için hangi ilaç düşünülebilir?', 'Which drug comes first?'),
           options: [
-            t('Magnezyum sülfat 2 g IV', 'Magnesium sulfate 2 g IV'),
-            t('Amiodaron 300 mg', 'Amiodarone 300 mg'),
+            t('Damar yolundan magnezyum sülfat', 'Magnesium sulfate 2 g IV'),
+            t('Amiodaron', 'Amiodarone 300 mg'),
             t('Prokainamid infüzyonu', 'Procainamide infusion'),
-            t('Adenozin 12 mg', 'Adenosine 12 mg'),
+            t('Adenozin', 'Adenosine 12 mg'),
           ],
-          explain: t('Torsades de pointes’in ilk ilacı magnezyumdur. Amiodaron ve prokainamid QT’yi daha da uzatıp tabloyu kötüleştirebilir.',
+          explain: t('QT uzamasıyla ilişkili tekrarlayan torsades de pointes ataklarında magnezyum düşünülebilir. Amiodaron ve prokainamid QT’yi daha da uzatıp tabloyu kötüleştirebilir.',
               'Magnesium is the first drug for torsades de pointes. Amiodarone and procainamide lengthen the QT further and can make it worse.'),
         ),
         CaseStage(
           stripId: 'nsr',
           status: t('Sinüs ritmi geri döndü, nabız var. QTc 560 ms, potasyum 3,0 mmol/L.', 'Sinus rhythm is back with a pulse. QTc is 560 ms and potassium is 3.0 mmol/L.'),
-          question: t('Tekrarı önlemek için ne yaparsın?', 'How do you prevent a recurrence?'),
+          question: t('Yeni bir atağı önlemek için hangi yaklaşım uygundur?', 'How do you prevent a recurrence?'),
           options: [
             t('QT uzatan ilaçları kes, potasyum ve magnezyumu yerine koy, monitörde izle', 'Stop QT-prolonging drugs, replace potassium and magnesium, keep her on the monitor'),
             t('Azitromisine devam et', 'Continue azithromycin'),
@@ -1246,53 +1288,53 @@ List<CaseStudy> get kCases => [
       CaseStudy('stableVt', t('Geniş QRS’li çarpıntı', 'Wide-complex palpitations'), t('Ventriküler taşikardide hastanın durumu kötüleşirse', 'Stable ventricular tachycardia that turns unstable'), Icons.monitor_heart_rounded, [
         CaseStage(
           stripId: 'vt',
-          status: t('62 yaşında erkek, eski kalp krizi öyküsü var. Çarpıntı tarifliyor; bilinci açık, kan basıncı 128/80. Nabız dakikada 160, düzenli, QRS geniş.', 'A 62-year-old man with a previous heart attack reports palpitations. He is alert, blood pressure 128/80. Heart rate 160 per minute, regular, with wide QRS complexes.'),
-          question: t('Hastanın durumu stabil. En güvenli varsayım ve ilk adım ne?', 'He is stable. What is the safest assumption and first step?'),
+          status: t('Daha önce kalp krizi geçirmiş 62 yaşındaki erkek hasta çarpıntıyla başvuruyor. Bilinci açık, kan basıncı 128/80. Nabız dakikada 160, düzenli, QRS geniş.', 'A 62-year-old man with a previous heart attack reports palpitations. He is alert, blood pressure 128/80. Heart rate 160 per minute, regular, with wide QRS complexes.'),
+          question: t('Dolaşımı stabil olan bu hastada geniş QRS’li taşikardiye ilk yaklaşım nasıl olmalıdır?', 'He is stable. What is the safest assumption and first step?'),
           options: [
             t('Ventriküler taşikardi kabul et: 12 derivasyonlu EKG çek, uzman çağır, defibrilatörü hazır tut', 'Assume ventricular tachycardia: record a 12-lead ECG, call an expert, keep the defibrillator ready'),
             t('Supraventriküler kabul et ve verapamil ver', 'Assume a supraventricular rhythm and give verapamil'),
             t('Hemen asenkron şok ver', 'Give an unsynchronized shock right away'),
-            t('Atropin 1 mg ver', 'Give atropine 1 mg'),
+            t('Atropin ver', 'Give atropine 1 mg'),
           ],
           explain: t('Kalp hastalığı olan birinde düzenli, geniş QRS’li taşikardi aksi kanıtlanana dek ventriküler taşikardidir. Verapamil bu hastada kollapsa yol açabilir.',
               'In someone with heart disease, a regular wide-complex tachycardia is ventricular tachycardia until proven otherwise. Verapamil can cause collapse in this patient.'),
         ),
         CaseStage(
           stripId: 'vt',
-          status: t('Hastanın durumu hâlâ stabil. Uzman ilaçla ritim kontrolüne karar veriyor.', 'He is still stable. The expert decides on drug treatment.'),
-          question: t('Hangi seçenek uygundur?', 'Which option fits?'),
+          status: t('Hastanın bilinci açık, tansiyonu değişmedi. Uzman bu hasta için ilaçla ritim kontrolüne karar veriyor.', 'He is still stable. The expert decides on drug treatment.'),
+          question: t('Bu hastada hangi ilaç ve uygulama şekli uygundur?', 'Which option fits?'),
           options: [
-            t('Amiodaron IV, yavaş infüzyonla', 'IV amiodarone as a slow infusion'),
-            t('Adrenalin 1 mg bolus', 'Epinephrine 1 mg bolus'),
-            t('Verapamil 5 mg', 'Verapamil 5 mg'),
-            t('Atropin 0,5 mg', 'Atropine 0.5 mg'),
+            t('Damar yoluyla yavaş amiodaron infüzyonu', 'IV amiodarone as a slow infusion'),
+            t('Damar yolundan adrenalin', 'Epinephrine 1 mg bolus'),
+            t('Verapamil', 'Verapamil 5 mg'),
+            t('Atropin', 'Atropine 0.5 mg'),
           ],
-          explain: t('Stabil ventriküler taşikardide amiodaron bolus değil infüzyonla verilir: AHA’ya göre 150 mg 10 dakikada, ERC’ye göre 300 mg 10-20 dakikada.',
+          explain: t('Hastanın nabzı var ve dolaşımı hâlâ yeterli. Uzman amiodaronu seçerse, ilaç kurumun protokolüne göre infüzyonla verilir. İnfüzyon sırasında ritmi ve kan basıncını izlemek önemli.',
               'In stable ventricular tachycardia amiodarone is infused, not pushed: 150 mg over 10 minutes under AHA, 300 mg over 10–20 minutes under ERC.'),
         ),
         CaseStage(
           stripId: 'vt',
           status: t('İnfüzyon sırasında terliyor, kan basıncı 78/46 ve göğüs ağrısı başlıyor.', 'During the infusion he becomes sweaty, blood pressure falls to 78/46 and chest pain starts.'),
-          question: t('Artık ne yaparsın?', 'What do you do now?'),
+          question: t('Taşikardiye bağlı bu kötüleşmede hangi müdahale önceliklidir?', 'What do you do now?'),
           options: [
             t('Senkronize kardiyoversiyon, mümkünse sedasyonla', 'Synchronized cardioversion, with sedation if possible'),
             t('Asenkron şok (SYNC kapalı)', 'Unsynchronized shock (SYNC off)'),
             t('İnfüzyonun bitmesini bekle', 'Wait for the infusion to finish'),
-            t('Adenozin 6 mg ver', 'Give adenosine 6 mg'),
+            t('Adenozin ver', 'Give adenosine 6 mg'),
           ],
-          explain: t('Nabızlı taşikardide hastanın durumu kötüleşirse beklemeden senkronize kardiyoversiyon yapılır. Nabız kaybolursa artık kalp durması algoritmasına geçilir.',
+          explain: t('Nabızlı monomorfik ventriküler taşikardi dolaşımı bozduğunda gecikmeden senkronize kardiyoversiyon uygulanır. Nabız kaybolursa artık kalp durması algoritmasına geçilir.',
               'An unstable tachycardia with a pulse needs synchronized cardioversion without delay. If the pulse is lost, switch to the cardiac arrest algorithm.'),
         ),
       ]),
       CaseStudy('rapidAf', t('Düzensiz hızlı nabız', 'Fast, irregular pulse'), t('Hızlı atriyal fibrilasyon ve hız kontrolü', 'Rapid atrial fibrillation and rate control'), Icons.shuffle_rounded, [
         CaseStage(
           stripId: 'af',
-          status: t('70 yaşında kadın, iki gündür çarpıntı tarifliyor. Bilinci açık, kan basıncı 132/84. Nabız dakikada 150, tamamen düzensiz.', 'A 70-year-old woman has had palpitations for two days. She is alert, blood pressure 132/84. Heart rate 150 per minute and irregularly irregular.'),
-          question: t('Hastanın durumu stabil. İlk hedef ne?', 'She is stable. What is the first goal?'),
+          status: t('70 yaşında kadın, iki gündür çarpıntısı var. Bilinci açık, kan basıncı 132/84. Nabız dakikada 150, tamamen düzensiz.', 'A 70-year-old woman has had palpitations for two days. She is alert, blood pressure 132/84. Heart rate 150 per minute and irregularly irregular.'),
+          question: t('Başlangıç zamanı kesin bilinmeyen atriyal fibrilasyonda hasta stabil ve antikoagülan kullanmıyor. İlk yaklaşım ne olmalıdır?', 'She is stable. What is the first goal?'),
           options: [
-            t('Hızı kontrol et (ör. beta bloker) ve inme riskine göre antikoagülasyonu planla', 'Control the rate (for example with a beta blocker) and plan anticoagulation by stroke risk'),
+            t('Hızı kontrol et ve inme riskine göre pıhtı önleyici tedaviyi değerlendir', 'Control the rate (for example with a beta blocker) and plan anticoagulation by stroke risk'),
             t('Hemen senkronize kardiyoversiyon', 'Immediate synchronized cardioversion'),
-            t('Adenozin 6 mg', 'Adenosine 6 mg'),
+            t('Adenozin', 'Adenosine 6 mg'),
             t('Asenkron şok', 'Unsynchronized shock'),
           ],
           explain: t('Stabil hastada önce hız kontrolü yapılır. 48 saatten uzun süren ya da süresi bilinmeyen fibrilasyonda antikoagülasyon olmadan ritim çevirmek inme riski taşır.',
@@ -1300,11 +1342,11 @@ List<CaseStudy> get kCases => [
         ),
         CaseStage(
           stripId: 'af',
-          status: t('Öyküsünde ağır kalp yetersizliği var, ejeksiyon fraksiyonu %20.', 'She has severe heart failure with an ejection fraction of 20%.'),
-          question: t('Hız kontrolünde hangisinden kaçınırsın?', 'Which do you avoid for rate control?'),
+          status: t('Hastanın ejeksiyon fraksiyonu %20. Kan basıncı normal ve akut kalp yetersizliği bulgusu yok.', 'She has severe heart failure with an ejection fraction of 20%.'),
+          question: t('Kalbin kasılma gücünü daha da azaltabileceği için hangi ilaçlardan kaçınırsın?', 'Which do you avoid for rate control?'),
           options: [
             t('Diltiazem ya da verapamil', 'Diltiazem or verapamil'),
-            t('Dikkatli titre edilen beta bloker', 'A carefully titrated beta blocker'),
+            t('Dozu dikkatle ayarlanan beta bloker', 'A carefully titrated beta blocker'),
             t('Digoksin', 'Digoxin'),
             t('Amiodaron', 'Amiodarone'),
           ],
@@ -1313,13 +1355,13 @@ List<CaseStudy> get kCases => [
         ),
         CaseStage(
           stripId: 'af',
-          status: t('Bir saat sonra kan basıncı 76/40, nefes darlığı ve akciğerde raller var.', 'An hour later blood pressure is 76/40, she is breathless and has crackles in her lungs.'),
-          question: t('Şimdi ne yaparsın?', 'What do you do now?'),
+          status: t('Bir saat sonra hızlı ritim sürüyor. Kan basıncı 76/40 mmHg’ye düştü. Hasta nefes almakta zorlanıyor ve akciğerlerinde sıvı birikimini düşündüren sesler duyuluyor.', 'An hour later blood pressure is 76/40, she is breathless and has crackles in her lungs.'),
+          question: t('Bu bulgulara göre sıradaki müdahale ne olmalıdır?', 'What do you do now?'),
           options: [
             t('Senkronize kardiyoversiyon, mümkünse sedasyonla', 'Synchronized cardioversion, with sedation if possible'),
             t('Asenkron şok (SYNC kapalı)', 'Unsynchronized shock (SYNC off)'),
             t('Diltiazem ver', 'Give diltiazem'),
-            t('Adenozin 12 mg', 'Adenosine 12 mg'),
+            t('Adenozin', 'Adenosine 12 mg'),
           ],
           explain: t('Hızlı fibrilasyonda şok ve akciğer ödemi gelişirse senkronize kardiyoversiyon gerekir. Antikoagülasyona mümkün olan en kısa sürede başlanır.',
               'Rapid fibrillation that turns unstable with shock and pulmonary edema needs synchronized cardioversion. Start anticoagulation as soon as possible.'),
@@ -1468,10 +1510,13 @@ class _CaseScreenState extends State<CaseScreen> {
     return Column(children: [
       LinearProgressIndicator(value: (_stage + (_checked ? 1 : 0)) / total, color: C.heart, backgroundColor: C.line, minHeight: 6),
       Expanded(
-        child: ListView(padding: const EdgeInsets.fromLTRB(20, 14, 20, 20), children: [
+        child: ListView(key: ValueKey(_stage), padding: const EdgeInsets.fromLTRB(20, 14, 20, 20), children: [
           Text(t('Adım {0} / {1}', 'Step {0} of {1}', [_stage + 1, total]), style: Txt.small),
           const SizedBox(height: 8),
-          // Vakanın sahnesi: yalnızca ilk adımda, yazısız çizim.
+          Text(lessonText(_stage == 0 ? 'Vakaya başlamadan önce' : 'Bu adımda neye bakacaksın?'), style: Txt.h3),
+          const SizedBox(height: Space.sm),
+          Text(lessonText(trCasePrep[widget.study.id]![_stage]), style: Txt.body),
+          const SizedBox(height: Space.md),
           if (_stage == 0) ...[
             ClipRRect(
               borderRadius: BorderRadius.circular(Corners.card),

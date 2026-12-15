@@ -30,6 +30,7 @@ Future<void> main() async {
   final data = jsonDecode(utf8.decode(base64Decode('$data'))) as Map;
   installLocaleReview(data.cast<String, Map<String, Object?>>());
   await app.main();
+  await Lang.i.set(data.keys.first as String);
 }
 """);
   stdout.writeln('flutter run -t build/review_locales.dart');

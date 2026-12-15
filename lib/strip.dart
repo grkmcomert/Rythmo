@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'l10n.dart';
+import 'lesson_translations.dart';
 import 'rhythms.dart';
 import 'synth.dart';
 import 'theme.dart';
@@ -35,6 +36,7 @@ class EcgStrip extends StatefulWidget {
     this.radius = 18,
     this.window,
     this.replayOnTap = true,
+    this.allowZoom = false,
   }) : referenceBeat = false;
 
   const EcgStrip.referenceBeat({super.key, this.height = 150})
@@ -46,6 +48,7 @@ class EcgStrip extends StatefulWidget {
         radius = 18,
         window = 1,
         replayOnTap = false,
+        allowZoom = false,
         referenceBeat = true;
 
   static const frameWidth = 2.0;
@@ -57,7 +60,7 @@ class EcgStrip extends StatefulWidget {
   /// Küçük önizlemede kısa pencere, kompleksleri gerçek oranında gösterir.
   final double? window;
   final double height, radius;
-  final bool sweep, animateIn, label, referenceBeat, replayOnTap;
+  final bool sweep, animateIn, label, referenceBeat, replayOnTap, allowZoom;
 
   @override
   State<EcgStrip> createState() => _EcgStripState();
@@ -71,9 +74,11 @@ class _EcgStripState extends State<EcgStrip> with SingleTickerProviderStateMixin
   bool _reduceMotion = false;
   bool _prepared = false;
   bool _paused = false;
+  bool _zoomed = false;
   bool get _sweep => widget.sweep && !_reduceMotion;
 
   void _prepare() {
+    _zoomed = false;
     _win = widget.window ?? rhythmById(widget.rhythmId)?.window ?? 5.0;
     _sig = widget.referenceBeat
         ? Synth.cleanBeat()
@@ -169,12 +174,33 @@ class _EcgStripState extends State<EcgStrip> with SingleTickerProviderStateMixin
     );
     // Çizim ve "II 25 mm/sn" etiketi ekran okuyucuya tek bir görsel olarak, ölçütleriyle okunur.
     // Duraklat düğmesi ayrı bir öğe olarak erişilebilir kalır.
-    return Semantics(
+    final chart = Semantics(
       container: true,
       image: true,
       label: stripSemanticsLabel(widget.rhythmId),
       child: strip,
     );
+    if (!widget.allowZoom) return chart;
+    return LayoutBuilder(builder: (context, constraints) {
+      // Küçük kareler yakın görünümde 7 piksel olsun, kayıt süresi değişmesin.
+      final width = _win * 25 * 7 + 2 * EcgStrip.frameWidth;
+      if (width <= constraints.maxWidth) return chart;
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (_zoomed)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: SizedBox(width: width, child: chart),
+          )
+        else
+          chart,
+        TextButton.icon(
+          onPressed: () => setState(() => _zoomed = !_zoomed),
+          icon: Icon(_zoomed ? Icons.zoom_out : Icons.zoom_in),
+          label: Text(_zoomed ? lessonText('Şeridin tamamını göster') : lessonText('Kareleri büyüt')),
+        ),
+        if (_zoomed) Text(lessonText('Diğer atımları görmek için şeridi yana kaydır.'), style: Txt.small),
+      ]);
+    });
   }
 }
 

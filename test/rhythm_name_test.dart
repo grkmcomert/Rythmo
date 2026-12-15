@@ -120,7 +120,10 @@ void main() {
     tester.view.physicalSize = const Size(320, 568);
     addTearDown(tester.view.reset);
     final lesson = kAllLessons.firstWhere((item) => item.id == 'r_nsvt');
-    final initialPages = rhythmPlan(lesson)!.groups.first;
+    Progress.i.stars['r_nsr'] = 3;
+    addTearDown(() => Progress.i.stars.remove('r_nsr'));
+    final plan = rhythmPlan(lesson)!;
+    final initialPages = plan.groups.first;
     await tester.pumpWidget(
       MaterialApp(
         builder: (context, child) => MediaQuery(
@@ -141,20 +144,24 @@ void main() {
       expect(tester.takeException(), isNull, reason: 'öğretim sayfası $page');
     }
     expect(
-      find.textContaining('örnek atımda P dalgası'),
+      find.textContaining(plan.questions.first.prompt),
       findsOneWidget,
       reason: tester
           .widgetList<Text>(find.byType(Text))
           .map((text) => text.data)
           .join(' | '),
     );
-    await selectDemoAnswer(tester);
-    await tester.tap(find.text('KONTROL ET'));
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text('DEVAM').hitTestable());
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 300));
+    expect(plan.questions.last.optionRhythmIds, contains('nsr'));
+    for (var i = 0; i < plan.questions.length - 1; i++) {
+      await advanceDemoTeaching(tester);
+      await selectDemoAnswer(tester);
+      await tester.tap(find.text('KONTROL ET'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.text('DEVAM').hitTestable());
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+    }
     final labels = find.byWidgetPredicate(
       (widget) =>
           widget is RhythmNameText &&
