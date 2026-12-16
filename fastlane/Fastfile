@@ -31,6 +31,7 @@ platform :ios do
     # GitHub Actions sürümü verir (etiket ya da son çıkan + 0.0.1); yoksa pubspec.yaml.
     version = options[:version].to_s.strip.sub(/\Av/, "")
     version = File.read(File.expand_path("../pubspec.yaml", __dir__), encoding: "UTF-8")[/^version:\s*([0-9.]+)/, 1] if version.empty?
+    ENV["FASTLANE_ENABLE_BETA_DELIVER_SYNC_SCREENSHOTS"] = "1"
     deliver(
       api_key: api_key,
       app_version: version,
