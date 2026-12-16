@@ -14,8 +14,9 @@ default_platform(:ios)
 platform :ios do
   desc "App Store mağaza sayfası: metinler + iPhone ve iPad ekran görüntüleri"
   lane :listing do |options|
-    # Komut satırından "shots:false" metin olarak gelir.
+    # Komut satırından "shots:false" veya "meta:false" metin olarak gelir.
     shots = options.fetch(:shots, true).to_s != "false"
+    meta = options.fetch(:meta, true).to_s != "false"
     # Codemagic bağlantısı anahtarı '@file:yol' ya da '@env:AD' biçiminde de verebilir.
     raw = ENV.fetch("APP_STORE_CONNECT_PRIVATE_KEY").strip
     raw = File.read(File.expand_path(raw.delete_prefix("@file:"))) if raw.start_with?("@file:")
@@ -35,9 +36,11 @@ platform :ios do
       app_version: version,
       platform: "ios",
       skip_binary_upload: true,
-      skip_metadata: false,
+      skip_metadata: !meta,
       skip_screenshots: !shots,
-      overwrite_screenshots: true,
+      overwrite_screenshots: false,
+      sync_screenshots: true,
+      screenshot_processing_timeout: 300,
       submit_for_review: false,
       automatic_release: false,
       run_precheck_before_submit: false,
