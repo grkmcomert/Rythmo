@@ -1,4 +1,4 @@
-Nauč sa čítať EKG v krátkych hrách, ktoré ťa budú baviť každý deň. V aplikácii Rhythmo ti stačí pár minút denne. Najprv si prejdi prehľadnú lekciu, potom si učivo precvič na animovaných záznamoch EKG pri rýchlosti 25 mm/s a v kvízoch. Po každej odpovedi dostaneš jasné vysvetlenie, takže hneď vieš, na ktorý znak sa nabudúce zamerať.
+Nauč sa čítať EKG v krátkych hrách, ktoré ťa budú baviť každý deň. V aplikácii Rhythmo ti stačí pár minút denne. Najprv si prejdi prehľadnú lekciu, potom si učivo precvič na animovaných záznamoch EKG pri rýchlosti a v kvízoch. Po každej odpovedi dostaneš jasné vysvetlenie, takže hneď vieš, na ktorý znak sa nabudúce zamerať.
 
 ZAČNI OD ZÁKLADOV EKG A 5-KROKOVÉHO ČÍTANIA
 
@@ -8,7 +8,7 @@ ZAČNI OD ZÁKLADOV EKG A 5-KROKOVÉHO ČÍTANIA
 
 ATLAS 34 RYTMOV AKO NA MONITORE
 
-Po každej dokončenej lekcii pribudne do tvojej zbierky nová karta rytmu. V atlase nájdeš 34 rytmov so simulovanými animovanými záznamami pri rýchlosti 25 mm/s. Porovnaj vedľa seba podobné arytmie, napríklad fibriláciu a flutter predsiení. Každá karta obsahuje kľúčové znaky, príčiny, možné prejavy u pacienta, praktické poznámky aj odborné zdroje.
+Po každej dokončenej lekcii pribudne do tvojej zbierky nová karta rytmu. V atlase nájdeš 34 rytmov so simulovanými animovanými záznamami pri rýchlosti. Porovnaj vedľa seba podobné arytmie, napríklad fibriláciu a flutter predsiení. Každá karta obsahuje kľúčové znaky, príčiny, možné prejavy u pacienta, praktické poznámky aj odborné zdroje.
 
 7 KLINICKÝCH PRÍPADOV A PROTOKOLY 2025/2026
 

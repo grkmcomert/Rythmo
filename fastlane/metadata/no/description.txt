@@ -1,12 +1,11 @@
-Lær å tolke EKG med noen minutters spilling hver dag. I Rhythmo starter du med en kort leksjon og øver deretter med animerte 25 mm/s EKG-strimler og spørsmål. Du får en tydelig forklaring etter hvert svar, tjener XP og går videre sammen med Pulsi.
+Lær å tolke EKG med noen minutters spilling hver dag. I Rhythmo starter du med en kort leksjon og øver deretter med animerte EKG-strimler og spørsmål. Du får en tydelig forklaring etter hvert svar, tjener XP og går videre sammen med Pulsi.
 
 TOLK EKG I FEM TRINN
 • Lær å lese rutene på EKG-papiret, regne ut hjertefrekvensen og skille mellom P-bølgen, QRS-komplekset og T-bølgen.
 • Gå systematisk gjennom fem trinn: hjertefrekvens, regelmessighet, P-bølger, PR-intervall og QRS-bredde.
 • Start med normal sinusrytme og lær å gjenkjenne atrieflimmer, atrieflutter, SVT, ventrikkeltakykardi, hjertestans og AV-blokk.
 
-RYTMEATLAS MED 34 HJERTERYTMER VED 25 MM/S
-Fullfør leksjoner for å samle nye rytmekort. Atlaset inneholder 34 rytmer med simulerte monitorstrimler ved 25 mm/s, slik at du kan sammenligne lignende arytmier side om side. Hvert kort viser kjennetegn, mekanismer, årsaker, symptomer, praktiske råd og kilder.
+RYTMEATLAS MED 34 HJERTERYTMER VED Fullfør leksjoner for å samle nye rytmekort. Atlaset inneholder 34 rytmer med simulerte monitorstrimler ved, slik at du kan sammenligne lignende arytmier side om side. Hvert kort viser kjennetegn, mekanismer, årsaker, symptomer, praktiske råd og kilder.
 
 7 INTERAKTIVE PASIENTFORLØP & 2025/2026 PROTOKOLLER
 Både pasientens tilstand og EKG-strimmelen endrer seg underveis. Velg neste tiltak ved sjokkbar og ikke-sjokkbar hjertestans, smal- og bredkomplekstakykardi, rask atrieflimmer, torsades de pointes og bradykardi med hjerteblokk – oppdatert i tråd med regionale 2025/2026 gjenopplivingsprotokoller (som ERC, AHA og AHLR).

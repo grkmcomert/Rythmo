@@ -5,8 +5,8 @@ LECTURA DE ECG EN 5 PASOS
 • Evalúa cada tira con 5 pasos claros: frecuencia, regularidad, ondas P, intervalo PR y ancho del QRS. Ordena el proceso, mide en la tira y aplica lo aprendido en cada quiz.
 • Lee la explicación tras cada respuesta para identificar la pista clave en futuros trazos.
 
-ATLAS DE 34 RITMOS ANIMADOS A 25 MM/S
-Reproduce trazos simulados a 25 mm/s y compara lado a lado ritmos similares. Recorre ritmos sinusales, auriculares, de la unión y ventriculares, paro cardíaco, bloqueos AV y marcapasos, incluyendo fibrilación auricular, flutter auricular y taquicardia ventricular. Cada ficha reúne criterios, mecanismos, causas, hallazgos en el paciente, notas de manejo según los protocolos regionales de reanimación 2025/2026 y referencias.
+ATLAS DE 34 RITMOS ANIMADOS
+Reproduce trazos simulados y compara lado a lado ritmos similares. Recorre ritmos sinusales, auriculares, de la unión y ventriculares, paro cardíaco, bloqueos AV y marcapasos, incluyendo fibrilación auricular, flutter auricular y taquicardia ventricular. Cada ficha reúne criterios, mecanismos, causas, hallazgos en el paciente, notas de manejo según los protocolos regionales de reanimación 2025/2026 y referencias.
 
 7 CASOS CLÍNICOS INTERACTIVOS (ACLS / RCP)
 Enfrenta escenarios donde el paciente simulado y el monitor evolucionan en cada paso. Decide qué hacer en paro cardíaco con ritmos desfibrilables y no desfibrilables, taquicardias de QRS estrecho y ancho, fibrilación auricular rápida, torsades de pointes y bradicardia con bloqueo, con explicaciones basadas en los protocolos regionales de reanimación 2025/2026.

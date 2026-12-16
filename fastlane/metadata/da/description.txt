@@ -5,8 +5,7 @@ LÆR AT LÆSE ET EKG I FEM TRIN
 • Tjek altid de samme fem trin: frekvens, regelmæssighed, P-takker, PR-interval og bredden af QRS-komplekset.
 • Få en klar forklaring efter hvert svar, så du hurtigt husker de afgørende kendetegn.
 
-UDFORSK 34 HJERTERYTMER VED 25 MM/S
-Se simulerede EKG-kurver ved 25 mm/s, og sammenlign fx atrieflimren og atrieflagren side om side. Gå fra sinusrytme til SVT, ventrikulær takykardi, hjertestop, AV-blok og pacemakerrytmer. På hvert rytmekort finder du kendetegn, mekanismer, årsager, symptomer, praktiske råd og kilder.
+UDFORSK 34 HJERTERYTMER VED Se simulerede EKG-kurver ved, og sammenlign fx atrieflimren og atrieflagren side om side. Gå fra sinusrytme til SVT, ventrikulær takykardi, hjertestop, AV-blok og pacemakerrytmer. På hvert rytmekort finder du kendetegn, mekanismer, årsager, symptomer, praktiske råd og kilder.
 
 7 INTERAKTIVE PATIENTFORLØB & 2025/2026 PROTOKOLLER
 I 7 simulerede patientforløb ændrer både patientens tilstand og EKG-kurven sig undervejs. Vælg næste skridt ved hjertestop med stødbar eller ikke-stødbar rytme, smal- og bredkomplekstakykardi, hurtig atrieflimren, torsades de pointes og bradykardi med hjerteblok – opdateret efter regionale 2025/2026 genoplivningsprotokoller (bl.a. ERC og AHA).

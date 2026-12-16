@@ -5,8 +5,8 @@ LEITURA DE ECG EM 5 PASSOS
 • Siga sempre o mesmo roteiro em 5 passos: frequência, regularidade, ondas P, intervalo PR e largura do QRS. Organize as etapas, faça medições na tira e aplique o método nos quizzes.
 • Leia a explicação após cada resposta e fixe a pista decisiva para os próximos traçados.
 
-ATLAS DE 34 RITMOS ANIMADOS A 25 MM/S
-Veja traçados simulados a 25 mm/s e compare lado a lado arritmias parecidas. Explore ritmos sinusais, atriais, juncionais e ventriculares, parada cardíaca, bloqueios AV e ritmos de marca-passo, incluindo fibrilação atrial, flutter atrial e taquicardia ventricular. Cada ficha reúne critérios, mecanismo, causas, achados clínicos, conduta conforme os protocolos regionais de ressuscitação 2025/2026 e referências.
+ATLAS DE 34 RITMOS ANIMADOS
+Veja traçados simulados e compare lado a lado arritmias parecidas. Explore ritmos sinusais, atriais, juncionais e ventriculares, parada cardíaca, bloqueios AV e ritmos de marca-passo, incluindo fibrilação atrial, flutter atrial e taquicardia ventricular. Cada ficha reúne critérios, mecanismo, causas, achados clínicos, conduta conforme os protocolos regionais de ressuscitação 2025/2026 e referências.
 
 7 CASOS CLÍNICOS INTERATIVOS (ACLS / RCP)
 Tome decisões enquanto o paciente simulado e o monitor evoluem. Treine cenários de parada cardíaca com ritmo chocável e não chocável, taquicardia de QRS estreito e largo, fibrilação atrial rápida, torsades de pointes e bradicardia com bloqueio, com explicações alinhadas aos protocolos regionais de ressuscitação 2025/2026.

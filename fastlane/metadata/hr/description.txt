@@ -7,7 +7,7 @@ NAUČI ČITATI EKG U 5 KORAKA
 
 ATLAS S 34 ANIMIRANA SRČANA RITMA
 - Kreni od sinusnih ritmova, nastavi s atrijskim, junkcijskim i ventrikulskim aritmijama te prouči srčani zastoj, AV-blokove i elektrostimulirane ritmove.
-- Pokreni realistične simulirane zapise pri brzini od 25 mm/s i usporedi slične obrasce jedan uz drugi, poput fibrilacije atrija i undulacije atrija.
+- Pokreni realistične simulirane zapise pri brzini od i usporedi slične obrasce jedan uz drugi, poput fibrilacije atrija i undulacije atrija.
 - Svaka kartica ritma sadrži kriterije prepoznavanja, uzroke, moguće znakove kod bolesnika, napomene iz prakse i stručne izvore.
 
 7 KLINIČKIH SLUČAJEVA I PROTOKOLI 2025./2026.

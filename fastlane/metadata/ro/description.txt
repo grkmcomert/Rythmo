@@ -7,7 +7,7 @@ Urmărește traseul ECG animat pe monitor, identifică ritmul cardiac și află 
 
 ATLAS CU 34 DE RITMURI ANIMATE
 - Începe cu ritmurile sinusale și avansează la aritmiile atriale, joncționale și ventriculare, stopul cardiac, blocurile AV și ritmurile stimulate.
-- Compară alăturat trasee simulate realiste la 25 mm/s, precum fibrilația atrială și flutterul atrial.
+- Compară alăturat trasee simulate realiste l, precum fibrilația atrială și flutterul atrial.
 - Fiecare fișă include semnele distinctive, cauzele, posibilele manifestări clinice, observații practice și surse de specialitate.
 
 7 CAZURI CLINICE ȘI PROTOCOALE 2025/2026

@@ -5,8 +5,8 @@ OPI TULKITSEMAAN EKG:TÄ VIIDESSÄ VAIHEESSA
 • Tarkista aina viisi keskeistä asiaa: syke, rytmin säännöllisyys, P-aallot, PQ-aika (PR-aika) ja QRS-kompleksin leveys.
 • Saat selkeän perustelun heti jokaisen vastauksen jälkeen.
 
-34 SYDÄMEN RYTMIÄ NOPEUDELLA 25 MM/S
-Vertaa simuloituja 25 mm/s EKG-käyriä rinnakkain. Miten eteisvärinä eroaa eteislepatuksesta? Etene sinusrytmistä SVT:hen, kammiotakykardiaan, sydänpysähdykseen, eteis-kammiokatkoksiin ja tahdistettuihin rytmeihin. Rytmikortit sisältävät tuntomerkit, mekanismit, syyt, oireet, käytännön vinkit ja lähteet.
+34 SYDÄMEN RYTMIÄ NOPEUDELL
+Vertaa simuloituj EKG-käyriä rinnakkain. Miten eteisvärinä eroaa eteislepatuksesta? Etene sinusrytmistä SVT:hen, kammiotakykardiaan, sydänpysähdykseen, eteis-kammiokatkoksiin ja tahdistettuihin rytmeihin. Rytmikortit sisältävät tuntomerkit, mekanismit, syyt, oireet, käytännön vinkit ja lähteet.
 
 7 POTILASTAPAUSTA & 2025/2026 ELVYTYSPROTOKOLLAT
 Harjoittele kliinistä päätöksentekoa 7 simuloidussa potilastapauksessa, joissa potilaan tila ja EKG muuttuvat. Mukana on defibrilloitava ja ei-defibrilloitava sydänpysähdys, kapea- ja leveäkompleksinen takykardia, nopea eteisvärinä, kääntyvien kärkien takykardia ja sydänkatkokseen liittyvä bradykardia – päivitettyjen alueellisten 2025/2026 elvytyssuositusten (kuten ERC ja AHA) mukaisesti.

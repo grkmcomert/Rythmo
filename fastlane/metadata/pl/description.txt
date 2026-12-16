@@ -5,8 +5,7 @@ CZYTAJ EKG W PIĘCIU KROKACH
 • Sprawdzaj krok po kroku częstość, miarowość, załamki P, odstęp PQ i szerokość QRS w ćwiczeniach pomiarowych i quizach.
 • Po każdej odpowiedzi przeczytaj jasne uzasadnienie, które pomoże Ci przy kolejnym zapisie.
 
-ATLAS 34 RYTMÓW W TEMPIE 25 MM/S
-Odtwarzaj animowane zapisy z monitora w tempie 25 mm/s i porównuj podobne arytmie obok siebie. Przejdź od rytmów zatokowych przez migotanie i trzepotanie przedsionków, SVT, częstoskurcz komorowy i zatrzymanie krążenia aż po bloki AV i rytmy stymulatorowe. Karty zawierają kryteria, mechanizmy, przyczyny, wskazówki kliniczne i źródła.
+ATLAS 34 RYTMÓW W TEMPIE Odtwarzaj animowane zapisy z monitora w tempie i porównuj podobne arytmie obok siebie. Przejdź od rytmów zatokowych przez migotanie i trzepotanie przedsionków, SVT, częstoskurcz komorowy i zatrzymanie krążenia aż po bloki AV i rytmy stymulatorowe. Karty zawierają kryteria, mechanizmy, przyczyny, wskazówki kliniczne i źródła.
 
 7 PRZYPADKÓW KLINICZNYCH I PROTOKOŁY 2025/2026
 Stan symulowanego pacjenta i zapis EKG zmieniają się na bieżąco. Wybieraj kolejne działania przy zatrzymaniu krążenia do defibrylacji i bez defibrylacji, częstoskurczu z wąskimi i szerokimi zespołami QRS, szybkim migotaniu przedsionków, torsade de pointes i bradykardii z blokiem – zgodnie ze zaktualizowanymi regionalnymi protokołami resuscytacji 2025/2026 (ERC i AHA).

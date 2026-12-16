@@ -7,7 +7,7 @@ EKG şeridi monitörde akarken ritmi tanı, kararını ver ve hangi bulgunun do�
 
 34 RİTİMLİ EKG ATLAS’INI KEŞFET
 • Normal sinüs ritminden başlayıp atriyal, nodal ve ventriküler ritimlere, kalp durmasına, AV bloklara ve kalp pili ritmine ilerle.
-• Monitör görünümündeki simüle şeritleri 25 mm/sn ölçeğinde izle. Atriyal fibrilasyon ile atriyal flutter, dar ve geniş QRS taşikardiler gibi benzer aritmileri yan yana karşılaştır.
+• Monitör görünümündeki simüle şeritleri izle. Atriyal fibrilasyon ile atriyal flutter, dar ve geniş QRS taşikardiler gibi benzer aritmileri yan yana karşılaştır.
 • Her ritim kartında tanı ölçütlerini, mekanizmayı, olası nedenleri, klinik bulguları ve 2025/2026 bölgesel resüsitasyon protokollerine (ERC ve AHA dahil) uyumlu saha notlarını incele.
 
 7 KLİNİK VAKA ANTRENMANINDA SIRADAKİ KARARI VER

@@ -1,1 +1,1 @@
-Rhythmo: Leer spelend ECG
+Rhythmo: Leer ECG & Ritmes

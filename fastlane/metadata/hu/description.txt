@@ -6,7 +6,7 @@ AZ EKG ALAPJAI 5 LÉPÉSBEN
 - Minden válasz után érthető magyarázatot kapsz, hogy a következő görbénél már biztosan felismerd a ritmust.
 
 34 ANIMÁLT SZÍVRITMUS EGY ATLASZBAN
-- Hasonlítsd össze a szimulált EKG-görbéket egymás mellett, 25 mm/s sebességgel! Különböztesd meg magabiztosan a pitvarfibrillációt a pitvarlebegéstől, az SVT-t a kamrai tachycardiától.
+- Hasonlítsd össze a szimulált EKG-görbéket egymás mellett, sebességgel! Különböztesd meg magabiztosan a pitvarfibrillációt a pitvarlebegéstől, az SVT-t a kamrai tachycardiától.
 - A szinuszritmusoktól a pitvari, junkcionális és kamrai aritmiákon át az AV-blokkokig és a pacemaker-ritmusokig minden kártyán megtalálod a kritériumokat, az okokat, a lehetséges tüneteket, a gyakorlati tudnivalókat és a szakmai forrásokat.
 
 7 KLINIKAI ESET ÉS 2025/2026-OS PROTOKOLLOK

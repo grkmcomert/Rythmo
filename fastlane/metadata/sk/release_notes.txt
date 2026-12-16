@@ -1,5 +1,5 @@
 Novinky v tejto verzii:
 • Podpora 37 jazykov pre študentov a zdravotníkov po celom svete.
 • Aktualizované regionálne resuscitačné protokoly 2025/2026 pre nácvik ACLS a KPR.
-• Atlas 34 animovaných srdcových rytmov pri rýchlosti 25 mm/s a porovnanie záznamov vedľa seba.
+• Atlas 34 animovaných srdcových rytmov pri rýchlosti a porovnanie záznamov vedľa seba.
 • 7 interaktívnych klinických prípadov s postupným rozhodovaním a vysvetlením.

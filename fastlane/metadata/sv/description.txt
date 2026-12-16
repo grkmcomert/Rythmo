@@ -5,8 +5,7 @@ LÄS EN EKG-REMSA I FEM STEG
 • Bedöm systematiskt frekvens, regelbundenhet, P-vågor, PQ-tid och QRS-bredd. Öva ordningen i mätuppgifter och rytmquiz.
 • Få förklaringen direkt efter varje svar så att du snabbt lär dig känna igen rätt mönster.
 
-34 RYTMER I ATLASEN I 25 MM/S
-Spela upp simulerade monitorremsor i 25 mm/s och jämför liknande arytmier sida vid sida. Gå från sinusrytmer till förmaksflimmer, förmaksfladder, SVT, kammarrytmer, hjärtstopp, AV-block och pacemakerrytmer. Varje rytmkort innehåller kriterier, mekanismer, möjliga orsaker, kliniska fynd, handläggningsanteckningar och källor.
+34 RYTMER I ATLASEN I Spela upp simulerade monitorremsor i och jämför liknande arytmier sida vid sida. Gå från sinusrytmer till förmaksflimmer, förmaksfladder, SVT, kammarrytmer, hjärtstopp, AV-block och pacemakerrytmer. Varje rytmkort innehåller kriterier, mekanismer, möjliga orsaker, kliniska fynd, handläggningsanteckningar och källor.
 
 7 INTERAKTIVA PATIENTFALL & 2025/2026 PROTOKOLL
 Följ en simulerad patient när tillståndet och EKG-kurvan förändras. Välj nästa steg vid defibrillerbart och icke-defibrillerbart hjärtstopp, smal- och bredkomplextakykardi, snabbt förmaksflimmer, torsade de pointes och bradykardi med block – anpassat efter uppdaterade regionala 2025/2026 HLR- och återupplivningsprotokoll (som ERC och AHA).

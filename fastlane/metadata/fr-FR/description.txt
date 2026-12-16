@@ -1,13 +1,13 @@
-Lis un tracé ECG comme sur un vrai moniteur, identifie l’arythmie et comprends immédiatement l’indice clé. Rhythmo réunit des leçons courtes, des tracés animés à 25 mm/s, des quiz commentés et des cas cliniques simulés pour apprendre à interpréter un électrocardiogramme au quotidien – en médecine, en IFSI, aux urgences, en réanimation ou au SAMU.
+Lis un tracé ECG comme sur un vrai moniteur, identifie l’arythmie et comprends immédiatement l’indice clé. Rhythmo réunit des leçons courtes, des tracés animés, des quiz commentés et des cas cliniques simulés pour apprendre à interpréter un électrocardiogramme au quotidien – en médecine, en IFSI, aux urgences, en réanimation ou au SAMU.
 
 LA LECTURE ECG EN 5 ÉTAPES SIMPLES
 • Repère-toi sur le quadrillage, calcule la fréquence cardiaque et identifie l’onde P, le complexe QRS et l’onde T directement sur le tracé animé.
-• Applique toujours la même méthode en 5 points : fréquence, régularité, ondes P, intervalle PR et largeur du QRS. Remets les étapes dans l’ordre, mesure le tracé et entraîne-toi sur des questions ciblées.
+• Applique toujours la même méthode en 5 points: fréquence, régularité, ondes P, intervalle PR et largeur du QRS. Remets les étapes dans l’ordre, mesure le tracé et entraîne-toi sur des questions ciblées.
 • Lis une explication claire après chaque réponse pour mémoriser durablement les critères qui distinguent deux rythmes proches.
 
 34 RYTHMES CARDIAQUES DANS L’ATLAS ANIMÉ
 • Progresse des rythmes sinusaux aux arythmies atriales, jonctionnelles et ventriculaires, jusqu’à l’arrêt cardiaque, aux blocs AV et aux rythmes stimulés.
-• Observe des tracés simulés à 25 mm/s et compare côte à côte des rythmes similaires comme la fibrillation atriale et le flutter atrial, ou la TSV et la tachycardie ventriculaire.
+• Observe des tracés simulés et compare côte à côte des rythmes similaires comme la fibrillation atriale et le flutter atrial, ou la TSV et la tachycardie ventriculaire.
 • Chaque fiche détaille les critères diagnostiques, le mécanisme, les causes, les signes cliniques et la conduite à tenir selon les protocoles régionaux de réanimation 2025/2026 mis à jour (dont ERC).
 
 7 CAS CLINIQUES INTERACTIFS POUR PRENDRE LA BONNE DÉCISION
@@ -16,7 +16,7 @@ Suis des patients simulés dont l’état clinique et le tracé évoluent à cha
 RÉVISIONS CIBLÉES ET MODE EXAMEN
 • Choisis des séries mixtes ou concentre-toi sur les rythmes rapides, lents, irréguliers, les blocs AV, les QRS larges ou les rythmes choquables.
 • Relève le rythme du jour, consolide tes points faibles grâce à la répétition espacée et consulte la fiche de poche avant un stage ou une garde.
-• Passe en mode examen sans indice : 20 questions en 12 minutes avec bilan complet.
+• Passe en mode examen sans indice: 20 questions en 12 minutes avec bilan complet.
 
 GARDE LE RYTHME CHAQUE JOUR
 Identifie un maximum de rythmes en 60 secondes, entretiens ta série quotidienne, enchaîne les combos, gagne de l’XP, des étoiles et des badges, ouvre le coffre des défis du jour et grimpe dans les ligues hebdomadaires de Bronze à Diamant.

@@ -4,8 +4,8 @@ LEITURA DE ECG EM 5 PASSOS
 • Domina a grelha do eletrocardiograma, calcula a frequência cardíaca e localiza a onda P, o complexo QRS e a onda T no traçado.
 • Aplica sempre o mesmo método em 5 passos: frequência, regularidade, ondas P, intervalo PR e duração do QRS. Ordena os passos, mede na tira e consolida tudo em perguntas com explicação.
 
-ATLAS DE 34 RITMOS ANIMADOS A 25 MM/S
-Observa traçados simulados a 25 mm/s e compara lado a lado arritmias semelhantes. Explora ritmos sinusais, auriculares, juncionais e ventriculares, paragem cardiorrespiratória, bloqueios AV e ritmos de pacemaker, incluindo fibrilhação auricular, flutter auricular e taquicardia ventricular. Cada ficha reúne critérios, causas, sinais clínicos, atuação segundo os protocolos regionais de reanimação 2025/2026 e referências.
+ATLAS DE 34 RITMOS ANIMADOS
+Observa traçados simulados e compara lado a lado arritmias semelhantes. Explora ritmos sinusais, auriculares, juncionais e ventriculares, paragem cardiorrespiratória, bloqueios AV e ritmos de pacemaker, incluindo fibrilhação auricular, flutter auricular e taquicardia ventricular. Cada ficha reúne critérios, causas, sinais clínicos, atuação segundo os protocolos regionais de reanimação 2025/2026 e referências.
 
 7 CASOS CLÍNICOS INTERATIVOS (SAV / ACLS)
 O estado do doente simulado e o monitor evoluem a cada passo. Decide como atuar em paragem cardiorrespiratória com ritmos desfibrilháveis e não desfibrilháveis, taquicardia de QRS estreito e largo, fibrilhação auricular rápida, torsades de pointes e bradicardia com bloqueio, segundo os protocolos regionais de reanimação 2025/2026.

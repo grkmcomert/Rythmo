@@ -9,8 +9,8 @@
       "تتبّع مسار الإشارة وموجات P وQRS وT"
     ],
     "monitor": [
-      "مراقبة حيّة 25 مم/ث",
-      "34 نظمًا متحركًا كشاشة المستشفى تمامًا"
+      "تخطيط قلب مثل الشاشة",
+      "34 نظمًا قلبيًا متحركًا"
     ],
     "quiz": [
       "تعلّم ثم اختبر فهمك",
@@ -55,8 +55,8 @@
       "P, QRS ও T ওয়েভ কীভাবে তৈরি হয় দেখুন"
     ],
     "monitor": [
-      "লাইভ মনিটর ২৫ মিমি/সে.",
-      "৩৪টি চলমান রিদম, ঠিক ক্লিনিক্যাল স্ট্রিপে"
+      "মনিটরের মতো লাইভ ইসিজি",
+      "৩৪টি অ্যানিমেটেড হৃদস্পন্দন"
     ],
     "quiz": [
       "আগে শিখুন, তারপর কুইজ",
@@ -101,8 +101,8 @@
       "Veu l’impuls del node sinusal fins al QRS"
     ],
     "monitor": [
-      "34 ritmes a 25 mm/s",
-      "Traçats animats en directe com al monitor"
+      "ECG com al monitor",
+      "34 ritmes cardíacs animats"
     ],
     "quiz": [
       "Entén-ho tot al moment",
@@ -148,7 +148,7 @@
     ],
     "monitor": [
       "EKG jako na monitoru",
-      "34 animovaných rytmů při 25 mm/s"
+      "34 animovaných srdečních rytmů"
     ],
     "quiz": [
       "Nejdřív pochop, pak procvič",
@@ -193,8 +193,8 @@
       "Følg blodets vej gennem hjertet trin for trin"
     ],
     "monitor": [
-      "EKG som på en monitor",
-      "34 levende rytmer ved 25 mm/s"
+      "EKG som på monitoren",
+      "34 animerede hjerterytmer"
     ],
     "quiz": [
       "Forstå først, øv bagefter",
@@ -239,8 +239,8 @@
       "Verstehe jeden Impuls bis zur T-Welle"
     ],
     "monitor": [
-      "Live-Streifen mit 25 mm/s",
-      "34 animierte Rhythmen wie am Monitor"
+      "EKG wie am Monitor",
+      "34 animierte Herzrhythmen"
     ],
     "quiz": [
       "Sofortige Erklärungen",
@@ -285,8 +285,8 @@
       "Κύματα P, QRS και T με μέθοδο 5 βημάτων"
     ],
     "monitor": [
-      "Ζωντανό μόνιτορ 25 mm/s",
-      "Δες 34 κινούμενους καρδιακούς ρυθμούς"
+      "ΗΚΓ όπως στο μόνιτορ",
+      "34 ζωντανοί καρδιακοί ρυθμοί"
     ],
     "quiz": [
       "Κουίζ με σαφείς εξηγήσεις",
@@ -331,8 +331,8 @@
       "Follow every impulse from SA node to T wave"
     ],
     "monitor": [
-      "Live 25 mm/s monitor strips",
-      "Watch 34 animated rhythms scroll true to scale"
+      "Real monitor strips",
+      "34 animated ECG rhythms"
     ],
     "quiz": [
       "Instant clue explanations",
@@ -377,8 +377,8 @@
       "Sigue el impulso del nodo sinusal al QRS"
     ],
     "monitor": [
-      "34 ritmos a 25 mm/s",
-      "Tiras animadas en vivo como en el monitor"
+      "ECG como en el monitor",
+      "34 ritmos cardíacos animados"
     ],
     "quiz": [
       "Aprende en cada pregunta",
@@ -423,8 +423,8 @@
       "Sigue el impulso del nodo sinusal al QRS"
     ],
     "monitor": [
-      "34 ritmos a 25 mm/s",
-      "Trazos animados en vivo como en tu monitor"
+      "ECG como en el monitor",
+      "34 ritmos cardíacos animados"
     ],
     "quiz": [
       "Entiende cada respuesta",
@@ -469,8 +469,8 @@
       "Seuraa veren kulkua askel askeleelta"
     ],
     "monitor": [
-      "EKG kuin monitorissa",
-      "34 liikkuvaa rytmiä 25 mm/s nopeudella"
+      "EKG kuin monitorilla",
+      "34 animoitua sydämen rytmiä"
     ],
     "quiz": [
       "Ymmärrä ensin, testaa sitten",
@@ -515,8 +515,8 @@
       "Visualise chaque onde du nœud sinusal au QRS"
     ],
     "monitor": [
-      "34 rythmes à 25 mm/s",
-      "De vrais tracés animés comme au moniteur"
+      "L’ECG comme au moniteur",
+      "34 rythmes cardiaques animés"
     ],
     "quiz": [
       "Comprends à chaque quiz",
@@ -561,8 +561,8 @@
       "Suis l’influx électrique étape par étape"
     ],
     "monitor": [
-      "Moniteur animé à 25 mm/s",
-      "34 rythmes cardiaques à l’échelle réelle"
+      "L’ECG comme au moniteur",
+      "34 rythmes cardiaques animés"
     ],
     "quiz": [
       "Explications immédiates",
@@ -607,8 +607,8 @@
       "מסלול ההולכה וגלי P, QRS ו-T בבירור"
     ],
     "monitor": [
-      "מוניטור חי ב-25 מ״מ/שנ׳",
-      "34 קצבים מונפשים כמו במשמרת אמיתית"
+      "אק״ג ממש כמו במוניטור",
+      "34 מקצבי לב מונפשים"
     ],
     "quiz": [
       "לומדים ואז מתרגלים",
@@ -653,8 +653,8 @@
       "P, QRS और T तरंगों का मार्ग समझें"
     ],
     "monitor": [
-      "लाइव मॉनिटर 25 मिमी/से.",
-      "34 चलती ECG स्ट्रिप, बिल्कुल असली जैसी"
+      "मॉनिटर जैसी लाइव ECG",
+      "34 एनिमेटेड हृदय लय"
     ],
     "quiz": [
       "सीखें और तुरंत अभ्यास करें",
@@ -699,8 +699,8 @@
       "Svladaj P, QRS i T val u 5 koraka"
     ],
     "monitor": [
-      "Živi EKG monitor 25 mm/s",
-      "Prati 34 animirana srčana ritma"
+      "EKG kao na monitoru",
+      "34 animirana srčana ritma"
     ],
     "quiz": [
       "Kvizovi s jasnim tumačenjem",
@@ -745,8 +745,8 @@
       "P, QRS és T hullám biztosan, 5 lépésben"
     ],
     "monitor": [
-      "Élő EKG-monitor 25 mm/s",
-      "Figyelj 34 animált szívritmust valós időben"
+      "EKG mint a monitoron",
+      "34 animált szívritmus"
     ],
     "quiz": [
       "Kvízek érthető magyarázattal",
@@ -791,8 +791,8 @@
       "Lihat jalur SA, AV, hingga QRS secara visual"
     ],
     "monitor": [
-      "Monitor EKG 25 mm/detik",
-      "34 irama jantung bergerak seperti aslinya"
+      "EKG seperti di monitor",
+      "34 irama jantung animasi"
     ],
     "quiz": [
       "Kuis Cerdas & Pembahasan",
@@ -837,8 +837,8 @@
       "Osserva l’impulso dal nodo del seno al QRS"
     ],
     "monitor": [
-      "34 ritmi animati a 25 mm/s",
-      "Tracciati realistici dal vivo come sul monitor"
+      "ECG come sul monitor",
+      "34 ritmi cardiaci animati"
     ],
     "quiz": [
       "Capisci subito il perché",
@@ -883,8 +883,8 @@
       "洞結節からQRSまで仕組みを直感的に理解"
     ],
     "monitor": [
-      "25 mm/秒のリアル波形",
-      "34種類のリズムがモニターのように流れる"
+      "リアルな心電図モニター",
+      "34種類の動く心電図波形"
     ],
     "quiz": [
       "解説つきの判読クイズ",
@@ -929,8 +929,8 @@
       "동결절에서 QRS까지 전기 흐름을 직관적으로"
     ],
     "monitor": [
-      "25 mm/s 실시간 모니터",
-      "34가지 리듬 파형을 실제 속도로 확인"
+      "모니터 같은 실시간 심전도",
+      "34가지 움직이는 심장 리듬"
     ],
     "quiz": [
       "바로 이해되는 판독 퀴즈",
@@ -975,8 +975,8 @@
       "Lihat laluan elektrik dari nod SA hingga QRS"
     ],
     "monitor": [
-      "Monitor ECG 25 mm/s",
-      "34 irama jantung bergerak mengikut skala"
+      "ECG seperti di monitor",
+      "34 irama jantung animasi"
     ],
     "quiz": [
       "Kuiz Interaktif & Huraian",
@@ -1021,8 +1021,8 @@
       "Volg bloedstroom en prikkels stap voor stap"
     ],
     "monitor": [
-      "Echte monitorstroken",
-      "34 bewegende ritmes op 25 mm/s"
+      "ECG zoals op de monitor",
+      "34 geanimeerde hartritmes"
     ],
     "quiz": [
       "Eerst begrijpen, dan testen",
@@ -1067,8 +1067,8 @@
       "Følg blodstrømmen gjennom hjertet trinnvis"
     ],
     "monitor": [
-      "EKG som på en monitor",
-      "34 levende rytmer ved 25 mm/s"
+      "EKG som på monitoren",
+      "34 animerte hjerterytmer"
     ],
     "quiz": [
       "Forstå først, øv etterpå",
@@ -1113,8 +1113,8 @@
       "Zobacz przepływ krwi krok po kroku"
     ],
     "monitor": [
-      "Zapisy jak na monitorze",
-      "34 animowane rytmy w tempie 25 mm/s"
+      "EKG jak na monitorze",
+      "34 animowane rytmy serca"
     ],
     "quiz": [
       "Najpierw zrozum, potem ćwicz",
@@ -1159,8 +1159,8 @@
       "Acompanhe o impulso do nó sinusal ao QRS"
     ],
     "monitor": [
-      "34 ritmos a 25 mm/s",
-      "Traçados animados ao vivo como no monitor"
+      "ECG como no monitor",
+      "34 ritmos cardíacos animados"
     ],
     "quiz": [
       "Entenda na hora o porquê",
@@ -1205,8 +1205,8 @@
       "Vê o impulso percorrer do nó sinusal ao QRS"
     ],
     "monitor": [
-      "34 ritmos a 25 mm/s",
-      "Traçados animados ao vivo como no monitor"
+      "ECG como no monitor",
+      "34 ritmos cardíacos animados"
     ],
     "quiz": [
       "Percebe o porquê na hora",
@@ -1251,8 +1251,8 @@
       "Stăpânește undele P, QRS și T în 5 pași"
     ],
     "monitor": [
-      "Monitor ECG live la 25 mm/s",
-      "Urmărește 34 de ritmuri cardiace animate"
+      "ECG ca pe monitor",
+      "34 de ritmuri cardiace animate"
     ],
     "quiz": [
       "Quiz-uri cu explicații clare",
@@ -1297,8 +1297,8 @@
       "Зубцы P, QRS и T по алгоритму из 5 шагов"
     ],
     "monitor": [
-      "Живой монитор ЭКГ 25 мм/с",
-      "34 анимированных сердечных ритма в деле"
+      "ЭКГ как на мониторе",
+      "34 анимированных ритма сердца"
     ],
     "quiz": [
       "Тесты с ясным разбором",
@@ -1343,8 +1343,8 @@
       "Ovládni vlny P, QRS a T v 5 krokoch"
     ],
     "monitor": [
-      "Živý monitor EKG 25 mm/s",
-      "Sleduj 34 animovaných srdcových rytmov"
+      "EKG ako na monitore",
+      "34 animovaných srdcových rytmov"
     ],
     "quiz": [
       "Kvízy s jasným vysvetlením",
@@ -1389,8 +1389,8 @@
       "Spoznaj valove P, QRS in T v 5 korakih"
     ],
     "monitor": [
-      "Živi monitor EKG 25 mm/s",
-      "Spremljaj 34 animiranih srčnih ritmov"
+      "EKG kot na monitorju",
+      "34 animiranih srčnih ritmov"
     ],
     "quiz": [
       "Kvizi z jasno razlago",
@@ -1435,8 +1435,8 @@
       "Följ blodflödet och impulserna steg för steg"
     ],
     "monitor": [
-      "EKG som på en monitor",
-      "34 animerade rytmer i 25 mm/s"
+      "EKG som på monitorn",
+      "34 animerade hjärtrytmer"
     ],
     "quiz": [
       "Förstå först, öva sedan",
@@ -1481,8 +1481,8 @@
       "เข้าใจที่มาของคลื่น P, QRS และ T ชัดเจน"
     ],
     "monitor": [
-      "จอมอนิเตอร์ 25 มม./วินาที",
-      "34 จังหวะหัวใจเคลื่อนไหวเสมือนจริง"
+      "คลื่น ECG เหมือนจอมอนิเตอร์",
+      "34 จังหวะหัวใจแบบเคลื่อนไหว"
     ],
     "quiz": [
       "เรียนก่อน แล้วลองทำโจทย์",
@@ -1527,8 +1527,8 @@
       "Elektriksel uyarıyı dalga dalga kavra"
     ],
     "monitor": [
-      "Canlı 25 mm/sn şeritler",
-      "34 hareketli ritmi monitörde yakından izle"
+      "Gerçek monitör şeritleri",
+      "34 canlı ve akıcı EKG ritmi"
     ],
     "quiz": [
       "Her yanıtta anında açıklama",
@@ -1573,8 +1573,8 @@
       "Як імпульс формує зубці P, QRS і T"
     ],
     "monitor": [
-      "Живий монітор 25 мм/с",
-      "34 анімовані ритми, наче на зміні"
+      "ЕКГ як на моніторі",
+      "34 анімовані ритми серця"
     ],
     "quiz": [
       "Спершу урок, потім тест",
@@ -1619,8 +1619,8 @@
       "P، QRS اور T لہروں کا سفر واضح سمجھیں"
     ],
     "monitor": [
-      "لائیو مانیٹر 25 مم/سیکنڈ",
-      "34 متحرک ردھم، بالکل حقیقی مانیٹر جیسے"
+      "مانیٹر جیسی لائیو ECG",
+      "34 اینیمیٹڈ قلبی ردھم"
     ],
     "quiz": [
       "پہلے سیکھیں، پھر کوئز",
@@ -1665,8 +1665,8 @@
       "Quan sát đường đi điện tim từ nút SA đến QRS"
     ],
     "monitor": [
-      "Monitor ECG Chuẩn 25 mm/s",
-      "34 dạng nhịp tim chạy mượt như thực tế"
+      "ECG như trên máy theo dõi",
+      "34 nhịp tim sinh động"
     ],
     "quiz": [
       "Trắc Nghiệm Kèm Giải Thích",
@@ -1711,8 +1711,8 @@
       "从窦房结到 QRS，直观理解波形由来"
     ],
     "monitor": [
-      "25 mm/s 模拟监护仪",
-      "34 种心律按标准走速流畅呈现"
+      "真实监护仪动态波形",
+      "34种动态心电图心律"
     ],
     "quiz": [
       "边测边懂的互动问答",
@@ -1757,8 +1757,8 @@
       "從竇房結到 QRS，直覺理解波形由來"
     ],
     "monitor": [
-      "25 mm/s 模擬監視器",
-      "34 種心律依標準走速流暢呈現"
+      "真實監護儀動態波形",
+      "34種動態心電圖心律"
     ],
     "quiz": [
       "邊練邊懂的互動測驗",

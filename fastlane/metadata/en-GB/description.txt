@@ -1,4 +1,4 @@
-Get genuinely confident reading ECG rhythm strips—from spotting your first P wave to telling look-alike arrhythmias apart on shift. Rhythmo brings bite-sized lessons, animated 25 mm/s tracings, quizzes and simulated patient cases into one daily game you can practise between lectures, NHS placements or OSCE revision.
+Get genuinely confident reading ECG rhythm strips—from spotting your first P wave to telling look-alike arrhythmias apart on shift. Rhythmo brings bite-sized lessons, animated tracings, quizzes and simulated patient cases into one daily game you can practise between lectures, NHS placements or OSCE revision.
 
 MASTER 5-STEP STRIP READING
 - Start with the ECG grid and cardiac conduction pathway. Identify the P wave, QRS complex and T wave on moving strips, count squares and calculate heart rate.
@@ -7,7 +7,7 @@ MASTER 5-STEP STRIP READING
 
 EXPLORE THE 34-RHYTHM ATLAS
 - Progress from normal sinus rhythms through atrial, junctional and ventricular arrhythmias, cardiac arrest, AV blocks and paced rhythms.
-- Watch simulated monitor strips at 25 mm/s and compare similar patterns side by side—such as atrial fibrillation vs. atrial flutter, or SVT vs. ventricular tachycardia.
+- Watch simulated monitor strips and compare similar patterns side by side—such as atrial fibrillation vs. atrial flutter, or SVT vs. ventricular tachycardia.
 - Open any rhythm card for key diagnostic criteria, causes, clinical findings and field notes aligned with updated 2025/2026 regional resuscitation protocols (including Resuscitation Council UK and ERC guidance).
 
 DECIDE THE NEXT STEP IN 7 CLINICAL CASE DRILLS

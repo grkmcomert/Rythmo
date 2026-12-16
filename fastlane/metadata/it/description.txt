@@ -5,8 +5,8 @@ LETTURA DELL’ECG IN 5 PASSAGGI
 • Segui sempre lo stesso metodo in 5 passaggi: frequenza, regolarità, onde P, intervallo PR e durata del QRS. Ordina gli step, misura sulla striscia e applica il metodo nei quiz.
 • Leggi la spiegazione dopo ogni risposta per fissare l’indizio da cercare la volta successiva.
 
-ATLANTE DI 34 RITMI ANIMATI A 25 MM/S
-Osserva tracciati simulati a 25 mm/s e confronta fianco a fianco aritmie simili. Esplora ritmi sinusali, atriali, giunzionali e ventricolari, arresto cardiaco, blocchi AV e ritmi da pacemaker, tra cui fibrillazione atriale, flutter atriale e tachicardia ventricolare. Ogni scheda include criteri ECG, meccanismo, cause, segni nel paziente, gestione secondo i protocolli regionali di rianimazione 2025/2026 e riferimenti.
+ATLANTE DI 34 RITMI ANIMATI
+Osserva tracciati simulati e confronta fianco a fianco aritmie simili. Esplora ritmi sinusali, atriali, giunzionali e ventricolari, arresto cardiaco, blocchi AV e ritmi da pacemaker, tra cui fibrillazione atriale, flutter atriale e tachicardia ventricolare. Ogni scheda include criteri ECG, meccanismo, cause, segni nel paziente, gestione secondo i protocolli regionali di rianimazione 2025/2026 e riferimenti.
 
 7 CASI CLINICI INTERATTIVI (ALS / ACLS)
 Gestisci pazienti simulati mentre cambiano quadro clinico e monitor. Scegli il passo giusto in casi di arresto con ritmi defibrillabili e non defibrillabili, tachicardie a QRS stretto e largo, fibrillazione atriale rapida, torsione di punta e bradicardia con blocco, con spiegazioni basate sui protocolli regionali di rianimazione 2025/2026.

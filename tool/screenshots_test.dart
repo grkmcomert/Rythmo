@@ -311,6 +311,13 @@ void main() {
         }
       }
 
+      if (_onlyShot == 3) {
+        await save(3, caption('monitor'), await show(RhythmDetailScreen(r: rhythmById('vt')!), textScale: 0.88));
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 3));
+        return;
+      }
+
       if (_onlyShot == 5) {
         final field = await show(RhythmDetailScreen(r: rhythmById('vf')!), textScale: 0.88, topInset: 30, then: () async {
           await tester.tap(find.text(t('Sahada', 'Field')).hitTestable());

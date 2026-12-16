@@ -5,8 +5,8 @@ LECTURA DE TIRA DE ECG EN 5 PASOS
 • Aplica siempre el mismo método en 5 pasos: frecuencia, regularidad, ondas P, intervalo PR y anchura del QRS. Ordena los pasos, mide en la tira y practica con preguntas interactivas.
 • Revisa la explicación después de cada respuesta para recordar en qué pista fijarte la próxima vez.
 
-ATLAS DE 34 RITMOS ANIMADOS A 25 MM/S
-Observa tiras simuladas a 25 mm/s y compara lado a lado ritmos parecidos. Recorre ritmos sinusales, auriculares, de la unión y ventriculares, parada cardíaca, bloqueos AV y ritmos de marcapasos, incluyendo fibrilación auricular, aleteo auricular y taquicardia ventricular. Cada ficha detalla criterios, mecanismo, causas, hallazgos clínicos, actuación según los protocolos regionales de reanimación 2025/2026 y referencias.
+ATLAS DE 34 RITMOS ANIMADOS
+Observa tiras simuladas y compara lado a lado ritmos parecidos. Recorre ritmos sinusales, auriculares, de la unión y ventriculares, parada cardíaca, bloqueos AV y ritmos de marcapasos, incluyendo fibrilación auricular, aleteo auricular y taquicardia ventricular. Cada ficha detalla criterios, mecanismo, causas, hallazgos clínicos, actuación según los protocolos regionales de reanimación 2025/2026 y referencias.
 
 7 CASOS CLÍNICOS INTERACTIVOS (SVA / ACLS)
 Toma decisiones en tiempo real mientras cambian el paciente simulado y el monitor. Entrena escenarios de parada cardíaca con ritmos desfibrilables y no desfibrilables, taquicardias de QRS estrecho y ancho, fibrilación auricular rápida, torsades de pointes y bradicardia con bloqueo, alineados con los protocolos regionales de reanimación 2025/2026.

@@ -2,11 +2,11 @@ Regarde le tracé au moniteur, identifie le rythme cardiaque et découvre l’in
 
 MAÎTRISE LA LECTURE DE L’ECG EN 5 ÉTAPES
 • Repère-toi sur le quadrillage de l’électrocardiogramme, calcule la fréquence cardiaque et identifie l’onde P, le complexe QRS et l’onde T directement sur le tracé.
-• Applique toujours la même méthode en 5 étapes : fréquence, régularité, ondes P, intervalle PR et largeur du QRS. Remets les étapes dans l’ordre, mesure sur la bande et mets la méthode en pratique dans les quiz.
+• Applique toujours la même méthode en 5 étapes: fréquence, régularité, ondes P, intervalle PR et largeur du QRS. Remets les étapes dans l’ordre, mesure sur la bande et mets la méthode en pratique dans les quiz.
 • Lis une explication claire après chaque réponse pour retenir le détail à repérer au prochain tracé.
 
-ATLAS DE 34 RYTHMES ANIMÉS À 25 MM/S
-Observe des tracés de moniteur simulés à 25 mm/s et compare côte à côte des arythmies faciles à confondre. Explore les rythmes sinusaux, auriculaires, jonctionnels et ventriculaires, l’arrêt cardiaque, les blocs AV et les rythmes stimulés (pacemaker), dont la fibrillation auriculaire, le flutter auriculaire et la tachycardie ventriculaire. Chaque fiche regroupe critères ECG, mécanisme, causes, signes cliniques, notes de conduite selon les protocoles régionaux de réanimation 2025/2026 et références.
+ATLAS DE 34 RYTHMES ANIMÉS
+Observe des tracés de moniteur simulés et compare côte à côte des arythmies faciles à confondre. Explore les rythmes sinusaux, auriculaires, jonctionnels et ventriculaires, l’arrêt cardiaque, les blocs AV et les rythmes stimulés (pacemaker), dont la fibrillation auriculaire, le flutter auriculaire et la tachycardie ventriculaire. Chaque fiche regroupe critères ECG, mécanisme, causes, signes cliniques, notes de conduite selon les protocoles régionaux de réanimation 2025/2026 et références.
 
 7 CAS CLINIQUES INTERACTIFS (ACLS / SVA)
 Suis des patients simulés dont l’état clinique et le moniteur évoluent en temps réel. Prends tes décisions face à un arrêt cardiaque avec rythme choquable ou non choquable, une tachycardie à QRS fin ou large, une fibrillation auriculaire rapide, une torsade de pointes et une bradycardie avec bloc. Chaque choix est suivi d’une explication alignée sur les protocoles régionaux de réanimation 2025/2026.
@@ -14,7 +14,7 @@ Suis des patients simulés dont l’état clinique et le moniteur évoluent en t
 DES MODES DE RÉVISION ADAPTÉS À TON HORAIRE
 • Choisis des séries mixtes ou cible les rythmes rapides, lents, irréguliers, les blocs, les QRS larges ou les rythmes choquables.
 • Relève le rythme du jour, révise tes erreurs par répétition espacée et consulte l’aide-mémoire de poche.
-• Teste tes réflexes en mode examen : 20 questions en 12 minutes sans indice.
+• Teste tes réflexes en mode examen: 20 questions en 12 minutes sans indice.
 
 GARDE LA MOTIVATION EN JOUANT
 Identifie un maximum de rythmes en 60 secondes! Enchaîne les bonnes réponses, maintiens ta série quotidienne, accumule XP, étoiles, badges et cartes de rythmes, ouvre le coffre des défis du jour et grimpe dans les ligues hebdomadaires de Bronze à Diamant. Disponible en 37 langues.

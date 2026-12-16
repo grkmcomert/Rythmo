@@ -7,7 +7,7 @@ NAUČI SE BRATI EKG V 5 KORAKIH
 
 ATLAS 34 ANIMIRANIH SRČNIH RITMOV
 - Od sinusnih ritmov napreduj do preddvornih, junkcijskih in prekatnih ritmov, srčnega zastoja, AV-blokov ter elektrostimuliranih ritmov.
-- Predvajaj simulirane zapise EKG s hitrostjo 25 mm/s in primerjaj podobne vzorce drugega ob drugem, na primer atrijsko fibrilacijo in atrijsko undulacijo.
+- Predvajaj simulirane zapise EKG s hitrostjo in primerjaj podobne vzorce drugega ob drugem, na primer atrijsko fibrilacijo in atrijsko undulacijo.
 - Vsaka kartica ritma vključuje merila za prepoznavanje, vzroke, možne znake pri bolniku, napotke za prakso in strokovne vire.
 
 7 KLINIČNIH PRIMEROV IN PROTOKOLI 2025/2026
