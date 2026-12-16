@@ -145,16 +145,17 @@ void main() {
     expect(greece.guideline, 'erc');
     expect(Uri.parse(greece.source!.url).host, 'eekaa.org');
 
-    for (final (country, host) in [
-      ('FI', 'www.kaypahoito.fi'),
-      ('MY', 'www.moh.gov.my'),
-      ('TH', 'thaicpr.org'),
-      ('IL', 'www.mdais.org'),
-      ('BD', 'hospitaldghs.gov.bd'),
+    for (final (country, host, expectedGuideline) in [
+      ('FI', 'www.kaypahoito.fi', 'erc'),
+      ('MY', 'www.moh.gov.my', 'aha'),
+      ('TH', 'thaicpr.org', 'aha'),
+      ('IL', 'www.mdais.org', 'aha'),
+      ('BD', 'hospitaldghs.gov.bd', 'aha'),
+      ('NO', 'www.nrr.org', 'nrr'),
     ]) {
       final region = detectProtocolRegion(country)!;
       expect(region.id, country.toLowerCase());
-      expect(region.guideline, isNull, reason: country);
+      expect(region.guideline, expectedGuideline, reason: country);
       expect(Uri.parse(region.source!.url).host, host, reason: country);
     }
   });
@@ -235,18 +236,18 @@ void main() {
     ));
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
-    expect(find.text('Which country do you work in?'), findsOneWidget);
+    expect(find.text('Which country are you in?'), findsOneWidget);
     final vietnam = find.byKey(const ValueKey('protocol-region-vn'));
     await tester.scrollUntilVisible(vietnam, 300);
     expect(find.descendant(of: vietnam, matching: find.byType(IconButton)), findsOneWidget);
     await tester.tap(find.text('Việt Nam'));
     await tester.pumpAndSettle();
     expect(Progress.i.protocol, 'vn');
-    expect(currentProtocol, isNull);
+    expect(currentProtocol, 'aha');
     expect(needsProtocolCountry, isFalse);
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
-    expect(find.text('Which country do you work in?'), findsNothing);
+    expect(find.text('Which country are you in?'), findsNothing);
   });
 
   test('her bölgenin bayrağı var; AB bayrağı ve ülke bayrakları doğru', () {
@@ -277,7 +278,7 @@ void main() {
 
   test('ülkeler doğru kılavuza gider', () {
     const want = {
-      'tr': 'erc', 'de': 'erc', 'fr': 'erc', 'it': 'erc', 'es': 'erc', 'pl': 'erc', 'se': 'erc', 'ua': null, 'no': null, 'my': null, 'pk': null, 'hr': 'erc', 'si': 'erc', 'gb': 'erc', //
+      'tr': 'erc', 'de': 'erc', 'fr': 'erc', 'it': 'erc', 'es': 'erc', 'pl': 'erc', 'se': 'erc', 'ua': 'erc', 'no': 'nrr', 'fi': 'erc', 'hu': 'erc', 'my': 'aha', 'pk': 'aha', 'bd': 'aha', 'th': 'aha', 'il': 'aha', 'vn': 'aha', 'hr': 'erc', 'si': 'erc', 'gb': 'erc', //
       'ie': 'erc', 'ru': 'erc', 'us': 'aha', 'ca': 'aha', 'mx': 'aha', 'ar': 'aha', 'br': 'aha', 'sa': 'aha', 'eg': 'aha', //
       'in': 'aha', 'cn': 'aha', 'tw': 'aha', 'sg': 'aha', 'jp': 'jrc', 'kr': 'kacpr', 'au': 'anzcor', 'nz': 'anzcor',
     };
@@ -292,15 +293,14 @@ void main() {
     expect(isProtocolValue(3), isFalse);
   });
 
-  test('her kılavuzun ilaç zamanlaması dolu; AHA ve ERC tüm satırlarda dolu', () {
-    for (final row in kProtocolRows.take(3)) {
+  test('her kılavuz tüm satırlarda eksiksiz dolu; hiçbir bölgede null kılavuz yok', () {
+    for (final r in kProtocolRegions) {
+      expect(r.guideline, isNotNull, reason: r.id);
+    }
+    for (final row in kProtocolRows) {
       for (final g in kGuidelines) {
         expect(row.values[g], isNotNull, reason: '${row.topic} / $g');
       }
-    }
-    for (final row in kProtocolRows) {
-      expect(row.values['aha'], isNotNull);
-      expect(row.values['erc'], isNotNull);
     }
   });
 }

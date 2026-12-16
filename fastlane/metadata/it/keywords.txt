@@ -1,1 +1,1 @@
-elettrocardiogramma,ekg,corso,aritmia,cardiaco,cuore,infermiere,tachicardia,fibrillazione,duolingo
+duolingo,ekg,elettrocardiogramma,cardiologia,infermieristica,medicina,soccorso,118,blsd,acls,ritmo

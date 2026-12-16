@@ -744,8 +744,6 @@
   "eba2fc1d": "Nella torsione di punta l'ampiezza del QRS resta sempre costante.",
   "853d3763": "Un paziente con QT prolungato ha brevi episodi di torsione di punta che si interrompono spontaneamente. Quale farmaco può aiutare a prevenire un nuovo episodio?",
   "9cc35ded": "Solfato di magnesio",
-  "e5cff619": "Adenosina",
-  "67a0e76d": "Atropina",
   "0ed0003b": "Il solfato di magnesio EV può aiutare a prevenire le recidive di torsione di punta con QT lungo. Evita i farmaci che prolungano ulteriormente il QT, come l’amiodarone.",
   "1035bad4": "Un andamento che ruota attorno alla linea di base, associato a un QT prolungato, suggerisce una torsione di punta.",
   "fe0a6a47": "Un QT prolungato può rendere instabile l’attivazione ventricolare.",
@@ -1102,5 +1100,7 @@
   "16b39b92": "Questo ritmo di arresto cardiaco non è defibrillabile.",
   "93e5f539": "La defibrillazione si usa per trattare la fibrillazione ventricolare e la tachicardia ventricolare senza polso.",
   "9b5a81b1": "Esegui una RCP di qualità, somministra adrenalina e cerca le cause reversibili.",
-  "16d5b315": "Se il ritmo evolve in fibrillazione ventricolare o in tachicardia ventricolare senza polso, eroga uno shock asincrono."
+  "16d5b315": "Se il ritmo evolve in fibrillazione ventricolare o in tachicardia ventricolare senza polso, eroga uno shock asincrono.",
+  "9514c33c": "60-100 bpm",
+  "a20cf57b": "20-40 bpm"
 }

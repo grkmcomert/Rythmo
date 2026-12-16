@@ -1,30 +1,30 @@
 {
   "name": "Rhythmo: Uči EKG kroz igru",
-  "subtitle": "Prepoznavanje srčanih ritmova",
-  "keywords": "aritmija,kardiologija,medicina,sestrinstvo,hitna,tahikardija,fibrilacija,monitor,elektrokardiogram",
-  "promotional_text": "Očitaj EKG, prepoznaj ritam i otkrij što ga odaje. Vježbaj uz animirane zapise, kratke kvizove, atlas s 34 ritma i interaktivne kliničke slučajeve.",
-  "description": "Prati zapis EKG-a na monitoru, prepoznaj ritam i saznaj po čemu ga možeš prepoznati. Rhythmo u jednoj igri spaja tumačenje EKG-a, kvizove o ritmovima i interaktivne kliničke slučajeve. Za vježbu je dovoljno i nekoliko minuta. Počni s prvim zapisom ili se vrati obrascima koje želiš bolje prepoznavati.\n\nNAUČI ČITATI EKG\n- Upoznaj mrežu na papiru za EKG i provodni sustav srca. Pronađi P-val, QRS-kompleks i T-val na traci, prebroji kvadratiće i izračunaj srčanu frekvenciju.\n- Svaki put provjeri istih pet obilježja. Obrati pozornost na frekvenciju, pravilnost ritma, P-valove, PR-interval i širinu QRS-kompleksa. Zatim poredaj korake i primijeni ih na zadatke s animiranim zapisima.\n- Nakon svakog odgovora dobivaš objašnjenje. Pogledaj koji ti je znak promaknuo i pokušaj ponovno kad se pitanje vrati.\n\nISTRAŽI ATLAS S 34 SRČANA RITMA\n- Kreni od sinusnih ritmova, upoznaj atrijske, junkcijske i ventrikulske ritmove, a zatim prouči srčani zastoj, AV-blokove i elektrostimulirane ritmove.\n- Pokreni simulirane zapise na monitoru pri brzini od 25 mm/s. Usporedi slične obrasce jedan uz drugi i istraži različite oblike odabranih ritmova.\n- Na kartici pojedinog ritma pronađi kriterije za prepoznavanje, uzroke, moguće znakove kod bolesnika, napomene za rad na terenu i izvore. Prouči primjere poput fibrilacije atrija, undulacije atrija, ventrikulske tahikardije i aritmije torsades de pointes.\n\nODLUČI ŠTO DALJE U 7 KLINIČKIH SLUČAJEVA\nU simulaciji se mijenjaju stanje bolesnika i zapis na monitoru, a ti odlučuješ kako postupiti. Vježbaj na primjerima srčanog zastoja s ritmovima za koje je defibrilacija indicirana i onima za koje nije, tahikardije s uskim i širokim QRS-kompleksima, fibrilacije atrija s brzim odgovorom klijetki, produljenog QT-intervala s aritmijom torsades de pointes i bradikardije sa srčanim blokom. Nakon svake odluke dobivaš objašnjenje.\n\nODABERI KAKO ŽELIŠ VJEŽBATI\n- Odaberi mješovita pitanja ili se usredotoči na brze ritmove, spore ritmove i blokove, nepravilne ritmove, široke QRS-komplekse ili prepoznavanje ritmova za defibrilaciju.\n- Ritam dana donosi izazov s jednom trakom. U pregledu pogrešaka ponavljaj u razmacima obrasce koji su ti promaknuli. Na džepnoj kartici osvježi znanje o ključnim obilježjima obrađenih ritmova.\n- Kad poželiš vježbati bez pomoći, pokreni ispit. Za 20 pitanja imaš 12 minuta, a nakon ispita možeš pregledati rezultat.\n\nVJEŽBAJ IZ DANA U DAN\nKoliko ritmova možeš prepoznati u 60 sekundi? Niži točne odgovore i osvajaj bodove iskustva (XP), zvjezdice i značke. Dovrši dnevne zadatke kako bi se otvorila škrinja s nagradama, održavaj niz dana učenja i napreduj u tjednim ligama od brončane do dijamantne. Nakon svake dovršene lekcije u tvoju zbirku stižu kartice ritmova.\n\nZa studente sestrinstva i medicine, tehničare hitne medicinske službe, paramedike i sve koji žele vježbati prepoznavanje srčanih ritmova. Rhythmo je edukativna simulacija.\n\nPravila privatnosti: https://grkmcomert.github.io/rythmo/privacy.html\nUvjeti korištenja (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-  "release_notes": "Atlas ritmova sada obuhvaća 34 ritma. Nove vježbe čitanja EKG-a, usporedni prikazi i interaktivni klinički slučajevi pomažu ti primijeniti znanje o ritmovima.",
+  "subtitle": "Srčani ritmovi, kviz i ACLS",
+  "keywords": "duolingo,ecg,aritmija,kardiologija,medicina,sestrinstvo,hitna,tahikardija,bls,cpr,icu,nclex,afib,kpr",
+  "promotional_text": "Prepoznaj srčani ritam u trenu. Vježbaj čitanje EKG-a u 5 koraka, 34 animirana ritma, 7 kliničkih slučajeva i ažurirane regionalne protokole 2025./2026.",
+  "description": "Prati animirani zapis EKG-a na monitoru, prepoznaj srčani ritam i odmah saznaj po čemu ga možeš razlikovati. Rhythmo u jednoj igri spaja tumačenje EKG-a, kratke kvizove o aritmijama i interaktivne kliničke slučajeve. Dovoljno je nekoliko minuta dnevno da izgradiš sigurnost u očitavanju EKG-a.\n\nNAUČI ČITATI EKG U 5 KORAKA\n- Upoznaj mrežu na papiru za EKG i provodni sustav srca. Pronađi P-val, QRS-kompleks i T-val na traci, prebroji kvadratiće i izračunaj srčanu frekvenciju.\n- Svaki put primijeni istih pet koraka: frekvencija, pravilnost ritma, P-valovi, PR-interval i širina QRS-kompleksa. Zatim vježbaj na animiranim zapisima.\n- Nakon svakog odgovora dobivaš jasno objašnjenje koje ti pokazuje ključni znak ritma.\n\nATLAS S 34 ANIMIRANA SRČANA RITMA\n- Kreni od sinusnih ritmova, nastavi s atrijskim, junkcijskim i ventrikulskim aritmijama te prouči srčani zastoj, AV-blokove i elektrostimulirane ritmove.\n- Pokreni realistične simulirane zapise pri brzini od 25 mm/s i usporedi slične obrasce jedan uz drugi, poput fibrilacije atrija i undulacije atrija.\n- Svaka kartica ritma sadrži kriterije prepoznavanja, uzroke, moguće znakove kod bolesnika, napomene iz prakse i stručne izvore.\n\n7 KLINIČKIH SLUČAJEVA I PROTOKOLI 2025./2026.\nU 7 interaktivnih simulacija mijenjaju se stanje bolesnika i zapis na monitoru, a ti odlučuješ o sljedećem koraku uz ažurirane regionalne protokole reanimacije 2025./2026. (ERC/AHA za ACLS, BLS i KPR). Vježbaj srčani zastoj s defibrilabilnim i nedefibrilabilnim ritmovima, tahikardiju s uskim i širokim QRS-kompleksima, fibrilaciju atrija s brzim odgovorom klijetki, produljeni QT-interval s aritmijom torsades de pointes i bradikardiju sa srčanim blokom.\n\nVJEŽBAJ SVAKI DAN I NAPREDUJ\n- Koliko ritmova možeš prepoznati u 60 sekundi? Testiraj brzinu i sruši vlastiti rekord.\n- Održavaj dnevni niz, osvajaj XP, zvjezdice i značke, rješavaj dnevne zadatke i napreduj u tjednim ligama od brončane do dijamantne.\n- Isprobaj ritam dana, ponavljaj pogreške u razmacima, koristi džepnu karticu ili pokreni ispitni način (20 pitanja u 12 minuta bez pomoći).\n\nRhythmo podržava 37 jezika i idealan je za studente medicine i sestrinstva, tehničare hitne medicinske službe, paramedike, sestre na intenzivnoj njezi i polaznike ACLS tečajeva. Rhythmo je edukativna simulacija.\n\nPravila privatnosti: https://grkmcomert.github.io/rythmo/privacy.html\nUvjeti korištenja (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Novo u ovom ažuriranju:\n• Podrška za 37 jezika za studente i zdravstvene djelatnike širom svijeta.\n• Ažurirani regionalni protokoli reanimacije 2025./2026. za vježbanje ACLS-a i KPR-a.\n• Atlas s 34 animirana ritma pri brzini od 25 mm/s i usporedni prikaz zapisa.\n• 7 interaktivnih kliničkih slučajeva s objašnjenjima nakon svake odluke.",
   "captions": [
     [
-      "Uči EKG kroz igru",
-      "Kratke i zabavne lekcije, 5 minuta dnevno"
+      "Uči EKG s lakoćom",
+      "Kratke lekcije od 5 minuta dnevno"
     ],
     [
-      "Zapisi kao na monitoru",
+      "Zapisi kao na pravom monitoru",
       "34 ritma pri brzini od 25 mm/s"
     ],
     [
-      "Prvo nauči, zatim riješi kviz",
-      "Prvo objašnjenje, zatim pitanja"
+      "Prvo shvati, zatim vježbaj",
+      "Jasno objašnjenje nakon svakog pitanja"
     ],
     [
-      "Osvajaj XP i skupljaj zvjezdice",
-      "Održavaj niz i otključavaj značke"
+      "Prati svoj napredak",
+      "Čuvaj dnevni niz i skupljaj XP i značke"
     ],
     [
-      "Popni se na ljestvici",
-      "Svaki tjedan odmjeri snage s drugima"
+      "Napreduj iz tjedna u tjedan",
+      "Penji se u ligama od bronce do dijamanta"
     ]
   ]
 }

@@ -25,6 +25,12 @@ void main() {
       (jsonDecode(File('i18n/rework_catalog.json').readAsStringSync()) as List)
           .cast<Map<String, dynamic>>();
   final drafts = <String, Map<String, Object?>>{};
+  const newlyPublished = {
+    'bn', 'ca', 'cs', 'da', 'el', 'fi', 'he', 'hr', 'hu', 'ms',
+    'nb', 'pt-PT', 'ro', 'sk', 'sl', 'th', 'uk', 'ur', 'vi',
+  };
+  Map<String, Object?> localeStrings(String code) =>
+      drafts[code] ?? readMap('assets/i18n/$code.json');
   setUpAll(() {
     for (final code in kDraftCatalogCodes) {
       drafts[code] = {
@@ -71,7 +77,7 @@ void main() {
       'vi': ('bật SYNC', 'tắt SYNC'),
     };
     for (final entry in actions.entries) {
-      final strings = drafts[entry.key]!;
+      final strings = localeStrings(entry.key);
       final (enable, disable) = entry.value;
       expect(strings['5ddaf458'], contains(enable), reason: entry.key);
       // In Thai the word for "on" (เปิด) contains the letters in "off" (ปิด).
@@ -96,13 +102,13 @@ void main() {
       'vi': (potassium: 'kali', calcium: 'canxi'),
     };
     for (final MapEntry(key: code, value: words) in terms.entries) {
-      final strings = drafts[code]!;
-      for (final key in ['27cb9423', '37ad88e8', '1b780a28', '0975b847', 'c979da3f']) {
+      final strings = localeStrings(code);
+      for (final key in ['8b60b733', '37ad88e8', '0975b847', 'c979da3f']) {
         final value = (strings[key] as String).toLowerCase();
         expect(value, contains(words.potassium), reason: '$code/$key');
         expect(value, isNot(contains(words.calcium)), reason: '$code/$key');
       }
-      expect(strings['f0b33957'], contains(words.calcium), reason: code);
+      expect(strings['656df4cd'], contains(words.calcium), reason: code);
     }
   });
 
@@ -119,10 +125,10 @@ void main() {
       'uk': 'несинхронізований', 'ur': 'غیر سنکرونائزڈ',
       'vi': 'không đồng bộ',
     };
-    expect(unsynchronized.keys, unorderedEquals(drafts.keys));
-    for (final code in drafts.keys) {
+    expect(unsynchronized.keys, unorderedEquals(newlyPublished));
+    for (final code in newlyPublished) {
       for (final key in ['88e0a320', '36dbef34']) {
-        expect(drafts[code]![key], contains(unsynchronized[code]!),
+        expect(localeStrings(code)[key], contains(unsynchronized[code]!),
             reason: '$code/$key');
       }
     }

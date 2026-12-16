@@ -1,0 +1,22 @@
+Lær å tolke EKG med noen minutters spilling hver dag. I Rhythmo starter du med en kort leksjon og øver deretter med animerte 25 mm/s EKG-strimler og spørsmål. Du får en tydelig forklaring etter hvert svar, tjener XP og går videre sammen med Pulsi.
+
+TOLK EKG I FEM TRINN
+• Lær å lese rutene på EKG-papiret, regne ut hjertefrekvensen og skille mellom P-bølgen, QRS-komplekset og T-bølgen.
+• Gå systematisk gjennom fem trinn: hjertefrekvens, regelmessighet, P-bølger, PR-intervall og QRS-bredde.
+• Start med normal sinusrytme og lær å gjenkjenne atrieflimmer, atrieflutter, SVT, ventrikkeltakykardi, hjertestans og AV-blokk.
+
+RYTMEATLAS MED 34 HJERTERYTMER VED 25 MM/S
+Fullfør leksjoner for å samle nye rytmekort. Atlaset inneholder 34 rytmer med simulerte monitorstrimler ved 25 mm/s, slik at du kan sammenligne lignende arytmier side om side. Hvert kort viser kjennetegn, mekanismer, årsaker, symptomer, praktiske råd og kilder.
+
+7 INTERAKTIVE PASIENTFORLØP & 2025/2026 PROTOKOLLER
+Både pasientens tilstand og EKG-strimmelen endrer seg underveis. Velg neste tiltak ved sjokkbar og ikke-sjokkbar hjertestans, smal- og bredkomplekstakykardi, rask atrieflimmer, torsades de pointes og bradykardi med hjerteblokk – oppdatert i tråd med regionale 2025/2026 gjenopplivingsprotokoller (som ERC, AHA og AHLR).
+
+ØV I DITT EGET TEMPO
+• Prøv dagens rytme, repeter feil med jevne mellomrom, eller slå raskt opp på lommekortet.
+• Test deg i eksamensmodus med 20 spørsmål på 12 minutter uten hint.
+• Hvor mange rytmer kjenner du igjen på 60 sekunder? Bygg komboer, hold øvingsrekken i gang, fullfør daglige oppdrag, åpne belønningskisten og rykk opp fra bronse til diamant i ukeligaene. Nå på 37 språk.
+
+Laget for studenter i medisin, sykepleie og paramedisin, ambulansepersonell, AHLR/ACLS-deltakere og alle som vil mestre EKG-tolkning. Rhythmo er en simulering for opplæring – følg alltid gjeldende retningslinjer og lokale prosedyrer i klinisk praksis.
+
+Personvern: https://grkmcomert.github.io/rythmo/privacy.html
+Bruksvilkår (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

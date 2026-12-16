@@ -25,6 +25,7 @@ Future<void> advanceDemoTeaching(WidgetTester tester) async {
 }
 
 Future<void> selectDemoAnswer(WidgetTester tester) async {
+  await tester.pump(const Duration(milliseconds: 400));
   final lesson = tester.state(find.byType(LessonScreen)) as dynamic;
   final answer = lesson.debugAnswerText as String;
   final answerIndex = lesson.debugAnswerIndex as int;
@@ -39,9 +40,14 @@ Future<void> selectDemoAnswer(WidgetTester tester) async {
     _ => [find.byKey(ValueKey('lesson-option-$answerIndex'))],
   };
   for (final option in options) {
-    await tester.scrollUntilVisible(option, 100, scrollable: viewport);
+    await tester.scrollUntilVisible(option, 120, scrollable: viewport);
     await tester.pump();
-    await tester.tap(option);
+    await tester.ensureVisible(option);
+    await tester.pump();
+    final target = (kind == QKind.comparison || kind == QKind.stripPick)
+        ? tester.getTopLeft(option) + const Offset(24, 24)
+        : tester.getCenter(option);
+    await tester.tapAt(target);
     await tester.pump();
   }
 }

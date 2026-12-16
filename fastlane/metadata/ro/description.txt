@@ -1,0 +1,24 @@
+Urmărește traseul ECG animat pe monitor, identifică ritmul cardiac și află imediat indiciul care face diferența. Rhythmo combină lecții scurte, quiz-uri de aritmii și simulări clinice interactive pentru ca în câteva minute pe zi să citești ECG cu încredere.
+
+ÎNVAȚĂ SĂ CITEȘTI ECG ÎN 5 PAȘI
+- Urmărește propagarea impulsului electric prin inimă, identifică unda P, complexul QRS și unda T, apoi calculează frecvența cardiacă.
+- Aplică de fiecare dată aceeași metodă în 5 pași: frecvența, regularitatea ritmului, undele P, intervalul PR și durata complexului QRS.
+- După fiecare răspuns primești o explicație clară, astfel încât să reții ușor criteriile fiecărui ritm.
+
+ATLAS CU 34 DE RITMURI ANIMATE
+- Începe cu ritmurile sinusale și avansează la aritmiile atriale, joncționale și ventriculare, stopul cardiac, blocurile AV și ritmurile stimulate.
+- Compară alăturat trasee simulate realiste la 25 mm/s, precum fibrilația atrială și flutterul atrial.
+- Fiecare fișă include semnele distinctive, cauzele, posibilele manifestări clinice, observații practice și surse de specialitate.
+
+7 CAZURI CLINICE ȘI PROTOCOALE 2025/2026
+În cele 7 simulări interactive, starea pacientului și traseul de pe monitor evoluează în timp real. Ia decizii conform protocoalelor regionale de resuscitare 2025/2026 actualizate (ERC/AHA pentru ACLS, BLS și RCP) și primește explicații la fiecare pas. Exersează stopul cardiac cu ritm șocabil sau neșocabil, tahicardia cu complexe QRS înguste sau largi, fibrilația atrială cu răspuns ventricular rapid, torsada vârfurilor cu QT prelungit și bradicardia cu bloc cardiac.
+
+EXERSEAZĂ ZILNIC ȘI PROGRESEAZĂ
+- Câte ritmuri recunoști în 60 de secunde? Testează-ți viteza și depășește-ți recordul.
+- Păstrează-ți seria zilnică, câștigă XP, stele, insigne și fișe de ritm, finalizează misiunile zilnice și urcă de la Bronz la Diamant în ligile săptămânale.
+- Încearcă ritmul zilei, reia greșelile la intervale de timp, consultă fișa de buzunar sau testează-te în modul examen (20 de întrebări în 12 minute, fără indicii).
+
+Disponibil în 37 de limbi, Rhythmo este o simulare educațională pentru studenții la medicină și asistență medicală, paramedici, personalul din urgențe și ATI și cursanții ACLS.
+
+Politica de confidențialitate: https://grkmcomert.github.io/rythmo/privacy.html
+Condiții de utilizare (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

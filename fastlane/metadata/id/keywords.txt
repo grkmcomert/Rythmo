@@ -1,1 +1,1 @@
-ecg,elektrokardiogram,aritmia,jantung,perawat,keperawatan,paramedis,takikardia,kedokteran,duolingo
+duolingo,aritmia,elektrokardiogram,strip,monitor,keperawatan,kedokteran,paramedis,acls,bls,cpr,afib

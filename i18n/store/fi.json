@@ -1,0 +1,30 @@
+{
+  "name": "Rhythmo: Opi EKG:tä pelaamalla",
+  "subtitle": "Sydänrytmi, arytmia & ECG-visa",
+  "keywords": "duolingo,rytmihäiriö,sydän,hoitaja,ensihoitaja,lääketiede,elvytys,kardiologia,acls,bls,erc,teho",
+  "promotional_text": "Harjoittele päivittäin liikkuvilla 25 mm/s EKG-käyrillä, 34 rytmillä, 7 potilastapauksella ja 2025/2026 elvytyssuosituksilla. Tee EKG:n oppimisesta hauskaa!",
+  "description": "Seuraa liikkuvaa EKG-käyrää näytöllä ja tunnista sydämen rytmi. Mistä sen tunnistaa? Rhythmo selittää jokaisen vastauksen jälkeen tärkeimmät tuntomerkit. Lyhyt oppitunti tai testi mahtuu helposti vaikka kahvitaukoon.\n\nOPI TULKITSEMAAN EKG:TÄ VIIDESSÄ VAIHEESSA\n• Seuraa sähköisen impulssin kulkua sydämessä, tunnista P-aalto, QRS-kompleksi ja T-aalto sekä laske syke ruutujen avulla.\n• Tarkista aina viisi keskeistä asiaa: syke, rytmin säännöllisyys, P-aallot, PQ-aika (PR-aika) ja QRS-kompleksin leveys.\n• Saat selkeän perustelun heti jokaisen vastauksen jälkeen.\n\n34 SYDÄMEN RYTMIÄ NOPEUDELLA 25 MM/S\nVertaa simuloituja 25 mm/s EKG-käyriä rinnakkain. Miten eteisvärinä eroaa eteislepatuksesta? Etene sinusrytmistä SVT:hen, kammiotakykardiaan, sydänpysähdykseen, eteis-kammiokatkoksiin ja tahdistettuihin rytmeihin. Rytmikortit sisältävät tuntomerkit, mekanismit, syyt, oireet, käytännön vinkit ja lähteet.\n\n7 POTILASTAPAUSTA & 2025/2026 ELVYTYSPROTOKOLLAT\nHarjoittele kliinistä päätöksentekoa 7 simuloidussa potilastapauksessa, joissa potilaan tila ja EKG muuttuvat. Mukana on defibrilloitava ja ei-defibrilloitava sydänpysähdys, kapea- ja leveäkompleksinen takykardia, nopea eteisvärinä, kääntyvien kärkien takykardia ja sydänkatkokseen liittyvä bradykardia – päivitettyjen alueellisten 2025/2026 elvytyssuositusten (kuten ERC ja AHA) mukaisesti.\n\nHARJOITTELE OMAAN TAHTIIN\n• Kokeile päivän rytmiä, kertaa virheitäsi sopivin väliajoin ja tarkista tuntomerkit taskukortista.\n• Testaa osaamisesi koetilassa: 20 kysymystä 12 minuutissa ilman vihjeitä.\n• Montako rytmiä tunnistat 60 sekunnissa? Kasvata harjoitteluputkea, kerää XP-pisteitä, tähtiä, merkkejä ja rytmikortteja, tee päivän tehtävät ja etene viikkoliigoissa pronssista timanttiin. Saatavilla 37 kielellä.\n\nOpetuskäyttöön tarkoitettu simulaatio lääketieteen ja hoitotyön opiskelijoille, sairaanhoitajille, ensihoitajille, päivystys- ja teho-osastojen ammattilaisille sekä kaikille EKG:n tulkintaa harjoitteleville.\n\nTietosuojakäytäntö: https://grkmcomert.github.io/rythmo/privacy.html\nKäyttöehdot (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Nyt saatavilla 37 kielellä päivitettyjen alueellisten 2025/2026 elvytysprotokollien (ERC/AHA) kera. Harjoittele 34 rytmiä 25 mm/s nopeudella ja 7 vuorovaikutteista potilastapausta.",
+  "captions": [
+    [
+      "Opi EKG:tä pelaamalla",
+      "Lyhyet ja innostavat 5 min oppitunnit"
+    ],
+    [
+      "EKG kuin monitorissa",
+      "34 liikkuvaa rytmiä 25 mm/s nopeudella"
+    ],
+    [
+      "Ymmärrä ensin, testaa sitten",
+      "Selkeä selitys ennen jokaista visaa"
+    ],
+    [
+      "Ansaitse XP:tä ja tähtiä",
+      "Pidä putki käynnissä ja kerää merkkejä"
+    ],
+    [
+      "Nouse viikkoliigassa",
+      "Harjoittele ja kisaa muiden kanssa"
+    ]
+  ]
+}

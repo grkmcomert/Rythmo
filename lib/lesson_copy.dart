@@ -142,149 +142,149 @@ const lessonCopies = <String, LessonCopy>{
   // Draft languages are available only through the locale review entry point.
   'bn': (
     marrow:
-        'হৃৎপিণ্ড রক্ত পাম্প করে। রক্তকণিকা কোথায় তৈরি হয়? বেশির ভাগই অস্থিমজ্জায়!',
-    predict: 'আগে অনুমান করুন, তারপর প্রতিটি ধাপ খুলুন',
+        'এবার পথটি উল্টো দিক থেকে মনে করুন। ফুসফুসে যাওয়া রক্ত শেষ কোন প্রকোষ্ঠ পেরিয়ে এসেছে? ডান ভেন্ট্রিকল থেকে।',
+    predict: 'আগে স্ট্রিপটি দেখুন। প্রতিটি ধাপে কী দেখছেন তা বলুন, তারপর ব্যাখ্যার সাথে মিলিয়ে নিন।',
     pac: 'অকাল অলিন্দ স্পন্দন',
     pjc: 'অকাল জাংশনাল স্পন্দন',
     pvc: 'অকাল নিলয় স্পন্দন',
   ),
   'ca': (
     marrow:
-        'El cor bomba la sang. On es formen les cèl·lules sanguínies? La majoria, a la medul·la òssia!',
-    predict: 'Fes una predicció i obre cada pas',
+        'Ara recorda el recorregut a l’inrevés. Per quina cavitat va passar per últim cop la sang que va cap als pulmons? Pel ventricle dret.',
+    predict: 'Mira primer la tira. Digues què veus a cada pas i després compara-ho amb l’explicació.',
     pac: 'Extrasístole auricular',
     pjc: 'Extrasístole de la unió AV',
     pvc: 'Extrasístole ventricular',
   ),
   'cs': (
-    marrow: 'Srdce pumpuje krev. Kde vznikají krvinky? Většina v kostní dřeni!',
-    predict: 'Nejdřív zkus nález odhadnout, pak odkryj jednotlivé kroky',
+    marrow: 'Teď si tu cestu vybav pozpátku. Kterou dutinou prošla krev směřující do plic naposledy? Pravou komorou.',
+    predict: 'Nejdřív se podívej na záznam. V každém kroku si řekni, co vidíš, a pak to porovnej s vysvětlením.',
     pac: 'Síňová extrasystola',
     pjc: 'Junkční extrasystola',
     pvc: 'Komorová extrasystola',
   ),
   'da': (
     marrow:
-        'Hjertet pumper blod. Hvor dannes blodcellerne? De fleste i knoglemarven!',
-    predict: 'Gæt først, og åbn så hvert trin',
+        'Husk nu vejen baglæns. Hvilket kammer passerede blodet sidst, før det løb til lungerne? Højre hjertekammer.',
+    predict: 'Kig først på strimlen. Sig hvad du ser i hvert trin, og sammenlign derefter med forklaringen.',
     pac: 'Atrielt ekstraslag',
     pjc: 'Junktionalt ekstraslag',
     pvc: 'Ventrikulært ekstraslag',
   ),
   'el': (
     marrow:
-        'Η καρδιά αντλεί το αίμα. Πού παράγονται τα κύτταρα του αίματος; Τα περισσότερα στον μυελό των οστών!',
-    predict: 'Κάνε μια πρόβλεψη και άνοιξε κάθε βήμα',
+        'Τώρα θυμήσου τη διαδρομή ανάποδα. Από ποια κοιλότητα πέρασε τελευταία το αίμα που πάει στους πνεύμονες; Από τη δεξιά κοιλία.',
+    predict: 'Κοίτα πρώτα την ταινία. Πες τι βλέπεις σε κάθε βήμα και μετά σύγκρινέ το με την εξήγηση.',
     pac: 'Έκτακτη κολπική συστολή',
     pjc: 'Έκτακτη κομβική συστολή',
     pvc: 'Έκτακτη κοιλιακή συστολή',
   ),
   'fi': (
     marrow:
-        'Sydän pumppaa verta. Missä verisolut syntyvät? Suurin osa luuytimessä!',
-    predict: 'Arvaa ensin ja avaa sitten vaiheet yksitellen',
+        'Palauta nyt reitti mieleen takaperin. Minkä kammion läpi keuhkoihin menevä veri kulki viimeksi? Oikean kammion.',
+    predict: 'Katso ensin nauhaa. Kerro, mitä näet jokaisessa vaiheessa, ja vertaa sitten selitykseen.',
     pac: 'Eteislisälyönti',
     pjc: 'Junktionaalinen lisälyönti',
     pvc: 'Kammiolisälyönti',
   ),
   'he': (
-    marrow: 'הלב מזרים דם. היכן נוצרים תאי הדם? רובם במח העצם!',
-    predict: 'נסו לנחש ואז פתחו כל שלב',
+    marrow: 'עכשיו נזכרים במסלול מהסוף להתחלה. מאיזה מדור עבר הדם שמגיע לריאות ממש לפני שיצא אליהן? מהחדר הימני.',
+    predict: 'הסתכלו קודם על הרצועה. אמרו בכל שלב מה אתם רואים, ואחר כך השוו עם ההסבר.',
     pac: 'פעימה עלייתית מוקדמת',
     pjc: 'פעימה מוקדמת מצומת AV',
     pvc: 'פעימה חדרית מוקדמת',
   ),
   'hr': (
     marrow:
-        'Srce pumpa krv. Gdje nastaju krvne stanice? Većina u koštanoj srži!',
-    predict: 'Prvo predvidi nalaz pa otvori svaki korak',
+        'Sada se prisjeti puta unatrag. Kroz koju je šupljinu posljednju prošla krv koja ide u pluća? Kroz desnu klijetku.',
+    predict: 'Prvo pogledaj traku. U svakom koraku reci što vidiš, a zatim usporedi s objašnjenjem.',
     pac: 'Atrijska ekstrasistola',
     pjc: 'Junkcijska ekstrasistola',
     pvc: 'Ventrikulska ekstrasistola',
   ),
   'hu': (
     marrow:
-        'A szív pumpálja a vért. Hol képződnek a vérsejtek? Többségük a csontvelőben!',
-    predict: 'Először tippelj, majd nyisd meg a lépéseket',
+        'Most idézd fel visszafelé az útvonalat. Melyik üregből lépett ki utoljára a tüdőbe induló vér? A jobb kamrából.',
+    predict: 'Előbb nézd meg a csíkot. Minden lépésnél mondd el, mit látsz, majd hasonlítsd össze a magyarázattal.',
     pac: 'Pitvari extraszisztolé',
     pjc: 'Junkcionális extraszisztolé',
     pvc: 'Kamrai extraszisztolé',
   ),
   'ms': (
     marrow:
-        'Jantung mengepam darah. Di manakah sel darah dihasilkan? Kebanyakannya di sumsum tulang!',
-    predict: 'Cuba teka dahulu, kemudian buka setiap langkah',
+        'Sekarang ingat semula laluan itu dari arah terbalik. Darah yang menuju ke paru-paru keluar dari ruang mana yang terakhir? Dari ventrikel kanan.',
+    predict: 'Lihat jalur dahulu. Nyatakan apa yang anda lihat pada setiap langkah, kemudian bandingkan dengan penjelasan.',
     pac: 'Denyutan atrium pramatang',
     pjc: 'Denyutan pramatang dari simpang AV',
     pvc: 'Denyutan ventrikel pramatang',
   ),
   'nb': (
     marrow:
-        'Hjertet pumper blod. Hvor dannes blodcellene? De fleste i beinmargen!',
-    predict: 'Gjett først og åpne ett trinn om gangen',
+        'Prøv nå å huske veien baklengs. Hvilket hjertekammer passerte blodet sist på vei til lungene? Høyre hjertekammer.',
+    predict: 'Se på rytmestrimmelen først. Si hva du ser i hvert steg, og sammenlign deretter med forklaringen.',
     pac: 'Atrielt ekstraslag',
     pjc: 'Junksjonalt ekstraslag',
     pvc: 'Ventrikulært ekstraslag',
   ),
   'pt-PT': (
     marrow:
-        'O coração bombeia o sangue. Onde se formam as células sanguíneas? A maioria na medula óssea!',
-    predict: 'Tenta prever os resultados e abre cada passo',
+        'Agora recorda o percurso ao contrário. Por que câmara passou por último o sangue que vai para os pulmões? Pelo ventrículo direito.',
+    predict: 'Olha primeiro para o traçado. Diz o que vês em cada passo e depois compara com a explicação.',
     pac: 'Extrassístole auricular',
     pjc: 'Extrassístole juncional',
     pvc: 'Extrassístole ventricular',
   ),
   'ro': (
     marrow:
-        'Inima pompează sânge. Unde se formează celulele sanguine? Majoritatea în măduva osoasă!',
-    predict: 'Anticipează rezultatul, apoi deschide fiecare pas',
+        'Acum amintește-ți traseul invers. Din ce cameră a plecat ultima oară sângele care merge spre plămâni? Din ventriculul drept.',
+    predict: 'Privește mai întâi traseul. Spune ce vezi la fiecare pas, apoi compară cu explicația.',
     pac: 'Extrasistolă atrială',
     pjc: 'Extrasistolă joncțională',
     pvc: 'Extrasistolă ventriculară',
   ),
   'sk': (
-    marrow: 'Srdce pumpuje krv. Kde vznikajú krvinky? Väčšina v kostnej dreni!',
-    predict: 'Najprv skús odhadnúť nález, potom otvor jednotlivé kroky',
+    marrow: 'Teraz si cestu vybav odzadu. Ktorou dutinou prešla krv smerujúca do pľúc ako poslednou? Pravou komorou.',
+    predict: 'Najprv sa pozri na prúžok. V každom kroku povedz, čo vidíš, a potom to porovnaj s vysvetlením.',
     pac: 'Predsieňová extrasystola',
     pjc: 'Junkčná extrasystola',
     pvc: 'Komorová extrasystola',
   ),
   'sl': (
     marrow:
-        'Srce črpa kri. Kje nastajajo krvne celice? Večina v kostnem mozgu!',
-    predict: 'Najprej ugibaj, nato odpri vsak korak',
+        'Zdaj se spomni poti v obratni smeri. Skozi katero votlino je kri na poti v pljuča šla nazadnje? Skozi desni prekat.',
+    predict: 'Najprej poglej trak. Pri vsakem koraku povej, kaj vidiš, nato pa primerjaj z razlago.',
     pac: 'Preddvorna ekstrasistola',
     pjc: 'Junkcijska ekstrasistola',
     pvc: 'Prekatna ekstrasistola',
   ),
   'th': (
     marrow:
-        'หัวใจสูบฉีดเลือด แล้วเซลล์เม็ดเลือดสร้างที่ไหน? ส่วนใหญ่สร้างในไขกระดูก!',
-    predict: 'ลองทายก่อน แล้วเปิดดูทีละขั้น',
+        'ทีนี้ลองนึกย้อนเส้นทางกลับดู เลือดที่ไหลไปยังปอดเพิ่งผ่านห้องหัวใจห้องไหนเป็นห้องสุดท้าย? ห้องล่างขวา',
+    predict: 'มองที่แถบคลื่นไฟฟ้าหัวใจก่อน บอกให้ได้ว่าเห็นอะไรในแต่ละขั้น แล้วค่อยเปรียบเทียบกับคำอธิบาย',
     pac: 'หัวใจห้องบนเต้นก่อนกำหนด',
     pjc: 'จังหวะเต้นก่อนกำหนดจากรอยต่อเอวี',
     pvc: 'หัวใจห้องล่างเต้นก่อนกำหนด',
   ),
   'uk': (
     marrow:
-        'Серце перекачує кров. А де утворюються клітини крові? Більшість із них — у кістковому мозку!',
-    predict: 'Спершу спробуй передбачити результат, потім відкрий кожен крок',
+        'А тепер пригадай шлях у зворотному напрямку. Через яку камеру серця кров пройшла останньою перед тим, як потрапити до легень? Через правий шлуночок.',
+    predict: 'Спершу подивися на смужку. Назви на кожному кроці, що ти бачиш, а потім порівняй із поясненням.',
     pac: 'Передсердна екстрасистола',
     pjc: 'Екстрасистола з АВ-з’єднання',
     pvc: 'Шлуночкова екстрасистола',
   ),
   'ur': (
     marrow:
-        'دل خون پمپ کرتا ہے۔ خون کے خلیے کہاں بنتے ہیں؟ زیادہ تر ہڈیوں کے گودے میں!',
-    predict: 'پہلے اندازہ لگائیں، پھر ہر مرحلہ کھولیں',
+        'اب راستے کو الٹی سمت سے یاد کریں۔ پھیپھڑوں کی طرف جانے والا خون آخری بار کس خانے سے گزرا تھا؟ دائیں وینٹریکل سے۔',
+    predict: 'پہلے پٹی پر نظر ڈالیں۔ ہر قدم پر بتائیں کہ آپ کو کیا دکھائی دے رہا ہے، پھر اس کا وضاحت سے موازنہ کریں۔',
     pac: 'اذین کی قبل از وقت دھڑکن',
     pjc: 'اے وی جنکشن کی قبل از وقت دھڑکن',
     pvc: 'بطین کی قبل از وقت دھڑکن',
   ),
   'vi': (
     marrow:
-        'Tim bơm máu. Các tế bào máu được tạo ra ở đâu? Phần lớn ở tủy xương!',
-    predict: 'Hãy dự đoán rồi mở từng bước',
+        'Bây giờ hãy nhớ lại đường đi theo chiều ngược lại. Máu lên phổi vừa đi qua buồng tim nào cuối cùng? Tâm thất phải.',
+    predict: 'Hãy nhìn dải điện tâm đồ trước. Ở mỗi bước, hãy nói xem bạn thấy gì rồi đối chiếu với phần giải thích.',
     pac: 'Ngoại tâm thu nhĩ',
     pjc: 'Ngoại tâm thu bộ nối',
     pvc: 'Ngoại tâm thu thất',

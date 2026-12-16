@@ -744,8 +744,6 @@
   "eba2fc1d": "W torsade de pointes amplituda QRS zawsze pozostaje stała.",
   "853d3763": "Pacjent z wydłużonym QT ma krótkie epizody torsade de pointes, które ustępują samoistnie. Który lek może pomóc zapobiec kolejnemu epizodowi?",
   "9cc35ded": "Siarczan magnezu",
-  "e5cff619": "Adenozyna",
-  "67a0e76d": "Atropina",
   "0ed0003b": "Dożylny siarczan magnezu może pomóc zapobiegać nawrotom torsade de pointes przy wydłużonym QT. Unikaj leków, które dodatkowo wydłużają QT, takich jak amiodaron.",
   "1035bad4": "Skręcający się wzorzec z wydłużonym odstępem QT przemawia za Torsades de Pointes.",
   "fe0a6a47": "Wydłużony odstęp QT może sprzyjać niestabilnej aktywacji komór.",
@@ -1102,5 +1100,7 @@
   "16b39b92": "Ten rytm zatrzymania krążenia nie podlega defibrylacji.",
   "93e5f539": "Defibrylacja jest stosowana w migotaniu komór i częstoskurczu komorowym bez tętna.",
   "9b5a81b1": "Prowadź resuscytację wysokiej jakości, podaj adrenalinę i poszukaj odwracalnych przyczyn.",
-  "16d5b315": "Jeśli rytm przejdzie w migotanie komór lub częstoskurcz komorowy bez tętna, wykonaj wyładowanie bez synchronizacji."
+  "16d5b315": "Jeśli rytm przejdzie w migotanie komór lub częstoskurcz komorowy bez tętna, wykonaj wyładowanie bez synchronizacji.",
+  "9514c33c": "60-100/min",
+  "a20cf57b": "20-40/min"
 }

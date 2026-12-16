@@ -1,1 +1,1 @@
-ecg,hjärtrytm,arytmi,förmaksflimmer,hjärta,sjuksköterska,ambulans,takykardi,kurs,tolkning,duolingo
+duolingo,elektrokardiogram,omvårdnad,akutvård,ambulans,kardiologi,hlr,acls,bls,erc,flimmer,tenta

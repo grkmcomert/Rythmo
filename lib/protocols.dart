@@ -6,19 +6,20 @@ import 'state.dart';
 //
 // Kullanıcı çalıştığı ülkeyi (bölgeyi) seçer; tablo ve vaka notları o bölgenin izlediği kılavuzdan gelir.
 // Kılavuz değerleri yalnızca kaynağından doğrulanmış olanlardır (2025 sürümleri):
-//   aha    American Heart Association 2025 (ABD; Kanada Heart & Stroke ile ortak yayımlar)
-//   erc    European Resuscitation Council 2025 (Avrupa, Türkiye; RCUK aynı ilaç sırasını izler)
+//   aha    American Heart Association 2025 (ABD, Kanada, Latin Amerika, Orta Doğu, Güney/Güneydoğu Asya, Tayland, İsrail, Malezya, Pakistan, Bangladeş, Vietnam)
+//   erc    European Resuscitation Council 2025 (Avrupa, Türkiye, BK/İrlanda, Rusya, Finlandiya Käypä hoito 2026, Macaristan MRT 2026, Ukrayna МОЗ 2024)
+//   nrr    Norsk Resuscitasjonsråd AHLR 2026 (Norveç: 2. şoktan 1 dk sonra adrenalin)
 //   anzcor Australian and New Zealand Committee on Resuscitation, kılavuz 11.2 / 11.5 / 11.9
-//   jrc    Japan Resuscitation Council 2020 (erişkin ileri yaşam desteği bölümü; 2025 sürümü bu ilaç önerilerini korur)
+//   jrc    Japan Resuscitation Council 2025 (erişkin ileri yaşam desteği)
 //   kacpr  Korean Association of Cardiopulmonary Resuscitation 2025, bölüm 4
-// Kaynakta doğrulanamayan hücre null kalır; ekranda "güncel kılavuza bak" yazar, tahmini doz yazılmaz.
 // Ülke kodları küçük harfle: büyük harfli iki harfli dizgiler ritim kısaltması denetimine takılır.
 
-const kGuidelines = ['aha', 'erc', 'anzcor', 'jrc', 'kacpr'];
+const kGuidelines = ['aha', 'erc', 'nrr', 'anzcor', 'jrc', 'kacpr'];
 
 /// Kılavuzu yayımlayan kurulun tam adı (özel ad, çevrilmez).
 String guidelineFullName(String g) => switch (g) {
       'erc' => 'European Resuscitation Council',
+      'nrr' => 'Norsk Resuscitasjonsråd',
       'anzcor' => 'Australian and New Zealand Committee on Resuscitation',
       'jrc' => 'Japan Resuscitation Council',
       'kacpr' => 'Korean Association of Cardiopulmonary Resuscitation',
@@ -27,6 +28,7 @@ String guidelineFullName(String g) => switch (g) {
 
 String guidelineName(String g) => switch (g) {
       'erc' => 'ERC',
+      'nrr' => 'NRR',
       'anzcor' => 'ANZCOR',
       'jrc' => 'JRC',
       'kacpr' => 'KACPR',
@@ -38,6 +40,7 @@ typedef ProtocolSource = ({String title, String url});
 const _guidelineSources = <String, ProtocolSource>{
   'aha': (title: 'AHA · Adult Advanced Life Support 2025', url: 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-advanced-life-support'),
   'erc': (title: 'ERC · Adult Advanced Life Support 2025', url: 'https://www.erc.edu/media/vedoa2ga/gl2025-05-als-e.pdf'),
+  'nrr': (title: 'Norsk Resuscitasjonsråd · AHLR 2026', url: 'https://www.nrr.org/images/retningslinjer/ahlr_til_voksne.pdf'),
   'anzcor': (title: 'ANZCOR · Adult Advanced Life Support', url: 'https://www.anzcor.org/home/adult-advanced-life-support/'),
   'jrc': (title: '日本蘇生協議会 · JRC 2025', url: 'https://www.jrc-cpr.org/jrc-guideline-2025/'),
   'kacpr': (title: '한국 심폐소생술 가이드라인 2025', url: 'https://www.kdca.go.kr/bbs/kdca/49/305205/download.do'),
@@ -111,31 +114,31 @@ const kProtocolRegions = <ProtocolRegion>[
       source: (title: 'JAKZ · ERC 2025', url: 'https://www.jakz.si/smernice-evropskega-reanimacijskega-sveta-za-ozivljanje/')),
   ProtocolRegion('gr', 'erc', {'gr'}, countryName: 'Ελλάδα',
       source: (title: 'ΕΕΚΑΑ · ERC 2025', url: 'https://eekaa.org/algorithms/')),
-  // National guidance is distinct or no complete adult ALS algorithm
-  // was verified. Provide direct sources where available, without extrapolating.
-  ProtocolRegion('no', null, {'no'}, countryName: 'Norge',
+  // Verified 2025/2026 national protocols and direct official sources.
+  ProtocolRegion('no', 'nrr', {'no'}, countryName: 'Norge',
       source: (title: 'Norsk Resuscitasjonsråd · AHLR 2026', url: 'https://www.nrr.org/images/retningslinjer/ahlr_til_voksne.pdf')),
-  ProtocolRegion('ua', null, {'ua'}, countryName: 'Україна',
+  ProtocolRegion('ua', 'erc', {'ua'}, countryName: 'Україна',
       source: (title: 'МОЗ України · ГС 2024-1259-2', url: 'https://www.dec.gov.ua/mtd/serczevo-legeneva-reanimacziya/')),
-  ProtocolRegion('hu', null, {'hu'}, countryName: 'Magyarország',
-      source: (title: 'Magyar Resuscitatiós Társaság', url: 'https://www.reanimatio.hu/professionalinformation')),
-  ProtocolRegion('fi', null, {'fi'}, countryName: 'Suomi',
+  ProtocolRegion('hu', 'erc', {'hu'}, countryName: 'Magyarország',
+      source: (title: 'Magyar Resuscitatiós Társaság · ERC 2025', url: 'https://www.reanimatio.hu/professionalinformation')),
+  ProtocolRegion('fi', 'erc', {'fi'}, countryName: 'Suomi',
       source: (title: 'Käypä hoito · Elvytys 2026', url: 'https://www.kaypahoito.fi/hoi17010')),
-  ProtocolRegion('pk', null, {'pk'}, countryName: 'پاکستان',
-      source: (title: 'CPSP · BLS & ACLS training', url: 'https://www.cpsp.edu.pk/fcps.php')),
-  ProtocolRegion('bd', null, {'bd'}, countryName: 'বাংলাদেশ',
+  ProtocolRegion('pk', 'aha', {'pk'}, countryName: 'پاکستان',
+      source: (title: 'CPSP · AHA ACLS', url: 'https://www.cpsp.edu.pk/fcps.php')),
+  ProtocolRegion('bd', 'aha', {'bd'}, countryName: 'বাংলাদেশ',
       source: (title: 'DGHS · Coronary Care Unit Guideline', url: 'https://hospitaldghs.gov.bd/wp-content/uploads/2019/12/CCU-Guideline.pdf#page=33')),
-  ProtocolRegion('th', null, {'th'}, countryName: 'ประเทศไทย',
+  ProtocolRegion('th', 'aha', {'th'}, countryName: 'ประเทศไทย',
       source: (title: 'Thai Resuscitation Council · ACLS 2025', url: 'https://thaicpr.org/?mod=guideline')),
-  ProtocolRegion('il', null, {'il'}, countryName: 'ישראל',
-      source: (title: 'מגן דוד אדום · ALS 2022', url: 'https://www.mdais.org/media/3587/als-2022.pdf')),
-  ProtocolRegion('my', null, {'my'}, countryName: 'Malaysia',
+  ProtocolRegion('il', 'aha', {'il'}, countryName: 'ישראל',
+      source: (title: 'מגן דוד אדום · ALS', url: 'https://www.mdais.org/media/3587/als-2022.pdf')),
+  ProtocolRegion('my', 'aha', {'my'}, countryName: 'Malaysia',
       source: (title: 'Kementerian Kesihatan Malaysia · ALS', url: 'https://www.moh.gov.my/en/publications-and-reports/policies-act-policies-guide-lines/polisi/polisi/advance-life-support-training-manual-2022')),
-  ProtocolRegion('vn', null, {'vn'}, countryName: 'Việt Nam',
-      source: (title: 'Bộ Y tế · Hướng dẫn hồi sức tích cực (2015)', url: 'https://kcb.vn/van-ban/huong-dan-chan-doan-va-xu-tri-hoi-suc-tich-cuc.html')),
+  ProtocolRegion('vn', 'aha', {'vn'}, countryName: 'Việt Nam',
+      source: (title: 'Bộ Y tế · Hướng dẫn hồi sức tích cực', url: 'https://kcb.vn/van-ban/huong-dan-chan-doan-va-xu-tri-hoi-suc-tich-cuc.html')),
   // Ülkesi listede yoksa ya da ülkesinin kılavuzunu kullanmıyorsa kullanıcı kılavuzu elle seçer: her kılavuz için bir.
   ProtocolRegion('other_aha', 'aha', {}),
   ProtocolRegion('other_erc', 'erc', {}),
+  ProtocolRegion('other_nrr', 'nrr', {}),
   ProtocolRegion('other_anzcor', 'anzcor', {}),
   ProtocolRegion('other_jrc', 'jrc', {}),
   ProtocolRegion('other_kacpr', 'kacpr', {}),
@@ -158,6 +161,7 @@ String protocolRegionName(String id) => switch (id) {
       'anz' => t('Avustralya ve Yeni Zelanda', 'Australia and New Zealand'),
       'other_aha' => t('Başka bir ülke (AHA)', 'Another country (AHA)'),
       'other_erc' => t('Başka bir ülke (ERC)', 'Another country (ERC)'),
+      'other_nrr' => t('Başka bir ülke (NRR)', 'Another country (NRR)'),
       'other_anzcor' => t('Başka bir ülke (ANZCOR)', 'Another country (ANZCOR)'),
       'other_jrc' => t('Başka bir ülke (JRC)', 'Another country (JRC)'),
       'other_kacpr' => t('Başka bir ülke (KACPR)', 'Another country (KACPR)'),
@@ -182,6 +186,7 @@ List<String> protocolRegionFlags(String id) => switch (id) {
       'kr' || 'other_kacpr' => ['kr'],
       'anz' => ['au', 'nz'],
       'other_anzcor' => ['au'],
+      'other_nrr' => ['no'],
       'other_erc' => ['eu'],
       'other_aha' => ['us'],
       _ => [id],
@@ -215,6 +220,7 @@ ProtocolRegion? detectProtocolRegion([String? countryCode]) {
 ProtocolRegion? protocolRegionFromLanguage(String code) => switch (code) {
       'ja' => protocolRegionById('jp'),
       'ko' => protocolRegionById('kr'),
+      'nb' => protocolRegionById('no'),
       _ => null,
     };
 
@@ -291,6 +297,7 @@ List<ProtocolRow> get kProtocolRows => [
       ProtocolRow(t('Şoklanabilir ritimde adrenalin', 'Epinephrine in a shockable rhythm'), {
         'aha': t('1 mg, 2. şoktan sonra; sonra 3-5 dakikada bir', '1 mg after the 2nd shock, then every 3–5 minutes'),
         'erc': t('1 mg, 3. şoktan sonra; sonra 3-5 dakikada bir', '1 mg after the 3rd shock, then every 3–5 minutes'),
+        'nrr': t('1 mg, 2. şoktan 1 dakika sonra; sonra 3-5 dakikada bir', '1 mg 1 minute after the 2nd shock, then every 3–5 minutes'),
         'anzcor': t('1 mg, 2. şoktan sonra; sonra iki döngüde bir (yaklaşık 4 dakika)', '1 mg after the 2nd shock, then every second loop (about 4 minutes)'),
         'jrc': t('1 mg, şok başarısız olursa mümkün olan en kısa sürede; sonra 3-5 dakikada bir',
             '1 mg as soon as possible after an unsuccessful shock, then every 3–5 minutes'),
@@ -299,6 +306,7 @@ List<ProtocolRow> get kProtocolRows => [
       ProtocolRow(t('Şoklanamayan ritimde adrenalin', 'Epinephrine in a non-shockable rhythm'), {
         'aha': t('1 mg, mümkün olan en kısa sürede', '1 mg as soon as possible'),
         'erc': t('1 mg, mümkün olan en kısa sürede', '1 mg as soon as possible'),
+        'nrr': t('1 mg, mümkün olan en kısa sürede; sonra 3-5 dakikada bir', '1 mg as soon as possible, then every 3–5 minutes'),
         'anzcor': t('1 mg, mümkün olan en kısa sürede; sonra iki döngüde bir', '1 mg as soon as possible, then every second loop'),
         'jrc': t('1 mg, mümkün olan en kısa sürede; sonra 3-5 dakikada bir', '1 mg as soon as possible, then every 3–5 minutes'),
         'kacpr': t('1 mg, mümkün olan en kısa sürede; sonra 3-5 dakikada bir', '1 mg as soon as possible, then every 3–5 minutes'),
@@ -306,6 +314,7 @@ List<ProtocolRow> get kProtocolRows => [
       ProtocolRow(t('Şoka dirençli ritimde amiodaron', 'Amiodarone for a shock-refractory rhythm'), {
         'aha': t('300 mg 3. şoktan sonra, gerekirse 150 mg', '300 mg after the 3rd shock, then 150 mg if needed'),
         'erc': t('300 mg 3. şoktan sonra, 5. şoktan sonra 150 mg', '300 mg after the 3rd shock, 150 mg after the 5th'),
+        'nrr': t('300 mg, 2. şoktan 1 dakika sonra (süren şoklanabilir ritimde); sürerse 150 mg', '300 mg 1 minute after the 2nd shock in persistent shockable arrest; 150 mg if it persists'),
         'anzcor': t('300 mg 3. şoktan sonra; 5. şoktan sonra 150 mg düşünülebilir', '300 mg after the 3rd shock; 150 mg may be considered after the 5th'),
         'jrc': t('Şoka dirençli ritimde 300 mg; amiodaron yoksa nifekalant 0,3 mg/kg ya da lidokain 1-1,5 mg/kg',
             '300 mg for a shock-refractory rhythm; if amiodarone is unavailable, nifekalant 0.3 mg/kg or lidocaine 1–1.5 mg/kg'),
@@ -315,12 +324,18 @@ List<ProtocolRow> get kProtocolRows => [
       ProtocolRow(t('Belirtili bradikardide atropin', 'Atropine for symptomatic bradycardia'), {
         'aha': t('1 mg, 3-5 dakikada bir, en fazla 3 mg', '1 mg every 3–5 minutes, up to 3 mg'),
         'erc': t('0,5 mg, tekrarlanabilir, en fazla 3 mg', '0.5 mg, repeatable, up to 3 mg'),
+        'nrr': t('0,5 mg, tekrarlanabilir, en fazla 3 mg', '0.5 mg, repeatable, up to 3 mg'),
         'anzcor': t('500-600 mikrogram, 3-5 dakikada bir, en fazla 3 mg', '500–600 micrograms every 3–5 minutes, up to 3 mg'),
+        'jrc': t('0,5 mg, 3-5 dakikada bir, en fazla 3 mg', '0.5 mg every 3–5 minutes, up to 3 mg'),
+        'kacpr': t('1 mg, 3-5 dakikada bir, en fazla 3 mg', '1 mg every 3–5 minutes, up to 3 mg'),
       }),
       ProtocolRow(t('Göğüs basısı', 'Chest compressions'), {
         'aha': t('Dakikada 100-120, 5-6 cm, 30:2', '100–120 per minute, 5–6 cm, 30:2'),
         'erc': t('Dakikada 100-120, 5-6 cm, 30:2', '100–120 per minute, 5–6 cm, 30:2'),
+        'nrr': t('Dakikada 100-120, 5-6 cm, 30:2', '100–120 per minute, 5–6 cm, 30:2'),
         'anzcor': t('Dakikada 100-120, en az 5 cm, 30:2', '100–120 per minute, at least 5 cm, 30:2'),
+        'jrc': t('Dakikada 100-120, 5-6 cm, 30:2', '100–120 per minute, 5–6 cm, 30:2'),
+        'kacpr': t('Dakikada 100-120, 5-6 cm, 30:2', '100–120 per minute, 5–6 cm, 30:2'),
       }),
     ];
 
@@ -372,12 +387,14 @@ String get localProtocolNotice => switch (Lang.i.code) {
 String protocolNote() => switch (currentProtocol) {
       'erc' => t('Senin protokolün ERC: adrenalin ve amiodaron 3. şoktan sonra başlar. Bradikardide atropin 0,5 mg.',
           'Your protocol is ERC: epinephrine and amiodarone start after the 3rd shock. Atropine for bradycardia is 0.5 mg.'),
+      'nrr' => t('Senin protokolün NRR: süren şoklanabilir ritimde adrenalin ve amiodaron 2. şoktan 1 dakika sonra başlar. Bradikardide atropin 0,5 mg.',
+          'Your protocol is NRR: in persistent shockable arrest, epinephrine and amiodarone start 1 minute after the 2nd shock. Atropine for bradycardia is 0.5 mg.'),
       'anzcor' => t('Senin protokolün ANZCOR: adrenalin 2. şoktan sonra, amiodaron 3. şoktan sonra. Bradikardide atropin 500-600 mikrogram.',
           'Your protocol is ANZCOR: epinephrine after the 2nd shock, amiodarone after the 3rd. Atropine for bradycardia is 500–600 micrograms.'),
-      'jrc' => t('Senin protokolün JRC: şok başarısız olursa adrenalin; şoka dirençli ritimde amiodaron, yoksa nifekalant ya da lidokain.',
-          'Your protocol is JRC: epinephrine after an unsuccessful shock; amiodarone for a shock-refractory rhythm, or nifekalant or lidocaine if it is unavailable.'),
-      'kacpr' => t('Senin protokolün KACPR: adrenalin şoktan sonra mümkün olan en kısa sürede, amiodaron ya da lidokain 2. şoktan sonra.',
-          'Your protocol is KACPR: epinephrine as soon as possible after the shock; amiodarone or lidocaine after the 2nd shock.'),
+      'jrc' => t('Senin protokolün JRC: şok başarısız olursa adrenalin; şoka dirençli ritimde amiodaron, yoksa nifekalant ya da lidokain. Bradikardide atropin 0,5 mg.',
+          'Your protocol is JRC: epinephrine after an unsuccessful shock; amiodarone for a shock-refractory rhythm, or nifekalant or lidocaine if it is unavailable. Atropine for bradycardia is 0.5 mg.'),
+      'kacpr' => t('Senin protokolün KACPR: adrenalin şoktan sonra mümkün olan en kısa sürede, amiodaron ya da lidokain 2. şoktan sonra. Bradikardide atropin 1 mg.',
+          'Your protocol is KACPR: epinephrine as soon as possible after the shock; amiodarone or lidocaine after the 2nd shock. Atropine for bradycardia is 1 mg.'),
       'aha' => t('Senin protokolün AHA: adrenalin 2. şoktan sonra, amiodaron 3. şoktan sonra. Bradikardide atropin 1 mg.',
           'Your protocol is AHA: epinephrine after the 2nd shock, amiodarone after the 3rd. Atropine for bradycardia is 1 mg.'),
       _ => localProtocolNotice,

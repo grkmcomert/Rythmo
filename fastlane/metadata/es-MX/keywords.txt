@@ -1,1 +1,1 @@
-electrocardiograma,ekg,curso,arritmia,cardiaco,corazón,enfermería,taquicardia,fibrilación,duolingo
+duolingo,ekg,electrocardiograma,cardiologia,enfermeria,paramedico,urgencias,rcp,bls,enarm,qrs,tira

@@ -313,6 +313,8 @@ void main() {
     await _settleTransition(tester);
     final zoom = find.descendant(of: strip, matching: find.byType(SingleChildScrollView));
     final scroller = find.descendant(of: zoom, matching: find.byType(Scrollable));
+    await tester.ensureVisible(zoom);
+    await _settleTransition(tester);
     await tester.drag(zoom, const Offset(-130, 0));
     await _settleTransition(tester);
     expect(tester.state<ScrollableState>(scroller).position.pixels, greaterThan(0));

@@ -1,31 +1,30 @@
-Rhythmo, EKG okumayı sıfırdan, kısa ve anlaşılır derslerle öğretir. Her konu önce görsellerle ve monitörde akan şeritlerle anlatılır, ardından hemen sorularla pekiştirilir. Ön bilgi gerekmez: kalbin nasıl çalıştığıyla başlarsın, sonunda kalp durması ritimlerini ve AV blokları rahatça okursun.
+EKG şeridi monitörde akarken ritmi tanı, kararını ver ve hangi bulgunun doğru yanıta götürdüğünü gör. Rhythmo’da EKG yorumlamayı kısa ve oyunlaştırılmış derslerle öğrenir, 34 ritmin hareketli şeritlerini karşılaştırır ve hasta senaryolarında güncel 2025/2026 resüsitasyon protokollerine göre bir sonraki adımı seçersin.
 
-HER KONU ADIM ADIM ANLATILIR
-• İlk dersin kalbin kendisi. Kanın dört odacıkta nasıl dolaştığını hareketli bir çizimde izle, ardından elektrik uyarısının SA düğümünden ventriküllere nasıl ilerlediğini gör.
-• EKG kâğıdındaki karelerin ne anlama geldiğini öğren, P dalgasını, QRS kompleksini ve T dalgasını bul, kareleri sayarak kalp hızını hesapla.
-• Her ritmin kendi dersi var: şeritte nasıl göründüğü, neden oluştuğu, hastada neler görülebileceği ve benzerlerinden nasıl ayrıldığı.
-• Kısa özetler, “Aklında tut” notları ve resimli hasta sahneleri önemli noktaları akılda tutmanı kolaylaştırır.
+5 ADIMDA ŞERİT OKUMAYI TEMELDEN ÖĞREN
+• EKG kâğıdındaki kareleri, kalbin elektriksel iletimini ve kalp hızının nasıl hesaplandığını öğren. Ekrandaki şerit üzerinde P dalgasını, QRS kompleksini ve T dalgasını bul.
+• Her ritmi aynı beş ölçütle oku: hız, düzenlilik, P dalgası, PR aralığı ve QRS genişliği. Okuma adımlarını sırala, şeritten ölçüm yap ve öğrendiklerini ritim sorularında uygula.
+• Her yanıtın ardından gerekçeyi hemen gör. Bir soruyu kaçırdığında ders içinde yeniden dene ve gözünden kaçan ipucunu fark et.
 
-ÖNCE ÖĞREN, SONRA UYGULA
-• Konu anlatımının hemen ardından gerçeğe yakın, hareketli şeritlerle kendini dene. Ritmi bul, aralıkları ölç, okuma adımlarını sırala.
-• Her cevabın ardından açıklamayı gör. Yalnızca neyin doğru olduğunu değil, neden doğru olduğunu da öğren.
-• Her şeridi aynı beş adımla oku: hız, düzen, P dalgası, PR aralığı ve QRS genişliği.
+34 RİTİMLİ EKG ATLAS’INI KEŞFET
+• Normal sinüs ritminden başlayıp atriyal, nodal ve ventriküler ritimlere, kalp durmasına, AV bloklara ve kalp pili ritmine ilerle.
+• Monitör görünümündeki simüle şeritleri 25 mm/sn ölçeğinde izle. Atriyal fibrilasyon ile atriyal flutter, dar ve geniş QRS taşikardiler gibi benzer aritmileri yan yana karşılaştır.
+• Her ritim kartında tanı ölçütlerini, mekanizmayı, olası nedenleri, klinik bulguları ve 2025/2026 bölgesel resüsitasyon protokollerine (ERC ve AHA dahil) uyumlu saha notlarını incele.
 
-8 BÖLÜMLÜK EKSİKSİZ BİR KURS
-Temeller, sinüs ritimleri, atriyal ritimler, nodal ritimler, ventriküler ritimler, kalp durması, AV bloklar ve kalp pili, en sonda da usta sınavı. 34 ritimlik atlasta atriyal fibrilasyon ile atriyal flutter gibi birbirine benzeyen ritimleri 25 mm/sn hızında yan yana karşılaştır.
+7 KLİNİK VAKA ANTRENMANINDA SIRADAKİ KARARI VER
+Simüle hastanın bulguları ve monitördeki EKG şeridi her aşamada değişir. Bir sonraki klinik adımı seç ve kararının gerekçesini öğren.
+• Şoklanabilir ve şoklanamayan kalp durması senaryolarını karşılaştır.
+• Uzun QT ve torsades de pointes, ani başlayan dar QRS’li taşikardi ve seyri değişen geniş QRS’li ventriküler taşikardi vakalarını çöz.
+• Hızlı atriyal fibrilasyon ile bayılma öykülü bradikardi ve AV blok vakalarını değerlendir.
 
-VAKA ANTRENMANLARI
-7 simüle hasta vakasında monitör ve hastanın durumu sen ilerledikçe değişir. Sıradaki adımı seç, kararının neden doğru ya da yanlış olduğunu oku: şoklanabilir ve şoklanamayan kalp durması, dar ve geniş QRS’li taşikardi, hızlı AF, torsades de pointes ve bloklu bradikardi.
+HEDEFİNE GÖRE ALIŞTIRMA VE SINAV MODU
+• Karışık testlerle tekrar et veya hızlı ritimler, yavaş ritimler ve bloklar, düzensiz ritimler, geniş QRS ya da “Şok mu, Değil mi?” turlarına odaklan.
+• Günün Ritmi’nde tek şeridi çöz. Hata Defteri’nde zorlandığın ritimleri aralıklı tekrarlarla pekiştir. Cep Kartı’ndan temel EKG ölçütlerine hızlıca dön.
+• İpucusuz Sınav Modu’nda 20 soruyu 12 dakikada yanıtla ve performansını değerlendir.
 
-İSTEDİĞİN GİBİ ÇALIŞ
-• Hızlı, yavaş ya da düzensiz ritimlere, geniş QRS’ye veya “Şok mu, değil mi?” sorusuna odaklanan turlar.
-• Günün Ritmi, aralıklı tekrarla çalışan Hata Defteri ve hızlıca göz atmak için Cep Kartı.
-• Sınav Modu: ipucu yok, 12 dakikada 20 soru.
+ÖĞRENMEYİ OYUNA ÇEVİR
+60 Saniye modunda süre dolmadan olabildiğince çok ritim tanı. Arka arkaya doğru cevaplarla kombo yap, XP ve yıldız kazan, rozetleri ve ritim kartlarını topla. Günlük görevleri tamamlayıp ödül sandığını aç, çalışma serini sürdür ve haftalık liglerde Bronz’dan Elmas’a yüksel.
 
-MOTİVASYONUN HİÇ DÜŞMESİN
-Günlük hedefler, seriler, XP, yıldızlar, rozetler, kombolar, 60 saniyelik hız turu ve haftalık ligler seni her gün geri çağırır. Yol boyunca minik kalp arkadaşın Pulsi de yanında.
-
-Tıp ve hemşirelik öğrencileri, paramedikler, ATT’ler ve EKG’yi artık gerçekten anlamak isteyen herkes için. Rhythmo bir eğitim uygulamasıdır, klinik değerlendirmenin yerini tutmaz.
+37 dil desteğiyle tıp fakültesi, hemşirelik, paramedik ve acil tıp teknisyenliği (ATT) öğrencileri, acil servis ve yoğun bakım çalışanları ile ACLS/BLS/TUS hazırlığı yapan herkes için. Rhythmo bir EKG eğitim ve simülasyon uygulamasıdır.
 
 Gizlilik Politikası: https://grkmcomert.github.io/rythmo/privacy.html
 Kullanım Koşulları (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

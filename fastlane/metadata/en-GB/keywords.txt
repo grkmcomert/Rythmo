@@ -1,1 +1,1 @@
-ekg,interpretation,arrhythmia,strip,cardiac,heart,nursing,paramedic,als,af,tachycardia,exam,duolingo
+duolingo,ekg,arrhythmia,interpretation,cardiac,nursing,paramedic,bls,cpr,afib,nhs,osce,icu,medical

@@ -1,0 +1,30 @@
+{
+  "name": "Rhythmo: Lær EKG ved at spille",
+  "subtitle": "Hjerterytme, arytmi & ECG-quiz",
+  "keywords": "duolingo,elektrokardiogram,sygepleje,medicin,paramediciner,ambulance,kardiologi,hlr,acls,bls,erc,als",
+  "promotional_text": "Træn dagligt med animerede 25 mm/s EKG-kurver, 34 hjerterytmer, 7 patientforløb og 2025/2026 genoplivningsprotokoller. Gør EKG-tolkning sjovt og nemt!",
+  "description": "Følg EKG-kurven på skærmen, vælg den rigtige hjerterytme, og se med det samme, hvilke tegn der afslører den. Med Rhythmo kan du øve EKG-tolkning i korte pauser med animerede monitorstrimler, quizzer og kliniske scenarier.\n\nLÆR AT LÆSE ET EKG I FEM TRIN\n• Følg den elektriske impuls gennem hjertet, find P-takken, QRS-komplekset og T-takken, og tæl tern for at beregne hjertefrekvensen.\n• Tjek altid de samme fem trin: frekvens, regelmæssighed, P-takker, PR-interval og bredden af QRS-komplekset.\n• Få en klar forklaring efter hvert svar, så du hurtigt husker de afgørende kendetegn.\n\nUDFORSK 34 HJERTERYTMER VED 25 MM/S\nSe simulerede EKG-kurver ved 25 mm/s, og sammenlign fx atrieflimren og atrieflagren side om side. Gå fra sinusrytme til SVT, ventrikulær takykardi, hjertestop, AV-blok og pacemakerrytmer. På hvert rytmekort finder du kendetegn, mekanismer, årsager, symptomer, praktiske råd og kilder.\n\n7 INTERAKTIVE PATIENTFORLØB & 2025/2026 PROTOKOLLER\nI 7 simulerede patientforløb ændrer både patientens tilstand og EKG-kurven sig undervejs. Vælg næste skridt ved hjertestop med stødbar eller ikke-stødbar rytme, smal- og bredkomplekstakykardi, hurtig atrieflimren, torsades de pointes og bradykardi med hjerteblok – opdateret efter regionale 2025/2026 genoplivningsprotokoller (bl.a. ERC og AHA).\n\nTRÆN I DIT EGET TEMPO\n• Prøv dagens rytme, bland emnerne, eller fokuser på bestemte arytmier, AV-blok og stødbare rytmer.\n• Gentag svære spørgsmål med mellemrum, brug lommekortet til hurtig repetition, og prøv eksamenstilstanden med 20 spørgsmål på 12 minutter uden hjælp.\n\nGØR EKG-TRÆNING TIL ET SPIL\nHvor mange rytmer genkender du i 60-sekunderstilstanden? Byg din serie op, optjen XP, og saml stjerner, mærker og rytmekort. Løs daglige opgaver, åbn belønningskisten, og ryk fra bronze til diamant i de ugentlige ligaer. Nu på 37 sprog.\n\nEn undervisningssimulation for medicin- og sygeplejestuderende, paramedicinere, ambulancebehandlere, HLR/ALS/ACLS-kursister og alle, der vil blive sikre i EKG-tolkning.\n\nPrivatlivspolitik: https://grkmcomert.github.io/rythmo/privacy.html\nBrugsvilkår (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Nu på 37 sprog med opdaterede regionale 2025/2026 genoplivningsprotokoller (ERC/AHA). Øv dig med 34 hjerterytmer ved 25 mm/s i atlasset og 7 interaktive patientforløb.",
+  "captions": [
+    [
+      "Lær EKG gennem leg",
+      "Korte, sjove lektioner på 5 min om dagen"
+    ],
+    [
+      "EKG som på en monitor",
+      "34 levende rytmer ved 25 mm/s"
+    ],
+    [
+      "Forstå først, øv bagefter",
+      "Klar forklaring før hver quiz"
+    ],
+    [
+      "Optjen XP, saml stjerner",
+      "Hold din serie i gang og saml mærker"
+    ],
+    [
+      "Stig på ranglisten",
+      "Ugentlig dyst med andre studerende"
+    ]
+  ]
+}

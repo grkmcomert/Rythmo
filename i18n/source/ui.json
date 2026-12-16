@@ -3,1291 +3,1399 @@
     "k": "12e73264",
     "en": "Copied to the clipboard. Paste it anywhere.",
     "tr": "Panoya kopyalandı. İstediğin yere yapıştır.",
-    "ctx": "extras.dart:36"
+    "ctx": "extras.dart:37"
   },
   {
     "k": "e4a6b1af",
     "en": "Rhythm of the day",
     "tr": "Günün ritmi",
-    "ctx": "extras.dart:233"
+    "ctx": "extras.dart:234"
   },
   {
     "k": "5ed10f70",
     "en": "You got today’s right! A new strip arrives tomorrow.",
     "tr": "Bugünün ritmini doğru bildin! Yarın yeni bir şerit seni bekliyor.",
-    "ctx": "extras.dart:235"
+    "ctx": "extras.dart:236"
   },
   {
     "k": "3180ff0b",
     "en": "Today’s was a tough one. A new strip arrives tomorrow.",
     "tr": "Bugünün ritmi zordu. Yarın yeni bir şeritle tekrar dene.",
-    "ctx": "extras.dart:235"
+    "ctx": "extras.dart:236"
   },
   {
     "k": "e67867f3",
     "en": "One strip, one question. Everyone gets the same rhythm today.",
     "tr": "Tek şerit, tek soru. Herkes bugün aynı ritmi çözüyor.",
-    "ctx": "extras.dart:236"
+    "ctx": "extras.dart:237"
   },
   {
     "k": "4f856dd8",
     "en": "Share",
     "tr": "Paylaş",
-    "ctx": "extras.dart:239"
+    "ctx": "extras.dart:240"
   },
   {
     "k": "8a7a253c",
     "en": "{0} rhythm of the day {1} · streak: {2} 🔥 Try it too!",
     "tr": "{0} günün ritmi {1} · seri: {2} 🔥 Sen de dene!",
-    "ctx": "extras.dart:263"
+    "ctx": "extras.dart:264"
   },
   {
     "k": "17d8cd2f",
     "en": "Correct! +{0} XP",
     "tr": "Doğru! +{0} XP",
-    "ctx": "extras.dart:305"
+    "ctx": "extras.dart:306"
   },
   {
     "k": "fd654f9c",
     "en": "Not this time. +{0} XP",
     "tr": "Bu sefer olmadı. +{0} XP",
-    "ctx": "extras.dart:305"
+    "ctx": "extras.dart:306"
   },
   {
     "k": "95690751",
     "en": "SHARE RESULT",
     "tr": "SONUCU PAYLAŞ",
-    "ctx": "extras.dart:309"
+    "ctx": "extras.dart:310"
   },
   {
     "k": "100e2fb1",
     "en": "DONE",
     "tr": "BİTİR",
-    "ctx": "extras.dart:311"
+    "ctx": "extras.dart:312"
   },
   {
     "k": "1b3af527",
     "en": "CHECK",
     "tr": "KONTROL ET",
-    "ctx": "extras.dart:313"
+    "ctx": "extras.dart:314"
   },
   {
     "k": "d0b98565",
     "en": "Mistake Review",
     "tr": "Hata Defteri",
-    "ctx": "extras.dart:355"
+    "ctx": "extras.dart:356"
   },
   {
     "k": "cd693a1c",
     "en": "In your notebook: {0}. They open here when they are due.",
     "tr": "Defterinde {0} ritim var. Tekrar günü geldiğinde burada alıştırma yapabilirsin.",
-    "ctx": "extras.dart:357"
+    "ctx": "extras.dart:358"
   },
   {
     "k": "befee2d5",
     "en": "Due for review today: {0}. Spaced review makes it stick.",
     "tr": "Bugün tekrar edebileceğin {0} ritim var.",
-    "ctx": "extras.dart:358"
+    "ctx": "extras.dart:359"
   },
   {
     "k": "cffd7a53",
     "en": "Nothing is due today. Check back tomorrow.",
     "tr": "Bugün tekrar edilecek ritim yok. Yarın tekrar bak.",
-    "ctx": "extras.dart:372"
+    "ctx": "extras.dart:373"
   },
   {
     "k": "ad40a9b5",
     "en": "No ad is ready right now, try again in a moment.",
     "tr": "Reklam şu an hazır değil, birazdan tekrar dene.",
-    "ctx": "extras.dart:414"
+    "ctx": "extras.dart:415"
   },
   {
     "k": "272d062a",
     "en": "Your {0}-day streak broke yesterday",
     "tr": "{0} günlük serin dün bozuldu",
-    "ctx": "extras.dart:448"
+    "ctx": "extras.dart:449"
   },
   {
     "k": "ae13cb75",
     "en": "With Pro you can rescue it for free today.",
     "tr": "Pro ile bugün ücretsiz kurtarabilirsin.",
-    "ctx": "extras.dart:451"
+    "ctx": "extras.dart:452"
   },
   {
     "k": "331383b6",
     "en": "Watch a short ad to rescue it today.",
     "tr": "Kısa bir reklam izle, serini bugün kurtar.",
-    "ctx": "extras.dart:451"
+    "ctx": "extras.dart:452"
   },
   {
     "k": "7d95824c",
     "en": "RESCUE",
     "tr": "KURTAR",
-    "ctx": "extras.dart:465"
+    "ctx": "extras.dart:466"
   },
   {
     "k": "05efb8e4",
     "en": "60-second round on {0}: {1} correct. Can you beat me? 🫀",
     "tr": "{0} 60 saniye turunda {1} doğru yaptım. Beni geçebilir misin? 🫀",
-    "ctx": "extras.dart:477"
+    "ctx": "extras.dart:478"
   },
   {
-    "k": "9ffee5d3",
-    "en": "Which country do you work in?",
-    "tr": "Hangi ülkede çalışıyorsun?",
-    "ctx": "extras.dart:525"
+    "k": "b93a9731",
+    "en": "Which country are you in?",
+    "tr": "Hangi ülkedesin?",
+    "ctx": "extras.dart:526"
   },
   {
     "k": "b0262c13",
     "en": "We couldn’t detect your country. The timing and doses of cardiac arrest drugs follow your country’s guideline; you can change this later in Profile.",
-    "tr": "Ülkeni bulamadık. Kalp durması ilaçlarının zamanı ve dozları ülkenin kılavuzuna göre değişir; seçimini daha sonra Profil’den değiştirebilirsin.",
-    "ctx": "extras.dart:532"
+    "tr": "Ülkeni belirleyemedik. Çalıştığın ülkeyi seçerek ilgili kılavuzu görebilirsin. Seçimini daha sonra Profil’den değiştirebilirsin.",
+    "ctx": "extras.dart:533"
   },
   {
     "k": "e221801f",
     "en": "The timing and doses of cardiac arrest drugs follow your country’s guideline.",
     "tr": "Kalp durması ilaçlarının zamanı ve dozları ülkenin kılavuzuna göre değişir.",
-    "ctx": "extras.dart:534"
+    "ctx": "extras.dart:535"
   },
   {
     "k": "32abfcf0",
     "en": "Country not listed? Choose your guideline",
     "tr": "Ülken listede yok mu? Kılavuzunu kendin seç",
-    "ctx": "extras.dart:547"
+    "ctx": "extras.dart:545"
   },
   {
     "k": "5af227d8",
     "en": "Resuscitation protocol",
     "tr": "Resüsitasyon protokolü",
-    "ctx": "extras.dart:615"
+    "ctx": "extras.dart:633"
   },
   {
     "k": "4411e5ca",
     "en": "The timing of cardiac arrest drugs and some doses depend on the guideline your country follows. Pick the country you work in: your guideline is highlighted here and in case drills. Lessons show AHA and ERC.",
     "tr": "Kalp durması ilaçlarının zamanı ve bazı dozlar ülkenin izlediği kılavuza göre değişir. Çalıştığın ülkeyi seç: kılavuzun burada ve vaka alıştırmalarında öne çıkar. Dersler AHA ve ERC’yi gösterir.",
-    "ctx": "extras.dart:625"
+    "ctx": "extras.dart:643"
   },
   {
     "k": "91050e3d",
     "en": "No country selected",
     "tr": "Ülke seçilmedi",
-    "ctx": "extras.dart:638"
+    "ctx": "extras.dart:656"
   },
   {
     "k": "eaffa81f",
     "en": "Guideline: {0}",
     "tr": "Kılavuz: {0}",
-    "ctx": "extras.dart:640"
+    "ctx": "extras.dart:658"
   },
   {
     "k": "ff29863d",
     "en": "CHANGE",
     "tr": "DEĞİŞTİR",
-    "ctx": "extras.dart:643"
+    "ctx": "extras.dart:661"
   },
   {
     "k": "7263106d",
     "en": "Case Drills",
     "tr": "Vaka Alıştırmaları",
-    "ctx": "extras.dart:697"
+    "ctx": "extras.dart:721"
   },
   {
     "k": "8be741aa",
     "en": "The monitor changes and you make the call: cardiac arrest, tachycardia and block cases.",
     "tr": "Kalp durması, taşikardi ve blok vakalarında monitörü izle ve bir sonraki adıma karar ver.",
-    "ctx": "extras.dart:698"
+    "ctx": "extras.dart:722"
   },
   {
     "k": "7dc99ffd",
     "en": "Exam Mode",
     "tr": "Sınav Modu",
-    "ctx": "extras.dart:708"
+    "ctx": "extras.dart:732"
   },
   {
     "k": "8ef893f5",
     "en": "20 questions, 12 minutes, no hints. Pass with 80%.",
     "tr": "12 dakikada 20 soruyu ipucu kullanmadan yanıtla. Geçmek için en az %80 doğru cevap vermelisin.",
-    "ctx": "extras.dart:709"
+    "ctx": "extras.dart:733"
   },
   {
     "k": "2a33c6d7",
     "en": "The exam opens after {0} rhythm lessons.",
     "tr": "Sınav {0} ritim dersinden sonra açılır.",
-    "ctx": "extras.dart:712"
+    "ctx": "extras.dart:736"
   },
   {
     "k": "70de105f",
     "en": "Pocket Card",
     "tr": "Cep Kartı",
-    "ctx": "extras.dart:724"
+    "ctx": "extras.dart:748"
   },
   {
     "k": "d6d75fab",
     "en": "Rate, regularity, P, PR, QRS and the key point of every rhythm you learned, on one screen.",
     "tr": "Öğrendiğin ritimlerin hızını, düzenini, P dalgasını, PR aralığını, QRS kompleksini ve ayırt edici özelliklerini bir arada gör.",
-    "ctx": "extras.dart:725"
+    "ctx": "extras.dart:749"
   },
   {
     "k": "0094d1ee",
     "en": "Not enough rhythms for an exam yet.",
     "tr": "Sınav için yeterli ritim yok.",
-    "ctx": "extras.dart:817"
+    "ctx": "extras.dart:841"
   },
   {
     "k": "5fe3fb53",
     "en": "Question {0} of {1}",
     "tr": "Soru {0} / {1}",
-    "ctx": "extras.dart:847"
+    "ctx": "extras.dart:871"
   },
   {
     "k": "fbdad131",
     "en": "FINISH EXAM",
     "tr": "SINAVI BİTİR",
-    "ctx": "extras.dart:858"
+    "ctx": "extras.dart:882"
   },
   {
     "k": "5fbd55e8",
     "en": "NEXT",
     "tr": "SONRAKİ",
-    "ctx": "extras.dart:858"
+    "ctx": "extras.dart:882"
   },
   {
     "k": "881e45cf",
     "en": "You passed!",
     "tr": "Geçtin!",
-    "ctx": "extras.dart:875"
+    "ctx": "extras.dart:899"
   },
   {
     "k": "1e6838c3",
     "en": "Not a pass this time",
     "tr": "Bu sefer geçemedin",
-    "ctx": "extras.dart:875"
+    "ctx": "extras.dart:899"
   },
   {
     "k": "90605d62",
     "en": "{0} of {1} correct · {2}% · +{3} XP",
     "tr": "{0} / {1} doğru · %{2} · +{3} XP",
-    "ctx": "extras.dart:877"
+    "ctx": "extras.dart:901"
   },
   {
     "k": "8f568e5f",
     "en": "Added to your mistake review",
     "tr": "Hata defterine eklenenler",
-    "ctx": "extras.dart:880"
+    "ctx": "extras.dart:904"
   },
   {
     "k": "1e19649a",
     "en": "Collapse at the shopping mall",
     "tr": "Alışveriş merkezinde yığılan adam",
-    "ctx": "extras.dart:976"
+    "ctx": "extras.dart:1041"
   },
   {
     "k": "9a2eb8ad",
     "en": "Cardiac arrest, shocks and return of circulation",
     "tr": "Kalp durması, şoklar ve dolaşımın geri dönüşü",
-    "ctx": "extras.dart:976"
+    "ctx": "extras.dart:1041"
   },
   {
     "k": "7e4a20e1",
     "en": "A 55-year-old man collapses. He is unresponsive, not breathing normally and has no pulse. CPR has started and the pads are on.",
     "tr": "55 yaşında erkek yere yığılıyor. Yanıtsız, normal solunumu yok, nabız alınamıyor. CPR başladı, pedler takıldı.",
-    "ctx": "extras.dart:979"
+    "ctx": "extras.dart:1044"
   },
   {
     "k": "1e7e786b",
     "en": "The monitor shows this rhythm. What is your first move?",
-    "tr": "Monitörde bu ritim var. İlk hamlen ne?",
-    "ctx": "extras.dart:980"
+    "tr": "Bu ritimde hangi müdahale önceliklidir?",
+    "ctx": "extras.dart:1045"
   },
   {
     "k": "f0269885",
     "en": "Unsynchronized shock (SYNC off), then 2 minutes of CPR right away",
     "tr": "Asenkron şok (SYNC kapalı), hemen ardından 2 dakika CPR",
-    "ctx": "extras.dart:982"
+    "ctx": "extras.dart:1047"
   },
   {
     "k": "48212db2",
     "en": "Synchronized cardioversion (SYNC on)",
     "tr": "Senkronize kardiyoversiyon (SYNC açık)",
-    "ctx": "extras.dart:983"
+    "ctx": "extras.dart:1048"
   },
   {
     "k": "e2b697b8",
     "en": "Get IV access and give epinephrine first, then shock",
     "tr": "Önce damar yolu aç ve adrenalin ver, sonra şok",
-    "ctx": "extras.dart:984"
+    "ctx": "extras.dart:1049"
   },
   {
-    "k": "887b5eea",
-    "en": "Wait one more minute for a pulse",
-    "tr": "Nabız için 1 dakika daha bekle",
-    "ctx": "extras.dart:985"
+    "k": "41ad57af",
+    "en": "Continue CPR for two more minutes without a shock",
+    "tr": "Şok vermeden iki dakika daha CPR yap",
+    "ctx": "extras.dart:1050"
   },
   {
     "k": "00d1bd7c",
     "en": "This is ventricular fibrillation: shockable. Defibrillate without delay, then continue CPR for 2 minutes without a pulse check. SYNC stays off because the device cannot find an R wave in ventricular fibrillation.",
     "tr": "Bu ventriküler fibrilasyon: şoklanabilir. Gecikmeden defibrilasyon yapılır, şoktan sonra nabzı kontrol etmeden 2 dakika CPR sürer. Ventriküler fibrilasyonda cihaz R dalgası bulamadığı için SYNC kapalıdır.",
-    "ctx": "extras.dart:987"
+    "ctx": "extras.dart:1052"
   },
   {
     "k": "0e1eb27f",
     "en": "Two minutes of CPR are done. The rhythm check still shows ventricular fibrillation.",
     "tr": "2 dakikalık CPR bitti. Ritim kontrolünde ventriküler fibrilasyon sürüyor.",
-    "ctx": "extras.dart:992"
+    "ctx": "extras.dart:1057"
   },
   {
-    "k": "281c8ae0",
-    "en": "What now?",
-    "tr": "Şimdi ne yaparsın?",
-    "ctx": "extras.dart:993"
+    "k": "03510565",
+    "en": "Based on these findings, what is the next step?",
+    "tr": "Bu bulgulara göre sıradaki müdahale ne olmalıdır?",
+    "ctx": "extras.dart:1058"
   },
   {
     "k": "cabe105f",
     "en": "Give the 2nd shock and resume CPR at once; meanwhile get IV or IO access",
-    "tr": "2. şoku ver, hemen CPR’a dön; bu arada damar ya da kemik içi yol aç",
-    "ctx": "extras.dart:995"
+    "tr": "İkinci şoku ver ve hemen CPR’a dön. Bu sırada damar yolu veya kemik içi erişim sağla",
+    "ctx": "extras.dart:1060"
   },
   {
     "k": "05343f0a",
     "en": "Continue CPR without a shock",
     "tr": "Şok vermeden CPR’a devam et",
-    "ctx": "extras.dart:996"
+    "ctx": "extras.dart:1061"
   },
   {
     "k": "540405af",
     "en": "Turn SYNC on and repeat the shock",
     "tr": "SYNC’i aç ve şoku tekrarla",
-    "ctx": "extras.dart:997"
+    "ctx": "extras.dart:1062"
   },
   {
-    "k": "fac91309",
-    "en": "Adenosine 6 mg rapid push",
-    "tr": "Adenozin 6 mg hızlı bolus",
-    "ctx": "extras.dart:998"
+    "k": "0e205dbb",
+    "en": "Delay the shock and give adenosine",
+    "tr": "Şoku erteleyip adenozin ver",
+    "ctx": "extras.dart:1063"
   },
   {
     "k": "963080d3",
     "en": "The rhythm is still shockable: shock at each rhythm check, then 2 minutes of CPR at once. Keep pauses in compressions as short as possible.",
     "tr": "Ritim hâlâ şoklanabilir: her ritim kontrolünde şok, ardından hemen 2 dakika CPR. Göğüs basısına verilen aralar mümkün olduğunca kısa tutulur.",
-    "ctx": "extras.dart:1000"
+    "ctx": "extras.dart:1065"
   },
   {
     "k": "edffa8c1",
     "en": "The 3rd shock has been given and CPR continues. Ventricular fibrillation persists.",
-    "tr": "3. şok verildi, CPR sürüyor. Ventriküler fibrilasyon inatla devam ediyor.",
-    "ctx": "extras.dart:1006"
+    "tr": "Üçüncü şoktan sonra CPR sürüyor. Ventriküler fibrilasyon devam ediyor.",
+    "ctx": "extras.dart:1071"
   },
   {
-    "k": "98876616",
-    "en": "Which drug now comes into play?",
-    "tr": "Bu aşamada hangi ilaç düşünülebilir?",
-    "ctx": "extras.dart:1007"
+    "k": "1d026cc8",
+    "en": "Which antiarrhythmic can be considered for shock-refractory ventricular fibrillation?",
+    "tr": "Şoka dirençli ventriküler fibrilasyonda hangi antiaritmik düşünülebilir?",
+    "ctx": "extras.dart:1072"
   },
   {
-    "k": "19d59b13",
-    "en": "Amiodarone 300 mg (or lidocaine)",
-    "tr": "Amiodaron 300 mg (ya da lidokain)",
-    "ctx": "extras.dart:1009"
+    "k": "f65132a3",
+    "en": "Amiodarone or lidocaine",
+    "tr": "Amiodaron veya lidokain",
+    "ctx": "extras.dart:1074"
   },
   {
-    "k": "6f9d94b2",
-    "en": "Atropine 1 mg",
-    "tr": "Atropin 1 mg",
-    "ctx": "extras.dart:1010"
+    "k": "67a0e76d",
+    "en": "Atropine",
+    "tr": "Atropin",
+    "ctx": "extras.dart:1075"
   },
   {
-    "k": "bf17de3c",
-    "en": "Adenosine 12 mg",
-    "tr": "Adenozin 12 mg",
-    "ctx": "extras.dart:1011"
+    "k": "e5cff619",
+    "en": "Adenosine",
+    "tr": "Adenozin",
+    "ctx": "extras.dart:1076"
   },
   {
-    "k": "b6146c79",
-    "en": "Verapamil 5 mg",
-    "tr": "Verapamil 5 mg",
-    "ctx": "extras.dart:1012"
+    "k": "481ea884",
+    "en": "Verapamil",
+    "tr": "Verapamil",
+    "ctx": "extras.dart:1077"
   },
   {
-    "k": "2cd0f552",
-    "en": "For shock-refractory ventricular fibrillation, amiodarone 300 mg or lidocaine is given after the 3rd shock. AHA and ERC agree on this step.",
-    "tr": "Şoka dirençli ventriküler fibrilasyonda 3. şoktan sonra amiodaron 300 mg ya da lidokain verilir. Bu noktada AHA ve ERC aynı yoldadır.",
-    "ctx": "extras.dart:1014"
+    "k": "68e08a7a",
+    "en": "For shock-refractory ventricular fibrillation, amiodarone 300 mg or lidocaine comes into play. Check the protocol note below for the exact timing and repeat dose in your region.",
+    "tr": "Şoka dirençli ventriküler fibrilasyonda amiodaron 300 mg ya da lidokain devreye girer. Seçtiğin ülkenin kılavuzuna göre kesin zamanlama ve tekrar dozu aşağıdaki notta.",
+    "ctx": "extras.dart:1079"
   },
   {
     "k": "b432b734",
     "en": "At the next rhythm check the monitor shows a regular, narrow-complex rhythm.",
     "tr": "2 dakika sonraki ritim kontrolünde monitörde düzenli, dar QRS’li bir ritim görünüyor.",
-    "ctx": "extras.dart:1020"
+    "ctx": "extras.dart:1085"
   },
   {
     "k": "b9f7a551",
     "en": "What do you do?",
-    "tr": "Ne yaparsın?",
-    "ctx": "extras.dart:1021"
+    "tr": "Dolaşımın geri dönüp dönmediğini nasıl kontrol edersin?",
+    "ctx": "extras.dart:1086"
   },
   {
     "k": "91151dbe",
     "en": "Check for a pulse (no more than 10 seconds)",
     "tr": "Nabzı kontrol et (en fazla 10 saniye)",
-    "ctx": "extras.dart:1023"
+    "ctx": "extras.dart:1088"
   },
   {
     "k": "60c80a8b",
     "en": "The rhythm is fixed, stop CPR and watch",
     "tr": "Ritim düzeldi, CPR’ı bırakıp izle",
-    "ctx": "extras.dart:1024"
+    "ctx": "extras.dart:1089"
   },
   {
     "k": "c0ba9e63",
     "en": "Give one more shock",
     "tr": "Bir şok daha ver",
-    "ctx": "extras.dart:1025"
+    "ctx": "extras.dart:1090"
   },
   {
     "k": "3fe7d792",
     "en": "Perform synchronized cardioversion",
     "tr": "Senkronize kardiyoversiyon yap",
-    "ctx": "extras.dart:1026"
+    "ctx": "extras.dart:1091"
   },
   {
     "k": "5f6ca0b5",
     "en": "An organized rhythm does not prove a pulse. Without a pulse this is pulseless electrical activity: no shock, continue CPR and epinephrine.",
     "tr": "Düzenli bir ritim nabız olduğunu kanıtlamaz. Nabız yoksa bu nabızsız elektriksel aktivitedir: şok verilmez, CPR ve adrenalinle devam edilir.",
-    "ctx": "extras.dart:1028"
+    "ctx": "extras.dart:1093"
   },
   {
     "k": "738e70fa",
     "en": "There is a clear pulse. Blood pressure is 96/60 and oxygen saturation is 90%.",
     "tr": "Belirgin nabız var. Kan basıncı 96/60, oksijen satürasyonu %90.",
-    "ctx": "extras.dart:1033"
+    "ctx": "extras.dart:1098"
   },
   {
     "k": "32255842",
     "en": "Circulation is back. What is the next priority?",
-    "tr": "Dolaşım geri döndü. Sıradaki öncelik ne?",
-    "ctx": "extras.dart:1034"
+    "tr": "Dolaşım geri döndükten sonra hastaya nasıl yaklaşılmalıdır?",
+    "ctx": "extras.dart:1099"
   },
   {
     "k": "4ed63a0c",
     "en": "ABCDE assessment, titrate oxygen, record a 12-lead ECG, look for the cause",
-    "tr": "ABCDE değerlendirmesi, oksijeni ayarla, 12 derivasyonlu EKG çek, nedeni ara",
-    "ctx": "extras.dart:1036"
+    "tr": "Hava yolunu, solunumu ve dolaşımı değerlendir, oksijeni ayarla, 12 derivasyonlu EKG çek ve nedeni araştır",
+    "ctx": "extras.dart:1101"
   },
   {
     "k": "62fbb650",
     "en": "Give another 1 mg of epinephrine right away",
-    "tr": "Hemen 1 mg adrenalin daha ver",
-    "ctx": "extras.dart:1037"
+    "tr": "Hemen bir doz daha adrenalin ver",
+    "ctx": "extras.dart:1102"
   },
   {
     "k": "dcfe00a8",
     "en": "Repeat amiodarone 300 mg",
-    "tr": "Amiodaron 300 mg’ı tekrarla",
-    "ctx": "extras.dart:1038"
+    "tr": "Amiodaronu tekrarla",
+    "ctx": "extras.dart:1103"
   },
   {
     "k": "7e5a7882",
     "en": "Continue CPR for 2 more minutes",
     "tr": "CPR’a 2 dakika daha devam et",
-    "ctx": "extras.dart:1039"
+    "ctx": "extras.dart:1104"
   },
   {
     "k": "155fc708",
     "en": "Once circulation returns, arrest drugs stop. Aim for normal oxygen saturation without excess oxygen, support blood pressure and look for coronary occlusion on a 12-lead ECG.",
     "tr": "Dolaşım geri dönünce kalp durması ilaçları kesilir. Normal satürasyon hedeflenir (aşırı oksijenden kaçınılır), kan basıncı desteklenir, 12 derivasyonlu EKG ile koroner tıkanıklık aranır.",
-    "ctx": "extras.dart:1041"
+    "ctx": "extras.dart:1106"
   },
   {
     "k": "bd6a5dba",
     "en": "Sudden palpitations",
     "tr": "Ani başlayan çarpıntı",
-    "ctx": "extras.dart:1045"
+    "ctx": "extras.dart:1110"
   },
   {
     "k": "98d23cd6",
     "en": "Stable and unstable narrow-complex tachycardia",
     "tr": "Stabil ve instabil hastada dar QRS’li taşikardi",
-    "ctx": "extras.dart:1045"
+    "ctx": "extras.dart:1110"
   },
   {
     "k": "09ae7d16",
     "en": "A 28-year-old woman with sudden palpitations. She is alert, blood pressure 118/76, no chest pain. Heart rate 190 per minute and regular.",
     "tr": "28 yaşında kadın, ani başlayan çarpıntı. Bilinci açık, kan basıncı 118/76, göğüs ağrısı yok. Nabız dakikada 190, düzenli.",
-    "ctx": "extras.dart:1048"
+    "ctx": "extras.dart:1113"
   },
   {
     "k": "2a047398",
     "en": "She is stable. What do you try first?",
-    "tr": "Hastanın durumu stabil. İlk ne denersin?",
-    "ctx": "extras.dart:1049"
+    "tr": "Hastanın dolaşımı şu an yeterli. Önce hangi yöntemi denersin?",
+    "ctx": "extras.dart:1114"
   },
   {
     "k": "1f36f719",
     "en": "Modified Valsalva maneuver",
     "tr": "Modifiye Valsalva manevrası",
-    "ctx": "extras.dart:1051"
+    "ctx": "extras.dart:1116"
   },
   {
     "k": "7f353f3d",
     "en": "Synchronized cardioversion",
     "tr": "Senkronize kardiyoversiyon",
-    "ctx": "extras.dart:1052"
+    "ctx": "extras.dart:1117"
   },
   {
     "k": "681e5e9e",
     "en": "Unsynchronized shock",
     "tr": "Asenkron şok",
-    "ctx": "extras.dart:1053"
+    "ctx": "extras.dart:1118"
+  },
+  {
+    "k": "6f9d94b2",
+    "en": "Atropine 1 mg",
+    "tr": "Atropin",
+    "ctx": "extras.dart:1119"
   },
   {
     "k": "ed982883",
     "en": "For a stable, regular, narrow-complex tachycardia, try a vagal maneuver first. Modified Valsalva: strain for 15 seconds semi-recumbent, then lie flat at once with the legs raised.",
     "tr": "Stabil hastada düzenli, dar QRS’li taşikardide önce vagal manevra denenir. Modifiye Valsalva: yarı oturur pozisyonda 15 saniye üfle, sonra hemen sırtüstü yatır ve bacakları kaldır.",
-    "ctx": "extras.dart:1056"
+    "ctx": "extras.dart:1121"
   },
   {
     "k": "3b541729",
     "en": "Valsalva did not work. The rhythm continues and she is still stable.",
     "tr": "Valsalva işe yaramadı. Ritim sürüyor, hastanın durumu hâlâ stabil.",
-    "ctx": "extras.dart:1061"
+    "ctx": "extras.dart:1126"
   },
   {
     "k": "3961ed1f",
     "en": "Next step?",
-    "tr": "Sıradaki adım?",
-    "ctx": "extras.dart:1062"
+    "tr": "Manevraya rağmen ritim değişmedi. Sıradaki seçenek hangisi?",
+    "ctx": "extras.dart:1127"
   },
   {
     "k": "bb626a66",
     "en": "Adenosine 6 mg rapid IV push with an immediate flush; 12 mg if needed",
-    "tr": "6 mg adenozini damar yolundan hızla ver, hemen ardından hattı serum fizyolojikle yıka. Gerekirse 12 mg ver.",
-    "ctx": "extras.dart:1064"
+    "tr": "Damar yolundan adenozin",
+    "ctx": "extras.dart:1129"
   },
   {
     "k": "af09b0a9",
     "en": "Amiodarone 300 mg rapid push",
-    "tr": "Amiodaron 300 mg hızlı bolus",
-    "ctx": "extras.dart:1065"
+    "tr": "Damar yolundan amiodaron",
+    "ctx": "extras.dart:1130"
   },
   {
     "k": "77c8d433",
     "en": "Epinephrine 1 mg",
-    "tr": "Adrenalin 1 mg",
-    "ctx": "extras.dart:1066"
+    "tr": "Adrenalin",
+    "ctx": "extras.dart:1131"
   },
   {
     "k": "f1444e15",
     "en": "Immediate unsynchronized shock",
     "tr": "Hemen asenkron şok",
-    "ctx": "extras.dart:1067"
+    "ctx": "extras.dart:1132"
   },
   {
     "k": "604b4938",
     "en": "Give adenosine fast through a large vein and flush it in. A pause of a few seconds and chest tightness are expected; warn the patient beforehand.",
     "tr": "Adenozin geniş bir damardan hızla verilir, ardından damar yolu serum fizyolojikle yıkanır. Birkaç saniyelik duraklama ve göğüste sıkışma hissi beklenen etkilerdir; hastayı önceden uyar.",
-    "ctx": "extras.dart:1069"
+    "ctx": "extras.dart:1134"
   },
   {
     "k": "70e82086",
     "en": "Meanwhile she becomes sweaty, blood pressure drops to 74/40 and she grows confused.",
     "tr": "Bu sırada hasta terliyor, kan basıncı 74/40 ve bilinci bulanıklaşıyor.",
-    "ctx": "extras.dart:1074"
+    "ctx": "extras.dart:1139"
   },
   {
     "k": "aba41581",
     "en": "What do you do now?",
-    "tr": "Artık ne yaparsın?",
-    "ctx": "extras.dart:1075"
+    "tr": "Taşikardiye bağlı bu kötüleşmede hangi müdahale önceliklidir?",
+    "ctx": "extras.dart:1140"
   },
   {
     "k": "2e3ab299",
     "en": "Synchronized cardioversion (SYNC on), with sedation if possible",
     "tr": "Senkronize kardiyoversiyon (SYNC açık), mümkünse sedasyonla",
-    "ctx": "extras.dart:1077"
+    "ctx": "extras.dart:1142"
   },
   {
     "k": "26c6e24f",
     "en": "Unsynchronized shock (SYNC off)",
     "tr": "Asenkron şok (SYNC kapalı)",
-    "ctx": "extras.dart:1078"
+    "ctx": "extras.dart:1143"
   },
   {
     "k": "5399f790",
     "en": "Give fluids only and observe",
     "tr": "Sadece sıvı verip izle",
-    "ctx": "extras.dart:1079"
+    "ctx": "extras.dart:1144"
   },
   {
     "k": "cd1bf19f",
     "en": "Wait 10 minutes for adenosine to work",
     "tr": "Adenozinin etkisini 10 dakika bekle",
-    "ctx": "extras.dart:1080"
+    "ctx": "extras.dart:1145"
   },
   {
     "k": "a8885f96",
     "en": "An unstable tachycardia with a pulse needs synchronized cardioversion. A shock with SYNC off can land on the T wave and trigger ventricular fibrillation.",
-    "tr": "Nabızlı taşikardide hasta instabilse senkronize kardiyoversiyon yapılır. SYNC kapalı şok T dalgasına denk gelip ventriküler fibrilasyon tetikleyebilir.",
-    "ctx": "extras.dart:1082"
+    "tr": "Bu düzenli, dar QRS’li taşikardi dolaşımı bozduğu için senkronize kardiyoversiyon uygulanır. SYNC kapalı şok T dalgasına denk gelip ventriküler fibrilasyon tetikleyebilir.",
+    "ctx": "extras.dart:1147"
   },
   {
     "k": "700306d3",
     "en": "After the shock the monitor shows sinus rhythm and blood pressure is 112/70.",
     "tr": "Şoktan sonra monitörde sinüs ritmi var, kan basıncı 112/70.",
-    "ctx": "extras.dart:1087"
+    "ctx": "extras.dart:1152"
   },
   {
     "k": "24b1790b",
     "en": "Then?",
-    "tr": "Sonra?",
-    "ctx": "extras.dart:1088"
+    "tr": "Sinüs ritmi sağlandıktan sonra ne yapılmalıdır?",
+    "ctx": "extras.dart:1153"
   },
   {
     "k": "79fab342",
     "en": "Record a 12-lead ECG, monitor and arrange specialist review",
     "tr": "12 derivasyonlu EKG çek, izle ve uzman değerlendirmesi iste",
-    "ctx": "extras.dart:1090"
+    "ctx": "extras.dart:1155"
   },
   {
     "k": "23551c27",
     "en": "Give adenosine 12 mg",
-    "tr": "Adenozin 12 mg ver",
-    "ctx": "extras.dart:1092"
+    "tr": "Adenozin ver",
+    "ctx": "extras.dart:1157"
   },
   {
     "k": "c62743f4",
     "en": "Start CPR",
     "tr": "CPR başlat",
-    "ctx": "extras.dart:1093"
+    "ctx": "extras.dart:1158"
   },
   {
     "k": "d0b80618",
     "en": "Once the rhythm converts, a 12-lead ECG looks for an underlying cause such as pre-excitation, and the patient stays monitored.",
     "tr": "Ritim döndükten sonra 12 derivasyonlu EKG ile altta yatan neden (ör. ön uyarılma) aranır ve hasta izlenir.",
-    "ctx": "extras.dart:1095"
+    "ctx": "extras.dart:1160"
   },
   {
     "k": "682387c0",
     "en": "Two fainting spells",
     "tr": "İki kez bayılan hasta",
-    "ctx": "extras.dart:1099"
+    "ctx": "extras.dart:1164"
   },
   {
     "k": "bf382588",
     "en": "Unstable bradycardia and pacing",
     "tr": "Kararsız bradikardi ve kalp pili",
-    "ctx": "extras.dart:1099"
+    "ctx": "extras.dart:1164"
   },
   {
     "k": "4dd2573c",
     "en": "A 72-year-old man fainted twice today. Heart rate 34 per minute, blood pressure 78/44, cold and sweaty.",
     "tr": "72 yaşında erkek, bugün iki kez bayılmış. Nabız dakikada 34, kan basıncı 78/44, soğuk ve terli.",
-    "ctx": "extras.dart:1102"
+    "ctx": "extras.dart:1167"
   },
   {
     "k": "369ea4af",
     "en": "What is the rhythm and your priority?",
-    "tr": "Monitördeki ritim ve önceliğin ne?",
-    "ctx": "extras.dart:1103"
+    "tr": "Bu hastada hangi tedavi için gecikmeden hazırlık yapılmalıdır?",
+    "ctx": "extras.dart:1168"
   },
   {
     "k": "232cf2c4",
     "en": "Complete AV block, unstable: prepare transcutaneous pacing and do not let atropine delay it",
-    "tr": "Tam AV blokta hasta instabilse transkutanöz pacing hazırla, atropin bunu geciktirmesin",
-    "ctx": "extras.dart:1105"
+    "tr": "Cilt üzerinden geçici kalp pili uygulaması",
+    "ctx": "extras.dart:1170"
   },
   {
     "k": "eae50daa",
     "en": "First-degree AV block: just observe",
-    "tr": "Birinci derece AV blok: yalnızca izle",
-    "ctx": "extras.dart:1106"
+    "tr": "Müdahale etmeden izlem",
+    "ctx": "extras.dart:1171"
   },
   {
     "k": "5b64cdc2",
     "en": "Give an unsynchronized shock",
     "tr": "Asenkron şok ver",
-    "ctx": "extras.dart:1107"
+    "ctx": "extras.dart:1172"
   },
   {
     "k": "5227c5d4",
     "en": "Give adenosine 6 mg",
-    "tr": "Adenozin 6 mg ver",
-    "ctx": "extras.dart:1108"
+    "tr": "Adenozin ver",
+    "ctx": "extras.dart:1173"
   },
   {
     "k": "4014ca38",
     "en": "P waves and QRS complexes are independent: complete AV block. Atropine may be tried but often fails in a wide-complex block; pacing or an epinephrine infusion is needed.",
     "tr": "P dalgaları ve QRS’ler birbirinden bağımsız: tam AV blok. Atropin denenebilir ama geniş QRS’li blokta çoğu zaman etkisizdir; pacing ya da adrenalin infüzyonu gerekir.",
-    "ctx": "extras.dart:1110"
+    "ctx": "extras.dart:1175"
   },
   {
     "k": "5b399fa4",
     "en": "Transcutaneous pacing has started. A wide QRS follows every pacing spike.",
-    "tr": "Transkutanöz pacing başladı. Her uyarı çizgisinin ardından geniş bir QRS görünüyor.",
-    "ctx": "extras.dart:1116"
+    "tr": "Cilt üzerinden geçici kalp pili uygulaması başladı. Her uyarı çizgisinin ardından geniş bir QRS görünüyor.",
+    "ctx": "extras.dart:1181"
   },
   {
     "k": "471b57ae",
     "en": "How do you confirm real capture?",
-    "tr": "Yakalamanın gerçek olduğunu nasıl doğrularsın?",
-    "ctx": "extras.dart:1117"
+    "tr": "Pil uyarılarının etkili bir dolaşım sağladığını nasıl doğrularsın?",
+    "ctx": "extras.dart:1182"
   },
   {
     "k": "f66a0a55",
     "en": "Also feel the femoral pulse: electrical capture must come with a pulse",
-    "tr": "Femoral nabzı da kontrol et: elektriksel yakalamaya nabız eşlik etmeli",
-    "ctx": "extras.dart:1119"
+    "tr": "Uyarılarla eş zamanlı femoral nabız ve kan basıncı olup olmadığını kontrol ederim",
+    "ctx": "extras.dart:1184"
   },
   {
     "k": "64822b1d",
     "en": "Seeing pacing spikes on the monitor is enough",
-    "tr": "Monitörde uyarı çizgisi görmek yeterli",
-    "ctx": "extras.dart:1120"
+    "tr": "Yalnızca uyarı çizgilerini sayarım",
+    "ctx": "extras.dart:1185"
   },
   {
     "k": "1f761e79",
     "en": "Switch pacing off and look at the underlying rhythm",
-    "tr": "Pacing’i kapatıp alttaki ritme bak",
-    "ctx": "extras.dart:1121"
+    "tr": "Pili kapatıp hastanın kendi ritmini incelerim",
+    "ctx": "extras.dart:1186"
   },
   {
     "k": "e3934a67",
     "en": "Checking the carotid pulse is enough",
-    "tr": "Karotis nabzına bakmak yeterli",
-    "ctx": "extras.dart:1122"
+    "tr": "Göğüs kaslarının kasılmasını yeterli kabul ederim",
+    "ctx": "extras.dart:1187"
   },
   {
     "k": "1ac648aa",
     "en": "A QRS on screen only shows electrical capture. Muscle twitching can mimic a carotid pulse, so confirm mechanical capture at the femoral pulse.",
     "tr": "Ekrandaki QRS yalnızca elektriksel yakalamayı gösterir. Kas kasılmaları karotis nabzını yanıltabildiği için femoral nabızla mekanik yakalama doğrulanır.",
-    "ctx": "extras.dart:1124"
+    "ctx": "extras.dart:1189"
   },
   {
     "k": "5c80bd25",
     "en": "Pulse 70 per minute, blood pressure 104/62. He complains of chest burning and twitching.",
     "tr": "Nabız dakikada 70, kan basıncı 104/62. Hasta göğsündeki yanmadan ve kasılmalardan şikâyetçi.",
-    "ctx": "extras.dart:1129"
+    "ctx": "extras.dart:1194"
   },
   {
     "k": "da3e2778",
     "en": "Now?",
-    "tr": "Şimdi?",
-    "ctx": "extras.dart:1130"
+    "tr": "Dolaşım düzeldiğine göre hastanın ağrısı ve tedavinin devamı için ne yapılmalıdır?",
+    "ctx": "extras.dart:1195"
   },
   {
     "k": "e07fae97",
     "en": "Give analgesia and sedation and call cardiology for a definitive solution",
-    "tr": "Analjezi ve sedasyon ver, kalıcı çözüm için kardiyolojiye danış",
-    "ctx": "extras.dart:1132"
+    "tr": "Ağrıyı gider, gerekirse sedasyon uygula ve kalıcı tedavi için kardiyolojiye danış",
+    "ctx": "extras.dart:1197"
   },
   {
     "k": "1fdb5990",
     "en": "Switch pacing off at once",
-    "tr": "Pacing’i hemen kapat",
-    "ctx": "extras.dart:1133"
+    "tr": "Geçici pili hemen kapat",
+    "ctx": "extras.dart:1198"
   },
   {
     "k": "029cd9b6",
     "en": "Give adenosine",
     "tr": "Adenozin ver",
-    "ctx": "extras.dart:1135"
+    "ctx": "extras.dart:1200"
   },
   {
     "k": "85676b64",
     "en": "Transcutaneous pacing is painful and needs analgesia and sedation. It is a temporary bridge; arrange specialist review for transvenous or permanent pacing.",
-    "tr": "Transkutanöz pacing ağrılıdır: analjezi ve sedasyon gerekir. Bu geçici bir köprüdür; transvenöz ya da kalıcı pil için uzman değerlendirmesi istenir.",
-    "ctx": "extras.dart:1137"
+    "tr": "Nabız ve tansiyon düzeldiği için pil işe yarıyor. Pili aniden kapatmak dolaşımı yeniden bozabilir. Ekip hastanın ağrısını giderir, gerekirse sakinleştirici uygular ve kalıcı tedavi için kardiyolojiye danışır.",
+    "ctx": "extras.dart:1202"
   },
   {
     "k": "b1d6c244",
     "en": "Found unresponsive in bed",
     "tr": "Yatağında yanıtsız bulunan hasta",
-    "ctx": "extras.dart:1141"
+    "ctx": "extras.dart:1206"
   },
   {
     "k": "b88cba50",
     "en": "Non-shockable arrest and reversible causes",
     "tr": "Şoklanamayan kalp durması ve geri döndürülebilir nedenler",
-    "ctx": "extras.dart:1141"
+    "ctx": "extras.dart:1206"
   },
   {
     "k": "b09fdf65",
     "en": "A 78-year-old woman is found unresponsive in her ward bed. No breathing, no pulse. CPR has started and the monitor is on.",
     "tr": "78 yaşında kadın, servis yatağında yanıtsız bulundu. Solunum ve nabız yok. CPR başladı, monitör bağlandı.",
-    "ctx": "extras.dart:1144"
+    "ctx": "extras.dart:1209"
   },
   {
     "k": "39dc7a5c",
     "en": "The monitor shows this rhythm. What do you do?",
-    "tr": "Monitörde bu ritim var. Ne yaparsın?",
-    "ctx": "extras.dart:1145"
+    "tr": "Bu ritimde CPR’a ek olarak hangi müdahale önceliklidir?",
+    "ctx": "extras.dart:1210"
   },
   {
     "k": "40b0b554",
     "en": "No shock: continue CPR and give epinephrine 1 mg as soon as possible",
-    "tr": "Şok verme: CPR’a devam et, adrenalin 1 mg’ı en kısa sürede ver",
-    "ctx": "extras.dart:1147"
+    "tr": "CPR’ı sürdür ve en kısa sürede adrenalin ver",
+    "ctx": "extras.dart:1212"
   },
   {
     "k": "dd79e306",
     "en": "Give an unsynchronized shock right away",
     "tr": "Hemen asenkron şok ver",
-    "ctx": "extras.dart:1148"
+    "ctx": "extras.dart:1213"
   },
   {
     "k": "cba57e2d",
     "en": "Give atropine 1 mg",
-    "tr": "Atropin 1 mg ver",
-    "ctx": "extras.dart:1149"
+    "tr": "Atropin ver",
+    "ctx": "extras.dart:1214"
   },
   {
-    "k": "d0906ebd",
-    "en": "Asystole is not shockable. CPR continues without pauses and epinephrine goes in as soon as IV or IO access is ready; AHA and ERC agree here. Atropine is no longer recommended in cardiac arrest. Check the leads and gain: fine ventricular fibrillation can look like a flat line.",
-    "tr": "Asistoli şoklanamaz. CPR kesintisiz sürer, adrenalin damar ya da kemik içi yol açılır açılmaz verilir; bu noktada AHA ve ERC aynıdır. Atropin kalp durmasında artık önerilmez. Kabloları ve kazancı kontrol et: ince ventriküler fibrilasyon düz çizgi gibi görünebilir.",
-    "ctx": "extras.dart:1152"
+    "k": "df26f72e",
+    "en": "Asystole is not shockable. CPR continues without pauses and epinephrine 1 mg is given as soon as IV or IO access is ready; all current guidelines agree here. Atropine is no longer recommended in cardiac arrest. Check the leads and gain: fine ventricular fibrillation can look like a flat line.",
+    "tr": "Asistoli şoklanamaz. CPR kesintisiz sürer, adrenalin 1 mg damar ya da kemik içi yol açılır açılmaz verilir; güncel kılavuzların tümü bu adımda aynıdır. Atropin kalp durmasında artık önerilmez. Kabloları ve kazancı kontrol et: ince ventriküler fibrilasyon düz çizgi gibi görünebilir.",
+    "ctx": "extras.dart:1217"
   },
   {
     "k": "294405e8",
     "en": "At the next rhythm check there is a regular, narrow-complex rhythm, but no pulse.",
     "tr": "2 dakika sonraki ritim kontrolünde düzenli, dar QRS’li bir ritim var ama nabız alınamıyor.",
-    "ctx": "extras.dart:1157"
+    "ctx": "extras.dart:1222"
   },
   {
-    "k": "686e582c",
-    "en": "What is this and what do you do?",
-    "tr": "Bu nedir ve ne yaparsın?",
-    "ctx": "extras.dart:1158"
+    "k": "70511bd6",
+    "en": "If there is still no pulse, what is the right approach?",
+    "tr": "Nabız hâlâ alınamıyorsa hangi yaklaşım uygundur?",
+    "ctx": "extras.dart:1223"
   },
   {
-    "k": "4dc99e0b",
-    "en": "Pulseless electrical activity: continue CPR and look for reversible causes (the Hs and Ts)",
-    "tr": "Nabızsız elektriksel aktivite: CPR’a devam et, geri döndürülebilir nedenleri (H’ler ve T’ler) ara",
-    "ctx": "extras.dart:1160"
+    "k": "1af53c63",
+    "en": "Continue CPR and look for reversible causes",
+    "tr": "CPR’a devam et ve düzeltilebilecek nedenleri araştır",
+    "ctx": "extras.dart:1225"
   },
   {
     "k": "1677878d",
     "en": "An organized rhythm on the monitor does not mean the heart is pumping. Pulseless electrical activity is not shocked; the real treatment is finding and fixing the cause.",
     "tr": "Monitördeki düzenli ritim kalbin pompaladığını göstermez. Nabızsız elektriksel aktivitede şok verilmez; asıl tedavi nedeni bulup düzeltmektir.",
-    "ctx": "extras.dart:1165"
+    "ctx": "extras.dart:1230"
   },
   {
-    "k": "27cb9423",
-    "en": "She is on dialysis and missed her last session. The blood gas shows potassium 7.8 mmol/L.",
-    "tr": "Hasta diyaliz hastası ve son seansını kaçırmış. Kan gazında potasyum 7,8 mmol/L.",
-    "ctx": "extras.dart:1170"
+    "k": "8b60b733",
+    "en": "She is on dialysis and missed her last session. Blood potassium is 7.8 mmol/L.",
+    "tr": "Yakını, hastanın son diyaliz seansına gidemediğini söylüyor. Kan potasyumu 7,8 mmol/L.",
+    "ctx": "extras.dart:1235"
   },
   {
-    "k": "96c7d1bd",
-    "en": "Which cause stands out and what do you add?",
-    "tr": "Hangi neden öne çıkıyor ve ne eklersin?",
-    "ctx": "extras.dart:1171"
+    "k": "304151b6",
+    "en": "What is the most likely reversible cause of the cardiac arrest?",
+    "tr": "Kalp durmasının en olası geri döndürülebilir nedeni hangisidir?",
+    "ctx": "extras.dart:1236"
   },
   {
-    "k": "f0b33957",
-    "en": "Hyperkalemia: give IV calcium and insulin with glucose, and arrange dialysis",
-    "tr": "Hiperkalemi: kalsiyum IV ve insülin-glukoz ver, diyalizi hazırlat",
-    "ctx": "extras.dart:1173"
+    "k": "fcbe3bef",
+    "en": "Hyperkalemia",
+    "tr": "Hiperkalemi",
+    "ctx": "extras.dart:1238"
   },
   {
-    "k": "1b780a28",
-    "en": "Start a potassium infusion",
-    "tr": "Potasyum infüzyonu başla",
-    "ctx": "extras.dart:1174"
+    "k": "443fe8e1",
+    "en": "Hypokalemia",
+    "tr": "Hipokalemi",
+    "ctx": "extras.dart:1239"
   },
   {
-    "k": "bd79b533",
-    "en": "Stop compressions and give fluids",
-    "tr": "Göğüs basısını durdurup sıvı ver",
-    "ctx": "extras.dart:1176"
+    "k": "1cec8fdd",
+    "en": "Hypothermia",
+    "tr": "Hipotermi",
+    "ctx": "extras.dart:1240"
   },
   {
-    "k": "682b3b73",
-    "en": "High potassium is the most likely cause in a dialysis patient. Calcium protects the heart muscle and insulin with glucose shifts potassium into cells; dialysis is the definitive fix. Check your local protocol for doses.",
-    "tr": "Diyaliz hastasında yüksek potasyum en olası nedendir. Kalsiyum kalp kasını korur, insülin-glukoz potasyumu hücre içine sokar; kalıcı çözüm diyalizdir. Dozlar için kurumunun protokolüne bak.",
-    "ctx": "extras.dart:1178"
+    "k": "5e325208",
+    "en": "Hypovolemia",
+    "tr": "Hipovolemi",
+    "ctx": "extras.dart:1241"
+  },
+  {
+    "k": "656df4cd",
+    "en": "A potassium level of 7.8 mmol/L shows severe hyperkalemia, matching the missed dialysis session. While CPR continues, IV calcium protects the heart muscle and insulin with glucose shifts potassium into cells; dialysis is the definitive fix.",
+    "tr": "Potasyum düzeyinin 7,8 mmol/L olması ağır hiperkalemiyi gösterir. Diyaliz seansının atlanması bu bulguyu destekler. CPR sürerken kalp kasını korumak için damardan kalsiyum, potasyumu hücre içine çekmek için insülin ve glukoz verilir; kalıcı çözüm diyalizdir.",
+    "ctx": "extras.dart:1243"
   },
   {
     "k": "d84a8811",
     "en": "Collapse after days of vomiting",
     "tr": "Kusma sonrası bayılan kadın",
-    "ctx": "extras.dart:1182"
+    "ctx": "extras.dart:1247"
   },
   {
     "k": "8bb3efe1",
     "en": "Long QT and torsades de pointes",
     "tr": "Uzun QT ve torsades de pointes",
-    "ctx": "extras.dart:1182"
+    "ctx": "extras.dart:1247"
   },
   {
     "k": "73734c32",
     "en": "A 45-year-old woman has been vomiting for days and is taking ondansetron and azithromycin. She suddenly collapses with no pulse. The pads are on.",
-    "tr": "45 yaşında kadın, birkaç gündür kusuyor; ondansetron ve azitromisin kullanıyor. Aniden yığılıyor, nabız yok. Pedler takıldı.",
-    "ctx": "extras.dart:1185"
+    "tr": "45 yaşındaki hasta birkaç gündür kusuyor. Ondansetron ve azitromisin kullanıyor. Aniden yığılıyor, nabız yok. Pedler takıldı.",
+    "ctx": "extras.dart:1250"
   },
   {
     "k": "b6ac43ff",
     "en": "Unsynchronized shock (defibrillation), then CPR",
     "tr": "Asenkron şok (defibrilasyon), ardından CPR",
-    "ctx": "extras.dart:1188"
+    "ctx": "extras.dart:1253"
   },
   {
     "k": "662a4fc3",
     "en": "Amiodarone 300 mg first",
-    "tr": "Önce amiodaron 300 mg",
-    "ctx": "extras.dart:1190"
+    "tr": "Önce amiodaron ver",
+    "ctx": "extras.dart:1255"
   },
   {
     "k": "c330fe7d",
     "en": "Adenosine 6 mg",
-    "tr": "Adenozin 6 mg",
-    "ctx": "extras.dart:1191"
+    "tr": "Adenozin",
+    "ctx": "extras.dart:1256"
   },
   {
     "k": "2f42b62e",
     "en": "Pulseless polymorphic ventricular tachycardia is treated like ventricular fibrillation: defibrillate at once. The device cannot synchronize to a constantly changing QRS.",
     "tr": "Nabızsız polimorf ventriküler taşikardi, ventriküler fibrilasyon gibi tedavi edilir: hemen defibrilasyon. Sürekli değişen QRS’ye cihaz senkronize olamaz.",
-    "ctx": "extras.dart:1193"
+    "ctx": "extras.dart:1258"
   },
   {
     "k": "41a5f53a",
     "en": "After the shock the rhythm briefly settles, then the same twisting rhythm returns.",
-    "tr": "Şoktan sonra ritim kısa süre düzeliyor, sonra yine aynı dalgalanan ritme dönüyor.",
-    "ctx": "extras.dart:1198"
+    "tr": "Şoktan sonra nabız ve sinüs ritmi geri geliyor. QT aralığı uzun. Kısa taşikardi atakları tekrarlıyor ve her biri kendiliğinden sonlanıyor.",
+    "ctx": "extras.dart:1263"
   },
   {
     "k": "4734c604",
     "en": "Which drug comes first?",
-    "tr": "Hangi ilaç öne çıkar?",
-    "ctx": "extras.dart:1199"
+    "tr": "Yeni atakları önlemek için hangi ilaç düşünülebilir?",
+    "ctx": "extras.dart:1264"
   },
   {
     "k": "2d0d298d",
     "en": "Magnesium sulfate 2 g IV",
-    "tr": "Magnezyum sülfat 2 g IV",
-    "ctx": "extras.dart:1201"
+    "tr": "Damar yolundan magnezyum sülfat",
+    "ctx": "extras.dart:1266"
   },
   {
     "k": "5328f89d",
     "en": "Amiodarone 300 mg",
-    "tr": "Amiodaron 300 mg",
-    "ctx": "extras.dart:1202"
+    "tr": "Amiodaron",
+    "ctx": "extras.dart:1267"
   },
   {
     "k": "6e85e712",
     "en": "Procainamide infusion",
     "tr": "Prokainamid infüzyonu",
-    "ctx": "extras.dart:1203"
+    "ctx": "extras.dart:1268"
+  },
+  {
+    "k": "bf17de3c",
+    "en": "Adenosine 12 mg",
+    "tr": "Adenozin",
+    "ctx": "extras.dart:1269"
   },
   {
     "k": "13c1c1dc",
     "en": "Magnesium is the first drug for torsades de pointes. Amiodarone and procainamide lengthen the QT further and can make it worse.",
-    "tr": "Torsades de pointes’in ilk ilacı magnezyumdur. Amiodaron ve prokainamid QT’yi daha da uzatıp tabloyu kötüleştirebilir.",
-    "ctx": "extras.dart:1206"
+    "tr": "QT uzamasıyla ilişkili tekrarlayan torsades de pointes ataklarında magnezyum düşünülebilir. Amiodaron ve prokainamid QT’yi daha da uzatıp tabloyu kötüleştirebilir.",
+    "ctx": "extras.dart:1271"
   },
   {
     "k": "37ad88e8",
     "en": "Sinus rhythm is back with a pulse. QTc is 560 ms and potassium is 3.0 mmol/L.",
     "tr": "Sinüs ritmi geri döndü, nabız var. QTc 560 ms, potasyum 3,0 mmol/L.",
-    "ctx": "extras.dart:1211"
+    "ctx": "extras.dart:1276"
   },
   {
     "k": "c87a10ab",
     "en": "How do you prevent a recurrence?",
-    "tr": "Tekrarı önlemek için ne yaparsın?",
-    "ctx": "extras.dart:1212"
+    "tr": "Yeni bir atağı önlemek için hangi yaklaşım uygundur?",
+    "ctx": "extras.dart:1277"
   },
   {
     "k": "0975b847",
     "en": "Stop QT-prolonging drugs, replace potassium and magnesium, keep her on the monitor",
     "tr": "QT uzatan ilaçları kes, potasyum ve magnezyumu yerine koy, monitörde izle",
-    "ctx": "extras.dart:1214"
+    "ctx": "extras.dart:1279"
   },
   {
     "k": "bd96171b",
     "en": "Continue azithromycin",
     "tr": "Azitromisine devam et",
-    "ctx": "extras.dart:1215"
+    "ctx": "extras.dart:1280"
   },
   {
     "k": "d9e76c00",
     "en": "Start an amiodarone infusion",
     "tr": "Amiodaron infüzyonu başla",
-    "ctx": "extras.dart:1216"
+    "ctx": "extras.dart:1281"
   },
   {
     "k": "250d423a",
     "en": "The rhythm is back, discharge her",
     "tr": "Ritim döndü, taburcu et",
-    "ctx": "extras.dart:1217"
+    "ctx": "extras.dart:1282"
   },
   {
     "k": "c979da3f",
     "en": "Low potassium and magnesium from vomiting, combined with two QT-prolonging drugs, triggered the torsades. Removing the triggers prevents a recurrence.",
     "tr": "Kusmaya bağlı düşük potasyum ve magnezyum, QT uzatan iki ilaçla birleşince torsades tetiklenmiş. Tetikleyicileri kaldırmak tekrarı önler.",
-    "ctx": "extras.dart:1219"
+    "ctx": "extras.dart:1284"
   },
   {
     "k": "869abbb9",
     "en": "Wide-complex palpitations",
     "tr": "Geniş QRS’li çarpıntı",
-    "ctx": "extras.dart:1223"
+    "ctx": "extras.dart:1288"
   },
   {
     "k": "02a16ca3",
     "en": "Stable ventricular tachycardia that turns unstable",
     "tr": "Ventriküler taşikardide hastanın durumu kötüleşirse",
-    "ctx": "extras.dart:1223"
+    "ctx": "extras.dart:1288"
   },
   {
     "k": "25f9665a",
     "en": "A 62-year-old man with a previous heart attack reports palpitations. He is alert, blood pressure 128/80. Heart rate 160 per minute, regular, with wide QRS complexes.",
-    "tr": "62 yaşında erkek, eski kalp krizi öyküsü var. Çarpıntı tarifliyor; bilinci açık, kan basıncı 128/80. Nabız dakikada 160, düzenli, QRS geniş.",
-    "ctx": "extras.dart:1226"
+    "tr": "Daha önce kalp krizi geçirmiş 62 yaşındaki erkek hasta çarpıntıyla başvuruyor. Bilinci açık, kan basıncı 128/80. Nabız dakikada 160, düzenli, QRS geniş.",
+    "ctx": "extras.dart:1291"
   },
   {
     "k": "54e24a5d",
     "en": "He is stable. What is the safest assumption and first step?",
-    "tr": "Hastanın durumu stabil. En güvenli varsayım ve ilk adım ne?",
-    "ctx": "extras.dart:1227"
+    "tr": "Dolaşımı stabil olan bu hastada geniş QRS’li taşikardiye ilk yaklaşım nasıl olmalıdır?",
+    "ctx": "extras.dart:1292"
   },
   {
     "k": "f054878d",
     "en": "Assume ventricular tachycardia: record a 12-lead ECG, call an expert, keep the defibrillator ready",
     "tr": "Ventriküler taşikardi kabul et: 12 derivasyonlu EKG çek, uzman çağır, defibrilatörü hazır tut",
-    "ctx": "extras.dart:1229"
+    "ctx": "extras.dart:1294"
   },
   {
     "k": "ab6ff1d7",
     "en": "Assume a supraventricular rhythm and give verapamil",
     "tr": "Supraventriküler kabul et ve verapamil ver",
-    "ctx": "extras.dart:1230"
+    "ctx": "extras.dart:1295"
   },
   {
     "k": "f1c64747",
     "en": "In someone with heart disease, a regular wide-complex tachycardia is ventricular tachycardia until proven otherwise. Verapamil can cause collapse in this patient.",
     "tr": "Kalp hastalığı olan birinde düzenli, geniş QRS’li taşikardi aksi kanıtlanana dek ventriküler taşikardidir. Verapamil bu hastada kollapsa yol açabilir.",
-    "ctx": "extras.dart:1234"
+    "ctx": "extras.dart:1299"
   },
   {
     "k": "eed5938e",
     "en": "He is still stable. The expert decides on drug treatment.",
-    "tr": "Hastanın durumu hâlâ stabil. Uzman ilaçla ritim kontrolüne karar veriyor.",
-    "ctx": "extras.dart:1239"
+    "tr": "Hastanın bilinci açık, tansiyonu değişmedi. Uzman bu hasta için ilaçla ritim kontrolüne karar veriyor.",
+    "ctx": "extras.dart:1304"
   },
   {
     "k": "fe584622",
     "en": "Which option fits?",
-    "tr": "Hangi seçenek uygundur?",
-    "ctx": "extras.dart:1240"
+    "tr": "Bu hastada hangi ilaç ve uygulama şekli uygundur?",
+    "ctx": "extras.dart:1305"
   },
   {
     "k": "0919db88",
     "en": "IV amiodarone as a slow infusion",
-    "tr": "Amiodaron IV, yavaş infüzyonla",
-    "ctx": "extras.dart:1242"
+    "tr": "Damar yoluyla yavaş amiodaron infüzyonu",
+    "ctx": "extras.dart:1307"
   },
   {
     "k": "ca5c3f92",
     "en": "Epinephrine 1 mg bolus",
-    "tr": "Adrenalin 1 mg bolus",
-    "ctx": "extras.dart:1243"
+    "tr": "Damar yolundan adrenalin",
+    "ctx": "extras.dart:1308"
+  },
+  {
+    "k": "b6146c79",
+    "en": "Verapamil 5 mg",
+    "tr": "Verapamil",
+    "ctx": "extras.dart:1309"
   },
   {
     "k": "b0330ac4",
     "en": "Atropine 0.5 mg",
-    "tr": "Atropin 0,5 mg",
-    "ctx": "extras.dart:1245"
+    "tr": "Atropin",
+    "ctx": "extras.dart:1310"
   },
   {
-    "k": "4f6d8aec",
-    "en": "In stable ventricular tachycardia amiodarone is infused, not pushed: 150 mg over 10 minutes under AHA, 300 mg over 10–20 minutes under ERC.",
-    "tr": "Stabil ventriküler taşikardide amiodaron bolus değil infüzyonla verilir: AHA’ya göre 150 mg 10 dakikada, ERC’ye göre 300 mg 10-20 dakikada.",
-    "ctx": "extras.dart:1247"
+    "k": "a2ee50bd",
+    "en": "The patient has a pulse and remains stable. In stable ventricular tachycardia amiodarone is given as a slow infusion, not pushed: 150 mg over 10 minutes under AHA, 300 mg over 10–20 minutes under ERC. Watch the rhythm and blood pressure closely during the infusion.",
+    "tr": "Hastanın nabzı var ve dolaşımı hâlâ yeterli. Stabil ventriküler taşikardide amiodaron puşe değil yavaş infüzyonla verilir: AHA’da 10 dakikada 150 mg, ERC’de 10-20 dakikada 300 mg. İnfüzyon sırasında ritmi ve kan basıncını yakından izle.",
+    "ctx": "extras.dart:1312"
   },
   {
     "k": "30aa4c7f",
     "en": "During the infusion he becomes sweaty, blood pressure falls to 78/46 and chest pain starts.",
     "tr": "İnfüzyon sırasında terliyor, kan basıncı 78/46 ve göğüs ağrısı başlıyor.",
-    "ctx": "extras.dart:1252"
+    "ctx": "extras.dart:1317"
   },
   {
     "k": "88a2dab4",
     "en": "Synchronized cardioversion, with sedation if possible",
     "tr": "Senkronize kardiyoversiyon, mümkünse sedasyonla",
-    "ctx": "extras.dart:1255"
+    "ctx": "extras.dart:1320"
   },
   {
     "k": "993a2de7",
     "en": "Wait for the infusion to finish",
     "tr": "İnfüzyonun bitmesini bekle",
-    "ctx": "extras.dart:1257"
+    "ctx": "extras.dart:1322"
   },
   {
     "k": "a9569733",
     "en": "An unstable tachycardia with a pulse needs synchronized cardioversion without delay. If the pulse is lost, switch to the cardiac arrest algorithm.",
-    "tr": "Nabızlı taşikardide hastanın durumu kötüleşirse beklemeden senkronize kardiyoversiyon yapılır. Nabız kaybolursa artık kalp durması algoritmasına geçilir.",
-    "ctx": "extras.dart:1260"
+    "tr": "Nabızlı monomorfik ventriküler taşikardi dolaşımı bozduğunda gecikmeden senkronize kardiyoversiyon uygulanır. Nabız kaybolursa artık kalp durması algoritmasına geçilir.",
+    "ctx": "extras.dart:1325"
   },
   {
     "k": "a6adbe31",
     "en": "Fast, irregular pulse",
     "tr": "Düzensiz hızlı nabız",
-    "ctx": "extras.dart:1264"
+    "ctx": "extras.dart:1329"
   },
   {
     "k": "5bfbbe3d",
     "en": "Rapid atrial fibrillation and rate control",
     "tr": "Hızlı atriyal fibrilasyon ve hız kontrolü",
-    "ctx": "extras.dart:1264"
+    "ctx": "extras.dart:1329"
   },
   {
     "k": "5b484bd9",
     "en": "A 70-year-old woman has had palpitations for two days. She is alert, blood pressure 132/84. Heart rate 150 per minute and irregularly irregular.",
-    "tr": "70 yaşında kadın, iki gündür çarpıntı tarifliyor. Bilinci açık, kan basıncı 132/84. Nabız dakikada 150, tamamen düzensiz.",
-    "ctx": "extras.dart:1267"
+    "tr": "70 yaşında kadın, iki gündür çarpıntısı var. Bilinci açık, kan basıncı 132/84. Nabız dakikada 150, tamamen düzensiz.",
+    "ctx": "extras.dart:1332"
   },
   {
     "k": "3f4372a7",
     "en": "She is stable. What is the first goal?",
-    "tr": "Hastanın durumu stabil. İlk hedef ne?",
-    "ctx": "extras.dart:1268"
+    "tr": "Başlangıç zamanı kesin bilinmeyen atriyal fibrilasyonda hasta stabil ve antikoagülan kullanmıyor. İlk yaklaşım ne olmalıdır?",
+    "ctx": "extras.dart:1333"
   },
   {
     "k": "3bcb6580",
     "en": "Control the rate (for example with a beta blocker) and plan anticoagulation by stroke risk",
-    "tr": "Hızı kontrol et (ör. beta bloker) ve inme riskine göre antikoagülasyonu planla",
-    "ctx": "extras.dart:1270"
+    "tr": "Hızı kontrol et ve inme riskine göre pıhtı önleyici tedaviyi değerlendir",
+    "ctx": "extras.dart:1335"
   },
   {
     "k": "40e6b43a",
     "en": "Immediate synchronized cardioversion",
     "tr": "Hemen senkronize kardiyoversiyon",
-    "ctx": "extras.dart:1271"
+    "ctx": "extras.dart:1336"
   },
   {
     "k": "b751012f",
     "en": "In a stable patient, control the rate first. Converting the rhythm without anticoagulation carries a stroke risk when fibrillation has lasted over 48 hours or for an unknown time.",
     "tr": "Stabil hastada önce hız kontrolü yapılır. 48 saatten uzun süren ya da süresi bilinmeyen fibrilasyonda antikoagülasyon olmadan ritim çevirmek inme riski taşır.",
-    "ctx": "extras.dart:1275"
+    "ctx": "extras.dart:1340"
   },
   {
     "k": "d7850811",
     "en": "She has severe heart failure with an ejection fraction of 20%.",
-    "tr": "Öyküsünde ağır kalp yetersizliği var, ejeksiyon fraksiyonu %20.",
-    "ctx": "extras.dart:1280"
+    "tr": "Hastanın ejeksiyon fraksiyonu %20. Kan basıncı normal ve akut kalp yetersizliği bulgusu yok.",
+    "ctx": "extras.dart:1345"
   },
   {
     "k": "8b862eca",
     "en": "Which do you avoid for rate control?",
-    "tr": "Hız kontrolünde hangisinden kaçınırsın?",
-    "ctx": "extras.dart:1281"
+    "tr": "Kalbin kasılma gücünü daha da azaltabileceği için hangi ilaçlardan kaçınırsın?",
+    "ctx": "extras.dart:1346"
   },
   {
     "k": "63618a6a",
     "en": "Diltiazem or verapamil",
     "tr": "Diltiazem ya da verapamil",
-    "ctx": "extras.dart:1283"
+    "ctx": "extras.dart:1348"
   },
   {
     "k": "c10c62a8",
     "en": "A carefully titrated beta blocker",
-    "tr": "Dikkatli titre edilen beta bloker",
-    "ctx": "extras.dart:1284"
+    "tr": "Dozu dikkatle ayarlanan beta bloker",
+    "ctx": "extras.dart:1349"
   },
   {
     "k": "291724f3",
     "en": "Digoxin",
     "tr": "Digoksin",
-    "ctx": "extras.dart:1285"
+    "ctx": "extras.dart:1350"
   },
   {
     "k": "fb03f532",
     "en": "Amiodarone",
     "tr": "Amiodaron",
-    "ctx": "extras.dart:1286"
+    "ctx": "extras.dart:1351"
   },
   {
     "k": "afdb6881",
     "en": "Diltiazem and verapamil weaken the heart’s contraction; with a low ejection fraction they can worsen heart failure.",
     "tr": "Diltiazem ve verapamil kalbin kasılma gücünü azaltır; düşük ejeksiyon fraksiyonunda kalp yetersizliğini ağırlaştırabilir.",
-    "ctx": "extras.dart:1288"
+    "ctx": "extras.dart:1353"
   },
   {
     "k": "3696f5e6",
     "en": "An hour later blood pressure is 76/40, she is breathless and has crackles in her lungs.",
-    "tr": "Bir saat sonra kan basıncı 76/40, nefes darlığı ve akciğerde raller var.",
-    "ctx": "extras.dart:1293"
+    "tr": "Bir saat sonra hızlı ritim sürüyor. Kan basıncı 76/40 mmHg’ye düştü. Hasta nefes almakta zorlanıyor ve akciğerlerinde sıvı birikimini düşündüren sesler duyuluyor.",
+    "ctx": "extras.dart:1358"
   },
   {
     "k": "ef9fc3f7",
     "en": "Give diltiazem",
     "tr": "Diltiazem ver",
-    "ctx": "extras.dart:1298"
+    "ctx": "extras.dart:1363"
   },
   {
     "k": "da88326a",
     "en": "Rapid fibrillation that turns unstable with shock and pulmonary edema needs synchronized cardioversion. Start anticoagulation as soon as possible.",
     "tr": "Hızlı fibrilasyonda şok ve akciğer ödemi gelişirse senkronize kardiyoversiyon gerekir. Antikoagülasyona mümkün olan en kısa sürede başlanır.",
-    "ctx": "extras.dart:1301"
+    "ctx": "extras.dart:1366"
   },
   {
     "k": "cd6dcc87",
     "en": "The monitor changes during the case. Make one decision per step and see the reasoning right away.",
     "tr": "Monitör vaka boyunca değişir. Her adımda tek karar ver, gerekçesini hemen gör.",
-    "ctx": "extras.dart:1334"
+    "ctx": "extras.dart:1399"
   },
   {
     "k": "4bb353c3",
     "en": "Protocol: {0}",
     "tr": "Protokol: {0}",
-    "ctx": "extras.dart:1350"
+    "ctx": "extras.dart:1415"
   },
   {
     "k": "7726e339",
     "en": "Step {0} of {1}",
     "tr": "Adım {0} / {1}",
-    "ctx": "extras.dart:1447"
+    "ctx": "extras.dart:1514"
   },
   {
     "k": "4ba3e92a",
     "en": "Right call!",
     "tr": "Doğru karar!",
-    "ctx": "extras.dart:1493"
+    "ctx": "extras.dart:1567"
   },
   {
     "k": "e1d3ad68",
     "en": "The right call was different.",
     "tr": "Doğru karar başkaydı.",
-    "ctx": "extras.dart:1493"
+    "ctx": "extras.dart:1567"
   },
   {
     "k": "c43ea51a",
     "en": "FINISH CASE",
     "tr": "VAKAYI BİTİR",
-    "ctx": "extras.dart:1510"
+    "ctx": "extras.dart:1584"
   },
   {
     "k": "71395504",
     "en": "CONTINUE",
     "tr": "DEVAM",
-    "ctx": "extras.dart:1510"
+    "ctx": "extras.dart:1584"
   },
   {
     "k": "e681c7dc",
     "en": "MAKE THE CALL",
     "tr": "KARARIMI VER",
-    "ctx": "extras.dart:1511"
+    "ctx": "extras.dart:1585"
   },
   {
     "k": "6c168d60",
     "en": "Case complete",
     "tr": "Vaka tamam",
-    "ctx": "extras.dart:1521"
+    "ctx": "extras.dart:1595"
   },
   {
     "k": "5fe5a316",
     "en": "{0} of {1} right calls · +{2} XP",
     "tr": "{0} / {1} doğru karar · +{2} XP",
-    "ctx": "extras.dart:1523"
+    "ctx": "extras.dart:1607"
+  },
+  {
+    "k": "3716067f",
+    "en": "The yellow lines show the signal spreading through both atria.",
+    "tr": "Sarı çizgiler uyarının iki kulakçığa yayılışını gösteriyor.",
+    "ctx": "first_lesson.dart:339"
+  },
+  {
+    "k": "ebc953df",
+    "en": "The yellow dot marks the AV node. The impulse slows here before reaching the ventricles.",
+    "tr": "Sarı nokta AV düğümü. Sinyal burada yavaşlar, sonra karıncıklara doğru ilerler.",
+    "ctx": "first_lesson.dart:343"
+  },
+  {
+    "k": "0723f56f",
+    "en": "The yellow branches carry the impulse to the muscle of both ventricles.",
+    "tr": "Sarı dallar uyarıyı iki karıncığın kasına taşır.",
+    "ctx": "first_lesson.dart:347"
+  },
+  {
+    "k": "a483949c",
+    "en": "The arrows show blood leaving the ventricles. Contraction continues while the line is flat.",
+    "tr": "Oklar kanın karıncıklardan çıkışını gösteriyor. Çizgi düzken kasılma sürüyor.",
+    "ctx": "first_lesson.dart:351"
+  },
+  {
+    "k": "c07e8e73",
+    "en": "Turquoise shows electrical recovery of the ventricular muscle.",
+    "tr": "Turkuaz renk, karıncık kasının elektriksel toparlanmasını gösteriyor.",
+    "ctx": "first_lesson.dart:355"
+  },
+  {
+    "k": "8d8c2687",
+    "en": "Follow the flat section from the end of T to the next beat.",
+    "tr": "T dalgasının sonundan bir sonraki atımın başlangıcına kadar uzanan düz bölümü izle.",
+    "ctx": "first_lesson.dart:361"
+  },
+  {
+    "k": "c7efae65",
+    "en": "Find the broad T on the left and the small P on the right. The flat line between them is the TP segment.",
+    "tr": "Soldaki geniş T dalgasını ve sağdaki küçük P dalgasını bul. Aradaki düz çizgi TP segmentidir.",
+    "ctx": "first_lesson.dart:365"
+  },
+  {
+    "k": "5159594c",
+    "en": "First small rounded wave",
+    "tr": "İlk küçük yuvarlak dalga",
+    "ctx": "first_lesson.dart:465"
+  },
+  {
+    "k": "dc3b2934",
+    "en": "Flat section after the small wave",
+    "tr": "Küçük dalgadan sonraki düz bölüm",
+    "ctx": "first_lesson.dart:466"
+  },
+  {
+    "k": "18e59556",
+    "en": "Sharp complex in the middle",
+    "tr": "Ortadaki sivri bölüm",
+    "ctx": "first_lesson.dart:467"
+  },
+  {
+    "k": "4544cd70",
+    "en": "Flat section after the sharp complex",
+    "tr": "Sivri bölümden sonraki düz bölüm",
+    "ctx": "first_lesson.dart:468"
+  },
+  {
+    "k": "9238a54b",
+    "en": "Broad rounded wave",
+    "tr": "Geniş yuvarlak dalga",
+    "ctx": "first_lesson.dart:472"
+  },
+  {
+    "k": "c575dda1",
+    "en": "Flat section after the last wave",
+    "tr": "Son dalgadan sonraki düz bölüm",
+    "ctx": "first_lesson.dart:473"
+  },
+  {
+    "k": "43bccfbf",
+    "en": "One beat, read from left to right",
+    "tr": "Tek atım şeması, soldan sağa okunur.",
+    "ctx": "first_lesson.dart:493"
   },
   {
     "k": "6bb90ff6",
@@ -1365,7 +1473,7 @@
     "k": "1b9ae0bb",
     "en": "English",
     "tr": "Türkçe",
-    "ctx": "l10n.dart:234"
+    "ctx": "l10n.dart:265"
   },
   {
     "k": "9a73db9b",
@@ -1383,13 +1491,13 @@
     "k": "dd313610",
     "en": "Start and end markers on the strip",
     "tr": "Şeritte başlangıç ve bitiş işareti",
-    "ctx": "lesson_interactions.dart:101"
+    "ctx": "lesson_interactions.dart:102"
   },
   {
     "k": "559bfb51",
     "en": "Undo last step",
     "tr": "Son adımı geri al",
-    "ctx": "lesson_interactions.dart:171"
+    "ctx": "lesson_interactions.dart:172"
   },
   {
     "k": "6b6160ea",
@@ -1449,289 +1557,319 @@
     "k": "e6ae1c17",
     "en": "Türkiye",
     "tr": "Türkiye",
-    "ctx": "protocols.dart:79"
+    "ctx": "protocols.dart:148"
   },
   {
     "k": "dcdcc4e7",
     "en": "Europe",
     "tr": "Avrupa",
-    "ctx": "protocols.dart:80"
+    "ctx": "protocols.dart:149"
   },
   {
     "k": "fd03d08d",
     "en": "United Kingdom and Ireland",
     "tr": "Birleşik Krallık ve İrlanda",
-    "ctx": "protocols.dart:81"
+    "ctx": "protocols.dart:150"
   },
   {
     "k": "44101a4c",
     "en": "Russia",
     "tr": "Rusya",
-    "ctx": "protocols.dart:82"
+    "ctx": "protocols.dart:151"
   },
   {
     "k": "26830a35",
     "en": "United States and Canada",
     "tr": "ABD ve Kanada",
-    "ctx": "protocols.dart:83"
+    "ctx": "protocols.dart:152"
   },
   {
     "k": "329c5c8d",
     "en": "Latin America",
     "tr": "Latin Amerika",
-    "ctx": "protocols.dart:84"
+    "ctx": "protocols.dart:153"
   },
   {
     "k": "808bf777",
     "en": "Brazil",
     "tr": "Brezilya",
-    "ctx": "protocols.dart:85"
+    "ctx": "protocols.dart:154"
   },
   {
     "k": "c07a25ce",
     "en": "Gulf states, Egypt and the Middle East",
     "tr": "Körfez ülkeleri, Mısır ve Orta Doğu",
-    "ctx": "protocols.dart:86"
+    "ctx": "protocols.dart:155"
   },
   {
     "k": "64485e9e",
     "en": "India and South Asia",
     "tr": "Hindistan ve Güney Asya",
-    "ctx": "protocols.dart:87"
+    "ctx": "protocols.dart:156"
   },
   {
     "k": "94da8330",
     "en": "China",
     "tr": "Çin",
-    "ctx": "protocols.dart:88"
+    "ctx": "protocols.dart:157"
   },
   {
     "k": "cdbdb49d",
     "en": "Taiwan, Hong Kong and Southeast Asia",
     "tr": "Tayvan, Hong Kong ve Güneydoğu Asya",
-    "ctx": "protocols.dart:89"
+    "ctx": "protocols.dart:158"
   },
   {
     "k": "a28f44fb",
     "en": "Japan",
     "tr": "Japonya",
-    "ctx": "protocols.dart:90"
+    "ctx": "protocols.dart:159"
   },
   {
     "k": "0a0c11e8",
     "en": "South Korea",
     "tr": "Güney Kore",
-    "ctx": "protocols.dart:91"
+    "ctx": "protocols.dart:160"
   },
   {
     "k": "62cbdcf7",
     "en": "Australia and New Zealand",
     "tr": "Avustralya ve Yeni Zelanda",
-    "ctx": "protocols.dart:92"
+    "ctx": "protocols.dart:161"
   },
   {
     "k": "39c47a71",
     "en": "Another country (AHA)",
     "tr": "Başka bir ülke (AHA)",
-    "ctx": "protocols.dart:93"
+    "ctx": "protocols.dart:162"
   },
   {
     "k": "9c07714d",
     "en": "Another country (ERC)",
     "tr": "Başka bir ülke (ERC)",
-    "ctx": "protocols.dart:94"
+    "ctx": "protocols.dart:163"
+  },
+  {
+    "k": "9ab5fb97",
+    "en": "Another country (NRR)",
+    "tr": "Başka bir ülke (NRR)",
+    "ctx": "protocols.dart:164"
   },
   {
     "k": "f9bb1fe6",
     "en": "Another country (ANZCOR)",
     "tr": "Başka bir ülke (ANZCOR)",
-    "ctx": "protocols.dart:95"
+    "ctx": "protocols.dart:165"
   },
   {
     "k": "ca4b0e0e",
     "en": "Another country (JRC)",
     "tr": "Başka bir ülke (JRC)",
-    "ctx": "protocols.dart:96"
+    "ctx": "protocols.dart:166"
   },
   {
     "k": "c1c17d88",
     "en": "Another country (KACPR)",
     "tr": "Başka bir ülke (KACPR)",
-    "ctx": "protocols.dart:97"
+    "ctx": "protocols.dart:167"
   },
   {
     "k": "64c04580",
     "en": "Epinephrine in a shockable rhythm",
     "tr": "Şoklanabilir ritimde adrenalin",
-    "ctx": "protocols.dart:192"
+    "ctx": "protocols.dart:297"
   },
   {
     "k": "9625f12b",
     "en": "1 mg after the 2nd shock, then every 3–5 minutes",
     "tr": "1 mg, 2. şoktan sonra; sonra 3-5 dakikada bir",
-    "ctx": "protocols.dart:193"
+    "ctx": "protocols.dart:298"
   },
   {
     "k": "6656c2c0",
     "en": "1 mg after the 3rd shock, then every 3–5 minutes",
     "tr": "1 mg, 3. şoktan sonra; sonra 3-5 dakikada bir",
-    "ctx": "protocols.dart:194"
+    "ctx": "protocols.dart:299"
+  },
+  {
+    "k": "0290f05a",
+    "en": "1 mg 1 minute after the 2nd shock, then every 3–5 minutes",
+    "tr": "1 mg, 2. şoktan 1 dakika sonra; sonra 3-5 dakikada bir",
+    "ctx": "protocols.dart:300"
   },
   {
     "k": "c1dfc596",
     "en": "1 mg after the 2nd shock, then every second loop (about 4 minutes)",
     "tr": "1 mg, 2. şoktan sonra; sonra iki döngüde bir (yaklaşık 4 dakika)",
-    "ctx": "protocols.dart:195"
+    "ctx": "protocols.dart:301"
   },
   {
     "k": "27713d08",
     "en": "1 mg as soon as possible after an unsuccessful shock, then every 3–5 minutes",
     "tr": "1 mg, şok başarısız olursa mümkün olan en kısa sürede; sonra 3-5 dakikada bir",
-    "ctx": "protocols.dart:196"
+    "ctx": "protocols.dart:302"
   },
   {
     "k": "7c4284fb",
     "en": "1 mg as soon as possible after the shock, then every 3–5 minutes",
     "tr": "1 mg, şoktan sonra mümkün olan en kısa sürede; sonra 3-5 dakikada bir",
-    "ctx": "protocols.dart:198"
+    "ctx": "protocols.dart:304"
   },
   {
     "k": "26eefa8e",
     "en": "Epinephrine in a non-shockable rhythm",
     "tr": "Şoklanamayan ritimde adrenalin",
-    "ctx": "protocols.dart:200"
+    "ctx": "protocols.dart:306"
   },
   {
     "k": "3431224c",
     "en": "1 mg as soon as possible",
     "tr": "1 mg, mümkün olan en kısa sürede",
-    "ctx": "protocols.dart:201"
-  },
-  {
-    "k": "f902295e",
-    "en": "1 mg as soon as possible, then every second loop",
-    "tr": "1 mg, mümkün olan en kısa sürede; sonra iki döngüde bir",
-    "ctx": "protocols.dart:203"
+    "ctx": "protocols.dart:307"
   },
   {
     "k": "bfce8604",
     "en": "1 mg as soon as possible, then every 3–5 minutes",
     "tr": "1 mg, mümkün olan en kısa sürede; sonra 3-5 dakikada bir",
-    "ctx": "protocols.dart:204"
+    "ctx": "protocols.dart:309"
+  },
+  {
+    "k": "f902295e",
+    "en": "1 mg as soon as possible, then every second loop",
+    "tr": "1 mg, mümkün olan en kısa sürede; sonra iki döngüde bir",
+    "ctx": "protocols.dart:310"
   },
   {
     "k": "b9550ec6",
     "en": "Amiodarone for a shock-refractory rhythm",
     "tr": "Şoka dirençli ritimde amiodaron",
-    "ctx": "protocols.dart:207"
+    "ctx": "protocols.dart:314"
   },
   {
     "k": "4b666ba9",
     "en": "300 mg after the 3rd shock, then 150 mg if needed",
     "tr": "300 mg 3. şoktan sonra, gerekirse 150 mg",
-    "ctx": "protocols.dart:208"
+    "ctx": "protocols.dart:315"
   },
   {
     "k": "938238ae",
     "en": "300 mg after the 3rd shock, 150 mg after the 5th",
     "tr": "300 mg 3. şoktan sonra, 5. şoktan sonra 150 mg",
-    "ctx": "protocols.dart:209"
+    "ctx": "protocols.dart:316"
+  },
+  {
+    "k": "cbc845fb",
+    "en": "300 mg 1 minute after the 2nd shock in persistent shockable arrest; 150 mg if it persists",
+    "tr": "300 mg, 2. şoktan 1 dakika sonra (süren şoklanabilir ritimde); sürerse 150 mg",
+    "ctx": "protocols.dart:317"
   },
   {
     "k": "fc61eee9",
     "en": "300 mg after the 3rd shock; 150 mg may be considered after the 5th",
     "tr": "300 mg 3. şoktan sonra; 5. şoktan sonra 150 mg düşünülebilir",
-    "ctx": "protocols.dart:210"
+    "ctx": "protocols.dart:318"
   },
   {
     "k": "805968dc",
     "en": "300 mg for a shock-refractory rhythm; if amiodarone is unavailable, nifekalant 0.3 mg/kg or lidocaine 1–1.5 mg/kg",
     "tr": "Şoka dirençli ritimde 300 mg; amiodaron yoksa nifekalant 0,3 mg/kg ya da lidokain 1-1,5 mg/kg",
-    "ctx": "protocols.dart:211"
+    "ctx": "protocols.dart:319"
   },
   {
     "k": "65e81889",
     "en": "300 mg or lidocaine if it persists after the 2nd shock and 2 minutes of CPR; one repeat at half the dose",
     "tr": "2. şok ve 2 dakikalık CPR’dan sonra sürüyorsa 300 mg ya da lidokain; bir kez yarım doz tekrarlanabilir",
-    "ctx": "protocols.dart:213"
+    "ctx": "protocols.dart:321"
   },
   {
     "k": "275aa134",
     "en": "Atropine for symptomatic bradycardia",
     "tr": "Belirtili bradikardide atropin",
-    "ctx": "protocols.dart:216"
+    "ctx": "protocols.dart:324"
   },
   {
     "k": "ec07a536",
     "en": "1 mg every 3–5 minutes, up to 3 mg",
     "tr": "1 mg, 3-5 dakikada bir, en fazla 3 mg",
-    "ctx": "protocols.dart:217"
+    "ctx": "protocols.dart:325"
   },
   {
     "k": "3fe114f8",
     "en": "0.5 mg, repeatable, up to 3 mg",
     "tr": "0,5 mg, tekrarlanabilir, en fazla 3 mg",
-    "ctx": "protocols.dart:218"
+    "ctx": "protocols.dart:326"
   },
   {
     "k": "342d68b5",
     "en": "500–600 micrograms every 3–5 minutes, up to 3 mg",
     "tr": "500-600 mikrogram, 3-5 dakikada bir, en fazla 3 mg",
-    "ctx": "protocols.dart:219"
+    "ctx": "protocols.dart:328"
+  },
+  {
+    "k": "34a66e58",
+    "en": "0.5 mg every 3–5 minutes, up to 3 mg",
+    "tr": "0,5 mg, 3-5 dakikada bir, en fazla 3 mg",
+    "ctx": "protocols.dart:329"
   },
   {
     "k": "9b9f3efd",
     "en": "Chest compressions",
     "tr": "Göğüs basısı",
-    "ctx": "protocols.dart:221"
+    "ctx": "protocols.dart:332"
   },
   {
     "k": "cb6c40ba",
     "en": "100–120 per minute, 5–6 cm, 30:2",
     "tr": "Dakikada 100-120, 5-6 cm, 30:2",
-    "ctx": "protocols.dart:222"
+    "ctx": "protocols.dart:333"
   },
   {
     "k": "0cfc9e0b",
     "en": "100–120 per minute, at least 5 cm, 30:2",
     "tr": "Dakikada 100-120, en az 5 cm, 30:2",
-    "ctx": "protocols.dart:224"
+    "ctx": "protocols.dart:336"
   },
   {
     "k": "cf768c4f",
     "en": "See the current {0} guideline for this.",
     "tr": "Bunun için güncel {0} kılavuzuna bak.",
-    "ctx": "protocols.dart:229"
+    "ctx": "protocols.dart:343"
   },
   {
     "k": "2d5a7c09",
     "en": "Your protocol is ERC: epinephrine and amiodarone start after the 3rd shock. Atropine for bradycardia is 0.5 mg.",
     "tr": "Senin protokolün ERC: adrenalin ve amiodaron 3. şoktan sonra başlar. Bradikardide atropin 0,5 mg.",
-    "ctx": "protocols.dart:233"
+    "ctx": "protocols.dart:388"
+  },
+  {
+    "k": "164939f8",
+    "en": "Your protocol is NRR: in persistent shockable arrest, epinephrine and amiodarone start 1 minute after the 2nd shock. Atropine for bradycardia is 0.5 mg.",
+    "tr": "Senin protokolün NRR: süren şoklanabilir ritimde adrenalin ve amiodaron 2. şoktan 1 dakika sonra başlar. Bradikardide atropin 0,5 mg.",
+    "ctx": "protocols.dart:390"
   },
   {
     "k": "0465cd0b",
     "en": "Your protocol is ANZCOR: epinephrine after the 2nd shock, amiodarone after the 3rd. Atropine for bradycardia is 500–600 micrograms.",
     "tr": "Senin protokolün ANZCOR: adrenalin 2. şoktan sonra, amiodaron 3. şoktan sonra. Bradikardide atropin 500-600 mikrogram.",
-    "ctx": "protocols.dart:235"
+    "ctx": "protocols.dart:392"
   },
   {
-    "k": "5fb36e71",
-    "en": "Your protocol is JRC: epinephrine after an unsuccessful shock; amiodarone for a shock-refractory rhythm, or nifekalant or lidocaine if it is unavailable.",
-    "tr": "Senin protokolün JRC: şok başarısız olursa adrenalin; şoka dirençli ritimde amiodaron, yoksa nifekalant ya da lidokain.",
-    "ctx": "protocols.dart:237"
+    "k": "31ddb863",
+    "en": "Your protocol is JRC: epinephrine after an unsuccessful shock; amiodarone for a shock-refractory rhythm, or nifekalant or lidocaine if it is unavailable. Atropine for bradycardia is 0.5 mg.",
+    "tr": "Senin protokolün JRC: şok başarısız olursa adrenalin; şoka dirençli ritimde amiodaron, yoksa nifekalant ya da lidokain. Bradikardide atropin 0,5 mg.",
+    "ctx": "protocols.dart:394"
   },
   {
-    "k": "313f9757",
-    "en": "Your protocol is KACPR: epinephrine as soon as possible after the shock; amiodarone or lidocaine after the 2nd shock.",
-    "tr": "Senin protokolün KACPR: adrenalin şoktan sonra mümkün olan en kısa sürede, amiodaron ya da lidokain 2. şoktan sonra.",
-    "ctx": "protocols.dart:239"
+    "k": "259820f3",
+    "en": "Your protocol is KACPR: epinephrine as soon as possible after the shock; amiodarone or lidocaine after the 2nd shock. Atropine for bradycardia is 1 mg.",
+    "tr": "Senin protokolün KACPR: adrenalin şoktan sonra mümkün olan en kısa sürede, amiodaron ya da lidokain 2. şoktan sonra. Bradikardide atropin 1 mg.",
+    "ctx": "protocols.dart:396"
   },
   {
     "k": "08335203",
     "en": "Your protocol is AHA: epinephrine after the 2nd shock, amiodarone after the 3rd. Atropine for bradycardia is 1 mg.",
     "tr": "Senin protokolün AHA: adrenalin 2. şoktan sonra, amiodaron 3. şoktan sonra. Bradikardide atropin 1 mg.",
-    "ctx": "protocols.dart:241"
+    "ctx": "protocols.dart:398"
   },
   {
     "k": "ca343c3b",
@@ -1875,42 +2013,42 @@
     "k": "7499629b",
     "en": "Similar rhythm comparison",
     "tr": "Benzer ritimle karşılaştırma",
-    "ctx": "rhythm_comparison.dart:17"
+    "ctx": "rhythm_comparison.dart:18"
   },
   {
     "k": "df63ef19",
     "en": "Study both strips. Which finding changes your interpretation?",
     "tr": "İki şeride bak. Hangi bulgu ritimleri birbirinden ayırıyor?",
-    "ctx": "rhythm_comparison.dart:18"
+    "ctx": "rhythm_comparison.dart:19"
   },
   {
-    "k": "827687a5",
-    "en": "In the pulseless electrical activity example the patient is unresponsive and has no pulse. Interpret the strip alongside this finding.",
-    "tr": "Nabızsız elektriksel aktivite örneğinde hasta yanıt vermiyor ve nabız alınamıyor. Şeridi bu bulgularla birlikte değerlendir.",
-    "ctx": "rhythm_comparison.dart:21"
+    "k": "4e8b66ef",
+    "en": "No pulse",
+    "tr": "Nabız yok",
+    "ctx": "rhythm_comparison.dart:45"
   },
   {
-    "k": "a6aef2e7",
-    "en": "Compare the findings",
-    "tr": "Bulguları karşılaştır",
-    "ctx": "rhythm_comparison.dart:41"
+    "k": "9edeb435",
+    "en": "Pulse present",
+    "tr": "Nabız var",
+    "ctx": "rhythm_comparison.dart:45"
   },
   {
     "k": "9d48a34a",
     "en": "The monitor shows regular sinus rhythm. What else do you verify when assessing circulation?",
-    "tr": "Monitörde düzenli sinüs ritmi var. Dolaşımı değerlendirirken hangi bilgiyi ayrıca doğrularsın?",
+    "tr": "Monitörde düzenli sinüs ritmi görülüyor. Kalbin kan pompaladığını doğrulamak için neyi değerlendirirsin?",
     "ctx": "rhythm_lesson_cases.dart:8"
   },
   {
     "k": "e7ad33b3",
     "en": "The patient’s pulse and clinical condition",
-    "tr": "Hastanın nabzını ve klinik durumunu",
+    "tr": "Hastanın nabzını ve dolaşım bulgularını",
     "ctx": "rhythm_lesson_cases.dart:12"
   },
   {
     "k": "5936ea69",
     "en": "Only the rate shown on the monitor",
-    "tr": "Yalnızca monitörün gösterdiği hızı",
+    "tr": "Monitördeki R-R aralıklarını",
     "ctx": "rhythm_lesson_cases.dart:16"
   },
   {
@@ -1922,43 +2060,43 @@
   {
     "k": "0acd8166",
     "en": "A patient with a fever has sinus tachycardia. What do you prioritise when looking for the cause?",
-    "tr": "Ateşi olan bir hastada sinüs taşikardisi görüyorsun. Hızın nedenini araştırırken neye öncelik verirsin?",
+    "tr": "Dinlenirken hızı 120/dk olan bir hastanın ateşi düştükçe hızı da 85/dk’ya iniyor. P dalgalarının biçimi aynı. Bu değişimi ne açıklayabilir?",
     "ctx": "rhythm_lesson_cases.dart:26"
   },
   {
     "k": "4634216c",
     "en": "Assessing fever and other possible triggers",
-    "tr": "Ateşi ve diğer olası tetikleyicileri değerlendirmeye",
+    "tr": "Ateşin sinüs düğümünü hızlandırmış olması",
     "ctx": "rhythm_lesson_cases.dart:30"
   },
   {
     "k": "9353fd58",
     "en": "Interpreting the rate in isolation",
-    "tr": "Hız sayısını klinik durumdan ayrı yorumlamaya",
+    "tr": "Atımların artık karıncıklardan başlaması",
     "ctx": "rhythm_lesson_cases.dart:34"
   },
   {
     "k": "044566d8",
     "en": "Sinus tachycardia may be a response to an underlying condition. Interpret the rate in context.",
-    "tr": "Sinüs taşikardisi altta yatan bir duruma yanıt olabilir. Hızı hastayla birlikte yorumla.",
+    "tr": "Ateş düştükçe hızın kademeli olarak azalması ve P’lerin aynı kalması, sinüs düğümünün vücudun değişen ihtiyacına yanıt verdiğini düşündürür.",
     "ctx": "rhythm_lesson_cases.dart:38"
   },
   {
     "k": "0e4d4189",
     "en": "A patient feels well and the beat intervals repeatedly lengthen and shorten. What relationship do you check?",
-    "tr": "Kendini iyi hisseden bir hastada atım aralıkları düzenli biçimde uzayıp kısalıyor. Hangi ilişkiye bakarsın?",
+    "tr": "R-R aralıkları döngüsel olarak uzayıp kısalıyor. Solunumsal sinüs aritmisini hangi bulgu destekler?",
     "ctx": "rhythm_lesson_cases.dart:44"
   },
   {
     "k": "36876119",
     "en": "Whether the intervals vary with breathing",
-    "tr": "Aralıkların solunumla birlikte değişip değişmediğine",
+    "tr": "R-R aralıklarının nefes alırken kısalması",
     "ctx": "rhythm_lesson_cases.dart:48"
   },
   {
     "k": "b1f83a00",
     "en": "Whether the PR interval lengthens on every beat",
-    "tr": "Her atımda PR aralığının uzayıp uzamadığına",
+    "tr": "R-R aralıklarının solunumdan bağımsız değişmesi",
     "ctx": "rhythm_lesson_cases.dart:52"
   },
   {
@@ -1970,7 +2108,7 @@
   {
     "k": "5700e4b9",
     "en": "A patient feels an occasional early beat. Which part of the history helps you look for a trigger?",
-    "tr": "Hasta arada tek bir erken atım hissediyor. Öyküde hangi bilgi tetikleyiciyi araştırmana yardım eder?",
+    "tr": "EKG’de tek tük atriyal erken atımlar var. Olası bir tetikleyiciyi belirlemek için hangi bilgiyi sorarsın?",
     "ctx": "rhythm_lesson_cases.dart:62"
   },
   {
@@ -1994,31 +2132,31 @@
   {
     "k": "a59894c1",
     "en": "P-wave shapes vary on a patient’s strip. What do you check to distinguish a wandering atrial pacemaker from multifocal atrial tachycardia?",
-    "tr": "Hastanın şeridinde P dalgasının şekli değişiyor. Gezgin atriyal pacemaker ile multifokal atriyal taşikardiyi ayırmak için neyi kontrol edersin?",
+    "tr": "Aynı derivasyonda üç farklı P dalgası biçimi görülüyor. Gezici atriyal ritim ile multifokal atriyal taşikardiyi ayırt etmek için hangi ölçüm gerekir?",
     "ctx": "rhythm_lesson_cases.dart:80"
   },
   {
     "k": "19445d7d",
     "en": "The ventricular rate",
-    "tr": "Ventrikül hızını",
+    "tr": "Ventrikül hızı",
     "ctx": "rhythm_lesson_cases.dart:84"
   },
   {
     "k": "340d3241",
     "en": "The height of a single QRS complex",
-    "tr": "Bir defa ölçülen QRS yüksekliğini",
+    "tr": "QRS genliği",
     "ctx": "rhythm_lesson_cases.dart:85"
   },
   {
     "k": "ce8212b4",
     "en": "P-wave shape can vary in both rhythms. Rate helps tell them apart.",
-    "tr": "P şekli iki ritimde de değişebilir. Ayırımda hız bilgisi gerekir.",
+    "tr": "Her iki ritimde de P dalgasının biçimi değişebilir. Hızın 100/dk’nın üzerinde olması multifokal atriyal taşikardiyi destekler.",
     "ctx": "rhythm_lesson_cases.dart:89"
   },
   {
     "k": "95276ad6",
     "en": "A patient with an irregular tachycardia is short of breath. What do you assess alongside the monitor finding?",
-    "tr": "Düzensiz taşikardisi olan hasta nefes darlığı yaşıyor. Monitör bulgusunun yanında neyi değerlendirirsin?",
+    "tr": "Düzensiz taşikardisi ve nefes darlığı olan hastada hipoksiyi araştırmak için neyi değerlendirirsin?",
     "ctx": "rhythm_lesson_cases.dart:95"
   },
   {
@@ -2030,7 +2168,7 @@
   {
     "k": "998c11a9",
     "en": "Only the rate on the ECG",
-    "tr": "Yalnızca EKG’deki hız değerini",
+    "tr": "EKG’deki PR aralığını",
     "ctx": "rhythm_lesson_cases.dart:100"
   },
   {
@@ -2042,19 +2180,19 @@
   {
     "k": "0dfb7011",
     "en": "A patient with palpitations has regular atrial tachycardia. What might a recording of the onset show?",
-    "tr": "Çarpıntısı olan bir hastada düzenli atriyal taşikardi izliyorsun. Başlangıcı yakalayan kayıt neyi gösterebilir?",
+    "tr": "Düzenli atriyal taşikardinin başladığı anı gösteren EKG kaydı hangi özelliği değerlendirmeye yarar?",
     "ctx": "rhythm_lesson_cases.dart:107"
   },
   {
     "k": "db694b16",
     "en": "Whether the rate increased abruptly or gradually",
-    "tr": "Ritmin birden mi yoksa giderek mi hızlandığını",
+    "tr": "Kalp hızının aniden mi, kademeli mi arttığını",
     "ctx": "rhythm_lesson_cases.dart:111"
   },
   {
     "k": "0f4d54c8",
     "en": "The patient’s blood pressure",
-    "tr": "Hastanın kan basıncı değerini",
+    "tr": "Kan basıncının ne kadar düştüğünü",
     "ctx": "rhythm_lesson_cases.dart:115"
   },
   {
@@ -2066,19 +2204,19 @@
   {
     "k": "4636e914",
     "en": "A patient has a narrow, regular tachycardia near 150 bpm. What finding would you look for on the strip to assess for atrial flutter?",
-    "tr": "Hastada hızı 150/dk civarında, dar ve düzenli bir taşikardi görüyorsun. Atriyal flutter açısından şeritte neyi ararsın?",
+    "tr": "Hız 150/dk, ritim düzenli ve QRS dar. Hangi bulgu 2:1 iletimli atriyal flutterı destekler?",
     "ctx": "rhythm_lesson_cases.dart:122"
   },
   {
     "k": "ee6c3419",
     "en": "Repeating atrial waves between QRS complexes",
-    "tr": "QRS kompleksleri arasında tekrarlayan atriyal dalgaları",
+    "tr": "QRS kompleksleri arasında testere dişi biçiminde dalgalar",
     "ctx": "rhythm_lesson_cases.dart:126"
   },
   {
     "k": "b93e4ec9",
     "en": "Random variation in R-R intervals",
-    "tr": "R-R aralıklarında rastgele değişim olmasını",
+    "tr": "Her QRS’den önce tek bir normal sinüs P dalgası",
     "ctx": "rhythm_lesson_cases.dart:130"
   },
   {
@@ -2114,19 +2252,19 @@
   {
     "k": "c9962ba8",
     "en": "A patient with palpitations has occasional premature junctional beats. What would you investigate in the history?",
-    "tr": "Çarpıntısı olan bir hastada tek tük erken kavşak atımları görüyorsun. Öyküde neyi araştırırsın?",
+    "tr": "Kavşak kaynaklı erken atımları olan hastada hangi bilgi doğrudan hasta öyküsünden elde edilir?",
     "ctx": "rhythm_lesson_cases.dart:155"
   },
   {
     "k": "d0d94f23",
     "en": "When the symptoms occur and possible triggers",
-    "tr": "Belirtilerin zamanını ve olası tetikleyicileri",
+    "tr": "Belirtilerin zamanı ve olası tetikleyiciler",
     "ctx": "rhythm_lesson_cases.dart:159"
   },
   {
     "k": "0922b2d3",
     "en": "Whether there is always a normal P wave before the early beat",
-    "tr": "Erken atımdan önce daima normal bir P olup olmadığını",
+    "tr": "Erken atımdaki P dalgasının konumu",
     "ctx": "rhythm_lesson_cases.dart:163"
   },
   {
@@ -2138,19 +2276,19 @@
   {
     "k": "7f5d8bb1",
     "en": "You notice an accelerated junctional rhythm. The team reviews the medication list. Which detail is useful?",
-    "tr": "Hızlanmış bir kavşak ritmi fark ettin. Ekip ilaç listesini inceliyor. Hangi bilgi öyküyü aydınlatır?",
+    "tr": "Hızlanmış kavşak ritmi saptanan hastada hangi bilgi olası bir ilaç etkisini düşündürür?",
     "ctx": "rhythm_lesson_cases.dart:173"
   },
   {
     "k": "32f2743c",
     "en": "Whether the patient takes digoxin",
-    "tr": "Hastanın digoksin kullanıp kullanmadığı",
+    "tr": "Hastanın digoksin kullanması",
     "ctx": "rhythm_lesson_cases.dart:177"
   },
   {
     "k": "a1aed352",
     "en": "The total number of medicines listed",
-    "tr": "Listedeki toplam ilaç sayısı",
+    "tr": "İlaçların aynı saatte alınması",
     "ctx": "rhythm_lesson_cases.dart:181"
   },
   {
@@ -2162,19 +2300,19 @@
   {
     "k": "c39ecf7f",
     "en": "A patient with chest pain has early wide complexes. How do you describe their pattern to the team?",
-    "tr": "Göğüs ağrısı olan bir hastada erken geniş kompleksler görüyorsun. Atımların örüntüsünü ekibe nasıl tarif edersin?",
+    "tr": "Göğüs ağrısı olan bir hastada erken ve geniş QRS kompleksleri görülüyor. Hangi bilgi erken atımların dağılımını tanımlar?",
     "ctx": "rhythm_lesson_cases.dart:188"
   },
   {
     "k": "69918f55",
     "en": "Whether the early complexes occur alone or in runs",
-    "tr": "Erken komplekslerin tek tek mi yoksa peş peşe mi geldiği",
+    "tr": "Erken atımların tek tek mi, art arda mı geldiği",
     "ctx": "rhythm_lesson_cases.dart:192"
   },
   {
     "k": "9e3fae25",
     "en": "By reporting only the width of the widest complex",
-    "tr": "Yalnızca en geniş kompleksin süresini söyleyerek",
+    "tr": "En geniş QRS kompleksinin süresi",
     "ctx": "rhythm_lesson_cases.dart:196"
   },
   {
@@ -2198,7 +2336,7 @@
   {
     "k": "2d46a8cd",
     "en": "Record the monitor rate as the peripheral pulse",
-    "tr": "Monitör hızını damar nabzı olarak kaydederim",
+    "tr": "Monitördeki değeri ölçülen nabız olarak kaydederim",
     "ctx": "rhythm_lesson_cases.dart:214"
   },
   {
@@ -2228,7 +2366,7 @@
   {
     "k": "58a7f086",
     "en": "A short run of fast, wide complexes appeared and stopped on its own. What do you tell the team?",
-    "tr": "Şeritte kısa bir hızlı, geniş kompleks dizisi başladı ve kendiliğinden bitti. Ekibe hangi bilgiyi verirsin?",
+    "tr": "Geniş QRS’li kısa bir taşikardi atağı kendiliğinden sonlandı. Atağın hastayı nasıl etkilediğini aktarmak için hangi bilgiyi verirsin?",
     "ctx": "rhythm_lesson_cases.dart:242"
   },
   {
@@ -2252,7 +2390,7 @@
   {
     "k": "444094a0",
     "en": "The monitor shows a slow wide-complex rhythm. Which finding helps determine the next step in the field pathway?",
-    "tr": "Monitörde yavaş, geniş kompleksli bir ritim görüyorsun. Saha akışındaki sonraki adımı belirlemek için hangi bulgu gerekir?",
+    "tr": "Monitörde yavaş, geniş QRS’li bir ritim var. Kalp durması ile nabızlı bradikardiyi hangi bulgu ayırt eder?",
     "ctx": "rhythm_lesson_cases.dart:260"
   },
   {
@@ -2264,7 +2402,7 @@
   {
     "k": "14d108fc",
     "en": "Only whether the complexes look regular",
-    "tr": "Yalnızca komplekslerin düzenli görünmesi",
+    "tr": "QRS komplekslerinin düzenli olup olmadığı",
     "ctx": "rhythm_lesson_cases.dart:265"
   },
   {
@@ -2276,7 +2414,7 @@
   {
     "k": "fb956950",
     "en": "A patient reporting no symptoms has a prolonged PR interval. What do you ask about their medication history?",
-    "tr": "Belirti tariflemeyen bir hastanın PR aralığı uzamış. Mevcut ilaç öyküsünde neyi sorarsın?",
+    "tr": "Yakınması olmayan bir hastada PR aralığı uzamış. İlaç öyküsünde özellikle neyi araştırırsın?",
     "ctx": "rhythm_lesson_cases.dart:275"
   },
   {
@@ -2288,31 +2426,31 @@
   {
     "k": "f05e6a1a",
     "en": "Only the daily pill count, without the medicine names",
-    "tr": "İlaç adları yerine yalnızca günlük tablet sayısını",
+    "tr": "Günde kaç tablet aldığını",
     "ctx": "rhythm_lesson_cases.dart:283"
   },
   {
     "k": "8a073057",
     "en": "The medication history helps put a prolonged PR interval into context.",
-    "tr": "İlaç öyküsü, uzamış PR aralığını hastanın bağlamında yorumlamaya yardım eder.",
+    "tr": "AV iletimini yavaşlatan ilaçlar PR aralığını uzatabilir.",
     "ctx": "rhythm_lesson_cases.dart:287"
   },
   {
     "k": "7b4bc43f",
     "en": "The PR intervals lengthen progressively and a QRS drops. What helps you connect the rhythm with the symptoms?",
-    "tr": "Şeritte PR aralığı kademeli uzuyor ve bir QRS düşüyor. Hangi bilgi, ritim ile belirtiler arasındaki bağı anlamana yardım eder?",
+    "tr": "PR aralığı giderek uzuyor ve ardından bir P dalgasını QRS izlemiyor. Baş dönmesinin bu olayla ilişkisini nasıl değerlendirirsin?",
     "ctx": "rhythm_lesson_cases.dart:293"
   },
   {
     "k": "81c0a327",
     "en": "Whether symptoms such as dizziness coincide with the event",
-    "tr": "Baş dönmesi gibi belirtilerin olayla aynı zamanda olup olmadığını",
+    "tr": "Baş dönmesinin zamanını EKG kaydıyla karşılaştırırım",
     "ctx": "rhythm_lesson_cases.dart:297"
   },
   {
     "k": "bd49fff5",
     "en": "Only the average heart rate on the strip",
-    "tr": "Yalnızca şeridin ortalama kalp hızını",
+    "tr": "Yalnızca ortalama kalp hızını hesaplarım",
     "ctx": "rhythm_lesson_cases.dart:301"
   },
   {
@@ -2324,43 +2462,43 @@
   {
     "k": "273647da",
     "en": "Some P waves are not followed by a QRS. What detail matters when reporting the conduction pattern to the team?",
-    "tr": "Şeritte bazı P dalgalarını QRS izlemiyor. İletim bozukluğunu ekibe aktarırken hangi ayrıntı önemlidir?",
+    "tr": "Bazı P dalgalarını QRS izlemiyor. Mobitz I ile Mobitz II ayrımında hangi özellik önemlidir?",
     "ctx": "rhythm_lesson_cases.dart:311"
   },
   {
     "k": "1d6f3521",
     "en": "Whether the PR intervals of conducted beats remain similar",
-    "tr": "İletilen atımlardaki PR aralıklarının benzer kalıp kalmadığı",
+    "tr": "İletilen atımlarda PR aralığının nasıl değiştiği",
     "ctx": "rhythm_lesson_cases.dart:315"
   },
   {
     "k": "2d67171f",
     "en": "Only where the dropped complex sits on the page",
-    "tr": "Sadece düşen kompleksin şerit üzerindeki yeri",
+    "tr": "İletilmeyen P’den sonra gelen tek bir QRS’nin genişliği",
     "ctx": "rhythm_lesson_cases.dart:319"
   },
   {
     "k": "ed4c62a0",
     "en": "The PR intervals of conducted beats help identify the pattern. Report the finding alongside the patient’s condition.",
-    "tr": "İletilen atımların PR aralıkları örüntüyü tanımaya yardım eder. Bulguyu hastanın durumuyla birlikte aktar.",
+    "tr": "Önce iletilmeyen P’yi bul. Öncesindeki PR süreleri giderek uzuyorsa Mobitz I, aynı kalıyorsa Mobitz II akla gelir. Tek bir QRS’nin genişliği bu ayrımı yapmaya yetmez.",
     "ctx": "rhythm_lesson_cases.dart:323"
   },
   {
     "k": "ba967f7a",
     "en": "A pacing spike is followed by a QRS. What do you check to verify a circulatory response?",
-    "tr": "Kalp pili işaretini bir QRS izliyor. Dolaşım yanıtını doğrulamak için neye bakarsın?",
+    "tr": "Pil uyarı çizgisinden sonra bir QRS görülüyor. Mekanik yanıtı nasıl doğrularsın?",
     "ctx": "rhythm_lesson_cases.dart:329"
   },
   {
     "k": "dd6fe9f9",
     "en": "A palpable pulse and signs of perfusion",
-    "tr": "Hissedilen nabza ve dolaşım bulgularına",
+    "tr": "Nabzı ve dolaşım bulgularını kontrol ederim",
     "ctx": "rhythm_lesson_cases.dart:333"
   },
   {
     "k": "0a42bea1",
     "en": "Only whether a pacing spike is visible",
-    "tr": "Yalnızca kalp pili işaretinin görünmesine",
+    "tr": "Yalnızca pil uyarı çizgilerini sayarım",
     "ctx": "rhythm_lesson_cases.dart:337"
   },
   {
@@ -2372,386 +2510,392 @@
   {
     "k": "1deb98e4",
     "en": "The beats march along, then the line goes quiet for a while. Can you find the gap?",
-    "tr": "Atımlar düzenli gidiyor. Sonra çizgi bir süre sessiz kalıyor. Boşluğu bulabilir misin?",
-    "ctx": "rhythm_lesson_hooks.dart:5"
+    "tr": "Düzenli sinüs atımları arasında bir duraklama var. Hangi aralıkta P dalgası ve QRS kompleksi görülmüyor?",
+    "ctx": "rhythm_lesson_hooks.dart:6"
   },
   {
     "k": "5a6c2d74",
     "en": "Picture three beats side by side. Are their P waves the same shape?",
     "tr": "Üç atımı yan yana düşün. P dalgalarının şekli aynı mı?",
-    "ctx": "rhythm_lesson_hooks.dart:9"
+    "ctx": "rhythm_lesson_hooks.dart:10"
   },
   {
     "k": "dc78afd6",
     "en": "The strip speeds up. Find a P wave and look at its shape.",
-    "tr": "Şerit hızlanıyor. Bir P dalgasını bulup şeklini incele.",
-    "ctx": "rhythm_lesson_hooks.dart:13"
+    "tr": "Ritim hızlanıyor. Bir P dalgasını bulup şeklini incele.",
+    "ctx": "rhythm_lesson_hooks.dart:14"
   },
   {
     "k": "efc0cddf",
     "en": "A beat comes earlier than expected. Can you see a P wave just before it?",
     "tr": "Bir atım beklediğinden erken geliyor. Hemen önünde P dalgası görüyor musun?",
-    "ctx": "rhythm_lesson_hooks.dart:17"
+    "ctx": "rhythm_lesson_hooks.dart:18"
   },
   {
     "k": "158b02b2",
     "en": "Imagine you have spotted a junctional rhythm. Does its rate fit the usual escape rate?",
-    "tr": "Bir kavşak ritmi gördüğünü düşün. Hızı, alıştığın kaçış hızına uyuyor mu?",
-    "ctx": "rhythm_lesson_hooks.dart:21"
+    "tr": "Bu ritmin hızını kavşak kaçış ritminin tipik hızıyla karşılaştır.",
+    "ctx": "rhythm_lesson_hooks.dart:22"
   },
   {
     "k": "35b8fdaa",
     "en": "How many normal beats come before each early beat? Count a few times.",
     "tr": "Her erken atımdan önce kaç normal atım görüyorsun? Birkaç kez say.",
-    "ctx": "rhythm_lesson_hooks.dart:25"
+    "ctx": "rhythm_lesson_hooks.dart:26"
   },
   {
     "k": "e55a622c",
     "en": "A group of fast beats appears. Look for where it begins and ends.",
     "tr": "Hızlı atımlar bir grup oluşturuyor. Şeritte başladıkları ve bittikleri yeri ara.",
-    "ctx": "rhythm_lesson_hooks.dart:29"
+    "ctx": "rhythm_lesson_hooks.dart:30"
   },
   {
     "k": "c20cb3a8",
     "en": "Pick out a wide complex, then check the rate. Use those two clues together.",
-    "tr": "Bir geniş kompleksi işaretle, sonra hızına bak. Bu iki ipucunu birlikte kullan.",
-    "ctx": "rhythm_lesson_hooks.dart:33"
+    "tr": "Önce QRS genişliğini değerlendir. Ardından ritmin hızını hesapla.",
+    "ctx": "rhythm_lesson_hooks.dart:34"
   },
   {
     "k": "0b80b06c",
     "en": "Choose two complexes on this fast strip. Do they point in the same direction?",
-    "tr": "Bu hızlı şeritte iki QRS seç. İkisi aynı yöne mi bakıyor?",
-    "ctx": "rhythm_lesson_hooks.dart:37"
+    "tr": "Art arda gelen iki QRS kompleksini karşılaştır. Ana sapmaları aynı yönde mi?",
+    "ctx": "rhythm_lesson_hooks.dart:38"
   },
   {
     "k": "1c8ce9e6",
     "en": "Find the sparse complexes. What do you still need to know about the patient’s pulse?",
     "tr": "Şeritteki seyrek kompleksleri bul. Hastanın nabzı hakkında neyi ayrıca bilmen gerekir?",
-    "ctx": "rhythm_lesson_hooks.dart:41"
+    "ctx": "rhythm_lesson_hooks.dart:42"
   },
   {
     "k": "02680934",
     "en": "Find a conducted P wave, then follow the next P wave.",
-    "tr": "Bir iletilen P dalgası bul, sonra bir sonraki P dalgasını izle.",
-    "ctx": "rhythm_lesson_hooks.dart:45"
+    "tr": "Ardından QRS gelen bir P dalgası bul. Bir sonraki P dalgasını da QRS izliyor mu?",
+    "ctx": "rhythm_lesson_hooks.dart:46"
   },
   {
     "k": "92fa9e74",
     "en": "Follow one beat from start to finish. Find the small P wave before the sharp QRS.",
     "tr": "Bir atımı baştan sona izle. Sivri QRS’den önce küçük P dalgasını bul.",
-    "ctx": "rhythm_lesson_hooks.dart:49"
+    "ctx": "rhythm_lesson_hooks.dart:50"
   },
   {
     "k": "6415d6fd",
     "en": "Choose two beats spaced far apart. Where would you start measuring?",
-    "tr": "Aralarında bol boşluk olan iki atım seç. Aralıkları ölçmeye nereden başlarsın?",
-    "ctx": "rhythm_lesson_hooks.dart:53"
+    "tr": "Ardışık iki R dalgasını bul. İki tepe arasında kaç büyük kare var?",
+    "ctx": "rhythm_lesson_hooks.dart:54"
   },
   {
     "k": "3b0a1a49",
     "en": "The beats are close together. Check where the P waves sit as well as how fast the beats come.",
     "tr": "Atımlar birbirine yakın. Hızın yanında P dalgalarının yerini de kontrol et.",
-    "ctx": "rhythm_lesson_hooks.dart:57"
+    "ctx": "rhythm_lesson_hooks.dart:58"
   },
   {
     "k": "f8fc3971",
     "en": "Find a short gap and a long gap. Watch how those intervals change.",
     "tr": "Bir kısa aralıkla bir uzun aralık bul. Aralıkların nasıl değiştiğini izle.",
-    "ctx": "rhythm_lesson_hooks.dart:61"
+    "ctx": "rhythm_lesson_hooks.dart:62"
   },
   {
     "k": "a38b54bf",
     "en": "Compare the wave just before the early beat with the waves before nearby beats.",
     "tr": "Erken gelen atımdan hemen önceki dalgayı, komşu atımlardakiyle karşılaştır.",
-    "ctx": "rhythm_lesson_hooks.dart:65"
+    "ctx": "rhythm_lesson_hooks.dart:66"
   },
   {
     "k": "18bca004",
     "en": "The fast, uneven spacing catches your eye. What do the P waves tell you?",
     "tr": "Hız ve düzensizlik ilk bakışta dikkat çekiyor. P dalgaları sana ne söylüyor?",
-    "ctx": "rhythm_lesson_hooks.dart:69"
+    "ctx": "rhythm_lesson_hooks.dart:70"
   },
   {
     "k": "c2312b18",
     "en": "Compare three consecutive R-R intervals. Can you find a repeating pattern?",
     "tr": "Ardışık üç R-R aralığını karşılaştır. Aynı örüntüyü yakalayabiliyor musun?",
-    "ctx": "rhythm_lesson_hooks.dart:73"
+    "ctx": "rhythm_lesson_hooks.dart:74"
   },
   {
     "k": "0f84b9c2",
     "en": "Look closely between two complexes. Search for small, repeating waves.",
-    "tr": "İki kompleks arasındaki çizgiye yaklaş. Tekrarlayan küçük dalgaları ara.",
-    "ctx": "rhythm_lesson_hooks.dart:77"
+    "tr": "İki QRS arasındaki taban çizgisini incele. Tekrarlayan küçük dalgaları ara.",
+    "ctx": "rhythm_lesson_hooks.dart:78"
   },
   {
     "k": "6f7e8631",
     "en": "You see fast, evenly spaced beats. Check the QRS width and look for a P wave.",
     "tr": "Düzenli ve hızlı atımlar görüyorsun. QRS genişliğine ve P dalgasına bak.",
-    "ctx": "rhythm_lesson_hooks.dart:81"
+    "ctx": "rhythm_lesson_hooks.dart:82"
   },
   {
     "k": "ee3427bb",
     "en": "Find a narrow QRS. Is a P wave before it, after it or out of sight?",
     "tr": "Dar bir QRS bul. P dalgası önünde mi, arkasında mı, yoksa görünmüyor mu?",
-    "ctx": "rhythm_lesson_hooks.dart:85"
+    "ctx": "rhythm_lesson_hooks.dart:86"
   },
   {
     "k": "6ef997e9",
     "en": "Find the complex that comes early and compare its width with its neighbour.",
     "tr": "Beklenenden erken gelen kompleksi bul ve genişliğini komşusuyla kıyasla.",
-    "ctx": "rhythm_lesson_hooks.dart:89"
+    "ctx": "rhythm_lesson_hooks.dart:90"
   },
   {
     "k": "0aa24042",
     "en": "Watch what follows each normal beat. How many beats does the pattern take to repeat?",
-    "tr": "Her normal atımdan sonra gelen kompleksi izle. Örüntü kaç atımda bir dönüyor?",
-    "ctx": "rhythm_lesson_hooks.dart:93"
+    "tr": "Her normal atımdan sonra gelen kompleksi izle. Bu düzen kaç atımda bir tekrarlanıyor?",
+    "ctx": "rhythm_lesson_hooks.dart:94"
   },
   {
     "k": "ea159312",
     "en": "Find the long gap between beats. Then check the width of a single complex.",
     "tr": "Atımlar arasındaki uzun boşluğu bul. Sonra tek bir kompleksin genişliğine bak.",
-    "ctx": "rhythm_lesson_hooks.dart:97"
+    "ctx": "rhythm_lesson_hooks.dart:98"
   },
   {
     "k": "2f592681",
     "en": "Check the width of the fast beats, then compare their shapes.",
     "tr": "Hızlı atımların genişliğini ve birbirine benzerliğini ayrı ayrı kontrol et.",
-    "ctx": "rhythm_lesson_hooks.dart:101"
+    "ctx": "rhythm_lesson_hooks.dart:102"
   },
   {
     "k": "81823e37",
     "en": "Find where the complexes grow and shrink. Follow their direction along the strip.",
     "tr": "Komplekslerin büyüyüp küçüldüğü yeri bul. Şerit boyunca yönlerini izle.",
-    "ctx": "rhythm_lesson_hooks.dart:105"
+    "ctx": "rhythm_lesson_hooks.dart:106"
   },
   {
     "k": "e906d3eb",
     "en": "The line is moving. Can you pick out a regular, recurring QRS complex?",
     "tr": "Çizgi hareketli. Tekrarlayan düzenli bir QRS seçebiliyor musun?",
-    "ctx": "rhythm_lesson_hooks.dart:109"
+    "ctx": "rhythm_lesson_hooks.dart:110"
   },
   {
     "k": "650f71f4",
     "en": "Regular complexes are hard to find. The field section covers how to verify this pattern.",
     "tr": "Şeritte düzenli kompleks bulmak zor. Saha bölümünde bu görüntüyü nasıl doğruladığını göreceksin.",
-    "ctx": "rhythm_lesson_hooks.dart:113"
+    "ctx": "rhythm_lesson_hooks.dart:114"
   },
   {
     "k": "23bb1b43",
     "en": "The monitor shows organised electrical activity. Look to the patient for the next clue.",
     "tr": "Monitörde düzenli elektriksel aktivite var. Bir sonraki ipucunu hastada ara.",
-    "ctx": "rhythm_lesson_hooks.dart:117"
+    "ctx": "rhythm_lesson_hooks.dart:118"
   },
   {
     "k": "5883fe43",
     "en": "Find the start of a P wave and the start of its QRS. Look at the distance between them.",
     "tr": "Bir P’nin başlangıcını ve QRS’nin başlangıcını bul. Aralarındaki mesafeyi incele.",
-    "ctx": "rhythm_lesson_hooks.dart:121"
+    "ctx": "rhythm_lesson_hooks.dart:122"
   },
   {
     "k": "a6db57bf",
     "en": "Compare consecutive PR intervals. Are they all the same length?",
-    "tr": "Ardışık PR aralıklarını karşılaştır. Her birinin boyu aynı mı?",
-    "ctx": "rhythm_lesson_hooks.dart:125"
+    "tr": "Ardışık PR aralıklarını karşılaştır. Süreleri aynı mı?",
+    "ctx": "rhythm_lesson_hooks.dart:126"
   },
   {
     "k": "22f29887",
     "en": "Find a P wave without a QRS. Compare the PR intervals before it.",
     "tr": "QRS’si olmayan bir P dalgası bul. Öncesindeki PR aralıklarını karşılaştır.",
-    "ctx": "rhythm_lesson_hooks.dart:129"
+    "ctx": "rhythm_lesson_hooks.dart:130"
   },
   {
     "k": "a25b73eb",
     "en": "Track the P waves and the complexes separately. Do they line up with each other?",
     "tr": "P dalgalarının ve QRS’lerin sırasını ayrı ayrı takip et. Birbirlerine uyuyorlar mı?",
-    "ctx": "rhythm_lesson_hooks.dart:133"
+    "ctx": "rhythm_lesson_hooks.dart:134"
   },
   {
     "k": "513fe356",
     "en": "Look just before a beat. Can you see a thin, vertical mark?",
     "tr": "Bir atımın hemen öncesine yakından bak. İnce, dik bir işaret görüyor musun?",
-    "ctx": "rhythm_lesson_hooks.dart:137"
+    "ctx": "rhythm_lesson_hooks.dart:138"
   },
   {
     "k": "b6bb8a82",
     "en": "Study the strip and pick out the first finding you notice.",
     "tr": "Şeride bak ve ilk fark ettiğin bulguyu belirle.",
-    "ctx": "rhythm_lesson_hooks.dart:141"
+    "ctx": "rhythm_lesson_hooks.dart:142"
   },
   {
     "k": "73367fd5",
     "en": "Usually harmless",
     "tr": "Genelde zararsız",
-    "ctx": "screens_atlas.dart:18"
+    "ctx": "screens_atlas.dart:20"
   },
   {
     "k": "5d640b9c",
     "en": "Needs attention",
     "tr": "Dikkat gerekir",
-    "ctx": "screens_atlas.dart:18"
+    "ctx": "screens_atlas.dart:20"
   },
   {
     "k": "87d09fa8",
     "en": "Critical",
     "tr": "Kritik",
-    "ctx": "screens_atlas.dart:18"
+    "ctx": "screens_atlas.dart:20"
   },
   {
     "k": "c6b0b0ca",
     "en": "Harmless",
     "tr": "Zararsız",
-    "ctx": "screens_atlas.dart:25"
+    "ctx": "screens_atlas.dart:27"
   },
   {
     "k": "f374670a",
     "en": "Rhythm Atlas",
     "tr": "Ritim Atlası",
-    "ctx": "screens_atlas.dart:69"
+    "ctx": "screens_atlas.dart:71"
   },
   {
     "k": "66cfa8b1",
     "en": "Collection",
     "tr": "Koleksiyon",
-    "ctx": "screens_atlas.dart:111"
+    "ctx": "screens_atlas.dart:113"
   },
   {
     "k": "dffc2874",
     "en": "Full collection! You have collected every rhythm.",
     "tr": "Tam koleksiyon! Tüm ritimleri topladın.",
-    "ctx": "screens_atlas.dart:128"
+    "ctx": "screens_atlas.dart:130"
   },
   {
     "k": "d44ca331",
     "en": "Only {0} rhythms left for the full collection!",
     "tr": "Tam koleksiyona sadece {0} ritim kaldı!",
-    "ctx": "screens_atlas.dart:129"
+    "ctx": "screens_atlas.dart:131"
   },
   {
     "k": "b8d488d1",
     "en": "Shockable",
     "tr": "Şok verilir",
-    "ctx": "screens_atlas.dart:147"
+    "ctx": "screens_atlas.dart:149"
   },
   {
     "k": "fe5bd428",
     "en": "Collected",
     "tr": "Toplandı",
-    "ctx": "screens_atlas.dart:168"
+    "ctx": "screens_atlas.dart:170"
   },
   {
     "k": "8a867731",
     "en": "Not collected",
     "tr": "Toplanmadı",
-    "ctx": "screens_atlas.dart:174"
+    "ctx": "screens_atlas.dart:176"
   },
   {
     "k": "d2597bb5",
     "en": "Rhythm card",
     "tr": "Ritim kartı",
-    "ctx": "screens_atlas.dart:235"
+    "ctx": "screens_atlas.dart:237"
   },
   {
     "k": "ebef033d",
     "en": "Identify",
     "tr": "Tanı",
-    "ctx": "screens_atlas.dart:285"
+    "ctx": "screens_atlas.dart:287"
   },
   {
     "k": "4f3d2ccb",
     "en": "Understand",
     "tr": "Anla",
-    "ctx": "screens_atlas.dart:286"
+    "ctx": "screens_atlas.dart:288"
   },
   {
     "k": "0fb83d07",
     "en": "Field",
     "tr": "Sahada",
-    "ctx": "screens_atlas.dart:287"
+    "ctx": "screens_atlas.dart:289"
   },
   {
     "k": "a2c773d1",
     "en": "Sources",
     "tr": "Kaynak",
-    "ctx": "screens_atlas.dart:288"
+    "ctx": "screens_atlas.dart:290"
   },
   {
     "k": "7de3e1c3",
     "en": "In one sentence",
     "tr": "Tek cümlede",
-    "ctx": "screens_atlas.dart:313"
+    "ctx": "screens_atlas.dart:315"
   },
   {
     "k": "bf65c25c",
     "en": "Criteria",
     "tr": "Ölçütler",
-    "ctx": "screens_atlas.dart:317"
+    "ctx": "screens_atlas.dart:319"
   },
   {
     "k": "5c338a74",
     "en": "How do you tell it apart?",
     "tr": "Nasıl ayırt edersin?",
-    "ctx": "screens_atlas.dart:328"
+    "ctx": "screens_atlas.dart:330"
+  },
+  {
+    "k": "8e06e2ca",
+    "en": "Avoid this mix-up",
+    "tr": "Karıştırma!",
+    "ctx": "screens_atlas.dart:342"
   },
   {
     "k": "227ae265",
     "en": "Based on",
     "tr": "Dayanak",
-    "ctx": "screens_atlas.dart:516"
+    "ctx": "screens_atlas.dart:529"
   },
   {
     "k": "cebed56c",
     "en": "The same rhythm can look different.",
     "tr": "Aynı ritim her zaman aynı görünmez.",
-    "ctx": "screens_atlas.dart:534"
+    "ctx": "screens_atlas.dart:547"
   },
   {
     "k": "08e32eec",
     "en": "Criteria and recognition tips",
     "tr": "Ölçütler ve ayırt etme ipuçları",
-    "ctx": "screens_atlas.dart:682"
+    "ctx": "screens_atlas.dart:695"
   },
   {
     "k": "c8b6c7f6",
     "en": "Shock and cardioversion",
     "tr": "Şok ve kardiyoversiyon",
-    "ctx": "screens_atlas.dart:684"
+    "ctx": "screens_atlas.dart:697"
   },
   {
     "k": "9db829cd",
     "en": "Where this information comes from",
     "tr": "Bilgi doğruluğu",
-    "ctx": "screens_atlas.dart:687"
+    "ctx": "screens_atlas.dart:700"
   },
   {
     "k": "a1b5de62",
     "en": "Each part of this card is based on the guidelines below. Tap a label to open the guideline on the publisher’s page.",
     "tr": "Her bölümün dayandığı kılavuzu burada bulabilirsin. Yayıncı sayfasını açmak için kılavuza dokun.",
-    "ctx": "screens_atlas.dart:691"
+    "ctx": "screens_atlas.dart:704"
   },
   {
     "k": "93ab6254",
     "en": "Clinical review",
     "tr": "Klinik gözden geçirme",
-    "ctx": "screens_atlas.dart:707"
+    "ctx": "screens_atlas.dart:720"
   },
   {
     "k": "4786cbb7",
     "en": "Sources and medical references",
     "tr": "Kaynaklar ve tıbbi referanslar",
-    "ctx": "screens_atlas.dart:725"
+    "ctx": "screens_atlas.dart:738"
   },
   {
     "k": "4ad4d239",
     "en": "The rhythm criteria, recognition tips and field management in {0} are drawn from the international guidelines and papers below. Each rhythm card also lists its own sources.",
     "tr": "{0}'daki ritim ölçütleri, ayırt etme ipuçları ve saha yaklaşımları aşağıdaki uluslararası kılavuzlardan ve makalelerden derlenmiştir. Her ritmin kartında o ritme ait kaynaklar ayrıca listelenir.",
-    "ctx": "screens_atlas.dart:753"
+    "ctx": "screens_atlas.dart:766"
   },
   {
     "k": "f5d09d10",
     "en": "How to manage this rhythm in the field (drugs, shocks, pacing) and the case questions unlock with {0} Pro.",
     "tr": "Saha notlarını (ilaç, şok ve kalp uyarımı) ve vaka sorularını {0} Pro ile aç.",
-    "ctx": "screens_atlas.dart:789"
+    "ctx": "screens_atlas.dart:802"
   },
   {
     "k": "fd619902",
@@ -2859,877 +3003,727 @@
     "k": "0231a207",
     "en": "AWESOME!",
     "tr": "SÜPER!",
-    "ctx": "screens_game.dart:380"
+    "ctx": "screens_game.dart:383"
   },
   {
     "k": "ed9e2b2b",
     "en": "Streak saved!",
     "tr": "Serin kurtarıldı!",
-    "ctx": "screens_game.dart:399"
+    "ctx": "screens_game.dart:404"
   },
   {
     "k": "998401e3",
     "en": "You missed a day, but {0} streak freeze kicked in. Your {1}-day streak lives on. Do a lesson today too!",
     "tr": "Çalışmadığın günler için {0} seri koruma kullandın. {1} günlük serini sürdürmek için bugün bir ders tamamla.",
-    "ctx": "screens_game.dart:401"
+    "ctx": "screens_game.dart:406"
   },
   {
     "k": "bab56a3b",
     "en": "Promoted to {0}!",
     "tr": "Bir üst lige çıktın: {0}!",
-    "ctx": "screens_game.dart:418"
+    "ctx": "screens_game.dart:423"
   },
   {
     "k": "26854550",
     "en": "Dropped to {0}",
     "tr": "Bu haftaki ligin: {0}",
-    "ctx": "screens_game.dart:418"
+    "ctx": "screens_game.dart:423"
   },
   {
     "k": "56c117b6",
     "en": "You earned {0} XP last week. Tougher rivals await in your new league!",
     "tr": "Geçen hafta {0} XP kazandın. Bu hafta daha güçlü rakiplerle yarışacaksın.",
-    "ctx": "screens_game.dart:420"
+    "ctx": "screens_game.dart:425"
   },
   {
     "k": "a989b25b",
     "en": "You earned {0} XP last week. Push a bit harder this week and climb back!",
     "tr": "Geçen hafta {0} XP kazandın. Bu hafta puan toplayarak yeniden yükselebilirsin.",
-    "ctx": "screens_game.dart:421"
+    "ctx": "screens_game.dart:426"
   },
   {
     "k": "dea4afaf",
     "en": "{0}h {1}m",
     "tr": "{0} sa {1} dk",
-    "ctx": "screens_game.dart:492"
+    "ctx": "screens_game.dart:500"
   },
   {
     "k": "a9dc27c5",
     "en": "Daily quests",
     "tr": "Günlük görevler",
-    "ctx": "screens_game.dart:514"
+    "ctx": "screens_game.dart:522"
   },
   {
     "k": "8484e461",
     "en": "Finish all three to open the daily chest.",
     "tr": "Günlük sandığı açmak için üç görevi de tamamla.",
-    "ctx": "screens_game.dart:520"
+    "ctx": "screens_game.dart:528"
   },
   {
     "k": "6e199a03",
     "en": "OPEN THE CHEST",
     "tr": "SANDIĞI AÇ",
-    "ctx": "screens_game.dart:536"
+    "ctx": "screens_game.dart:544"
   },
   {
     "k": "e9a9f7f0",
     "en": "Today’s chest is open. New quests in {0}!",
     "tr": "Bugünün sandığı açıldı. Yeni görevler {0} sonra!",
-    "ctx": "screens_game.dart:545"
+    "ctx": "screens_game.dart:553"
   },
   {
     "k": "6f43bb11",
     "en": "The chest holds bonus XP plus a streak freeze or a golden heart.",
     "tr": "Sandıkta bonus XP ve seri koruma ya da altın kalp var.",
-    "ctx": "screens_game.dart:546"
+    "ctx": "screens_game.dart:554"
   },
   {
     "k": "17ee5409",
     "en": "You’re at the top! Finish the week with at least {0} XP to stay in Diamond.",
     "tr": "Zirvedesin! Elmas'ta kalmak için haftayı en az {0} XP ile bitir.",
-    "ctx": "screens_game.dart:621"
+    "ctx": "screens_game.dart:629"
   },
   {
     "k": "04c70779",
     "en": "Promotion secured! You move up to {0} when the week ends.",
     "tr": "Üst lige çıkmayı garantiledin! Gelecek haftaki ligin: {0}.",
-    "ctx": "screens_game.dart:623"
+    "ctx": "screens_game.dart:631"
   },
   {
     "k": "bacaf484",
     "en": "{0} more XP this week for {1}.",
     "tr": "Sonraki lig: {1}. Yükselmek için bu hafta {0} XP daha kazan.",
-    "ctx": "screens_game.dart:625"
+    "ctx": "screens_game.dart:633"
   },
   {
     "k": "d23639ff",
     "en": "This week: {0} XP",
     "tr": "Bu hafta: {0} XP",
-    "ctx": "screens_game.dart:644"
+    "ctx": "screens_game.dart:652"
   },
   {
     "k": "3cfe3370",
     "en": "Finish the week under {0} XP and you drop to {1}.",
     "tr": "Haftayı {0} XP’nin altında bitirirsen bir alt lige düşersin. Alt lig: {1}.",
-    "ctx": "screens_game.dart:674"
+    "ctx": "screens_game.dart:682"
   },
   {
     "k": "0925b3f0",
     "en": "Name as many rhythms as you can in 60 seconds! A wrong answer costs 3 seconds, so build combos!",
     "tr": "60 saniyede tanıyabildiğin kadar ritim tanı. Her yanlış cevapta süren 3 saniye kısalır. Art arda doğru cevap vererek kombo yapabilirsin.",
-    "ctx": "screens_game.dart:877"
+    "ctx": "screens_game.dart:899"
   },
   {
     "k": "300cbaab",
     "en": "Your record",
     "tr": "Rekorun",
-    "ctx": "screens_game.dart:890"
+    "ctx": "screens_game.dart:912"
   },
   {
     "k": "2419ee08",
     "en": "Questions come from the {0} rhythms you have learned. More lessons, tougher rounds!",
     "tr": "Bu turda öğrendiğin {0} ritimden sorular var. Yeni ritimler öğrendikçe onlar da tura eklenir.",
-    "ctx": "screens_game.dart:895"
+    "ctx": "screens_game.dart:917"
   },
   {
     "k": "0d94a63f",
     "en": "START",
     "tr": "BAŞLA",
-    "ctx": "screens_game.dart:897"
+    "ctx": "screens_game.dart:919"
   },
   {
     "k": "77eb0235",
     "en": "Score",
     "tr": "Skor",
-    "ctx": "screens_game.dart:906"
+    "ctx": "screens_game.dart:928"
   },
   {
     "k": "f60c4582",
     "en": "s",
     "tr": "sn",
-    "ctx": "screens_game.dart:920"
+    "ctx": "screens_game.dart:939"
   },
   {
     "k": "04c13489",
     "en": "NEW RECORD!",
     "tr": "YENİ REKOR!",
-    "ctx": "screens_game.dart:947"
+    "ctx": "screens_game.dart:966"
   },
   {
     "k": "b8c6d688",
     "en": "Time’s up!",
     "tr": "Süre doldu!",
-    "ctx": "screens_game.dart:947"
+    "ctx": "screens_game.dart:966"
   },
   {
     "k": "2c34842f",
     "en": "Your old record was {0}. The bar is now {1}!",
     "tr": "Önceki rekorun {0}. Şimdi {1} puana ulaştın!",
-    "ctx": "screens_game.dart:951"
+    "ctx": "screens_game.dart:970"
   },
   {
     "k": "c070ff0f",
     "en": "Your record is {0}. {1} more and the record is yours!",
     "tr": "Rekorun {0}. {1} doğru daha ve yeni rekor senin!",
-    "ctx": "screens_game.dart:952"
+    "ctx": "screens_game.dart:971"
   },
   {
     "k": "21459801",
     "en": "Best combo",
     "tr": "En uzun kombo",
-    "ctx": "screens_game.dart:960"
+    "ctx": "screens_game.dart:979"
   },
   {
     "k": "8c09c94a",
     "en": "AGAIN!",
     "tr": "BİR DAHA!",
-    "ctx": "screens_game.dart:966"
+    "ctx": "screens_game.dart:985"
   },
   {
     "k": "c02057d7",
     "en": "CHALLENGE A FRIEND",
     "tr": "ARKADAŞINA MEYDAN OKU",
-    "ctx": "screens_game.dart:973"
+    "ctx": "screens_game.dart:992"
   },
   {
     "k": "8457cb5a",
     "en": "Learn the language of the heart",
     "tr": "Kalbin Dilini Öğren",
-    "ctx": "screens_home.dart:91"
+    "ctx": "screens_home.dart:97"
   },
   {
     "k": "ae728377",
     "en": "Hi! I’m Pulsi. I’m here to turn you into an ECG pro. Ready when you are!",
     "tr": "Selam, ben Pulsi! EKG şeritlerini birlikte okuyacağız. Hazırsan başlayalım!",
-    "ctx": "screens_home.dart:191"
+    "ctx": "screens_home.dart:200"
   },
   {
     "k": "5d3b63d1",
     "en": "Which name should appear on your profile?",
     "tr": "Profilinde hangi adı kullanalım?",
-    "ctx": "screens_home.dart:192"
+    "ctx": "screens_home.dart:201"
   },
   {
     "k": "bd3f2197",
     "en": "First, let me get to know you. What’s your name? It’s the name you’ll appear under on the leaderboard.",
     "tr": "Önce seni tanıyayım. Adın ne? Sıralamada bu adla görüneceksin.",
-    "ctx": "screens_home.dart:193"
+    "ctx": "screens_home.dart:202"
   },
   {
     "k": "c8709ff8",
     "en": "LET’S GO",
     "tr": "HADİ BAŞLAYALIM",
-    "ctx": "screens_home.dart:218"
+    "ctx": "screens_home.dart:227"
   },
   {
     "k": "2524e8b5",
     "en": "Learn",
     "tr": "Öğren",
-    "ctx": "screens_home.dart:285"
+    "ctx": "screens_home.dart:294"
   },
   {
     "k": "ec65ee90",
     "en": "Practice",
     "tr": "Alıştırma",
-    "ctx": "screens_home.dart:287"
+    "ctx": "screens_home.dart:296"
   },
   {
     "k": "1a36a166",
     "en": "Progress",
     "tr": "İlerlemem",
-    "ctx": "screens_home.dart:288"
+    "ctx": "screens_home.dart:297"
   },
   {
     "k": "b53018dc",
     "en": "Ranks",
     "tr": "Sıralama",
-    "ctx": "screens_home.dart:288"
+    "ctx": "screens_home.dart:297"
   },
   {
     "k": "cd17328e",
     "en": "Profile",
     "tr": "Profil",
-    "ctx": "screens_home.dart:289"
+    "ctx": "screens_home.dart:298"
   },
   {
     "k": "c06d31f9",
     "en": "Wrong PIN",
     "tr": "Hatalı PIN",
-    "ctx": "screens_home.dart:436"
+    "ctx": "screens_home.dart:445"
   },
   {
     "k": "cfd4c795",
     "en": "Pro unlocked",
     "tr": "Pro açıldı",
-    "ctx": "screens_home.dart:441"
+    "ctx": "screens_home.dart:450"
   },
   {
     "k": "acad196f",
     "en": "Pro turned off",
     "tr": "Pro kapatıldı",
-    "ctx": "screens_home.dart:441"
+    "ctx": "screens_home.dart:450"
   },
   {
     "k": "35afca3b",
     "en": "Cancel",
     "tr": "Vazgeç",
-    "ctx": "screens_home.dart:482"
+    "ctx": "screens_home.dart:491"
   },
   {
     "k": "85e4b82f",
     "en": "OK",
     "tr": "Tamam",
-    "ctx": "screens_home.dart:483"
+    "ctx": "screens_home.dart:492"
   },
   {
     "k": "e4ddcdb1",
     "en": "Streak freezes: {0}",
     "tr": "Seri koruma: {0}",
-    "ctx": "screens_home.dart:649"
+    "ctx": "screens_home.dart:687"
   },
   {
     "k": "a8ad8035",
     "en": "Daily goal",
     "tr": "Günlük hedef",
-    "ctx": "screens_home.dart:665"
+    "ctx": "screens_home.dart:703"
   },
   {
     "k": "08798799",
     "en": "Unit {0}",
     "tr": "Bölüm {0}",
-    "ctx": "screens_home.dart:698"
+    "ctx": "screens_home.dart:742"
   },
   {
     "k": "31a3c688",
     "en": "1 lesson left!",
     "tr": "1 ders kaldı!",
-    "ctx": "screens_home.dart:721"
+    "ctx": "screens_home.dart:766"
   },
   {
     "k": "aad4ae31",
     "en": "NEW",
     "tr": "YENİ",
-    "ctx": "screens_home.dart:842"
+    "ctx": "screens_home.dart:883"
   },
   {
     "k": "a3ce9eb4",
     "en": "Mixed questions from the rhythms in this unit.",
     "tr": "Bu bölümde öğrendiğin ritimlerle ilgili karışık sorular.",
-    "ctx": "screens_home.dart:876"
+    "ctx": "screens_home.dart:917"
   },
   {
     "k": "e49916a0",
     "en": "This unit unlocks with {0} Pro: {1}.",
     "tr": "{1} bölümünü {0} Pro ile açabilirsin.",
-    "ctx": "screens_home.dart:912"
+    "ctx": "screens_home.dart:955"
   },
   {
     "k": "bc88080f",
     "en": "Finish the previous lesson to unlock this one.",
     "tr": "Bu dersi açmak için önceki dersi tamamla.",
-    "ctx": "screens_home.dart:913"
+    "ctx": "screens_home.dart:956"
   },
   {
     "k": "dbe21476",
     "en": "{0} decision steps",
     "tr": "{0} karar adımı",
-    "ctx": "screens_home.dart:922"
+    "ctx": "screens_home.dart:965"
   },
   {
     "k": "98e4fec4",
     "en": "{0} questions",
     "tr": "{0} soru",
-    "ctx": "screens_home.dart:922"
+    "ctx": "screens_home.dart:965"
   },
   {
     "k": "ec63b7f4",
     "en": "GO PRO",
     "tr": "PRO’YA GEÇ",
-    "ctx": "screens_home.dart:930"
+    "ctx": "screens_home.dart:973"
   },
   {
     "k": "5cdc9052",
     "en": "REPLAY",
     "tr": "TEKRAR ET",
-    "ctx": "screens_home.dart:936"
+    "ctx": "screens_home.dart:979"
   },
   {
     "k": "84b43613",
     "en": "LOCKED",
     "tr": "KİLİTLİ",
-    "ctx": "screens_home.dart:936"
+    "ctx": "screens_home.dart:979"
   },
   {
     "k": "22bdb3f8",
     "en": "Finish at least 2 rhythm lessons first to unlock the 60-second round.",
     "tr": "60 saniye turu için önce en az 2 ritim dersi bitir.",
-    "ctx": "screens_home.dart:962"
+    "ctx": "screens_home.dart:1006"
   },
   {
     "k": "4d1fe12e",
     "en": "60 Seconds",
     "tr": "60 Saniye",
-    "ctx": "screens_home.dart:982"
+    "ctx": "screens_home.dart:1026"
   },
   {
     "k": "f24d3440",
     "en": "Your record is {0}. Can you beat it?",
     "tr": "Rekorun {0}. Kırabilir misin?",
-    "ctx": "screens_home.dart:986"
+    "ctx": "screens_home.dart:1030"
   },
   {
     "k": "87f2ff58",
     "en": "A race against the clock. Set your first record!",
     "tr": "60 saniyede kaç ritim tanıyabilirsin?",
-    "ctx": "screens_home.dart:986"
+    "ctx": "screens_home.dart:1030"
   },
   {
     "k": "d46e702f",
     "en": "Unlocks after 2 rhythm lessons.",
     "tr": "2 ritim dersi bitirince açılır.",
-    "ctx": "screens_home.dart:987"
+    "ctx": "screens_home.dart:1031"
   },
   {
     "k": "3e8ff0e7",
     "en": "Finish a few rhythm lessons first. Practice only asks about rhythms you have learned.",
     "tr": "Önce birkaç ritim dersi tamamla. Burada öğrendiğin ritimlerle alıştırma yapacaksın.",
-    "ctx": "screens_home.dart:1013"
+    "ctx": "screens_home.dart:1057"
   },
   {
     "k": "92b304b4",
     "en": "You need to have learned at least two of the rhythms in this round.",
     "tr": "Bu turdaki ritimlerden en az ikisini öğrenmen gerekiyor.",
-    "ctx": "screens_home.dart:1014"
+    "ctx": "screens_home.dart:1058"
   },
   {
-    "k": "bdb20c7d",
-    "en": "Great!",
-    "tr": "Harika!",
-    "ctx": "screens_lesson.dart:28"
-  },
-  {
-    "k": "351b29c7",
-    "en": "Awesome!",
-    "tr": "Süpersin!",
-    "ctx": "screens_lesson.dart:29"
-  },
-  {
-    "k": "3deb0179",
-    "en": "Spot on!",
-    "tr": "Tam isabet!",
-    "ctx": "screens_lesson.dart:30"
-  },
-  {
-    "k": "38858324",
-    "en": "You caught the rhythm!",
-    "tr": "Ritmi yakaladın!",
-    "ctx": "screens_lesson.dart:31"
-  },
-  {
-    "k": "6b3efd82",
-    "en": "Well done!",
-    "tr": "Bravo!",
-    "ctx": "screens_lesson.dart:32"
-  },
-  {
-    "k": "fc3a2a50",
-    "en": "You’re getting the hang of it!",
-    "tr": "Ustalaşıyorsun!",
-    "ctx": "screens_lesson.dart:33"
-  },
-  {
-    "k": "53217e74",
-    "en": "A round of applause from Pulsi!",
-    "tr": "Bravo, doğru bildin!",
-    "ctx": "screens_lesson.dart:34"
-  },
-  {
-    "k": "5439ccd9",
-    "en": "Good observation!",
-    "tr": "İyi yakaladın!",
-    "ctx": "screens_lesson.dart:35"
-  },
-  {
-    "k": "8b299ccc",
-    "en": "You caught that detail.",
-    "tr": "O ayrıntıyı kaçırmadın.",
-    "ctx": "screens_lesson.dart:36"
-  },
-  {
-    "k": "92429c74",
-    "en": "That strip didn’t get past you!",
-    "tr": "Şeridi doğru okudun!",
-    "ctx": "screens_lesson.dart:37"
-  },
-  {
-    "k": "d54a58db",
-    "en": "One more finding under your belt.",
-    "tr": "Bu bulguyu doğru tanıdın.",
-    "ctx": "screens_lesson.dart:38"
-  },
-  {
-    "k": "464efca8",
-    "en": "That answer hit the right beat.",
-    "tr": "Evet, doğru cevap!",
-    "ctx": "screens_lesson.dart:39"
-  },
-  {
-    "k": "71be37c7",
-    "en": "Not this time.",
-    "tr": "Tekrar bakalım.",
-    "ctx": "screens_lesson.dart:43"
-  },
-  {
-    "k": "d38d9636",
-    "en": "So close!",
-    "tr": "Bu kez olmadı.",
-    "ctx": "screens_lesson.dart:44"
-  },
-  {
-    "k": "20dabf28",
-    "en": "Careful, tricky one!",
-    "tr": "Açıklamayı inceleyelim.",
-    "ctx": "screens_lesson.dart:45"
-  },
-  {
-    "k": "8ee7f9d1",
-    "en": "Let’s take another look.",
-    "tr": "Bir daha bakalım.",
-    "ctx": "screens_lesson.dart:46"
-  },
-  {
-    "k": "a8d8e945",
-    "en": "Pulsi paused on this one too.",
-    "tr": "Pulsi de burada durup düşündü.",
-    "ctx": "screens_lesson.dart:47"
-  },
-  {
-    "k": "234eb8ac",
-    "en": "A finding may have slipped by.",
-    "tr": "Bir bulgu gözden kaçmış olabilir.",
-    "ctx": "screens_lesson.dart:48"
-  },
-  {
-    "k": "5b53c15d",
-    "en": "Let’s follow the clue to the answer.",
-    "tr": "Doğru cevabı birlikte bulalım.",
-    "ctx": "screens_lesson.dart:49"
-  },
-  {
-    "k": "0439ee11",
-    "en": "There’s no rush on this one.",
-    "tr": "Bu soruda acelemiz yok.",
-    "ctx": "screens_lesson.dart:50"
-  },
-  {
-    "k": "3e75b8c0",
-    "en": "Let’s look at one small detail.",
-    "tr": "Küçük bir ayrıntıya bakalım.",
-    "ctx": "screens_lesson.dart:51"
-  },
-  {
-    "k": "db4c72e5",
-    "en": "A clue might make this easier.",
-    "tr": "Bir ipucu işi kolaylaştırabilir.",
-    "ctx": "screens_lesson.dart:52"
-  },
-  {
-    "k": "8f49e809",
-    "en": "Pulsi brought an explanation.",
-    "tr": "Nedenine birlikte bakalım.",
-    "ctx": "screens_lesson.dart:53"
-  },
-  {
-    "k": "b83187a8",
-    "en": "Let’s work through this answer together.",
-    "tr": "Bu yanıtı birlikte inceleyelim.",
-    "ctx": "screens_lesson.dart:54"
-  },
-  {
-    "k": "fc0cab93",
-    "en": "Correct answer: {0}",
-    "tr": "Doğru cevap: {0}",
-    "ctx": "screens_lesson.dart:292"
-  },
-  {
-    "k": "25c5d7af",
-    "en": "Strip {0}",
-    "tr": "Şerit {0}",
-    "ctx": "screens_lesson.dart:299"
-  },
-  {
-    "k": "c88aa5e1",
-    "en": "One more heart?",
-    "tr": "Bir kalp daha?",
-    "ctx": "screens_lesson.dart:362"
-  },
-  {
-    "k": "684c2601",
-    "en": "Watch a short ad and earn 1 heart. Hearts are unlimited with Pro.",
-    "tr": "Kısa bir reklam izle, 1 kalp kazan. Pro’da kalpler sınırsız.",
-    "ctx": "screens_lesson.dart:367"
-  },
-  {
-    "k": "c020322e",
-    "en": "Watch a short ad and earn 1 heart.",
-    "tr": "Kısa bir reklam izle, 1 kalp kazan.",
-    "ctx": "screens_lesson.dart:368"
-  },
-  {
-    "k": "3bfdc78c",
-    "en": "No ad is ready right now, try again in a moment. Hearts are unlimited with Pro.",
-    "tr": "Reklam şu an hazır değil, birazdan tekrar dene. Pro’da kalpler sınırsız.",
-    "ctx": "screens_lesson.dart:370"
-  },
-  {
-    "k": "df030d70",
-    "en": "WATCH AD (+1 HEART)",
-    "tr": "REKLAM İZLE (+1 KALP)",
-    "ctx": "screens_lesson.dart:376"
-  },
-  {
-    "k": "86b02099",
-    "en": "GO PRO FOR UNLIMITED HEARTS",
-    "tr": "SINIRSIZ KALP İÇİN PRO",
-    "ctx": "screens_lesson.dart:387"
-  },
-  {
-    "k": "0e9b85d4",
-    "en": "Out of hearts!",
-    "tr": "Kalpler bitti!",
-    "ctx": "screens_lesson.dart:434"
-  },
-  {
-    "k": "6ac40d25",
-    "en": "Watch a short ad and pick up where you left off with 3 hearts.",
-    "tr": "Kısa bir reklam izle, 3 kalple kaldığın yerden devam et.",
-    "ctx": "screens_lesson.dart:438"
-  },
-  {
-    "k": "d11ac4fa",
-    "en": "Watch a short ad and continue with 3 hearts. This is your last one in this lesson.",
-    "tr": "Kısa bir reklam izle, 3 kalple devam et. Bu dersteki son hakkın.",
-    "ctx": "screens_lesson.dart:439"
-  },
-  {
-    "k": "12e5a82d",
-    "en": "WATCH AD",
-    "tr": "REKLAM İZLE",
-    "ctx": "screens_lesson.dart:444"
-  },
-  {
-    "k": "93e5d2f5",
-    "en": "NO, END LESSON",
-    "tr": "HAYIR, BİTİR",
-    "ctx": "screens_lesson.dart:448"
-  },
-  {
-    "k": "905ce8cc",
-    "en": "Don’t go, the rhythm just started!",
-    "tr": "Dersten çıkmak istiyor musun?",
-    "ctx": "screens_lesson.dart:526"
-  },
-  {
-    "k": "eb4f0682",
-    "en": "If you leave now, your progress in this lesson will be lost.",
-    "tr": "Şimdi çıkarsan bu dersteki ilerlemen kaybolur.",
-    "ctx": "screens_lesson.dart:528"
-  },
-  {
-    "k": "96bc70ea",
-    "en": "KEEP GOING",
-    "tr": "DEVAM ET",
-    "ctx": "screens_lesson.dart:530"
-  },
-  {
-    "k": "354c36e0",
-    "en": "LEAVE",
-    "tr": "ÇIK",
-    "ctx": "screens_lesson.dart:534"
-  },
-  {
-    "k": "c2954bc2",
-    "en": "Back",
-    "tr": "Geri",
-    "ctx": "screens_lesson.dart:574"
-  },
-  {
-    "k": "24b856cc",
-    "en": "Review · One more try",
-    "tr": "Son tur · Bir kez daha",
-    "ctx": "screens_lesson.dart:649"
-  },
-  {
-    "k": "7aa40bdc",
-    "en": "Tap the strip to redraw it",
-    "tr": "Şeridi yeniden çizmek için dokun",
-    "ctx": "screens_lesson.dart:660"
-  },
-  {
-    "k": "9edeb435",
-    "en": "Pulse present",
-    "tr": "Nabız var",
-    "ctx": "screens_lesson.dart:723"
-  },
-  {
-    "k": "4e8b66ef",
-    "en": "No pulse",
-    "tr": "Nabız yok",
-    "ctx": "screens_lesson.dart:723"
-  },
-  {
-    "k": "3fceadfa",
-    "en": "FORWARD",
-    "tr": "İLERİ",
-    "ctx": "screens_lesson.dart:746"
-  },
-  {
-    "k": "cde77b98",
-    "en": "CONTINUE TO QUESTIONS",
-    "tr": "SORULARA GEÇ",
-    "ctx": "screens_lesson.dart:761"
-  },
-  {
-    "k": "8e30945f",
-    "en": "GOT IT, LET’S GO",
-    "tr": "ANLADIM, BAŞLAYALIM",
-    "ctx": "screens_lesson.dart:762"
-  },
-  {
-    "k": "51d9cab2",
-    "en": "{0} in a row! XP is now ×{1}",
-    "tr": "Üst üste {0} doğru! Artık {1} kat XP kazanıyorsun.",
-    "ctx": "screens_lesson.dart:808"
-  },
-  {
-    "k": "8fc07bf7",
-    "en": "{0} in a row, keep going!",
-    "tr": "Üst üste {0} doğru, böyle devam!",
-    "ctx": "screens_lesson.dart:809"
-  },
-  {
-    "k": "322a2509",
-    "en": "Your {0}-answer combo broke!",
-    "tr": "{0} doğru cevaptan sonra kombo bitti.",
-    "ctx": "screens_lesson.dart:815"
-  },
-  {
-    "k": "458fe36b",
-    "en": "Your golden heart kicked in and saved the lesson!",
-    "tr": "Altın kalbin devreye girdi. Derse devam edebilirsin!",
-    "ctx": "screens_lesson.dart:822"
-  },
-  {
-    "k": "f09207db",
-    "en": "First step out of place: {0}.",
-    "tr": "İlk farklı adım: {0}.",
-    "ctx": "screens_lesson.dart:830"
+    "k": "7f7c5c90",
+    "en": "You chose {0}.",
+    "tr": "İşaretlediğin ritim {0}.",
+    "ctx": "screens_lesson.dart:227"
   },
   {
     "k": "2d3fc191",
     "en": "Correct",
-    "tr": "Doğru",
-    "ctx": "screens_lesson.dart:865"
+    "tr": "Doğru!",
+    "ctx": "screens_lesson.dart:288"
   },
   {
     "k": "fe57480c",
     "en": "Incorrect",
     "tr": "Yanlış",
+    "ctx": "screens_lesson.dart:288"
+  },
+  {
+    "k": "fc0cab93",
+    "en": "Correct answer: {0}",
+    "tr": "Doğru cevap: {0}",
+    "ctx": "screens_lesson.dart:303"
+  },
+  {
+    "k": "25c5d7af",
+    "en": "Strip {0}",
+    "tr": "Şerit {0}",
+    "ctx": "screens_lesson.dart:311"
+  },
+  {
+    "k": "c88aa5e1",
+    "en": "One more heart?",
+    "tr": "Bir kalp daha?",
+    "ctx": "screens_lesson.dart:374"
+  },
+  {
+    "k": "684c2601",
+    "en": "Watch a short ad and earn 1 heart. Hearts are unlimited with Pro.",
+    "tr": "Kısa bir reklam izle, 1 kalp kazan. Pro’da kalpler sınırsız.",
+    "ctx": "screens_lesson.dart:379"
+  },
+  {
+    "k": "c020322e",
+    "en": "Watch a short ad and earn 1 heart.",
+    "tr": "Kısa bir reklam izle, 1 kalp kazan.",
+    "ctx": "screens_lesson.dart:380"
+  },
+  {
+    "k": "3bfdc78c",
+    "en": "No ad is ready right now, try again in a moment. Hearts are unlimited with Pro.",
+    "tr": "Reklam şu an hazır değil, birazdan tekrar dene. Pro’da kalpler sınırsız.",
+    "ctx": "screens_lesson.dart:382"
+  },
+  {
+    "k": "df030d70",
+    "en": "WATCH AD (+1 HEART)",
+    "tr": "REKLAM İZLE (+1 KALP)",
+    "ctx": "screens_lesson.dart:388"
+  },
+  {
+    "k": "86b02099",
+    "en": "GO PRO FOR UNLIMITED HEARTS",
+    "tr": "SINIRSIZ KALP İÇİN PRO",
+    "ctx": "screens_lesson.dart:399"
+  },
+  {
+    "k": "0e9b85d4",
+    "en": "Out of hearts!",
+    "tr": "Kalpler bitti!",
+    "ctx": "screens_lesson.dart:446"
+  },
+  {
+    "k": "6ac40d25",
+    "en": "Watch a short ad and pick up where you left off with 3 hearts.",
+    "tr": "Kısa bir reklam izle, 3 kalple kaldığın yerden devam et.",
+    "ctx": "screens_lesson.dart:450"
+  },
+  {
+    "k": "d11ac4fa",
+    "en": "Watch a short ad and continue with 3 hearts. This is your last one in this lesson.",
+    "tr": "Kısa bir reklam izle, 3 kalple devam et. Bu dersteki son hakkın.",
+    "ctx": "screens_lesson.dart:451"
+  },
+  {
+    "k": "12e5a82d",
+    "en": "WATCH AD",
+    "tr": "REKLAM İZLE",
+    "ctx": "screens_lesson.dart:456"
+  },
+  {
+    "k": "93e5d2f5",
+    "en": "NO, END LESSON",
+    "tr": "HAYIR, BİTİR",
+    "ctx": "screens_lesson.dart:460"
+  },
+  {
+    "k": "905ce8cc",
+    "en": "Don’t go, the rhythm just started!",
+    "tr": "Dersten çıkmak istiyor musun?",
+    "ctx": "screens_lesson.dart:538"
+  },
+  {
+    "k": "eb4f0682",
+    "en": "If you leave now, your progress in this lesson will be lost.",
+    "tr": "Şimdi çıkarsan bu dersteki ilerlemen kaybolur.",
+    "ctx": "screens_lesson.dart:540"
+  },
+  {
+    "k": "96bc70ea",
+    "en": "KEEP GOING",
+    "tr": "DEVAM ET",
+    "ctx": "screens_lesson.dart:542"
+  },
+  {
+    "k": "354c36e0",
+    "en": "LEAVE",
+    "tr": "ÇIK",
+    "ctx": "screens_lesson.dart:546"
+  },
+  {
+    "k": "c2954bc2",
+    "en": "Back",
+    "tr": "Geri",
+    "ctx": "screens_lesson.dart:586"
+  },
+  {
+    "k": "24b856cc",
+    "en": "Review · One more try",
+    "tr": "Son tur · Bir kez daha",
+    "ctx": "screens_lesson.dart:674"
+  },
+  {
+    "k": "7aa40bdc",
+    "en": "Tap the strip to redraw it",
+    "tr": "Şeridi yeniden çizmek için dokun",
+    "ctx": "screens_lesson.dart:685"
+  },
+  {
+    "k": "3fceadfa",
+    "en": "FORWARD",
+    "tr": "İLERİ",
+    "ctx": "screens_lesson.dart:787"
+  },
+  {
+    "k": "cde77b98",
+    "en": "CONTINUE TO QUESTIONS",
+    "tr": "ŞİMDİ SEN DENE",
+    "ctx": "screens_lesson.dart:802"
+  },
+  {
+    "k": "8e30945f",
+    "en": "GOT IT, LET’S GO",
+    "tr": "ANLADIM, BAŞLAYALIM",
+    "ctx": "screens_lesson.dart:805"
+  },
+  {
+    "k": "51d9cab2",
+    "en": "{0} in a row! XP is now ×{1}",
+    "tr": "Üst üste {0} doğru! Artık {1} kat XP kazanıyorsun.",
+    "ctx": "screens_lesson.dart:851"
+  },
+  {
+    "k": "8fc07bf7",
+    "en": "{0} in a row, keep going!",
+    "tr": "Üst üste {0} doğru, böyle devam!",
+    "ctx": "screens_lesson.dart:852"
+  },
+  {
+    "k": "322a2509",
+    "en": "Your {0}-answer combo broke!",
+    "tr": "{0} doğru cevaptan sonra kombo bitti.",
+    "ctx": "screens_lesson.dart:858"
+  },
+  {
+    "k": "458fe36b",
+    "en": "Your golden heart kicked in and saved the lesson!",
+    "tr": "Altın kalbin devreye girdi. Derse devam edebilirsin!",
     "ctx": "screens_lesson.dart:865"
+  },
+  {
+    "k": "f09207db",
+    "en": "First step out of place: {0}.",
+    "tr": "İlk farklı adım: {0}.",
+    "ctx": "screens_lesson.dart:873"
   },
   {
     "k": "38477986",
     "en": "Level {0}!",
     "tr": "Seviye {0}!",
-    "ctx": "screens_lesson.dart:992"
+    "ctx": "screens_lesson.dart:1035"
   },
   {
     "k": "f659ecd2",
     "en": "You levelled up. Your eye gets a little sharper every day.",
     "tr": "Çözdüğün sorularla yeni bir seviyeye ulaştın.",
-    "ctx": "screens_lesson.dart:993"
+    "ctx": "screens_lesson.dart:1036"
   },
   {
     "k": "534d426b",
     "en": "{0}-day streak!",
     "tr": "{0} günlük seri!",
-    "ctx": "screens_lesson.dart:1002"
+    "ctx": "screens_lesson.dart:1045"
   },
   {
     "k": "67df9283",
     "en": "You’ve shown up {0} days in a row. Don’t let this fire go out!",
     "tr": "{0} gündür ara vermeden çalışıyorsun. Böyle devam!",
-    "ctx": "screens_lesson.dart:1003"
+    "ctx": "screens_lesson.dart:1046"
   },
   {
     "k": "94fd98d8",
     "en": "All 3 daily quests done! Your daily chest is ready.",
     "tr": "Günün 3 görevi tamam! Günlük sandığın hazır.",
-    "ctx": "screens_lesson.dart:1064"
+    "ctx": "screens_lesson.dart:1107"
   },
   {
     "k": "9444b9fe",
     "en": "Added to your Atlas collection: {0}",
     "tr": "Atlas koleksiyonuna eklendi: {0}",
-    "ctx": "screens_lesson.dart:1068"
+    "ctx": "screens_lesson.dart:1111"
   },
   {
     "k": "e64c51da",
     "en": "Just 1 lesson left to finish this unit!",
     "tr": "Bölümü bitirmene sadece 1 ders kaldı!",
-    "ctx": "screens_lesson.dart:1070"
+    "ctx": "screens_lesson.dart:1113"
   },
   {
     "k": "c28689f1",
     "en": "Flawless!",
     "tr": "Kusursuz!",
-    "ctx": "screens_lesson.dart:1103"
+    "ctx": "screens_lesson.dart:1146"
   },
   {
     "k": "83f33923",
     "en": "Lesson complete!",
     "tr": "Ders tamam!",
-    "ctx": "screens_lesson.dart:1103"
+    "ctx": "screens_lesson.dart:1146"
   },
   {
     "k": "462049d0",
     "en": "XP earned",
     "tr": "Kazanılan XP",
-    "ctx": "screens_lesson.dart:1109"
+    "ctx": "screens_lesson.dart:1152"
   },
   {
     "k": "6ce670c4",
     "en": "Accuracy",
     "tr": "Doğruluk",
-    "ctx": "screens_lesson.dart:1117"
+    "ctx": "screens_lesson.dart:1160"
   },
   {
     "k": "6a76a5b4",
     "en": "{0}%",
     "tr": "%{0}",
-    "ctx": "screens_lesson.dart:1117"
+    "ctx": "screens_lesson.dart:1160"
   },
   {
     "k": "77246f9c",
     "en": "Streak +1!",
     "tr": "Seri +1!",
-    "ctx": "screens_lesson.dart:1120"
+    "ctx": "screens_lesson.dart:1163"
   },
   {
     "k": "0ecfa811",
     "en": "Day streak",
     "tr": "Gün serisi",
-    "ctx": "screens_lesson.dart:1120"
+    "ctx": "screens_lesson.dart:1163"
   },
   {
     "k": "642f9834",
     "en": "Best combo: {0} (record!)",
     "tr": "En uzun kombo: {0} (rekor!)",
-    "ctx": "screens_lesson.dart:1136"
+    "ctx": "screens_lesson.dart:1179"
   },
   {
     "k": "2bf90e3f",
     "en": "Best combo: {0}",
     "tr": "En uzun kombo: {0}",
-    "ctx": "screens_lesson.dart:1137"
+    "ctx": "screens_lesson.dart:1180"
   },
   {
     "k": "c3d8e600",
     "en": "Watch a short ad and earn {0} more XP.",
     "tr": "Kısa bir reklam izle, {0} XP daha kazan.",
-    "ctx": "screens_lesson.dart:1161"
+    "ctx": "screens_lesson.dart:1204"
   },
   {
     "k": "ea17a2c8",
     "en": "WATCH",
     "tr": "İZLE",
-    "ctx": "screens_lesson.dart:1165"
+    "ctx": "screens_lesson.dart:1208"
   },
   {
     "k": "0a7dd168",
     "en": "You earned a new badge! Go Pro to see it.",
     "tr": "Yeni bir rozet kazandın! Görmek için Pro’ya geç.",
-    "ctx": "screens_lesson.dart:1211"
+    "ctx": "screens_lesson.dart:1254"
   },
   {
     "k": "b1b4cb9d",
     "en": "You earned {0} new badges! Go Pro to see them.",
     "tr": "{0} yeni rozet kazandın! Görmek için Pro’ya geç.",
-    "ctx": "screens_lesson.dart:1212"
+    "ctx": "screens_lesson.dart:1255"
   },
   {
     "k": "b67217b2",
     "en": "New badge: {0}",
     "tr": "Yeni rozet: {0}",
-    "ctx": "screens_lesson.dart:1226"
+    "ctx": "screens_lesson.dart:1269"
   },
   {
     "k": "af4c48cc",
     "en": "You earned {0} new badges!",
     "tr": "{0} yeni rozet kazandın!",
-    "ctx": "screens_lesson.dart:1226"
+    "ctx": "screens_lesson.dart:1269"
   },
   {
     "k": "8e57302d",
     "en": "No worries. Check the Atlas, review the rhythms and try again.",
     "tr": "Atlas’ta ritimlere yeniden göz at. Hazır olduğunda tekrar dene.",
-    "ctx": "screens_lesson.dart:1294"
+    "ctx": "screens_lesson.dart:1337"
   },
   {
     "k": "9f81f3ff",
     "en": "LEAVE FOR NOW",
     "tr": "ŞİMDİLİK ÇIK",
-    "ctx": "screens_lesson.dart:1307"
+    "ctx": "screens_lesson.dart:1350"
   },
   {
     "k": "77950979",
@@ -3912,190 +3906,190 @@
     "ctx": "screens_pro.dart:209"
   },
   {
-    "k": "bab174b0",
-    "en": "For those who truly want to master the ECG",
-    "tr": "Derslere, saha notlarına ve alıştırmalara tam erişim",
-    "ctx": "screens_pro.dart:239"
-  },
-  {
-    "k": "15670953",
-    "en": "Purchase options could not be loaded right now. Check your connection and try again.",
-    "tr": "Satın alma seçenekleri şu an yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.",
-    "ctx": "screens_pro.dart:254"
-  },
-  {
-    "k": "213e90fa",
-    "en": "Try again",
-    "tr": "Tekrar dene",
-    "ctx": "screens_pro.dart:258"
-  },
-  {
     "k": "37979225",
     "en": "Restore purchases",
     "tr": "Satın alımları geri yükle",
-    "ctx": "screens_pro.dart:316"
+    "ctx": "screens_pro.dart:241"
   },
   {
     "k": "cf21785a",
     "en": "Developer: unlock Pro (debug only)",
     "tr": "Geliştirici: Pro’yu aç (yalnızca debug)",
-    "ctx": "screens_pro.dart:320"
+    "ctx": "screens_pro.dart:245"
   },
   {
     "k": "f7c86026",
     "en": "Terms of Use",
     "tr": "Kullanım Koşulları",
-    "ctx": "screens_pro.dart:323"
+    "ctx": "screens_pro.dart:248"
   },
   {
     "k": "2526541f",
     "en": "Privacy Policy",
     "tr": "Gizlilik Politikası",
-    "ctx": "screens_pro.dart:324"
+    "ctx": "screens_pro.dart:249"
   },
   {
     "k": "03476b6c",
     "en": "Subscriptions renew automatically unless canceled at least 24 hours before the end of the period. Manage or cancel them in your store account settings.",
     "tr": "Abonelikler, dönem bitiminden en az 24 saat önce iptal edilmediği sürece otomatik yenilenir. Yönetmek ve iptal etmek için mağaza hesap ayarlarını kullan.",
-    "ctx": "screens_pro.dart:327"
+    "ctx": "screens_pro.dart:252"
+  },
+  {
+    "k": "bab174b0",
+    "en": "For those who truly want to master the ECG",
+    "tr": "Derslere, saha notlarına ve alıştırmalara tam erişim",
+    "ctx": "screens_pro.dart:271"
+  },
+  {
+    "k": "15670953",
+    "en": "Purchase options could not be loaded right now. Check your connection and try again.",
+    "tr": "Satın alma seçenekleri şu an yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.",
+    "ctx": "screens_pro.dart:286"
+  },
+  {
+    "k": "213e90fa",
+    "en": "Try again",
+    "tr": "Tekrar dene",
+    "ctx": "screens_pro.dart:290"
   },
   {
     "k": "ec5a7397",
     "en": "LIMITED-TIME OFFER",
     "tr": "SINIRLI SÜRELİ İNDİRİM",
-    "ctx": "screens_pro.dart:418"
+    "ctx": "screens_pro.dart:424"
   },
   {
     "k": "c46f2162",
     "en": "This price is for new subscribers only and for a limited time.",
     "tr": "Bu fiyat yalnızca yeni abonelere ve kısa bir süre için geçerli.",
-    "ctx": "screens_pro.dart:438"
+    "ctx": "screens_pro.dart:444"
   },
   {
     "k": "3e5922ab",
     "en": "Yearly",
     "tr": "Yıllık",
-    "ctx": "screens_pro.dart:456"
+    "ctx": "screens_pro.dart:462"
   },
   {
     "k": "1640a356",
     "en": "Monthly",
     "tr": "Aylık",
-    "ctx": "screens_pro.dart:457"
+    "ctx": "screens_pro.dart:463"
   },
   {
     "k": "417cc4ce",
     "en": "Weekly",
     "tr": "Haftalık",
-    "ctx": "screens_pro.dart:458"
+    "ctx": "screens_pro.dart:464"
   },
   {
     "k": "f32d5a0e",
     "en": "Lifetime",
     "tr": "Ömür boyu",
-    "ctx": "screens_pro.dart:459"
+    "ctx": "screens_pro.dart:465"
   },
   {
     "k": "1b504ceb",
     "en": "Renews yearly · about {0} {1} a month",
     "tr": "Yılda bir yenilenir · ayda yaklaşık {0} {1}",
-    "ctx": "screens_pro.dart:474"
+    "ctx": "screens_pro.dart:480"
   },
   {
     "k": "be9b5852",
     "en": "Renews every month",
     "tr": "Her ay yenilenir",
-    "ctx": "screens_pro.dart:477"
+    "ctx": "screens_pro.dart:483"
   },
   {
     "k": "b6b93860",
     "en": "Renews every week",
     "tr": "Her hafta yenilenir",
-    "ctx": "screens_pro.dart:478"
+    "ctx": "screens_pro.dart:484"
   },
   {
     "k": "c10e13ab",
     "en": "One-time payment, no subscription",
     "tr": "Tek seferlik ödeme, abonelik yok",
-    "ctx": "screens_pro.dart:479"
+    "ctx": "screens_pro.dart:485"
   },
   {
     "k": "163f6f45",
     "en": "SAVE {0}%",
     "tr": "%{0} TASARRUF",
-    "ctx": "screens_pro.dart:509"
+    "ctx": "screens_pro.dart:515"
   },
   {
     "k": "a4be650a",
     "en": "BEST VALUE",
     "tr": "EN AVANTAJLI",
-    "ctx": "screens_pro.dart:509"
+    "ctx": "screens_pro.dart:515"
   },
   {
     "k": "ec48d271",
     "en": "Badges",
     "tr": "Rozetler",
-    "ctx": "screens_pro.dart:547"
+    "ctx": "screens_pro.dart:553"
   },
   {
     "k": "dadc4d0c",
     "en": "{0}/{1} earned",
     "tr": "Kazandığın rozetler: {0}/{1}",
-    "ctx": "screens_pro.dart:550"
+    "ctx": "screens_pro.dart:556"
   },
   {
     "k": "3750bf40",
     "en": "{0} badges are waiting for you in Pro. Tap to unlock.",
     "tr": "Pro’da {0} rozetin seni bekliyor. Açmak için dokun.",
-    "ctx": "screens_pro.dart:564"
+    "ctx": "screens_pro.dart:570"
   },
   {
     "k": "0422bc12",
     "en": "The full badge collection unlocks with {0} Pro.",
     "tr": "Tüm rozet koleksiyonu {0} Pro ile açılır.",
-    "ctx": "screens_pro.dart:566"
+    "ctx": "screens_pro.dart:572"
   },
   {
     "k": "84005c13",
     "en": "Pro badge",
     "tr": "Pro rozeti",
-    "ctx": "screens_pro.dart:586"
+    "ctx": "screens_pro.dart:592"
   },
   {
     "k": "9b273786",
     "en": "Earned",
     "tr": "Kazandın",
-    "ctx": "screens_pro.dart:623"
+    "ctx": "screens_pro.dart:629"
   },
   {
     "k": "d5157fc7",
     "en": "Not earned yet",
     "tr": "Henüz kazanılmadı",
-    "ctx": "screens_pro.dart:623"
+    "ctx": "screens_pro.dart:629"
   },
   {
     "k": "134dfcfb",
     "en": "Your weak spots",
     "tr": "Zayıf noktaların",
-    "ctx": "screens_pro.dart:655"
+    "ctx": "screens_pro.dart:661"
   },
   {
     "k": "356a5341",
     "en": "See which rhythms you miss and play a custom round on them.",
     "tr": "En çok zorlandığın ritimleri gör ve bu ritimleri tekrar et.",
-    "ctx": "screens_pro.dart:657"
+    "ctx": "screens_pro.dart:663"
   },
   {
     "k": "12c8d577",
     "en": "Not enough data yet. As you finish a few lessons, the rhythms you struggle with most will show up here.",
     "tr": "Birkaç ders bitir. En çok zorlandığın ritimler burada görünecek.",
-    "ctx": "screens_pro.dart:676"
+    "ctx": "screens_pro.dart:682"
   },
   {
     "k": "9c0bc668",
     "en": "WEAK SPOTS ROUND",
     "tr": "ZAYIF NOKTALAR TURU",
-    "ctx": "screens_pro.dart:709"
+    "ctx": "screens_pro.dart:715"
   },
   {
     "k": "8afd919d",
@@ -4317,25 +4311,55 @@
     "k": "7a830078",
     "en": "ECG strip",
     "tr": "EKG şeridi",
-    "ctx": "strip.dart:12"
+    "ctx": "strip.dart:13"
+  },
+  {
+    "k": "52eaef79",
+    "en": "Rate: {0}",
+    "tr": "Hız: {0}",
+    "ctx": "strip.dart:17"
+  },
+  {
+    "k": "0ab92827",
+    "en": "Regularity: {0}",
+    "tr": "Düzen: {0}",
+    "ctx": "strip.dart:18"
+  },
+  {
+    "k": "53d97678",
+    "en": "P wave: {0}",
+    "tr": "P dalgası: {0}",
+    "ctx": "strip.dart:19"
+  },
+  {
+    "k": "4c700af4",
+    "en": "PR interval: {0}",
+    "tr": "PR aralığı: {0}",
+    "ctx": "strip.dart:20"
+  },
+  {
+    "k": "5737659d",
+    "en": "QRS: {0}",
+    "tr": "QRS: {0}",
+    "ctx": "strip.dart:21"
   },
   {
     "k": "7a029cf8",
     "en": "II   25 mm/s",
     "tr": "II   25 mm/sn",
-    "ctx": "strip.dart:152"
+    "ctx": "strip.dart:157"
   },
   {
     "k": "98d513a5",
     "en": "Play strip",
     "tr": "Şeridi oynat",
-    "ctx": "strip.dart:161"
+    "ctx": "strip.dart:166"
   },
   {
     "k": "3844146f",
     "en": "Pause strip",
     "tr": "Şeridi durdur",
-    "ctx": "strip.dart:161"
+    "ctx": "strip.dart:166"
   },
   {
     "k": "818d5c41",
@@ -4370,7 +4394,7 @@
   {
     "k": "76d3cf7e",
     "en": "Tachycardias: which is which?",
-    "tr": "Taşikardiler: kim hangisi?",
+    "tr": "Hızlı ritimleri birbirinden ayır",
     "ctx": "practice round description"
   },
   {

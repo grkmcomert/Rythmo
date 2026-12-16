@@ -1,1 +1,1 @@
-ekg,hartritme,ritme,aritmieën,boezemfibrilleren,hart,verpleegkunde,ambulance,tachycardie,duolingo
+duolingo,elektrocardiogram,verpleegkunde,geneeskunde,acls,bls,erc,reanimatie,cardiologie,ambulance

@@ -1,0 +1,27 @@
+Perhatikan jalur ECG yang bergerak pada monitor, kenal pasti irama jantung dan lihat petunjuk yang membantu anda membuat tafsiran tepat. Rhythmo ialah aplikasi pembelajaran ECG dan EKG bergaya permainan yang menghimpunkan pelajaran ringkas, kuiz aritmia, atlas 34 irama serta 7 latihan kes klinikal berasaskan protokol resusitasi 2025/2026.
+
+BACA JALUR ECG DALAM 5 LANGKAH
+• Kenali grid ECG dan laluan isyarat elektrik jantung. Cari gelombang P, kompleks QRS dan gelombang T pada jalur ECG, kemudian kira kadar denyutan jantung.
+• Semak 5 perkara secara konsisten setiap kali: kadar denyutan, keteraturan irama, gelombang P, selang PR dan lebar QRS. Susun langkah mengikut urutan dan gunakan pada gelombang yang bergerak.
+• Baca penjelasan selepas setiap jawapan supaya anda cepat mengesan petunjuk penting.
+
+ATLAS 34 IRAMA DENGAN ANIMASI 25 mm/s
+• Mulakan dengan irama sinus, kemudian kuasai irama atrium, simpang AV, ventrikel, henti jantung, blok AV serta irama perentak jantung.
+• Mainkan simulasi jalur ECG pada kelajuan piawai 25 mm/s, bandingkan corak yang hampir sama secara bersebelahan dan teliti variasi irama.
+• Lihat kad irama lengkap dengan ciri pengenalan, mekanisme, punca, tanda klinikal, nota lapangan serta rujukan untuk fibrilasi atrium, flutter atrium, takikardia ventrikel dan torsades de pointes.
+
+7 LATIHAN KES KLINIKAL & PROTOKOL RESUSITASI 2025/2026
+Buat keputusan pada setiap peringkat apabila keadaan pesakit dan jalur ECG berubah. Berlatih mengikut protokol resusitasi serantau 2025/2026 (ACLS & BLS) bagi kes henti jantung dengan irama boleh renjat atau tidak boleh renjat, takikardia QRS sempit dan lebar, fibrilasi atrium pantas, QT panjang dengan torsades de pointes serta bradikardia dengan blok jantung.
+
+PILIH CARA BERLATIH
+• Pilih soalan campuran atau fokus pada irama pantas, perlahan dan blok jantung, tidak teratur, QRS lebar atau pengenalan irama boleh renjat.
+• Cuba Irama Hari Ini untuk cabaran satu jalur ECG, ulang kaji kesilapan secara berkala dan rujuk kad poket untuk mengingat ciri utama.
+• Uji diri dalam Mod Peperiksaan: 20 soalan dalam 12 minit tanpa petunjuk.
+
+MOD 60 SAAT, STREAK, XP & LIGA MINGGUAN
+Berapa banyak irama yang dapat anda kenal pasti dalam 60 saat? Bina kombo jawapan betul, kumpul XP, bintang dan lencana. Selesaikan misi harian untuk meraih peti ganjaran, kekalkan streak belajar dan mara dari liga Gangsa ke liga Berlian setiap minggu. Kini menyokong 37 bahasa.
+
+Sesuai untuk pelajar kejururawatan, pelajar perubatan, jururawat ICU/kecemasan, EMT, paramedik dan sesiapa sahaja yang ingin mahir mentafsir ECG/EKG. Rhythmo ialah simulasi untuk tujuan pendidikan.
+
+Dasar Privasi: https://grkmcomert.github.io/rythmo/privacy.html
+Terma Penggunaan (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

@@ -1,1 +1,1 @@
-ecg,elektrokardiogram,rytm,arytmia,serce,migotanie,pielęgniarstwo,ratownictwo,tachykardia,duolingo
+duolingo,ecg,elektrokardiogram,kardiologia,ratownik,pielęgniarstwo,medycyna,acls,als,bls,erc,rko

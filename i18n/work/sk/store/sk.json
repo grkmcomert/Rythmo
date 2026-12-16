@@ -1,30 +1,30 @@
 {
   "name": "Rhythmo: Nauč sa EKG hrou",
-  "subtitle": "Nauč sa čítať srdcové rytmy",
-  "keywords": "ecg,arytmia,acls,kpr,kardiológia,záchranár,medicína,ošetrovateľstvo,kvíz,študent,monitor",
-  "promotional_text": "Aký rytmus vidíš na EKG? Vyber odpoveď a zisti, podľa čoho ho spoznáš. Čakajú ťa krátke kvízy, atlas 34 rytmov a 7 interaktívnych prípadov.",
-  "description": "Nauč sa čítať EKG v krátkych hrách. V aplikácii Rhythmo ti stačí pár minút denne. Najprv si prejdi krátku lekciu, potom si učivo precvič na animovaných záznamoch EKG a v kvízoch. Po každej odpovedi dostaneš vysvetlenie. Zbieraj XP a s Pulsim sa pusti do ďalšej lekcie.\n\nZAČNI OD ZÁKLADOV EKG\n\n- Nauč sa čítať mriežku EKG, vypočítať srdcovú frekvenciu a rozoznať vlnu P, komplex QRS a vlnu T.\n- Vyhodnoť záznam v piatich krokoch. Pozri sa na frekvenciu, pravidelnosť, vlnu P, interval PR a šírku QRS.\n- Začni normálnym sínusovým rytmom. Postupne sa naučíš rozpoznať fibriláciu predsiení, SVT, komorovú tachykardiu aj AV blokády.\n\nTRÉNUJ VLASTNÝM TEMPOM\n\n- Odpovedaj správne viackrát za sebou, vytváraj kombá, získavaj viac XP a postupuj na vyššie úrovne.\n- Udrž si dennú sériu, splň úlohy a otvor truhlicu s odmenou.\n- Koľko rytmov spoznáš za 60 sekúnd? Prekonaj svoj rekord a postúp v týždenných ligách z bronzovej až do diamantovej.\n\nDOPLŇ SI ATLAS RYTMOV\n\nPo každej dokončenej lekcii o rytme pribudne do tvojej zbierky karta. V atlase nájdeš 34 rytmov so simulovanými záznamami pri rýchlosti 25 mm/s. Porovnaj vedľa seba napríklad fibriláciu a flutter predsiení. Na každej karte nájdeš typické znaky, príčiny, možné prejavy u pacienta, poznámky z praxe aj zdroje.\n\nAKÝ BUDE ĎALŠÍ KROK?\n\nV 7 simulovaných prípadoch sa mení stav pacienta aj záznam na monitore. Rozhodni, ako postupovať, a po každej voľbe si prečítaj vysvetlenie. Precvič si zastavenie obehu s defibrilovateľným aj nedefibrilovateľným rytmom, tachykardiu s úzkymi aj širokými komplexmi QRS, fibriláciu predsiení s rýchlou odpoveďou komôr, torsades de pointes pri predĺženom intervale QT a bradykardiu so srdcovou blokádou.\n\nVyskúšaj rytmus dňa, vracaj sa s odstupom k chybám alebo si pripomeň hlavné znaky na vreckovej karte. V režime skúšky máš 12 minút na 20 otázok bez pomoci.\n\nRhythmo je pre každého, kto sa s EKG ešte len zoznamuje alebo si chce precvičiť rozpoznávanie rytmov. Hodí sa pre študentov medicíny, ošetrovateľstva a urgentnej zdravotnej starostlivosti, zdravotníckych záchranárov aj účastníkov kurzov ACLS.\n\nRhythmo je vzdelávacia simulácia. Pri klinickom rozhodovaní sa riaď aktuálnymi odporúčaniami, protokolmi pracoviska a pokynmi zodpovedného lekára.\n\nOchrana súkromia: https://grkmcomert.github.io/rythmo/privacy.html\nPodmienky používania (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-  "release_notes": "V atlase teraz nájdeš 34 rytmov. Vyskúšaj nové úlohy s EKG, porovnaj záznamy vedľa seba a rozhoduj o ďalšom postupe v interaktívnych prípadoch.",
+  "subtitle": "Srdcové rytmy, kvíz a ACLS",
+  "keywords": "duolingo,ecg,arytmia,kardiológia,záchranár,medicína,ošetrovateľstvo,kpr,bls,cpr,icu,afib,svt",
+  "promotional_text": "Spoznaj srdcový rytmus na prvý pohľad. Trénuj 5-krokové čítanie EKG, 34 animovaných rytmov, 7 klinických prípadov a regionálne protokoly 2025/2026.",
+  "description": "Nauč sa čítať EKG v krátkych hrách, ktoré ťa budú baviť každý deň. V aplikácii Rhythmo ti stačí pár minút denne. Najprv si prejdi prehľadnú lekciu, potom si učivo precvič na animovaných záznamoch EKG pri rýchlosti 25 mm/s a v kvízoch. Po každej odpovedi dostaneš jasné vysvetlenie, takže hneď vieš, na ktorý znak sa nabudúce zamerať.\n\nZAČNI OD ZÁKLADOV EKG A 5-KROKOVÉHO ČÍTANIA\n\n- Ovládni mriežku EKG, výpočet srdcovej frekvencie a rozpoznávanie vlny P, komplexu QRS a vlny T.\n- Vyhodnocuj každý záznam systematicky v piatich krokoch: frekvencia, pravidelnosť rytmu, vlny P, interval PR a šírka komplexu QRS.\n- Začni s normálnym sínusovým rytmom a postupne zvládni fibriláciu predsiení, flutter predsiení, SVT, komorovú tachykardiu, torsades de pointes aj AV blokády.\n\nATLAS 34 RYTMOV AKO NA MONITORE\n\nPo každej dokončenej lekcii pribudne do tvojej zbierky nová karta rytmu. V atlase nájdeš 34 rytmov so simulovanými animovanými záznamami pri rýchlosti 25 mm/s. Porovnaj vedľa seba podobné arytmie, napríklad fibriláciu a flutter predsiení. Každá karta obsahuje kľúčové znaky, príčiny, možné prejavy u pacienta, praktické poznámky aj odborné zdroje.\n\n7 KLINICKÝCH PRÍPADOV A PROTOKOLY 2025/2026\n\nV 7 interaktívnych simulovaných prípadoch sa v reálnom čase mení stav pacienta aj záznam na monitore. Rozhoduj o ďalšom postupe v súlade s aktualizovanými regionálnymi resuscitačnými protokolmi 2025/2026 (ERC/AHA pre ACLS, BLS a KPR) a po každej voľbe si prečítaj vysvetlenie. Precvič si zastavenie obehu s defibrilovateľným aj nedefibrilovateľným rytmom, tachykardiu s úzkymi aj širokými komplexmi QRS, fibriláciu predsiení s rýchlou odpoveďou komôr, predĺžený interval QT s torsades de pointes a bradykardiu so srdcovou blokádou.\n\nTRÉNUJ VLASTNÝM TEMPOM A SÚŤAŽ\n\n- Koľko rytmov spoznáš za 60 sekúnd? Prekonaj svoj osobný rekord v rýchlostnom režime.\n- Udržuj dennú sériu, zbieraj XP, hviezdy a odznaky, plň denné úlohy a stúpaj v týždenných ligách z bronzovej až do diamantovej.\n- Vyskúšaj rytmus dňa, vracaj sa s odstupom k chybám, zopakuj si hlavné znaky na vreckovej karte alebo si otestuj istotu v režime skúšky (20 otázok za 12 minút bez pomoci).\n\nRhythmo je dostupné v 37 jazykoch a je určené pre študentov medicíny, ošetrovateľstva a urgentnej zdravotnej starostlivosti, zdravotníckych záchranárov, sestry na JIS aj účastníkov kurzov ACLS a KPR.\n\nRhythmo je vzdelávacia simulácia. Pri klinickom rozhodovaní sa riaď aktuálnymi odporúčaniami, protokolmi pracoviska a pokynmi zodpovedného lekára.\n\nOchrana súkromia: https://grkmcomert.github.io/rythmo/privacy.html\nPodmienky používania (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Novinky v tejto verzii:\n• Podpora 37 jazykov pre študentov a zdravotníkov po celom svete.\n• Aktualizované regionálne resuscitačné protokoly 2025/2026 pre nácvik ACLS a KPR.\n• Atlas 34 animovaných srdcových rytmov pri rýchlosti 25 mm/s a porovnanie záznamov vedľa seba.\n• 7 interaktívnych klinických prípadov s postupným rozhodovaním a vysvetlením.",
   "captions": [
     [
-      "Uč sa EKG hrou",
-      "Krátke lekcie, 5 minút denne"
+      "Uč sa EKG s ľahkosťou",
+      "Krátke lekcie na 5 minút denne"
     ],
     [
-      "Záznamy ako na monitore",
+      "Živé záznamy ako na monitore",
       "34 rytmov pri rýchlosti 25 mm/s"
     ],
     [
-      "Najprv lekcia, potom kvíz",
-      "Over si svoje vedomosti"
+      "Najprv pochop, potom cvič",
+      "Jasné vysvetlenie po každej otázke"
     ],
     [
-      "Získavaj XP a hviezdy",
-      "Udrž si sériu a odomykaj odznaky"
+      "Sleduj svoj pokrok",
+      "Udrž si sériu a zbieraj XP aj odznaky"
     ],
     [
-      "Stúpaj v rebríčku",
-      "Súťaž s ostatnými každý týždeň"
+      "Rastúca istota každý týždeň",
+      "Stúpaj v ligách od bronzu po diamant"
     ]
   ]
 }

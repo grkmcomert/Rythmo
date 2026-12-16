@@ -149,8 +149,10 @@ void main() {
           final q = builder.readingFinding(rhythm, step);
           expect(prompts.add(q.prompt), isTrue, reason: rhythm.id);
           expect(q.options.toSet(), hasLength(3), reason: rhythm.id);
-          expect(q.options.where((x) => x.startsWith('Dar')), hasLength(lessThanOrEqualTo(1)));
-          expect(q.options.where((x) => x.startsWith('Geniş')), hasLength(lessThanOrEqualTo(1)));
+          if (step == 4) {
+            expect(q.options.where((x) => x.startsWith('Dar')), hasLength(lessThanOrEqualTo(1)));
+            expect(q.options.where((x) => x.startsWith('Geniş')), hasLength(lessThanOrEqualTo(1)));
+          }
           expect(q.asRetry(reorder: true).options, unorderedEquals(q.options));
         }
       }

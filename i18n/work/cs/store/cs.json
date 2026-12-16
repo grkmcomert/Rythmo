@@ -1,30 +1,30 @@
 {
   "name": "Rhythmo: Nauč se EKG hrou",
-  "subtitle": "Lekce a trénink rytmů",
-  "keywords": "ecg,arytmie,acls,srdce,kardiologie,sestra,záchranář,medik,monitor,kvíz,medicína,kpr,hra",
-  "promotional_text": "Poznáš rytmus podle EKG? Vyber odpověď a zjisti, podle čeho ho poznat. Čekají tě krátké kvízy, atlas 34 rytmů a 7 interaktivních kazuistik.",
-  "description": "Sleduj záznam EKG na monitoru. Co ti napoví, o jaký rytmus jde? V Rhythmu si můžeš během pár minut projít krátkou lekci, vyzkoušet si kvíz a vrátit se k záznamům, které ti dělají potíže.\n\nJAK ČÍST EKG\n\nZjisti, jak se srdcem šíří elektrický vzruch. Najdi vlnu P, komplex QRS a vlnu T, spočítej čtverečky a vypočítej srdeční frekvenci. Vždy zkontroluj pět věcí. Sleduj frekvenci, pravidelnost rytmu, vlny P, interval PQ (PR) a šířku komplexu QRS. Po každé odpovědi uvidíš vysvětlení.\n\nATLAS 34 RYTMŮ\n\nZačni sinusovými rytmy, pokračuj síňovými, junkčními a komorovými rytmy a projdi si také srdeční zástavu, AV blokády a stimulované rytmy. Porovnej vedle sebe simulované záznamy při rychlosti posunu 25 mm/s. Jak se liší fibrilace síní od flutteru síní? Na kartě rytmu najdeš typické znaky, příčiny, možné projevy u pacienta, poznámky pro praxi i zdroje.\n\n7 INTERAKTIVNÍCH KAZUISTIK\n\nStav simulovaného pacienta i záznam na monitoru se mění. Jaký bude další krok? Vyzkoušej si srdeční zástavu s defibrilovatelným i nedefibrilovatelným rytmem, tachykardii s úzkými i širokými komplexy QRS, fibrilaci síní s rychlou odpovědí komor, torsades de pointes při prodlouženém QT a bradykardii se srdeční blokádou. Každé rozhodnutí si projdeš s vysvětlením.\n\nTRÉNUJ PODLE SEBE\n\nZkus rytmus dne, namíchej si otázky z různých témat nebo se zaměř na jednu skupinu rytmů. K chybám se vracej s odstupem a důležité znaky si připomeň na kapesní kartě. V režimu zkoušky máš na 20 otázek bez nápovědy 12 minut.\n\nKolik rytmů poznáš za 60 sekund? Za správné odpovědi v řadě získáš XP, sbírej také hvězdy, odznaky a karty rytmů. Splň denní úkoly, otevři truhlu s odměnou a postupuj v týdenních ligách od bronzové až po diamantovou.\n\nRhythmo je výuková simulace pro studenty medicíny a ošetřovatelství, zdravotnické záchranáře a všechny, kdo si chtějí procvičit čtení EKG.\n\nOchrana osobních údajů: https://grkmcomert.github.io/rythmo/privacy.html\nPodmínky použití (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-  "release_notes": "Atlas teď obsahuje 34 rytmů. Vyzkoušej nové úlohy s EKG, porovnej záznamy vedle sebe a rozhoduj o dalším postupu v interaktivních kazuistikách.",
+  "subtitle": "Srdeční rytmy, arytmie a kvíz",
+  "keywords": "duolingo,ecg,elektrokardiogram,kardiologie,sestra,záchranář,medicína,medik,acls,als,bls,erc,kpr",
+  "promotional_text": "Trénuj denně na animovaných záznamech EKG 25 mm/s, projdi 34 rytmů, 7 kazuistik a aktuální protokoly KPR 2025/2026. Zvládni čtení EKG hravě!",
+  "description": "Sleduj animovaný záznam EKG na monitoru a poznej srdeční rytmus. Co ti napoví správnou odpověď? V Rhythmu si během pár minut projdeš krátkou lekci, vyzkoušíš kvíz s vysvětlením a procvičíš si rytmy, které se nejčastěji pletou.\n\nČTENÍ EKG V PĚTI KROCÍCH\n• Poznej převodní systém srdce, najdi vlnu P, komplex QRS a vlnu T a spočítej srdeční frekvenci ze čtverečků.\n• Vždy postupuj podle pěti kroků: frekvence, pravidelnost rytmu, vlny P, interval PQ (PR) a šířka komplexu QRS.\n• Po každé odpovědi hned uvidíš jasné vysvětlení, podle čeho rytmus příště bezpečně poznat.\n\nATLAS 34 RYTMŮ PŘI 25 MM/S\nPorovnávej vedle sebe simulované monitorové záznamy při rychlosti 25 mm/s. Projdi si sinusové, síňové, junkční a komorové rytmy, fibrilaci a flutter síní, SVT, srdeční zástavu, AV blokády i stimulované rytmy. Každá karta rytmu obsahuje typické znaky, mechanismus, příčiny, klinické poznámky i zdroje.\n\n7 INTERAKTIVNÍCH KAZUISTIK A PROTOKOLY 2025/2026\nStav simulovaného pacienta i záznam EKG se v průběhu případu mění. Rozhodni o dalším kroku při defibrilovatelné i nedefibrilovatelné srdeční zástavě, úzko- i širokokomplexové tachykardii, rychlé fibrilaci síní, torsades de pointes a bradykardii s blokádou – v souladu s aktualizovanými regionálními resuscitačními protokoly 2025/2026 (ERC a AHA).\n\nTRÉNUJ PODLE SEBE\n• Zkus rytmus dne, zaměř se na konkrétní arytmie, vracej se k chybám s časovým odstupem a používej kapesní kartu.\n• Otestuj se v režimu zkoušky: 20 otázek za 12 minut bez nápovědy.\n• Kolik rytmů poznáš v 60sekundovém režimu? Udržuj sérii, sbírej XP, hvězdy, odznaky a karty rytmů, plň denní úkoly a postupuj v týdenních ligách od bronzové až po diamantovou. Nyní ve 37 jazycích.\n\nVýuková simulace určená studentům medicíny a ošetřovatelství, všeobecným sestrám, zdravotnickým záchranářům, týmům JIP a urgentního příjmu i účastníkům kurzů ALS/ACLS.\n\nOchrana osobních údajů: https://grkmcomert.github.io/rythmo/privacy.html\nPodmínky použití (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Nyní ve 37 jazycích s aktualizovanými regionálními resuscitačními protokoly 2025/2026 (ERC/AHA). Procvičuj 34 rytmů při 25 mm/s v atlasu a 7 interaktivních kazuistik.",
   "captions": [
     [
-      "Uč se EKG hrou",
-      "Zábavné krátké lekce, 5 minut denně"
+      "Uč se EKG hravě",
+      "Krátké, zábavné lekce na 5 minut denně"
     ],
     [
       "EKG jako na monitoru",
-      "34 rytmů při rychlosti 25 mm/s"
+      "34 animovaných rytmů při 25 mm/s"
     ],
     [
-      "Po lekci si zkus kvíz",
-      "Nejdřív vysvětlení, potom otázky"
+      "Nejdřív pochop, pak procvič",
+      "Jasné vysvětlení před každým kvízem"
     ],
     [
-      "Získávej XP a sbírej hvězdy",
-      "Udrž si sérii a odemykej odznaky"
+      "Získávej XP a hvězdy",
+      "Udržuj sérii a sbírej nové odznaky"
     ],
     [
-      "Stoupej v žebříčku",
-      "Každý týden soutěž s ostatními"
+      "Postupuj v týdenní lize",
+      "Uč se a soutěž s ostatními každý týden"
     ]
   ]
 }

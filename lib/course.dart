@@ -386,7 +386,8 @@ Question _traceReference({required bool findP, String? rhythmId}) => Question(
 Question _countReferenceSquares(Random random, {String? rhythmId}) {
   final count = 3 + random.nextInt(3);
   final options = [2, 3, 4, 5]..shuffle(random);
-  final seconds = (count * .04).toStringAsFixed(2).replaceAll('.', ',');
+  final secondsTr = (count * .04).toStringAsFixed(2).replaceAll('.', ',');
+  final secondsEn = (count * .04).toStringAsFixed(2);
   return Question(
     kind: QKind.measure,
     prompt: t('Örnek şeritte iki işaret arasında kaç küçük kare var?',
@@ -394,8 +395,8 @@ Question _countReferenceSquares(Random random, {String? rhythmId}) {
     options: [for (final option in options) '$option'],
     answer: options.indexOf(count),
     markedSquares: count,
-    explain: t('İlk sarı çizgide sıfırdan başla. Her boşlukta bir sayı ilerle. İkinci çizgiye kadar {0} küçük kare var. Bu da {0} × 0,04 = $seconds saniye eder.',
-        'There are {0} small squares between the markers. At this paper speed, each small square is 0.04 seconds.', [count]),
+    explain: t('İlk sarı çizgide sıfırdan başla. Her boşlukta bir sayı ilerle. İkinci çizgiye kadar {0} küçük kare var. Bu da {0} × 0,04 = {1} saniye eder.',
+        'Start at zero on the first yellow line and count each space. There are {0} small squares to the second line, which is {0} × 0.04 = {1} seconds.', [count, Lang.i.code == 'tr' ? secondsTr : secondsEn]),
     tag: rhythmId,
   );
 }
@@ -475,14 +476,11 @@ class QuizBuilder {
     return Question(
       kind: QKind.strip,
       tag: r.id,
-      prompt: Lang.i.code == 'tr' && (r.id == 'torsades' || r.id == 'polyVT')
-          ? r.id == 'torsades'
-              ? 'Atak öncesinde QT uzundu. Bu bilgiyle birlikte şeridi nasıl yorumlarsın?'
-              : 'Atak öncesinde QT normaldi. Bu bilgiyle birlikte şeridi nasıl yorumlarsın?'
-          : [
-              if (r.id == 'torsades' || r.id == 'polyVT') episodeQt(r.id),
-              t('Bu şeritte hangi ritmi görüyorsun?', 'Which rhythm does this strip show?'),
-            ].join('\n'),
+      prompt: r.id == 'torsades'
+          ? lessonText('Atak öncesinde QT uzundu. Bu bilgiyle birlikte şeridi nasıl yorumlarsın?')
+          : r.id == 'polyVT'
+              ? lessonText('Atak öncesinde QT normaldi. Bu bilgiyle birlikte şeridi nasıl yorumlarsın?')
+              : t('Bu şeritte hangi ritmi görüyorsun?', 'Which rhythm does this strip show?'),
       stripId: r.id,
       seed: seed,
       options: opts.map((x) => x.name).toList(),

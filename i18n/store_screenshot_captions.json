@@ -1,922 +1,1796 @@
 {
   "ar-SA": {
     "learn": [
-      "تعلّم تخطيط القلب باللعب",
-      "تمارين قصيرة في ٥ دقائق يوميًا"
+      "تخطيط القلب في 5 دقائق",
+      "دروس قصيرة بمنهجية الخطوات الخمس"
     ],
     "heart": [
-      "تعرّف على قلبك",
-      "تابع مسار الدم خطوة بخطوة"
+      "شاهد كهرباء القلب حيّة",
+      "تتبّع مسار الإشارة وموجات P وQRS وT"
     ],
     "monitor": [
-      "تخطيط القلب كما يظهر على الشاشة",
-      "شريط متحرك بسرعة ٢٥ مم/ث"
+      "مراقبة حيّة 25 مم/ث",
+      "34 نظمًا متحركًا كشاشة المستشفى تمامًا"
     ],
     "quiz": [
-      "تعلّم ثم اختبر نفسك",
-      "اقرأ الشريط واختر نظم القلب الصحيح"
+      "تعلّم ثم اختبر فهمك",
+      "شرح فوري وواضح بعد كل إجابة"
     ],
     "field": [
       "ماذا تفعل في الميدان؟",
-      "اطّلع على إرشادات التعامل مع اضطرابات النظم"
+      "خطوة بخطوة وفق أحدث البروتوكولات"
     ],
     "cases": [
-      "محاكاة الحالات السريرية",
-      "تابع الشاشة واتخذ القرار"
+      "7 حالات سريرية تفاعلية",
+      "تابع تغيّر الشريط واتخذ القرار الصحيح"
     ],
     "atlas": [
-      "أكمل أطلس نظم القلب",
-      "افتح بطاقات جديدة كلما تقدّمت"
+      "أطلس 34 نظمًا قلبيًا",
+      "قارن شريطين جنبًا إلى جنب بوضوح"
     ],
     "rewards": [
-      "اكسب نقاط الخبرة واجمع النجوم",
-      "واظب على التمرين وافتح شارات جديدة"
+      "سلسلة يومية ونقاط XP",
+      "اجمع النجوم وبطاقات النظم مع كل تمرين"
     ],
     "quests": [
-      "تحديات يومية",
-      "أكمل ثلاثة تحديات وافتح الصندوق"
+      "تحديات يومية ونظم اليوم",
+      "اختبر سرعتك في تحدّي 60 ثانية"
     ],
     "ranks": [
-      "تقدّم في ترتيب المتصدرين",
-      "نافس بقية المتعلمين كل أسبوع"
+      "دوريات أسبوعية محفّزة",
+      "تقدّم من الدوري البرونزي إلى الماسي"
     ],
     "badges": [
-      "اجمع الشارات كلها",
-      "كل إنجاز يفتح لك شارة جديدة"
+      "أوسمة تخلّد تقدّمك",
+      "احتفل بكل مهارة جديدة تتقنها في ECG"
+    ]
+  },
+  "bn": {
+    "learn": [
+      "দিনে ৫ মিনিটে ইসিজি",
+      "৫-ধাপের সহজ পাঠে আত্মবিশ্বাস গড়ুন"
+    ],
+    "heart": [
+      "হৃদ্‌যন্ত্রের বৈদ্যুতিক পথ",
+      "P, QRS ও T ওয়েভ কীভাবে তৈরি হয় দেখুন"
+    ],
+    "monitor": [
+      "লাইভ মনিটর ২৫ মিমি/সে.",
+      "৩৪টি চলমান রিদম, ঠিক ক্লিনিক্যাল স্ট্রিপে"
+    ],
+    "quiz": [
+      "আগে শিখুন, তারপর কুইজ",
+      "প্রতিটি উত্তরের পর পরিষ্কার ব্যাখ্যা পান"
+    ],
+    "field": [
+      "ফিল্ডে কী করবেন?",
+      "হালনাগাদ প্রোটোকল অনুযায়ী ধাপে ধাপে"
+    ],
+    "cases": [
+      "৭টি ক্লিনিক্যাল কেস অনুশীলন",
+      "রোগীর অবস্থা বুঝে সঠিক পদক্ষেপ বেছে নিন"
+    ],
+    "atlas": [
+      "৩৪টি রিদমের অ্যাটলাস",
+      "দুটি ইসিজি স্ট্রিপ পাশাপাশি তুলনা করুন"
+    ],
+    "rewards": [
+      "দৈনিক স্ট্রিক ও XP",
+      "নিয়মিত চর্চায় তারা ও রিদম কার্ড জমান"
+    ],
+    "quests": [
+      "দৈনিক চ্যালেঞ্জ ও ৬০ সেকেন্ড",
+      "দিনের রিদম দিয়ে প্রতিদিন অনুশীলন করুন"
+    ],
+    "ranks": [
+      "সাপ্তাহিক শেখার লিগ",
+      "ব্রোঞ্জ থেকে ডায়মন্ডে এগিয়ে যান"
+    ],
+    "badges": [
+      "অর্জনের স্মারক ব্যাজ",
+      "ইসিজি দক্ষতার প্রতিটি ধাপ উদযাপন করুন"
+    ]
+  },
+  "ca": {
+    "learn": [
+      "Aprèn ECG en 5 minuts",
+      "Lliçons breus, clares i guiades pas a pas"
+    ],
+    "heart": [
+      "Segueix la via elèctrica",
+      "Veu l’impuls del node sinusal fins al QRS"
+    ],
+    "monitor": [
+      "34 ritmes a 25 mm/s",
+      "Traçats animats en directe com al monitor"
+    ],
+    "quiz": [
+      "Entén-ho tot al moment",
+      "Explicacions clares després de cada resposta"
+    ],
+    "field": [
+      "Què cal fer sobre el terreny?",
+      "Pas a pas amb protocols actualitzats"
+    ],
+    "cases": [
+      "7 casos clínics en directe",
+      "Decideix en temps real quan canvia el traçat"
+    ],
+    "atlas": [
+      "Atles de 34 ritmes ECG",
+      "Criteris, causes i pistes sempre a mà"
+    ],
+    "rewards": [
+      "Mantén la ratxa cada dia",
+      "Guanya XP i estrelles repassant al teu ritme"
+    ],
+    "quests": [
+      "Missions diàries motivadores",
+      "Petits reptes per consolidar els reflexos"
+    ],
+    "ranks": [
+      "Puja a les lligues setmanals",
+      "Progressa cada setmana amb altres estudiants"
+    ],
+    "badges": [
+      "Col·lecciona insígnies",
+      "Celebra cada fita assolida llegint ECG"
+    ]
+  },
+  "cs": {
+    "learn": [
+      "Uč se EKG hravě",
+      "Krátké, zábavné lekce na 5 minut denně"
+    ],
+    "heart": [
+      "Poznej své srdce",
+      "Sleduj proudění krve krok za krokem"
+    ],
+    "monitor": [
+      "EKG jako na monitoru",
+      "34 animovaných rytmů při 25 mm/s"
+    ],
+    "quiz": [
+      "Nejdřív pochop, pak procvič",
+      "Jasné vysvětlení před každým kvízem"
+    ],
+    "field": [
+      "Co dělat v terénu?",
+      "Krok za krokem podle aktuálních postupů"
+    ],
+    "cases": [
+      "Trénuj na kazuistikách",
+      "Sleduj monitor a zvol správný postup"
+    ],
+    "atlas": [
+      "Sestav si atlas rytmů",
+      "Sbírej 34 karet rytmů během učení"
+    ],
+    "rewards": [
+      "Získávej XP a hvězdy",
+      "Udržuj sérii a sbírej nové odznaky"
+    ],
+    "quests": [
+      "Plň denní úkoly",
+      "Splň tři úkoly a otevři truhlu s odměnou"
+    ],
+    "ranks": [
+      "Postupuj v týdenní lize",
+      "Uč se a soutěž s ostatními každý týden"
+    ],
+    "badges": [
+      "Posbírej všechny odznaky",
+      "Každý milník ti přinese nový odznak"
+    ]
+  },
+  "da": {
+    "learn": [
+      "Lær EKG gennem leg",
+      "Korte, sjove lektioner på 5 min om dagen"
+    ],
+    "heart": [
+      "Lær dit hjerte at kende",
+      "Følg blodets vej gennem hjertet trin for trin"
+    ],
+    "monitor": [
+      "EKG som på en monitor",
+      "34 levende rytmer ved 25 mm/s"
+    ],
+    "quiz": [
+      "Forstå først, øv bagefter",
+      "Klar forklaring før hver quiz"
+    ],
+    "field": [
+      "Hvad gør du i felten?",
+      "Trin for trin med aktuelle retningslinjer"
+    ],
+    "cases": [
+      "Træn med patientforløb",
+      "Følg skærmen og tag den rette beslutning"
+    ],
+    "atlas": [
+      "Opbyg dit rytmeatlas",
+      "Saml 34 rytmekort i takt med at du lærer"
+    ],
+    "rewards": [
+      "Optjen XP, saml stjerner",
+      "Hold din serie i gang og saml mærker"
+    ],
+    "quests": [
+      "Løs daglige opgaver",
+      "Klar tre opgaver og åbn belønningskisten"
+    ],
+    "ranks": [
+      "Stig på ranglisten",
+      "Ugentlig dyst med andre studerende"
+    ],
+    "badges": [
+      "Saml alle mærker",
+      "Hver milepæl giver dig et nyt mærke"
     ]
   },
   "de-DE": {
     "learn": [
-      "Spielend EKG lernen",
-      "Kurze Lektionen in 5 Minuten am Tag"
+      "EKG in 5 Min. täglich",
+      "Kurze Lektionen, die sofort hängen bleiben"
     ],
     "heart": [
-      "Lerne dein Herz kennen",
-      "Sieh Schritt für Schritt, wie das Blut fließt"
+      "Erregungsleitung erleben",
+      "Verstehe jeden Impuls bis zur T-Welle"
     ],
     "monitor": [
-      "EKG wie am Monitor",
-      "Animierte Streifen bei 25 mm/s"
+      "Live-Streifen mit 25 mm/s",
+      "34 animierte Rhythmen wie am Monitor"
     ],
     "quiz": [
-      "Erst lernen, dann testen",
-      "EKG-Streifen lesen, Rhythmus erkennen"
+      "Sofortige Erklärungen",
+      "Sieh bei jeder Antwort das entscheidende Indiz"
     ],
     "field": [
       "Was tun im Einsatz?",
-      "Hinweise für den Umgang mit Herzrhythmen"
+      "Schritt für Schritt nach aktuellen Leitlinien"
     ],
     "cases": [
-      "Trainiere mit Fallbeispielen",
-      "Behalte den Monitor im Blick und entscheide"
+      "7 klinische Falltrainings",
+      "Entscheide Schritt für Schritt am Patienten"
     ],
     "atlas": [
-      "Dein Rhythmusatlas",
-      "Schalte beim Lernen neue Karten frei"
+      "EKG-Atlas mit 34 Rhythmen",
+      "Ähnliche Arrhythmien direkt vergleichen"
     ],
     "rewards": [
-      "Sammle XP und Sterne",
-      "Bleib dran und schalte Abzeichen frei"
+      "XP sammeln & Serie halten",
+      "Mach EKG-Training zur täglichen Routine"
     ],
     "quests": [
-      "Tägliche Aufgaben",
-      "Drei Aufgaben, dann öffnet sich die Truhe"
+      "Tagesaufgaben meistern",
+      "Ziele erreichen und Belohnungstruhen öffnen"
     ],
     "ranks": [
-      "Klettere in der Bestenliste",
-      "Miss dich jede Woche mit anderen"
+      "Wochenligen erklimmen",
+      "Steige von Bronze bis Diamant auf"
     ],
     "badges": [
-      "Sammle alle Abzeichen",
-      "Jeder Erfolg bringt ein neues Abzeichen"
+      "Meilenstein-Abzeichen",
+      "Feiere jeden Fortschritt beim EKG-Lernen"
+    ]
+  },
+  "el": {
+    "learn": [
+      "Μάθε ΗΚΓ βήμα προς βήμα",
+      "Σύντομα μαθήματα, 5 λεπτά την ημέρα"
+    ],
+    "heart": [
+      "Κατανόησε την αγωγή καρδιάς",
+      "Κύματα P, QRS και T με μέθοδο 5 βημάτων"
+    ],
+    "monitor": [
+      "Ζωντανό μόνιτορ 25 mm/s",
+      "Δες 34 κινούμενους καρδιακούς ρυθμούς"
+    ],
+    "quiz": [
+      "Κουίζ με σαφείς εξηγήσεις",
+      "Μάθε αμέσως ποιο εύρημα δίνει τη λύση"
+    ],
+    "field": [
+      "Τι κάνεις στο πεδίο;",
+      "Βήμα βήμα με επίκαιρα πρωτόκολλα"
+    ],
+    "cases": [
+      "7 διαδραστικά περιστατικά",
+      "Πάρε αποφάσεις με πρωτόκολλα 2025/2026"
+    ],
+    "atlas": [
+      "Άτλαντας 34 ρυθμών ΗΚΓ",
+      "Σύγκρινε παρόμοιες αρρυθμίες δίπλα δίπλα"
+    ],
+    "rewards": [
+      "Κέρδισε κάρτες και αστέρια",
+      "Κάθε μάθημα ενισχύει τη γνώση σου στο ΗΚΓ"
+    ],
+    "quests": [
+      "Καθημερινές αποστολές",
+      "Λίγα λεπτά τη μέρα φέρνουν σταθερή πρόοδο"
+    ],
+    "ranks": [
+      "Εβδομαδιαίες λίγκες μάθησης",
+      "Ανέβα από τη Χάλκινη στη Διαμαντένια"
+    ],
+    "badges": [
+      "Σήματα για κάθε ορόσημο",
+      "Γιόρτασε κάθε ρυθμό που κατακτάς"
     ]
   },
   "en-US": {
     "learn": [
-      "Learn ECG by playing",
-      "Fun bite-sized lessons, 5 minutes a day"
+      "Learn ECG in 5 min a day",
+      "Bite-sized lessons that make rhythms click"
     ],
     "heart": [
-      "Meet your heart",
-      "Watch the blood flow, step by step"
+      "See the electrical pathway",
+      "Follow every impulse from SA node to T wave"
     ],
     "monitor": [
-      "Real monitor strips",
-      "Animated ECG strips at 25 mm/s"
+      "Live 25 mm/s monitor strips",
+      "Watch 34 animated rhythms scroll true to scale"
     ],
     "quiz": [
-      "Learn it, then ace the quiz",
-      "Every lesson teaches first, then asks"
+      "Instant clue explanations",
+      "Understand the exact sign behind every answer"
     ],
     "field": [
-      "What to do in the field",
-      "Explore rhythm-specific care notes"
+      "What do you do in the field?",
+      "Step-by-step with current guidelines"
     ],
     "cases": [
-      "Take on case drills",
-      "Follow the monitor and make the call"
+      "7 live clinical case drills",
+      "Guide evolving patients one decision at a time"
     ],
     "atlas": [
-      "Build your Atlas",
-      "Unlock rhythm cards as you learn"
+      "34-rhythm ECG Atlas",
+      "Compare look-alike arrhythmias side by side"
     ],
     "rewards": [
-      "Earn XP, collect stars",
-      "Keep your streak, unlock badges"
+      "Earn XP, keep your streak",
+      "Build a rewarding daily ECG study habit"
     ],
     "quests": [
-      "Take on daily quests",
-      "Finish three quests to open the chest"
+      "Complete daily study quests",
+      "Hit fun daily goals and open reward chests"
     ],
     "ranks": [
-      "Climb the leaderboard",
-      "A weekly race with fellow learners"
+      "Climb the weekly leagues",
+      "Rise from Bronze to Diamond with peers"
     ],
     "badges": [
-      "Collect every badge",
-      "Each milestone earns a new one"
+      "Collect milestone badges",
+      "Celebrate every step of your ECG journey"
     ]
   },
   "es-ES": {
     "learn": [
-      "Aprende ECG jugando",
-      "Lecciones de 5 minutos al día"
+      "Domina el ECG en 5 min",
+      "Lecciones breves y claras que enganchan"
     ],
     "heart": [
-      "Conoce tu corazón",
-      "Mira cómo fluye la sangre, paso a paso"
+      "Ve cómo late la electricidad",
+      "Sigue el impulso del nodo sinusal al QRS"
     ],
     "monitor": [
-      "ECG como en el monitor",
-      "Tiras animadas a 25 mm/s"
+      "34 ritmos a 25 mm/s",
+      "Tiras animadas en vivo como en el monitor"
     ],
     "quiz": [
-      "Aprende y ponte a prueba",
-      "Lee la tira de ECG e identifica el ritmo"
+      "Aprende en cada pregunta",
+      "Explicaciones al instante tras cada respuesta"
     ],
     "field": [
-      "Qué hacer en la práctica",
-      "Consulta cómo actuar ante cada ritmo"
+      "¿Qué hacer en el campo?",
+      "Paso a paso con guías clínicas actuales"
     ],
     "cases": [
-      "Practica con casos clínicos",
-      "Sigue el monitor y toma la decisión"
+      "7 casos clínicos en vivo",
+      "Decide paso a paso mientras cambia el monitor"
     ],
     "atlas": [
-      "Completa tu atlas de ritmos",
-      "Desbloquea fichas a medida que aprendes"
+      "Atlas de 34 ritmos ECG",
+      "Criterios, causas y pistas siempre a mano"
     ],
     "rewards": [
-      "Gana XP y estrellas",
-      "Mantén tu racha y desbloquea insignias"
+      "Haz del repaso un hábito",
+      "Suma XP y cuida tu racha cada día"
     ],
     "quests": [
-      "Retos diarios",
-      "Supera tres retos para abrir el cofre"
+      "Retos diarios a tu medida",
+      "Metas cortas para afianzar tus reflejos"
     ],
     "ranks": [
-      "Sube en la clasificación",
-      "Compite cada semana con otros estudiantes"
+      "Sube en las ligas semanales",
+      "Comparte el reto con otros estudiantes"
     ],
     "badges": [
-      "Colecciona todas las insignias",
-      "Cada logro desbloquea una nueva"
+      "Colecciona tus insignias",
+      "Celebra cada avance en tu lectura del ECG"
     ]
   },
   "es-MX": {
     "learn": [
-      "Aprende ECG jugando",
-      "Lecciones cortas, 5 minutos al día"
+      "Aprende ECG en 5 minutos",
+      "Lecciones breves, claras y muy entretenidas"
     ],
     "heart": [
-      "Conoce tu corazón",
-      "Mira cómo fluye la sangre, paso a paso"
+      "Mira la ruta eléctrica",
+      "Sigue el impulso del nodo sinusal al QRS"
     ],
     "monitor": [
-      "ECG como en el monitor",
-      "Tiras animadas a 25 mm/s"
+      "34 ritmos a 25 mm/s",
+      "Trazos animados en vivo como en tu monitor"
     ],
     "quiz": [
-      "Aprende y prueba lo que sabes",
-      "Lee la tira de ECG e identifica el ritmo"
+      "Entiende cada respuesta",
+      "Explicaciones al instante en cada pregunta"
     ],
     "field": [
-      "Cómo actuar en campo",
-      "Consulta qué hacer ante cada ritmo"
+      "¿Qué hacer en el campo?",
+      "Paso a paso con protocolos actualizados"
     ],
     "cases": [
-      "Entrena con casos clínicos",
-      "Sigue el monitor y toma la decisión"
+      "7 casos clínicos en vivo",
+      "Toma decisiones mientras cambia el paciente"
     ],
     "atlas": [
-      "Completa tu atlas de ritmos",
-      "Desbloquea tarjetas conforme aprendes"
+      "Atlas de 34 ritmos ECG",
+      "Criterios, causas y pistas en tu bolsillo"
     ],
     "rewards": [
-      "Gana XP y junta estrellas",
-      "Mantén tu racha y desbloquea insignias"
+      "Mantén viva tu racha",
+      "Gana XP y disfruta repasar cada día"
     ],
     "quests": [
-      "Retos diarios",
-      "Completa tres retos y abre el cofre"
+      "Retos diarios que motivan",
+      "Objetivos cortos para reforzar lo aprendido"
     ],
     "ranks": [
-      "Sube en la tabla de posiciones",
+      "Avanza en las ligas",
       "Compite cada semana con otros estudiantes"
     ],
     "badges": [
-      "Colecciona todas las insignias",
-      "Cada logro desbloquea una nueva"
+      "Colecciona tus insignias",
+      "Festeja cada meta que logres leyendo ECG"
+    ]
+  },
+  "fi": {
+    "learn": [
+      "Opi EKG:tä pelaamalla",
+      "Lyhyet ja innostavat 5 min oppitunnit"
+    ],
+    "heart": [
+      "Tutustu sydämeesi",
+      "Seuraa veren kulkua askel askeleelta"
+    ],
+    "monitor": [
+      "EKG kuin monitorissa",
+      "34 liikkuvaa rytmiä 25 mm/s nopeudella"
+    ],
+    "quiz": [
+      "Ymmärrä ensin, testaa sitten",
+      "Selkeä selitys ennen jokaista visaa"
+    ],
+    "field": [
+      "Mitä teet kentällä?",
+      "Vaihe vaiheelta ajantasaisin ohjein"
+    ],
+    "cases": [
+      "Harjoittele potilastapauksia",
+      "Seuraa monitoria ja tee oikea päätös"
+    ],
+    "atlas": [
+      "Kokoa oma rytmiatlaksesi",
+      "Kerää 34 rytmikorttia oppiessasi"
+    ],
+    "rewards": [
+      "Ansaitse XP:tä ja tähtiä",
+      "Pidä putki käynnissä ja kerää merkkejä"
+    ],
+    "quests": [
+      "Suorita päivän tehtävät",
+      "Tee kolme tehtävää ja avaa palkintoarkku"
+    ],
+    "ranks": [
+      "Nouse viikkoliigassa",
+      "Harjoittele ja kisaa muiden kanssa"
+    ],
+    "badges": [
+      "Kerää kaikki merkit",
+      "Jokainen virstanpylväs tuo uuden merkin"
     ]
   },
   "fr-CA": {
     "learn": [
-      "Apprends l’ECG en jouant",
-      "Des leçons de 5 minutes par jour"
+      "L’ECG en 5 min par jour",
+      "Des leçons guidées, simples et motivantes"
     ],
     "heart": [
-      "Découvre ton cœur",
-      "Suis le trajet du sang, étape par étape"
+      "Suis l’influx du cœur",
+      "Visualise chaque onde du nœud sinusal au QRS"
     ],
     "monitor": [
-      "Des tracés comme sur un moniteur",
-      "Tracés animés à 25 mm/s"
+      "34 rythmes à 25 mm/s",
+      "De vrais tracés animés comme au moniteur"
     ],
     "quiz": [
-      "Teste tes connaissances",
-      "Lis le tracé et reconnais le bon rythme"
+      "Comprends à chaque quiz",
+      "Des explications claires dès ta réponse"
     ],
     "field": [
-      "Comment intervenir sur le terrain",
-      "Des repères adaptés à chaque rythme"
+      "Que faire sur le terrain ?",
+      "Étape par étape selon les guides actuels"
     ],
     "cases": [
-      "Entraîne-toi sur des cas cliniques",
-      "Suis le moniteur et prends la décision"
+      "7 cas cliniques en direct",
+      "Agis en temps réel quand le tracé évolue"
     ],
     "atlas": [
-      "Complète ton atlas des rythmes",
-      "Débloque des fiches au fil des leçons"
+      "Atlas de 34 rythmes",
+      "Critères, causes et repères toujours en poche"
     ],
     "rewards": [
-      "Gagne des XP et des étoiles",
-      "Poursuis ta série et débloque des badges"
+      "Garde le rythme chaque jour",
+      "Cumule XP, étoiles et belle série quotidienne"
     ],
     "quests": [
-      "Relève les défis du jour",
-      "Termine trois défis pour ouvrir le coffre"
+      "Défis du jour motivants",
+      "De petits objectifs pour ancrer tes réflexes"
     ],
     "ranks": [
-      "Grimpe au classement",
-      "Mesure-toi aux autres chaque semaine"
+      "Grimpe dans les ligues",
+      "Progresse chaque semaine avec tes pairs"
     ],
     "badges": [
-      "Collectionne tous les badges",
-      "Chaque réussite en débloque un nouveau"
+      "Collectionne tes badges",
+      "Célèbre chaque palier franchi en ECG"
     ]
   },
   "fr-FR": {
     "learn": [
-      "Apprends l’ECG en jouant",
-      "Des leçons de 5 minutes par jour"
+      "L’ECG en 5 min par jour",
+      "Des leçons courtes pour retenir sans effort"
     ],
     "heart": [
-      "Découvre ton cœur",
-      "Suis le trajet du sang, étape par étape"
+      "Conduction cardiaque claire",
+      "Suis l’influx électrique étape par étape"
     ],
     "monitor": [
-      "L’ECG comme sur un moniteur",
-      "Tracés animés à 25 mm/s"
+      "Moniteur animé à 25 mm/s",
+      "34 rythmes cardiaques à l’échelle réelle"
     ],
     "quiz": [
-      "Teste tes acquis",
-      "Lis le tracé et identifie le rythme"
+      "Explications immédiates",
+      "Repère l’indice clé après chaque question"
     ],
     "field": [
       "Que faire sur le terrain ?",
-      "Les réflexes à connaître pour chaque rythme"
+      "Étape par étape selon les protocoles actuels"
     ],
     "cases": [
-      "Entraîne-toi sur des cas cliniques",
-      "Suis le moniteur et prends la décision"
+      "7 cas cliniques vivants",
+      "Prends la bonne décision à chaque étape"
     ],
     "atlas": [
-      "Complète ton atlas des rythmes",
-      "Débloque des fiches au fil des leçons"
+      "Atlas ECG de 34 rythmes",
+      "Compare les arythmies proches côte à côte"
     ],
     "rewards": [
-      "Gagne de l’XP et des étoiles",
-      "Garde ta série et débloque des badges"
+      "Gagne de l’XP et des séries",
+      "Ancre ton habitude ECG au quotidien"
     ],
     "quests": [
-      "Relève les défis du jour",
-      "Termine trois défis pour ouvrir le coffre"
+      "Défis quotidiens motivants",
+      "Atteins tes objectifs et ouvre les coffres"
     ],
     "ranks": [
-      "Grimpe au classement",
-      "Défie les autres chaque semaine"
+      "Grimpe dans les ligues",
+      "Progresse chaque semaine de Bronze à Diamant"
     ],
     "badges": [
-      "Collectionne tous les badges",
-      "Chaque réussite en débloque un nouveau"
+      "Collectionne des badges",
+      "Célèbre chaque étape de ta progression"
+    ]
+  },
+  "he": {
+    "learn": [
+      "אק״ג ב-5 דקות ביום",
+      "שיעורים קצרים בשיטת 5 השלבים"
+    ],
+    "heart": [
+      "לראות את חשמל הלב",
+      "מסלול ההולכה וגלי P, QRS ו-T בבירור"
+    ],
+    "monitor": [
+      "מוניטור חי ב-25 מ״מ/שנ׳",
+      "34 קצבים מונפשים כמו במשמרת אמיתית"
+    ],
+    "quiz": [
+      "לומדים ואז מתרגלים",
+      "הסבר ברור ומיידי אחרי כל תשובה"
+    ],
+    "field": [
+      "מה עושים בשטח?",
+      "צעד אחר צעד לפי הפרוטוקולים העדכניים"
+    ],
+    "cases": [
+      "7 תרחישים קליניים חיים",
+      "המוניטור משתנה ואתם בוחרים את הצעד הבא"
+    ],
+    "atlas": [
+      "אטלס של 34 קצבים",
+      "השוו שני תרשימי אק״ג זה לצד זה"
+    ],
+    "rewards": [
+      "רצף יומי ונקודות XP",
+      "אוספים כוכבים וכרטיסי קצב בכל תרגול"
+    ],
+    "quests": [
+      "משימות יום ואתגר 60 שנ׳",
+      "שומרים על חדות עם קצב היום בכל בוקר"
+    ],
+    "ranks": [
+      "ליגות לימוד שבועיות",
+      "מטפסים מארד עד יהלום עם לומדים אחרים"
+    ],
+    "badges": [
+      "תגים לכל אבן דרך",
+      "חוגגים שליטה אמיתית בפענוח אק״ג"
     ]
   },
   "hi": {
     "learn": [
-      "खेल-खेल में ECG सीखें",
-      "रोज़ ५ मिनट के छोटे पाठ"
+      "रोज़ 5 मिनट में ECG",
+      "5-चरण विधि से सरल और सटीक सीख"
     ],
     "heart": [
-      "अपने दिल को जानें",
-      "खून का रास्ता कदम-दर-कदम देखें"
+      "हृदय के संकेत लाइव देखें",
+      "P, QRS और T तरंगों का मार्ग समझें"
     ],
     "monitor": [
-      "मॉनिटर जैसा ECG",
-      "२५ मिमी/सेकंड की रफ़्तार से चलती स्ट्रिप"
+      "लाइव मॉनिटर 25 मिमी/से.",
+      "34 चलती ECG स्ट्रिप, बिल्कुल असली जैसी"
     ],
     "quiz": [
-      "सीखें, फिर खुद को परखें",
-      "ECG स्ट्रिप देखकर सही रिदम पहचानें"
+      "सीखें और तुरंत अभ्यास करें",
+      "हर सवाल के बाद स्पष्ट और सरल व्याख्या"
     ],
     "field": [
-      "मौके पर क्या करें?",
-      "हर रिदम के लिए ज़रूरी बातें जानें"
+      "फील्ड में क्या करें?",
+      "नवीनतम प्रोटोकॉल के साथ कदम-दर-कदम"
     ],
     "cases": [
-      "क्लिनिकल केस पर अभ्यास",
-      "मॉनिटर देखें और सही फ़ैसला लें"
+      "7 इंटरैक्टिव क्लिनिकल केस",
+      "बदलते मॉनिटर के साथ सही कदम चुनें"
     ],
     "atlas": [
-      "अपना रिदम एटलस पूरा करें",
-      "सीखते जाएँ, नए रिदम कार्ड खोलें"
+      "34 रिदम का एनिमेटेड एटलस",
+      "दो ECG स्ट्रिप की आमने-सामने तुलना करें"
     ],
     "rewards": [
-      "XP कमाएँ और सितारे जुटाएँ",
-      "रोज़ सीखते रहें और नए बैज पाएँ"
+      "दैनिक स्ट्रीक और XP",
+      "हर अभ्यास पर सितारे व रिदम कार्ड जीतें"
     ],
     "quests": [
-      "रोज़ की चुनौतियाँ",
-      "तीन चुनौतियाँ पूरी करें और संदूक खोलें"
+      "दैनिक लक्ष्य व 60-सेकंड मोड",
+      "दिन के रिदम के साथ रोज़ तेज़ अभ्यास करें"
     ],
     "ranks": [
-      "रैंकिंग में आगे बढ़ें",
-      "हर हफ़्ते दूसरे खिलाड़ियों से मुकाबला करें"
+      "साप्ताहिक लर्निंग लीग",
+      "ब्रॉन्ज़ से डायमंड तक लगातार आगे बढ़ें"
     ],
     "badges": [
-      "सारे बैज जमा करें",
-      "हर उपलब्धि पर एक नया बैज"
+      "आपकी प्रगति के बैज",
+      "ECG की हर नई उपलब्धि का जश्न मनाएँ"
+    ]
+  },
+  "hr": {
+    "learn": [
+      "Uči EKG korak po korak",
+      "Kratke lekcije od 5 minuta dnevno"
+    ],
+    "heart": [
+      "Razumi električni impuls",
+      "Svladaj P, QRS i T val u 5 koraka"
+    ],
+    "monitor": [
+      "Živi EKG monitor 25 mm/s",
+      "Prati 34 animirana srčana ritma"
+    ],
+    "quiz": [
+      "Kvizovi s jasnim tumačenjem",
+      "Odmah saznaj koji znak čini razliku"
+    ],
+    "field": [
+      "Što učiniti na terenu?",
+      "Korak po korak uz ažurne smjernice"
+    ],
+    "cases": [
+      "7 kliničkih slučajeva",
+      "Odlučuj uz protokole 2025./2026."
+    ],
+    "atlas": [
+      "Atlas 34 srčana ritma",
+      "Usporedi slične aritmije jednu uz drugu"
+    ],
+    "rewards": [
+      "Skupljaj kartice i zvjezdice",
+      "Svaka lekcija jača tvoje znanje EKG-a"
+    ],
+    "quests": [
+      "Dnevni zadaci i niz",
+      "Nekoliko minuta dnevno donosi napredak"
+    ],
+    "ranks": [
+      "Tjedne lige učenja",
+      "Napreduj od bronce sve do dijamanta"
+    ],
+    "badges": [
+      "Značke za svladane ritmove",
+      "Proslavi svaki korak u čitanju EKG-a"
+    ]
+  },
+  "hu": {
+    "learn": [
+      "EKG tanulás lépésről lépésre",
+      "Rövid, érthető leckék napi 5 percben"
+    ],
+    "heart": [
+      "A szív ingerületvezetése",
+      "P, QRS és T hullám biztosan, 5 lépésben"
+    ],
+    "monitor": [
+      "Élő EKG-monitor 25 mm/s",
+      "Figyelj 34 animált szívritmust valós időben"
+    ],
+    "quiz": [
+      "Kvízek érthető magyarázattal",
+      "Azonnal látod, melyik jel vezet a válaszhoz"
+    ],
+    "field": [
+      "Mit tegyél a terepen?",
+      "Lépésről lépésre naprakész protokollokkal"
+    ],
+    "cases": [
+      "7 interaktív klinikai eset",
+      "Dönts a 2025/2026-os protokollok alapján"
+    ],
+    "atlas": [
+      "34 szívritmus egy atlaszban",
+      "Hasonlítsd össze a görbéket egymás mellett"
+    ],
+    "rewards": [
+      "Gyűjts kártyát és csillagot",
+      "Minden lecke növeli az EKG-magabiztosságod"
+    ],
+    "quests": [
+      "Napi küldetések és sorozat",
+      "Napi pár perc is látványos fejlődést hoz"
+    ],
+    "ranks": [
+      "Heti tanulási ligák",
+      "Haladj a bronztól egészen a gyémántig"
+    ],
+    "badges": [
+      "Jelvények a mérföldkövekért",
+      "Ünnepeld meg minden új ritmus elsajátítását"
     ]
   },
   "id": {
     "learn": [
-      "Belajar EKG sambil main",
-      "Cukup 5 menit sehari"
+      "Belajar EKG 5 Menit Sehari",
+      "Pelajaran singkat yang mudah diikuti"
     ],
     "heart": [
-      "Kenali jantungmu",
-      "Ikuti aliran darah langkah demi langkah"
+      "Pahami Listrik Jantung",
+      "Lihat jalur SA, AV, hingga QRS secara visual"
     ],
     "monitor": [
-      "EKG seperti di monitor",
-      "Strip bergerak dengan laju 25 mm/detik"
+      "Monitor EKG 25 mm/detik",
+      "34 irama jantung bergerak seperti aslinya"
     ],
     "quiz": [
-      "Belajar, lalu uji kemampuanmu",
-      "Baca strip EKG dan kenali ritmenya"
+      "Kuis Cerdas & Pembahasan",
+      "Setiap jawaban dilengkapi petunjuk yang jelas"
     ],
     "field": [
-      "Apa yang dilakukan di lapangan?",
-      "Pelajari penanganan untuk tiap ritme"
+      "Apa tindakan di lapangan?",
+      "Langkah demi langkah sesuai protokol terkini"
     ],
     "cases": [
-      "Latihan kasus klinis",
-      "Pantau monitor dan ambil keputusan"
+      "7 Simulasi Kasus Klinis",
+      "Latih keputusan saat kondisi pasien berubah"
     ],
     "atlas": [
-      "Lengkapi atlas ritmemu",
-      "Buka kartu baru seiring kamu belajar"
+      "Atlas 34 Irama Jantung",
+      "Bandingkan pola mirip & ciri utamanya"
     ],
     "rewards": [
-      "Raih XP dan kumpulkan bintang",
-      "Jaga rutinitas belajarmu dan buka lencana baru"
+      "Raih XP & Peti Hadiah",
+      "Setiap sesi latihan selalu terasa bermakna"
     ],
     "quests": [
-      "Tantangan harian",
-      "Tuntaskan tiga tantangan untuk membuka peti"
+      "Misi Harian Bikin Semangat",
+      "Bangun kebiasaan belajar sedikit demi sedikit"
     ],
     "ranks": [
-      "Naik di papan peringkat",
-      "Bersaing dengan pemain lain setiap minggu"
+      "Naik Liga Setiap Minggu",
+      "Dari liga Perunggu hingga Berlian tiap pekan"
     ],
     "badges": [
-      "Kumpulkan semua lencana",
-      "Setiap pencapaian membuka lencana baru"
+      "Kumpulkan Lencana Prestasi",
+      "Rayakan setiap kemajuan belajarmu"
     ]
   },
   "it": {
     "learn": [
-      "Impara l’ECG giocando",
-      "Bastano 5 minuti al giorno"
+      "Impara l’ECG in 5 minuti",
+      "Lezioni brevi, chiare e piacevoli ogni giorno"
     ],
     "heart": [
-      "Conosci il tuo cuore",
-      "Segui il sangue passo dopo passo"
+      "Segui la via elettrica",
+      "Osserva l’impulso dal nodo del seno al QRS"
     ],
     "monitor": [
-      "L’ECG come sul monitor",
-      "Tracciati animati a 25 mm/s"
+      "34 ritmi animati a 25 mm/s",
+      "Tracciati realistici dal vivo come sul monitor"
     ],
     "quiz": [
-      "Impara e mettiti alla prova",
-      "Leggi il tracciato e riconosci il ritmo"
+      "Capisci subito il perché",
+      "Spiegazioni chiare dopo ogni tua risposta"
     ],
     "field": [
-      "Cosa fare sul campo",
-      "Indicazioni per gestire i diversi ritmi"
+      "Cosa fare sul campo?",
+      "Passo dopo passo con linee guida attuali"
     ],
     "cases": [
-      "Allenati con casi clinici",
-      "Segui il monitor e prendi la decisione"
+      "7 casi clinici dal vivo",
+      "Decidi in tempo reale mentre il ritmo cambia"
     ],
     "atlas": [
-      "Completa il tuo atlante",
-      "Sblocca nuove schede man mano che impari"
+      "Atlante di 34 ritmi ECG",
+      "Criteri, cause e segni sempre a portata"
     ],
     "rewards": [
-      "Guadagna XP e raccogli stelle",
-      "Mantieni la serie e sblocca i badge"
+      "Coltiva la tua serie",
+      "Accumula XP e stelle studiando ogni giorno"
     ],
     "quests": [
-      "Sfide del giorno",
-      "Completa tre sfide per aprire il forziere"
+      "Sfide quotidiane mirate",
+      "Piccoli obiettivi per fissare ogni ritmo"
     ],
     "ranks": [
-      "Scala la classifica",
-      "Sfida gli altri ogni settimana"
+      "Scala le leghe settimanali",
+      "Cresci ogni settimana con altri studenti"
     ],
     "badges": [
-      "Colleziona tutti i badge",
-      "Ogni traguardo ne sblocca uno nuovo"
+      "Raccogli i tuoi badge",
+      "Festeggia ogni traguardo nella lettura ECG"
     ]
   },
   "ja": {
     "learn": [
-      "遊びながら心電図を学ぶ",
-      "1日5分の短いレッスン"
+      "1日5分の心電図レッスン",
+      "基礎からやさしく学べるステップ構成"
     ],
     "heart": [
-      "心臓のしくみを見よう",
-      "血液の流れをステップごとに"
+      "心臓の電気の流れを可視化",
+      "洞結節からQRSまで仕組みを直感的に理解"
     ],
     "monitor": [
-      "モニターに流れる心電図",
-      "25 mm/秒で流れる心電図"
+      "25 mm/秒のリアル波形",
+      "34種類のリズムがモニターのように流れる"
     ],
     "quiz": [
-      "学んだらクイズで確認",
-      "波形を見て、どのリズムか当てよう"
+      "解説つきの判読クイズ",
+      "答えの根拠がすぐわかり自信がつく"
     ],
     "field": [
-      "現場ではどう対応する？",
-      "不整脈ごとの対応のポイント"
+      "現場でどう対応する？",
+      "最新の蘇生プロトコルに沿ってステップ解説"
     ],
     "cases": [
-      "症例シミュレーション",
-      "モニターを見て次の一手を決めよう"
+      "7つの臨床症例シミュレーター",
+      "変化する波形と患者状態から次の一手を選択"
     ],
     "atlas": [
-      "心電図アトラスを作ろう",
-      "レッスンを進めてカードを集める"
+      "34種類のリズムアトラス",
+      "似た波形を並べて比較し特徴を整理"
     ],
     "rewards": [
-      "XPと星を集めよう",
-      "毎日続けてバッジを手に入れよう"
+      "XPと宝箱で学ぶ楽しさ倍増",
+      "毎日の積み重ねがしっかり形になる"
     ],
     "quests": [
-      "毎日のミッション",
-      "3つクリアして宝箱を開けよう"
+      "毎日ミッションで楽しく継続",
+      "小さな目標クリアで学習習慣が身につく"
     ],
     "ranks": [
-      "ランキングに挑戦",
-      "毎週、ほかのプレイヤーと競おう"
+      "週間リーグでステップアップ",
+      "ブロンズからダイヤモンドへ仲間と挑戦"
     ],
     "badges": [
-      "バッジを集めよう",
-      "達成するたびに新しいバッジ"
+      "達成バッジで成長を実感",
+      "マスターした判読スキルをコレクション"
     ]
   },
   "ko": {
     "learn": [
-      "게임으로 배우는 심전도",
-      "하루 5분이면 충분해요"
+      "하루 5분 심전도 레슨",
+      "기초부터 차근차근 익히는 맞춤형 학습"
     ],
     "heart": [
-      "내 심장 알아보기",
-      "피가 흐르는 길을 한 단계씩"
+      "한눈에 보는 심장 전도 경로",
+      "동결절에서 QRS까지 전기 흐름을 직관적으로"
     ],
     "monitor": [
-      "모니터처럼 흐르는 심전도",
-      "초당 25 mm로 움직이는 심전도 파형"
+      "25 mm/s 실시간 모니터",
+      "34가지 리듬 파형을 실제 속도로 확인"
     ],
     "quiz": [
-      "배운 내용은 퀴즈로 확인",
-      "심전도 파형을 보고 리듬을 맞혀 보세요"
+      "바로 이해되는 판독 퀴즈",
+      "정답의 근거를 짚어 주는 친절한 해설"
     ],
     "field": [
-      "현장에선 어떻게 대응할까?",
-      "리듬에 따른 대응 요령을 확인하세요"
+      "현장에서 어떻게 대처할까?",
+      "최신 응급 프로토콜에 맞춰 단계별로"
     ],
     "cases": [
-      "임상 사례로 연습하기",
-      "모니터를 보고 다음 결정을 내려요"
+      "7가지 임상 사례 시뮬레이션",
+      "변화하는 환자 상태에 맞춰 다음 조치 선택"
     ],
     "atlas": [
-      "나만의 리듬 도감 만들기",
-      "레슨을 진행하며 카드를 모아 보세요"
+      "34가지 심전도 리듬 도감",
+      "헷갈리는 파형을 나란히 비교하며 정리"
     ],
     "rewards": [
-      "XP를 얻고 별을 모아요",
-      "매일 학습하고 배지를 모아 보세요"
+      "XP와 보물 상자로 동기 부여",
+      "매일의 연습이 즐거운 보상으로 이어져요"
     ],
     "quests": [
-      "오늘의 미션에 도전",
-      "미션 세 개를 완료하면 보물 상자가 열려요"
+      "가볍게 도전하는 일일 미션",
+      "작은 목표를 이루며 꾸준한 습관 만들기"
     ],
     "ranks": [
-      "순위표에 도전하세요",
-      "매주 다른 학습자와 실력을 겨뤄 보세요"
+      "매주 펼쳐지는 주간 리그",
+      "브론즈부터 다이아몬드까지 함께 성장해요"
     ],
     "badges": [
-      "배지를 모두 모아 보세요",
-      "목표를 이룰 때마다 새 배지"
+      "성장을 기록하는 배지 컬렉션",
+      "하나씩 마스터하며 자신감을 쌓아 보세요"
+    ]
+  },
+  "ms": {
+    "learn": [
+      "Belajar ECG 5 Minit Sehari",
+      "Pelajaran ringkas yang mudah difahami"
+    ],
+    "heart": [
+      "Fahami Isyarat Jantung",
+      "Lihat laluan elektrik dari nod SA hingga QRS"
+    ],
+    "monitor": [
+      "Monitor ECG 25 mm/s",
+      "34 irama jantung bergerak mengikut skala"
+    ],
+    "quiz": [
+      "Kuiz Interaktif & Huraian",
+      "Setiap jawapan disertakan petunjuk ringkas"
+    ],
+    "field": [
+      "Apa tindakan di lapangan?",
+      "Langkah demi langkah ikut protokol terkini"
+    ],
+    "cases": [
+      "7 Latihan Kes Klinikal",
+      "Buat keputusan apabila keadaan pesakit berubah"
+    ],
+    "atlas": [
+      "Atlas 34 Irama Jantung",
+      "Bandingkan corak hampir sama secara sebelah"
+    ],
+    "rewards": [
+      "Raih XP & Peti Ganjaran",
+      "Setiap usaha latihan dihargai sepenuhnya"
+    ],
+    "quests": [
+      "Misi Harian Penuh Semangat",
+      "Bina tabiat belajar sedikit demi sedikit"
+    ],
+    "ranks": [
+      "Mara di Liga Mingguan",
+      "Dari liga Gangsa ke Berlian setiap minggu"
+    ],
+    "badges": [
+      "Kumpul Lencana Pencapaian",
+      "Raikan setiap kemajuan ilmu ECG anda"
     ]
   },
   "nl-NL": {
     "learn": [
-      "Leer spelenderwijs ecg lezen",
-      "Korte lessen van 5 minuten per dag"
+      "Leer ECG al spelend",
+      "Korte, speelse lessen in 5 minuten per dag"
     ],
     "heart": [
-      "Leer je hart kennen",
-      "Volg stap voor stap de weg van het bloed"
+      "Ontdek hoe je hart werkt",
+      "Volg bloedstroom en prikkels stap voor stap"
     ],
     "monitor": [
-      "Ecg zoals op de monitor",
-      "Bewegende ecg-stroken op 25 mm/s"
+      "Echte monitorstroken",
+      "34 bewegende ritmes op 25 mm/s"
     ],
     "quiz": [
-      "Leer en test jezelf",
-      "Lees de ecg-strook en herken het ritme"
+      "Eerst begrijpen, dan testen",
+      "Elke les legt eerst uit en toetst daarna"
     ],
     "field": [
-      "Wat doe je in de praktijk?",
-      "Bekijk de aanpak per hartritme"
+      "Wat doe je in het veld?",
+      "Stap voor stap volgens actuele richtlijnen"
     ],
     "cases": [
-      "Oefen met klinische casussen",
-      "Volg de monitor en neem de beslissing"
+      "Oefen echte casussen",
+      "Volg de monitor en kies de juiste stap"
     ],
     "atlas": [
-      "Vul je ritmeatlas aan",
-      "Speel nieuwe ritmekaarten vrij"
+      "Bouw je eigen ritme-atlas",
+      "Verzamel 34 ritmekaarten tijdens het leren"
     ],
     "rewards": [
-      "Verdien XP en verzamel sterren",
-      "Houd je reeks vol en speel badges vrij"
+      "Verdien XP, verzamel sterren",
+      "Bouw je reeks op en verzamel badges"
     ],
     "quests": [
-      "Dagelijkse opdrachten",
-      "Rond er drie af en open de schatkist"
+      "Voltooi dagelijkse missies",
+      "Rond drie taken af en open de schatkist"
     ],
     "ranks": [
       "Klim op de ranglijst",
-      "Neem het elke week op tegen anderen"
+      "Oefen en groei mee in de weekcompetitie"
     ],
     "badges": [
-      "Verzamel alle badges",
-      "Elke mijlpaal levert een nieuwe op"
+      "Verzamel elke badge",
+      "Elke mijlpaal levert een nieuwe badge op"
+    ]
+  },
+  "no": {
+    "learn": [
+      "Lær EKG gjennom lek",
+      "Korte, gøyale leksjoner på 5 min om dagen"
+    ],
+    "heart": [
+      "Bli kjent med hjertet ditt",
+      "Følg blodstrømmen gjennom hjertet trinnvis"
+    ],
+    "monitor": [
+      "EKG som på en monitor",
+      "34 levende rytmer ved 25 mm/s"
+    ],
+    "quiz": [
+      "Forstå først, øv etterpå",
+      "Tydelig forklaring før hver quiz"
+    ],
+    "field": [
+      "Hva gjør du i felt?",
+      "Steg for steg med oppdaterte retningslinjer"
+    ],
+    "cases": [
+      "Øv på pasientforløp",
+      "Følg monitoren og ta det riktige valget"
+    ],
+    "atlas": [
+      "Bygg ditt rytmeatlas",
+      "Samle 34 rytmekort etter hvert som du lærer"
+    ],
+    "rewards": [
+      "Tjen XP og samle stjerner",
+      "Hold rekken og samle nye merker"
+    ],
+    "quests": [
+      "Ta dagens oppdrag",
+      "Fullfør tre oppdrag og åpne belønningskisten"
+    ],
+    "ranks": [
+      "Klatre i ukeligaen",
+      "Øv sammen med andre hver uke"
+    ],
+    "badges": [
+      "Samle alle merker",
+      "Hver milepæl gir deg et nytt merke"
     ]
   },
   "pl": {
     "learn": [
       "Ucz się EKG przez zabawę",
-      "Krótkie lekcje, 5 minut dziennie"
+      "Krótkie, przyjazne lekcje po 5 min dziennie"
     ],
     "heart": [
       "Poznaj swoje serce",
-      "Zobacz krok po kroku, jak płynie krew"
+      "Zobacz przepływ krwi krok po kroku"
     ],
     "monitor": [
-      "EKG jak na monitorze",
-      "Ruchomy zapis w tempie 25 mm/s"
+      "Zapisy jak na monitorze",
+      "34 animowane rytmy w tempie 25 mm/s"
     ],
     "quiz": [
-      "Ucz się i sprawdzaj wiedzę",
-      "Przeczytaj zapis EKG i rozpoznaj rytm"
+      "Najpierw zrozum, potem ćwicz",
+      "Każda lekcja tłumaczy, a potem sprawdza"
     ],
     "field": [
-      "Jak postąpić w praktyce?",
-      "Wskazówki do poszczególnych rytmów"
+      "Co robić w terenie?",
+      "Krok po kroku według aktualnych wytycznych"
     ],
     "cases": [
-      "Przećwicz przypadki kliniczne",
-      "Obserwuj monitor i podejmij decyzję"
+      "Ćwicz przypadki kliniczne",
+      "Śledź monitor i podejmuj trafne decyzje"
     ],
     "atlas": [
-      "Uzupełnij atlas rytmów",
-      "Odblokowuj karty w trakcie nauki"
+      "Stwórz swój atlas rytmów",
+      "Zbieraj 34 karty rytmów w trakcie nauki"
     ],
     "rewards": [
       "Zdobywaj XP i gwiazdki",
-      "Utrzymuj serię i odblokuj odznaki"
+      "Utrzymuj serię i zbieraj odznaki"
     ],
     "quests": [
-      "Codzienne wyzwania",
-      "Ukończ trzy wyzwania, by otworzyć skrzynię"
+      "Wykonuj codzienne zadania",
+      "Ukończ trzy zadania i otwórz skrzynię"
     ],
     "ranks": [
-      "Wspinaj się w rankingu",
-      "Co tydzień rywalizuj z innymi"
+      "Awansuj w lidze tygodnia",
+      "Ucz się i rywalizuj z innymi co tydzień"
     ],
     "badges": [
       "Zbierz wszystkie odznaki",
-      "Każde osiągnięcie to nowa odznaka"
+      "Każdy postęp nagradza nową odznaką"
     ]
   },
   "pt-BR": {
     "learn": [
-      "Aprenda ECG jogando",
-      "Lições curtas, 5 minutos por dia"
+      "Aprenda ECG em 5 minutos",
+      "Lições curtas, claras e gostosas de estudar"
     ],
     "heart": [
-      "Conheça seu coração",
-      "Veja o sangue correr, passo a passo"
+      "Veja o caminho elétrico",
+      "Acompanhe o impulso do nó sinusal ao QRS"
     ],
     "monitor": [
-      "ECG como no monitor",
-      "Traçados animados a 25 mm/s"
+      "34 ritmos a 25 mm/s",
+      "Traçados animados ao vivo como no monitor"
     ],
     "quiz": [
-      "Aprenda e faça o teste",
-      "Leia o traçado e identifique o ritmo"
+      "Entenda na hora o porquê",
+      "Explicações claras logo após cada resposta"
     ],
     "field": [
-      "Como agir no atendimento",
-      "Veja as orientações para cada ritmo"
+      "O que fazer em campo?",
+      "Passo a passo com diretrizes atualizadas"
     ],
     "cases": [
-      "Treine com casos clínicos",
-      "Acompanhe o monitor e tome a decisão"
+      "7 casos clínicos ao vivo",
+      "Tome decisões enquanto o paciente evolui"
     ],
     "atlas": [
-      "Complete seu atlas de ritmos",
-      "Desbloqueie fichas à medida que aprende"
+      "Atlas com 34 ritmos ECG",
+      "Critérios, causas e pistas sempre no bolso"
     ],
     "rewards": [
-      "Ganhe XP e junte estrelas",
-      "Mantenha sua sequência e ganhe medalhas"
+      "Mantenha o ritmo todo dia",
+      "Ganhe XP e fortaleça sua sequência diária"
     ],
     "quests": [
-      "Desafios diários",
-      "Complete três desafios para abrir o baú"
+      "Missões diárias leves",
+      "Metas rápidas para fixar cada traçado"
     ],
     "ranks": [
-      "Suba no ranking",
-      "Dispute posições com outros alunos toda semana"
+      "Suba nas ligas semanais",
+      "Evolua toda semana junto de outros alunos"
     ],
     "badges": [
-      "Colecione todas as medalhas",
-      "Cada conquista libera uma nova"
+      "Colecione suas medalhas",
+      "Celebre cada conquista na leitura do ECG"
+    ]
+  },
+  "pt-PT": {
+    "learn": [
+      "Aprende ECG em 5 minutos",
+      "Lições curtas, claras e práticas para o dia"
+    ],
+    "heart": [
+      "Segue a via elétrica",
+      "Vê o impulso percorrer do nó sinusal ao QRS"
+    ],
+    "monitor": [
+      "34 ritmos a 25 mm/s",
+      "Traçados animados ao vivo como no monitor"
+    ],
+    "quiz": [
+      "Percebe o porquê na hora",
+      "Explicações claras depois de cada resposta"
+    ],
+    "field": [
+      "O que fazer no terreno?",
+      "Passo a passo com protocolos atualizados"
+    ],
+    "cases": [
+      "7 casos clínicos ao vivo",
+      "Decide passo a passo enquanto o ritmo muda"
+    ],
+    "atlas": [
+      "Atlas de 34 ritmos ECG",
+      "Critérios, causas e pistas sempre à mão"
+    ],
+    "rewards": [
+      "Mantém a tua sequência",
+      "Ganha XP e estrelas ao treinar todos os dias"
+    ],
+    "quests": [
+      "Missões diárias motivadoras",
+      "Objetivos breves para consolidar o treino"
+    ],
+    "ranks": [
+      "Sobe nas ligas semanais",
+      "Evolui todas as semanas com outros alunos"
+    ],
+    "badges": [
+      "Coleciona as tuas medalhas",
+      "Celebra cada etapa que dominas no ECG"
+    ]
+  },
+  "ro": {
+    "learn": [
+      "Învață ECG pas cu pas",
+      "Lecții scurte și clare, 5 min pe zi"
+    ],
+    "heart": [
+      "Înțelege impulsul cardiac",
+      "Stăpânește undele P, QRS și T în 5 pași"
+    ],
+    "monitor": [
+      "Monitor ECG live la 25 mm/s",
+      "Urmărește 34 de ritmuri cardiace animate"
+    ],
+    "quiz": [
+      "Quiz-uri cu explicații clare",
+      "Afli imediat indiciul fiecărui ritm"
+    ],
+    "field": [
+      "Ce faci pe teren?",
+      "Pas cu pas după protocoale actualizate"
+    ],
+    "cases": [
+      "7 cazuri clinice interactive",
+      "Ia decizii după protocoalele 2025/2026"
+    ],
+    "atlas": [
+      "Atlas cu 34 de ritmuri ECG",
+      "Compară alăturat aritmiile asemănătoare"
+    ],
+    "rewards": [
+      "Adună fișe, XP și stele",
+      "Fiecare lecție îți consolidează cunoștințele"
+    ],
+    "quests": [
+      "Misiuni zilnice și serie",
+      "Câteva minute pe zi aduc progres real"
+    ],
+    "ranks": [
+      "Ligi săptămânale de studiu",
+      "Urcă treptat de la Bronz la Diamant"
+    ],
+    "badges": [
+      "Insigne pentru fiecare etapă",
+      "Sărbătorește fiecare ritm stăpânit"
     ]
   },
   "ru": {
     "learn": [
-      "Изучай ЭКГ играючи",
-      "Короткие уроки по 5 минут в день"
+      "Изучай ЭКГ шаг за шагом",
+      "Короткие понятные уроки по 5 минут в день"
     ],
     "heart": [
-      "Узнай своё сердце",
-      "Следи за током крови шаг за шагом"
+      "Пойми проведение импульса",
+      "Зубцы P, QRS и T по алгоритму из 5 шагов"
     ],
     "monitor": [
-      "ЭКГ как на мониторе",
-      "Запись движется со скоростью 25 мм/с"
+      "Живой монитор ЭКГ 25 мм/с",
+      "34 анимированных сердечных ритма в деле"
     ],
     "quiz": [
-      "Учись и проверяй себя",
-      "Посмотри на ленту ЭКГ и определи ритм"
+      "Тесты с ясным разбором",
+      "Сразу видно, какой признак ведёт к ответу"
     ],
     "field": [
-      "Что делать на вызове?",
-      "Тактика действий при разных ритмах"
+      "Что делать на практике?",
+      "Шаг за шагом по актуальным протоколам"
     ],
     "cases": [
-      "Разбирай клинические случаи",
-      "Следи за монитором и принимай решение"
+      "7 клинических сценариев",
+      "Решения по протоколам 2025/2026 года"
     ],
     "atlas": [
-      "Собери атлас ритмов",
-      "Открывай новые карточки по ходу обучения"
+      "Атлас 34 ритмов сердца",
+      "Сравнивай похожие аритмии на одном экране"
     ],
     "rewards": [
-      "Копи XP и собирай звёзды",
-      "Занимайся каждый день и получай значки"
+      "Собирай карточки и звёзды",
+      "Каждый урок укрепляет уверенность в ЭКГ"
     ],
     "quests": [
-      "Ежедневные задания",
-      "Выполни три задания и открой сундук"
+      "Задания дня и серия",
+      "Несколько минут в день дают прочный навык"
     ],
     "ranks": [
-      "Поднимайся в рейтинге",
-      "Соревнуйся с другими каждую неделю"
+      "Еженедельные лиги обучения",
+      "Поднимайся от Бронзовой до Алмазной лиги"
     ],
     "badges": [
-      "Собери все значки",
-      "Каждое достижение — новый значок"
+      "Значки за освоенные ритмы",
+      "Отмечай каждый шаг на пути к мастерству"
+    ]
+  },
+  "sk": {
+    "learn": [
+      "Uč sa EKG krok za krokom",
+      "Krátke lekcie na 5 minút denne"
+    ],
+    "heart": [
+      "Pochop elektrický impulz",
+      "Ovládni vlny P, QRS a T v 5 krokoch"
+    ],
+    "monitor": [
+      "Živý monitor EKG 25 mm/s",
+      "Sleduj 34 animovaných srdcových rytmov"
+    ],
+    "quiz": [
+      "Kvízy s jasným vysvetlením",
+      "Hneď vieš, ktorý znak rozhodol o odpovedi"
+    ],
+    "field": [
+      "Čo robiť v teréne?",
+      "Krok za krokom podľa aktuálnych postupov"
+    ],
+    "cases": [
+      "7 klinických prípadov",
+      "Rozhoduj podľa protokolov 2025/2026"
+    ],
+    "atlas": [
+      "Atlas 34 srdcových rytmov",
+      "Porovnaj podobné arytmie vedľa seba"
+    ],
+    "rewards": [
+      "Zbieraj karty a hviezdy",
+      "Každá lekcia buduje tvoj prehľad v EKG"
+    ],
+    "quests": [
+      "Denné úlohy a séria",
+      "Pár minút denne stačí na stály pokrok"
+    ],
+    "ranks": [
+      "Týždenné ligy učenia",
+      "Posúvaj sa od bronzu až po diamant"
+    ],
+    "badges": [
+      "Odznaky za zvládnuté rytmy",
+      "Osláv každý krok na svojej ceste EKG"
+    ]
+  },
+  "sl": {
+    "learn": [
+      "Uči se EKG korak za korakom",
+      "Kratke lekcije v 5 minutah na dan"
+    ],
+    "heart": [
+      "Razumi prevodni sistem srca",
+      "Spoznaj valove P, QRS in T v 5 korakih"
+    ],
+    "monitor": [
+      "Živi monitor EKG 25 mm/s",
+      "Spremljaj 34 animiranih srčnih ritmov"
+    ],
+    "quiz": [
+      "Kvizi z jasno razlago",
+      "Takoj spoznaj ključni znak vsakega ritma"
+    ],
+    "field": [
+      "Kaj storiti na terenu?",
+      "Korak za korakom z aktualnimi smernicami"
+    ],
+    "cases": [
+      "7 kliničnih primerov",
+      "Odločaj se po protokolih 2025/2026"
+    ],
+    "atlas": [
+      "Atlas 34 srčnih ritmov",
+      "Primerjaj podobne aritmije eno ob drugi"
+    ],
+    "rewards": [
+      "Zbiraj kartice in zvezdice",
+      "Vsaka lekcija krepi tvojo gotovost v EKG"
+    ],
+    "quests": [
+      "Dnevne naloge in niz",
+      "Nekaj minut na dan za stalen napredek"
+    ],
+    "ranks": [
+      "Tedenske lige učenja",
+      "Napreduj od bronaste vse do diamantne"
+    ],
+    "badges": [
+      "Značke za osvojene ritme",
+      "Praznuj vsak mejnik pri branju EKG"
     ]
   },
   "sv": {
     "learn": [
-      "Lär dig EKG genom att spela",
-      "Korta lektioner på 5 minuter om dagen"
+      "Lär dig EKG lekfullt",
+      "Korta, roliga lektioner på 5 min om dagen"
     ],
     "heart": [
       "Lär känna ditt hjärta",
-      "Följ blodets väg steg för steg"
+      "Följ blodflödet och impulserna steg för steg"
     ],
     "monitor": [
       "EKG som på en monitor",
-      "Animerade EKG-remsor i 25 mm/s"
+      "34 animerade rytmer i 25 mm/s"
     ],
     "quiz": [
-      "Lär dig och testa dig själv",
-      "Läs EKG-remsan och känn igen rytmen"
+      "Förstå först, öva sedan",
+      "Varje lektion förklarar först och frågar sen"
     ],
     "field": [
-      "Vad gör du på plats?",
-      "Se hur olika hjärtrytmer hanteras"
+      "Vad gör du i fält?",
+      "Steg för steg med aktuella riktlinjer"
     ],
     "cases": [
-      "Öva med kliniska fall",
-      "Följ monitorn och fatta beslutet"
+      "Träna på patientfall",
+      "Följ monitorn och välj nästa rätta steg"
     ],
     "atlas": [
-      "Bygg upp din rytmatlas",
-      "Lås upp nya kort medan du lär dig"
+      "Bygg din rytmatlas",
+      "Samla 34 rytmkort allt eftersom du lär dig"
     ],
     "rewards": [
-      "Tjäna XP och samla stjärnor",
-      "Håll i din svit och lås upp märken"
+      "Tjäna XP, samla stjärnor",
+      "Håll din svit och samla märken"
     ],
     "quests": [
-      "Dagens uppdrag",
-      "Klara tre uppdrag så öppnas kistan"
+      "Klara dagliga uppdrag",
+      "Gör tre uppdrag och öppna belöningskistan"
     ],
     "ranks": [
-      "Klättra på topplistan",
-      "Tävla mot andra varje vecka"
+      "Klättra i veckoligan",
+      "Utmana dig själv med andra studenter"
     ],
     "badges": [
       "Samla alla märken",
-      "Varje milstolpe ger ett nytt märke"
+      "Varje milstolpe ger dig ett nytt märke"
+    ]
+  },
+  "th": {
+    "learn": [
+      "ฝึกอ่าน ECG วันละ 5 นาที",
+      "บทเรียนสั้นเข้าใจง่ายด้วยหลัก 5 ขั้นตอน"
+    ],
+    "heart": [
+      "เห็นไฟฟ้าหัวใจแบบเคลื่อนไหว",
+      "เข้าใจที่มาของคลื่น P, QRS และ T ชัดเจน"
+    ],
+    "monitor": [
+      "จอมอนิเตอร์ 25 มม./วินาที",
+      "34 จังหวะหัวใจเคลื่อนไหวเสมือนจริง"
+    ],
+    "quiz": [
+      "เรียนก่อน แล้วลองทำโจทย์",
+      "มีคำอธิบายชัดเจนทันทีหลังตอบทุกข้อ"
+    ],
+    "field": [
+      "หน้างานต้องทำอย่างไร?",
+      "ทีละขั้นตอนตามแนวทางปฏิบัติล่าสุด"
+    ],
+    "cases": [
+      "7 เคสจำลองทางคลินิก",
+      "ดูคลื่นที่เปลี่ยนไป แล้วเลือกขั้นตอนถัดไป"
+    ],
+    "atlas": [
+      "คลังจังหวะหัวใจ 34 แบบ",
+      "เทียบคลื่น ECG สองแบบข้างกันได้ทันที"
+    ],
+    "rewards": [
+      "สถิติต่อเนื่องและ XP",
+      "สะสมดาวและการ์ดจังหวะจากการฝึกทุกวัน"
+    ],
+    "quests": [
+      "ภารกิจประจำวันและโหมด 60 วิ",
+      "ฝึกความไวกับโจทย์จังหวะหัวใจทุกวัน"
+    ],
+    "ranks": [
+      "ลีกการเรียนรู้รายสัปดาห์",
+      "ไต่อันดับจากบรอนซ์สู่ไดมอนด์ไปด้วยกัน"
+    ],
+    "badges": [
+      "เหรียญตราแห่งความก้าวหน้า",
+      "ฉลองทุกก้าวของทักษะการอ่าน ECG ที่มั่นใจ"
     ]
   },
   "tr": {
     "learn": [
-      "Oynayarak EKG öğren",
-      "Her gün 5 dakikalık kısa dersler"
+      "Günde 5 dakikada EKG",
+      "Kısa derslerle adım adım kalıcı öğrenme"
     ],
     "heart": [
-      "Kalbini tanı",
-      "Kan kalbinde nasıl dolaşıyor, adım adım gör"
+      "Kalbin iletim yolunu gör",
+      "Elektriksel uyarıyı dalga dalga kavra"
     ],
     "monitor": [
-      "Hareketli EKG şeritleri",
-      "25 mm/sn ölçeğinde canlı çizim"
+      "Canlı 25 mm/sn şeritler",
+      "34 hareketli ritmi monitörde yakından izle"
     ],
     "quiz": [
-      "Öğren, sonra kendini dene",
-      "EKG şeridine bak, ritmi bul"
+      "Her yanıtta anında açıklama",
+      "Doğru ipucunu gör, eksiklerini hızla kapat"
     ],
     "field": [
       "Sahada ne yapılır?",
-      "Her ritim için sahada izlenecek adımlar"
+      "Güncel ülke protokolleriyle adım adım"
     ],
     "cases": [
-      "Vaka Antrenmanları",
-      "Monitör değiştikçe sıradaki kararı sen ver"
+      "7 canlı klinik vaka pratiği",
+      "Değişen bulgularla doğru adımı seç"
     ],
     "atlas": [
-      "Ritim Atlası’nı tamamla",
-      "Dersleri bitirdikçe yeni kartlar aç"
+      "34 ritimlik EKG Atlası",
+      "Benzer aritmileri yan yana karşılaştır"
     ],
     "rewards": [
-      "XP kazan, yıldız topla",
-      "Serini koru, yeni rozetler aç"
+      "XP topla, serini sürdür",
+      "Her gün birkaç dakikayla ritmini koru"
     ],
     "quests": [
-      "Günlük görevleri tamamla",
-      "Üç görevi bitir, sandığı aç"
+      "Günlük görevlerle motive kal",
+      "Hedeflerini tamamla, ödül sandığını kap"
     ],
     "ranks": [
-      "Sıralamada yüksel",
-      "Her hafta diğer oyuncularla yarış"
+      "Haftalık liglerde yüksel",
+      "Bronz'dan Elmas'a dostça rekabet"
     ],
     "badges": [
-      "Rozetlerin hepsini topla",
-      "Her başarı yeni bir rozet açar"
+      "Başarı rozetleri biriktir",
+      "Öğrenme yolculuğundaki adımları kutla"
+    ]
+  },
+  "uk": {
+    "learn": [
+      "ЕКГ за 5 хвилин щодня",
+      "Короткі уроки з 5-кроковим розбором"
+    ],
+    "heart": [
+      "Побач електрику серця",
+      "Як імпульс формує зубці P, QRS і T"
+    ],
+    "monitor": [
+      "Живий монітор 25 мм/с",
+      "34 анімовані ритми, наче на зміні"
+    ],
+    "quiz": [
+      "Спершу урок, потім тест",
+      "Чіткі пояснення після кожної відповіді"
+    ],
+    "field": [
+      "Що робити на практиці?",
+      "Крок за кроком за актуальними протоколами"
+    ],
+    "cases": [
+      "7 клінічних симуляцій",
+      "Стеж за монітором і обирай наступний крок"
+    ],
+    "atlas": [
+      "Атлас із 34 ритмів",
+      "Порівнюй дві стрічки ЕКГ поруч"
+    ],
+    "rewards": [
+      "Щоденна серія та XP",
+      "Збирай зірки й картки ритмів за практику"
+    ],
+    "quests": [
+      "Щоденні завдання й ритм дня",
+      "Перевір реакцію в режимі 60 секунд"
+    ],
+    "ranks": [
+      "Щотижневі ліги навчання",
+      "Підіймайся від бронзової до діамантової"
+    ],
+    "badges": [
+      "Значки за твій прогрес",
+      "Відзначай кожен крок до впевненого ЕКГ"
+    ]
+  },
+  "ur": {
+    "learn": [
+      "روزانہ 5 منٹ میں ECG",
+      "5 آسان مراحل کے ساتھ اعتماد سے سیکھیں"
+    ],
+    "heart": [
+      "دل کا برقی نظام دیکھیں",
+      "P، QRS اور T لہروں کا سفر واضح سمجھیں"
+    ],
+    "monitor": [
+      "لائیو مانیٹر 25 مم/سیکنڈ",
+      "34 متحرک ردھم، بالکل حقیقی مانیٹر جیسے"
+    ],
+    "quiz": [
+      "پہلے سیکھیں، پھر کوئز",
+      "ہر جواب کے بعد آسان اور فوری وضاحت"
+    ],
+    "field": [
+      "فیلڈ میں کیا کریں؟",
+      "تازہ ترین پروٹوکولز کے ساتھ قدم بہ قدم"
+    ],
+    "cases": [
+      "7 کلینیکل کیس سمیولیشن",
+      "بدلتی پٹی دیکھیں اور اگلا قدم منتخب کریں"
+    ],
+    "atlas": [
+      "34 ردھم کا متحرک اٹلس",
+      "دو ای سی جی پٹیوں کا ساتھ موازنہ کریں"
+    ],
+    "rewards": [
+      "روزانہ سٹریک اور XP",
+      "ہر مشق پر ستارے اور ردھم کارڈ جیتیں"
+    ],
+    "quests": [
+      "روزانہ اہداف اور 60 سیکنڈ",
+      "آج کے ردھم کے ساتھ تیز مشق جاری رکھیں"
+    ],
+    "ranks": [
+      "ہفتہ وار لرننگ لیگز",
+      "برونز سے ڈائمنڈ تک آگے بڑھتے رہیں"
+    ],
+    "badges": [
+      "آپ کی مہارت کے بیج",
+      "ای سی جی سیکھنے کے ہر سنگِ میل کا جشن"
+    ]
+  },
+  "vi": {
+    "learn": [
+      "Học ECG 5 Phút Mỗi Ngày",
+      "Bài học ngắn gọn, dễ nhớ, dễ áp dụng"
+    ],
+    "heart": [
+      "Hiểu Hệ Dẫn Truyền Tim",
+      "Quan sát đường đi điện tim từ nút SA đến QRS"
+    ],
+    "monitor": [
+      "Monitor ECG Chuẩn 25 mm/s",
+      "34 dạng nhịp tim chạy mượt như thực tế"
+    ],
+    "quiz": [
+      "Trắc Nghiệm Kèm Giải Thích",
+      "Hiểu ngay dấu hiệu nhận biết sau mỗi câu"
+    ],
+    "field": [
+      "Xử trí tại hiện trường?",
+      "Từng bước theo phác đồ cập nhật mới nhất"
+    ],
+    "cases": [
+      "7 Ca Mô Phỏng Lâm Sàng",
+      "Xử trí theo từng diễn biến của người bệnh"
+    ],
+    "atlas": [
+      "Thư Viện 34 Dạng Nhịp Tim",
+      "So sánh trực quan các dạng nhịp dễ nhầm"
+    ],
+    "rewards": [
+      "Tích Lũy XP & Rương Quà",
+      "Ghi nhận từng bước tiến bộ mỗi ngày"
+    ],
+    "quests": [
+      "Nhiệm Vụ Hằng Ngày Thú Vị",
+      "Duy trì thói quen học nhẹ nhàng mà đều đặn"
+    ],
+    "ranks": [
+      "Thăng Hạng Giải Đấu Tuần",
+      "Vươn từ giải Đồng lên Kim cương đầy hứng khởi"
+    ],
+    "badges": [
+      "Sưu Tầm Huy Hiệu Thành Tích",
+      "Đánh dấu từng cột mốc đọc ECG vững vàng"
     ]
   },
   "zh-Hans": {
     "learn": [
-      "边玩边学心电图",
-      "每天 5 分钟，轻松练习"
+      "每天 5 分钟轻松学心电图",
+      "循序渐进的短课程，零负担掌握要点"
     ],
     "heart": [
-      "认识你的心脏",
-      "一步步看清血液怎么流动"
+      "看懂心脏电传导路径",
+      "从窦房结到 QRS，直观理解波形由来"
     ],
     "monitor": [
-      "像监护仪一样显示心电图",
-      "以 25 毫米/秒滚动显示"
+      "25 mm/s 模拟监护仪",
+      "34 种心律按标准走速流畅呈现"
     ],
     "quiz": [
-      "学完就来测一测",
-      "看心电图，选出正确的心律"
+      "边测边懂的互动问答",
+      "每道题都附清晰解析，告别死记硬背"
     ],
     "field": [
-      "现场该怎么处理？",
-      "查看不同心律的处置要点"
+      "现场该如何处置？",
+      "对照最新复苏指南，一步步掌握要点"
     ],
     "cases": [
-      "临床病例模拟",
-      "盯着监护仪，做出下一步决定"
+      "7 个临床模拟病例演练",
+      "随病情与波形变化，练习关键决策"
     ],
     "atlas": [
-      "集齐你的心律图鉴",
-      "跟着课程解锁更多心律卡片"
+      "34 种心律完整图鉴",
+      "易混波形并排对比，核心特征一目了然"
     ],
     "rewards": [
-      "赚经验，集星星",
-      "坚持练习，解锁新徽章"
+      "赢取 XP 与每日宝箱",
+      "让每一次专注练习都有满满成就感"
     ],
     "quests": [
-      "完成每日任务",
-      "做完三项任务就能开宝箱"
+      "每日任务陪你养成习惯",
+      "完成小目标，不知不觉越读越熟练"
     ],
     "ranks": [
-      "冲上排行榜",
-      "每周和其他学习者比一比"
+      "每周联赛冲刺成长",
+      "从青铜到钻石，与各地学习者同台进步"
     ],
     "badges": [
-      "集齐全部徽章",
-      "每个成就都能解锁新徽章"
+      "收集专属学习徽章",
+      "记录你攻克各类心律的每一个里程碑"
     ]
   },
   "zh-Hant": {
     "learn": [
-      "邊玩邊學心電圖",
-      "每天 5 分鐘，練習看波形"
+      "每天 5 分鐘輕鬆學心電圖",
+      "循序漸進的短課程，無壓力掌握重點"
     ],
     "heart": [
-      "認識你的心臟",
-      "一步步看懂血液怎麼流動"
+      "看懂心臟電傳導路徑",
+      "從竇房結到 QRS，直覺理解波形由來"
     ],
     "monitor": [
-      "像監視器一樣顯示心電圖",
-      "以 25 毫米／秒滾動顯示"
+      "25 mm/s 模擬監視器",
+      "34 種心律依標準走速流暢呈現"
     ],
     "quiz": [
-      "學完就來試試看",
-      "看心電圖，選出正確的心律"
+      "邊練邊懂的互動測驗",
+      "每題皆附清楚解析，告別死記硬背"
     ],
     "field": [
-      "現場該怎麼處置？",
-      "掌握各種心律的處置要點"
+      "現場該如何處置？",
+      "對照最新復甦指南，一步步掌握要點"
     ],
     "cases": [
-      "臨床病例模擬",
-      "盯著監視器，做出下一步決定"
+      "7 個臨床模擬案例演練",
+      "隨病人狀態與波形變化，練習關鍵決策"
     ],
     "atlas": [
-      "收集你的心律圖鑑",
-      "跟著課程解鎖更多心律卡片"
+      "34 種心律完整圖鑑",
+      "易混淆波形並排比較，特徵一目了然"
     ],
     "rewards": [
-      "賺經驗值，集星星",
-      "持續練習，解鎖新徽章"
+      "累積 XP 與每日寶箱",
+      "讓每一次專心練習都充滿成就感"
     ],
     "quests": [
-      "挑戰每日任務",
-      "完成三項任務就能開寶箱"
+      "每日任務陪你養成習慣",
+      "完成小目標，不知不覺越讀越上手"
     ],
     "ranks": [
-      "挑戰排行榜",
-      "每週和其他學習者比一比"
+      "每週聯賽並肩成長",
+      "從青銅邁向鑽石，與各地學習者共進"
     ],
     "badges": [
-      "集齊全部徽章",
-      "每個成就都能解鎖新徽章"
+      "收集專屬學習徽章",
+      "記錄你掌握各類心律的每個里程碑"
     ]
   }
 }

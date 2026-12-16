@@ -744,8 +744,6 @@
   "eba2fc1d": "Vid torsades de pointes är QRS-amplituden alltid konstant.",
   "853d3763": "En patient med förlängt QT har korta episoder av torsades de pointes som upphör spontant. Vilket läkemedel kan hjälpa till att förebygga en ny episod?",
   "9cc35ded": "Magnesiumsulfat",
-  "e5cff619": "Adenosin",
-  "67a0e76d": "Atropin",
   "0ed0003b": "Magnesiumsulfat i.v. kan hjälpa till att förebygga återfall i torsades vid förlängt QT. Undvik läkemedel som förlänger QT ytterligare, till exempel amiodaron.",
   "1035bad4": "Ett vridande mönster i kombination med förlängd QT-tid talar för Torsades de Pointes.",
   "fe0a6a47": "Förlängd QT-tid kan göra kammaraktiveringen instabil.",
@@ -1102,5 +1100,7 @@
   "16b39b92": "Den här hjärtstoppsrytmen kan inte defibrilleras.",
   "93e5f539": "Defibrillering används vid kammarflimmer och pulslös kammartakykardi.",
   "9b5a81b1": "Ge hjärt-lungräddning av god kvalitet och adrenalin, och leta efter reversibla orsaker.",
-  "16d5b315": "Om rytmen övergår i kammarflimmer eller pulslös kammartakykardi, ge en osynkroniserad elchock."
+  "16d5b315": "Om rytmen övergår i kammarflimmer eller pulslös kammartakykardi, ge en osynkroniserad elchock.",
+  "9514c33c": "60-100/min",
+  "a20cf57b": "20-40/min"
 }

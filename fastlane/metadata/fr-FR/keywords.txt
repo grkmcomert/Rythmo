@@ -1,1 +1,1 @@
-électrocardiogramme,ekg,arythmie,cardiaque,cœur,infirmier,ifsi,ambulancier,tachycardie,duolingo,ecg
+duolingo,ekg,arythmie,tracé,infirmier,ifsi,médecine,urgences,acls,bls,cpr,afib,réanimation,samu

@@ -1,0 +1,23 @@
+Figyeld a monitoron futó animált EKG-görbét, válaszd ki a ritmust, és tudd meg azonnal, melyik jelre érdemes figyelned! A Rhythmo játékos leckékkel, gyors kvízekkel és interaktív klinikai esetekkel segít, hogy napi pár perc alatt magabiztosan elemezz EKG-t.
+
+AZ EKG ALAPJAI 5 LÉPÉSBEN
+- Kövesd az ingerület útját a szívben, találd meg a P-hullámot, a QRS-komplexust és a T-hullámot, majd a négyzetek alapján számítsd ki a szívfrekvenciát.
+- Alkalmazd mindig ugyanazt az 5 lépést: frekvencia, ritmus szabályossága, P-hullámok, PQ-távolság (PR-intervallum) és QRS-szélesség.
+- Minden válasz után érthető magyarázatot kapsz, hogy a következő görbénél már biztosan felismerd a ritmust.
+
+34 ANIMÁLT SZÍVRITMUS EGY ATLASZBAN
+- Hasonlítsd össze a szimulált EKG-görbéket egymás mellett, 25 mm/s sebességgel! Különböztesd meg magabiztosan a pitvarfibrillációt a pitvarlebegéstől, az SVT-t a kamrai tachycardiától.
+- A szinuszritmusoktól a pitvari, junkcionális és kamrai aritmiákon át az AV-blokkokig és a pacemaker-ritmusokig minden kártyán megtalálod a kritériumokat, az okokat, a lehetséges tüneteket, a gyakorlati tudnivalókat és a szakmai forrásokat.
+
+7 KLINIKAI ESET ÉS 2025/2026-OS PROTOKOLLOK
+A 7 interaktív szimulációban a beteg állapota és az EKG is folyamatosan változik. Hozz döntéseket a frissített 2025/2026-os regionális újraélesztési protokollok (ERC/AHA – ACLS, BLS, CPR) alapján! Gyakorold a keringésmegállást sokkolandó és nem sokkolandó ritmussal, a keskeny és széles QRS-ű tachycardiát, a gyors kamrai válaszú pitvarfibrillációt, a megnyúlt QT melletti torsades de pointes-t és a szívblokkal járó bradycardiát.
+
+GYAKOROLJ NAPONTA ÉS VERSENYEZZ
+- Hány ritmust ismersz fel 60 másodperc alatt? Tedd próbára a gyorsaságod és döntsd meg a rekordod!
+- Tartsd meg a napi sorozatodat, gyűjts XP-t, csillagokat, jelvényeket és ritmuskártyákat, teljesítsd a napi küldetéseket, és juss el a heti ligákban a bronztól a gyémántig!
+- Próbáld ki a nap ritmusát, ismételd át az elrontott feladatokat, használd a zsebkártyát, vagy teszteld magad vizsgamódban (20 kérdés 12 perc alatt, segítség nélkül).
+
+A Rhythmo 37 nyelven érhető el, és ideális oktatási szimuláció orvostanhallgatóknak, ápolóhallgatóknak, mentőtiszteknek, intenzív osztályos ápolóknak és ACLS-tanfolyamra készülőknek.
+
+Adatvédelmi tájékoztató: https://grkmcomert.github.io/rythmo/privacy.html
+Felhasználási feltételek (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

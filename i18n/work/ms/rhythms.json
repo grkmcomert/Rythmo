@@ -389,7 +389,7 @@
   "8679e62d": "Tidak hadir, terbalik, atau di belakang QRS",
   "c02f7406": "Nod AV atau tisu di sekitarnya mengambil alih tugas perentak jantung. Gelombang P tidak kelihatan atau terbalik.",
   "80c17604": "Perlahan dan biasa, QRS sempit, gelombang P tidak hadir atau terbalik.",
-  "8d68e9bd": "Apabila nod SA berjalan diam, nod AV bergerak ke dalam (rhythm melarikan diri).",
+  "8d68e9bd": "Apabila nodus sinus menjadi senyap, nodus AV mengambil alih sebagai irama lepasan.",
   "dcf913fc": "Gelombang P sama ada tidak hadir, terbalik, atau tepat di belakang QRS.",
   "db07afb1": "Kadar ialah 40-60 bpm. Pada 60-100 ia dipercepatkan junkional, di atas 100 ia adalah junkional tachycardia.",
   "78da3162": "QRS sempit kerana ventrikel diaktifkan secara normal.",
@@ -744,8 +744,6 @@
   "eba2fc1d": "Dalam torsades de pointes, amplitude QRS sentiasa kekal konsisten.",
   "853d3763": "Seorang pesakit dengan QT yang berpanjangan mempunyai episod-episod pendek torsades de pointes yang berhenti sendiri. Apakah ubat-ubatan yang boleh membantu mencegah satu lagi episod?",
   "9cc35ded": "Magnesium sulfat",
-  "e5cff619": "Adenosina",
-  "67a0e76d": "Atropin",
   "0ed0003b": "Sulfat magnesium IV boleh membantu mencegah torsad berulang dengan QT yang panjang. Elakkan ubat-ubatan yang melanjutkan QT, seperti amiodarone.",
   "1035bad4": "Sebuah corak berputar bersama-sama dengan titik interval QT yang diperpanjang ke arah Torsades de Pointes.",
   "fe0a6a47": "Jarak QT yang berpanjangan boleh menjadikan pengaktifan ventrikular tidak stabil.",
@@ -1102,5 +1100,7 @@
   "16b39b92": "Irama henti jantung ini tidak memerlukan renjatan.",
   "93e5f539": "Semasa henti jantung, fibrilasi ventrikel dan takikardia ventrikel tanpa nadi memerlukan defibrilasi.",
   "9b5a81b1": "Lakukan CPR berkualiti tinggi, berikan adrenalin dan cari punca yang boleh dipulihkan.",
-  "16d5b315": "Jika irama berubah kepada fibrilasi ventrikel atau takikardia ventrikel tanpa nadi, berikan renjatan tidak segerak."
+  "16d5b315": "Jika irama berubah kepada fibrilasi ventrikel atau takikardia ventrikel tanpa nadi, berikan renjatan tidak segerak.",
+  "9514c33c": "60-100 bpm",
+  "a20cf57b": "20-40 bpm"
 }

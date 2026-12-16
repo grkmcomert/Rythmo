@@ -744,8 +744,6 @@
   "eba2fc1d": "Bij torsades de pointes blijft de QRS-amplitude altijd constant.",
   "853d3763": "Een patiënt met een verlengd QT-interval heeft korte episodes van torsades de pointes die vanzelf stoppen. Welk geneesmiddel kan een volgende episode helpen voorkomen?",
   "9cc35ded": "Magnesiumsulfaat",
-  "e5cff619": "Adenosine toedienen",
-  "67a0e76d": "Atropine toedienen",
   "0ed0003b": "Intraveneus magnesiumsulfaat kan helpen recidieven van torsades bij een verlengd QT-interval te voorkomen. Vermijd middelen die het QT-interval verder verlengen, zoals amiodaron.",
   "1035bad4": "Een draaiend patroon in combinatie met een verlengd QT-interval wijst op Torsades de Pointes.",
   "fe0a6a47": "Een verlengd QT-interval kan de ventriculaire activatie instabiel maken.",
@@ -1102,5 +1100,7 @@
   "16b39b92": "Dit ritme bij een circulatiestilstand is niet-schokbaar.",
   "93e5f539": "Defibrillatie wordt gebruikt bij ventrikelfibrilleren en polsloze ventriculaire tachycardie.",
   "9b5a81b1": "Voer hoogwaardige reanimatie uit, geef adrenaline en zoek naar omkeerbare oorzaken.",
-  "16d5b315": "Geef een ongesynchroniseerde schok als het ritme overgaat in ventrikelfibrilleren of polsloze ventriculaire tachycardie."
+  "16d5b315": "Geef een ongesynchroniseerde schok als het ritme overgaat in ventrikelfibrilleren of polsloze ventriculaire tachycardie.",
+  "9514c33c": "60-100/min",
+  "a20cf57b": "20-40/min"
 }

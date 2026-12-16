@@ -1,1 +1,1 @@
-ecg,herzrhythmus,arrhythmien,vorhofflimmern,pflege,rettungsdienst,tachykardien,herz,medizin,duolingo
+duolingo,ecg,arrhythmie,auswertung,pflege,rettungsdienst,notfall,acls,bls,cpr,vorhofflimmern,arzt

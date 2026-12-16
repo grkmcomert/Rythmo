@@ -1,1 +1,1 @@
-Ritmos: clases, test y casos
+Quiz arritmias, ritmos y ACLS

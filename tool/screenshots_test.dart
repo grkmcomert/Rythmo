@@ -37,6 +37,7 @@ import 'lesson_demo_steps.dart';
 
 /// iPad: uygulama 1024×1366 noktalık (13") iPad ekranında, TabletFrame ile çizilir.
 const _ipad = String.fromEnvironment('DEVICE') == 'ipad';
+const _onlyShot = int.fromEnvironment('SHOT', defaultValue: 0);
 const _w = _ipad ? 2048.0 : 1290.0, _h = _ipad ? 2732.0 : 2796.0;
 const _dpr = _ipad ? 2.0 : 3.0;
 /// Yazı ve kenar ölçüleri iPhone karesine göre yazıldı; iPad'de genişlik oranında büyür.
@@ -79,7 +80,10 @@ Future<void> _fonts(String lang) async {
       ? rootBundle.load('assets/fonts/Nunito.ttf')
       : File('build/fonts/$chineseFont.ttf').readAsBytes().then(ByteData.sublistView);
   await (FontLoader('Nunito')..addFont(primary)).load();
-  final root = Platform.environment['FLUTTER_ROOT'] ?? '${Platform.environment['USERPROFILE']}/dev/flutter';
+  final root = Platform.environment['FLUTTER_ROOT'] ??
+      (Directory('C:/Users/grkm/AppData/Local/RythmoFlutterSDK/flutter').existsSync()
+          ? 'C:/Users/grkm/AppData/Local/RythmoFlutterSDK/flutter'
+          : '${Platform.environment['USERPROFILE']}/dev/flutter');
   final icons = File('$root/bin/cache/artifacts/material_fonts/materialicons-regular.otf');
   await (FontLoader('MaterialIcons')..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())))).load();
   // Latin dışı yazılar: build/fonts/<Aile>.ttf (Lang'e göre sıralanan kFontFallback aileleri).
@@ -307,6 +311,18 @@ void main() {
         }
       }
 
+      if (_onlyShot == 5) {
+        final field = await show(RhythmDetailScreen(r: rhythmById('vf')!), textScale: 0.88, topInset: 30, then: () async {
+          await tester.tap(find.text(t('Sahada', 'Field')).hitTestable());
+          await tester.pump();
+          expect(find.text(t('Sahada ne yapılır?', 'What do you do in the field?')).hitTestable(), findsOneWidget);
+        });
+        await save(5, caption('field'), field);
+        await tester.pumpWidget(const SizedBox());
+        await tester.pump(const Duration(seconds: 3));
+        return;
+      }
+
       final progress = Progress.i;
       final sampleStars = Map.of(progress.stars);
       progress.stars.clear();
@@ -330,11 +346,8 @@ void main() {
         ..clear()
         ..addAll(sampleStars);
 
-      // 2. görsel (Kalbini tanı): eski çekim (build/screenshots_src/<yerel>/02.jpg) korunur, yalnızca başlığı yeniden yazılır.
-      final heartSrc = 'build/screenshots_src/$store/${_prefix}02.jpg';
-      if (File(heartSrc).existsSync()) {
-        await tester.runAsync(() => _recaption(heartSrc, caption('heart'), 'build/screenshots/$store/${_prefix}2.png', rtl: Lang.i.rtl));
-      }
+      // 2. görsel (Kalbin elektriksel yolu / ilk ders): her dilde gerçek uygulama ekranından çekilir.
+      await save(2, caption('heart'), await show(LessonScreen(lesson: kUnits[0].allLessons.first), textScale: 0.92));
 
       await save(3, caption('monitor'), await show(RhythmDetailScreen(r: rhythmById('vt')!), textScale: 0.88));
 
@@ -350,7 +363,9 @@ void main() {
       final quiz = await show(LessonScreen(lesson: flutterLesson), then: () async {
         await advanceDemoTeaching(tester);
         final state = tester.state(find.byType(LessonScreen)) as dynamic;
-        bool isTarget() => state.debugQuestionKind == QKind.strip && state.debugAnswerText == flutterName;
+        bool isTarget() =>
+            state.debugQuestionKind == QKind.strip &&
+            find.byWidgetPredicate((widget) => widget is EcgStrip && widget.rhythmId == 'flutter').evaluate().isNotEmpty;
         for (var attempt = 0; !isTarget() && attempt < 24; attempt++) {
           await checkAnswer();
           await tester.tap(find.text(t('DEVAM', 'CONTINUE')).hitTestable());

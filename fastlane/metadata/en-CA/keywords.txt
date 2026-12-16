@@ -1,1 +1,1 @@
-arrhythmia,strip,cardiac,heart,nursing,paramedic,emt,acls,afib,tachycardia,ekg,course,duolingo,quiz
+duolingo,arrhythmia,strip,cardiac,interpretation,nursing,nclex,paramedic,bls,cpr,afib,icu,medical

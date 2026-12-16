@@ -744,8 +744,6 @@
   "eba2fc1d": "En la torsades de pointes, la amplitud del QRS siempre se mantiene constante.",
   "853d3763": "Un paciente con QT prolongado presenta episodios breves de torsades de pointes que terminan espontáneamente. ¿Qué fármaco puede ayudar a prevenir otro episodio?",
   "9cc35ded": "Sulfato de magnesio",
-  "e5cff619": "Adenosina",
-  "67a0e76d": "Atropina",
   "0ed0003b": "El sulfato de magnesio IV puede ayudar a prevenir recurrencias de torsades con QT prolongado. Evita los fármacos que prolongan aún más el QT, como la amiodarona.",
   "1035bad4": "Un patrón que gira alrededor de la línea de base, junto con un intervalo QT prolongado, sugiere torsades de pointes.",
   "fe0a6a47": "Un intervalo QT prolongado puede volver inestable la activación ventricular.",
@@ -1102,5 +1100,7 @@
   "16b39b92": "Este ritmo de paro cardíaco no es desfibrilable.",
   "93e5f539": "La desfibrilación se usa para tratar la fibrilación ventricular y la taquicardia ventricular sin pulso.",
   "9b5a81b1": "Realiza RCP de alta calidad, administra adrenalina y busca causas reversibles.",
-  "16d5b315": "Si el ritmo cambia a fibrilación ventricular o taquicardia ventricular sin pulso, da una descarga no sincronizada."
+  "16d5b315": "Si el ritmo cambia a fibrilación ventricular o taquicardia ventricular sin pulso, da una descarga no sincronizada.",
+  "9514c33c": "60-100 lpm",
+  "a20cf57b": "20-40 lpm"
 }

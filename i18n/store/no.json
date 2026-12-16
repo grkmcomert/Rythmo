@@ -1,0 +1,30 @@
+{
+  "name": "Rhythmo: Lær EKG ved å spille",
+  "subtitle": "Hjerterytme, arytmi & ECG-quiz",
+  "keywords": "duolingo,elektrokardiogram,sykepleie,medisin,paramedisin,ambulanse,kardiologi,ahlr,hlr,acls,bls,erc",
+  "promotional_text": "Øv daglig med animerte 25 mm/s EKG-strimler, 34 hjerterytmer, 7 pasientforløp og 2025/2026 AHLR-retningslinjer. Gjør EKG-tolkning til en lek!",
+  "description": "Lær å tolke EKG med noen minutters spilling hver dag. I Rhythmo starter du med en kort leksjon og øver deretter med animerte 25 mm/s EKG-strimler og spørsmål. Du får en tydelig forklaring etter hvert svar, tjener XP og går videre sammen med Pulsi.\n\nTOLK EKG I FEM TRINN\n• Lær å lese rutene på EKG-papiret, regne ut hjertefrekvensen og skille mellom P-bølgen, QRS-komplekset og T-bølgen.\n• Gå systematisk gjennom fem trinn: hjertefrekvens, regelmessighet, P-bølger, PR-intervall og QRS-bredde.\n• Start med normal sinusrytme og lær å gjenkjenne atrieflimmer, atrieflutter, SVT, ventrikkeltakykardi, hjertestans og AV-blokk.\n\nRYTMEATLAS MED 34 HJERTERYTMER VED 25 MM/S\nFullfør leksjoner for å samle nye rytmekort. Atlaset inneholder 34 rytmer med simulerte monitorstrimler ved 25 mm/s, slik at du kan sammenligne lignende arytmier side om side. Hvert kort viser kjennetegn, mekanismer, årsaker, symptomer, praktiske råd og kilder.\n\n7 INTERAKTIVE PASIENTFORLØP & 2025/2026 PROTOKOLLER\nBåde pasientens tilstand og EKG-strimmelen endrer seg underveis. Velg neste tiltak ved sjokkbar og ikke-sjokkbar hjertestans, smal- og bredkomplekstakykardi, rask atrieflimmer, torsades de pointes og bradykardi med hjerteblokk – oppdatert i tråd med regionale 2025/2026 gjenopplivingsprotokoller (som ERC, AHA og AHLR).\n\nØV I DITT EGET TEMPO\n• Prøv dagens rytme, repeter feil med jevne mellomrom, eller slå raskt opp på lommekortet.\n• Test deg i eksamensmodus med 20 spørsmål på 12 minutter uten hint.\n• Hvor mange rytmer kjenner du igjen på 60 sekunder? Bygg komboer, hold øvingsrekken i gang, fullfør daglige oppdrag, åpne belønningskisten og rykk opp fra bronse til diamant i ukeligaene. Nå på 37 språk.\n\nLaget for studenter i medisin, sykepleie og paramedisin, ambulansepersonell, AHLR/ACLS-deltakere og alle som vil mestre EKG-tolkning. Rhythmo er en simulering for opplæring – følg alltid gjeldende retningslinjer og lokale prosedyrer i klinisk praksis.\n\nPersonvern: https://grkmcomert.github.io/rythmo/privacy.html\nBruksvilkår (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Nå tilgjengelig på 37 språk med oppdaterte regionale 2025/2026 gjenopplivingsprotokoller (ERC/AHA/AHLR). Utforsk 34 rytmer ved 25 mm/s i atlaset og 7 interaktive pasientforløp.",
+  "captions": [
+    [
+      "Lær EKG gjennom lek",
+      "Korte, gøyale leksjoner på 5 min om dagen"
+    ],
+    [
+      "EKG som på en monitor",
+      "34 levende rytmer ved 25 mm/s"
+    ],
+    [
+      "Forstå først, øv etterpå",
+      "Tydelig forklaring før hver quiz"
+    ],
+    [
+      "Tjen XP og samle stjerner",
+      "Hold rekken og samle nye merker"
+    ],
+    [
+      "Klatre i ukeligaen",
+      "Øv sammen med andre hver uke"
+    ]
+  ]
+}

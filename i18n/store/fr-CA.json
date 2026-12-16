@@ -1,30 +1,30 @@
 {
   "name": "Rhythmo : L’ECG en jouant",
-  "subtitle": "Lecture de tracés et quiz",
-  "keywords": "ekg,électrocardiogramme,arythmie,rythme,cardiaque,soins,préhospitalier,monitorage,réanimation",
-  "promotional_text": "Apprends à lire les tracés ECG à ton rythme. Essaie des quiz, compare 34 rythmes et prends tes décisions dans des simulations de cas cliniques.",
-  "description": "Regarde le tracé au moniteur, choisis le rythme et découvre l’indice qui t’a permis de le reconnaître. Rhythmo rassemble des leçons courtes, des exercices de lecture, un atlas et des cas cliniques à faire entre les cours ou pour te préparer à un stage.\n\nLES BASES DU TRACÉ, EN CINQ ÉTAPES\n• Apprends à te repérer sur le quadrillage, à calculer la fréquence et à retrouver l’onde P, le complexe QRS et l’onde T directement sur le tracé.\n• Analyse toujours la bande dans le même ordre. Vérifie la fréquence, la régularité, les ondes P, l’intervalle PR et la largeur du QRS. Remets les étapes dans l’ordre, fais tes mesures sur le tracé et applique la méthode aux questions.\n• Lis l’explication après chaque réponse et repère l’indice à rechercher la prochaine fois.\n\n34 RYTHMES À EXPLORER DANS L’ATLAS\nObserve des tracés de moniteur simulés à 25 mm/s. Compare côte à côte des rythmes qui se ressemblent et examine les variantes de certains d’entre eux. Le parcours va des rythmes sinusaux à l’arrêt cardiaque et aux rythmes stimulés, en passant par la fibrillation auriculaire et le flutter auriculaire, les tachycardies ventriculaires et les blocs AV. Les fiches détaillent les critères, le mécanisme, les causes possibles, les signes chez le patient et les références. Tu y retrouves aussi des notes sur la conduite à tenir.\n\nSEPT CAS CLINIQUES OÙ TU PRENDS LES DÉCISIONS\nSuis des patients simulés dont l’état et le tracé changent au fil des étapes. Entraîne-toi sur des arrêts cardiaques avec ou sans rythme choquable, des tachycardies à QRS fins ou larges, une fibrillation auriculaire rapide, une torsade de pointes et une bradycardie avec bloc. Chaque décision est suivie d’une explication.\n\nPLUSIEURS FAÇONS DE RÉVISER\n• Choisis des séries mixtes ou concentre-toi sur les rythmes rapides, lents ou irréguliers, les blocs, les QRS larges ou les rythmes choquables.\n• Essaie le rythme du jour sur une seule bande. Revois tes erreurs à intervalles réguliers et consulte l’aide-mémoire de poche pour retrouver les critères des rythmes étudiés.\n• En mode examen, réponds à 20 questions en 12 minutes sans indice, puis consulte ton résultat.\n\nDES DÉFIS POUR GARDER LE RYTHME\nIdentifie un maximum de rythmes en 60 secondes. Enchaîne les bonnes réponses, gagne de l’XP, des étoiles et des badges, ouvre le coffre des défis du jour et grimpe dans les ligues hebdomadaires, de Bronze à Diamant. Ta collection de cartes s’agrandit au fil des leçons.\n\nPour les étudiants en médecine et en soins infirmiers, les paramédics et les personnes qui veulent pratiquer la lecture de l’ECG. Rhythmo est une application d’apprentissage et de simulation.\n\nPolitique de confidentialité: https://grkmcomert.github.io/rythmo/privacy.html\nConditions d’utilisation (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-  "release_notes": "L’atlas couvre maintenant 34 rythmes. Des exercices de lecture, des comparaisons de tracés et des cas cliniques interactifs complètent le parcours.",
+  "subtitle": "Quiz arythmie, lecture & ACLS",
+  "keywords": "duolingo,ekg,rythme,cardiaque,infirmier,paramedic,medecine,urgence,rcr,bls,sva,moniteur,qrs,coeur",
+  "promotional_text": "Apprends à lire l’ECG en jouant! 34 rythmes animés à 25 mm/s, lecture en 5 étapes, 7 cas cliniques ACLS et protocoles 2025/2026 en 37 langues.",
+  "description": "Regarde le tracé au moniteur, identifie le rythme cardiaque et découvre l’indice clé qui t’a mené à la réponse. Rhythmo transforme la lecture de l’ECG (EKG) en un entraînement ludique et structuré, conçu pour les étudiants en médecine et en soins infirmiers, les paramédics et les intervenants en réanimation (RCR, BLS, ACLS/SVA).\n\nMAÎTRISE LA LECTURE DE L’ECG EN 5 ÉTAPES\n• Repère-toi sur le quadrillage de l’électrocardiogramme, calcule la fréquence cardiaque et identifie l’onde P, le complexe QRS et l’onde T directement sur le tracé.\n• Applique toujours la même méthode en 5 étapes : fréquence, régularité, ondes P, intervalle PR et largeur du QRS. Remets les étapes dans l’ordre, mesure sur la bande et mets la méthode en pratique dans les quiz.\n• Lis une explication claire après chaque réponse pour retenir le détail à repérer au prochain tracé.\n\nATLAS DE 34 RYTHMES ANIMÉS À 25 MM/S\nObserve des tracés de moniteur simulés à 25 mm/s et compare côte à côte des arythmies faciles à confondre. Explore les rythmes sinusaux, auriculaires, jonctionnels et ventriculaires, l’arrêt cardiaque, les blocs AV et les rythmes stimulés (pacemaker), dont la fibrillation auriculaire, le flutter auriculaire et la tachycardie ventriculaire. Chaque fiche regroupe critères ECG, mécanisme, causes, signes cliniques, notes de conduite selon les protocoles régionaux de réanimation 2025/2026 et références.\n\n7 CAS CLINIQUES INTERACTIFS (ACLS / SVA)\nSuis des patients simulés dont l’état clinique et le moniteur évoluent en temps réel. Prends tes décisions face à un arrêt cardiaque avec rythme choquable ou non choquable, une tachycardie à QRS fin ou large, une fibrillation auriculaire rapide, une torsade de pointes et une bradycardie avec bloc. Chaque choix est suivi d’une explication alignée sur les protocoles régionaux de réanimation 2025/2026.\n\nDES MODES DE RÉVISION ADAPTÉS À TON HORAIRE\n• Choisis des séries mixtes ou cible les rythmes rapides, lents, irréguliers, les blocs, les QRS larges ou les rythmes choquables.\n• Relève le rythme du jour, révise tes erreurs par répétition espacée et consulte l’aide-mémoire de poche.\n• Teste tes réflexes en mode examen : 20 questions en 12 minutes sans indice.\n\nGARDE LA MOTIVATION EN JOUANT\nIdentifie un maximum de rythmes en 60 secondes! Enchaîne les bonnes réponses, maintiens ta série quotidienne, accumule XP, étoiles, badges et cartes de rythmes, ouvre le coffre des défis du jour et grimpe dans les ligues hebdomadaires de Bronze à Diamant. Disponible en 37 langues.\n\nRhythmo est une application éducative et de simulation dédiée à l’apprentissage de l’ECG.\n\nPolitique de confidentialité: https://grkmcomert.github.io/rythmo/privacy.html\nConditions d’utilisation (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Nouveautés : Rhythmo est maintenant disponible en 37 langues avec les protocoles régionaux de réanimation 2025/2026 mis à jour. Entraîne-toi sur 34 rythmes animés à 25 mm/s, la lecture en 5 étapes et 7 cas cliniques interactifs.",
   "captions": [
     [
-      "Apprends l'ECG en jouant",
-      "Leçons courtes et fun, 5 min par jour"
+      "L'ECG devient un jeu",
+      "Des leçons de 5 min claires et motivantes"
     ],
     [
-      "Vrais tracés de moniteur",
-      "23 rythmes en direct et à l'échelle"
+      "34 rythmes animés en direct",
+      "De vrais tracés de moniteur à 25 mm/s"
     ],
     [
-      "Apprends, puis teste-toi",
-      "Des leçons suivies de quiz interactifs"
+      "Comprends avant de tester",
+      "Chaque quiz explique l'indice décisif"
     ],
     [
       "Gagne de l'XP et des étoiles",
-      "Maintiens ta série et débloque des badges"
+      "Entretiens ta série et collectionne les badges"
     ],
     [
       "Grimpe dans les ligues",
-      "Une compétition hebdo entre étudiants"
+      "Progresse chaque semaine avec d'autres étudiants"
     ]
   ]
 }

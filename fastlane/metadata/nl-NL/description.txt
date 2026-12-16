@@ -1,31 +1,25 @@
-Met Rhythmo leer je ECG’s lezen vanaf nul, in korte lessen die makkelijk te volgen zijn. Elk onderwerp wordt eerst uitgelegd met illustraties en strips die over de monitor lopen, en daarna oefen je het meteen met vragen. Voorkennis heb je niet nodig: je begint bij hoe het hart werkt en leest aan het eind zonder twijfel de ritmes bij een hartstilstand en AV-blokken.
+Welk hartritme zie je op de monitor, en aan welk kenmerk herken je het? Met Rhythmo leer je ecg’s en ekg’s lezen in korte lessen, op bewegende monitorstroken en met quizzen die elk antwoord helder uitleggen. Vergelijk ritmes die op elkaar lijken en pas je kennis direct toe in gesimuleerde patiëntencasussen.
 
-ELK ONDERWERP STAP VOOR STAP UITGELEGD
-• Je eerste les gaat over het hart zelf. Zie in een animatie hoe het bloed door boezems en kamers stroomt en volg de prikkel van de sinusknoop tot in de kamers.
-• Leer wat de hokjes op ECG-papier betekenen, vind de P-top, het QRS-complex en de T-top en bereken de hartfrequentie door hokjes te tellen.
-• Elk ritme heeft zijn eigen les: hoe het eruitziet op de strip, waarom het ontstaat, wat je bij de patiënt kunt zien en hoe je het onderscheidt van ritmes die erop lijken.
-• Korte samenvattingen, ezelsbruggetjes en geïllustreerde patiëntscènes helpen je de kern te onthouden.
+LEES EEN ECG-STROOK IN VIJF STAPPEN
+• Leer het ecg-raster en de elektrische geleiding kennen, bereken de hartfrequentie en herken de P-top, het QRS-complex en de T-top op de ritmestrook.
+• Controleer systematisch de frequentie, regelmaat, P-toppen, het PR-interval en de QRS-breedte. Oefen de juiste volgorde bij meetvragen en ritmequizzen.
+• Lees na elk antwoord direct de uitleg, zodat je meteen weet welk kenmerk de doorslag geeft.
 
-EERST SNAPPEN, DAN OEFENEN
-• Direct na elke uitleg test je jezelf op realistische, bewegende strips: herken het ritme, meet intervallen en zet de leesstappen op volgorde.
-• Bij elk antwoord krijg je uitleg, zodat je niet alleen weet wat goed is, maar ook waarom.
-• Lees elke strip met dezelfde vijf vragen: frequentie, regelmaat, P-toppen, PR-interval en QRS-breedte.
+EEN ATLAS MET 34 HARTRITMES OP 25 MM/S
+Bekijk realistische, bewegende monitorstroken op 25 mm/s. Leg vergelijkbare ritmes naast elkaar en verken verschillende varianten. Oefen onder meer sinusritmes, atriumfibrilleren, atriumflutter, SVT, ventriculaire tachycardie, kamerfibrilleren, hartstilstand, AV-blokkades en pacemakerritmes. Elke ritmekaart toont de criteria, het mechanisme, mogelijke oorzaken, klinische aandachtspunten en bronnen.
 
-EEN COMPLETE CURSUS IN 8 HOOFDSTUKKEN
-De basis, sinusritmes, atriale, junctionele en ventriculaire ritmes, hartstilstand, AV-blokken en pacemakers, en tot slot een eindexamen. In de atlas met 34 ritmes vergelijk je ritmes die op elkaar lijken, zoals boezemfibrilleren en boezemflutter, naast elkaar op 25 mm/s.
+7 INTERACTIEVE KLINISCHE CASUSSEN & 2025/2026 PROTOCOLLEN
+De toestand van de gesimuleerde patiënt verandert en de monitor toont een nieuwe strook. Kies bij elke stap het juiste beleid en lees direct waarom. De casussen behandelen schokbare en niet-schokbare hartstilstand, smal- en breedcomplextachycardie, snel atriumfibrilleren, torsade de pointes en bradycardie met geleidingsblok, afgestemd op actuele regionale 2025/2026 reanimatieprotocollen (zoals ERC en AHA).
 
-PATIËNTCASUSSEN
-In 7 gesimuleerde casussen veranderen de monitor en de toestand van de patiënt terwijl je verdergaat. Kies de volgende stap en lees waarom dat wel of niet de juiste keuze was: schokbare en niet-schokbare hartstilstand, smal- en breedcomplextachycardie, snel boezemfibrilleren, torsade de pointes en bradycardie met blok.
+KIES JOUW MANIER VAN OEFENEN
+• Doe een gemengde ronde of train gericht op snelle, trage en onregelmatige aritmieën, AV-blokken, brede QRS-complexen of schokbare ritmes.
+• Los het ritme van de dag op, herhaal lastige vragen met gespreide herhaling en gebruik de zakkaart voor een snelle opfrisser.
+• Test jezelf in de examenmodus met 20 vragen in 12 minuten zonder hints en bekijk daarna je score.
 
-OEFEN OP JOUW MANIER
-• Gerichte rondes over snelle, trage of onregelmatige ritmes, brede QRS of "schokken of niet?".
-• Ritme van de dag, foutenherhaling met gespreide herhaling en een zakkaart om snel iets op te zoeken.
-• Examenmodus: 20 vragen in 12 minuten, zonder hints.
+MAAK VAN ECG LEREN EEN SPEL
+Herken zoveel mogelijk ritmes in de 60-secondenmodus, bouw reeksen op en verzamel XP, sterren en badges. Voltooi dagelijkse opdrachten om de schatkist te openen, klim van Brons naar Diamant in de weekcompetities en breid je verzameling ritmekaarten uit. Beschikbaar in 37 talen.
 
-BLIJF GEMOTIVEERD
-Dagdoelen, reeksen, XP, sterren, badges, combo’s, een snelle ronde van 60 seconden en wekelijkse competities zorgen dat je graag terugkomt. Pulsi, je kleine hartvriendje, moedigt je onderweg aan.
-
-Voor studenten geneeskunde en verpleegkunde, ambulancezorg en iedereen die ECG’s eindelijk echt wil begrijpen. Rhythmo is een leerapp en vervangt geen klinisch oordeel.
+Gemaakt voor studenten geneeskunde en verpleegkunde, ambulanceverpleegkundigen, IC- en SEH-medewerkers, ACLS/ALS-cursisten en iedereen die ecg-interpretatie wil beheersen. Voor onderwijs en simulatie.
 
 Privacybeleid: https://grkmcomert.github.io/rythmo/privacy.html
 Gebruiksvoorwaarden (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

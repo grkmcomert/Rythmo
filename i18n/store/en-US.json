@@ -1,30 +1,30 @@
 {
   "name": "Rhythmo: Learn ECG by Playing",
-  "subtitle": "EKG Rhythm Quiz & Practice",
-  "keywords": "interpretation,arrhythmia,strip,cardiac,nursing,paramedic,emt,acls,afib,tachycardia,monitor,clinical",
-  "promotional_text": "Read the strip, name the rhythm, see why. Build EKG confidence with animated strips, bite-sized quizzes, a 34-rhythm atlas and interactive case drills.",
-  "description": "Watch an EKG strip move across the monitor, name the rhythm and find out which clue gave it away. Rhythmo brings ECG interpretation, rhythm quizzes and interactive case drills into one game you can play in short sessions. Start with your first strip or return to the patterns you want to get better at reading.\n\nLEARN TO READ THE STRIP\n- Start with the ECG grid and the heart’s electrical pathway. Find the P wave, QRS complex and T wave on the strip, count the squares and work out the heart rate.\n- Use the same five checks every time. Look at rate, regularity, P waves, the PR interval and QRS width. Then put the steps in order and apply them to questions on moving waveforms.\n- Get an explanation after each answer. Go back over the clue you missed and try again when the question comes back.\n\nEXPLORE THE 34-RHYTHM ATLAS\n- Follow the course from sinus rhythms through atrial, junctional and ventricular rhythms, cardiac arrest, AV blocks and paced rhythms.\n- Play simulated monitor strips at 25 mm/s. Compare similar patterns side by side and examine different forms of selected rhythms.\n- Open a rhythm card to see the identifying criteria, what causes the rhythm, what you might observe in a patient, field notes and references. Review examples such as atrial fibrillation, atrial flutter, ventricular tachycardia and torsades de pointes.\n\nMAKE THE NEXT DECISION IN 7 CASE DRILLS\nFollow a series of decisions as a simulated patient's condition and monitor strip change. Work through shockable and non-shockable cardiac arrest, narrow- and wide-complex tachycardia, rapid atrial fibrillation, long QT with torsades and bradycardia with heart block. Get an explanation after each decision.\n\nPICK A WAY TO PRACTICE\n- Choose mixed questions or focus on fast rhythms, slow rhythms and blocks, irregular rhythms, wide QRS or shock recognition.\n- Try Rhythm of the Day for a single-strip challenge. Revisit patterns you missed with spaced repetition in Mistake Review, or use the Pocket Card to refresh the key features of rhythms you’ve studied.\n- Try Exam Mode when you’re ready to work without hints. You have 12 minutes for 20 questions and can review your result afterwards.\n\nKEEP COMING BACK\nSee how many rhythms you can identify in 60 seconds, build combos with correct answers and earn XP, stars and badges. Finish the daily quests to open a reward chest, keep your study streak going and climb weekly leagues from Bronze to Diamond. Rhythm cards join your collection as you complete lessons.\n\nFor nursing and medical students, EMTs, paramedics and anyone practicing cardiac rhythm recognition. Rhythmo is an educational simulation.\n\nPrivacy Policy: https://grkmcomert.github.io/rythmo/privacy.html\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-  "release_notes": "The Rhythm Atlas now covers 34 rhythms. New ECG exercises, side-by-side comparisons, and interactive case drills help you turn rhythm recognition into practice.",
+  "subtitle": "EKG Rhythm Strip Quiz & ACLS",
+  "keywords": "duolingo,arrhythmia,cardiac,interpretation,nursing,nclex,paramedic,emt,bls,cpr,afib,icu,telemetry",
+  "promotional_text": "Master 34 animated EKG rhythms with 5-step strip reading, 7 clinical case drills, and updated 2025/2026 AHA resuscitation protocols in fun 5-minute sessions.",
+  "description": "Watch an EKG strip scroll across the monitor, name the cardiac rhythm, and see the exact clue that gave it away. Rhythmo turns ECG interpretation, arrhythmia quizzes, and interactive ACLS case drills into a daily learning game you can play in 5-minute sessions—whether you are studying for nursing school, NCLEX, medical exams, or sharpening telemetry and ICU skills.\n\nMASTER 5-STEP STRIP READING\n- Start with the ECG grid and the heart’s electrical conduction pathway. Spot the P wave, QRS complex, and T wave on moving strips, count squares, and calculate heart rate.\n- Apply the same 5-step check every time: rate, regularity, P waves, PR interval, and QRS width. Order the steps, measure waveforms, and test your eye on live tracings.\n- Read a clear rationale after every question. Review missed clues right away so tricky arrhythmias stick.\n\nEXPLORE THE 34-RHYTHM ATLAS\n- Progress from normal sinus rhythms through atrial, junctional, and ventricular arrhythmias, cardiac arrest, AV blocks, and paced rhythms.\n- Watch simulated monitor strips animated at true 25 mm/s scale. Compare look-alike rhythms side by side—such as atrial fibrillation vs. atrial flutter or SVT vs. ventricular tachycardia.\n- Open any rhythm card for diagnostic criteria, pathophysiology, common causes, clinical presentation, and field notes aligned with updated 2025/2026 regional resuscitation protocols (including AHA guidelines).\n\nDECIDE THE NEXT STEP IN 7 CLINICAL CASE DRILLS\nFollow simulated patients as vitals and monitor tracings evolve in real time. Work through shockable and non-shockable cardiac arrest, narrow- and wide-complex tachycardia, rapid AFib, long QT with torsades de pointes, and symptomatic bradycardia with heart block—with instant clinical feedback on every decision.\n\nTARGETED PRACTICE & EXAM MODE\n- Drill mixed strips or focus on tachycardias, bradycardias and AV blocks, irregular rhythms, wide QRS complexes, or Shock vs. No Shock recognition.\n- Solve the Rhythm of the Day, strengthen weak spots with spaced repetition in Mistake Review, and glance at the Pocket Card for rapid bedside revision.\n- Challenge yourself in hint-free Exam Mode: 20 questions in 12 minutes with full post-exam review.\n\nBUILD A DAILY EKG HABIT\nRace the clock in 60-Second Mode, chain streaks and combos, earn XP, stars, and badges, open daily quest chests, and climb weekly leagues from Bronze to Diamond.\n\nAvailable in 37 languages for nursing students, medical students, EMTs, paramedics, telemetry nurses, and healthcare learners preparing for NCLEX, ACLS, and BLS. Rhythmo is an educational simulation.\n\nPrivacy Policy: https://grkmcomert.github.io/rythmo/privacy.html\nTerms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Now available in 37 languages! Updated with 2025/2026 regional resuscitation protocols (including AHA guidelines), a 34-rhythm animated ECG Atlas, and 7 interactive clinical case drills.",
   "captions": [
     [
       "Learn ECG by playing",
-      "Fun bite-sized lessons, 5 minutes a day"
+      "Warm, bite-sized lessons in 5 min a day"
     ],
     [
-      "Real monitor strips",
-      "23 rhythms drawn live, true to scale"
+      "Live 25 mm/s strips",
+      "34 animated rhythms drawn true to scale"
     ],
     [
       "Learn it, then ace the quiz",
-      "Every lesson teaches first, then asks"
+      "Clear rationales after every question"
     ],
     [
-      "Earn XP, collect stars",
-      "Keep your streak, unlock badges"
+      "Earn XP, keep your streak",
+      "Collect stars and milestone badges daily"
     ],
     [
-      "Climb the leaderboard",
-      "A weekly race with fellow learners"
+      "Climb the weekly leagues",
+      "Friendly competition from Bronze to Diamond"
     ]
   ]
 }

@@ -1,31 +1,25 @@
-O Rhythmo ensina você a ler ECG do zero, com aulas curtas e fáceis de acompanhar. Cada assunto é explicado primeiro com ilustrações e traçados correndo no monitor, e logo em seguida você pratica com perguntas. Não precisa saber nada antes: você começa entendendo como o coração funciona e termina lendo com segurança os ritmos de parada cardíaca e os bloqueios AV.
+Observe o traçado correndo no monitor, identifique o ritmo cardíaco e entenda qual detalhe revela a resposta. O Rhythmo transforma o estudo de ECG (EKG) em um treino rápido e envolvente para estudantes de medicina e enfermagem, equipes de UTI, SAMU, emergência e quem se prepara para ACLS e BLS.
 
-CADA ASSUNTO EXPLICADO PASSO A PASSO
-• Sua primeira aula é o próprio coração. Veja numa animação como o sangue passa pelas quatro câmaras e acompanhe o impulso elétrico do nó sinusal até os ventrículos.
-• Entenda o que significam os quadradinhos do papel de ECG, encontre a onda P, o complexo QRS e a onda T, e calcule a frequência cardíaca contando os quadrados.
-• Cada ritmo tem a sua própria aula: como ele aparece no traçado, por que acontece, o que você pode notar no paciente e como diferenciá-lo dos ritmos parecidos.
-• Resumos curtos, notas para lembrar e cenas ilustradas com pacientes ajudam a fixar o que importa.
+LEITURA DE ECG EM 5 PASSOS
+• Domine a grade do eletrocardiograma, calcule a frequência cardíaca e localize onda P, complexo QRS e onda T direto no traçado.
+• Siga sempre o mesmo roteiro em 5 passos: frequência, regularidade, ondas P, intervalo PR e largura do QRS. Organize as etapas, faça medições na tira e aplique o método nos quizzes.
+• Leia a explicação após cada resposta e fixe a pista decisiva para os próximos traçados.
 
-PRIMEIRO ENTENDA, DEPOIS PRATIQUE
-• Logo depois de cada explicação, teste-se com traçados realistas em movimento: identifique o ritmo, meça intervalos e coloque as etapas da leitura em ordem.
-• Toda resposta vem com explicação, então você sabe não só o que está certo, mas também por quê.
-• Leia todo traçado com os mesmos cinco passos: frequência, regularidade, onda P, intervalo PR e largura do QRS.
+ATLAS DE 34 RITMOS ANIMADOS A 25 MM/S
+Veja traçados simulados a 25 mm/s e compare lado a lado arritmias parecidas. Explore ritmos sinusais, atriais, juncionais e ventriculares, parada cardíaca, bloqueios AV e ritmos de marca-passo, incluindo fibrilação atrial, flutter atrial e taquicardia ventricular. Cada ficha reúne critérios, mecanismo, causas, achados clínicos, conduta conforme os protocolos regionais de ressuscitação 2025/2026 e referências.
 
-UM CURSO COMPLETO EM 8 MÓDULOS
-Fundamentos, ritmos sinusais, atriais, juncionais e ventriculares, parada cardíaca, bloqueios AV e marca-passo, e uma prova final. No atlas com 34 ritmos você compara lado a lado traçados parecidos, como fibrilação e flutter atrial, a 25 mm/s.
+7 CASOS CLÍNICOS INTERATIVOS (ACLS / RCP)
+Tome decisões enquanto o paciente simulado e o monitor evoluem. Treine cenários de parada cardíaca com ritmo chocável e não chocável, taquicardia de QRS estreito e largo, fibrilação atrial rápida, torsades de pointes e bradicardia com bloqueio, com explicações alinhadas aos protocolos regionais de ressuscitação 2025/2026.
 
-CASOS CLÍNICOS
-Em 7 casos simulados, o monitor e o estado do paciente mudam conforme você avança. Escolha o próximo passo e descubra por que a decisão foi certa ou não: parada chocável e não chocável, taquicardia de QRS estreito e largo, FA de alta resposta, torsades de pointes e bradicardia com bloqueio.
+TREINE DO SEU JEITO
+• Faça rodadas mistas ou foque em ritmos rápidos, lentos, irregulares, bloqueios, QRS largo ou ritmos chocáveis.
+• Resolva o ritmo do dia, revise erros com repetição espaçada e consulte o cartão de bolso.
+• No modo prova, responda 20 questões em 12 minutos sem dicas.
 
-PRATIQUE DO SEU JEITO
-• Rodadas focadas em ritmos rápidos, lentos ou irregulares, QRS largo ou "choca ou não choca?".
-• Ritmo do dia, revisão de erros com repetição espaçada e um cartão de bolso para consultas rápidas.
-• Modo prova: 20 questões em 12 minutos, sem dicas.
+MANTENHA O RITMO JOGANDO
+Identifique o máximo de ritmos em 60 segundos! Mantenha sua sequência diária, ganhe XP, estrelas, medalhas e cartões de ritmos, conclua desafios do dia para abrir o baú e suba do Bronze ao Diamante nas ligas semanais. Disponível em 37 idiomas.
 
-MOTIVAÇÃO EM DIA
-Metas diárias, sequências, XP, estrelas, medalhas, combos, uma rodada relâmpago de 60 segundos e ligas semanais fazem você querer voltar todo dia. O Pulsi, seu coraçãozinho parceiro, torce por você no caminho.
-
-Para estudantes de medicina e enfermagem, socorristas, técnicos de emergência e qualquer pessoa que queira finalmente entender o ECG. O Rhythmo é um app educativo e não substitui o julgamento clínico.
+O Rhythmo é um aplicativo educativo e de simulação para praticar a interpretação do eletrocardiograma.
 
 Política de Privacidade: https://grkmcomert.github.io/rythmo/privacy.html
 Termos de Uso (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

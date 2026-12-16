@@ -1,0 +1,24 @@
+Quin ritme veus al monitor? Tria la resposta i descobreix la pista que et permet reconèixer-lo a l’instant. Rhythmo converteix la interpretació de l’ECG (EKG) en un entrenament àgil i entretingut per a estudiants de medicina i infermeria, tècnics d’emergències sanitàries (TES/SEM) i personal d’urgències que practica SVA, RCP i ACLS.
+
+LECTURA D’ECG EN 5 PASSOS
+• Domina la quadrícula de l’electrocardiograma, calcula la freqüència cardíaca i localitza l’ona P, el complex QRS i l’ona T sobre el traçat.
+• Aplica sempre el mateix mètode en 5 passos: freqüència, regularitat, ones P, interval PR i amplada del QRS. Ordena els passos, mesura sobre la tira i reforça cada concepte amb explicacions clares.
+
+ATLES DE 34 RITMES ANIMATS A 25 MM/S
+Observa traçats simulats a 25 mm/s i compara de costat arrítmies fàcils de confondre. Recorre ritmes sinusals, auriculars, de la unió AV i ventriculars, aturada cardíaca, bloquejos AV i marcapassos, incloent-hi fibril·lació auricular, flutter auricular i taquicàrdia ventricular. Cada fitxa recull criteris, causes, manifestacions clíniques, actuació segons els protocols regionals de reanimació 2025/2026 i referències.
+
+7 CASOS CLÍNICS INTERACTIUS (SVA / ACLS)
+L’estat del pacient simulat i el monitor canvien a cada pas. Decideix què faries en aturades cardíaques amb ritmes desfibril·lables i no desfibril·lables, taquicàrdies de QRS estret o ample, fibril·lació auricular ràpida, torsades de pointes i bradicàrdia amb bloqueig, d’acord amb els protocols regionals de reanimació 2025/2026.
+
+PRACTICA AL TEU RITME
+• Combina preguntes o centra’t en ritmes ràpids, lents, irregulars, bloquejos, QRS ample o ritmes desfibril·lables.
+• Resol el ritme del dia, repassa errors amb repetició espaiada i consulta la fitxa de butxaca.
+• Al mode examen tens 12 minuts per respondre 20 preguntes sense pistes.
+
+MANTÉN EL RITME JUGANT
+Quants ritmes reconeixes en 60 segons? Mantén la ratxa diària, guanya XP, estrelles, insígnies i fitxes de ritmes, completa les missions diàries per obrir el cofre i puja de Bronze a Diamant a les lligues setmanals. Disponible en 37 idiomes.
+
+Rhythmo és una aplicació educativa i de simulació per practicar la interpretació de l’electrocardiograma.
+
+Política de privacitat: https://grkmcomert.github.io/rythmo/privacy.html
+Condicions d’ús (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

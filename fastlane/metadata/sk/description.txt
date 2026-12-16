@@ -1,0 +1,28 @@
+Nauč sa čítať EKG v krátkych hrách, ktoré ťa budú baviť každý deň. V aplikácii Rhythmo ti stačí pár minút denne. Najprv si prejdi prehľadnú lekciu, potom si učivo precvič na animovaných záznamoch EKG pri rýchlosti 25 mm/s a v kvízoch. Po každej odpovedi dostaneš jasné vysvetlenie, takže hneď vieš, na ktorý znak sa nabudúce zamerať.
+
+ZAČNI OD ZÁKLADOV EKG A 5-KROKOVÉHO ČÍTANIA
+
+- Ovládni mriežku EKG, výpočet srdcovej frekvencie a rozpoznávanie vlny P, komplexu QRS a vlny T.
+- Vyhodnocuj každý záznam systematicky v piatich krokoch: frekvencia, pravidelnosť rytmu, vlny P, interval PR a šírka komplexu QRS.
+- Začni s normálnym sínusovým rytmom a postupne zvládni fibriláciu predsiení, flutter predsiení, SVT, komorovú tachykardiu, torsades de pointes aj AV blokády.
+
+ATLAS 34 RYTMOV AKO NA MONITORE
+
+Po každej dokončenej lekcii pribudne do tvojej zbierky nová karta rytmu. V atlase nájdeš 34 rytmov so simulovanými animovanými záznamami pri rýchlosti 25 mm/s. Porovnaj vedľa seba podobné arytmie, napríklad fibriláciu a flutter predsiení. Každá karta obsahuje kľúčové znaky, príčiny, možné prejavy u pacienta, praktické poznámky aj odborné zdroje.
+
+7 KLINICKÝCH PRÍPADOV A PROTOKOLY 2025/2026
+
+V 7 interaktívnych simulovaných prípadoch sa v reálnom čase mení stav pacienta aj záznam na monitore. Rozhoduj o ďalšom postupe v súlade s aktualizovanými regionálnymi resuscitačnými protokolmi 2025/2026 (ERC/AHA pre ACLS, BLS a KPR) a po každej voľbe si prečítaj vysvetlenie. Precvič si zastavenie obehu s defibrilovateľným aj nedefibrilovateľným rytmom, tachykardiu s úzkymi aj širokými komplexmi QRS, fibriláciu predsiení s rýchlou odpoveďou komôr, predĺžený interval QT s torsades de pointes a bradykardiu so srdcovou blokádou.
+
+TRÉNUJ VLASTNÝM TEMPOM A SÚŤAŽ
+
+- Koľko rytmov spoznáš za 60 sekúnd? Prekonaj svoj osobný rekord v rýchlostnom režime.
+- Udržuj dennú sériu, zbieraj XP, hviezdy a odznaky, plň denné úlohy a stúpaj v týždenných ligách z bronzovej až do diamantovej.
+- Vyskúšaj rytmus dňa, vracaj sa s odstupom k chybám, zopakuj si hlavné znaky na vreckovej karte alebo si otestuj istotu v režime skúšky (20 otázok za 12 minút bez pomoci).
+
+Rhythmo je dostupné v 37 jazykoch a je určené pre študentov medicíny, ošetrovateľstva a urgentnej zdravotnej starostlivosti, zdravotníckych záchranárov, sestry na JIS aj účastníkov kurzov ACLS a KPR.
+
+Rhythmo je vzdelávacia simulácia. Pri klinickom rozhodovaní sa riaď aktuálnymi odporúčaniami, protokolmi pracoviska a pokynmi zodpovedného lekára.
+
+Ochrana súkromia: https://grkmcomert.github.io/rythmo/privacy.html
+Podmienky používania (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

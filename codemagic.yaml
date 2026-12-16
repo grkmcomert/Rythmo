@@ -29,3 +29,7 @@ workflows:
           python3 tool/asc/make_profile.py
           xcode-project use-profiles
           bash tool/asc/upload.sh
+      - name: App Store mağaza metinlerini ve görsellerini yükle (Fastlane)
+        script: |
+          set -e
+          fastlane ios listing

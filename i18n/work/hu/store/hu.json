@@ -1,30 +1,30 @@
 {
   "name": "Rhythmo: EKG játékosan",
-  "subtitle": "Gyakorold az EKG-elemzést",
-  "keywords": "ritmus,aritmia,acls,szív,ápolás,mentős,orvos,kardiológia,újraélesztés,egészségügy,kvíz",
-  "promotional_text": "Milyen ritmust látsz az EKG-n? Válassz, és nézd meg, miből ismerheted fel! Rövid kvízek, 34 szívritmus és 7 interaktív eset vár.",
-  "description": "Figyeld a monitoron futó EKG-görbét, és válaszd ki a ritmust! A Rhythmo minden válasz után megmutatja, melyik jelre érdemes figyelned. Pár perc alatt elvégezhetsz egy leckét, vagy újra megnézheted a könnyen összetéveszthető ritmusokat.\n\nAZ EKG ALAPJAI\n\nKövesd az ingerület útját a szívben! Keresd meg a P-hullámot, a QRS-komplexust és a T-hullámot, majd a négyzetek alapján számítsd ki a szívfrekvenciát. Mindig ugyanazt az öt szempontot vizsgáld meg. Figyeld a frekvenciát, a ritmus szabályosságát, a P-hullámokat, a PQ-távolságot (PR-intervallumot) és a QRS szélességét.\n\n34 RITMUS EGY ATLASZBAN\n\nHasonlítsd össze a szimulált EKG-görbéket egymás mellett, 25 mm/s sebességgel! Mi különbözteti meg a pitvarfibrillációt a pitvarlebegéstől? A szinuszritmusoktól a kamrai ritmusokon át az AV-blokkokig és a pacemaker által vezérelt ritmusokig minden kártyán megtalálod a jellemzőket, az okokat, a lehetséges tüneteket, a gyakorlati tudnivalókat és a forrásokat.\n\n7 ESET, LÉPÉSRŐL LÉPÉSRE\n\nA szimulált beteg állapota és az EKG is változik. Mi legyen a következő lépés? Minden döntés után magyarázatot kapsz. Az esetek között szerepel keringésmegállás sokkolandó és nem sokkolandó ritmussal, keskeny és széles QRS-ű tachycardia, gyors kamrai válasszal járó pitvarfibrilláció, megnyúlt QT mellett jelentkező torsades de pointes és szívblokkal járó bradycardia.\n\nGYAKOROLJ A SAJÁT TEMPÓDBAN\n\nPróbáld ki a nap ritmusát, válassz vegyes kérdéseket, vagy időről időre térj vissza az elrontott feladatokhoz! A zsebkártyán gyorsan átismételheted a főbb jellemzőket. Vizsgamódban 12 perced van 20 kérdésre, segítség nélkül.\n\nHány ritmust ismersz fel 60 másodperc alatt? A helyes válaszokkal gyűjts XP-t, csillagokat, jelvényeket és ritmuskártyákat! Teljesítsd a napi küldetéseket, nyisd ki a jutalomládát, és juss el a heti ligákban a bronztól a gyémántig!\n\nA Rhythmo oktatási célú szimuláció orvostanhallgatóknak, ápolóhallgatóknak, mentőknek és mindenkinek, aki gyakorolni szeretné az EKG értelmezését.\n\nAdatvédelmi tájékoztató: https://grkmcomert.github.io/rythmo/privacy.html\nFelhasználási feltételek (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-  "release_notes": "A ritmusatlaszban már 34 ritmust találsz. Próbáld ki az új EKG-feladatokat, hasonlítsd össze a görbéket egymás mellett, és hozz döntéseket interaktív esetekben!",
+  "subtitle": "Szívritmusok, kvíz és ACLS",
+  "keywords": "duolingo,ecg,aritmia,kardiológia,ápolás,mentős,orvos,újraélesztés,bls,cpr,icu,nclex,afib,svt",
+  "promotional_text": "Ismerd fel a szívritmust pillanatok alatt! Gyakorold az 5 lépéses EKG-elemzést, 34 animált ritmust, 7 klinikai esetet és a 2025/2026-os protokollokat.",
+  "description": "Figyeld a monitoron futó animált EKG-görbét, válaszd ki a ritmust, és tudd meg azonnal, melyik jelre érdemes figyelned! A Rhythmo játékos leckékkel, gyors kvízekkel és interaktív klinikai esetekkel segít, hogy napi pár perc alatt magabiztosan elemezz EKG-t.\n\nAZ EKG ALAPJAI 5 LÉPÉSBEN\n- Kövesd az ingerület útját a szívben, találd meg a P-hullámot, a QRS-komplexust és a T-hullámot, majd a négyzetek alapján számítsd ki a szívfrekvenciát.\n- Alkalmazd mindig ugyanazt az 5 lépést: frekvencia, ritmus szabályossága, P-hullámok, PQ-távolság (PR-intervallum) és QRS-szélesség.\n- Minden válasz után érthető magyarázatot kapsz, hogy a következő görbénél már biztosan felismerd a ritmust.\n\n34 ANIMÁLT SZÍVRITMUS EGY ATLASZBAN\n- Hasonlítsd össze a szimulált EKG-görbéket egymás mellett, 25 mm/s sebességgel! Különböztesd meg magabiztosan a pitvarfibrillációt a pitvarlebegéstől, az SVT-t a kamrai tachycardiától.\n- A szinuszritmusoktól a pitvari, junkcionális és kamrai aritmiákon át az AV-blokkokig és a pacemaker-ritmusokig minden kártyán megtalálod a kritériumokat, az okokat, a lehetséges tüneteket, a gyakorlati tudnivalókat és a szakmai forrásokat.\n\n7 KLINIKAI ESET ÉS 2025/2026-OS PROTOKOLLOK\nA 7 interaktív szimulációban a beteg állapota és az EKG is folyamatosan változik. Hozz döntéseket a frissített 2025/2026-os regionális újraélesztési protokollok (ERC/AHA – ACLS, BLS, CPR) alapján! Gyakorold a keringésmegállást sokkolandó és nem sokkolandó ritmussal, a keskeny és széles QRS-ű tachycardiát, a gyors kamrai válaszú pitvarfibrillációt, a megnyúlt QT melletti torsades de pointes-t és a szívblokkal járó bradycardiát.\n\nGYAKOROLJ NAPONTA ÉS VERSENYEZZ\n- Hány ritmust ismersz fel 60 másodperc alatt? Tedd próbára a gyorsaságod és döntsd meg a rekordod!\n- Tartsd meg a napi sorozatodat, gyűjts XP-t, csillagokat, jelvényeket és ritmuskártyákat, teljesítsd a napi küldetéseket, és juss el a heti ligákban a bronztól a gyémántig!\n- Próbáld ki a nap ritmusát, ismételd át az elrontott feladatokat, használd a zsebkártyát, vagy teszteld magad vizsgamódban (20 kérdés 12 perc alatt, segítség nélkül).\n\nA Rhythmo 37 nyelven érhető el, és ideális oktatási szimuláció orvostanhallgatóknak, ápolóhallgatóknak, mentőtiszteknek, intenzív osztályos ápolóknak és ACLS-tanfolyamra készülőknek.\n\nAdatvédelmi tájékoztató: https://grkmcomert.github.io/rythmo/privacy.html\nFelhasználási feltételek (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Újdonságok ebben a frissítésben:\n• 37 nyelv támogatása hallgatók és egészségügyi szakemberek számára világszerte.\n• Frissített 2025/2026-os regionális újraélesztési protokollok az ACLS és az újraélesztés gyakorlásához.\n• 34 animált szívritmus 25 mm/s sebességgel és görbék egymás melletti összehasonlítása.\n• 7 interaktív klinikai eset lépésről lépésre adott magyarázatokkal.",
   "captions": [
     [
-      "Tanulj EKG-t játszva",
-      "Rövid leckék, napi 5 perc"
+      "Tanulj EKG-t könnyedén",
+      "Rövid, érthető leckék napi 5 percben"
     ],
     [
-      "EKG-görbék a monitoron",
-      "34 ritmus 25 mm/s sebességgel"
+      "Valósághű EKG-görbék",
+      "34 animált ritmus 25 mm/s sebességgel"
     ],
     [
-      "Tedd próbára a tudásod!",
-      "Előbb magyarázat, aztán kérdések"
+      "Előbb megérted, aztán gyakorlod",
+      "Világos magyarázat minden válasz után"
     ],
     [
-      "Szerezz XP-t, gyűjts csillagokat",
-      "Folytasd a sorozatot, szerezz jelvényeket"
+      "Kövesd a fejlődésed",
+      "Őrizd a sorozatod, gyűjts XP-t és jelvényt"
     ],
     [
-      "Hódítsd meg a ranglistát",
-      "Heti verseny a tanulótársakkal"
+      "Fejlődj hétről hétre",
+      "Juss el a bronz ligától a gyémántig"
     ]
   ]
 }

@@ -1,30 +1,30 @@
 {
   "name": "Rhythmo: Aprende ECG a jogar",
-  "subtitle": "Aulas e treino de ritmos",
-  "keywords": "arritmia,SAV,cardíaco,coração,enfermagem,emergência,monitor,quiz,medicina,reanimação",
-  "promotional_text": "Que ritmo vês no ECG? Escolhe a resposta e descobre o que o distingue. Treina com traçados animados, testes rápidos, um atlas de 34 ritmos e 7 casos clínicos.",
-  "description": "Acompanha o traçado no monitor e identifica o ritmo. Que sinal te deu a pista? Com o Rhythmo podes praticar a interpretação do ECG em poucos minutos e voltar aos ritmos que tens mais dificuldade em distinguir.\n\nAPRENDE A LER UM ECG\n\nSegue o percurso do impulso elétrico no coração. Localiza a onda P, o complexo QRS e a onda T e conta os quadrados para calcular a frequência cardíaca. Verifica sempre os mesmos cinco aspetos. Observa a frequência, a regularidade, as ondas P, o intervalo PR e a duração do QRS. Cada resposta vem com uma explicação.\n\nEXPLORA O ATLAS DE 34 RITMOS\n\nComeça pelos ritmos sinusais e passa aos ritmos auriculares, juncionais e ventriculares, à paragem cardíaca, aos bloqueios AV e aos ritmos de pacemaker. Compara traçados simulados a 25 mm/s, lado a lado. Consegues distinguir a fibrilhação auricular do flutter auricular? Cada ficha inclui os critérios de identificação, as causas, os possíveis sinais e sintomas, notas para a atuação no terreno e as fontes.\n\nDECIDE O QUE FAZER EM 7 CASOS CLÍNICOS\n\nO estado do doente simulado e o traçado mudam ao longo de cada caso. Escolhe o passo seguinte e consulta a explicação. Treina com casos de paragem cardiorrespiratória com ritmos desfibrilháveis e não desfibrilháveis, taquicardia de QRS estreito e largo, fibrilhação auricular com resposta ventricular rápida, torsades de pointes com QT longo e bradicardia com bloqueio cardíaco.\n\nTREINA AO TEU RITMO\n\nExperimenta o ritmo do dia, combina perguntas de vários temas ou revê os teus erros a intervalos regulares. Consulta a ficha de bolso para recordar os pontos essenciais. No modo de exame tens 12 minutos para responder a 20 perguntas sem pistas.\n\nQuantos ritmos consegues identificar em 60 segundos? Acerta em várias perguntas seguidas, ganha XP e coleciona estrelas, medalhas e fichas de ritmos. Cumpre as missões diárias, abre o baú de recompensas e sobe de bronze a diamante nas ligas semanais.\n\nO Rhythmo é uma simulação para fins educativos, destinada a estudantes de medicina e enfermagem, técnicos de emergência pré-hospitalar e a quem quiser praticar a interpretação do ECG.\n\nPolítica de privacidade: https://grkmcomert.github.io/rythmo/privacy.html\nTermos de utilização (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-  "release_notes": "O atlas já inclui 34 ritmos. Experimenta os novos exercícios de ECG, compara traçados lado a lado e toma decisões em casos clínicos interativos.",
+  "subtitle": "Quiz arritmias, ritmos e SAV",
+  "keywords": "duolingo,ekg,eletrocardiograma,cardiologia,enfermagem,medicina,inem,sbv,acls,urgencia,coracao,qrs",
+  "promotional_text": "Domina o ECG a jogar: 34 ritmos animados a 25 mm/s, leitura em 5 passos, 7 casos clínicos SAV e protocolos de reanimação 2025/2026 em 37 idiomas.",
+  "description": "Acompanha o traçado no monitor, identifica o ritmo cardíaco e descobre a pista que o distingue. O Rhythmo transforma o treino de ECG (EKG) numa prática rápida e envolvente para estudantes de medicina e enfermagem, técnicos de emergência pré-hospitalar (INEM) e quem prepara SAV, SBV e ACLS.\n\nLEITURA DE ECG EM 5 PASSOS\n• Domina a grelha do eletrocardiograma, calcula a frequência cardíaca e localiza a onda P, o complexo QRS e a onda T no traçado.\n• Aplica sempre o mesmo método em 5 passos: frequência, regularidade, ondas P, intervalo PR e duração do QRS. Ordena os passos, mede na tira e consolida tudo em perguntas com explicação.\n\nATLAS DE 34 RITMOS ANIMADOS A 25 MM/S\nObserva traçados simulados a 25 mm/s e compara lado a lado arritmias semelhantes. Explora ritmos sinusais, auriculares, juncionais e ventriculares, paragem cardiorrespiratória, bloqueios AV e ritmos de pacemaker, incluindo fibrilhação auricular, flutter auricular e taquicardia ventricular. Cada ficha reúne critérios, causas, sinais clínicos, atuação segundo os protocolos regionais de reanimação 2025/2026 e referências.\n\n7 CASOS CLÍNICOS INTERATIVOS (SAV / ACLS)\nO estado do doente simulado e o monitor evoluem a cada passo. Decide como atuar em paragem cardiorrespiratória com ritmos desfibrilháveis e não desfibrilháveis, taquicardia de QRS estreito e largo, fibrilhação auricular rápida, torsades de pointes e bradicardia com bloqueio, segundo os protocolos regionais de reanimação 2025/2026.\n\nTREINA AO TEU RITMO\n• Faz sessões mistas ou foca-te em ritmos rápidos, lentos, irregulares, bloqueios, QRS largo ou ritmos desfibrilháveis.\n• Resolve o ritmo do dia, revê erros com repetição espaçada e consulta a ficha de bolso.\n• No modo exame, responde a 20 perguntas em 12 minutos sem pistas.\n\nGANHA RITMO A JOGAR\nQuantos ritmos identificas em 60 segundos? Mantém a sequência diária, ganha XP, estrelas, medalhas e fichas de ritmos, cumpre as missões do dia para abrir o baú e sobe de Bronze a Diamante nas ligas semanais. Disponível em 37 idiomas.\n\nO Rhythmo é uma aplicação educativa e de simulação para praticar a interpretação do eletrocardiograma.\n\nPolítica de privacidade: https://grkmcomert.github.io/rythmo/privacy.html\nTermos de utilização (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
+  "release_notes": "Novidades: agora disponível em 37 idiomas com os protocolos regionais de reanimação 2025/2026 atualizados. Treina com 34 ritmos animados a 25 mm/s, leitura em 5 passos e 7 casos clínicos interativos.",
   "captions": [
     [
       "Aprende ECG a jogar",
-      "Lições curtas e divertidas, 5 min por dia"
+      "Lições curtas de 5 minutos, claras e práticas"
     ],
     [
-      "Traçados de ECG animados",
-      "34 ritmos a 25 mm/s"
+      "34 ritmos animados ao vivo",
+      "Traçados realistas de monitor a 25 mm/s"
     ],
     [
-      "Põe o que aprendeste à prova",
-      "Primeiro a explicação, depois as perguntas"
+      "Percebe o porquê na hora",
+      "Explicações claras depois de cada resposta"
     ],
     [
-      "Ganha XP, junta estrelas",
-      "Mantém a sequência, desbloqueia medalhas"
+      "Ganha XP, estrelas e medalhas",
+      "Mantém a tua sequência diária com gosto"
     ],
     [
-      "Sobe na classificação",
-      "Compete todas as semanas com outros alunos"
+      "Sobe nas ligas semanais",
+      "Evolui todas as semanas com outros alunos"
     ]
   ]
 }

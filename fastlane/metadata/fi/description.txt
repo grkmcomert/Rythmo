@@ -1,0 +1,22 @@
+Seuraa liikkuvaa EKG-käyrää näytöllä ja tunnista sydämen rytmi. Mistä sen tunnistaa? Rhythmo selittää jokaisen vastauksen jälkeen tärkeimmät tuntomerkit. Lyhyt oppitunti tai testi mahtuu helposti vaikka kahvitaukoon.
+
+OPI TULKITSEMAAN EKG:TÄ VIIDESSÄ VAIHEESSA
+• Seuraa sähköisen impulssin kulkua sydämessä, tunnista P-aalto, QRS-kompleksi ja T-aalto sekä laske syke ruutujen avulla.
+• Tarkista aina viisi keskeistä asiaa: syke, rytmin säännöllisyys, P-aallot, PQ-aika (PR-aika) ja QRS-kompleksin leveys.
+• Saat selkeän perustelun heti jokaisen vastauksen jälkeen.
+
+34 SYDÄMEN RYTMIÄ NOPEUDELLA 25 MM/S
+Vertaa simuloituja 25 mm/s EKG-käyriä rinnakkain. Miten eteisvärinä eroaa eteislepatuksesta? Etene sinusrytmistä SVT:hen, kammiotakykardiaan, sydänpysähdykseen, eteis-kammiokatkoksiin ja tahdistettuihin rytmeihin. Rytmikortit sisältävät tuntomerkit, mekanismit, syyt, oireet, käytännön vinkit ja lähteet.
+
+7 POTILASTAPAUSTA & 2025/2026 ELVYTYSPROTOKOLLAT
+Harjoittele kliinistä päätöksentekoa 7 simuloidussa potilastapauksessa, joissa potilaan tila ja EKG muuttuvat. Mukana on defibrilloitava ja ei-defibrilloitava sydänpysähdys, kapea- ja leveäkompleksinen takykardia, nopea eteisvärinä, kääntyvien kärkien takykardia ja sydänkatkokseen liittyvä bradykardia – päivitettyjen alueellisten 2025/2026 elvytyssuositusten (kuten ERC ja AHA) mukaisesti.
+
+HARJOITTELE OMAAN TAHTIIN
+• Kokeile päivän rytmiä, kertaa virheitäsi sopivin väliajoin ja tarkista tuntomerkit taskukortista.
+• Testaa osaamisesi koetilassa: 20 kysymystä 12 minuutissa ilman vihjeitä.
+• Montako rytmiä tunnistat 60 sekunnissa? Kasvata harjoitteluputkea, kerää XP-pisteitä, tähtiä, merkkejä ja rytmikortteja, tee päivän tehtävät ja etene viikkoliigoissa pronssista timanttiin. Saatavilla 37 kielellä.
+
+Opetuskäyttöön tarkoitettu simulaatio lääketieteen ja hoitotyön opiskelijoille, sairaanhoitajille, ensihoitajille, päivystys- ja teho-osastojen ammattilaisille sekä kaikille EKG:n tulkintaa harjoitteleville.
+
+Tietosuojakäytäntö: https://grkmcomert.github.io/rythmo/privacy.html
+Käyttöehdot (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

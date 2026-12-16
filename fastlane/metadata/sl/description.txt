@@ -1,0 +1,24 @@
+Opazuj animirani zapis EKG na monitorju, poimenuj srčni ritem in takoj odkrij, po čem ga prepoznaš. Rhythmo združuje razlago zapisov EKG, kvize o aritmijah in interaktivne klinične primere v igri, za katero je dovolj le nekaj minut na dan.
+
+NAUČI SE BRATI EKG V 5 KORAKIH
+- Spoznaj mrežo na papirju za EKG in prevodni sistem srca. Na zapisu poišči val P, kompleks QRS in val T, preštej kvadratke in izračunaj srčno frekvenco.
+- Vsakič sistematično preveri 5 ključnih znakov: frekvenco, pravilnost ritma, valove P, interval PR in širino kompleksa QRS.
+- Po vsakem odgovoru dobiš jasno razlago, da zlahka usvojiš ključne značilnosti vsakega ritma.
+
+ATLAS 34 ANIMIRANIH SRČNIH RITMOV
+- Od sinusnih ritmov napreduj do preddvornih, junkcijskih in prekatnih ritmov, srčnega zastoja, AV-blokov ter elektrostimuliranih ritmov.
+- Predvajaj simulirane zapise EKG s hitrostjo 25 mm/s in primerjaj podobne vzorce drugega ob drugem, na primer atrijsko fibrilacijo in atrijsko undulacijo.
+- Vsaka kartica ritma vključuje merila za prepoznavanje, vzroke, možne znake pri bolniku, napotke za prakso in strokovne vire.
+
+7 KLINIČNIH PRIMEROV IN PROTOKOLI 2025/2026
+V 7 interaktivnih simulacijah se spreminjata stanje bolnika in zapis na monitorju. Odločaj se v skladu s posodobljenimi regionalnimi protokoli oživljanja 2025/2026 (ERC/AHA za ACLS, BLS in TPO). Vadi srčni zastoj z defibrilabilnimi in nedefibrilabilnimi ritmi, tahikardijo z ozkimi ali širokimi kompleksi QRS, atrijsko fibrilacijo s hitrim prekatnim odzivom, podaljšan interval QT s torsades de pointes ter bradikardijo s srčnim blokom.
+
+VADI VSAK DAN IN NAPREDUJ
+- Koliko ritmov prepoznaš v 60 sekundah? Preizkusi svojo hitrost in postavi nov rekord.
+- Ohranjaj dnevni niz, zbiraj XP, zvezdice in značke, opravljaj dnevne naloge ter v tedenskih ligah napreduj od bronaste do diamantne.
+- Preizkusi ritem dneva, ponavljaj napake v razmikih, osveži znanje z žepno kartico ali preizkusi izpitni način (20 vprašanj v 12 minutah brez namigov).
+
+Rhythmo podpira 37 jezikov in je izobraževalna simulacija za študente medicine in zdravstvene nege, zdravstvene reševalce, ekipe nujne medicinske pomoči ter udeležence tečajev ACLS.
+
+Pravilnik o zasebnosti: https://grkmcomert.github.io/rythmo/privacy.html
+Pogoji uporabe (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

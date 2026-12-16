@@ -744,8 +744,6 @@
   "eba2fc1d": "Pada torsades de pointes amplitudo QRS selalu konstan.",
   "853d3763": "Pasien dengan QT memanjang mengalami episode singkat torsades de pointes yang berhenti sendiri. Obat apa yang dapat membantu mencegah episode berikutnya?",
   "9cc35ded": "Magnesium sulfat",
-  "e5cff619": "Adenosin",
-  "67a0e76d": "Atropin",
   "0ed0003b": "Magnesium sulfat IV dapat membantu mencegah torsades berulang pada QT panjang. Hindari obat yang makin memperpanjang QT, seperti amiodaron.",
   "1035bad4": "Pola yang tampak berputar disertai pemanjangan interval QT mengarah pada Torsades de Pointes.",
   "fe0a6a47": "Interval QT yang memanjang dapat membuat aktivasi ventrikel tidak stabil.",
@@ -1102,5 +1100,7 @@
   "16b39b92": "Irama henti jantung ini tidak diberi kejut.",
   "93e5f539": "Defibrilasi digunakan untuk fibrilasi ventrikel dan takikardia ventrikel tanpa nadi.",
   "9b5a81b1": "Lakukan resusitasi jantung paru berkualitas tinggi, berikan epinefrin, dan cari penyebab yang dapat dikoreksi.",
-  "16d5b315": "Jika irama berubah menjadi fibrilasi ventrikel atau takikardia ventrikel tanpa nadi, berikan kejut tanpa sinkronisasi."
+  "16d5b315": "Jika irama berubah menjadi fibrilasi ventrikel atau takikardia ventrikel tanpa nadi, berikan kejut tanpa sinkronisasi.",
+  "9514c33c": "60-100 x/menit",
+  "a20cf57b": "20-40 x/menit"
 }

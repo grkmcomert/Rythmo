@@ -1,0 +1,24 @@
+Acompanha o traçado no monitor, identifica o ritmo cardíaco e descobre a pista que o distingue. O Rhythmo transforma o treino de ECG (EKG) numa prática rápida e envolvente para estudantes de medicina e enfermagem, técnicos de emergência pré-hospitalar (INEM) e quem prepara SAV, SBV e ACLS.
+
+LEITURA DE ECG EM 5 PASSOS
+• Domina a grelha do eletrocardiograma, calcula a frequência cardíaca e localiza a onda P, o complexo QRS e a onda T no traçado.
+• Aplica sempre o mesmo método em 5 passos: frequência, regularidade, ondas P, intervalo PR e duração do QRS. Ordena os passos, mede na tira e consolida tudo em perguntas com explicação.
+
+ATLAS DE 34 RITMOS ANIMADOS A 25 MM/S
+Observa traçados simulados a 25 mm/s e compara lado a lado arritmias semelhantes. Explora ritmos sinusais, auriculares, juncionais e ventriculares, paragem cardiorrespiratória, bloqueios AV e ritmos de pacemaker, incluindo fibrilhação auricular, flutter auricular e taquicardia ventricular. Cada ficha reúne critérios, causas, sinais clínicos, atuação segundo os protocolos regionais de reanimação 2025/2026 e referências.
+
+7 CASOS CLÍNICOS INTERATIVOS (SAV / ACLS)
+O estado do doente simulado e o monitor evoluem a cada passo. Decide como atuar em paragem cardiorrespiratória com ritmos desfibrilháveis e não desfibrilháveis, taquicardia de QRS estreito e largo, fibrilhação auricular rápida, torsades de pointes e bradicardia com bloqueio, segundo os protocolos regionais de reanimação 2025/2026.
+
+TREINA AO TEU RITMO
+• Faz sessões mistas ou foca-te em ritmos rápidos, lentos, irregulares, bloqueios, QRS largo ou ritmos desfibrilháveis.
+• Resolve o ritmo do dia, revê erros com repetição espaçada e consulta a ficha de bolso.
+• No modo exame, responde a 20 perguntas em 12 minutos sem pistas.
+
+GANHA RITMO A JOGAR
+Quantos ritmos identificas em 60 segundos? Mantém a sequência diária, ganha XP, estrelas, medalhas e fichas de ritmos, cumpre as missões do dia para abrir o baú e sobe de Bronze a Diamante nas ligas semanais. Disponível em 37 idiomas.
+
+O Rhythmo é uma aplicação educativa e de simulação para praticar a interpretação do eletrocardiograma.
+
+Política de privacidade: https://grkmcomert.github.io/rythmo/privacy.html
+Termos de utilização (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

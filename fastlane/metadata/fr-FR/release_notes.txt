@@ -1,1 +1,1 @@
-La première leçon a été réécrite : des images pas à pas te montrent ce que chaque onde de l'ECG représente dans le cœur. Les leçons ajoutées aux unités que tu as déjà terminées portent maintenant l'étiquette NOUVEAU, et tu reprends là où tu t'étais arrêté.
+Rhythmo est désormais disponible en 37 langues ! Protocoles régionaux de réanimation 2025/2026 mis à jour (dont ERC), atlas animé de 34 rythmes ECG et 7 cas cliniques interactifs.

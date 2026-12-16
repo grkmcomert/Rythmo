@@ -1,0 +1,22 @@
+Sleduj animovaný záznam EKG na monitoru a poznej srdeční rytmus. Co ti napoví správnou odpověď? V Rhythmu si během pár minut projdeš krátkou lekci, vyzkoušíš kvíz s vysvětlením a procvičíš si rytmy, které se nejčastěji pletou.
+
+ČTENÍ EKG V PĚTI KROCÍCH
+• Poznej převodní systém srdce, najdi vlnu P, komplex QRS a vlnu T a spočítej srdeční frekvenci ze čtverečků.
+• Vždy postupuj podle pěti kroků: frekvence, pravidelnost rytmu, vlny P, interval PQ (PR) a šířka komplexu QRS.
+• Po každé odpovědi hned uvidíš jasné vysvětlení, podle čeho rytmus příště bezpečně poznat.
+
+ATLAS 34 RYTMŮ PŘI 25 MM/S
+Porovnávej vedle sebe simulované monitorové záznamy při rychlosti 25 mm/s. Projdi si sinusové, síňové, junkční a komorové rytmy, fibrilaci a flutter síní, SVT, srdeční zástavu, AV blokády i stimulované rytmy. Každá karta rytmu obsahuje typické znaky, mechanismus, příčiny, klinické poznámky i zdroje.
+
+7 INTERAKTIVNÍCH KAZUISTIK A PROTOKOLY 2025/2026
+Stav simulovaného pacienta i záznam EKG se v průběhu případu mění. Rozhodni o dalším kroku při defibrilovatelné i nedefibrilovatelné srdeční zástavě, úzko- i širokokomplexové tachykardii, rychlé fibrilaci síní, torsades de pointes a bradykardii s blokádou – v souladu s aktualizovanými regionálními resuscitačními protokoly 2025/2026 (ERC a AHA).
+
+TRÉNUJ PODLE SEBE
+• Zkus rytmus dne, zaměř se na konkrétní arytmie, vracej se k chybám s časovým odstupem a používej kapesní kartu.
+• Otestuj se v režimu zkoušky: 20 otázek za 12 minut bez nápovědy.
+• Kolik rytmů poznáš v 60sekundovém režimu? Udržuj sérii, sbírej XP, hvězdy, odznaky a karty rytmů, plň denní úkoly a postupuj v týdenních ligách od bronzové až po diamantovou. Nyní ve 37 jazycích.
+
+Výuková simulace určená studentům medicíny a ošetřovatelství, všeobecným sestrám, zdravotnickým záchranářům, týmům JIP a urgentního příjmu i účastníkům kurzů ALS/ACLS.
+
+Ochrana osobních údajů: https://grkmcomert.github.io/rythmo/privacy.html
+Podmínky použití (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/

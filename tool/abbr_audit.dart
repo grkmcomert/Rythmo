@@ -204,12 +204,23 @@ RegExp _abbreviationsFor(
     unicode: true,
   );
 });
-final _node = RegExp(r'^[-\s]*(?:nod|düğüm)', caseSensitive: false);
+final _node = RegExp(
+  r'^[-\s]*(?:nod|düğüm|uzel|uzlu|নোড|نوڈ)',
+  caseSensitive: false,
+);
+final _nodeBefore = RegExp(
+  r'(?:node|nòdul)\s+$',
+  unicode: true,
+  caseSensitive: false,
+);
 /// "ST" bir ölçüm olarak (ST segmenti) dillerdeki karşılıklarıyla: ST-Strecke, ST-sträcka, ST 段, ST部分, ST 분절, ST खंड,
-/// Segmen ST, Odcinek ST, Сегмент ST, قطعة ST.
-final _segmentAfter = RegExp(r'^[-\s]*(?:segment|strecke|sträcka|段|部分|분절|खंड)', caseSensitive: false);
+/// ST-szakasz, ST সেগমেন্ট, ST سیگمنٹ, Segmen ST, Odcinek ST, Сегмент ST, قطعة ST, Úsek ST, Τμήμα ST, מקטע ST, Đoạn ST.
+final _segmentAfter = RegExp(
+  r'^[-\s]*(?:segment|strecke|sträcka|szakasz|段|部分|분절|खंड|সেগমেন্ট|سیگمنٹ)',
+  caseSensitive: false,
+);
 final _segmentBefore = RegExp(
-  r'(?:segmen\p{L}*|odcin\p{L}*|сегмент\p{L}*|قطعة)\s+$',
+  r'(?:segmen\p{L}*|odcin\p{L}*|сегмент\p{L}*|قطعة|úsek\p{L}*|τμήμα|מקטע|đoạn)\s+$',
   unicode: true,
   caseSensitive: false,
 );
@@ -223,7 +234,7 @@ Iterable<RegExpMatch> rhythmAbbreviationMatches(
     final before = value.substring(0, match.start);
     final after = value.substring(match.end);
     final exempt = switch (match[0]) {
-      'SA' => _node.hasMatch(after),
+      'SA' => _node.hasMatch(after) || _nodeBefore.hasMatch(before),
       'ST' => _segmentAfter.hasMatch(after) || _segmentBefore.hasMatch(before),
       'PM' => _clock.hasMatch(before),
       '房颤' || '房扑' || '室颤' => after.startsWith('动'),
