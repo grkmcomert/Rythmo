@@ -14,6 +14,7 @@ API = "https://api.appstoreconnect.apple.com"
 APP = "6826685675"
 T = json.loads((Path(__file__).parent / "fiyat_tablosu.json").read_text(encoding="utf8"))
 APPLY = T["mode"] == "apply"
+START = (date.today() + timedelta(days=1)).isoformat()  # onaylı abonelikte fiyat ancak ileri tarihle değişir
 _tok, _lock, _next = [None, 0], threading.Lock(), [0.0]
 
 
@@ -93,7 +94,7 @@ def winback(subs, final, cur, points, wins):
             "referenceName": "Win-Back 1 yil bolgesel", "offerId": oid, "duration": "ONE_YEAR", "offerMode": "PAY_UP_FRONT",
             "periodCount": 1, "customerEligibilityPaidSubscriptionDurationInMonths": 1,
             "customerEligibilityTimeSinceLastSubscribedInMonths": {"minimum": 1, "maximum": 24},
-            "startDate": date.today().isoformat(), "priority": "NORMAL", "promotionIntent": "NOT_PROMOTED"},
+            "startDate": START, "priority": "NORMAL", "promotionIntent": "NOT_PROMOTED"},
             "relationships": {"subscription": {"data": {"type": "subscriptions", "id": subs[pid]}},
                               "prices": {"data": [{"type": "winBackOfferPrices", "id": ids[t]} for t in terr]}}},
             "included": [{"type": "winBackOfferPrices", "id": ids[t], "relationships": {"subscriptionPricePoint": {
@@ -125,10 +126,13 @@ def main():
 
     for pid, usd in T["abd"].items():
         data, inc = pages(f"/v1/subscriptions/{subs[pid]}/prices", include="territory,subscriptionPricePoint", limit=200)
-        best = {}
+        best, sched = {}, {}
         for x in data:
             a, t = x["attributes"], rel(x, "territory")
-            if a.get("preserved") or (a.get("startDate") or "") > today: continue
+            if a.get("preserved"): continue
+            if (a.get("startDate") or "") > today:
+                sched[t] = float(inc[("subscriptionPricePoints", rel(x, "subscriptionPricePoint"))]["attributes"]["customerPrice"])
+                continue
             if t not in best or (a.get("startDate") or "") >= best[t][0]:
                 pp = inc[("subscriptionPricePoints", rel(x, "subscriptionPricePoint"))]
                 best[t] = (a.get("startDate") or "", float(pp["attributes"]["customerPrice"]))
@@ -139,7 +143,10 @@ def main():
         with ThreadPoolExecutor(6) as ex: list(ex.map(lambda z: points(pid, z[0]), todo))
         for t, x in todo:
             new = pick(points(pid, t), x)
-            if new and new < now[pid][t]: jobs.append((pid, t, new)); final[pid][t] = new
+            if new and new < now[pid][t]:
+                final[pid][t] = new
+                if sched.get(t) != new: jobs.append((pid, t, new))
+        print(pid, "planlanmış", len(sched), {k: sched.get(k) for k in ("TUR", "KOR", "DEU", "IND")}, flush=True)
 
     # Uzun dönem daha ucuza gelmeli: haftalık < aylık < yıllık < 12 aylık.
     for t in final["rythmo.yearly"]:
@@ -173,7 +180,7 @@ def main():
 
     def put(j):
         pid, t, n = j
-        body = {"data": {"type": "subscriptionPrices", "attributes": {"preserveCurrentPrice": False},
+        body = {"data": {"type": "subscriptionPrices", "attributes": {"preserveCurrentPrice": False, "startDate": START},
                 "relationships": {"subscription": {"data": {"type": "subscriptions", "id": subs[pid]}},
                                   "territory": {"data": {"type": "territories", "id": t}},
                                   "subscriptionPricePoint": {"data": {"type": "subscriptionPricePoints", "id": points(pid, t)[n]}}}}}
