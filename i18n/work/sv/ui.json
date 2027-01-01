@@ -475,7 +475,7 @@
   "e9a9f7f0": "Dagens kista är öppnad. Nya uppdrag om {0}!",
   "6f43bb11": "Kistan innehåller bonus-XP plus ett streakskydd eller ett gyllene hjärta.",
   "17ee5409": "Du ligger i topp! Avsluta veckan med minst {0} XP för att stanna i Diamant.",
-  "04c70779": "Uppflyttning säkrad! Du går upp till {0} när veckan tar slut.",
+  "04c70779": "Uppflyttningen är klar! När veckan är slut heter din nya liga {0}.",
   "bacaf484": "{0} XP till denna vecka för {1}.",
   "d23639ff": "Denna vecka: {0} XP",
   "3cfe3370": "Avslutar du veckan under {0} XP flyttas du ned till {1}.",
@@ -782,5 +782,15 @@
   "34a66e58": "0,5 mg var 3–5:e minut, högst 3 mg",
   "164939f8": "Ditt protokoll är NRR: vid kvarstående defibrillerbar rytm startar adrenalin och amiodaron 1 minut efter 2:a chocken. Vid bradykardi är atropindosen 0,5 mg.",
   "31ddb863": "Ditt protokoll är JRC: adrenalin efter en misslyckad chock; amiodaron vid chockrefraktär rytm, annars nifekalant eller lidokain. Vid bradykardi är atropindosen 0,5 mg.",
-  "259820f3": "Ditt protokoll är KACPR: adrenalin så snart som möjligt efter chocken, amiodaron eller lidokain efter 2:a chocken. Vid bradykardi är atropindosen 1 mg."
+  "259820f3": "Ditt protokoll är KACPR: adrenalin så snart som möjligt efter chocken, amiodaron eller lidokain efter 2:a chocken. Vid bradykardi är atropindosen 1 mg.",
+  "20c01067": "Appen uppdateras",
+  "2b0cf66c": "Ett litet ögonblick.",
+  "78ac4b01": "{0} MB kvar",
+  "20115913": "Uppdateringen är klar",
+  "1ef45a4e": "Appen startas om…",
+  "703a3d00": "Vill du hjälpa oss att göra Rhythmo bättre?",
+  "1043a415": "När vi vet vilka lektioner du gör klart och vilka skärmar du öppnar kan vi förbättra appen. Vi använder Google Analytics för detta. Vi skickar aldrig ditt namn eller dina svar. Du kan ändra dig när som helst under Profil.",
+  "40a195d2": "TILLÅT",
+  "b3da356e": "TILLÅT INTE",
+  "bc246872": "Dela användningsstatistik"
 }

@@ -30,7 +30,7 @@ Yapılanlar (hepsi commit EDİLMEDİ, sürüm `1.1.0+1`, son commit 1.0.3):
 - Pro sınırı, atlasta VF/VT/Torsades yanında şimşek simgesi (`kShockableIds`, `lib/rhythms.dart`, `ShockBolt` `lib/screens_atlas.dart`), "Zararsız" etiketi sinüs ritimlerinde (`harmlessLabel`).
 - Oyun döngüsü: kombo, sürpriz sandık, günlük görevler, lig, 60 saniye modu, seri koruma, altın kalp, Atlas koleksiyonu (`lib/game.dart`, `lib/screens_game.dart`, `lib/state.dart`, `lib/audio.dart`).
 - Temeller dersleri sadeleştirildi (hesap yerine "şarkı" ve şerit seçtiren sorular): `lib/course.dart` > `conceptPages`, `conceptQuestions`, `_pick`.
-- Gizli PIN yalnızca debug/`--dart-define=PRO_PIN=true` ile açılır (`kProPinEnabled`, `lib/screens_home.dart`).
+- Gizli PIN yalnızca debug/`--dart-define=REVIEW_CODE=...` ile açılır (`kProPinEnabled`, `lib/screens_home.dart`).
 - Çok dilli altyapı: `lib/l10n.dart` (33 hedef dil, `kAllLangs`; yayınlananlar `kLangs` = `lib/l10n_ready.dart`), `lib/lang_picker.dart`, `assets/i18n/<kod>.json`, iOS `ios/Runner/<kod>.lproj`, Android `res/xml/locales_config.xml`, bildirimler dahil. Cihaz diline göre açılır, uygun dil yoksa İngilizce.
 - Okul paketi gönderildi: `tanitim/maltepe_paylasim_metni.txt`, `tanitim/rythmo_tanitim_dikey.mp4`, `tanitim/rythmo_fotograflar.zip` (+ `tanitim/foto/`), `tanitim/rythmo_muzik.mp3`. Üreten araçlar: `tool/promo_test.dart`, `tool/promo_music.dart`, `tool/promo_encode.ps1`.
 

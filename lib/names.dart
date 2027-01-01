@@ -65,7 +65,7 @@ class NameField extends StatelessWidget {
 /// Var olan adı değiştirmek Pro özelliğidir; ilk ad seçimi herkese açıktır.
 Future<bool> changeName(BuildContext context) async {
   if (Progress.i.name.isNotEmpty && !Progress.i.pro) {
-    if (proHintsVisible) openPaywall(context);
+    if (proHintsVisible) openPaywall(context, 'rename');
     return false;
   }
   return askName(context);

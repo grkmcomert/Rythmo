@@ -17,6 +17,8 @@ import 'screens_pro.dart';
 import 'state.dart';
 import 'strip.dart';
 import 'theme.dart';
+import 'usage.dart';
+import 'usage_events.dart';
 
 // Elde tutma ve Pro özellikleri: günün ritmi, hata defteri, seri kurtarma, meydan okuma,
 // canlı vaka, sınav modu, cep kartı ve resüsitasyon protokolü (AHA / ERC).
@@ -32,7 +34,8 @@ void _snack(BuildContext context, String text) {
 }
 
 /// Paylaşım metnini panoya kopyalar (ek paket gerektirmez, web'de de çalışır).
-Future<void> copyShare(BuildContext context, String text) async {
+Future<void> copyShare(BuildContext context, String text, {bool measure = true}) async {
+  if (measure) Usage.i.log('share');
   await Clipboard.setData(ClipboardData(text: text));
   if (context.mounted) _snack(context, t('Panoya kopyalandı. İstediğin yere yapıştır.', 'Copied to the clipboard. Paste it anywhere.'));
 }
@@ -41,7 +44,7 @@ Future<void> copyShare(BuildContext context, String text) async {
 void openProPage(BuildContext context, Widget page) {
   Audio.tap();
   if (!Progress.i.pro) {
-    openPaywall(context);
+    openPaywall(context, 'practice_page');
     return;
   }
   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
@@ -366,7 +369,7 @@ class ReviewDeckCard extends StatelessWidget {
                   ),
             onTap: () {
               if (!Progress.i.pro) {
-                openPaywall(context);
+                openPaywall(context, 'review');
                 return;
               }
               if (due.isEmpty) {
@@ -1381,7 +1384,7 @@ void openCaseLesson(BuildContext context, Lesson lesson) {
   final study = caseById(lesson.caseId);
   if (study == null) return;
   if (isProLocked(lesson)) {
-    openPaywall(context);
+    openPaywall(context, 'locked_lesson');
     return;
   }
   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => CaseScreen(study: study, lesson: lesson)));
@@ -1445,6 +1448,8 @@ class _CaseScreenState extends State<CaseScreen> {
     super.initState();
     _shuffle();
     Audio.duck(true);
+    final lesson = widget.lesson;
+    if (lesson != null) logLessonStart(lesson);
   }
 
   @override
@@ -1481,7 +1486,9 @@ class _CaseScreenState extends State<CaseScreen> {
       Audio.complete();
       final lesson = widget.lesson;
       if (lesson != null) {
+        final firstTime = !Progress.i.isDone(lesson.id);
         await Progress.i.finishLesson(lesson.id, stars, xp);
+        if (firstTime) logLessonDone(lesson);
       } else {
         await Progress.i.finishLesson('case_${widget.study.id}', 0, xp, record: false);
       }

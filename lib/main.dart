@@ -13,6 +13,7 @@ import 'state.dart';
 import 'store.dart';
 import 'tablet.dart';
 import 'theme.dart';
+import 'usage.dart';
 
 /// Açılış adımı takılsa ya da hata verse bile runApp'e ulaşılır; yoksa ekran beyaz kalır.
 Future<void> _safe(Future<void> Function() f) async {
@@ -34,6 +35,7 @@ Future<void> main() async {
   ));
   await _safe(Progress.i.load);
   await _safe(Lang.i.load);
+  await _safe(Usage.i.load);
   runApp(const RythmoApp());
   // Ses ve ağ servisleri arka planda başlar; hata verirse uygulama yine çalışır.
   // Cloud.init sıralamayı da açılış ekranı sürerken önden yükler (beklenmez, çevrimdışıysa atlanır).

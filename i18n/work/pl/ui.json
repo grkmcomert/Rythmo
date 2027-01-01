@@ -500,7 +500,7 @@
   "e9a9f7f0": "Dzisiejsza skrzynia jest otwarta. Nowe zadania za {0}!",
   "6f43bb11": "W skrzyni jest bonusowe XP oraz zamrożenie serii lub złote serce.",
   "17ee5409": "Jesteś na szczycie! Zakończ tydzień z co najmniej {0} XP, aby zostać w lidze Diamentowej.",
-  "04c70779": "Awans pewny! Po zakończeniu tygodnia przechodzisz do ligi: {0}.",
+  "04c70779": "Awans pewny! Po zakończeniu tygodnia czeka na ciebie {0}.",
   "bacaf484": "Jeszcze {0} XP w tym tygodniu do ligi: {1}.",
   "d23639ff": "W tym tygodniu: {0} XP",
   "3cfe3370": "Jeśli zakończysz tydzień poniżej {0} XP, spadniesz do ligi: {1}.",
@@ -833,5 +833,15 @@
   "34a66e58": "0,5 mg co 3–5 minut, maksymalnie do 3 mg",
   "164939f8": "Twój protokół to NRR: przy utrzymującym się rytmie do defibrylacji adrenalinę i amiodaron podaje się 1 minutę po 2. wyładowaniu. W bradykardii atropina to 0,5 mg.",
   "31ddb863": "Twój protokół to JRC: adrenalina po nieskutecznym wyładowaniu; w rytmie opornym na defibrylację amiodaron, a jeśli go nie ma – nifekalant lub lidokaina. W bradykardii atropina to 0,5 mg.",
-  "259820f3": "Twój protokół to KACPR: adrenalina jak najszybciej po wyładowaniu, amiodaron lub lidokaina po 2. wyładowaniu. W bradykardii atropina to 1 mg."
+  "259820f3": "Twój protokół to KACPR: adrenalina jak najszybciej po wyładowaniu, amiodaron lub lidokaina po 2. wyładowaniu. W bradykardii atropina to 1 mg.",
+  "20c01067": "Aktualizowanie aplikacji",
+  "2b0cf66c": "Jeszcze chwilka.",
+  "78ac4b01": "Zostało {0} MB",
+  "20115913": "Aktualizacja zakończona",
+  "1ef45a4e": "Ponowne uruchamianie aplikacji…",
+  "703a3d00": "Pomożesz nam ulepszyć Rhythmo?",
+  "1043a415": "Gdy wiemy, które lekcje kończysz i które ekrany otwierasz, możemy ulepszać aplikację. Używamy do tego Google Analytics. Nigdy nie wysyłamy twojego imienia ani odpowiedzi. Decyzję możesz zmienić w każdej chwili w profilu.",
+  "40a195d2": "ZEZWÓL",
+  "b3da356e": "NIE ZEZWALAJ",
+  "bc246872": "Udostępniaj statystyki użytkowania"
 }

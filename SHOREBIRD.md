@@ -9,7 +9,7 @@
 
 Git, GitHub CLI ve Shorebird CLI oturumları açık olmalı. GitHub Actions'ta SHOREBIRD_TOKEN ve mevcut Apple imzalama anahtarları gerekir. Codemagic'teki iOS mağaza derlemesi için SHOREBIRD_TOKEN, shorebird grubunda saklanır.
 
-İlk kurulumda her platform için bir kez Shorebird ile mağaza sürümü oluşturup dağıtın. Android'de imzalı sürüm için `android/key.properties`, `android/app/upload-keystore.jks` ve `inceleme_kodu.json` hazırken `shorebird release android --dart-define-from-file=inceleme_kodu.json` kullanın. Windows'ta yol Türkçe karakter içeriyorsa kısa bir klasör bağlantısından çalıştırın. iOS için Codemagic'in App Store yükleme akışını kullanın.
+Mağaza paketlerinin ikisi de Codemagic'te Shorebird ile hazırlanır: [docs/CODEMAGIC.md](docs/CODEMAGIC.md). Yama yalnızca bu akışla çıkmış sürümlere gider. Aynı yerdeki "Güncelleme gönder" akışı, bilgisayarı yormadan iki platforma birden yama yollar.
 
 Flutter görselleri, sesler ve JSON dosyaları yamaya otomatik eklenir. Uygulama simgesi, açılış ekranı ve yerel kod değişiklikleri yeni mağaza sürümü gerektirir. Shorebird'deki en son sürüm mağazadaki sürümden farklı olabilir.
 
@@ -17,6 +17,3 @@ Flutter görselleri, sesler ve JSON dosyaları yamaya otomatik eklenir. Uygulama
 - **Android:** açılışta güncelleme ekranı, kalan MB, bitince kendiliğinden yeniden başlar (`lib/app_update.dart`, `lib/screens_update.dart`).
 - **iPhone:** arkada sessizce iner, sonraki açılışta gelir. Apple uygulamanın kendini kapatmasını istemez.
 - İnternet yoksa ya da indirme takılırsa uygulama normal açılır.
-
-
-Android'de yerel mağaza derlemesi için `tool/shorebird_android.ps1 release` kullanılabilir. 1.1.1+10 eski iOS sürümüdür. 3.4.2'nin yerel kod değişiklikleri için önce yeni mağaza sürümü çıkarın.

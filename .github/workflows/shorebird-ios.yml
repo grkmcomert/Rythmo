@@ -20,6 +20,8 @@ jobs:
   patch:
     runs-on: macos-latest
     timeout-minutes: 90
+    env:
+      FIREBASE_ANALYTICS_WITHOUT_ADID: "true"  # codemagic.yaml ile aynı olmalı, yoksa yama uyuşmaz
     steps:
       - name: Kaynağı doğrula
         env:

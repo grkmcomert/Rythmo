@@ -18,6 +18,7 @@ import 'screens_home.dart';
 import 'screens_pro.dart';
 import 'state.dart';
 import 'theme.dart';
+import 'usage.dart';
 
 List<String> get _titles => [
       t('Kalp Dinleyicisi', 'Heart Listener'),
@@ -167,7 +168,12 @@ class ProfilePage extends StatelessWidget {
                   },
                 ),
               _Switch(t('Titreşim', 'Vibration'), Icons.vibration_rounded, p.haptics, (v) => p.setFlag('haptics', v)),
-              _Switch(kIsWeb ? t('Sekme açıkken hatırlat (19:00)', 'Remind while this tab is open (7 PM)') : t('Günlük hatırlatma (19:00)', 'Daily reminder (7 PM)'), Icons.notifications_active_rounded, p.reminders, (v) => Reminders.setEnabled(v), last: true),
+              _Switch(kIsWeb ? t('Sekme açıkken hatırlat (19:00)', 'Remind while this tab is open (7 PM)') : t('Günlük hatırlatma (19:00)', 'Daily reminder (7 PM)'), Icons.notifications_active_rounded, p.reminders, (v) => Reminders.setEnabled(v), last: kIsWeb),
+              if (!kIsWeb)
+                AnimatedBuilder(
+                  animation: Usage.i,
+                  builder: (_, __) => _Switch(t('Kullanım istatistiklerini paylaş', 'Share usage statistics'), Icons.insights_rounded, Usage.i.on, (v) => Usage.i.choose(v), last: true),
+                ),
             ]),
           ),
           const SizedBox(height: 12),
@@ -209,7 +215,7 @@ class ProfilePage extends StatelessWidget {
           if (Cloud.uid != null)
             Center(
               child: TextButton(
-                onPressed: () => copyShare(context, Cloud.uid!),
+                onPressed: () => copyShare(context, Cloud.uid!, measure: false),
                 child: Text('${t('Destek kimliği', 'Support ID')}: ${Cloud.uid!.substring(0, 8)}…', style: ts(12.5, 800, C.inkSoft)),
               ),
             ),
@@ -249,6 +255,7 @@ class ProfilePage extends StatelessWidget {
     if (yes == true) {
       await Cloud.deleteMine();
       await Progress.i.reset();
+      await Usage.i.reset();
     }
   }
 }
@@ -335,7 +342,7 @@ class _ProCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: pro ? null : () => openPaywall(context),
+      onTap: pro ? null : () => openPaywall(context, 'profile'),
       child: Container(
         padding: const EdgeInsets.fromLTRB(18, 16, 14, 16),
         decoration: BoxDecoration(

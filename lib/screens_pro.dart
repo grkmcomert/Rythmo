@@ -14,13 +14,16 @@ import 'screens_lesson.dart';
 import 'state.dart';
 import 'store.dart';
 import 'theme.dart';
+import 'usage.dart';
 
 const _gold = Color(0xFFFFC53D);
 const _goldDark = Color(0xFFE5A100);
 const _goldInk = Color(0xFF3A2A00);
 
-Future<void> openPaywall(BuildContext context) {
+/// [from]: kullanım ölçümünde ödeme ekranının nereden açıldığı.
+Future<void> openPaywall(BuildContext context, String from) {
   Audio.tap();
+  Usage.i.log('pro_view', {'source': from});
   // Fiyatlar her açılışta mağazadan tazelenir: App Store'da yapılan fiyat değişikliği ya da indirim hemen görünsün.
   Store.i.refresh();
   return Navigator.of(context).push(MaterialPageRoute<void>(fullscreenDialog: true, builder: (_) => const PaywallScreen()));
@@ -245,7 +248,8 @@ class _PaywallScreenState extends State<PaywallScreen> {
             child: Text(t('Geliştirici: Pro’yu aç (yalnızca debug)', 'Developer: unlock Pro (debug only)'), style: ts(12, 800, const Color(0x80FFFFFF))),
           ),
         Wrap(alignment: WrapAlignment.center, children: [
-          TextButton(onPressed: () => openLink(Cfg.termsUrl), child: Text(t('Kullanım Koşulları', 'Terms of Use'), style: ts(12, 800, const Color(0x99FFFFFF)))),
+          // Apple'ın standart koşulları yalnızca App Store sürümünde geçerli.
+          if (Cfg.isIos) TextButton(onPressed: () => openLink(Cfg.termsUrl), child: Text(t('Kullanım Koşulları', 'Terms of Use'), style: ts(12, 800, const Color(0x99FFFFFF)))),
           if (Cfg.privacyUrl.isNotEmpty) TextButton(onPressed: () => openLink(Cfg.privacyUrl), child: Text(t('Gizlilik Politikası', 'Privacy Policy'), style: ts(12, 800, const Color(0x99FFFFFF)))),
         ]),
         Text(
@@ -557,7 +561,7 @@ class BadgesScreen extends StatelessWidget {
             const SizedBox(height: 14),
             if (!p.pro && hints)
               GestureDetector(
-                onTap: () => openPaywall(context),
+                onTap: () => openPaywall(context, 'badges'),
                 child: Panel(
                   color: const Color(0xFFFFF3D1),
                   border: const Color(0xFFFFDC85),
@@ -608,7 +612,7 @@ class BadgesScreen extends StatelessWidget {
 
   void _open(BuildContext context, Medal m, bool earned, bool proLocked) {
     if (proLocked) {
-      openPaywall(context);
+      openPaywall(context, 'badges');
       return;
     }
     Audio.tap();
@@ -649,7 +653,7 @@ class WeakSpotsSection extends StatelessWidget {
     final p = Progress.i;
     if (!p.pro) {
       return GestureDetector(
-        onTap: () => openPaywall(context),
+        onTap: () => openPaywall(context, 'badges'),
         child: Panel(
           raised: false,
           radius: Corners.card,

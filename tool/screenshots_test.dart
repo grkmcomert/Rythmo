@@ -68,18 +68,23 @@ List<String> _names(String lang) => switch (lang.split('-').first) {
     };
 
 Future<void> _fonts(String lang) async {
-  final chineseFont = switch (lang) {
+  final primaryFont = switch (lang) {
     'ja' => 'NotoSansJP',
     'zh-Hans' => 'NotoSansSC',
     'zh-Hant' => 'NotoSansTC',
+    // Nunito'da yalnızca birkaç Yunan harfi var (μ, Σ): karışık yüz çıkmasın.
+    'el' => 'NotoSans',
     _ => null,
   };
   // The Windows test engine can replace some Han glyphs with boxes when CJK
   // is only a fallback. Use the regional face as the primary font in captures.
-  final primary = chineseFont == null
+  final primary = primaryFont == null
       ? rootBundle.load('assets/fonts/Nunito.ttf')
-      : File('build/fonts/$chineseFont.ttf').readAsBytes().then(ByteData.sublistView);
-  await (FontLoader('Nunito')..addFont(primary)).load();
+      : File('build/fonts/$primaryFont.ttf').readAsBytes().then(ByteData.sublistView);
+  final nunito = FontLoader('Nunito')..addFont(primary);
+  final bold = File('build/fonts/$primaryFont-Bold.ttf');
+  if (bold.existsSync()) nunito.addFont(Future.value(ByteData.sublistView(bold.readAsBytesSync())));
+  await nunito.load();
   final root = Platform.environment['FLUTTER_ROOT'] ??
       (Directory('C:/Users/grkm/AppData/Local/RythmoFlutterSDK/flutter').existsSync()
           ? 'C:/Users/grkm/AppData/Local/RythmoFlutterSDK/flutter'
@@ -89,9 +94,14 @@ Future<void> _fonts(String lang) async {
   // Latin dışı yazılar: build/fonts/<Aile>.ttf (Lang'e göre sıralanan kFontFallback aileleri).
   final dir = Directory('build/fonts');
   if (dir.existsSync()) {
+    // <Aile>-Bold.ttf varsa aynı aileye kalın yüz olarak eklenir; yoksa başlıklar ince görünür.
+    final loaders = <String, FontLoader>{};
     for (final f in dir.listSync().whereType<File>().where((f) => f.path.endsWith('.ttf'))) {
-      final fam = f.uri.pathSegments.last.replaceAll('.ttf', '');
-      await (FontLoader(fam)..addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())))).load();
+      final fam = f.uri.pathSegments.last.replaceAll('.ttf', '').replaceAll('-Bold', '');
+      loaders.putIfAbsent(fam, () => FontLoader(fam)).addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())));
+    }
+    for (final l in loaders.values) {
+      await l.load();
     }
   }
 }
@@ -148,8 +158,7 @@ Future<ui.Image> _shoot(WidgetTester tester, GlobalKey key) async {
 final _bgPaint = Paint()..shader = ui.Gradient.linear(Offset.zero, const Offset(_w, _h), const [Color(0xFFFF7A90), Color(0xFFE02F58)]);
 
 /// Başlık ve alt başlığı çizer; alt başlığın bittiği yükseklikle döner.
-/// [maxBottom] verilirse yazı o çizgiyi geçmeyecek kadar küçülür.
-double _paintCaption(Canvas c, (String, String) caption, {required bool rtl, double? maxBottom}) {
+double _paintCaption(Canvas c, (String, String) caption, {required bool rtl}) {
   TextPainter text(String s, double size, int weight, Color color) => TextPainter(
         text: TextSpan(
           text: s,
@@ -167,42 +176,12 @@ double _paintCaption(Canvas c, (String, String) caption, {required bool rtl, dou
     }
     return text(s, wrapped * _k, weight, color);
   }
-  for (var shrink = 1.0;; shrink -= .05) {
-    final title = fit(caption.$1, 100 * shrink, 80 * shrink, 88 * shrink, 900, Colors.white);
-    final sub = fit(caption.$2, 54 * shrink, 42 * shrink, 46 * shrink, 800, const Color(0xEEFFFFFF));
-    final subTop = 130 * _k + title.height + 24 * _k;
-    final bottom = subTop + sub.height;
-    if (maxBottom != null && bottom > maxBottom && shrink > .6) continue;
-    title.paint(c, Offset((_w - title.width) / 2, 130 * _k));
-    sub.paint(c, Offset((_w - sub.width) / 2, subTop));
-    return bottom;
-  }
-}
-
-/// Eski bir mağaza görselinin (ör. 02.jpg) başlığını yeni metin ve düzenle yeniden yazar; cihaz kısmı olduğu gibi kalır.
-Future<void> _recaption(String src, (String, String) caption, String path, {required bool rtl}) async {
-  final codec = await ui.instantiateImageCodec(File(src).readAsBytesSync());
-  final old = (await codec.getNextFrame()).image;
-  final px = (await old.toByteData(format: ui.ImageByteFormat.rawRgba))!;
-  // Ortadaki sütunda cihaz çerçevesinin (koyu mor) başladığı satır.
-  var frameTop = 0;
-  for (var y = 0; y < old.height ~/ 2; y++) {
-    final i = (y * old.width + old.width ~/ 2) * 4;
-    if (px.getUint8(i) < 60 && px.getUint8(i + 1) < 45 && px.getUint8(i + 2) < 60) {
-      frameTop = y;
-      break;
-    }
-  }
-  final rec = ui.PictureRecorder();
-  final c = Canvas(rec);
-  c.drawImage(old, Offset.zero, Paint());
-  c.drawRect(Rect.fromLTWH(0, 0, _w, frameTop - 1), _bgPaint);
-  _paintCaption(c, caption, rtl: rtl, maxBottom: frameTop - 60 * _k);
-  final img = await rec.endRecording().toImage(_w.toInt(), _h.toInt());
-  final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
-  File(path)
-    ..createSync(recursive: true)
-    ..writeAsBytesSync(bytes!.buffer.asUint8List());
+  final title = fit(caption.$1, 100, 80, 88, 900, Colors.white);
+  final sub = fit(caption.$2, 54, 42, 46, 800, const Color(0xEEFFFFFF));
+  final subTop = 130 * _k + title.height + 24 * _k;
+  title.paint(c, Offset((_w - title.width) / 2, 130 * _k));
+  sub.paint(c, Offset((_w - sub.width) / 2, subTop));
+  return subTop + sub.height;
 }
 
 /// Pazarlama karesi: üstte başlık, altta yuvarlatılmış köşeli uygulama ekranı.
@@ -303,7 +282,18 @@ void main() {
         return _shoot(tester, key);
       }
 
+      // Karelerde görünen bütün yazılar (çeviri denetimi için): build/screenshots/<yerel>/<n>.txt
+      void dumpTexts(int position) {
+        final texts = <String>{
+          for (final e in find.byType(RichText).evaluate()) (e.widget as RichText).text.toPlainText(includePlaceholders: false),
+        };
+        File('build/screenshots/$store/$_prefix$position.txt')
+          ..createSync(recursive: true)
+          ..writeAsStringSync(texts.join('\n'));
+      }
+
       Future<void> save(int position, (String, String) caption, ui.Image shot) async {
+        dumpTexts(position);
         try {
           await tester.runAsync(() => _compose(shot, caption, 'build/screenshots/$store/$_prefix$position.png', rtl: Lang.i.rtl));
         } finally {
@@ -311,20 +301,21 @@ void main() {
         }
       }
 
-      if (_onlyShot == 3) {
-        await save(3, caption('monitor'), await show(RhythmDetailScreen(r: rhythmById('vt')!), textScale: 0.88));
-        await tester.pumpWidget(const SizedBox());
-        await tester.pump(const Duration(seconds: 3));
-        return;
-      }
-
-      if (_onlyShot == 5) {
-        final field = await show(RhythmDetailScreen(r: rhythmById('vf')!), textScale: 0.88, topInset: 30, then: () async {
-          await tester.tap(find.text(t('Sahada', 'Field')).hitTestable());
-          await tester.pump();
-          expect(find.text(t('Sahada ne yapılır?', 'What do you do in the field?')).hitTestable(), findsOneWidget);
-        });
-        await save(5, caption('field'), field);
+      // Anlatım sayfalarına göz atmak için (mağazaya gitmez): --dart-define=SHOT=99
+      if (_onlyShot == 99) {
+        for (final id in [kUnits[0].allLessons[0].id, kUnits[0].allLessons[1].id, 'r_af', 'r_flutter', 'r_vt'].where((id) => kAllLessons.any((l) => l.id == id))) {
+          for (var page = 0; page < 9; page++) {
+            var teaching = true;
+            final shot = await show(LessonScreen(lesson: kAllLessons.firstWhere((l) => l.id == id)), textScale: 0.92, then: () async {
+              for (var i = 0; i < page && teaching; i++) {
+                teaching = await nextDemoPage(tester);
+              }
+            });
+            if (teaching) await tester.runAsync(() => _compose(shot, caption('learn'), 'build/teach/${id}_$page.png', rtl: false));
+            shot.dispose();
+            if (!teaching) break;
+          }
+        }
         await tester.pumpWidget(const SizedBox());
         await tester.pump(const Duration(seconds: 3));
         return;
@@ -353,10 +344,12 @@ void main() {
         ..clear()
         ..addAll(sampleStars);
 
-      // 2. görsel (Kalbin elektriksel yolu / ilk ders): her dilde gerçek uygulama ekranından çekilir.
-      await save(2, caption('heart'), await show(LessonScreen(lesson: kUnits[0].allLessons.first), textScale: 0.92));
-
-      await save(3, caption('monitor'), await show(RhythmDetailScreen(r: rhythmById('vt')!), textScale: 0.88));
+      // Sıra (kullanıcının seçtiği): ders yolu, kalp odacıkları, soru, ritim dersi, vaka, atlas, saha, ödül.
+      // Google Play ilk 8'i alır; App Store'da 9 ve 10 da var.
+      Lesson byId(String id) => kAllLessons.firstWhere((l) => l.id == id);
+      await save(2, caption('chambers'), await show(LessonScreen(lesson: byId('c_kalp')), textScale: 0.92));
+      await save(4, caption('rhythm'), await show(LessonScreen(lesson: byId('r_af')), textScale: 0.92));
+      await save(9, caption('monitor'), await show(RhythmDetailScreen(r: rhythmById('vt')!), textScale: 0.88));
 
       final flutterLesson = kAllLessons.firstWhere((l) => l.id == 'r_flutter');
       final flutterName = rhythmById('flutter')!.name;
@@ -385,14 +378,14 @@ void main() {
         await checkAnswer();
         expect(find.text(t('DEVAM', 'CONTINUE')).hitTestable(), findsOneWidget);
       });
-      await save(4, caption('quiz'), quiz);
+      await save(3, caption('quiz'), quiz);
 
       final field = await show(RhythmDetailScreen(r: rhythmById('vf')!), textScale: 0.88, topInset: 30, then: () async {
         await tester.tap(find.text(t('Sahada', 'Field')).hitTestable());
         await tester.pump();
         expect(find.text(t('Sahada ne yapılır?', 'What do you do in the field?')).hitTestable(), findsOneWidget);
       });
-      await save(5, caption('field'), field);
+      await save(7, caption('field'), field);
 
       Future<ui.Image> captureCase() async {
         final study = caseById('tachy')!;
@@ -432,15 +425,13 @@ void main() {
       final caseShot = kCaseLangs.contains(lang)
           ? await captureCase()
           : (await tester.runAsync(() => decodeImageFromList(englishCase!)))!;
-      await save(6, caption('cases'), caseShot);
-      await save(7, caption('atlas'), await show(const HomeShell(initialTab: 1)));
+      await save(5, caption('cases'), caseShot);
+      await save(6, caption('atlas'), await show(const HomeShell(initialTab: 1)));
 
       final lesson = kAllLessons.firstWhere((l) => l.id == 'r_vt');
       final u = unitOf(lesson);
       await save(8, caption('rewards'), await show(ResultScreen(lesson: lesson, stars: 3, xp: 36, accuracy: 100, color: u.color, dark: u.dark, showStars: true)));
 
-      // Rozet koleksiyonu: kazanılanlar renkli, sıradakiler soluk.
-      await save(9, caption('badges'), await show(const BadgesScreen()));
       await save(10, caption('ranks'), await show(const HomeShell(initialTab: 3)));
 
       // Abonelik incelemesi için Pro ekranı (ham, çerçevesiz): yalnızca en-US ve tr. Fiyatlar örnek; mağazada SDK'dan gelir.

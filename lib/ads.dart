@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'config.dart';
 import 'state.dart';
+import 'usage.dart';
 
 /// AdMob: banner (alt çubuğun üstünde) ve ödüllü geçiş reklamı (kullanıcı onayıyla).
 /// Rhythmo Pro üyelerine hiçbir reklam gösterilmez ve yüklenmez.
@@ -46,6 +47,15 @@ class Ads extends ChangeNotifier {
     await _refreshPrivacyOptions();
   }
 
+  /// Google'ın onay servisi kullanıcının bölgesini bilir: kullanım ölçümü de izin kararını buna göre verir.
+  Future<void> _tellUsageRegion() async {
+    try {
+      final s = await ConsentInformation.instance.getConsentStatus();
+      if (s == ConsentStatus.unknown) return;
+      await Usage.i.setRegion(mustAsk: s != ConsentStatus.notRequired);
+    } catch (_) {}
+  }
+
   /// Önce AB kullanıcıları için onay formu (UMP), iOS'ta izleme izni (ATT), sonra reklam SDK'sı.
   /// Pro üye reklam görmediği için hiçbir izin sorulmaz.
   Future<void> init() async {
@@ -66,6 +76,7 @@ class Ads extends ChangeNotifier {
       );
       await done.future.timeout(const Duration(seconds: 12), onTimeout: () {});
     } catch (_) {}
+    await _tellUsageRegion();
     await _refreshPrivacyOptions();
     await _askTracking();
     try {

@@ -1,0 +1,27 @@
+Lihat strip EKG bergerak di monitor, kenali irama jantungnya, lalu pahami petunjuk yang mengarah ke jawaban. Rhythmo adalah aplikasi belajar EKG dan ECG bergaya gim yang menggabungkan pelajaran singkat, kuis interpretasi aritmia dengan pembahasan, atlas 34 irama, serta simulasi kasus klinis berbasis protokol resusitasi 2025/2026. Mulai dari dasar atau ulangi pola yang masih sering tertukar.
+
+BACA STRIP EKG DALAM 5 LANGKAH
+• Pahami kotak pada kertas EKG dan jalur listrik jantung. Hitung frekuensi jantung lalu temukan gelombang P, kompleks QRS, dan gelombang T langsung pada strip.
+• Periksa frekuensi, keteraturan, gelombang P, interval PR, dan lebar QRS secara sistematis. Susun urutan pemeriksaan, ukur langsung pada strip, dan gunakan langkah yang sama saat menjawab kuis.
+• Baca pembahasan setelah setiap jawaban agar langsung tahu ciri elektrokardiogram mana yang perlu diperhatikan.
+
+ATLAS 34 IRAMA JANTUNG DENGAN ANIMASI
+Putar strip monitor simulasi yang bergerak. Bandingkan pola mirip secara berdampingan, seperti fibrilasi atrium dan flutter atrium, serta lihat variasi irama. Pelajari irama sinus, atrium, sambungan AV, dan ventrikel, hingga henti jantung, blok AV, dan irama pacu jantung. Setiap kartu atlas memuat ciri pengenal, mekanisme, kemungkinan penyebab, temuan pasien, catatan penanganan klinis, dan rujukan.
+
+7 SIMULASI KASUS KLINIS & PROTOKOL RESUSITASI 2025/2026
+Ikuti kondisi pasien simulasi dan strip EKG di monitor yang berubah pada setiap tahap. Latih pengambilan keputusan sesuai protokol resusitasi regional 2025/2026 (ACLS & BLS) untuk henti jantung dengan irama yang dapat atau tidak dapat diberi kejut, takikardia kompleks sempit dan lebar, fibrilasi atrium cepat, torsades de pointes, serta bradikardia dengan blok AV. Setiap langkah disertai penjelasan jelas.
+
+PILIH CARA LATIHANMU
+• Kerjakan soal campuran atau fokus pada irama cepat, lambat, tidak teratur, blok jantung, QRS lebar, dan pengenalan irama yang dapat diberi kejut.
+• Coba Irama Hari Ini dari satu strip, ulangi soal yang keliru secara berkala, dan gunakan kartu saku untuk meninjau ulang ciri utama aritmia.
+• Di mode ujian, jawab 20 soal dalam 12 menit tanpa petunjuk, lalu evaluasi hasilmu.
+
+BELAJAR SERU DENGAN MODE 60 DETIK, STREAK & LIGA
+Kenali sebanyak mungkin irama jantung dalam 60 detik. Bangun kombo jawaban benar berturut-turut, kumpulkan XP, bintang, dan lencana. Selesaikan misi harian untuk meraih peti hadiah, jaga streak belajar setiap hari, dan naik peringkat dari liga Perunggu hingga Berlian setiap pekan. Tersedia dalam 37 bahasa.
+
+Dirancang untuk mahasiswa kedokteran, mahasiswa keperawatan, perawat IGD/ICU, paramedis, dan siapa pun yang ingin mahir membaca EKG/ECG. Rhythmo ditujukan untuk edukasi dan simulasi.
+
+Rhythmo bukan alat kesehatan dan tidak mendiagnosis, mengobati, menyembuhkan, atau mencegah penyakit apa pun. Untuk saran medis, diagnosis, atau pengobatan, konsultasikan dengan tenaga kesehatan.
+
+Kebijakan Privasi: https://grkmcomert.github.io/rythmo/privacy.html
+Ketentuan Penggunaan (EULA): https://play.google.com/about/play-terms/

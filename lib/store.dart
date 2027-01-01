@@ -6,6 +6,7 @@ import 'ads.dart';
 import 'config.dart';
 import 'l10n.dart';
 import 'state.dart';
+import 'usage.dart';
 
 /// RevenueCat aboneliklerinin tek merkezi. Pro durumu buradan [Progress.pro]'ya yazılır.
 /// RevenueCat panelinde: entitlement = "ritmo_pro", current offering içinde
@@ -170,13 +171,13 @@ class Store extends ChangeNotifier {
   String _errorText(PurchasesErrorCode code) => switch (code) {
         PurchasesErrorCode.networkError || PurchasesErrorCode.offlineConnectionError =>
           t('İnternet bağlantını kontrol et ve tekrar dene.', 'No internet connection. Connect and try again.'),
-        PurchasesErrorCode.purchaseNotAllowedError =>
+        PurchasesErrorCode.purchaseNotAllowedError when Cfg.isIos =>
           t('Bu cihazda satın alma izni kapalı (Ekran Süresi > İçerik Kısıtlamaları).', 'Purchases are not allowed on this device (Screen Time > Content Restrictions).'),
         PurchasesErrorCode.paymentPendingError =>
           t('Ödeme onay bekliyor. Onay gelir gelmez Pro açılır.', 'The payment is pending. Pro unlocks automatically once it is approved.'),
         PurchasesErrorCode.productAlreadyPurchasedError =>
           t('Bu ürün zaten satın alınmış. "Satın alımları geri yükle"ye dokun.', 'You already own this. Tap "Restore purchases".'),
-        PurchasesErrorCode.storeProblemError =>
+        PurchasesErrorCode.storeProblemError when Cfg.isIos =>
           t('App Store şu an yanıt vermiyor. Biraz sonra tekrar dene.', 'The App Store is not responding right now. Please try again shortly.'),
         _ => t('İşlem tamamlanamadı. Tekrar dene.', 'The purchase could not be completed. Please try again.'),
       };
@@ -187,9 +188,12 @@ class Store extends ChangeNotifier {
     busy = true;
     message = null;
     notifyListeners();
+    final plan = {'plan': p.packageType.name};
+    Usage.i.log('pro_tap', plan);
     try {
       final result = await Purchases.purchase(PurchaseParams.package(p));
       _apply(result.customerInfo);
+      if (isPro) Usage.i.log('pro_start', plan);
     } on PlatformException catch (e) {
       final code = PurchasesErrorHelper.getErrorCode(e);
       if (code != PurchasesErrorCode.purchaseCancelledError) message = _errorText(code);

@@ -9,6 +9,7 @@ import 'firebase_options.dart';
 import 'l10n.dart';
 import 'protocols.dart';
 import 'state.dart';
+import 'usage.dart';
 
 class BoardEntry {
   BoardEntry(this.uid, this.name, this.xp, this.streak, {this.pro = false});
@@ -85,6 +86,7 @@ class Cloud {
       if (Firebase.apps.isEmpty) {
         await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform).timeout(_net);
       }
+      unawaited(Usage.i.firebaseReady());
       if (FirebaseAuth.instance.currentUser == null) {
         await FirebaseAuth.instance.signInAnonymously().timeout(_net);
       }
@@ -426,7 +428,27 @@ class Cloud {
   static final Map<bool, DateTime> _fetched = {};
   static Future<void>? _prefetching;
 
-  static List<BoardEntry>? cachedRows(bool weekly) => _rows[weekly];
+  /// Kullanıcının bildirip gizlediği oyuncular (bu cihazda).
+  static final Set<String> _blocked = {};
+  static const _blockedKey = 'blockedPlayers';
+
+  static List<BoardEntry>? cachedRows(bool weekly) => _rows[weekly]?.where((e) => !_blocked.contains(e.uid)).toList();
+
+  /// Uygunsuz adı bildirir ve o oyuncuyu bu cihazda gizler. Bildirim, sunucuda bildirenin
+  /// kendi players/{uid} belgesindeki `reports` listesine yazılır (bakılacak yer: ADMIN.md).
+  static Future<void> report(BoardEntry e) async {
+    _blocked.add(e.uid);
+    boardVersion.value++;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setStringList(_blockedKey, _blocked.toList());
+      final id = uid;
+      if (id == null) return;
+      await FirebaseFirestore.instance.collection('players').doc(id).set({
+        'reports': FieldValue.arrayUnion([{'target': e.uid, 'name': e.name}]),
+      }, SetOptions(merge: true)).timeout(_write);
+    } catch (_) {}
+  }
   static int? cachedRank(bool weekly) => _ranks[weekly];
   static DateTime? fetchedAt(bool weekly) => _fetched[weekly];
 
@@ -435,6 +457,7 @@ class Cloud {
   static Future<void> _loadBoardCache() async {
     try {
       final prefs = await SharedPreferences.getInstance();
+      _blocked.addAll(prefs.getStringList(_blockedKey) ?? const []);
       for (final weekly in const [true, false]) {
         final list = prefs.getStringList(_cacheKey(weekly));
         if (list == null || list.length < 2) continue;

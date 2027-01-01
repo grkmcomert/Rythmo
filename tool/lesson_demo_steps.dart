@@ -51,3 +51,18 @@ Future<void> selectDemoAnswer(WidgetTester tester) async {
     await tester.pump();
   }
 }
+
+/// Bir anlatım sayfası ilerler; sıradaki ekran soruysa false döner.
+Future<bool> nextDemoPage(WidgetTester tester) async {
+  final labels = {
+    t('DEVAM', 'CONTINUE'),
+    t('SORULARA GEÇ', 'CONTINUE TO QUESTIONS'),
+    t('ANLADIM, BAŞLAYALIM', 'GOT IT, LET’S GO'),
+  };
+  final next = find.byWidgetPredicate((widget) => widget is Text && labels.contains(widget.data)).hitTestable();
+  if (next.evaluate().isEmpty) return false;
+  await tester.tap(next.first);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 600));
+  return find.text(t('KONTROL ET', 'CHECK')).evaluate().isEmpty;
+}

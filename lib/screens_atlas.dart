@@ -187,7 +187,7 @@ class _AtlasTile extends StatelessWidget {
         onTap: () async {
           // Sinüs ritimleri ücretsiz; diğerleri Pro ama listede belirtilmez, dokununca paywall açılır.
           if (!Progress.i.pro && !_freeAtlasRhythms.contains(r.id)) {
-            await openPaywall(context);
+            await openPaywall(context, 'atlas');
             if (!context.mounted || !Progress.i.pro) return;
           } else {
             Audio.tap();
@@ -785,7 +785,7 @@ class _FieldPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: canRead ? null : () => openPaywall(context),
+      onTap: canRead ? null : () => openPaywall(context, 'atlas_section'),
       child: _SectionCard(
         title: t('Sahada ne yapılır?', 'What do you do in the field?'),
         icon: Icons.medical_services_rounded,

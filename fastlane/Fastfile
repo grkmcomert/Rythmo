@@ -6,6 +6,10 @@
 #                                 ipad_01.jpg–10.jpg iPad 13"   (2048×2732)
 # deliver cihaz türünü görselin boyutundan anlar; iPad ve iPhone setleri ayrı ayrı yüklenir.
 # Apple Silicon Mac'ler iPad setini gösterir, Mac için ayrı görsel gerekmez.
+#   fastlane android listing      Google Play: 42 dilin yazıları ve görselleri (fastlane/play/<dil>); meta:false yalnız görseller
+#   fastlane android release      Google Play: dahili teste AAB + mağaza sayfası (Codemagic çalıştırır)
+#   fastlane android listing dene:true  göndermeden dener
+# Google anahtarı: SUPPLY_JSON_KEY_DATA (içerik) ya da SUPPLY_JSON_KEY (dosya yolu); yoksa İndirilenler'deki rythmo-*.json. Depoya KOYMA.
 # Anahtar: APP_STORE_CONNECT_KEY_IDENTIFIER, APP_STORE_CONNECT_ISSUER_ID, APP_STORE_CONNECT_PRIVATE_KEY.
 # İncelemeye GÖNDERMEZ.
 
@@ -47,6 +51,84 @@ platform :ios do
       run_precheck_before_submit: false,
       ignore_language_directory_validation: true,
       force: true,
+    )
+  end
+end
+
+platform :android do
+  PAKET = "com.grkmcomert.rythmo"
+
+  # Codemagic'te anahtarın içeriği SUPPLY_JSON_KEY_DATA'dadır; bilgisayarda dosya yolu kullanılır.
+  def play_key
+    return { json_key_data: ENV["SUPPLY_JSON_KEY_DATA"] } unless ENV["SUPPLY_JSON_KEY_DATA"].to_s.empty?
+    key = ENV["SUPPLY_JSON_KEY"] || Dir[File.join(Dir.home.tr("\\", "/"), "Downloads/rythmo-*.json")].first
+    UI.user_error!("Google anahtarı bulunamadı (SUPPLY_JSON_KEY_DATA ya da SUPPLY_JSON_KEY)") unless key
+    { json_key: key }
+  end
+
+  desc "Play'deki en büyük sürüm kodunu dosyaya yazar"
+  lane :kod do |options|
+    codes = %w[internal alpha beta production].flat_map do |track|
+      google_play_track_version_codes(package_name: PAKET, track: track, **play_key)
+    rescue StandardError => e
+      raise unless e.message =~ /not found|notFound/i
+      []
+    end
+    File.write(options[:dosya], codes.map(&:to_i).max.to_i.to_s)
+  end
+
+  desc "Google Play dahili testine yeni sürüm (Shorebird'ün ürettiği AAB) ve mağaza sayfası"
+  lane :release do |options|
+    aab = File.expand_path("../build/app/outputs/bundle/release/app-release.aab", __dir__)
+    UI.user_error!("AAB bulunamadı: önce Codemagic derlemeli") unless File.exist?(aab)
+    gonder = lambda do |durum|
+      upload_to_play_store(
+        package_name: PAKET,
+        **play_key,
+        aab: aab,
+        track: "internal",
+        release_status: durum,
+        metadata_path: File.expand_path("play", __dir__),
+        skip_upload_metadata: true,
+        skip_upload_images: true,
+        skip_upload_screenshots: true,
+        validate_only: options[:dene].to_s == "true",
+      )
+    end
+    begin
+      gonder.call("completed")
+    rescue StandardError => e
+      # Uygulama Play'de hiç yayınlanmadıysa Google yalnızca taslak sürüme izin verir.
+      raise unless e.message.include?("draft app")
+      gonder.call("draft")
+      UI.important("Sürüm TASLAK olarak yüklendi: Play Console > Dahili test'ten yayınla.")
+    end
+    listing(dene: options[:dene], images: options[:images], shots: options[:shots]) unless options[:sayfa].to_s == "false"
+  end
+
+  desc "Google Play mağaza sayfası: yazılar ve görseller (sürüm göndermez)"
+  lane :listing do |options|
+    root = options[:klasor] || File.expand_path("play", __dir__)
+    # 7 inç tablet, 10 inçlik görselleri kullanır (kopyalar git'e girmez)
+    Dir[File.join(root, "*/images/tenInchScreenshots")].each do |ten|
+      seven = ten.sub("tenInch", "sevenInch")
+      FileUtils.mkdir_p(seven)
+      Dir[File.join(ten, "*.jpg")].each { |f| FileUtils.cp(f, seven) }
+    end
+    upload_to_play_store(
+      package_name: PAKET,
+      **play_key,
+      metadata_path: root,
+      track: "internal",
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      skip_upload_metadata: options[:meta].to_s == "false",
+      skip_upload_images: options[:images].to_s == "false",
+      skip_upload_screenshots: options[:shots].to_s == "false",
+      sync_image_upload: true,
+      changes_not_sent_for_review: options[:incelemeye].to_s != "true",
+      validate_only: options[:dene].to_s == "true",
     )
   end
 end

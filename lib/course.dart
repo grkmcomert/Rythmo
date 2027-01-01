@@ -1784,7 +1784,6 @@ List<TeachPage> _conceptBase(String id) {
       return [
         TeachPage(
           t('Süreyi nasıl ölçersin?', 'The ECG paper is a map'),
-          image: lessonArt('calipers'),
           [
             t('Parmağını soldan sağa kaydırdığında zaman ilerler. Yukarı doğru çıktığında ise sinyalin yüksekliğini, yani voltajı ölçersin.', 'Time runs from left to right, electrical strength (voltage) goes up and down. The heart draws its path across this map.'),
             t('Yan yana iki kalın çizgi arasına bak. Arada beş küçük kare var. Bu beşinin toplamı bir büyük kare.', 'Small squares come in groups of 5. A square with thick edges is a large square: 5 small = 1 large.'),

@@ -4644,6 +4644,66 @@
     "ctx": "weekly league name"
   },
   {
+    "k": "20c01067",
+    "en": "Updating the app",
+    "tr": "Güncelleme yapılıyor",
+    "ctx": "screens_update.dart: title while an update downloads at launch"
+  },
+  {
+    "k": "2b0cf66c",
+    "en": "Just a moment, please.",
+    "tr": "Lütfen biraz bekle.",
+    "ctx": "screens_update.dart: under \"Updating the app\""
+  },
+  {
+    "k": "78ac4b01",
+    "en": "{0} MB left",
+    "tr": "{0} MB kaldı",
+    "ctx": "screens_update.dart: download size remaining, e.g. 3.2"
+  },
+  {
+    "k": "20115913",
+    "en": "Update complete",
+    "tr": "Güncelleme tamamlandı",
+    "ctx": "screens_update.dart: title when the update is downloaded"
+  },
+  {
+    "k": "1ef45a4e",
+    "en": "Restarting the app…",
+    "tr": "Uygulama yeniden başlatılıyor…",
+    "ctx": "screens_update.dart: under \"Update complete\""
+  },
+  {
+    "k": "703a3d00",
+    "en": "Help us improve Rhythmo?",
+    "tr": "Rhythmo’yu birlikte geliştirelim mi?",
+    "ctx": "screens_usage.dart: title of the usage-measurement question (Europe)"
+  },
+  {
+    "k": "1043a415",
+    "en": "Knowing which lessons you finish and which screens you open helps us make the app better. We use Google Analytics for this. We never send your name or your answers. You can change your mind anytime in Profile.",
+    "tr": "Hangi dersleri bitirdiğini ve hangi ekranları açtığını bilirsek uygulamayı daha iyi hale getirebiliriz. Bunun için Google Analytics kullanıyoruz. Adını ve sorulara verdiğin cevapları göndermiyoruz. Kararını istediğin zaman Profil’den değiştirebilirsin.",
+    "ctx": "screens_usage.dart: text of the usage-measurement question"
+  },
+  {
+    "k": "40a195d2",
+    "en": "ALLOW",
+    "tr": "İZİN VER",
+    "ctx": "screens_usage.dart: button: accept usage measurement"
+  },
+  {
+    "k": "b3da356e",
+    "en": "DON’T ALLOW",
+    "tr": "İZİN VERME",
+    "ctx": "screens_usage.dart: button: decline usage measurement"
+  },
+  {
+    "k": "bc246872",
+    "en": "Share usage statistics",
+    "tr": "Kullanım istatistiklerini paylaş",
+    "ctx": "screens_profile.dart: Profile settings switch"
+  },
+  {
     "k": "ce3cf401",
     "en": "Used to show you more relevant ads in the free version; the app works the same if you decline.",
     "tr": "Ücretsiz sürümde sana daha ilgili reklamlar göstermek için kullanılır; izin vermesen de uygulama aynen çalışır.",

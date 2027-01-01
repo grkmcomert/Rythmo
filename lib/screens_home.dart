@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart' show kDebugMode, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'ads.dart';
+import 'app_update.dart';
 import 'audio.dart';
 import 'cloud.dart';
 import 'config.dart';
@@ -22,9 +23,12 @@ import 'screens_game.dart';
 import 'screens_lesson.dart';
 import 'screens_pro.dart';
 import 'screens_profile.dart';
+import 'screens_update.dart';
+import 'screens_usage.dart';
 import 'state.dart';
 import 'synth.dart';
 import 'theme.dart';
+import 'usage.dart';
 
 Route<T> fadeRoute<T>(Widget page) => PageRouteBuilder<T>(
       transitionDuration: const Duration(milliseconds: 450),
@@ -50,11 +54,24 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     _t = Timer(const Duration(milliseconds: 2700), _go);
   }
 
-  void _go() {
+  // Güncelleme kontrolü açılış ekranıyla birlikte başlar; yanıt gecikirse uygulama yine açılır.
+  final Future<bool> _update = AppUpdate.i.needed();
+
+  Future<void> _go() async {
+    final update = await _update;
     if (!mounted) return;
+    final nav = Navigator.of(context);
+    if (update) {
+      nav.pushReplacement(fadeRoute(UpdateScreen(update: AppUpdate.i, onContinue: () => _enter(nav))));
+    } else {
+      _enter(nav);
+    }
+  }
+
+  static void _enter(NavigatorState nav) {
     Audio.startMusic();
     final ready = Progress.i.welcomed && Progress.i.name.isNotEmpty;
-    Navigator.of(context).pushReplacement(fadeRoute(ready ? const HomeShell() : const WelcomeScreen()));
+    nav.pushReplacement(fadeRoute(ready ? const HomeShell() : const WelcomeScreen()));
   }
 
   @override
@@ -176,6 +193,7 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
     }
     await Progress.i.setName(_c.text);
     await Progress.i.setFlag('welcomed', true);
+    Usage.i.log('welcome_done');
     Cloud.sync();
     if (!mounted) return;
     Navigator.of(context).pushReplacement(fadeRoute(const HomeShell()));
@@ -259,6 +277,8 @@ class _HomeShellState extends State<HomeShell> {
       }
       // Cihaz ülkesinden resüsitasyon kılavuzu bulunamadıysa ülkesini bir kez sor.
       await askProtocolCountry(context);
+      if (!mounted) return;
+      await askUsage(context);
       if (!mounted) return;
       // Seri koruma devreye girdiyse ya da lig değiştiyse haber ver.
       await showStartupNotices(context);
@@ -387,7 +407,7 @@ class _ProNavItem extends StatelessWidget {
         label: 'Pro',
         on: false,
         idle: const Color(0xFF9A6A00),
-        onTap: () => openPaywall(context),
+        onTap: () => openPaywall(context, 'pro_tab'),
       );
 }
 
@@ -452,11 +472,13 @@ Future<void> askProPin(BuildContext context) async {
   ));
 }
 
-const _proPin = '3333';
+/// Mağaza incelemecisi için derlemede verilen kod (--dart-define-from-file=inceleme_kodu.json, depoya girmez).
+const _reviewCode = String.fromEnvironment('REVIEW_CODE');
+const _proPin = _reviewCode == '' ? '3333' : _reviewCode;
 
-/// Gizli PIN yalnızca geliştirme sürümünde (debug) ya da --dart-define=PRO_PIN=true ile derlenince çalışır.
+/// PIN yalnızca geliştirme sürümünde (debug) ya da REVIEW_CODE verilerek derlenince çalışır.
 /// Mağazaya giden release derlemede kapalıdır (Apple 2.3.1: gizli özellik yasak).
-const kProPinEnabled = kDebugMode || bool.fromEnvironment('PRO_PIN');
+const kProPinEnabled = kDebugMode || _reviewCode != '';
 
 /// Denetleyici pencereyle birlikte atılır: kapanış animasyonu sırasında hâlâ kullanılıyor.
 class _PinDialog extends StatefulWidget {
@@ -483,7 +505,7 @@ class _PinDialogState extends State<_PinDialog> {
         autofocus: true,
         obscureText: true,
         keyboardType: TextInputType.number,
-        maxLength: 4,
+        maxLength: _proPin.length,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         onSubmitted: (v) => Navigator.of(context).pop(v),
       ),
@@ -633,7 +655,7 @@ class _PathPageState extends State<PathPage> {
         proLocked: !Progress.i.isDone(l.id) && isProLocked(l) && proHintsVisible,
         onGoPro: () {
           Navigator.of(ctx).pop();
-          openPaywall(context);
+          openPaywall(context, 'locked_lesson');
         },
         onStart: () {
           Navigator.of(ctx).pop();
@@ -997,7 +1019,7 @@ class _BlitzCard extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         if (!Progress.i.pro) {
-          openPaywall(context);
+          openPaywall(context, 'blitz');
           return;
         }
         Audio.tap();
@@ -1047,7 +1069,7 @@ class PracticePage extends StatelessWidget {
     final l = kPractice[i];
     // Alıştırma sekmesinin tamamı Pro; kilit gösterilmez, dokununca paywall açılır.
     if (!Progress.i.pro) {
-      openPaywall(context);
+      openPaywall(context, 'practice');
       return;
     }
     if (!practiceReady(l)) {

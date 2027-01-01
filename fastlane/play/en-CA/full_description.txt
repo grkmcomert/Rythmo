@@ -1,0 +1,29 @@
+Read a moving ECG strip, identify the cardiac rhythm and see why the answer fits while the tracing is still fresh. Rhythmo brings short ECG lessons, arrhythmia quizzes and interactive case simulations into one engaging game—ideal for the minutes between classes, clinical placements, NCLEX prep or ACLS review.
+
+MASTER 5-STEP STRIP READING
+- Start with the ECG grid and the heart’s electrical pathway. Spot the P wave, QRS complex and T wave on moving strips, count squares and calculate heart rate.
+- Use the same 5-step check every time: rate, regularity, P waves, PR interval and QRS width. Order the steps, measure waveforms and apply them to live monitor tracings.
+- Get a clear explanation after every answer so missed clues stick the next time you see them.
+
+EXPLORE THE 34-RHYTHM ATLAS
+- Progress from normal sinus rhythms through atrial, junctional and ventricular arrhythmias, cardiac arrest, AV blocks and paced rhythms.
+- Watch animated monitor strips and compare look-alike rhythms side by side—such as atrial fibrillation vs. atrial flutter, or SVT vs. ventricular tachycardia.
+- Open any rhythm card for diagnostic criteria, causes, clinical signs and field notes aligned with updated 2025/2026 regional resuscitation protocols (including Heart & Stroke / AHA guidelines).
+
+DECIDE THE NEXT STEP IN 7 CLINICAL CASE DRILLS
+Follow simulated patients as vitals and ECG tracings change step by step. Work through shockable and non-shockable cardiac arrest, narrow- and wide-complex tachycardia, rapid AFib, long QT with torsades de pointes and symptomatic bradycardia with heart block—with clear feedback on every decision.
+
+TARGETED PRACTICE & EXAM MODE
+- Practise mixed questions or focus on fast rhythms, slow rhythms and blocks, irregular rhythms, wide QRS or Shock vs. No Shock recognition.
+- Try Rhythm of the Day, reinforce tricky patterns with spaced repetition in Mistake Review, and glance at the Pocket Card for rapid revision.
+- Challenge yourself in hint-free Exam Mode: 20 questions in 12 minutes with full post-exam review.
+
+BUILD A DAILY STUDY HABIT
+Race the clock in 60-Second Mode, chain streaks and combos, earn XP, stars and badges, open daily quest chests and climb weekly leagues from Bronze to Diamond.
+
+Now in 37 languages for students in nursing, medicine and paramedicine, and healthcare learners preparing for NCLEX, ACLS and BLS. Rhythmo is for education and simulation.
+
+Rhythmo is not a medical device and does not diagnose, treat, cure or prevent any medical condition. For medical advice, diagnosis or treatment, consult a healthcare professional.
+
+Privacy Policy: https://grkmcomert.github.io/rythmo/privacy.html
+Terms of Use (EULA): https://play.google.com/about/play-terms/

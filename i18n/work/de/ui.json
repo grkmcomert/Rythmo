@@ -496,7 +496,7 @@
   "e9a9f7f0": "Die heutige Truhe ist offen. Neue Quests in {0}!",
   "6f43bb11": "In der Truhe stecken Bonus-XP plus ein Serienschutz oder ein goldenes Herz.",
   "17ee5409": "Du bist ganz oben! Beende die Woche mit mindestens {0} XP, um in der Diamant-Liga zu bleiben.",
-  "04c70779": "Aufstieg gesichert! Am Wochenende steigst du in die {0} auf.",
+  "04c70779": "Aufstieg gesichert! Am Ende der Woche steigst du in die {0} auf.",
   "bacaf484": "Noch {0} XP diese Woche für die {1}.",
   "d23639ff": "Diese Woche: {0} XP",
   "3cfe3370": "Beendest du die Woche unter {0} XP, steigst du in die {1} ab.",
@@ -824,5 +824,15 @@
   "34a66e58": "0,5 mg alle 3–5 Minuten, maximal 3 mg",
   "164939f8": "Dein Protokoll ist NRR: Bei anhaltend schockbarem Rhythmus beginnen Adrenalin und Amiodaron 1 Minute nach dem 2. Schock. Bei Bradykardie beträgt die Atropindosis 0,5 mg.",
   "31ddb863": "Dein Protokoll ist JRC: Adrenalin nach erfolglosem Schock; bei schockrefraktärem Rhythmus Amiodaron, falls nicht verfügbar Nifekalant oder Lidocain. Bei Bradykardie beträgt die Atropindosis 0,5 mg.",
-  "259820f3": "Dein Protokoll ist KACPR: Adrenalin so bald wie möglich nach dem Schock, Amiodaron oder Lidocain nach dem 2. Schock. Bei Bradykardie beträgt die Atropindosis 1 mg."
+  "259820f3": "Dein Protokoll ist KACPR: Adrenalin so bald wie möglich nach dem Schock, Amiodaron oder Lidocain nach dem 2. Schock. Bei Bradykardie beträgt die Atropindosis 1 mg.",
+  "20c01067": "App wird aktualisiert",
+  "2b0cf66c": "Einen Moment bitte.",
+  "78ac4b01": "Noch {0} MB",
+  "20115913": "Update abgeschlossen",
+  "1ef45a4e": "App wird neu gestartet…",
+  "703a3d00": "Hilfst du uns, Rhythmo besser zu machen?",
+  "1043a415": "Wenn wir wissen, welche Lektionen du abschließt und welche Seiten du öffnest, können wir die App verbessern. Dafür nutzen wir Google Analytics. Deinen Namen und deine Antworten senden wir nie. Du kannst deine Entscheidung jederzeit im Profil ändern.",
+  "40a195d2": "ERLAUBEN",
+  "b3da356e": "NICHT ERLAUBEN",
+  "bc246872": "Nutzungsstatistik teilen"
 }

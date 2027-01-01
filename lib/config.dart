@@ -12,7 +12,7 @@ class Cfg {
 
   /// Android public API key (RevenueCat > Project > API keys > Google Play, "goog_" ile başlar).
   /// Boş bırakılırsa Android'de satın alma kapalı kalır, reklamsız/Pro açılamaz.
-  static const rcGoogle = '';
+  static const rcGoogle = 'goog_jbtBLKMURIQLtlRnrmbFhKzIGIK';
 
   /// RevenueCat'teki entitlement tanımlayıcısı. Pro: entitlements["ritmo_pro"].isActive.
   static const entitlement = 'ritmo_pro';

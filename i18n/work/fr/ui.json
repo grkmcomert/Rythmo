@@ -812,5 +812,15 @@
   "34a66e58": "0,5 mg toutes les 3 à 5 minutes, jusqu’à 3 mg au maximum",
   "164939f8": "Tu suis le protocole NRR : en cas de rythme choquable persistant, l’adrénaline et l’amiodarone débutent 1 minute après le 2e choc. En cas de bradycardie, la dose d’atropine est de 0,5 mg.",
   "31ddb863": "Tu suis le protocole JRC : adrénaline après un choc inefficace ; en cas de rythme réfractaire aux chocs, amiodarone, ou nifékalant ou lidocaïne si indisponible. En cas de bradycardie, la dose d’atropine est de 0,5 mg.",
-  "259820f3": "Tu suis le protocole KACPR : adrénaline dès que possible après le choc, amiodarone ou lidocaïne après le 2e choc. En cas de bradycardie, la dose d’atropine est de 1 mg."
+  "259820f3": "Tu suis le protocole KACPR : adrénaline dès que possible après le choc, amiodarone ou lidocaïne après le 2e choc. En cas de bradycardie, la dose d’atropine est de 1 mg.",
+  "20c01067": "Mise à jour en cours",
+  "2b0cf66c": "Un petit instant, s'il te plaît.",
+  "78ac4b01": "Encore {0} Mo",
+  "20115913": "Mise à jour terminée",
+  "1ef45a4e": "L'appli redémarre…",
+  "703a3d00": "Tu nous aides à améliorer Rhythmo ?",
+  "1043a415": "Savoir quelles leçons tu termines et quels écrans tu ouvres nous aide à améliorer l’appli. Nous utilisons Google Analytics pour cela. Ton nom et tes réponses ne sont jamais envoyés. Tu peux changer d’avis à tout moment dans ton profil.",
+  "40a195d2": "AUTORISER",
+  "b3da356e": "NE PAS AUTORISER",
+  "bc246872": "Partager les statistiques d’utilisation"
 }

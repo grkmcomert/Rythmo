@@ -25,6 +25,7 @@ import 'state.dart';
 import 'strip.dart';
 import 'teach.dart';
 import 'theme.dart';
+import 'usage_events.dart';
 
 part 'first_lesson.dart';
 
@@ -136,6 +137,7 @@ class _LessonScreenState extends State<LessonScreen> {
   void initState() {
     super.initState();
     final l = widget.lesson;
+    logLessonStart(l);
     _plan = rhythmPlan(l) ?? conceptPlan(l);
     _queue = _plan?.questions ?? buildQuestions(l);
     final plan = _plan;
@@ -394,7 +396,7 @@ class _LessonScreenState extends State<LessonScreen> {
               TextButton(
               onPressed: () {
                 Navigator.of(ctx).pop(false);
-                openPaywall(context);
+                openPaywall(context, 'hearts');
               },
               child: Text(t('SINIRSIZ KALP İÇİN PRO', 'GO PRO FOR UNLIMITED HEARTS'), style: ts(13, 900, C.heart, 1, .6)),
             ),
@@ -471,6 +473,7 @@ class _LessonScreenState extends State<LessonScreen> {
     final stars = perfect ? 3 : (_mistakes <= 2 ? 2 : 1);
     final xp = 10 + _answerXp + (perfect ? 10 : 0);
     final record = widget.lesson.kind != LessonKind.practice;
+    final firstTime = !p.isDone(widget.lesson.id);
     final before = earnedMedalIds();
     final levelBefore = p.level;
     final streakBefore = p.shownStreak;
@@ -479,6 +482,7 @@ class _LessonScreenState extends State<LessonScreen> {
     p.questAdd('lessons', 1);
     if (perfect) p.questAdd('perfect', 1);
     await p.finishLesson(widget.lesson.id, stars, xp, record: record);
+    if (record && firstTime) logLessonDone(widget.lesson);
     Cloud.sync();
     // Bugün çalışıldı: bugünkü hatırlatma iptal, seri metni güncellenir. İlk dersten sonra izin sorulur.
     Reminders.askOnce().then((_) => Reminders.schedule());
@@ -1240,7 +1244,7 @@ class _NewMedals extends StatelessWidget {
       // Ücretsiz bölümler bitene kadar rozet kilidini belli etme.
       if (!proHintsVisible) return const SizedBox.shrink();
       return GestureDetector(
-        onTap: () => openPaywall(context),
+        onTap: () => openPaywall(context, 'new_badge'),
         child: Panel(
           color: const Color(0xFFFFF3D1),
           border: const Color(0xFFFFDC85),

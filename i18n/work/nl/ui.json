@@ -478,7 +478,7 @@
   "e9a9f7f0": "De kist van vandaag is open. Nieuwe missies over {0}!",
   "6f43bb11": "De kist bevat bonus-XP plus een reeksvriezer of een gouden hart.",
   "17ee5409": "Je staat bovenaan! Haal deze week minstens {0} XP om in Diamant te blijven.",
-  "04c70779": "Promotie veiliggesteld! Aan het eind van de week ga je naar {0}.",
+  "04c70779": "Promotie binnen! Aan het eind van de week ga je naar de {0}.",
   "bacaf484": "Nog {0} XP deze week voor {1}.",
   "d23639ff": "Deze week: {0} XP",
   "3cfe3370": "Haal je deze week minder dan {0} XP, dan zak je naar {1}.",
@@ -788,5 +788,15 @@
   "34a66e58": "0,5 mg elke 3–5 minuten, tot maximaal 3 mg",
   "164939f8": "Jouw protocol is NRR: bij een aanhoudend schokbaar ritme starten adrenaline en amiodaron 1 minuut na de 2e shock. Bij bradycardie is de dosis atropine 0,5 mg.",
   "31ddb863": "Jouw protocol is JRC: adrenaline na een mislukte shock; amiodaron bij een schokrefractair ritme, of nifekalant of lidocaïne als dat niet beschikbaar is. Bij bradycardie is de dosis atropine 0,5 mg.",
-  "259820f3": "Jouw protocol is KACPR: adrenaline zo snel mogelijk na de shock; amiodaron of lidocaïne na de 2e shock. Bij bradycardie is de dosis atropine 1 mg."
+  "259820f3": "Jouw protocol is KACPR: adrenaline zo snel mogelijk na de shock; amiodaron of lidocaïne na de 2e shock. Bij bradycardie is de dosis atropine 1 mg.",
+  "20c01067": "App wordt bijgewerkt",
+  "2b0cf66c": "Een ogenblikje.",
+  "78ac4b01": "Nog {0} MB",
+  "20115913": "Update voltooid",
+  "1ef45a4e": "App wordt opnieuw gestart…",
+  "703a3d00": "Help je ons Rhythmo beter te maken?",
+  "1043a415": "Als we weten welke lessen je afrondt en welke schermen je opent, kunnen we de app verbeteren. Daarvoor gebruiken we Google Analytics. Je naam en je antwoorden versturen we nooit. Je kunt je keuze altijd aanpassen in je profiel.",
+  "40a195d2": "TOESTAAN",
+  "b3da356e": "NIET TOESTAAN",
+  "bc246872": "Gebruiksstatistieken delen"
 }

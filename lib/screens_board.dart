@@ -83,6 +83,21 @@ class _BoardPageState extends State<BoardPage> {
     });
   }
 
+  Future<void> _report(BoardEntry e) async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(t('Bu adı bildirmek istiyor musun?', 'Report this name?')),
+        content: Text('${e.name}\n\n${t('Bu oyuncu artık sıralamanda görünmez.', 'You won’t see this player on your leaderboard anymore.')}'),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(context).pop(false), child: Text(t('Vazgeç', 'Cancel'))),
+          TextButton(onPressed: () => Navigator.of(context).pop(true), child: Text(t('Bildir ve gizle', 'Report and hide'))),
+        ],
+      ),
+    );
+    if (yes == true) await Cloud.report(e);
+  }
+
   void _pick(bool weekly) {
     if (_weekly == weekly) return;
     Audio.tap();
@@ -214,7 +229,12 @@ class _BoardPageState extends State<BoardPage> {
                       Expanded(child: Text(t('Çevrimdışısın. Son kaydedilen sıralama gösteriliyor.', 'You’re offline. Showing the last saved leaderboard.'), style: Txt.small)),
                     ]),
                   ),
-                for (var i = 0; i < _rows.length; i++) _Row(rank: i + 1, e: _rows[i], me: _rows[i].uid == Cloud.uid),
+                for (var i = 0; i < _rows.length; i++)
+                  GestureDetector(
+                    onLongPress: _rows[i].uid == Cloud.uid ? null : () => _report(_rows[i]),
+                    child: _Row(rank: i + 1, e: _rows[i], me: _rows[i].uid == Cloud.uid),
+                  ),
+                Text(t('Uygunsuz bir adı bildirmek için üzerine basılı tut.', 'Press and hold a name to report it.'), style: Txt.small, textAlign: TextAlign.center),
               ],
               if (_weekly && !kIsWeb) ...[
                 const SizedBox(height: 10),

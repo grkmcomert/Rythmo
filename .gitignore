@@ -55,4 +55,12 @@ app.*.map.json
 *.keystore
 *.jks
 key.properties
+inceleme_kodu.json
 /android/build/
+fastlane/play/*/images/sevenInchScreenshots/
+fastlane/report.xml
+fastlane/README.md
+
+# Yalnız bu bilgisayarda duran iş notları (depo herkese açık)
+/DEVAM_NOTU.md
+/PLAY_YAYIN_DURUMU.md

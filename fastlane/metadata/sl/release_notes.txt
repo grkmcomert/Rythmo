@@ -1,5 +1,1 @@
-Novosti v tej posodobitvi:
-• Podpora za 37 jezikov za študente in zdravstvene delavce po vsem svetu.
-• Posodobljeni regionalni protokoli oživljanja 2025/2026 za vadbo ACLS in TPO.
-• Atlas 34 animiranih ritmov pri hitrosti in primerjava zapisov drugega ob drugem.
-• 7 interaktivnih kliničnih primerov z razlago po vsaki odločitvi.
+Slike v lekcijah so zdaj realistične fotografije, izboljšali pa smo tudi besedila v celotni aplikaciji.

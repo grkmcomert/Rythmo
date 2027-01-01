@@ -1,97 +1,72 @@
-# Shorebird anahtarı: Codemagic > Environment variables, ad SHOREBIRD_TOKEN, grup shorebird, Secret açık.
+# Rhythmo: Android ve iPhone paketleri Codemagic'te hazırlanır. Adımlar: tool/ci.sh. Kurulum: docs/CODEMAGIC.md
+#
+#   1) "Rhythmo - İki mağazaya yükle"     yeni sürüm: Shorebird ile iki paket, Google Play dahili testi ve App Store Connect
+#   2) "Rhythmo - Güncelleme gönder"      mağazaya gitmeden, Shorebird ile iki platforma birden
+#
+# Başlatmak: Codemagic > Rythmo > Start new build > akışı seç > Start new build. Hiçbiri İNCELEMEYE GÖNDERMEZ.
+# Sürüm adı pubspec.yaml'dan gelir; App Store'dakinden büyük değilse kendiliğinden artar. Derleme numarası iki
+# mağazadaki en büyük numaranın bir fazlasıdır ve iki platformda aynıdır.
+
 definitions:
-  scripts:
-    - &shorebird
-      name: Shorebird'ü kur
-      script: |
-        set -euo pipefail
-        test -n "${SHOREBIRD_TOKEN:-}" || { echo "SHOREBIRD_TOKEN yok (Codemagic grubu: shorebird)"; exit 1; }
-        git clone --quiet --depth 1 --branch v1.6.162 https://github.com/shorebirdtech/shorebird.git "$HOME/.shorebird"
-        echo "PATH=$HOME/.shorebird/bin:$PATH" >> "$CM_ENV"
+  ortam: &ortam
+    flutter: 3.50.4
+    java: 21
+    xcode: "27.2"
+    cocoapods: default
+    groups:
+      - shorebird
+      - play
+    android_signing:
+      - rhythmo_upload
+    ios_signing:
+      distribution_type: app_store
+      # Hesaptaki mevcut sertifikayı kurar; bu uygulamanın profilini tool/asc/make_profile.py hazırlar.
+      bundle_identifier: com.grkmcomert.ambulance
+    vars:
+      APP_STORE_APP_ID: "6826685675"
+      BUNDLE_ID: com.grkmcomert.rythmo
+      FIREBASE_ANALYTICS_WITHOUT_ADID: "true"
 
 workflows:
-  rythmo-ios:
-    name: Rhythmo - App Store Connect'e yükle
+  iki-magaza:
+    name: Rhythmo - İki mağazaya yükle
     instance_type: mac_mini_m2
     max_build_duration: 120
     integrations:
       app_store_connect: gow
+    inputs:
+      gorseller:
+        description: Mağaza görsellerini de yenile (uzun sürer)
+        type: boolean
+        default: false
     environment:
-      flutter: 3.50.4
-      groups:
-        - shorebird
-      xcode: "27.2"
-      cocoapods: default
-      ios_signing:
-        distribution_type: app_store
-        # Aynı ekibin mevcut sertifikasını kur. Rythmo profilini make_profile.py hazırlar.
-        bundle_identifier: com.grkmcomert.ambulance
-      vars:
-        BUNDLE_ID: com.grkmcomert.rythmo
-        FIREBASE_ANALYTICS_WITHOUT_ADID: "true"
+      <<: *ortam
     scripts:
-      - *shorebird
-      - name: Bağımlılıklar
-        script: |
-          set -e
-          flutter pub get
-          flutter build ios --config-only --release --no-codesign
-      - name: İmzala ve App Store Connect'e yükle
-        script: |
-          set -e
-          python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests \
-            || python3 -m pip install --quiet pyjwt cryptography requests
-          python3 tool/asc/make_profile.py
-          xcode-project use-profiles
-          bash tool/asc/upload.sh
-      - name: App Store mağaza metinlerini ve görsellerini yükle (Fastlane)
-        script: |
-          set -e
-          fastlane ios listing
+      - name: Hazırlık ve imza
+        script: bash tool/ci.sh hazirla
+      - name: Sürüm numarası ve Google Play izni
+        script: bash tool/ci.sh surum
+      - name: iPhone paketi (Shorebird) ve App Store Connect
+        script: bash tool/ci.sh ios
+      - name: Android paketi (Shorebird) ve Google Play
+        script: GORSELLER=${{ inputs.gorseller }} bash tool/ci.sh android
+      - name: App Store sürümü ve mağaza sayfası
+        script: GORSELLER=${{ inputs.gorseller }} bash tool/ci.sh sayfa
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - build/app/outputs/bundle/release/*.aab
+      - /tmp/xcodebuild_logs/*.log
 
-  rythmo-ios-patch:
-    name: Rhythmo - iPhone'a güncelleme gönder (Shorebird)
+  guncelleme:
+    name: Rhythmo - Güncelleme gönder
     instance_type: mac_mini_m2
-    max_build_duration: 120
+    max_build_duration: 90
     integrations:
       app_store_connect: gow
     environment:
-      flutter: 3.50.4
-      groups:
-        - shorebird
-      xcode: "27.2"
-      cocoapods: default
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.grkmcomert.ambulance
-      vars:
-        BUNDLE_ID: com.grkmcomert.rythmo
-        FIREBASE_ANALYTICS_WITHOUT_ADID: "true"
+      <<: *ortam
     scripts:
-      - *shorebird
-      - name: Bağımlılıklar
-        script: |
-          set -e
-          flutter pub get
-          flutter build ios --config-only --release --no-codesign
-      - name: İmzala ve güncellemeyi yayınla
-        script: |
-          set -euo pipefail
-          python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests \
-            || python3 -m pip install --quiet pyjwt cryptography requests
-          python3 tool/asc/make_profile.py
-          xcode-project use-profiles
-          shorebird patch ios --release-version=latest --track=stable \
-            --export-options-plist="$HOME/export_options.plist"
-
-  rythmo-screenshots-only:
-    name: Rhythmo - Sadece eksik görselleri tamamla (Fastlane)
-    instance_type: mac_mini_m2
-    max_build_duration: 20
-    integrations:
-      app_store_connect: gow
-    scripts:
-      - name: Eksik ekran görüntülerini senkronize et (Fastlane)
-        script: |
-          set -e
-          fastlane ios listing meta:false
+      - name: Hazırlık ve imza
+        script: bash tool/ci.sh hazirla
+      - name: Android ve iPhone güncellemesi (Shorebird)
+        script: bash tool/ci.sh yama
