@@ -6,6 +6,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8 FASTLANE_SKIP_UPDATE_CHECK=1 FASTLANE_OPT_OUT_USAGE=1
 export PATH="$HOME/.shorebird/bin:$PATH"
+# Codemagic seçeneği "True"/"False" yazar; aşağıda ve fastlane'de küçük harf beklenir.
+GORSELLER=$(printf '%s' "${GORSELLER:-true}" | tr '[:upper:]' '[:lower:]')
 aab=build/app/outputs/bundle/release/app-release.aab
 
 gerekli() {
