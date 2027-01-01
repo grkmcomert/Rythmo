@@ -38,10 +38,18 @@ PY
   xcode-project use-profiles
 }
 
+# Hizmet hesabının mağaza sayfasını değiştirme izni yoksa Play'in yazı ve görselleri atlanır, paket yine yüklenir.
+play_sayfa() {
+  if fastlane android listing dene:true images:false shots:false 2>&1 | tee /tmp/play_sayfa.log; then return; fi
+  grep -q "does not have permission" /tmp/play_sayfa.log || exit 1
+  echo "PLAY_SAYFA=false" >> "$CM_ENV"
+  echo "UYARI: Google Play yazı ve görselleri ATLANACAK (izin yok). Bkz. docs/CODEMAGIC.md"
+}
+
 # Google Play anahtarı ve izni derlemeden önce denenir: eksikse dakikalar boşa gitmez.
 surum() {
   gerekli SUPPLY_JSON_KEY_DATA
-  fastlane android listing dene:true images:false shots:false
+  play_sayfa
   fastlane android kod dosya:/tmp/play_kod
   local play ios pub magaza version number
   play=$(cat /tmp/play_kod)
@@ -82,7 +90,7 @@ android() {
   local sahip
   sahip=$(keytool -printcert -jarfile "$aab")
   if [[ "$sahip" == *"Android Debug"* || "$sahip" != *SHA256* ]]; then echo "AAB yayın anahtarıyla imzalanmamış"; exit 1; fi
-  fastlane android release images:"${GORSELLER:-true}" shots:"${GORSELLER:-true}"
+  fastlane android release images:"${GORSELLER:-true}" shots:"${GORSELLER:-true}" sayfa:"${PLAY_SAYFA:-true}"
 }
 
 sayfa() {
