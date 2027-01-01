@@ -1,4 +1,4 @@
-"""Düzenlenebilir iOS sürümüne eksik ekran görüntülerini ekler. Mevcut dosyaları silmez."""
+"""Düzenlenebilir iOS sürümüne eksik ekran görüntülerini ekler. Tamamlanan dosyaları korur."""
 import hashlib
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -24,8 +24,6 @@ def check_remote(rows, expected):
         if name in names or name not in expected:
             raise ValueError(f"Farklı veya yinelenen görsel korunuyor: {name}")
         names.append(name)
-        if state == "FAILED":
-            raise ValueError(f"{name}: Apple işleyemedi")
         if state != "COMPLETE":
             ready = False
         elif (a.get("sourceFileChecksum") or "").lower() != expected[name]:
@@ -41,13 +39,38 @@ def restore_set(lid, kind, sid, locale, pattern, expected):
                        "type": "appStoreVersionLocalizations", "id": lid}}}}})["data"]["id"]
     path = f"/v1/appScreenshotSets/{sid}/appScreenshots"
     rows = get_all(path, {"limit": 10})
-    present, _ = check_remote(rows, expected)
+    present, ready = check_remote(rows, expected)
+    if ready and present == list(expected):
+        return
+    by_name = {r["attributes"]["fileName"]: r for r in rows}
     for f in shot_files(locale, pattern):
         if f.name not in present:
+            upload_shot(sid, f)
+            continue
+        row = by_name[f.name]
+        if (row["attributes"].get("assetDeliveryState") or {}).get("state") not in ("AWAITING_UPLOAD", "FAILED"):
+            continue
+        # Kesilen aktarım da Apple'da bir yer tutar. Tamamlanmış dosyaya dokunma.
+        url = f"/v1/appScreenshots/{row['id']}"
+        reservation = call("GET", url)["data"]
+        a = reservation["attributes"]
+        state = a["assetDeliveryState"]["state"]
+        if state not in ("AWAITING_UPLOAD", "FAILED"):
+            continue
+        if a["fileName"] != f.name or a["fileSize"] != f.stat().st_size or (
+                a.get("sourceFileChecksum") and a["sourceFileChecksum"].lower() != expected[f.name]):
+            raise ValueError(f"{f.name}: başka bir yüklemeye ait kayıt korunuyor")
+        print(f"{locale} {f.name}: {state} yeniden deneniyor")
+        if state == "AWAITING_UPLOAD" and a.get("uploadOperations"):
+            upload_shot(sid, f, reservation)
+        else:
+            call("DELETE", url)
             upload_shot(sid, f)
     for attempt in range(30):
         rows = get_all(path, {"limit": 10})
         names, ready = check_remote(rows, expected)
+        if any((r["attributes"].get("assetDeliveryState") or {}).get("state") == "FAILED" for r in rows):
+            raise RuntimeError("Apple görseli işleyemedi")
         if ready:
             if names == list(expected):
                 return

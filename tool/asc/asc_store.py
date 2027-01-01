@@ -286,11 +286,11 @@ def setup_text():
         soft(loc, run)
 
 
-def upload_shot(sid, f: Path):
+def upload_shot(sid, f: Path, reservation=None):
     import requests
 
     data = f.read_bytes()
-    a = call("POST", "/v1/appScreenshots", {"data": {"type": "appScreenshots",
+    a = reservation or call("POST", "/v1/appScreenshots", {"data": {"type": "appScreenshots",
              "attributes": {"fileName": f.name, "fileSize": len(data)},
              "relationships": {"appScreenshotSet": {"data": {"type": "appScreenshotSets", "id": sid}}}}})["data"]
     for op in a["attributes"]["uploadOperations"]:
