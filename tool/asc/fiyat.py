@@ -146,6 +146,8 @@ def main():
             if new and new < now[pid][t]:
                 final[pid][t] = new
                 if sched.get(t) != new: jobs.append((pid, t, new))
+        print(pid, "KONTROL hedefle farklı:", [t for t in final[pid] if sched.get(t, now[pid][t]) != final[pid][t]],
+              "zam:", [t for t in sched if sched[t] >= now[pid][t]])
         print(pid, "planlanmış", len(sched), {k: sched.get(k) for k in ("TUR", "KOR", "DEU", "IND")}, flush=True)
 
     # Uzun dönem daha ucuza gelmeli: haftalık < aylık < yıllık < 12 aylık.
