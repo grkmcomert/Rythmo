@@ -1,3 +1,14 @@
+# Shorebird anahtarı: Codemagic > Environment variables, ad SHOREBIRD_TOKEN, grup shorebird, Secret açık.
+definitions:
+  scripts:
+    - &shorebird
+      name: Shorebird'ü kur
+      script: |
+        set -euo pipefail
+        test -n "${SHOREBIRD_TOKEN:-}" || { echo "SHOREBIRD_TOKEN yok (Codemagic grubu: shorebird)"; exit 1; }
+        git clone --quiet --depth 1 --branch v1.6.162 https://github.com/shorebirdtech/shorebird.git "$HOME/.shorebird"
+        echo "PATH=$HOME/.shorebird/bin:$PATH" >> "$CM_ENV"
+
 workflows:
   rythmo-ios:
     name: Rhythmo - App Store Connect'e yükle
@@ -6,8 +17,10 @@ workflows:
     integrations:
       app_store_connect: gow
     environment:
-      flutter: stable
-      xcode: latest
+      flutter: 3.50.4
+      groups:
+        - shorebird
+      xcode: "27.2"
       cocoapods: default
       ios_signing:
         distribution_type: app_store
@@ -15,7 +28,9 @@ workflows:
         bundle_identifier: com.grkmcomert.ambulance
       vars:
         BUNDLE_ID: com.grkmcomert.rythmo
+        FIREBASE_ANALYTICS_WITHOUT_ADID: "true"
     scripts:
+      - *shorebird
       - name: Bağımlılıklar
         script: |
           set -e
@@ -33,6 +48,41 @@ workflows:
         script: |
           set -e
           fastlane ios listing
+
+  rythmo-ios-patch:
+    name: Rhythmo - iPhone'a güncelleme gönder (Shorebird)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    integrations:
+      app_store_connect: gow
+    environment:
+      flutter: 3.50.4
+      groups:
+        - shorebird
+      xcode: "27.2"
+      cocoapods: default
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.grkmcomert.ambulance
+      vars:
+        BUNDLE_ID: com.grkmcomert.rythmo
+        FIREBASE_ANALYTICS_WITHOUT_ADID: "true"
+    scripts:
+      - *shorebird
+      - name: Bağımlılıklar
+        script: |
+          set -e
+          flutter pub get
+          flutter build ios --config-only --release --no-codesign
+      - name: İmzala ve güncellemeyi yayınla
+        script: |
+          set -euo pipefail
+          python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests \
+            || python3 -m pip install --quiet pyjwt cryptography requests
+          python3 tool/asc/make_profile.py
+          xcode-project use-profiles
+          shorebird patch ios --release-version=latest --track=stable \
+            --export-options-plist="$HOME/export_options.plist"
 
   rythmo-screenshots-only:
     name: Rhythmo - Sadece eksik görselleri tamamla (Fastlane)

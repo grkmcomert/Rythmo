@@ -1,0 +1,68 @@
+name: Shorebird iOS
+run-name: "iOS ${{ inputs.release }} · ${{ inputs.source }}"
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: GitHub main commit SHA
+        type: string
+        required: true
+      release:
+        description: Shorebird iOS sürümü
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: shorebird-ios
+  cancel-in-progress: false
+jobs:
+  patch:
+    runs-on: macos-latest
+    timeout-minutes: 90
+    steps:
+      - name: Kaynağı doğrula
+        env:
+          SOURCE: ${{ inputs.source }}
+          RELEASE: ${{ inputs.release }}
+        run: |
+          [[ "$GITHUB_REF" == refs/heads/main && "$GITHUB_SHA" == "$SOURCE" ]] || { echo "main değişti. Yeniden başlatın."; exit 1; }
+          [[ "$RELEASE" =~ ^[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+$ ]] || exit 1
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          cache: true
+      - name: Shorebird ve Flutter
+        run: |
+          set -euo pipefail
+          grep -Fx 'app_id: 376146c2-0b32-4a04-9836-e3858a94b5c5' shorebird.yaml
+          git clone -q --depth 1 --branch v1.6.162 https://github.com/shorebirdtech/shorebird.git "$HOME/.shorebird"
+          python3 -m pip install --quiet --break-system-packages codemagic-cli-tools
+          flutter pub get
+          flutter build ios --config-only --release --no-codesign
+          if [ -f ios/Podfile ]; then (cd ios && pod install --repo-update); fi
+      - name: İmzalama
+        env:
+          APP_STORE_CONNECT_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          APP_STORE_CONNECT_KEY_IDENTIFIER: ${{ secrets.APP_STORE_CONNECT_KEY_IDENTIFIER }}
+          APP_STORE_CONNECT_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+          CERTIFICATE_PRIVATE_KEY: ${{ secrets.CERTIFICATE_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          keychain initialize
+          app-store-connect fetch-signing-files com.grkmcomert.rythmo --type IOS_APP_STORE
+          keychain add-certificates
+          xcode-project use-profiles
+      - name: iOS yamasını yayımla
+        env:
+          SHOREBIRD_TOKEN: ${{ secrets.SHOREBIRD_TOKEN }}
+          RELEASE: ${{ inputs.release }}
+        run: |
+          set -euo pipefail
+          "$HOME/.shorebird/bin/shorebird" patch ios --release-version="$RELEASE" --track=stable \
+            --export-options-plist="$HOME/export_options.plist"
+      - if: always()
+        run: keychain use-login 2>/dev/null || true

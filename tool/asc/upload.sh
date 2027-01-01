@@ -12,7 +12,8 @@ if (( latest >= number )); then
   number=$((latest + 1))
 fi
 
-flutter build ipa --release --build-name="$version" --build-number="$number" \
+# Shorebird sürümü: sonradan yama alabilmesi için "flutter build" yerine bununla derlenir.
+shorebird release ios --build-name="$version" --build-number="$number" \
   --export-options-plist="$HOME/export_options.plist"
 
 ipas=(build/ios/ipa/*.ipa)
