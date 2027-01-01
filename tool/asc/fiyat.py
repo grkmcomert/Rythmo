@@ -77,6 +77,35 @@ def target(terr, cur, usd, pid=None):
     return usd * m * T["kur"][cur] if m and cur in T["kur"] else None
 
 
+def winback(subs, final, cur, points, wins):
+    """Yıllık plana, her ülkenin yeni yıllık fiyatının %10 altında 1 yıllık teklif açar; eskisini yarın bitirir."""
+    pid, oid = "rythmo.yearly", "winback_year_regional"
+    old = [w for p, w, _ in wins if p == pid and w["attributes"]["offerId"] != oid]
+    if not any(w["attributes"]["offerId"] == oid for p, w, _ in wins):
+        terr = sorted(final[pid])
+        with ThreadPoolExecutor(4) as ex: list(ex.map(lambda t: points(pid, t), terr))
+        pr = {t: 8.99 if t == "USA" else pick(points(pid, t), final[pid][t] * .9, below=final[pid][t]) for t in terr}
+        bad = [t for t in terr if not pr[t] or pr[t] not in points(pid, t)]
+        if bad: sys.exit(f"win-back fiyatı bulunamadı: {bad}")
+        print("win-back yeni: " + " | ".join(f"{t} {cur[t]} {pr[t]:g}" for t in terr), flush=True)
+        ids = {t: "${p-%s}" % t for t in terr}
+        call("POST", "/v1/winBackOffers", body={"data": {"type": "winBackOffers", "attributes": {
+            "referenceName": "Win-Back 1 yil bolgesel", "offerId": oid, "duration": "ONE_YEAR", "offerMode": "PAY_UP_FRONT",
+            "periodCount": 1, "customerEligibilityPaidSubscriptionDurationInMonths": 1,
+            "customerEligibilityTimeSinceLastSubscribedInMonths": {"minimum": 1, "maximum": 24},
+            "startDate": date.today().isoformat(), "priority": "NORMAL", "promotionIntent": "NOT_PROMOTED"},
+            "relationships": {"subscription": {"data": {"type": "subscriptions", "id": subs[pid]}},
+                              "prices": {"data": [{"type": "winBackOfferPrices", "id": ids[t]} for t in terr]}}},
+            "included": [{"type": "winBackOfferPrices", "id": ids[t], "relationships": {"subscriptionPricePoint": {
+                "data": {"type": "subscriptionPricePoints", "id": points(pid, t)[pr[t]]}}}} for t in terr]})
+        print("WIN-BACK AÇILDI", len(terr), "ülke", flush=True)
+    for w in old:
+        if not w["attributes"].get("endDate"):
+            end = (date.today() + timedelta(days=1)).isoformat()
+            call("PATCH", f"/v1/winBackOffers/{w['id']}", body={"data": {"type": "winBackOffers", "id": w["id"], "attributes": {"endDate": end}}})
+            print("ESKİ WIN-BACK BİTİŞ", end)
+
+
 def main():
     cur = {t["id"]: t["attributes"]["currency"] for t in pages("/v1/territories", limit=200)[0]}
     subs = {}
@@ -109,7 +138,7 @@ def main():
         todo = [(t, x) for t in now[pid] if t != "USA" and (x := target(t, cur[t], usd, pid)) and x < now[pid][t] * .97]
         with ThreadPoolExecutor(6) as ex: list(ex.map(lambda z: points(pid, z[0]), todo))
         for t, x in todo:
-            new = pick(points(pid, t), x, below=now[pid][t])
+            new = pick(points(pid, t), x)
             if new and new < now[pid][t]: jobs.append((pid, t, new)); final[pid][t] = new
 
     # Uzun dönem daha ucuza gelmeli: haftalık < aylık < yıllık < 12 aylık.
@@ -152,10 +181,12 @@ def main():
         except Exception as e: return f"{pid} {t}: {e}"
     # Önce tek ülke: istek biçimi yanlışsa gerisine hiç geçilmez.
     jobs.sort(key=lambda j: j[1] != "TUR")
+    print("tek deneme:", jobs[0] if jobs else "yok", flush=True)
     if jobs and (e := put(jobs[0])): sys.exit("ilk istek reddedildi, durdum: " + e)
     with ThreadPoolExecutor(4) as ex: errs = [e for e in ex.map(put, jobs[1:]) if e]
     print(f"\nUYGULANDI {len(jobs) - len(errs)}/{len(jobs)}"); [print("HATA", e) for e in errs]
-    if errs: sys.exit(1)
+    if errs: sys.exit("fiyatlarda hata var, win-back'e geçilmedi")
+    winback(subs, final, cur, points, wins)
 
 
 if __name__ == "__main__":
