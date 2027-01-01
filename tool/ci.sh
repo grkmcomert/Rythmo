@@ -93,10 +93,22 @@ android() {
   fastlane android release images:"${GORSELLER:-true}" shots:"${GORSELLER:-true}" sayfa:"${PLAY_SAYFA:-true}"
 }
 
-# Önce sayfa: düzenlenebilir sürümü fastlane açar, derleme sonra ona bağlanır.
+# Önce metinler: düzenlenebilir sürümü fastlane açar. Görsellerde Apple bazen 500 verir ve fastlane 20 dk boşuna bekler:
+# 1 dk beklenir, yalnız eksik kalanlar için en çok 4 kez denenir. Görseller yüklenmese de derleme sürüme bağlanır.
 sayfa() {
-  fastlane ios listing version:"$APP_VERSION" shots:"${GORSELLER:-true}"
+  local eksik=0 i
+  export SPACESHIP_SCREENSHOT_UPLOAD_TIMEOUT=1
+  fastlane ios listing version:"$APP_VERSION" shots:false
+  if [[ "${GORSELLER:-true}" == true ]]; then
+    eksik=1
+    for i in 1 2 3 4; do
+      if fastlane ios listing version:"$APP_VERSION" meta:false; then eksik=0; break; fi
+      echo "Görseller tamamlanmadı ($i. deneme)"
+      sleep 20
+    done
+  fi
   python3 tool/asc/attach_build.py
+  (( eksik == 0 )) || { echo "Derleme bağlandı ama görseller EKSİK: 'Yalnız App Store sayfası' akışını yeniden başlat."; exit 1; }
 }
 
 # Paket hazırlamadan: App Store Connect'e en son yüklenen derleme için sayfayı doldurur ve derlemeyi bağlar.
