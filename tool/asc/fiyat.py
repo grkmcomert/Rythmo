@@ -14,7 +14,7 @@ API = "https://api.appstoreconnect.apple.com"
 APP = "6826685675"
 T = json.loads((Path(__file__).parent / "fiyat_tablosu.json").read_text(encoding="utf8"))
 APPLY = T["mode"] == "apply"
-START = (date.today() + timedelta(days=1)).isoformat()  # onaylı abonelikte fiyat ancak ileri tarihle değişir
+START = (date.today() + timedelta(days=2)).isoformat()  # onaylı abonelikte fiyat ancak ileri tarihle değişir
 _tok, _lock, _next = [None, 0], threading.Lock(), [0.0]
 
 
@@ -102,7 +102,7 @@ def winback(subs, final, cur, points, wins):
         print("WIN-BACK AÇILDI", len(terr), "ülke", flush=True)
     for w in old:
         if not w["attributes"].get("endDate"):
-            end = (date.today() + timedelta(days=1)).isoformat()
+            end = (date.today() + timedelta(days=2)).isoformat()
             call("PATCH", f"/v1/winBackOffers/{w['id']}", body={"data": {"type": "winBackOffers", "id": w["id"], "attributes": {"endDate": end}}})
             print("ESKİ WIN-BACK BİTİŞ", end)
 
