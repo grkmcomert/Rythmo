@@ -14,21 +14,25 @@ API = "https://api.appstoreconnect.apple.com"
 APP = "6826685675"
 T = json.loads((Path(__file__).parent / "fiyat_tablosu.json").read_text(encoding="utf8"))
 APPLY = T["mode"] == "apply"
-_tok, _lock = [None, 0], threading.Lock()
+_tok, _lock, _next = [None, 0], threading.Lock(), [0.0]
 
 
 def call(method, url, params=None, body=None):
     import requests
     from next_version import token
-    for n in range(6):
+    for n in range(7):
         with _lock:
+            # Apple dakikalık sınırı: istekler arası en az 0,22 sn.
+            at = max(time.time(), _next[0]); _next[0] = at + .22
             if time.time() - _tok[1] > 600:
                 _tok[:] = [token(), time.time()]
+        time.sleep(max(0, at - time.time()))
         r = requests.request(method, url if url.startswith("http") else API + url, params=params, json=body,
                              headers={"Authorization": "Bearer " + _tok[0]}, timeout=60)
         # POST yalnızca 429'da yinelenir: 5xx'te kayıt oluşmuş olabilir.
         if r.status_code == 429 or (r.status_code >= 500 and method == "GET"):
-            time.sleep(2 ** n)
+            if r.status_code == 429: print("sınır", r.headers.get("X-Rate-Limit"), flush=True)
+            time.sleep(min(60, 5 * 2 ** n))
             continue
         break
     if r.status_code >= 400:
@@ -86,7 +90,7 @@ def main():
 
     def points(pid, terr):
         if (pid, terr) not in pts:
-            d, _ = pages(f"/v1/subscriptions/{subs[pid]}/pricePoints", **{"filter[territory]": terr, "limit": 200})
+            d, _ = pages(f"/v1/subscriptions/{subs[pid]}/pricePoints", **{"filter[territory]": terr, "limit": 8000})
             pts[pid, terr] = {float(x["attributes"]["customerPrice"]): x["id"] for x in d}
         return pts[pid, terr]
 
