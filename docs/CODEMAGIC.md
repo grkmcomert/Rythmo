@@ -14,7 +14,7 @@ Gizli değerler yalnızca Codemagic'e girilir, GitHub'a konmaz.
 2. **Applications > Rythmo > Environment variables** (Secret işaretli, grup `play`)
    - `SUPPLY_JSON_KEY_DATA`: Google hizmet hesabı JSON dosyasının bütün içeriği
    - `REVIEW_CODE`: `inceleme_kodu.json` içindeki kod (tırnaksız)
-3. **Play Console > Kullanıcılar ve izinler** > hizmet hesabı > Rhythmo için: uygulamaları test kanallarında yayınlama ve mağaza varlığını yönetme izinleri
+3. **Play Console > Kullanıcılar ve izinler** > hizmet hesabı > Rhythmo için: uygulamaları test kanallarına yayınlama, mağazadaki varlığı yönetme ve taslak uygulamaları düzenleme izinleri (sonuncusu olmadan yazı ve görseller "caller does not have permission" hatası verir)
 
 `SHOREBIRD_TOKEN` (grup `shorebird`) ve Apple bağlantısı (`gow`) zaten ekli.
 
