@@ -88,3 +88,20 @@ workflows:
     scripts:
       - name: App Store sürümü ve mağaza sayfası
         script: GORSELLER=${{ inputs.gorseller }} bash tool/ci.sh yalniz_sayfa
+
+  app-store-gorseller:
+    name: Rhythmo - Eksik App Store görsellerini tamamla
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      app_store_connect: gow
+    environment:
+      vars:
+        APP_STORE_APP_ID: "6826685675"
+    scripts:
+      - name: iPhone ve iPad görsellerini tamamla ve doğrula
+        script: |
+          set -eu
+          python3 -m venv /tmp/asc-shots
+          /tmp/asc-shots/bin/python -m pip install -q pyjwt cryptography requests
+          /tmp/asc-shots/bin/python -u tool/asc/restore_shots.py

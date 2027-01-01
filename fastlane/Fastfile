@@ -35,7 +35,8 @@ platform :ios do
     # GitHub Actions sürümü verir (etiket ya da son çıkan + 0.0.1); yoksa pubspec.yaml.
     version = options[:version].to_s.strip.sub(/\Av/, "")
     version = File.read(File.expand_path("../pubspec.yaml", __dir__), encoding: "UTF-8")[/^version:\s*([0-9.]+)/, 1] if version.empty?
-    ENV["FASTLANE_ENABLE_BETA_DELIVER_SYNC_SCREENSHOTS"] = "1"
+    # Boş listeyi eşitlemek, skip_screenshots açık olsa bile uzaktaki görselleri siler.
+    ENV["FASTLANE_ENABLE_BETA_DELIVER_SYNC_SCREENSHOTS"] = "1" if shots
     deliver(
       api_key: api_key,
       app_version: version,
@@ -44,7 +45,7 @@ platform :ios do
       skip_metadata: !meta,
       skip_screenshots: !shots,
       overwrite_screenshots: false,
-      sync_screenshots: true,
+      sync_screenshots: shots,
       screenshot_processing_timeout: 300,
       submit_for_review: false,
       automatic_release: false,
