@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Codemagic adımları (codemagic.yaml çağırır). GoLane ve Rhythmo'da aynı dosyadır; fark codemagic.yaml'daki vars'tadır.
-#   ci.sh hazirla | surum | ios | android | sayfa | yama
+#   ci.sh hazirla | surum | ios | android | sayfa | yama | yalniz_sayfa
 # Gizli değerler Codemagic'ten gelir, günlüğe ve depoya yazılmaz.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -93,9 +93,23 @@ android() {
   fastlane android release images:"${GORSELLER:-true}" shots:"${GORSELLER:-true}" sayfa:"${PLAY_SAYFA:-true}"
 }
 
+# Önce sayfa: düzenlenebilir sürümü fastlane açar, derleme sonra ona bağlanır.
 sayfa() {
-  python3 tool/asc/attach_build.py
   fastlane ios listing version:"$APP_VERSION" shots:"${GORSELLER:-true}"
+  python3 tool/asc/attach_build.py
+}
+
+# Paket hazırlamadan: App Store Connect'e en son yüklenen derleme için sayfayı doldurur ve derlemeyi bağlar.
+yalniz_sayfa() {
+  python3 -m pip install --quiet --break-system-packages pyjwt cryptography requests \
+    || python3 -m pip install --quiet pyjwt cryptography requests
+  local son
+  son=$(python3 tool/asc/attach_build.py son | tail -1)
+  read -r APP_VERSION BUILD_NUMBER <<< "$son"
+  [[ "$APP_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$BUILD_NUMBER" =~ ^[0-9]+$ ]] || { echo "Son derleme okunamadı: $son"; exit 1; }
+  export APP_VERSION BUILD_NUMBER
+  echo "Son yüklenen derleme: $APP_VERSION ($BUILD_NUMBER)"
+  sayfa
 }
 
 # Mağazaya gitmeden güncelleme: iki platformda da Shorebird'deki son sürüme.

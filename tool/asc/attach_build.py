@@ -32,6 +32,15 @@ def call(method, path, body=None, params=None):
     raise SystemExit(f"::error::{method} {path}: {r.status_code}")
 
 
+def latest():
+    """App Store Connect'e en son yüklenen derleme: "sürüm numara"."""
+    j = call("GET", "/v1/builds", params={"filter[app]": os.environ["APP_STORE_APP_ID"], "sort": "-uploadedDate",
+                                          "include": "preReleaseVersion", "limit": 1})
+    if not j.get("data"):
+        raise SystemExit("::error::App Store Connect'te derleme yok (yeni yüklendiyse birkaç dakika sonra dene).")
+    print(j["included"][0]["attributes"]["version"], j["data"][0]["attributes"]["version"])
+
+
 def main():
     app, ver, num = os.environ["APP_STORE_APP_ID"], os.environ["APP_VERSION"], os.environ["BUILD_NUMBER"]
     build = None
@@ -66,4 +75,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    latest() if sys.argv[1:] == ["son"] else main()

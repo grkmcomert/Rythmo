@@ -2,6 +2,7 @@
 #
 #   1) "Rhythmo - İki mağazaya yükle"     yeni sürüm: Shorebird ile iki paket, Google Play dahili testi ve App Store Connect
 #   2) "Rhythmo - Güncelleme gönder"      mağazaya gitmeden, Shorebird ile iki platforma birden
+#   3) "Rhythmo - Yalnız App Store sayfası"   paket hazırlamadan: metin, görsel ve son derlemeyi sürüme bağlama
 #
 # Başlatmak: Codemagic > Rythmo > Start new build > akışı seç > Start new build. Hiçbiri İNCELEMEYE GÖNDERMEZ.
 # Sürüm adı pubspec.yaml'dan gelir; App Store'dakinden büyük değilse kendiliğinden artar. Derleme numarası iki
@@ -70,3 +71,20 @@ workflows:
         script: bash tool/ci.sh hazirla
       - name: Android ve iPhone güncellemesi (Shorebird)
         script: bash tool/ci.sh yama
+
+  app-store-sayfasi:
+    name: Rhythmo - Yalnız App Store sayfası
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    integrations:
+      app_store_connect: gow
+    inputs:
+      gorseller:
+        description: Mağaza görsellerini de yenile (uzun sürer)
+        type: boolean
+        default: true
+    environment:
+      <<: *ortam
+    scripts:
+      - name: App Store sürümü ve mağaza sayfası
+        script: GORSELLER=${{ inputs.gorseller }} bash tool/ci.sh yalniz_sayfa
